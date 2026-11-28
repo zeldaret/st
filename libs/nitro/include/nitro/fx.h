@@ -155,13 +155,11 @@ inline fx32 FX_Mul32x64cInline(fx32 v32, fx64c v64c) {
 
 extern const fx16 FX_SinCosTable_[];
 
-// static fx16 FX_SinIdx(fx32 idx);
-inline fx16 FX_SinIdx(fx32 n) {
+static inline fx16 FX_SinIdx(fx32 n) {
     return FX_SinCosTable_[2 * ((n) >> 4)];
 }
 
-// static fx16 FX_CosIdx(fx32 idx);
-inline fx16 FX_CosIdx(fx32 n) {
+static inline fx16 FX_CosIdx(fx32 n) {
     return FX_SinCosTable_[2 * ((n) >> 4) + 1];
 }
 

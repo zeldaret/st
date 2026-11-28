@@ -65,6 +65,12 @@ typedef struct G3d_AnimTag {
     /* 14 */ u32 unknown;
 } G3d_AnimTag; // size = 0x18
 
+//! TODO: confirm if it really belongs to there
+typedef struct G3d_UnkTag1 {
+    /* 00 */ s32 index;
+    /* 04 */ char name[16];
+} G3d_UnkTag1; // size = 0x14
+
 typedef struct G3d_Model_14_ {
     /* 00 */ u8 unk_14;
     /* 01 */ u8 scalingHandler; // Determines which of the G3d_gScaleHandlers to use for this model

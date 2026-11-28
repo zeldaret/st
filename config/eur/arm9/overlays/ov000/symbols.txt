@@ -158,7 +158,7 @@ _ZN33MapObjectProfile_Derived2_20_Base19func_ov000_02058a24Ev kind:function(arm,
 _ZN33MapObjectProfile_Derived2_20_Base19func_ov000_02058a58Eii kind:function(arm,size=0x2c) addr:0x02058a58
 _ZN33MapObjectProfile_Derived2_20_Base19func_ov000_02058a84EiPKc kind:function(arm,size=0x2c) addr:0x02058a84
 _ZN33MapObjectProfile_Derived2_20_Base19func_ov000_02058ab0Ev kind:function(arm,size=0xe8) addr:0x02058ab0
-_ZN24PlayerLinkActor_A0_14_04C1Ei kind:function(thumb,size=0x1c) addr:0x02058b98
+_ZN24PlayerLinkActor_A0_14_04C1EP10G3d_Model_ kind:function(thumb,size=0x1c) addr:0x02058b98
 _ZN24PlayerLinkActor_A0_14_048vfunc_08EP9G3d_Model kind:function(arm,size=0x34) addr:0x02058bb4
 _ZN24PlayerLinkActor_A0_14_048vfunc_0CEv kind:function(arm,size=0x14) addr:0x02058be8
 _ZN24PlayerLinkActor_A0_14_04D1Ev kind:function(arm,size=0x14) addr:0x02058bfc
@@ -1969,7 +1969,7 @@ func_ov000_0208c444 kind:function(arm,size=0x178) addr:0x0208c444
 func_ov000_0208c5bc kind:function(arm,size=0xe4) addr:0x0208c5bc
 _ZN19func_ov000_0208c6a0D1Ev kind:function(arm,size=0x14) addr:0x0208c6a0
 _ZN19func_ov000_0208c6b4D0Ev kind:function(arm,size=0x1c) addr:0x0208c6b4
-func_ov000_0208c6d0 kind:function(thumb,size=0x2) addr:0x0208c6d0
+_ZN26PlayerLinkActor_A0_14_BaseD2Ev kind:function(thumb,size=0x2) addr:0x0208c6d0
 func_ov000_0208c6d4 kind:function(arm,size=0x50) addr:0x0208c6d4
 func_ov000_0208c724 kind:function(arm,size=0x68) addr:0x0208c724
 _ZN21PlayerActorBase_70_1CC1EP18PlayerActorBase_70 kind:function(thumb,size=0x24) addr:0x0208c78c

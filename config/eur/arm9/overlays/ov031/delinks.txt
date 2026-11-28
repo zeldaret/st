@@ -132,7 +132,10 @@ src/031_Land/UnkStruct_027e0ce0_40_Base_78_031.cpp:
     .text       start:0x020dcd90 end:0x020dd0e0
 
 src/031_Land/Player/PlayerLinkActor_A0_14_031.cpp:
+    complete
     .text       start:0x020dd0e0 end:0x020dd384
+    .data       start:0x02112b70 end:0x02112b84
+    .rodata     start:0x02110770 end:0x02110798
 
 src/031_Land/code_020dd384_031.cpp:
     .text       start:0x020dd384 end:0x020dda80

@@ -32,7 +32,12 @@ public:
     void func_ov031_020e076c();
 };
 
-class PlayerLinkActor_A0_14 {
+class PlayerLinkActor_A0_14_Base {
+public:
+    ~PlayerLinkActor_A0_14_Base();
+};
+
+class PlayerLinkActor_A0_14 : public PlayerLinkActor_A0_14_Base {
 public:
     /* 00 (vtable) */
     /* 04 */ PlayerLinkActor_A0_14_04 mUnk_04;
@@ -48,6 +53,7 @@ public:
 
     // overlay 31
     void func_ov031_020dd124();
+    void func_ov031_020dd1a4(bool param1, VecFx32 *param2, UnkAngleStruct param3);
 };
 
 class PlayerLinkActor_A0_18 {
