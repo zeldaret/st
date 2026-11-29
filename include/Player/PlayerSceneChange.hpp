@@ -4,14 +4,14 @@
 #include "types.h"
 #include "versions.h"
 
+#include "Player/LinkStateBase.hpp"
 #include "RefStruct.hpp"
 #include "Unknown/UnkStruct_027e09a4.hpp"
-#include "Unknown/UnkStruct_ov000_0208f820.hpp"
 #include "math.hpp"
 
 class PlayerActorBase_70;
 
-class PlayerSceneChange : public UnkStruct_ov000_0208f820 {
+class PlayerSceneChange : public LinkStateBase {
 public:
     /* 00 (base) */
     /* 54 */ EntranceInfo mUnk_54;
@@ -41,7 +41,7 @@ public:
     /* 1C */ virtual bool vfunc_1C(VecFx32 *param1) override;
 };
 
-class PlayerSceneChange2 : public UnkStruct_ov000_0208f820 {
+class PlayerSceneChange2 : public LinkStateBase {
 public:
     /* 00 (base) */
     /* 54 */ VecFx32 mUnk_54;

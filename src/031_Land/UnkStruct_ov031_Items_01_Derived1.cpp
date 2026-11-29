@@ -13,8 +13,8 @@ bool UnkStruct_ov031_Items_01_Derived1::vfunc_0C(Actor *param1, VecFx32 *vector)
     bool result = this->UnkStruct_ov031_Items_01::vfunc_0C(param1, vector);
 
     if (result) {
-        fx16 sin  = SIN(this->mUnk_30);
-        fx16 cos  = COS(this->mUnk_30);
+        fx16 sin  = SIN(this->mUnk_30.angle_s);
+        fx16 cos  = COS(this->mUnk_30.angle_s);
         vector->x = sin;
         vector->y = 0;
         vector->z = cos;

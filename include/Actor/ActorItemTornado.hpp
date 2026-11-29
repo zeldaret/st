@@ -37,7 +37,7 @@ public:
 
     /* 00 */ virtual void vfunc_00(unk32 param1, unk32 param2) override;
 
-    ActorItemTornado_17C(UnkStruct_ov000_0208f820 *param1) :
+    ActorItemTornado_17C(LinkStateBase *param1) :
         UnkStruct_PlayerGet_74(param1) {}
 };
 
