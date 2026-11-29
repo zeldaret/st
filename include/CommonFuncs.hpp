@@ -1,16 +1,11 @@
 #pragma once
 
-#include "Actor/Actor.hpp"
 #include "Actor/ActorId.hpp"
-#include "Actor/ActorUnkRCFO.hpp"
 #include "Course/Course.hpp"
-#include "Course/CourseManager.hpp"
 #include "Map/MapObjectId.hpp"
-#include "Player/PlayerActorBase.hpp"
+#include "Physics/Capsule.hpp"
+#include "Physics/Cylinder.hpp"
 #include "System/SysNew.hpp"
-#include "Unknown/UnkStruct_027e09a4.hpp"
-#include "Unknown/UnkStruct_027e09c0.hpp"
-#include "nitro/fx.h"
 #include "types.h"
 
 #include <nitro.h>
@@ -25,7 +20,7 @@ struct UnkStruct_027e0cd8_0C_Base_148_00_Base;
 struct EntranceInfo;
 struct UnkAngleStruct;
 struct ModelRender;
-struct Cylinder;
+struct Sphere;
 struct Actor;
 struct RefStruct;
 struct UnkStruct_ov031_Items_00;
@@ -44,7 +39,7 @@ struct Actor_Derived2;
 struct ActorUnkCANS;
 struct UnkStruct_ov063_02162e88;
 struct UnkStruct_ActorLobarrier_224;
-struct ActorUnkZLSL_AnimationTag;
+struct G3d_AnimTag;
 struct UnkStruct_ov000_020b31a8;
 struct AdventureModeManager_160_14;
 struct GameModeManagerBase_104;
@@ -64,6 +59,7 @@ struct UnkStruct_ov031_02118fa4;
 struct UnkStruct_027e0d38;
 struct UnkFileSystem1;
 struct UnkStruct_ov000_02058a84;
+struct ActorUnkRCFO_910;
 
 union Vec2bCpp;
 union Vec3s;
@@ -93,24 +89,23 @@ void func_01ffa9e8(MtxFx43 *, MtxFx43 *);
 void func_01ffad5c(MtxFx43 *, MtxFx43 *, MtxFx43 *);
 void func_01ffaf74(VecFx32 *, MtxFx43 *, VecFx32 *);
 void func_01ffb6e4(unk32, const void *, void *);
-fx32 func_01ffb9cc(VecFx32 *, VecFx32 *);
-void func_01ffc5a0(ModelRender *, unk32, UnkAngleStruct, void *);
+fx32 func_01ffb9cc(const VecFx32 *, const VecFx32 *);
 void func_01ffcb94(unk16, unk16, MtxFx33 *);
-bool func_01ffccf4(Cylinder *, VecFx32 *, VecFx32 *, unk32 *);
-void func_01ffce1c(Cylinder *, Cylinder *);
-int func_01ffcea0(Cylinder *, Cylinder *);
+bool func_01ffccf4(Sphere *, VecFx32 *, VecFx32 *, unk32 *);
+void func_01ffce1c(Cylinder *, Sphere *);
+int func_01ffcea0(Cylinder *, Sphere *);
 void func_01ffcfcc(fx32 *, VecFx32 *, VecFx32 *);
 void func_01ffd054(VecFx32 *, VecFx32 *);
 void func_01ffd1b4(VecFx32 *, VecFx32 *);
 fx32 func_01ffe868(VecFx32 *, unk32, unk32);
-bool func_01ffecdc(unk32 param1, Cylinder *param2);
+bool func_01ffecdc(unk32 param1, Sphere *param2);
 void func_01ffedac(Vec2bCpp *, VecFx32 *);
 void func_01fff05c(u32 *, MapManagerBase *, VecFx32 *);
 void func_01fff17c(unk16 *, UnkStruct_027e0ce0 *, unk32);
 void func_01fff6d0(void *, VecFx32 *param1, s32 *param2, s32 *param3);
 void func_01ff9984(VecFx32 *, VecFx32 *, unk32, unk32, unk32);
-bool func_01ffccc0(Cylinder *param1, Cylinder *param2);
-bool func_01ffd218(VecFx32 *param1, Cylinder *param2);
+bool func_01ffccc0(Sphere *param1, Sphere *param2);
+bool func_01ffd218(Capsule *param1, Sphere *param2);
 
 // main
 unk32 func_020013ac(void *param1);
@@ -265,8 +260,9 @@ void func_ov000_020814ec(void *, void *);
 void func_ov000_02081520(void *, void *, u8);
 void func_ov000_02085d1c(void *);
 bool func_ov000_020864f8(void *, UnkAngleStruct, void *, void *);
-void func_ov000_02087ee8();
 unk32 func_ov000_0208832c(s16, unk32);
+bool func_ov000_02088854(unk32);
+void func_ov000_02088d10(unk32, VecFx32 *);
 void func_ov000_02089bbc(void *, unk32);
 void func_ov000_0208a7a4(void *, void *);
 void func_ov000_0208abc4(RefStruct *, void *, Vec2s *);
@@ -288,8 +284,8 @@ void func_ov000_020980e0(void *);
 void func_ov000_02098244(VecFx32 *);
 void func_ov000_020986b4(s16 *param1, Actor *param2, unk32 param3);
 void func_ov000_02099870(UnkStruct_ActorLobarrier_224 *, VecFx32 *, u16);
-void func_ov000_02099e58(UnkStruct_ov000_020b31a8 *param1, ActorUnkZLSL_AnimationTag param2, unk32 param8);
-void func_ov000_02099f64(UnkStruct_ov000_020b31a8 *param1, ActorUnkZLSL_AnimationTag param2, unk32 param3);
+void func_ov000_02099e58(UnkStruct_ov000_020b31a8 *param1, G3d_AnimTag param2, unk32 param8);
+void func_ov000_02099f64(UnkStruct_ov000_020b31a8 *param1, G3d_AnimTag param2, unk32 param3);
 bool func_ov000_020a0a90(size_t, unk32, size_t);
 void func_ov000_020a1330(u16, RefStruct, VecFx32, UnkAngleStruct, unk32, unk32);
 void func_ov000_020a14e4(unk8, VecFx32 *);
@@ -299,8 +295,9 @@ void func_ov000_020623d8(void *param1, unk32 param2);
 unk8 func_ov000_02070164(void *); //! TODO: turn to a class
 void func_ov000_0205a950(u8 bgType, bool isTopScreen, bool);
 void func_ov000_0205a944(u8 bgType, bool isTopScreen, bool);
-void *func_ov000_0208ea70(PlayerCharacter, unk32, bool); // returns pointer to .NSBTX
+void *func_ov000_0208ea70(s32 /* PlayerCharacter */, unk32, bool); // returns pointer to .NSBTX
 bool func_ov000_0205cbc4(RefStruct param1, VecFx32 *param2);
+bool func_ov000_0205cf84(RefStruct param1, s16 *param2);
 
 // overlay 2
 AdventureModeManager_160_14 *func_ov002_020b6520(void *, void *, int);
@@ -362,8 +359,6 @@ void func_ov031_020dcea4(void *, UnkStruct_027e0ce0_40_Base_78 *, UnkAngleStruct
 void func_ov031_020e0f30(RefStruct);
 unk16 func_ov031_020e3dd0(Actor *param0);
 void func_ov031_020f439c(void *, Vec3s *, unk32);
-bool func_ov031_020f7538(Actor *param1, unk32 param2);
-void func_ov031_020f7574(Actor *param1, unk32 param2);
 void func_ov031_0210acd4(Vec2bCpp);
 unk32 func_ov031_0210af50(Vec2bCpp, unk32 *);
 void func_ov031_0210b0e4(Vec2bCpp, unk32);

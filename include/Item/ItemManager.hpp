@@ -1,5 +1,6 @@
 #pragma once
 
+#include "CommonFuncs.hpp"
 #include "Item/Item.hpp"
 #include "RefStruct.hpp"
 #include "Save/AdventureFlags.hpp"
@@ -7,12 +8,15 @@
 #include "Unknown/UnkStruct_027e09a4.hpp"
 #include "Unknown/UnkSystem1.hpp"
 #include "global.h"
+#include "math.hpp"
 #include "types.h"
 
 class UnkStruct_027e0ce0_30_00;
 class Inventory;
 
 #define IS_ITEM_RESTRICTED(restrictions, itemFlag) (((restrictions) & (1 << (itemFlag))) != 0)
+#define MAX_SAND_PLATFORMS 64
+#define MAX_SPAWNED_BOMBS 3
 
 struct UnkStruct_ov000_020afc48 {
     /* 00 */ ItemId_s16 mItemId;
@@ -36,7 +40,15 @@ public:
     /* 12 */ unk16 mUnk_12;
     /* 14 */
 
-    UnkStruct_ItemManager_20_00_08();
+    UnkStruct_ItemManager_20_00_08() {
+        this->func_ov031_020e0fa8();
+    }
+
+    // overlay 31
+    void func_ov031_020e0fa8();
+    bool func_ov031_020e10ac(RefStruct param1, unk32 param2, unk32 param3);
+    unk32 func_ov031_020e1154(RefStruct param1);
+    void func_ov031_020e14a8();
 };
 
 class UnkStruct_ItemManager_20_00_20 {
@@ -45,14 +57,19 @@ public:
 
     // overlay 31
     void func_ov031_020e096c();
+    unk32 func_ov031_020e098c(VecFx32 *param1);
+    void func_ov031_020e09ec(bool param1, bool param2);
+    void func_ov031_020e0ad4(VecFx32 *param1);
+    void func_ov031_020e0b08(VecFx32 *param1);
+    void func_ov031_020e0b38(RefStruct ref, unk32 param1);
 };
 
 class UnkStruct_ItemManager_20_00 {
 public:
-    /* 00 */ unk32 mUnk_00;
-    /* 04 */ unk32 mUnk_04;
+    /* 00 */ RefStruct mUnk_00;
+    /* 04 */ RefStruct mUnk_04;
     /* 08 */ UnkStruct_ItemManager_20_00_08 mUnk_08;
-    /* 1C */ unk32 mUnk_1C;
+    /* 1C */ u32 mUnk_1C;
     /* 20 */ UnkStruct_ItemManager_20_00_20 mUnk_20;
     /* 24 */ PAD(0x24, 0x2C);
     /* 2C */ unk16 mUnk_2C;
@@ -70,23 +87,59 @@ public:
     // overlay 31
     void func_ov031_020d9bd0();
     void func_ov031_020dba40();
+    void func_ov031_020dba74(ItemFlag itemFlag);
+    bool func_ov031_020dba8c(bool param1, VecFx32 *param2);
     bool func_ov031_020dbb38(bool param1, VecFx32 *param2);
-    void func_ov031_020dbc18(unk32 param1);
+    bool func_ov031_020dbb54(const VecFx32 *pInitialPos, UnkAngleStruct initialAngle, RefStruct ref);
+    bool func_ov031_020dbc18(u16 param1);
     void func_ov031_020dbc80(bool param1, bool param2);
-    void func_ov031_020dbd24(unk32 param1, unk32 param2, unk32 param3);
-    void func_ov031_020dbd98(RefStruct ref, VecFx32 *param2, VecFx32 *param3);
+    bool func_ov031_020dbd24(unk32 param1, unk32 param2, bool param3);
+    bool func_ov031_020dbd98(RefStruct ref, VecFx32 *param2, VecFx32 *param3);
 };
 
 class UnkStruct_ItemManager_20_04_08_310 {
 public:
-    /* 00 */ unk32 mUnk_00;
-    /* 04 */ unk32 mUnk_04;
+    /* 00 */ VecFx32 *mUnk_00;
+    /* 04 */ VecFx32 *mUnk_04;
     /* 08 */ unk32 mUnk_08;
     /* 0C */ bool mUnk_0C;
     /* 0D */ PAD(0x0D, 0x10);
     /* 10 */
 
-    UnkStruct_ItemManager_20_04_08_310(); //! TODO: params
+    const uintptr_t GetCount() const {
+        return (uintptr_t) (this->mUnk_04 - this->mUnk_00);
+    }
+
+    const int GetSecondToLastIndex() const {
+        return this->GetCount() - 1;
+    }
+
+    VecFx32 *GetLast() const {
+        return &this->mUnk_00[this->GetSecondToLastIndex()];
+    }
+
+    const fx32 GetMax(const VecFx32 *param1, VecFx32 *param2) const {
+        if (func_01ffb9cc(this->GetLast(), param1) >= FX32_HALF) {
+            VEC_Subtract(param1, this->GetLast(), param2);
+            fx32 max = VEC_Mag(param2) / FX32_HALF;
+
+            if (max != 0) {
+                func_01ff9770(param2, FX32_HALF);
+                return max;
+            }
+        }
+
+        param2->x = 0;
+        param2->y = 0;
+        param2->z = 0;
+        return 0;
+    }
+
+    UnkStruct_ItemManager_20_04_08_310(void *param1, unk32 param2, bool param3);
+
+    // overlay 0
+    void func_ov000_0205b39c(const VecFx32 *param1);
+    void func_ov000_0205b3f4(void *param1, unk32 param2, unk32 param3, unk32 param4, unk32 param5, u16 param6);
 };
 
 struct UnkStruct_ItemManager_20_04_32C_00 {
@@ -135,12 +188,17 @@ public:
         }
     }
 
+    void Reset() {
+        this->mUnk_A0 = this->mUnk_00;
+        this->mUnk_A4.Init();
+    }
+
     // overlay 31
     s32 func_ov031_020d9ccc(RefStruct ref);
     bool func_ov031_020d9d10(RefStruct ref, u16 param2);
     bool func_ov031_020d9f34(RefStruct ref);
-    bool func_ov031_020d9fd0(u16 param1, VecFx32 *param2);
-    void func_ov031_020da144(unk32 param1);
+    bool func_ov031_020d9fd0(u16 param1, const VecFx32 *param2);
+    void func_ov031_020da144(void *param1);
 
     static Actor *func_ov031_020d9c64(RefStruct ref);
     static void func_ov031_020da104(RefStruct *pRef, UnkStruct_ItemManager_20_04_32C *thisx, u16 param3);
@@ -151,15 +209,21 @@ public:
     /* 000 (vtable) */
     /* 004 (base) */
     /* 00C */ unk32 mUnk_00C;
-    /* 010 */ PAD(0x10, 0x310);
+    /* 010 */ unk32 mUnk_010;
+    /* 014 */ PAD(0x14, 0x310);
     /* 310 */ UnkStruct_ItemManager_20_04_08_310 mUnk_310;
-    /* 320 */ unk32 mUnk_320;
-    /* 324 */ unk16 mUnk_324;
+    /* 320 */ void *mUnk_320;
+    /* 324 */ u16 mUnk_324;
     /* 326 */ bool mUnk_326;
     /* 327 */ bool mUnk_327;
     /* 328 */ unk32 mUnk_328;
     /* 32C */ UnkStruct_ItemManager_20_04_32C mUnk_32C;
     /* 3D4 */
+
+    //! TODO: volatile required to match `func_ov031_020dc700`
+    const volatile UnkStruct_ItemManager_20_04_08_310 *GetUnk310() const {
+        return &this->mUnk_310;
+    }
 
     UnkStruct_ItemManager_20_04_08();
     ~UnkStruct_ItemManager_20_04_08();
@@ -170,13 +234,17 @@ public:
 
     // overlay 31
     void func_ov031_020dc480();
-    bool func_ov031_020dc700(VecFx32 *param1, unk32 param2, VecFx32 *param3, RefStruct *param4);
+    void func_ov031_020dc480(const VecFx32 *param1, fx32 param2, int param3);
+    void func_ov031_020dc4b8(const VecFx32 *param1);
+    bool func_ov031_020dc700(const VecFx32 *param1, fx32 param2, VecFx32 *param3, RefStruct *param4);
+    void func_ov031_020dc8a0(void *param1, bool param2, u32 param3);
+    void func_ov031_020dc90c();
 };
 
 class UnkStruct_ItemManager_20_04 {
 public:
-    /* 000 */ unk32 mUnk_000;
-    /* 004 */ bool mUnk_004;
+    /* 000 */ RefStruct mRef;
+    /* 004 */ bool mUnk_004; // mIsBoomerangAlive?
     /* 005 */ unk8 mUnk_005; // pad?
     /* 006 */ unk8 mUnk_006; // pad?
     /* 007 */ unk8 mUnk_007; // pad?
@@ -188,20 +256,23 @@ public:
 
     // overlay 31
     void func_ov031_020db338();
+    void func_ov031_020db350(ItemFlag itemFlag);
+    bool func_ov031_020db374(VecFx32 *param1);
+    bool func_ov031_020db3e8();
+    bool func_ov031_020db400(const VecFx32 *pInitialPos, UnkAngleStruct initialAngle, RefStruct ref);
+    unk32 func_ov031_020db498(VecFx32 *param1);
     void func_ov031_020db4f0(bool param1, bool param2);
     void func_ov031_020db528(void *param1);
 };
 
 class UnkStruct_ItemManager_20_08 {
 public:
-    /* 00 */ unk16 mUnk_00;
-    /* 02 */ unk16 mUnk_02;
-    /* 04 */ unk32 mUnk_04;
-    /* 08 */ unk32 mUnk_08;
-    /* 0C */ unk32 mUnk_0C;
-    /* 10 */ unk16 mUnk_10;
-    /* 12 */ bool mUnk_12;
-    /* 13 */ bool mUnk_13;
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u16 mUnk_02;
+    /* 04 */ VecFx32 mUnk_04;
+    /* 10 */ u16 mUnk_10;
+    /* 12 */ u8 mUnk_12;
+    /* 13 */ u8 mUnk_13;
     /* 14 */
 
     UnkStruct_ItemManager_20_08() {
@@ -214,20 +285,33 @@ public:
     // overlay 31
     void func_ov031_020d9658();
     void func_ov031_020db5b4();
-    unk16 func_ov031_020db5e8();
-    void func_ov031_020db614(u16 param1, VecFx32 *param2);
+    void func_ov031_020db5d4(ItemFlag itemFlag);
+    u16 func_ov031_020db5e8();
+    void func_ov031_020db614(u16 param1, const VecFx32 *param2);
+    unk32 func_ov031_020db6a4(VecFx32 *param1);
     void func_ov031_020db704(bool param1, bool param2);
 };
+
+struct UnkStruct_ov031_02116380 {
+    /* 00 */ Vec2bCpp unk_00[MAX_SAND_PLATFORMS];
+    /* 80 */ Vec2bCpp *unk_80;
+    /* 84 */
+
+    UnkStruct_ov031_02116380() :
+        unk_80(unk_00) {}
+};
+
+extern UnkStruct_ov031_02116380 data_ov031_02116380;
 
 class UnkStruct_ItemManager_20_0C {
 public:
     /* 00 */ unk32 mUnk_00;
-    /* 04 */ unk8 mUnk_04;
-    /* 05 */ unk8 mUnk_05;
-    /* 06 */ unk8 mUnk_06;
-    /* 07 */ unk8 mUnk_07;
+    /* 04 */ u8 mUnk_04;
+    /* 05 */ u8 mUnk_05;
+    /* 06 */ u8 mUnk_06;
+    /* 07 */ u8 mUnk_07;
     /* 08 */ unk16 mUnk_08;
-    /* 0A */ unk16 mUnk_0A; // pad?
+    /* 0A */ s16 mUnk_0A;
     /* 0C */
 
     UnkStruct_ItemManager_20_0C();
@@ -237,19 +321,14 @@ public:
     void func_ov031_020db954();
     void func_ov031_020db958(bool param1, bool param2);
     void func_ov031_020dba3c(void *param1);
-};
 
-struct UnkStruct_ItemManager_20_10_00 {
-    /* 00 */ unk32 unk_00;
-    /* 04 */
-
-    UnkStruct_ItemManager_20_10_00() :
-        unk_00(0) {}
+    // overlay 107
+    void func_ov107_02184fb8();
 };
 
 class UnkStruct_ItemManager_20_10 {
 public:
-    /* 00 */ UnkStruct_ItemManager_20_10_00 mUnk_00[3];
+    /* 00 */ RefElem mUnk_00[MAX_SPAWNED_BOMBS];
 
     UnkStruct_ItemManager_20_10() {
         this->func_ov031_020db2b0();
@@ -257,6 +336,7 @@ public:
 
     // overlay 31
     void func_ov031_020db2b0();
+    s32 func_ov031_020db2dc();
 };
 
 class UnkStruct_ItemManager_20_14 {
@@ -281,11 +361,11 @@ public:
 
 class UnkStruct_ItemManager_20 {
 public:
-    /* 00 */ UnkStruct_ItemManager_20_00 *mUnk_00;
-    /* 04 */ UnkStruct_ItemManager_20_04 *mUnk_04;
-    /* 08 */ UnkStruct_ItemManager_20_08 *mUnk_08;
-    /* 0C */ UnkStruct_ItemManager_20_0C *mUnk_0C;
-    /* 10 */ UnkStruct_ItemManager_20_10 *mUnk_10;
+    /* 00 */ UnkStruct_ItemManager_20_00 *mUnk_00; // whirlwind manager?
+    /* 04 */ UnkStruct_ItemManager_20_04 *mUnk_04; // boomerang manager?
+    /* 08 */ UnkStruct_ItemManager_20_08 *mUnk_08; // bow manager?
+    /* 0C */ UnkStruct_ItemManager_20_0C *mUnk_0C; // sandrod manager?
+    /* 10 */ UnkStruct_ItemManager_20_10 *mUnk_10; // bomb manager?
     /* 14 */ UnkStruct_ItemManager_20_14 mUnk_14;
     /* 2C */
 
@@ -293,10 +373,10 @@ public:
     ~UnkStruct_ItemManager_20();
 
     // overlay 31
+    void func_ov031_020db844(ItemFlag itemFlag);
     bool func_ov031_020db874(ItemFlag itemFlag);
     void func_ov031_020db8cc();
     bool func_ov031_020db8f8(UnkStruct_027e0ce0_30_00 *param1);
-    void func_ov031_020db844(ItemFlag item);
 
     // overlay 101
     void func_ov101_02182d5c();

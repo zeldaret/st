@@ -901,8 +901,11 @@ public:
             unk16 mUnk_04h;
             unk16 mUnk_06;
         };
+
+        //! TODO: figure these out
+        PlayerType mPlayerType;
         unk32 mUnk_04;
-        void *mUnk_04p; //! TODO: figure this out
+        void *mUnk_04p;
     };
     /* 08 */
 
@@ -1341,11 +1344,14 @@ public:
 class UnkStruct_PlayerGet_74_base {
 public:
     /* 00 (vtable) */
-    /* 04 */
-
-    /* 00 */ virtual void vfunc_00(unk32 param1, unk32 param2);
+    /* 04 */ VecFx32 mUnk_04;
+    /* 10 */ unk32 mUnk_10;
+    /* 14 */
 
     UnkStruct_PlayerGet_74_base();
+
+    // data_ov000_020b1b68
+    /* 00 */ virtual void vfunc_00(unk32 param1, unk32 param2) = 0;
 };
 
 struct UnkStruct_ov000_020aa88c {

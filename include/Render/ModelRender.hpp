@@ -14,13 +14,6 @@ class UnkStruct_PlayerGet_50;
 class Actor;
 extern "C" void *func_ov000_02057750(size_t allocSize);
 
-struct ActorUnkZLSL_AnimationTag {
-    /* 00 */ unk32 index;
-    /* 04 */ char name[16];
-    /* 14 */ u32 unknown;
-    /* 18 */
-};
-
 typedef void (*UnkSystem4_UnkCallback)(Actor *, G3d_RenderState *);
 
 class ModelRenderBase {
@@ -41,9 +34,12 @@ public:
     /* 18 */ virtual void vfunc_18(VecFx32 *param1)                                   = 0;
     /* 1C */
 
+    // itcm
+    void func_01ffc5a0(unk32 param1, UnkAngleStruct param2, VecFx32 *param3);
     void func_01ffc634(VecFx32 *param1, UnkAngleStruct param2, VecFx32 *param3);
     void func_01ffc6d4(UnkAngleStruct angleStruct, VecFx32 *pos);
 
+    // overlay 0
     void func_ov000_02057cb0();
     unk32 func_ov000_02057f18(const void *param1);
     unk32 func_ov000_02057f40(const void *param1);
@@ -153,7 +149,8 @@ public:
     /* 14 */ unk32 mUnk_14;
     /* 18 */
 
-    unk32 func_01ff8fa8();
+    bool func_01ff8fa8();
+    unk32 func_02015054(unk32 param1, unk32 param2);
     unk32 func_02015080(unk32 param1);
     unk32 func_02015244();
 };
@@ -162,14 +159,15 @@ class UnkSystem5 {
 public:
     /* 00 */ G3d_Model *mpModel;
     /* 04 */ UnkStruct_PlayerGet_50 mUnk_04;
-    /* 1C */ void *mUnk_1C; // this is param1
+    /* 1C */ G3d_Animation *mUnk_1C; // this is param1
     /* 20 */
 
+    //! TODO: change type of param1
     UnkSystem5(void *param1, G3d_Model *pModel);
 
     void func_01ffc3b4();
 
-    void func_ov000_020577a4(UnkStruct_ov000_02058a84 *param1, unk32 param2, bool param3);
+    void func_ov000_020577a4(UnkStruct_ov000_02058a84 *param1, unk32 param2, BOOL param3);
     void func_ov000_020577f8(unk32 param1);
     void func_ov000_020578a4(unk32 param1, unk32 param2);
 };
@@ -180,7 +178,7 @@ public:
 
     UnkSystem5_Derived1(void *param1, G3d_Model *param2, UnkStruct_ov000_02058a84 *param3) :
         mUnk_00(param1, param2) {
-        bool value = false;
+        BOOL value = false;
 
         if (!(param3->mUnk_08 & 2)) {
             value = true;
