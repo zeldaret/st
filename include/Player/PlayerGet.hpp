@@ -4,9 +4,9 @@
 #include "types.h"
 #include "versions.h"
 
+#include "Player/LinkStateBase.hpp"
 #include "Render/ModelRender.hpp"
 #include "Unknown/Common.hpp"
-#include "Unknown/UnkStruct_ov000_0208f820.hpp"
 #include "math.hpp"
 
 enum GIModel_ {
@@ -103,11 +103,11 @@ public:
 class UnkStruct_PlayerGet_74 : public UnkStruct_PlayerGet_74_base {
 public:
     /* 00 (base) */
-    /* 14 */ UnkStruct_ov000_0208f820 *mUnk_14;
+    /* 14 */ LinkStateBase *mUnk_14;
 
     /* 00 */ virtual void vfunc_00(unk32 param1, unk32 param2) override;
 
-    UnkStruct_PlayerGet_74(UnkStruct_ov000_0208f820 *param1) {
+    UnkStruct_PlayerGet_74(LinkStateBase *param1) {
         this->mUnk_14 = param1;
     }
 };
@@ -117,10 +117,10 @@ public:
     /* 00 */ UnkStruct_PlayerGet_ec *mUnk_00;
 };
 
-class PlayerGet : public UnkStruct_ov000_0208f820 {
+class PlayerGet : public LinkStateBase {
 public:
     /* 000 (base) */
-    /* 054 */ UnkStruct_ov000_0208f820_04 mUnk_54;
+    /* 054 */ LinkStateBase_04 mUnk_54;
     /* 064 */ UnkStruct_PlayerGet_64_2 mUnk_64;
     /* 068 */ unk32 mUnk_68;
     /* 06C */ unk32 mUnk_6C; // scale

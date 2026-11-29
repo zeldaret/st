@@ -67,7 +67,7 @@ src/031_Land/UnkStruct_ov031_02112b40_031.cpp:
     .text       start:0x020da584 end:0x020dac20
     .data       start:0x02112b38 end:0x02112b54
 
-src/031_Land/UnkStruct_ov000_02090850_031.cpp:
+src/031_Land/Player/LinkStateDamage_031.cpp:
     complete
     .text       start:0x020dac20 end:0x020db0fc
     .rodata     start:0x021106ec end:0x021106fc
@@ -137,13 +137,13 @@ src/031_Land/Player/PlayerLinkActor_A0_14_031.cpp:
     .data       start:0x02112b70 end:0x02112b84
     .rodata     start:0x02110770 end:0x02110798
 
-src/031_Land/code_020dd384_031.cpp:
+src/031_Land/Player/LinkStateGrabbed_031.cpp:
     .text       start:0x020dd384 end:0x020dda80
 
 src/031_Land/Player/PlayerLinkActor_A0_031.cpp:
     .text       start:0x020dda80 end:0x020de224
 
-src/031_Land/code_020de224_031.cpp:
+src/031_Land/Player/LinkStateHit_031.cpp:
     .text       start:0x020de224 end:0x020e0284
 
 src/031_Land/code_020e0284_031.cpp:

@@ -10,7 +10,7 @@ class PlayerActorBase;
 class UnkStruct_027e0ce0_40_150;
 class PlayerLinkActor_A0_38;
 class ItemManager;
-class UnkStruct_ov000_0208f820;
+class LinkStateBase;
 union UnkStruct_027e0478;
 
 class PlayerLinkActor_A0_04 {
@@ -219,7 +219,7 @@ public:
     /* 79 */ PAD(0x79, 0x7D);
     /* 7D */ bool mUnk_7D;
     /* 7E */ bool mUnk_7E;
-    /* 80 */ UnkStruct_ov000_0208f820 *mUnk_80; // see `UnkStruct_ov000_020b2cec`
+    /* 80 */ LinkStateBase *mUnk_80; // see `UnkStruct_ov000_020b2cec`
     /* 84 */ PlayerLinkActor_A0_84 mUnk_84;
     /* 94 */
 

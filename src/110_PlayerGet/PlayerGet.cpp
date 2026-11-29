@@ -419,7 +419,7 @@ void UnkStruct_PlayerGet_74::vfunc_00(unk32 param1, unk32 param2) {
 }
 
 PlayerGet::PlayerGet(PlayerLinkActor_A0_84 *param1) :
-    UnkStruct_ov000_0208f820(param1),
+    LinkStateBase(param1),
     mUnk_54(0, 0, -1, ItemId_None),
     mUnk_64(mUnk_44, -1),
     mUnk_6C(0x1000),

@@ -15,7 +15,7 @@
 #define COS2(table, n) ((table)[2 * ((n) >> 4) + 1])
 
 PlayerSceneChange::PlayerSceneChange(PlayerLinkActor_A0_84 *param1) :
-    UnkStruct_ov000_0208f820(param1),
+    LinkStateBase(param1),
     mUnk_54(false) {
     this->mEntryTransitionType = this->mUnk_2C->mEntryTransitionType;
     this->mUnk_6C              = -1;
@@ -748,5 +748,5 @@ bool PlayerSceneChange::vfunc_1C(VecFx32 *param1) {
         }
     }
 
-    return this->UnkStruct_ov000_0208f820::vfunc_1C(param1);
+    return this->LinkStateBase::vfunc_1C(param1);
 }

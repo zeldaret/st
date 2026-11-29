@@ -158,7 +158,7 @@ const UnkStruct_ov000_020ad02c data_ov000_020ad02c[LinkState_Max] =
             },
         [LinkState_14] =
             {
-                .stateType = LinkStateType_5,
+                .stateType = LinkStateType_Damage,
                 .unk_04    = 0x10,
                 .unk_06    = 0xFF,
                 .unk_07    = 0x00,
@@ -169,7 +169,7 @@ const UnkStruct_ov000_020ad02c data_ov000_020ad02c[LinkState_Max] =
             },
         [LinkState_15] =
             {
-                .stateType = LinkStateType_5,
+                .stateType = LinkStateType_Damage,
                 .unk_04    = 0x11,
                 .unk_06    = 0xFF,
                 .unk_07    = 0x00,
@@ -180,7 +180,7 @@ const UnkStruct_ov000_020ad02c data_ov000_020ad02c[LinkState_Max] =
             },
         [LinkState_16] =
             {
-                .stateType = LinkStateType_5,
+                .stateType = LinkStateType_Damage,
                 .unk_04    = 0x12,
                 .unk_06    = 0xFF,
                 .unk_07    = 0x00,
@@ -191,7 +191,7 @@ const UnkStruct_ov000_020ad02c data_ov000_020ad02c[LinkState_Max] =
             },
         [LinkState_17] =
             {
-                .stateType = LinkStateType_5,
+                .stateType = LinkStateType_Damage,
                 .unk_04    = 0x13,
                 .unk_06    = 0xFF,
                 .unk_07    = 0x00,
@@ -202,7 +202,7 @@ const UnkStruct_ov000_020ad02c data_ov000_020ad02c[LinkState_Max] =
             },
         [LinkState_18] =
             {
-                .stateType = LinkStateType_5,
+                .stateType = LinkStateType_Damage,
                 .unk_04    = 0x14,
                 .unk_06    = 0xFF,
                 .unk_07    = 0x00,
@@ -213,7 +213,7 @@ const UnkStruct_ov000_020ad02c data_ov000_020ad02c[LinkState_Max] =
             },
         [LinkState_19] =
             {
-                .stateType = LinkStateType_5,
+                .stateType = LinkStateType_Damage,
                 .unk_04    = 0x15,
                 .unk_06    = 0xFF,
                 .unk_07    = 0x00,
@@ -224,7 +224,7 @@ const UnkStruct_ov000_020ad02c data_ov000_020ad02c[LinkState_Max] =
             },
         [LinkState_20] =
             {
-                .stateType = LinkStateType_5,
+                .stateType = LinkStateType_Damage,
                 .unk_04    = 0x18,
                 .unk_06    = 0xFF,
                 .unk_07    = 0x00,
@@ -235,7 +235,7 @@ const UnkStruct_ov000_020ad02c data_ov000_020ad02c[LinkState_Max] =
             },
         [LinkState_21] =
             {
-                .stateType = LinkStateType_5,
+                .stateType = LinkStateType_Damage,
                 .unk_04    = 0x19,
                 .unk_06    = 0xFF,
                 .unk_07    = 0x00,
@@ -246,7 +246,7 @@ const UnkStruct_ov000_020ad02c data_ov000_020ad02c[LinkState_Max] =
             },
         [LinkState_22] =
             {
-                .stateType = LinkStateType_5,
+                .stateType = LinkStateType_Damage,
                 .unk_04    = 0xFFFE,
                 .unk_06    = 0xFF,
                 .unk_07    = 0x00,
@@ -257,7 +257,7 @@ const UnkStruct_ov000_020ad02c data_ov000_020ad02c[LinkState_Max] =
             },
         [LinkState_23] =
             {
-                .stateType = LinkStateType_5,
+                .stateType = LinkStateType_Damage,
                 .unk_04    = 0x14,
                 .unk_06    = 0xFF,
                 .unk_07    = 0x00,
@@ -268,7 +268,7 @@ const UnkStruct_ov000_020ad02c data_ov000_020ad02c[LinkState_Max] =
             },
         [LinkState_24] =
             {
-                .stateType = LinkStateType_5,
+                .stateType = LinkStateType_Damage,
                 .unk_04    = 0x15,
                 .unk_06    = 0xFF,
                 .unk_07    = 0x00,
@@ -279,7 +279,7 @@ const UnkStruct_ov000_020ad02c data_ov000_020ad02c[LinkState_Max] =
             },
         [LinkState_25] =
             {
-                .stateType = LinkStateType_5,
+                .stateType = LinkStateType_Damage,
                 .unk_04    = 0x10,
                 .unk_06    = 0xFF,
                 .unk_07    = 0x00,
@@ -290,7 +290,7 @@ const UnkStruct_ov000_020ad02c data_ov000_020ad02c[LinkState_Max] =
             },
         [LinkState_26] =
             {
-                .stateType = LinkStateType_5,
+                .stateType = LinkStateType_Damage,
                 .unk_04    = 0x65,
                 .unk_06    = 0xFF,
                 .unk_07    = 0x00,
@@ -301,7 +301,7 @@ const UnkStruct_ov000_020ad02c data_ov000_020ad02c[LinkState_Max] =
             },
         [LinkState_27] =
             {
-                .stateType = LinkStateType_5,
+                .stateType = LinkStateType_Damage,
                 .unk_04    = 0xFFFE,
                 .unk_06    = 0xFF,
                 .unk_07    = 0x00,
@@ -312,7 +312,7 @@ const UnkStruct_ov000_020ad02c data_ov000_020ad02c[LinkState_Max] =
             },
         [LinkState_28] =
             {
-                .stateType = LinkStateType_5,
+                .stateType = LinkStateType_Damage,
                 .unk_04    = 0x1E,
                 .unk_06    = 0xFF,
                 .unk_07    = 0x00,
@@ -323,7 +323,7 @@ const UnkStruct_ov000_020ad02c data_ov000_020ad02c[LinkState_Max] =
             },
         [LinkState_29] =
             {
-                .stateType = LinkStateType_5,
+                .stateType = LinkStateType_Damage,
                 .unk_04    = 0x34,
                 .unk_06    = 0xFF,
                 .unk_07    = 0x00,
@@ -334,7 +334,7 @@ const UnkStruct_ov000_020ad02c data_ov000_020ad02c[LinkState_Max] =
             },
         [LinkState_30] =
             {
-                .stateType = LinkStateType_5,
+                .stateType = LinkStateType_Damage,
                 .unk_04    = 0x31,
                 .unk_06    = 0xFF,
                 .unk_07    = 0x00,
@@ -345,7 +345,7 @@ const UnkStruct_ov000_020ad02c data_ov000_020ad02c[LinkState_Max] =
             },
         [LinkState_31] =
             {
-                .stateType = LinkStateType_6,
+                .stateType = LinkStateType_Hit,
                 .unk_04    = 0x03,
                 .unk_06    = 0xFF,
                 .unk_07    = 0x00,
@@ -356,7 +356,7 @@ const UnkStruct_ov000_020ad02c data_ov000_020ad02c[LinkState_Max] =
             },
         [LinkState_32] =
             {
-                .stateType = LinkStateType_6,
+                .stateType = LinkStateType_Hit,
                 .unk_04    = 0x04,
                 .unk_06    = 0xFF,
                 .unk_07    = 0x00,
@@ -367,7 +367,7 @@ const UnkStruct_ov000_020ad02c data_ov000_020ad02c[LinkState_Max] =
             },
         [LinkState_33] =
             {
-                .stateType = LinkStateType_6,
+                .stateType = LinkStateType_Hit,
                 .unk_04    = 0x05,
                 .unk_06    = 0xFF,
                 .unk_07    = 0x00,
@@ -378,7 +378,7 @@ const UnkStruct_ov000_020ad02c data_ov000_020ad02c[LinkState_Max] =
             },
         [LinkState_34] =
             {
-                .stateType = LinkStateType_6,
+                .stateType = LinkStateType_Hit,
                 .unk_04    = 0x06,
                 .unk_06    = 0xFF,
                 .unk_07    = 0x00,
@@ -389,7 +389,7 @@ const UnkStruct_ov000_020ad02c data_ov000_020ad02c[LinkState_Max] =
             },
         [LinkState_35] =
             {
-                .stateType = LinkStateType_6,
+                .stateType = LinkStateType_Hit,
                 .unk_04    = 0x07,
                 .unk_06    = 0xFF,
                 .unk_07    = 0x00,
@@ -400,7 +400,7 @@ const UnkStruct_ov000_020ad02c data_ov000_020ad02c[LinkState_Max] =
             },
         [LinkState_36] =
             {
-                .stateType = LinkStateType_6,
+                .stateType = LinkStateType_Hit,
                 .unk_04    = 0x0A,
                 .unk_06    = 0x00,
                 .unk_07    = 0x02,
@@ -411,7 +411,7 @@ const UnkStruct_ov000_020ad02c data_ov000_020ad02c[LinkState_Max] =
             },
         [LinkState_37] =
             {
-                .stateType = LinkStateType_6,
+                .stateType = LinkStateType_Hit,
                 .unk_04    = 0x0B,
                 .unk_06    = 0x00,
                 .unk_07    = 0x02,
@@ -422,7 +422,7 @@ const UnkStruct_ov000_020ad02c data_ov000_020ad02c[LinkState_Max] =
             },
         [LinkState_38] =
             {
-                .stateType = LinkStateType_6,
+                .stateType = LinkStateType_Hit,
                 .unk_04    = 0x0A,
                 .unk_06    = 0x00,
                 .unk_07    = 0x00,
@@ -433,7 +433,7 @@ const UnkStruct_ov000_020ad02c data_ov000_020ad02c[LinkState_Max] =
             },
         [LinkState_39] =
             {
-                .stateType = LinkStateType_6,
+                .stateType = LinkStateType_Hit,
                 .unk_04    = 0x0B,
                 .unk_06    = 0x00,
                 .unk_07    = 0x00,
@@ -444,7 +444,7 @@ const UnkStruct_ov000_020ad02c data_ov000_020ad02c[LinkState_Max] =
             },
         [LinkState_40] =
             {
-                .stateType = LinkStateType_6,
+                .stateType = LinkStateType_Hit,
                 .unk_04    = 0x0C,
                 .unk_06    = 0xFF,
                 .unk_07    = 0x00,
@@ -455,7 +455,7 @@ const UnkStruct_ov000_020ad02c data_ov000_020ad02c[LinkState_Max] =
             },
         [LinkState_41] =
             {
-                .stateType = LinkStateType_6,
+                .stateType = LinkStateType_Hit,
                 .unk_04    = 0x0D,
                 .unk_06    = 0xFF,
                 .unk_07    = 0x00,
@@ -521,7 +521,7 @@ const UnkStruct_ov000_020ad02c data_ov000_020ad02c[LinkState_Max] =
             },
         [LinkState_47] =
             {
-                .stateType = LinkStateType_8,
+                .stateType = LinkStateType_Grabbed,
                 .unk_04    = 0x62,
                 .unk_06    = 0xFF,
                 .unk_07    = 0x00,
@@ -532,7 +532,7 @@ const UnkStruct_ov000_020ad02c data_ov000_020ad02c[LinkState_Max] =
             },
         [LinkState_48] =
             {
-                .stateType = LinkStateType_8,
+                .stateType = LinkStateType_Grabbed,
                 .unk_04    = 0x00,
                 .unk_06    = 0xFF,
                 .unk_07    = 0x00,
@@ -543,7 +543,7 @@ const UnkStruct_ov000_020ad02c data_ov000_020ad02c[LinkState_Max] =
             },
         [LinkState_49] =
             {
-                .stateType = LinkStateType_8,
+                .stateType = LinkStateType_Grabbed,
                 .unk_04    = 0x63,
                 .unk_06    = 0xFF,
                 .unk_07    = 0x00,
@@ -554,7 +554,7 @@ const UnkStruct_ov000_020ad02c data_ov000_020ad02c[LinkState_Max] =
             },
         [LinkState_50] =
             {
-                .stateType = LinkStateType_8,
+                .stateType = LinkStateType_Grabbed,
                 .unk_04    = 0x63,
                 .unk_06    = 0xFF,
                 .unk_07    = 0x00,
@@ -565,7 +565,7 @@ const UnkStruct_ov000_020ad02c data_ov000_020ad02c[LinkState_Max] =
             },
         [LinkState_51] =
             {
-                .stateType = LinkStateType_8,
+                .stateType = LinkStateType_Grabbed,
                 .unk_04    = 0x64,
                 .unk_06    = 0xFF,
                 .unk_07    = 0x00,

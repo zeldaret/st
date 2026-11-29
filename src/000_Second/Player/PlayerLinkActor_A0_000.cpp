@@ -1,8 +1,8 @@
+#include "Player/LinkStateDamage.hpp"
 #include "Player/PlayerGet.hpp"
 #include "Player/PlayerLink.hpp"
 #include "Player/PlayerSceneChange.hpp"
 #include "Unknown/UnkStruct_027e0ce0.hpp"
-#include "Unknown/UnkStruct_ov000_02090850.hpp"
 #include "Unknown/UnkStruct_ov000_020b2cec.hpp"
 
 extern PTMF<PlayerLinkActor_A0>::PTMFCallback data_ov000_020b2e60;
@@ -154,7 +154,7 @@ void PlayerLinkActor_A0::func_ov000_02094344() {}
 
 // LinkStateType_5
 void PlayerLinkActor_A0::func_ov000_02094364() {
-    new(this->mUnk_80) UnkStruct_ov000_02090850(&this->mUnk_84);
+    new(this->mUnk_80) LinkStateDamage(&this->mUnk_84);
 }
 
 // LinkStateType_ActorCarry

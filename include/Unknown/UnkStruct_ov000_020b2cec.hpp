@@ -12,10 +12,10 @@ typedef enum LinkStateType_ {
     /* 02 */ LinkStateType_Roll          = 0x02, // related to rolls? (020b2fbc)
     /* 03 */ LinkStateType_3             = 0x03, // related to battle mode (02107fc4)
     /* 04 */ LinkStateType_ActorCarry    = 0x04, // related to the player grabbing/throwing an actor? (020b2ccc)
-    /* 05 */ LinkStateType_5             = 0x05, // related to the player receiving/shielding damages (020b2ca4)
-    /* 06 */ LinkStateType_6             = 0x06, // related to the player dealing damages? (02112bb4)
+    /* 05 */ LinkStateType_Damage        = 0x05, // related to the player receiving/shielding damages (020b2ca4)
+    /* 06 */ LinkStateType_Hit           = 0x06, // related to the player dealing damages? (02112bb4)
     /* 07 */ LinkStateType_7             = 0x07, // related to the Snapper grabbing Link with its whip (02158e58)
-    /* 08 */ LinkStateType_8             = 0x08, // related to the player being grabbed, excluding the Snapper (02112b8c)
+    /* 08 */ LinkStateType_Grabbed       = 0x08, // related to the player being grabbed, excluding the Snapper (02112b8c)
     /* 09 */ LinkStateType_9             = 0x09, // PlayerPhantom (02180e14), jumping off of Zelda?
     /* 10 */ LinkStateType_10            = 0x0A, // related to calling zelda (02178824)
     /* 11 */ LinkStateType_PlayerGet     = 0x0B, // PlayerGet (02186204)
