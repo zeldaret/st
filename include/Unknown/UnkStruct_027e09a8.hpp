@@ -17,6 +17,7 @@ public:
     void func_ov000_02071c90(unk32 param1, VecFx32 *pPos, unk32 param3);
     void func_ov000_02071d34(RefStruct *pRef, unk32 param2, VecFx32 *pPos, unk32 param4);
     void func_ov000_02071eac(VecFx32 *pPos);
+    VecFx32 *func_ov000_02071f38(VecFx32 *pPos, unk32 param2); // TODO : find if param2 not a fx32
 
     static UnkStruct_027e09a8 *Create();
 

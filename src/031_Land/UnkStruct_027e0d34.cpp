@@ -28,7 +28,7 @@ void UnkStruct_027e0d34::func_ov031_020d96e4(const VecFx32 *param1, VecFx32 *par
     this->mpPlayer->func_ov000_0208d8f0(param1, param2);
 }
 
-void UnkStruct_027e0d34::func_ov031_020d96f4() {
+void UnkStruct_027e0d34::func_ov031_020d96f4(MtxFx43 *param1) {
     this->mpPlayer->func_ov000_0208d928();
 }
 

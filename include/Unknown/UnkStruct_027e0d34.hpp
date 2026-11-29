@@ -26,7 +26,7 @@ public:
     // overlay 31
     bool func_ov031_020d96e0();
     void func_ov031_020d96e4(const VecFx32 *param1, VecFx32 *param2);
-    void func_ov031_020d96f4();
+    void func_ov031_020d96f4(MtxFx43 *param1);
     void func_ov031_020d9704();
     bool func_ov031_020d9714();
     bool func_ov031_020d9730();
