@@ -257,6 +257,7 @@ config.libs = [
             Object("000_Second/data_020aa88c.cpp"),
             Object("000_Second/Player/PlayerLinkActor_A0_000.cpp"),
             Object("000_Second/Player/data_ov000_020b2e60.cpp"),
+            Object("000_Second/Player/data_ov000_020ad02c.cpp"),
         ]
     ),
     GameLib(

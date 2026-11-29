@@ -258,37 +258,37 @@ public:
     void func_ov000_02093fe8();
 
     // data_ov000_020b2cec
-    void func_ov000_02094014(void);
-    void func_ov000_02094034(void);
-    void func_ov000_02094054(void);
-    void func_ov000_02094084(void);
-    void func_ov000_020940a4(void);
-    void func_ov000_020940c4(void);
-    void func_ov000_020940e4(void);
-    void func_ov000_02094104(void);
-    void func_ov000_02094124(void);
-    void func_ov000_02094154(void);
-    void func_ov000_02094174(void);
-    void func_ov000_02094194(void);
-    void func_ov000_020941b4(void);
-    void func_ov000_020941d4(void);
-    void func_ov000_020941f4(void);
-    void func_ov000_02094214(void);
-    void func_ov000_02094234(void);
-    void func_ov000_02094254(void);
-    void func_ov000_02094274(void);
-    void func_ov000_02094294(void);
-    void func_ov000_020942b4(void);
-    void func_ov000_020942e4(void);
-    void func_ov000_02094304(void);
-    void func_ov000_02094324(void);
-    void func_ov000_02094344(void);
-    void func_ov000_02094364(void);
-    void func_ov000_02094384(void);
-    void func_ov000_020943a4(void);
-    void func_ov000_020943c4(void);
-    void func_ov000_020943e4(void);
-    void func_ov000_02094404(void);
+    void func_ov000_02094014(void); // LinkStateType_30
+    void func_ov000_02094034(void); // LinkStateType_ItemPanFlute
+    void func_ov000_02094054(void); // LinkStateType_ItemBomb
+    void func_ov000_02094084(void); // LinkStateType_ItemSandrod
+    void func_ov000_020940a4(void); // LinkStateType_ItemBow
+    void func_ov000_020940c4(void); // LinkStateType_ItemWhip
+    void func_ov000_020940e4(void); // LinkStateType_ItemBoomerang
+    void func_ov000_02094104(void); // LinkStateType_ItemTornado
+    void func_ov000_02094124(void); // LinkStateType_22
+    void func_ov000_02094154(void); // LinkStateType_21
+    void func_ov000_02094174(void); // LinkStateType_20
+    void func_ov000_02094194(void); // LinkStateType_19
+    void func_ov000_020941b4(void); // LinkStateType_Stamp
+    void func_ov000_020941d4(void); // LinkStateType_MapDraw
+    void func_ov000_020941f4(void); // LinkStateType_16
+    void func_ov000_02094214(void); // LinkStateType_15
+    void func_ov000_02094234(void); // LinkStateType_14
+    void func_ov000_02094254(void); // LinkStateType_13
+    void func_ov000_02094274(void); // LinkStateType_12
+    void func_ov000_02094294(void); // LinkStateType_PlayerGet
+    void func_ov000_020942b4(void); // LinkStateType_10
+    void func_ov000_020942e4(void); // LinkStateType_9
+    void func_ov000_02094304(void); // LinkStateType_8
+    void func_ov000_02094324(void); // LinkStateType_7
+    void func_ov000_02094344(void); // LinkStateType_6
+    void func_ov000_02094364(void); // LinkStateType_5
+    void func_ov000_02094384(void); // LinkStateType_ActorCarry
+    void func_ov000_020943a4(void); // LinkStateType_3
+    void func_ov000_020943c4(void); // LinkStateType_Roll
+    void func_ov000_020943e4(void); // LinkStateType_Stun
+    void func_ov000_02094404(void); // LinkStateType_Default
 
     // overlay 1
     void func_ov001_020bd2e0();
