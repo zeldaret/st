@@ -126,7 +126,7 @@ class UnkStruct_ov031_Items_01_Derived1 : public UnkStruct_ov031_Items_01 {
 public:
     /* 00 (base) */
     /* 2C */ PlayerType mPlayerType;
-    /* 30 */ unk16 mUnk_30;
+    /* 30 */ UnkAngleStruct mUnk_30;
     /* 34 */
 
     UnkStruct_ov031_Items_01_Derived1(PlayerType playerType);

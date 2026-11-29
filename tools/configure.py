@@ -257,6 +257,7 @@ config.libs = [
             Object("000_Second/data_020aa88c.cpp"),
             Object("000_Second/Player/PlayerLinkActor_A0_000.cpp"),
             Object("000_Second/Player/data_ov000_020b2e60.cpp"),
+            Object("000_Second/Player/data_ov000_020ad02c.cpp"),
         ]
     ),
     GameLib(
@@ -583,7 +584,7 @@ config.libs = [
             Object("031_Land/UnkStruct_ItemManager_20_04_32C_031.cpp"),
             Object("031_Land/code_020d9c64_031.cpp"),
             Object("031_Land/UnkStruct_ov031_02112b40_031.cpp"),
-            Object("031_Land/UnkStruct_ov000_02090850_031.cpp"),
+            Object("031_Land/Player/LinkStateDamage_031.cpp"),
             Object("031_Land/code_020db0fc_031.cpp"),
             Object("031_Land/UnkStruct_ItemManager_20_10_031.cpp"),
             Object("031_Land/UnkStruct_ItemManager_20_04_031.cpp"),
@@ -598,9 +599,9 @@ config.libs = [
             Object("031_Land/Player/PlayerActors_031.cpp"),
             Object("031_Land/UnkStruct_027e0ce0_40_Base_78_031.cpp"),
             Object("031_Land/Player/PlayerLinkActor_A0_14_031.cpp"),
-            Object("031_Land/code_020dd384_031.cpp"),
+            Object("031_Land/Player/LinkStateGrabbed_031.cpp"),
             Object("031_Land/Player/PlayerLinkActor_A0_031.cpp"),
-            Object("031_Land/code_020de224_031.cpp"),
+            Object("031_Land/Player/LinkStateHit_031.cpp"),
             Object("031_Land/code_020e0284_031.cpp"),
             Object("031_Land/Player/PlayerLinkActor_A0_10_031.cpp"),
             Object("031_Land/UnkStruct_ItemManager_20_00_20_031.cpp"),

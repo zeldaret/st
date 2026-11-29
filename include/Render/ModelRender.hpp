@@ -301,7 +301,7 @@ public:
     PlayerLinkActor_A0_14_04(G3d_Model *pModel);
 
     // data_ov000_020b1b2c
-    /* 00 */ virtual ~PlayerLinkActor_A0_14_04() override; //! TODO: implicit?
+    /* 00 */ WEAK virtual ~PlayerLinkActor_A0_14_04() override {}
     /* 08 */ virtual void vfunc_08(G3d_Model *pModel) override;
     /* 0C */ virtual void vfunc_0C() override;
     /* 10 */ virtual void vfunc_10(VecFx32 *param1, MtxFx33 *param2, VecFx32 *param3) override;

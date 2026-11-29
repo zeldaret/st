@@ -3,6 +3,7 @@
 #include "Actor/Actor.hpp"
 #include "Actor/ActorProfile.hpp"
 #include "ActorUnkTLKT.hpp"
+#include "Unknown/UnkSystem1.hpp"
 #include "global.h"
 
 enum ActorUnkCLLTState_ {

@@ -7,7 +7,9 @@
 class UnkStruct_027e0208 {
 public:
     /* 000 */ unk32 mUnk_000;
-    /* 004 */ PAD(0x04, 0x94);
+    /* 004 */ PAD(0x04, 0x4C);
+    /* 04C */ unk32 mUnk_04C;
+    /* 050 */ PAD(0x50, 0x94);
     /* 094 */ unk32 mUnk_094;
     /* 098 */ PAD(0x98, 0xE0);
     /* 0E0 */ unk32 mUnk_0E0;

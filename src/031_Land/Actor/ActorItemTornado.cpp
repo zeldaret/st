@@ -78,7 +78,7 @@ ActorItemTornado::ActorItemTornado() :
     mUnk_F4(data_027e0ce0->mUnk_1C->func_ov000_0208ee94(0x00, 0x01, data_ov031_02110a88, 0x00), this->mUnk_94.mpModel),
     mUnk_134(data_027e0ce0->mUnk_1C->func_ov000_0208ee94(0x00, 0x01, data_ov031_02110a88, 0x02), this->mUnk_94.mpModel),
     mUnk_174(this),
-    mUnk_17C((UnkStruct_ov000_0208f820 *) this), //! TODO: conflicting type
+    mUnk_17C((LinkStateBase *) this), //! TODO: conflicting type
     mUnk_1C0(0, 0, 0),
     mUnk_1CC(0x00),
     mUnk_1CE(false),
