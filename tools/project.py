@@ -385,7 +385,10 @@ class ProjectConfig:
                 out[obj.name] = obj.resolve(self, lib)
         return out
 
-    def check_can_run_dsd(self) -> bool:
+    def check_can_run_dsd(self, args) -> bool:
+        if not self.dsd_path.exists():
+            return False
+
         try:
             output = subprocess.run([str(self.dsd_path), "--version"], capture_output=True, text=True, check=True)
             version = output.stdout.strip().split(" ")[-1]
@@ -393,11 +396,13 @@ class ProjectConfig:
                 version = "v" + version
 
             # If it's not the correct version, Ninja will download it and then rerun this script
-            return version == self.dsd_version
-        except subprocess.CalledProcessError:
+            return version == self.dsd_version or args.dsd is not None
+        except subprocess.CalledProcessError as e:
+            print("Error while calling the process, assuming dsd can't be ran.")
+            print(e.with_traceback(None))
             return False
-        except FileNotFoundError:
-            return False
+        except Exception:
+            raise
 
 
 def add_download_tool_builds(cfg: ProjectConfig, n: ninja_syntax.Writer, args: Any):
@@ -490,6 +495,7 @@ def add_configure_build(cfg: ProjectConfig, n: ninja_syntax.Writer):
             *dsd_cfg,
         ]
     )
+    n.newline()
 
 
 def add_extract_build(cfg: ProjectConfig, version: str, n: ninja_syntax.Writer, args: Any):
@@ -513,7 +519,7 @@ def add_delink_and_lcf_builds(cfg: ProjectConfig, version: str, n: ninja_syntax.
         n.comment("Delink ELF binaries when any delinks.txt file is modified")
         n.build(
             inputs=cfg.dsd_configs(version) + [rom_config],
-            implicit=str(cfg.dsd_path),
+            implicit=[str(cfg.dsd_path), str(cfg.baserom_config(version))],
             rule="delink",
             outputs=delink_files,
             variables={
@@ -533,7 +539,7 @@ def add_delink_and_lcf_builds(cfg: ProjectConfig, version: str, n: ninja_syntax.
     objects_file = cfg.arm9_objects_file(version)
     n.build(
         inputs=cfg.delinks_files[version] + [str(rom_config)],
-        implicit=str(cfg.dsd_path),
+        implicit=[str(cfg.dsd_path), str(cfg.baserom_config(version))],
         rule="lcf",
         outputs=[lcf_file, objects_file],
         variables={
@@ -1127,9 +1133,9 @@ def process_project(cfg: ProjectConfig, args: Any):
 
     create_objdiff_fixup_config(cfg, objects)
 
-    rust_log = "RUST_LOG=ds_rom::rom::rom=warn"
-    if cfg.platform is not None and cfg.platform.system == "windows":
-        rust_log = f"set {rust_log} &&"
+    rust_log = ""
+    if cfg.platform is not None and cfg.platform.system != "windows":
+        rust_log = "RUST_LOG=ds_rom::rom::rom=warn"
 
     with cfg.build_ninja_path.open("w") as file:
         n = ninja_syntax.Writer(file)
@@ -1265,10 +1271,14 @@ def process_project(cfg: ProjectConfig, args: Any):
         )
         n.newline()
 
+        auto_delink_args = ""
+        if not args.no_auto_delink:
+            auto_delink_args = f" && {cfg.python_path} {cfg.delinkpy_path} {cfg.dsd_path}"
+
         configure_cmdline = subprocess.list2cmdline(sys.argv[1:])
         n.rule(
             name="configure",
-            command=f"{cfg.python_path} tools/configure.py {configure_cmdline} && {cfg.python_path} {cfg.delinkpy_path} {cfg.dsd_path}",
+            command=f"{cfg.python_path} tools/configure.py {configure_cmdline}{auto_delink_args}",
             generator=True
         )
         n.newline()
@@ -1294,7 +1304,7 @@ def process_project(cfg: ProjectConfig, args: Any):
         add_download_tool_builds(cfg, n, args)
         add_configure_build(cfg, n)
 
-        if cfg.check_can_run_dsd():
+        if cfg.check_can_run_dsd(args):
             defaults = []
             cmds_map: dict[str, list] = {
                 "delink": list(),

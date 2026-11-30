@@ -18,6 +18,7 @@ parser.add_argument("--no-extract", action="store_true", help="Skip extract step
 parser.add_argument("--dsd", type=Path, required=False, help="Path to pre-installed dsd CLI")
 parser.add_argument("--version", "-v", help='Game version', required=False)
 parser.add_argument("--noclangd", "-c", help='Do not create clangd config', required=False, action="store_true")
+parser.add_argument("--no-auto-delink", "-a", help='Do not automatically delink', required=False, action="store_true")
 args = parser.parse_args()
 
 config = ProjectConfig("st", args.compiler, "dsi/1.2p1", args.wine, args.dsd, Path(__file__).resolve())
@@ -1713,7 +1714,7 @@ def main():
         config.relocs_files[version] = config.get_config_files(version, "relocs.txt")
         config.symbols_files[version] = config.get_config_files(version, "symbols.txt")
 
-        if config.check_can_run_dsd():
+        if config.check_can_run_dsd(args):
             out = subprocess.run([
                 str(config.dsd_path),
                 "--force-color",
