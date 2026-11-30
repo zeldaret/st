@@ -126,7 +126,6 @@ public:
     ~UnkStruct_PlayerGet_64();
 
     void func_ov000_0208a100();
-    void func_ov000_0208a100(int);
 };
 
 class ModelRender_Derived3 : public ModelRender {
@@ -409,13 +408,13 @@ public:
     ~PlayerActorBase_70();
 
     // overlay 0
+    void func_ov000_02082adc(unk32 param1, unk32 param2, unk32 param3, unk32 param4);
     void func_ov000_02082c58(unk32 param1, UnkAngleStruct param2, unk32 param3, unk32 param4);
     void func_ov000_02082e54();
     void func_ov000_02082e78(unk32 param1, unk32 param2, unk32 param3, unk32 param4);
     void func_ov000_020830d4(UnkAngleStruct param1, u32 param2, u8 param3, PlayerLinkActor_A0_28 *param4);
     void func_ov000_020830a4(unk32 param1, PlayerCharacter character, unk32 param3, unk32 param4);
     void func_ov000_020830a4(unk32 param1, PlayerCharacter character, unk32 param3, unk32 param4, unk32);
-    void func_ov000_02082adc(unk32 param1, unk32 param2, unk32 param3, unk32 param4);
 
     // overlay 1
     void func_ov001_020bbe18(unk32 param1, UnkAngleStruct param2, u32 param3, u8 param4);
@@ -564,10 +563,6 @@ public:
     /* 8C */ unk32 mUnk_8C;
     /* 90 */ PlayerLinkActor_9C *mUnk_90;
     /* 94 */
-
-    UnkStruct_PlayerGet_64 *GetUnk38() const {
-        return (UnkStruct_PlayerGet_64 *) &this->mUnk_38.mUnk_00;
-    }
 
     PlayerActorBase(PlayerCharacter character, unk32 param2, ItemManager *pItemMgr, UnkStruct_027e0ce0_40 *param4);
     ~PlayerActorBase();

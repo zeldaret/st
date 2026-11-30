@@ -187,10 +187,10 @@ public:
 
 class PlayerLinkActor_A0 {
 public:
-    /* 00 */ unk32 mUnk_00;
+    /* 00 */ ItemManager *mpItemMgr;
     /* 04 */ UnkStruct_027e0ce0_40 *mUnk_04;
-    /* 08 */ unk32 mUnk_08;
-    /* 0C */ unk32 mUnk_0C;
+    /* 08 */ PlayerLinkActor *mpLink;
+    /* 0C */ PlayerLinkActor_9C *mUnk_0C;
     /* 10 */ PlayerLinkActor_A0_10 *mUnk_10;
     /* 14 */ PlayerLinkActor_A0_14 *mUnk_14;
     /* 18 */ PlayerLinkActor_A0_18 *mUnk_18;
