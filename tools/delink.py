@@ -21,7 +21,9 @@ DEBUG = False
 
 
 def version_exists(version: str) -> bool:
-    return glob.glob(str(Path("extract") / f"baserom_st_{version}.nds")) != []
+    # check if config.yaml is here to ensure this won't block the extraction
+    # previously we were looking for the baserom but that is already handled by configure.py
+    return glob.glob(str(Path("extract") / version / "config.yaml")) != []
 
 
 def main():
@@ -71,6 +73,10 @@ def main():
         saved_timestamp_map: dict[str, dict[str, float]] = json.loads(TIMESTAMP_FILE.read_text())
 
         for version, saved_map in saved_timestamp_map.items():
+            if version not in versions:
+                # ignore unavailable versions
+                continue
+
             do_delink = False
 
             for saved_path_str, saved_timestamp in saved_map.items():
