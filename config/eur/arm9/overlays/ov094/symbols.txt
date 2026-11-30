@@ -149,9 +149,9 @@ _ZN24UnkStruct_ov094_02177670D1Ev kind:function(arm,size=0x14) addr:0x0216a4a0
 _ZN12ActorUnkSTTGD1Ev kind:function(arm,size=0x20) addr:0x0216a4b4
 _ZN12ActorUnkSTTGD0Ev kind:function(arm,size=0x28) addr:0x0216a4d4
 _ZN12ActorUnkSTTG4InitEi kind:function(arm,size=0xd8) addr:0x0216a4fc
-_ZN12ActorUnkSTTG19func_ov094_0216a5d4Ev kind:function(arm,size=0x2c) addr:0x0216a5d4
+_ZN24UnkStruct_ov094_021776108vfunc_08EPK24UnkStruct_ov031_020f3310i kind:function(arm,size=0x2c) addr:0x0216a5d4
 _ZN12ActorUnkSTTG5SetupEv kind:function(arm,size=0x14c) addr:0x0216a600
-_ZN12ActorUnkSTTG19func_ov094_0216a74cEv kind:function(arm,size=0x14) addr:0x0216a74c
+_ZN24UnkStruct_ov094_02177610D1Ev kind:function(arm,size=0x14) addr:0x0216a74c
 _ZN12ActorUnkSTTG19func_ov094_0216a760Es kind:function(arm,size=0x8) addr:0x0216a760
 _ZN12ActorUnkSTTG8vfunc_24Ev kind:function(arm,size=0x20) addr:0x0216a768
 _ZN12ActorUnkSTTG6UpdateEv kind:function(arm,size=0xc4) addr:0x0216a788
@@ -166,7 +166,7 @@ _ZN12ActorUnkSTTG19func_ov094_0216aec0EP7VecFx32PS_ kind:function(arm,size=0x28)
 _ZN12ActorUnkSTTG19func_ov094_0216aee8Ev kind:function(arm,size=0x268) addr:0x0216aee8
 _ZN12ActorUnkSTTG19func_ov094_0216b150EP7VecFx32PS_ kind:function(arm,size=0x38) addr:0x0216b150
 _ZN24UnkStruct_ov094_02177670D0Ev kind:function(arm,size=0x1c) addr:0x0216b188
-_ZN12ActorUnkSTTG19func_ov094_0216b1a4Ev kind:function(arm,size=0x1c) addr:0x0216b1a4
+_ZN24UnkStruct_ov094_02177610D0Ev kind:function(arm,size=0x1c) addr:0x0216b1a4
 _ZN19ActorProfileUnkSTTGD1Ev kind:function(arm,size=0x14) addr:0x0216b1c0
 func_ov094_0216b1d4 kind:function(arm,size=0xb0) addr:0x0216b1d4
 _ZN19ActorProfileUnkPCTG10GetProfileEv kind:function(arm,size=0xc) addr:0x0216b284
@@ -636,7 +636,7 @@ _ZTV19data_ov094_021773c0 kind:data(any) addr:0x021773c0
 _ZTV19data_ov094_021774dc kind:data(any) addr:0x021774dc
 _ZTV19data_ov094_02177564 kind:data(any) addr:0x02177564 ambiguous
 _ZTV24UnkStruct_ov094_02177600 kind:data(any) addr:0x021775f8
-data_ov094_02177610 kind:data(any) addr:0x02177610
+_ZTV24UnkStruct_ov094_02177610 kind:data(any) addr:0x02177608
 data_ov094_02177624 kind:data(any) addr:0x02177624
 _ZTV19ActorProfileUnkSTTG kind:data(any) addr:0x02177644
 _ZTV24UnkStruct_ov094_02177670 kind:data(any) addr:0x02177668

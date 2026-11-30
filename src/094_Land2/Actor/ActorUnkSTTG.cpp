@@ -1,16 +1,28 @@
 #include "Actor/ActorUnkSTTG.hpp"
 #include "Actor/Actor.hpp"
+#include "Actor/ActorUnkSGMG.hpp"
 #include "CommonFuncs.hpp"
+#include "Course/CourseManager.hpp"
+#include "Unknown/UnkStruct_027e09a8.hpp"
+#include "Unknown/UnkStruct_027e0cec.hpp"
+#include "Unknown/UnkStruct_027e0d28.hpp"
 #include "flags.h"
 #include "nitro/fx.h"
 #include "nitro/fx/consts.h"
 #include "nitro/math.h"
 #include "nitro/mi.h"
-#include "nitro/types.h"
 #include "nns/g3d/g3d.h"
 #include "profile.hpp"
+#include "types.h"
 
 DECL_PROFILE(ActorProfileUnkSTTG);
+
+static PTMF<ActorUnkSTTG> data_ov094_02177624[ActorUnkSTTGState_Max] = {
+    &ActorUnkSTTG::func_ov094_0216a84c, // ActorUnkSTTGState_0
+    &ActorUnkSTTG::func_ov094_0216a870, // ActorUnkSTTGState_1
+    &ActorUnkSTTG::func_ov094_0216a928, // ActorUnkSTTGState_2
+    &ActorUnkSTTG::func_ov094_0216aa78, // ActorUnkSTTGState_3
+};
 
 Actor *ActorProfileUnkSTTG::Create() {
     return new(HeapIndex_2) ActorUnkSTTG();
@@ -38,8 +50,7 @@ ActorUnkSTTG::ActorUnkSTTG() :
     mUnk_184(0),
     mUnk_188(0),
     mUnk_18A(0),
-    mUnk_18C(0),
-    mUnk_18E(0),
+    mUnk_18C(0, 0),
     mUnk_190(0),
     mUnk_192(0) {
     this->func_ov000_0209862c(4);
@@ -76,19 +87,39 @@ bool ActorUnkSTTG::Init(unk32 param1) {
     return true;
 }
 
-unk32 ActorUnkSTTG::func_ov094_0216a5d4(UnkStruct_func_ov094_0216a5d4_0 *param1, UnkStruct_func_ov094_0216a5d4_1 *param2) {
-    fx16 y = param2->vec.y;
-    if (y > 0) {
-        VecFx32 *vec = param1->vec;
-        vec->x       = param2->vec.x;
-        vec->y       = y;
-        vec->z       = param2->vec.z;
+bool UnkStruct_ov094_02177610::vfunc_08(const UnkStruct_ov031_020f3310 *param1, unk32 param2) {
+#pragma unused(param2)
+    if (param1->mUnk_08.y > 0) {
+        VecFx16_Copy2VecFx32(&param1->mUnk_08, mUnk_04);
     }
     return 1;
 }
 
-void ActorUnkSTTG::Setup(void) {}
-void ActorUnkSTTG::func_ov094_0216a74c(void) {}
+void ActorUnkSTTG::Setup(void) {
+    mPos.y += FX_F32_TO_FX32(5.0f);
+    mPos.y = gpCourseManager->mpMapMgr->vfunc_28(&mPos, 0, 0);
+
+    while (this->func_ov094_0216ab34() == 0) {
+    }
+
+    mPos.y += FX_F32_TO_FX32(5.0f);
+    mPos.y = gpCourseManager->mpMapMgr->vfunc_28(&mPos, 0, 0);
+
+    UnkStruct_ov094_02177610 stackVar1(&mUnk_164.vec);
+    UnkStruct_ov031_020e5d18_00 stackVar2;
+    stackVar2.mUnk_00 = 0;
+    VecFx32 vec       = mPos;
+    stackVar2.func_01ffe6c4(mRef, &mPos, &mPos, 3, &vec, &stackVar1);
+
+    Sphere sphere(0, 0x19A, 0, 0x333);
+    if ((this->func_ov000_0207e294(&stackVar2.mUnk_00, &sphere) & 3) == 0) {
+        UNSET_FLAG(mFlags, 0);
+        return;
+    }
+
+    this->func_ov094_0216ada8();
+    this->func_ov094_0216a760(1);
+}
 
 void ActorUnkSTTG::func_ov094_0216a760(ActorState state) {
     mState = state;
@@ -101,7 +132,15 @@ void ActorUnkSTTG::vfunc_24(void) {
     this->Update();
 }
 
-void ActorUnkSTTG::Update(void) {}
+void ActorUnkSTTG::Update(void) {
+    CALL_PTMF(data_ov094_02177624[mState]);
+
+    if (!mUnk_18C.HasReachedMaxU()) {
+        mUnk_18C.Update();
+        mUnk_190 = FX_MUL(mUnk_18C.GetRemainingTime() * 2000 / 0x12, SIN((s16) mUnk_18C.GetValue()));
+        this->func_ov094_0216ada8();
+    }
+}
 
 void ActorUnkSTTG::func_ov094_0216a84c(void) {
     if (this->func_ov094_0216ab34() != 0) {
@@ -109,7 +148,26 @@ void ActorUnkSTTG::func_ov094_0216a84c(void) {
     }
 }
 
-void ActorUnkSTTG::func_ov094_0216a870(void) {}
+void ActorUnkSTTG::func_ov094_0216a870(void) {
+    if (ActorUnkSGMG::func_ov030_0214dbb4(data_027e0d28, &mUnk_170.vec, &mUnk_F8)) {
+        SET_FLAG(mFlags, 1);
+        this->func_ov000_0209862c(4);
+
+        VecFx16 vec;
+        fx16 z = mUnk_164.vec.z;
+        fx16 y = mUnk_164.vec.y;
+        fx16 x = mUnk_164.vec.x;
+        vec.x  = x;
+        vec.y  = y;
+        vec.z  = z;
+        data_027e0cec->func_ov000_0209ff24(0x76, &mPos, &vec, 2);
+
+        data_027e09a8->func_ov000_02071b30(0x9C79, &mPos, 0);
+
+        this->func_ov094_0216a760(2);
+    }
+}
+
 void ActorUnkSTTG::func_ov094_0216a928(void) {}
 
 void ActorUnkSTTG::func_ov094_0216aa78(void) {
@@ -148,5 +206,3 @@ void ActorUnkSTTG::func_ov094_0216b150(VecFx32 *vec, ActorUnkSTTG *actor) {
     func_01ff93c0(vec, actor->mUnk_17C);
     VEC_Add(vec, &actor->mPos, vec);
 }
-
-void ActorUnkSTTG::func_ov094_0216b1a4(void) {}

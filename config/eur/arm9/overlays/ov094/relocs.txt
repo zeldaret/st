@@ -614,7 +614,7 @@ from:0x0216a720 kind:arm_call to:0x0216ada8 module:overlay(94)
 from:0x0216a72c kind:arm_call to:0x0216a760 module:overlay(94)
 from:0x0216a734 kind:arm_call to:0x0207bffc module:overlay(0)
 from:0x0216a740 kind:load to:0x027e0cd8 module:dtcm
-from:0x0216a744 kind:load to:0x02177610 module:overlay(94)
+from:0x0216a744 kind:load to:0x02177608 module:overlay(94) add:0x8
 from:0x0216a754 kind:arm_call to:0x0207bffc module:overlay(0)
 from:0x0216a838 kind:arm_call to:0x0216ada8 module:overlay(94)
 from:0x0216a840 kind:load to:0x02177624 module:overlay(94)
