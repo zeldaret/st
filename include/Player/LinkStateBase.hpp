@@ -50,7 +50,9 @@ public:
     /* 26 */ unk16 mUnk_26;
     /* 28 */ PAD(0x28, 0x58);
     /* 58 */ unk16 mUnk_58;
-    /* 5A */ PAD(0x5A, 0x9C);
+    /* 5A */ PAD(0x5A, 0x98);
+    /* 98 */ unk16 mUnk_98;
+    /* 9A */ unk16 mUnk_9A; // pad?
     /* 9C */ unk32 mUnk_9C;
     /* A0 */ PAD(0xA0, 0xB1);
     /* B1 */ unk8 mUnk_B1;
@@ -67,7 +69,13 @@ public:
     /* 04 */ unk32 mUnk_04;
     /* 08 */ unk32 mUnk_08;
     /* 0C */ unk32 mUnk_0C;
-    /* 10 */ VecFx32 mUnk_10;
+    /* 10 */ union { //! TODO: figure out
+        VecFx32 mUnk_10;
+        struct {
+            u8 mUnk_10b;
+            bool mUnk_11;
+        };
+    };
     /* 1C */ ItemId mUnk_1C;
 };
 
@@ -122,8 +130,8 @@ public:
     // data_ov000_020b2c7c
     /* 00 */ virtual unk32 vfunc_00();
     /* 04 */ virtual ~LinkStateBase();
-    /* 0C */ virtual void vfunc_0C(UnkStruct_PlayerGet_vfunc_0C_param1 *param1) = 0;
-    /* 10 */ virtual void vfunc_10(unk32 param1, unk32 param2)                  = 0;
+    /* 0C */ virtual void vfunc_0C(const UnkStruct_PlayerGet_vfunc_0C_param1 *param1) = 0;
+    /* 10 */ virtual void vfunc_10(unk32 param1, unk32 param2)                        = 0;
     /* 14 */ virtual void vfunc_14();
     /* 18 */ virtual void vfunc_18(unk32 param1, unk32 param2, unk32 param3);
     /* 1C */ virtual bool vfunc_1C(VecFx32 *param1);
@@ -131,6 +139,8 @@ public:
 
     LinkStateBase(PlayerLinkActor_A0_84 *param1);
 
+    // overlay 0
+    unk32 func_ov000_0209078c(unk32 param1);
     bool func_ov000_020914b0(unk32 param1, VecFx32 *param2, unk32 param3);
     bool func_ov000_02091e68(unk32 param1);
 };

@@ -23,6 +23,7 @@
 #include "Unknown/UnkStruct_ov000_020b504c.hpp"
 #include "Unknown/UnkStruct_ov000_020b51b8.hpp"
 #include "Unknown/UnkStruct_ov000_020b51c0.hpp"
+#include "global.h"
 #include "versions.h"
 
 #include "Unknown/UnkStruct_027e0958.hpp"
@@ -475,12 +476,15 @@ bool PlayerGet::func_ov110_02186b8c() {
 #endif
 
 // https://decomp.me/scratch/ZAW2N
-void PlayerGet::vfunc_0C(UnkStruct_PlayerGet_vfunc_0C_param1 *param1) {
+void PlayerGet::vfunc_0C(const UnkStruct_PlayerGet_vfunc_0C_param1 *param1) {
     ItemId itemId;
     ItemManager *pItemManager;
     Actor *pActor;
     VecFx32 *pUnk_38;
     VecFx32 *pUnk_3c;
+    s32 auStack_108;
+
+    STACK_PAD(4);
 
     switch (param1->mUnk_04) {
         case 0x39:
@@ -525,8 +529,8 @@ void PlayerGet::vfunc_0C(UnkStruct_PlayerGet_vfunc_0C_param1 *param1) {
             this->mUnk_54.mItemId  = itemId;
             this->mAngle           = 0;
             this->mUnk_2C->mUnk_58 = 0;
-            char auStack_108[12];
-            func_ov000_0208ba10(auStack_108, &this->mUnk_24->mUnk_094, 0);
+
+            func_ov000_0208ba10(&auStack_108, &this->mUnk_24->mUnk_094, 0);
             this->mUnk_40->angle_s = 0x8000;
 
             pUnk_38    = this->mUnk_38;
@@ -538,7 +542,7 @@ void PlayerGet::vfunc_0C(UnkStruct_PlayerGet_vfunc_0C_param1 *param1) {
             pUnk_3c->y = 0;
             pUnk_3c->z = 0;
 
-            if (this->mUnk_54.mUnk_04.common.type != ActorRefType_1) {
+            if (this->mUnk_54.mUnk_00.common.type != ActorRefType_1) {
                 return;
             }
 
@@ -627,13 +631,12 @@ void PlayerGet::vfunc_0C(UnkStruct_PlayerGet_vfunc_0C_param1 *param1) {
             }
 
             if (!var_r1_4) {
-                PlayerLinkActor *ptr0 = this->mpLink;
-                PlayerActorBase *ptr1 = ptr0->mpZelda;
+                PlayerActorBase *temp_r0_11 = this->mpLink->mpZelda;
 
-                if (ptr1 != NULL) {
-                    UnkStruct_PlayerGet_64 *ptr = *(UnkStruct_PlayerGet_64 **) &ptr1->mUnk_38;
-                    ptr->mUnk_08 |= 0x10;
-                    ptr1->mUnk_38.mUnk_00.func_ov000_0208a100();
+                if (temp_r0_11 != NULL) {
+                    UnkStruct_PlayerGet_64 *temp_r0_12 = &temp_r0_11->mUnk_38.mUnk_00;
+                    temp_r0_12->mUnk_08 |= 0x10;
+                    temp_r0_12->func_ov000_0208a100();
                 }
             }
 
@@ -853,11 +856,9 @@ void PlayerGet::vfunc_10(unk32 param1, unk32 param2) {
                         break;
                 }
 
-                if (this->mUnk_54.mUnk_00.acRef.type_index == REF_TYPE_INDEX(ActorRefType_0, 0x1000)) {
-                    Vec2bCpp stack;
-                    stack.x = this->mUnk_54.mUnk_00.acRef.type_index;
-                    stack.y = this->mUnk_54.mUnk_00.acRef.unk_id;
-
+                if (this->mUnk_54.mUnk_00.common.unk_00 == 0x1000) {
+                    MapObjRef ref      = this->mUnk_54.mUnk_00.moRef;
+                    Vec2bCpp stack     = ref.GetUnk02();
                     MapObject *pMapObj = gpMapObjManager->func_01fff498(stack);
 
                     if (pMapObj != NULL) {

@@ -13,14 +13,6 @@ class ItemManager;
 class LinkStateBase;
 union UnkStruct_027e0478;
 
-class PlayerLinkActor_A0_04 {
-public:
-    /* 00 */ unk32 mUnk_00;
-
-    // overlay 0
-    void func_ov000_02088268();
-};
-
 class PlayerLinkActor_A0_10 {
 public:
     /* 00 */ unk32 mUnk_00;
@@ -110,6 +102,7 @@ public:
 
     // overlay 0
     void func_ov000_02082748();
+    void func_ov000_02082804();
 };
 
 class PlayerLinkActor_A0_38_04_Base : public LinkList<PlayerLinkActor_A0_38_04_Base> {
@@ -195,7 +188,7 @@ public:
 class PlayerLinkActor_A0 {
 public:
     /* 00 */ unk32 mUnk_00;
-    /* 04 */ PlayerLinkActor_A0_04 *mUnk_04;
+    /* 04 */ UnkStruct_027e0ce0_40 *mUnk_04;
     /* 08 */ unk32 mUnk_08;
     /* 0C */ unk32 mUnk_0C;
     /* 10 */ PlayerLinkActor_A0_10 *mUnk_10;

@@ -83,7 +83,7 @@ extern fx16 data_0203f964[];
 extern fx16 data_0203feb0[];
 
 // https://decomp.me/scratch/c7PhN
-void PlayerSceneChange::vfunc_0C(UnkStruct_PlayerGet_vfunc_0C_param1 *param1) {
+void PlayerSceneChange::vfunc_0C(const UnkStruct_PlayerGet_vfunc_0C_param1 *param1) {
     const fx16 *pSinCosTable = FX_SinCosTable_;
     Vec2bCpp stack4;
     s16 stack3;

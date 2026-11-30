@@ -87,7 +87,7 @@ public:
     void func_ov031_020dad80();
     void func_ov031_020dad98();
     void func_ov031_020dae3c();
-    bool func_ov031_020dae8c(unk32 param1);
+    bool func_ov031_020dae8c(UnkStruct_027e0ce0_40 *param1);
     void func_ov031_020dafe8(bool param1);
     void func_ov031_020db028();
 };
@@ -132,7 +132,7 @@ public:
 
     // data_ov000_020b2ca4
     /* 04 */ virtual ~LinkStateDamage() override;
-    /* 0C */ virtual void vfunc_0C(UnkStruct_PlayerGet_vfunc_0C_param1 *param1) override;
+    /* 0C */ virtual void vfunc_0C(const UnkStruct_PlayerGet_vfunc_0C_param1 *param1) override;
     /* 10 */ virtual void vfunc_10(unk32 param1, unk32 param2) override;
     /* 14 */ virtual void vfunc_14() override;
     /* 18 */ virtual void vfunc_18(unk32 param1, unk32 param2, unk32 param3) override;

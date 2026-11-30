@@ -9,7 +9,7 @@ PlayerSceneChange2::PlayerSceneChange2(PlayerLinkActor_A0_84 *param1) :
 }
 
 // non-matching
-void PlayerSceneChange2::vfunc_0C(UnkStruct_PlayerGet_vfunc_0C_param1 *param1) {
+void PlayerSceneChange2::vfunc_0C(const UnkStruct_PlayerGet_vfunc_0C_param1 *param1) {
     s16 auStack_18[12];
     s16 auStack_2c;
 

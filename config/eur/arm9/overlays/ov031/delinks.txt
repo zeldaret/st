@@ -138,7 +138,9 @@ src/031_Land/Player/PlayerLinkActor_A0_14_031.cpp:
     .rodata     start:0x02110770 end:0x02110798
 
 src/031_Land/Player/LinkStateGrabbed_031.cpp:
+    complete
     .text       start:0x020dd384 end:0x020dda80
+    .data       start:0x02112b84 end:0x02112bac
 
 src/031_Land/Player/PlayerLinkActor_A0_031.cpp:
     .text       start:0x020dda80 end:0x020de224

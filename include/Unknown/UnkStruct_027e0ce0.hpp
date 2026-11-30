@@ -871,6 +871,9 @@ public:
     // overlay 0
     void func_ov000_02087ee8();
     void func_ov000_02088060(bool param1);
+    void func_ov000_02088268();
+    bool func_ov000_02088854();
+    void func_ov000_02088d10(VecFx32 *param1);
 
     // overlay 17
     bool func_ov017_020bc95c(bool param1);
