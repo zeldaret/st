@@ -12,6 +12,17 @@ class UnkStruct_027e0ce0_40;
 class PlayerLinkActor;
 struct PlayerLinkActor_A0_84;
 
+class UnkStruct_ov000_0208a38c {
+public:
+    /* 00 */ unk32 mUnk_00;
+    /* 04 */ VecFx32 mUnk_04;
+    /* 10 */ unk32 mUnk_10;
+    /* 14 */ unk32 mUnk_14;
+    /* 18 */
+
+    UnkStruct_ov000_0208a38c(const VecFx32 *param1);
+};
+
 class LinkStateBase_14 {
 public:
     /* 00 */ unk8 mUnk_00[0x6C];
@@ -122,6 +133,13 @@ struct LinkStateParams_Type6 {
     }
 };
 
+struct LinkStateParams_StateHit {
+    /* 00 */ VecFx32 unk_00;
+    /* 0C */ fx32 unk_0C;
+    /* 10 */ bool unk_10;
+    /* 11 */ bool unk_11;
+};
+
 union LinkStateParams {
     LinkStateParams_Type1 type1;
     LinkStateParams_Type2 type2;
@@ -129,6 +147,7 @@ union LinkStateParams {
     LinkStateParams_Type4 type4;
     LinkStateParams_Type5 type5;
     LinkStateParams_Type6 type6;
+    LinkStateParams_StateHit hit;
     u32 data[7];
 }; // size = 0x20
 

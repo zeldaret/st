@@ -23,6 +23,7 @@ public:
 
     // overlay 31
     void func_ov031_020e076c();
+    bool func_ov031_020e07d0();
 };
 
 class PlayerLinkActor_A0_14_Base {

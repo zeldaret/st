@@ -26,6 +26,7 @@ class UnkStruct_027e0ce0_38;
 class UnkStruct_027e0ce0_3C;
 class UnkStruct_027e0ce0_40;
 class UnkStruct_ov001_020c40f4;
+class UnkStruct_ov000_0208a38c;
 
 class UnkStruct_027e0ce0_0C : public LinkList<UnkStruct_027e0ce0_0C> {
 public:
@@ -687,6 +688,7 @@ public:
     ~UnkStruct_027e0ce0_40_Base_94();
 
     // overlay 0
+    bool func_ov000_0208a82c(unk32 param1, unk32 param2, VecFx32 *paramm3);
     void func_ov000_0208aee4();
 
     // overlay 17
@@ -872,6 +874,7 @@ public:
     void func_ov000_02087ee8();
     void func_ov000_02088060(bool param1);
     void func_ov000_02088268();
+    bool func_ov000_02088700(UnkStruct_ov000_0208a38c *param1);
     bool func_ov000_02088854();
     void func_ov000_02088d10(VecFx32 *param1);
 
