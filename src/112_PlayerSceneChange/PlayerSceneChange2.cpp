@@ -55,8 +55,8 @@ void PlayerSceneChange2::vfunc_0C(const UnkStruct_PlayerGet_vfunc_0C_param1 *par
             this->mUnk_40->angle_u = auStack_2c;
 
             this->mpLink->func_ov000_0208cac8(&this->mUnk_60, 0);
-            this->mUnk_48->func_ov000_020830a4(0, this->mpLink->mCharacter, 1, 1,
-                                               func_ov000_0208dc98(this->mpLink->mCharacter));
+            this->mUnk_48->func_ov000_020830a4(0x00, this->mpLink->mCharacter, 0x01, 0x01,
+                                               this->mpLink->func_ov000_0208dc98());
             this->mUnk_48->func_ov000_020830d4(*this->mUnk_40, this->mUnk_30->func_ov000_02093718(),
                                                this->mUnk_30->func_ov000_0209378c(), NULL);
             break;

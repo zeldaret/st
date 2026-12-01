@@ -59,9 +59,9 @@ public:
     void func_ov031_020d99ac(unk8 param1);
     void func_ov031_020d99bc();
     unk32 func_ov031_020d99cc();
-    bool func_ov031_020d99dc(unk32 param1);
-    bool func_ov031_020d99ec(unk32 param1);
-    void func_ov031_020d99fc(unk32 param1, RefStruct ref);
+    void func_ov031_020d99dc(unk32 param1, const VecFx32 *param2);
+    void func_ov031_020d99ec(unk32 param1, const VecFx32 *param2);
+    bool func_ov031_020d99fc(unk32 param1, RefStruct ref);
     void func_ov031_020d9a1c(s32 param1);
     bool func_ov031_020d9a34(s32 param1);
     bool func_ov031_020d9a4c(bool param1);

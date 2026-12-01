@@ -266,7 +266,6 @@ void func_ov000_0208a7a4(void *, void *);
 void func_ov000_0208abc4(RefStruct *, void *, Vec2s *);
 void func_ov000_0208ba10(void *, void *, unk32);
 void func_ov000_0208bb84(u16 *param1, UnkStruct_027e0ce0 *param2, unk32 param3);
-unk32 func_ov000_0208dc98(unk32);
 void func_ov000_0208dd60(void *, UnkStruct_027e0ce0_30_00 *);
 const char *func_ov000_0208e830(int);
 bool func_ov000_0208e874(const u8 *, int, int, int);

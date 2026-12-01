@@ -103,6 +103,7 @@ public:
 
     // overlay 0
     void func_ov000_02082748();
+    bool func_ov000_0208275c(RefStruct ref);
     void func_ov000_02082804();
 };
 
@@ -234,6 +235,7 @@ public:
     void func_ov000_02092648(unk32 param1);
     void func_ov000_02092ea8(unk32 param1, unk32 param2);
     void func_ov000_02092ecc(void *param1, bool param2);
+    bool func_ov000_02093068();
     bool func_ov000_020930b8(bool param1);
     unk32 func_ov000_0209316c();
     unk32 func_ov000_02093250(bool param1);
@@ -249,6 +251,7 @@ public:
     unk32 func_ov000_020938d0();
     void func_ov000_02093a04();
     unk32 func_ov000_02093ad8();
+    RefStruct *func_ov000_02093b84();
     bool func_ov000_02093bc8(unk32 param1);
     void func_ov000_02093d0c();
     bool func_ov000_02093da0(bool param1);
@@ -308,9 +311,9 @@ public:
     void func_ov031_020dde6c();
     void func_ov031_020ddf20(unk8 param1);
     void func_ov031_020ddf44();
-    bool func_ov031_020ddf6c(unk32 param1);
-    bool func_ov031_020ddfac(unk32 param1);
-    void func_ov031_020ddfec(unk32 param1, RefStruct ref);
+    void func_ov031_020ddf6c(unk32 param1, const VecFx32 *param2);
+    void func_ov031_020ddfac(unk32 param1, const VecFx32 *param2);
+    bool func_ov031_020ddfec(unk32 param1, RefStruct ref);
 
     // overlay 82
     void func_ov082_02158654();

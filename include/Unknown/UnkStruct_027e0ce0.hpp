@@ -892,7 +892,8 @@ public:
     void func_ov031_020dbf7c(PlayerType playerType);
     void func_ov031_020dbfa0(PlayerType playerType, VecFx32 *param2);
     void func_ov031_020dc058(PlayerType playerType, VecFx32 *param2, UnkAngleStruct param3);
-    bool func_ov031_020dc12c(PlayerType playerType, unk32 param2, unk32 param3, Sphere *param4, void *param5, unk32 param6);
+    bool func_ov031_020dc12c(PlayerType playerType, unk32 param2, unk32 param3, Sphere *param4, const VecFx32 *param5,
+                             unk32 param6);
     bool func_ov031_020dc1bc(PlayerType playerType, unk32 param2, fx32 param3);
     bool func_ov031_020dc1f0(PlayerType playerType, unk32 param2, unk32 param3, VecFx32 *param4);
     void func_ov031_020dc218(RefStruct ref, unk32 param2);

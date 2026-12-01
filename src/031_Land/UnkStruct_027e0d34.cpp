@@ -190,16 +190,16 @@ unk32 UnkStruct_027e0d34::func_ov031_020d99cc() {
     return this->mUnk_04->func_ov000_02093ad8();
 }
 
-bool UnkStruct_027e0d34::func_ov031_020d99dc(unk32 param1) {
-    return this->mUnk_04->func_ov031_020ddf6c(param1);
+void UnkStruct_027e0d34::func_ov031_020d99dc(unk32 param1, const VecFx32 *param2) {
+    this->mUnk_04->func_ov031_020ddf6c(param1, param2);
 }
 
-bool UnkStruct_027e0d34::func_ov031_020d99ec(unk32 param1) {
-    return this->mUnk_04->func_ov031_020ddfac(param1);
+void UnkStruct_027e0d34::func_ov031_020d99ec(unk32 param1, const VecFx32 *param2) {
+    this->mUnk_04->func_ov031_020ddfac(param1, param2);
 }
 
-void UnkStruct_027e0d34::func_ov031_020d99fc(unk32 param1, RefStruct ref) {
-    this->mUnk_04->func_ov031_020ddfec(param1, ref);
+bool UnkStruct_027e0d34::func_ov031_020d99fc(unk32 param1, RefStruct ref) {
+    return this->mUnk_04->func_ov031_020ddfec(param1, ref);
 }
 
 void UnkStruct_027e0d34::func_ov031_020d9a1c(unk32 param1) {
