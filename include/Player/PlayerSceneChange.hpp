@@ -37,7 +37,7 @@ public:
 
     /* 04 */ virtual ~PlayerSceneChange() override;
     /* 0C */ virtual void vfunc_0C(const UnkStruct_PlayerGet_vfunc_0C_param1 *param1) override;
-    /* 10 */ virtual void vfunc_10(unk32 param1, unk32 param2) override;
+    /* 10 */ virtual void vfunc_10(LinkState state, unk32 param2) override;
     /* 1C */ virtual bool vfunc_1C(VecFx32 *param1) override;
 };
 
@@ -51,5 +51,5 @@ public:
 
     /* 04 */ virtual ~PlayerSceneChange2() override;
     /* 0C */ virtual void vfunc_0C(const UnkStruct_PlayerGet_vfunc_0C_param1 *param1) override;
-    /* 10 */ virtual void vfunc_10(unk32 param1, unk32 param2) override;
+    /* 10 */ virtual void vfunc_10(LinkState state, unk32 param2) override;
 };

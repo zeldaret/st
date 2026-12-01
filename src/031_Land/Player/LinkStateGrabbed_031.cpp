@@ -103,19 +103,19 @@ void LinkStateGrabbed::vfunc_0C(const UnkStruct_PlayerGet_vfunc_0C_param1 *param
         this->mpLink->func_ov000_0208cf20(0x1400, 0x00);
     }
 
-    if (param1->mUnk_10b != 0) {
+    if (param1->params.type3.unk_00 != 0) {
         this->mpLink->mUnk_38.mUnk_00.mUnk_08 |= 0x04;
     }
 
-    switch (param1->mUnk_04) {
-        case 0x2F:
+    switch (param1->state) {
+        case LinkState_47:
             this->mUnk_54 = 0x02;
             this->mUnk_58 = FX32_ONE;
             this->mUnk_5C = false;
             this->mUnk_5D = true;
             data_027e09a8->func_ov000_020717cc(0x8C26, this->mUnk_34);
             break;
-        case 0x30:
+        case LinkState_48:
             this->mUnk_60 |= 0x02;
             this->func_ov031_020dd4c8();
 
@@ -131,10 +131,10 @@ void LinkStateGrabbed::vfunc_0C(const UnkStruct_PlayerGet_vfunc_0C_param1 *param
             }
 
             break;
-        case 0x31:
+        case LinkState_49:
             this->func_ov045_021293c8();
             break;
-        case 0x32:
+        case LinkState_50:
             this->mUnk_60 |= 0x08;
             this->func_ov031_020dd4c8();
 
@@ -149,7 +149,7 @@ void LinkStateGrabbed::vfunc_0C(const UnkStruct_PlayerGet_vfunc_0C_param1 *param
                 temp_r1_2->func_ov000_02087ee8();
             }
 
-            this->mUnk_5F = param1->mUnk_11;
+            this->mUnk_5F = param1->params.type3.unk_01;
             this->mUnk_64 = 0;
             this->mUnk_66 = 0;
 
@@ -159,7 +159,7 @@ void LinkStateGrabbed::vfunc_0C(const UnkStruct_PlayerGet_vfunc_0C_param1 *param
                 this->mUnk_30->mUnk_7D = false;
             }
             break;
-        case 0x33:
+        case LinkState_51:
             this->func_ov044_02123510();
             break;
         default:
@@ -167,13 +167,13 @@ void LinkStateGrabbed::vfunc_0C(const UnkStruct_PlayerGet_vfunc_0C_param1 *param
     }
 }
 
-void LinkStateGrabbed::vfunc_10(unk32 param1, unk32 param2) {
+void LinkStateGrabbed::vfunc_10(LinkState state, unk32 param2) {
     s32 var_r0;
     BOOL var_r4;
     u8 temp_r7;
 
-    switch (param1) {
-        case 0x2F:
+    switch (state) {
+        case LinkState_47:
             if (param2 != 0) {
                 this->mUnk_30->func_ov000_020921e4(this->func_ov000_0209078c(param2));
                 return;
@@ -210,13 +210,13 @@ void LinkStateGrabbed::vfunc_10(unk32 param1, unk32 param2) {
 
             this->mUnk_30->func_ov000_020921e4(this->func_ov000_0209078c(param2));
             break;
-        case 0x30:
+        case LinkState_48:
             this->func_ov031_020dd4c8();
             break;
-        case 0x31:
+        case LinkState_49:
             this->func_ov045_0212941c(param2);
             break;
-        case 0x32:
+        case LinkState_50:
             this->func_ov031_020dd4c8();
 
             if (param2 != 0) {
@@ -260,7 +260,7 @@ void LinkStateGrabbed::vfunc_10(unk32 param1, unk32 param2) {
             }
 
             break;
-        case 0x33:
+        case LinkState_51:
             this->func_ov044_0212356c(param2);
             break;
         default:

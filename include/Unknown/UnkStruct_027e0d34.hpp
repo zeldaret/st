@@ -2,6 +2,7 @@
 
 #include "Item/Item.hpp"
 #include "RefStruct.hpp"
+#include "Unknown/UnkStruct_ov000_020b2cec.hpp"
 #include "math.hpp"
 #include "types.h"
 
@@ -47,14 +48,14 @@ public:
     void func_ov031_020d9844();
     void func_ov031_020d9854(VecFx32 *param1, fx32 param2);
     void func_ov031_020d9888(VecFx32 *param1, fx32 param2, UnkAngleStruct param3);
-    void func_ov031_020d98bc(unk32 param1, unk32 param2);
-    void func_ov031_020d98d8(unk32 param1, unk32 param2);
+    void func_ov031_020d98bc(unk32 param1, const VecFx32 *param2);
+    void func_ov031_020d98d8(unk32 param1, const VecFx32 *param2);
     void func_ov031_020d98f4(VecFx32 *param1, UnkAngleStruct param2);
     void func_ov031_020d9920(VecFx32 *param1, UnkAngleStruct param2);
     void func_ov031_020d994c();
     void func_ov031_020d995c(unk32 param1, unk32 param2, unk32 param3);
     void func_ov031_020d996c();
-    void func_ov031_020d997c(s32 param1);
+    void func_ov031_020d997c(LinkState state);
     void func_ov031_020d99ac(unk8 param1);
     void func_ov031_020d99bc();
     unk32 func_ov031_020d99cc();

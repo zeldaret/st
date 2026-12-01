@@ -133,8 +133,8 @@ public:
     // data_ov000_020b2ca4
     /* 04 */ virtual ~LinkStateDamage() override;
     /* 0C */ virtual void vfunc_0C(const UnkStruct_PlayerGet_vfunc_0C_param1 *param1) override;
-    /* 10 */ virtual void vfunc_10(unk32 param1, unk32 param2) override;
+    /* 10 */ virtual void vfunc_10(LinkState state, unk32 param2) override;
     /* 14 */ virtual void vfunc_14() override;
-    /* 18 */ virtual void vfunc_18(unk32 param1, unk32 param2, unk32 param3) override;
+    /* 18 */ virtual void vfunc_18(unk32 param1, LinkState state, unk32 param3) override;
     /* 1C */ virtual bool vfunc_1C(VecFx32 *param1) override;
 };

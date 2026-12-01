@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Player/PlayerActorBase.hpp"
+#include "Unknown/UnkStruct_ov000_020b2cec.hpp"
 #include "Unknown/UnkStruct_ov031_Items.hpp"
 #include "math.hpp"
 #include "nitro/fx.h"
@@ -204,7 +205,7 @@ public:
     /* 38 */ PlayerLinkActor_A0_38 *mUnk_38;
     /* 3C */ PAD(0x3C, 0x5C);
     /* 5C */ UnkStruct_PlayerGet_64 mUnk_5C;
-    /* 68 */ u32 mUnk_68;
+    /* 68 */ LinkState mState;
     /* 6C */ unk32 mUnk_6C;
     /* 70 */ u32 mUnk_70;
     /* 74 */ unk32 mUnk_74;
@@ -216,14 +217,19 @@ public:
     /* 84 */ PlayerLinkActor_A0_84 mUnk_84;
     /* 94 */
 
+    // check is state is default or lift/throw
+    const bool UnkCheck1() const {
+        return (u32) this->mState - LinkState_ActorThrow <= 2;
+    }
+
     PlayerLinkActor_A0(ItemManager *pItemMgr, UnkStruct_027e0ce0_40 *param2, PlayerActorBase *pPlayer,
                        PlayerLinkActor_9C *param4);
     ~PlayerLinkActor_A0();
 
     // overlay 0
     void func_ov000_02091ea0();
-    bool func_ov000_02091f08(unk32 param1);
-    void func_ov000_020921e4(unk32 param1);
+    bool func_ov000_02091f08(LinkStateType stateType);
+    void func_ov000_020921e4(LinkState state);
     void func_ov000_02092e38();
     void func_ov000_02092648(unk32 param1);
     void func_ov000_02092ea8(unk32 param1, unk32 param2);
@@ -289,10 +295,12 @@ public:
     void func_ov001_020bd388(bool param1, bool param2);
 
     // overlay 31
+    void func_ov031_020dda80(unk32 param1);
     bool func_ov031_020dda94();
-    void func_ov031_020ddaf0(unk32 param1, unk32 param2);
-    void func_ov031_020ddbe4(VecFx32 *param1, fx32 param2, UnkAngleStruct param3, unk32 param4);
-    void func_ov031_020ddc5c(unk32 param1, unk32 param2, unk32 param3, unk32 param4);
+    void func_ov031_020ddaf0(u32 data1, u32 data2);
+    void func_ov031_020ddb10();
+    void func_ov031_020ddbe4(const VecFx32 *param1, fx32 param2, UnkAngleStruct param3, u8 param4);
+    void func_ov031_020ddc5c(s32 direction, const VecFx32 *param2, LinkState state1, LinkState state2);
     void func_ov031_020ddcd8(VecFx32 *param1, UnkAngleStruct param2);
     void func_ov031_020ddda8(VecFx32 *param1, UnkAngleStruct param2);
     void func_ov031_020dddf8();

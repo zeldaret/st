@@ -301,8 +301,8 @@ void PlayerLinkActor_A0::func_ov001_020bd2e0() {
 }
 
 void PlayerLinkActor_A0::func_ov001_020bd358() {
-    if (this->func_ov000_02091f08(0x15)) {
-        this->func_ov000_020921e4(0x00);
+    if (this->func_ov000_02091f08(LinkStateType_ActorPush)) {
+        this->func_ov000_020921e4(LinkState_Idle);
     }
 
     if (this->mUnk_28 != NULL) {
@@ -327,8 +327,8 @@ void PlayerLinkActor_A0::func_ov001_020bd388(bool param1, bool param2) {
     if (data_027e09a4->func_ov000_0207059c() && data_ov024_020d8660->mUnk_1C == 1) {
         this->mUnk_04->func_ov000_02088268();
 
-        if (this->mUnk_68 != 0x67) {
-            this->func_ov000_020921e4(0x67);
+        if (this->mState != LinkState_103) {
+            this->func_ov000_020921e4(LinkState_103);
         }
 
         return;
@@ -337,15 +337,15 @@ void PlayerLinkActor_A0::func_ov001_020bd388(bool param1, bool param2) {
     if (data_027e09a4->func_ov000_0207059c() && data_ov024_020d8660->mUnk_1C == 4) {
         this->mUnk_04->func_ov000_02088268();
 
-        if (this->mUnk_68 != 0x76) {
-            this->func_ov000_020921e4(0x76);
+        if (this->mState != LinkState_ItemBowAim) {
+            this->func_ov000_020921e4(LinkState_ItemBowAim);
         }
 
         return;
     }
 
     bool var_r1;
-    if (this->mUnk_68 != 0x3F) {
+    if (this->mState != LinkState_63) {
         unk32 temp_r0 = data_027e09a4->GetEntryTransitionType();
 
         if (data_ov000_020aa88c[temp_r0].mIsNotImmobile) {
@@ -378,9 +378,9 @@ void PlayerLinkActor_A0::func_ov001_020bd388(bool param1, bool param2) {
     }
 
     if (var_r1) {
-        this->func_ov000_020921e4(0x3F);
-    } else if (this->mUnk_68 != 0) {
-        this->func_ov000_020921e4(0x00);
+        this->func_ov000_020921e4(LinkState_63);
+    } else if (this->mState != LinkState_Idle) {
+        this->func_ov000_020921e4(LinkState_Idle);
     }
 }
 

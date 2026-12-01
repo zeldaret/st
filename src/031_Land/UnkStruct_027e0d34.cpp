@@ -41,7 +41,7 @@ bool UnkStruct_027e0d34::func_ov031_020d9714() {
 
     var_r0 = true;
 
-    if ((this->mUnk_04->mUnk_68 != 0x28) && (this->mUnk_04->mUnk_68 != 0x29)) {
+    if ((this->mUnk_04->mState != LinkState_40) && (this->mUnk_04->mState != LinkState_41)) {
         var_r0 = false;
     }
 
@@ -49,7 +49,7 @@ bool UnkStruct_027e0d34::func_ov031_020d9714() {
 }
 
 bool UnkStruct_027e0d34::func_ov031_020d9730() {
-    if (this->mUnk_04->mUnk_68 == 0x32) {
+    if (this->mUnk_04->mState == LinkState_50) {
         return true;
     }
 
@@ -61,7 +61,7 @@ bool UnkStruct_027e0d34::func_ov031_020d9748(bool param1) {
 }
 
 bool UnkStruct_027e0d34::func_ov031_020d9758() {
-    if (this->mUnk_04->mUnk_68 == 0x47) {
+    if (this->mUnk_04->mState == LinkState_71) {
         return true;
     }
 
@@ -69,7 +69,7 @@ bool UnkStruct_027e0d34::func_ov031_020d9758() {
 }
 
 bool UnkStruct_027e0d34::func_ov031_020d9770() {
-    if (this->mUnk_04->mUnk_68 == 0x1B) {
+    if (this->mUnk_04->mState == LinkState_27) {
         return true;
     }
 
@@ -77,7 +77,7 @@ bool UnkStruct_027e0d34::func_ov031_020d9770() {
 }
 
 bool UnkStruct_027e0d34::func_ov031_020d9788() {
-    if (this->mUnk_04->mUnk_68 - 0x0B <= 0x02) {
+    if (this->mUnk_04->UnkCheck1()) {
         return true;
     }
 
@@ -136,12 +136,12 @@ void UnkStruct_027e0d34::func_ov031_020d9888(VecFx32 *param1, fx32 param2, UnkAn
     this->mUnk_04->func_ov031_020ddbe4(param1, param2, param3, 1);
 }
 
-void UnkStruct_027e0d34::func_ov031_020d98bc(unk32 param1, unk32 param2) {
-    this->mUnk_04->func_ov031_020ddc5c(param1, param2, 0x40, 0x41);
+void UnkStruct_027e0d34::func_ov031_020d98bc(unk32 param1, const VecFx32 *param2) {
+    this->mUnk_04->func_ov031_020ddc5c(param1, param2, LinkState_64, LinkState_65);
 }
 
-void UnkStruct_027e0d34::func_ov031_020d98d8(unk32 param1, unk32 param2) {
-    this->mUnk_04->func_ov031_020ddc5c(param1, param2, 0x42, 0x43);
+void UnkStruct_027e0d34::func_ov031_020d98d8(unk32 param1, const VecFx32 *param2) {
+    this->mUnk_04->func_ov031_020ddc5c(param1, param2, LinkState_66, LinkState_67);
 }
 
 void UnkStruct_027e0d34::func_ov031_020d98f4(VecFx32 *param1, UnkAngleStruct param2) {
@@ -164,13 +164,13 @@ void UnkStruct_027e0d34::func_ov031_020d996c() {
     this->mUnk_04->func_ov031_020dde6c();
 }
 
-void UnkStruct_027e0d34::func_ov031_020d997c(unk32 param1) {
-    switch (param1) {
-        case 0x7F:
-        case 0x80:
-        case 0x81:
-            if (param1 != this->mUnk_04->mUnk_68) {
-                this->mUnk_04->func_ov000_020921e4(param1);
+void UnkStruct_027e0d34::func_ov031_020d997c(LinkState state) {
+    switch (state) {
+        case LinkState_127:
+        case LinkState_128:
+        case LinkState_129:
+            if (state != this->mUnk_04->mState) {
+                this->mUnk_04->func_ov000_020921e4(state);
             }
             break;
         default:
