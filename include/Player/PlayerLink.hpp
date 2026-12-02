@@ -17,7 +17,7 @@ union UnkStruct_027e0478;
 class PlayerLinkActor_A0_10 {
 public:
     /* 00 */ unk32 mUnk_00;
-    /* 04 */ unk32 mUnk_04;
+    /* 04 */ RefStruct mUnk_04;
 
     /* 00 */ virtual ~PlayerLinkActor_A0_10();
 
@@ -94,6 +94,7 @@ public:
 
     // overlay 0
     void func_ov000_0208e704();
+    void func_ov000_0208e71c(unk32 param1, unk32 param2);
 };
 
 class PlayerLinkActor_A0_34 {
@@ -202,7 +203,8 @@ public:
     /* 24 */ void *mUnk_24;
     /* 28 */ PlayerLinkActor_A0_28 *mUnk_28;
     /* 2C */ PlayerLinkActor_A0_2C mUnk_2C;
-    /* 30 */ unk32 mUnk_30;
+    /* 30 */ u16 mUnk_30;
+    /* 32 */ unk16 mUnk_32;
     /* 34 */ PlayerLinkActor_A0_34 mUnk_34;
     /* 38 */ PlayerLinkActor_A0_38 *mUnk_38;
     /* 3C */ PAD(0x3C, 0x5C);
@@ -256,6 +258,7 @@ public:
     bool func_ov000_02093bc8(unk32 param1);
     void func_ov000_02093d0c();
     bool func_ov000_02093da0(bool param1);
+    bool func_ov000_02093f58();
     bool func_ov000_02093f74(RefStruct ref);
     void func_ov000_02093fd0();
     void func_ov000_02093fe8();
@@ -318,6 +321,8 @@ public:
 
     // overlay 82
     void func_ov082_02158654();
+    void func_ov082_02158758();
+    void func_ov082_02158810(unk32 param1);
 };
 
 class PlayerLinkActor_A4 {

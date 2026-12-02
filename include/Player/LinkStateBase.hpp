@@ -69,10 +69,17 @@ public:
     /* A0 */ PAD(0xA0, 0xB1);
     /* B1 */ unk8 mUnk_B1;
     /* B2 */ unk8 mUnk_B2;
-    /* B3 */ PAD(0xB3, 0x148);
+    /* B3 */ PAD(0xB3, 0xC0);
+    /* C0 */ RefStruct mUnk_C0;
+    /* C4 */ PAD(0xC4, 0xDE);
+    /* DE */ unk16 mUnk_DE;
+    /* E0 */ PAD(0xE0, 0x148);
     /* 148 */ u32 mUnk_148;
     /* 14C */ EntryTransitionType mEntryTransitionType;
     /* 150 */ RefStruct mUnk_150;
+
+    // overlay 0
+    bool func_ov000_020848f0(RefStruct param1);
 };
 
 // playerget
@@ -200,6 +207,9 @@ public:
     LinkStateBase(PlayerLinkActor_A0_84 *param1);
 
     // overlay 0
+    LinkState func_ov000_0208fe9c(bool param1);
+    LinkState func_ov000_0208ff38(unk32 param1, UnkAngleStruct *param2, void *param3);
+    LinkState func_ov000_020901f4(void *param1, unk32 param2);
     LinkState func_ov000_0209078c(unk32 param1);
     bool func_ov000_020914b0(unk32 param1, VecFx32 *param2, unk32 param3);
     bool func_ov000_02091e68(unk32 param1);

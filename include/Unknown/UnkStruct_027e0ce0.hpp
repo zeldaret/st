@@ -874,6 +874,7 @@ public:
     void func_ov000_02087ee8();
     void func_ov000_02088060(bool param1);
     void func_ov000_02088268();
+    bool func_ov000_02088524(unk32 param1, vu32 param2, void *param3);
     bool func_ov000_02088700(UnkStruct_ov000_0208a38c *param1);
     bool func_ov000_02088854();
     void func_ov000_02088d10(VecFx32 *param1);

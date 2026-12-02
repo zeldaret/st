@@ -300,6 +300,7 @@ void func_ov000_0205accc();
 Random *func_ov000_020704c8();
 unk32 func_ov000_02090154(unk32);
 void func_ov000_0205ca34();
+void func_ov000_02088834(void *, void *, UnkAngleStruct);
 
 // overlay 2
 AdventureModeManager_160_14 *func_ov002_020b6520(void *, void *, int);

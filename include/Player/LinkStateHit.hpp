@@ -13,6 +13,7 @@ public:
 
     // overlay 31
     void func_ov031_020e0368(UnkAngleStruct param1, unk32 param2);
+    void func_ov031_020e0550(UnkAngleStruct param1, unk32 param2);
     void func_ov031_020e05fc();
 };
 
@@ -31,9 +32,9 @@ public:
     /* B4 */ unk32 mUnk_B4;
     /* B8 */ unk32 mUnk_B8;
     /* BC */ LinkStateHit_BC mUnk_BC;
-    /* C4 */ unk32 mUnk_C4;
+    /* C4 */ LinkState mUnk_C4;
     /* C8 */ UnkAngleStruct mUnk_C8;
-    /* CA */ unk16 mUnk_CA;
+    /* CA */ u16 mUnk_CA;
     /* CC */ bool mUnk_CC;
     /* CD */ bool mUnk_CD;
     /* CE */ bool mUnk_CE;
@@ -41,6 +42,10 @@ public:
     /* D0 */ unk16 mUnk_D0;
     /* D2 */ unk16 mUnk_D2;
     /* D4 */ unk16 mUnk_D4;
+
+    const unk32 GetUnk54() const {
+        return this->mUnk_54;
+    }
 
     LinkStateHit(PlayerLinkActor_A0_84 *param1);
 
@@ -60,5 +65,7 @@ public:
     unk32 func_ov031_020de9a8(const UnkStruct_ov000_0208a38c *param1);
     bool func_ov031_020e0110(unk32 param1, fx32 param2);
 
-    static unk32 func_ov031_020de944(unk32 param1);
+    static LinkState func_ov031_020de944(LinkState state);
 };
+
+extern unk16 data_ov082_02158850;
