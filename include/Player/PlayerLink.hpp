@@ -16,7 +16,7 @@ union UnkStruct_027e0478;
 
 class PlayerLinkActor_A0_10 {
 public:
-    /* 00 */ unk32 mUnk_00;
+    /* 00 (vtable) */
     /* 04 */ RefStruct mUnk_04;
 
     /* 00 */ virtual ~PlayerLinkActor_A0_10();
@@ -321,7 +321,7 @@ public:
 
     // overlay 82
     void func_ov082_02158654();
-    void func_ov082_02158758();
+    void func_ov082_02158758(unk32 param1);
     void func_ov082_02158810(unk32 param1);
 };
 
