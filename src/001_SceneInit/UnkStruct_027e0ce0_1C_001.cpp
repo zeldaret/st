@@ -276,7 +276,8 @@ void PlayerLinkActor_A0::func_ov001_020bd2e0() {
     STACK_PAD(0x04);
 
     if (this->mUnk_10 != NULL) {
-        this->mUnk_10->mUnk_00 = 0;
+        //! TODO: figure it out
+        *(u32 *) &this->mUnk_10 = 0;
     }
 
     if (this->mUnk_18 != NULL) {

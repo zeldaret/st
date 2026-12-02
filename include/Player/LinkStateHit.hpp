@@ -12,6 +12,7 @@ public:
     LinkStateHit_BC(unk32 param1);
 
     // overlay 31
+    void func_ov031_020e0284(UnkAngleStruct param1, unk32 param2, VecFx32 *param3);
     void func_ov031_020e0368(UnkAngleStruct param1, unk32 param2);
     void func_ov031_020e0550(UnkAngleStruct param1, unk32 param2);
     void func_ov031_020e05fc();

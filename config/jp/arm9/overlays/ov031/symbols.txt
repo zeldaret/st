@@ -273,7 +273,7 @@ _ZN12LinkStateHit8vfunc_0CEPK35UnkStruct_PlayerGet_vfunc_0C_param1 kind:function
 _ZN12LinkStateHit8vfunc_10E10LinkState_i kind:function(arm,size=0x1244) addr:0x020e089c
 _ZN12LinkStateHit19func_ov031_020e0110Eii kind:function(arm,size=0x168) addr:0x020e1ae0
 _ZN15LinkStateHit_BCC1Ei kind:function(arm,size=0xc) addr:0x020e1c48
-func_ov031_020e0284 kind:function(arm,size=0xe4) addr:0x020e1c54
+_ZN15LinkStateHit_BC19func_ov031_020e0284E14UnkAngleStructiP7VecFx32 kind:function(arm,size=0xe4) addr:0x020e1c54
 _ZN15LinkStateHit_BC19func_ov031_020e0368E14UnkAngleStructi kind:function(arm,size=0x1e8) addr:0x020e1d38
 _ZN15LinkStateHit_BC19func_ov031_020e0550E14UnkAngleStructi kind:function(arm,size=0xac) addr:0x020e1f20
 _ZN15LinkStateHit_BC19func_ov031_020e05fcEv kind:function(arm,size=0x28) addr:0x020e1fcc

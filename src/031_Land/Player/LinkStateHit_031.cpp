@@ -443,78 +443,24 @@ void LinkStateHit::vfunc_10(LinkState state, unk32 param2) {
     u16 spE;
     u8 spC;
 
-    unk32 var_r1_8;
-    s16 var_r10_2;
-    s32 temp_r1;
-    s32 temp_r1_10;
-    s32 temp_r1_12;
-    s32 temp_r1_2;
-    s32 temp_r1_3;
-    s32 temp_r2_13;
-    s32 temp_r2_2;
-    s32 temp_r2_5;
-    s32 temp_r2_6;
-    s32 temp_r2_7;
-    s32 temp_r2_9;
-    s32 temp_r3_4;
-    s32 temp_r4;
-    s32 temp_r4_2;
-    s32 temp_r5;
-    s32 temp_r5_2;
-    ModelRender_UnkSystem1 *temp_r6;
-    s32 var_ge;
-    s32 var_r0;
     s32 var_r0_2;
-    s32 var_r0_3;
     s32 var_r0_4;
-    s32 var_r10;
-    LinkState var_r1;
-    s32 var_r1_4;
-    s32 var_r1_5;
-    s32 var_r1_6;
-    s32 var_r2;
     RefStruct var_r2_2;
+    u16 var_r3;
     s32 var_r4;
     LinkState var_r5;
-    s32 var_r5_2;
     s32 var_r6;
-    s32 var_r6_2;
     s32 var_r6_3;
     s32 var_r6_4;
     s32 var_r7;
-    s32 *var_r1_7;
-    u16 temp_r0_3;
-    u16 *temp_r2_12;
-    u16 *temp_r2_3;
-    u16 *temp_r3_3;
-    u32 temp_r0_2;
-    u32 temp_r0_5;
-    u32 temp_r1_4;
-    u32 temp_r2_11;
-    u32 temp_r3_2;
-    u32 temp_r6_2;
-    u32 var_r1_2;
-    fx32 var_r1_3;
-    u16 var_r3;
-    LinkStateBase_2C *temp_r0_17;
-    VecFx32 *temp_r0_18;
-    UnkStruct_027e0ce0_40 *temp_r0_19;
-    PlayerActorBase_70 *temp_r0_9;
-    VecFx32 *temp_r1_11;
-    UnkStruct_027e0ce0_40_Base_94 *temp_r1_13;
-    PlayerLinkActor *temp_r1_5;
-    UnkStruct_PlayerGet_50 *temp_r1_6;
-    UnkStruct_027e0ce0_40 *temp_r1_7;
-    UnkStruct_PlayerGet_50 *temp_r2;
-    UnkStruct_PlayerGet_50 *temp_r2_4;
-    VecFx32 *temp_r2_8;
-    VecFx32 *temp_r3_6;
+    s32 var_r10;
+    s16 var_r10_2;
+
+    this->mUnk_CC = false;
 
     if (this->mUnk_74 > 0) {
         this->mUnk_74--;
     }
-
-    this->mUnk_CC = false;
 
     if (param2 == 0) {
         LinkState ret = this->func_ov000_0208fe9c(false);
@@ -541,17 +487,15 @@ void LinkStateHit::vfunc_10(LinkState state, unk32 param2) {
                         case LinkState_34:
                         case LinkState_35:
                         case LinkState_36:
-                        case LinkState_37:
-                            temp_r0_3 = (data_ov031_02110798 + this->mUnk_54 + 1)->unk_00;
-                            temp_r1   = this->mUnk_4C->mUnk_08;
+                        case LinkState_37: {
+                            u16 temp_r0_3 = (data_ov031_02110798 + this->mUnk_54 + 1)->unk_00;
+                            fx32 temp_r1  = this->mUnk_4C->mUnk_08;
 
                             if (temp_r1 >= (temp_r0_3 * FX32_ONE)) {
                                 var_r6 = 1;
                             } else {
-                                temp_r2_2 = this->mUnk_4C->mUnk_0C;
-
-                                if ((temp_r0_3 * FX32_ONE) >= temp_r2_2) {
-                                    temp_r4 = (this->mUnk_CA + 1) * ((temp_r0_3 * FX32_ONE) - temp_r2_2) / 4;
+                                if ((temp_r0_3 * FX32_ONE) >= this->mUnk_4C->mUnk_0C) {
+                                    fx32 temp_r4 = (this->mUnk_CA + 1) * ((temp_r0_3 * FX32_ONE) - this->mUnk_4C->mUnk_0C) / 4;
 
                                     if (temp_r1 >= (temp_r0_3 * FX32_ONE) - temp_r4) {
                                         var_r10 = 1;
@@ -559,6 +503,7 @@ void LinkStateHit::vfunc_10(LinkState state, unk32 param2) {
                                 }
                             }
                             break;
+                        }
                         case LinkState_40:
                         case LinkState_41:
                             if (this->mUnk_4C->mUnk_08 >= FX_F32_TO_FX32(9.0f)) {
@@ -671,52 +616,49 @@ void LinkStateHit::vfunc_10(LinkState state, unk32 param2) {
                             }
                         }
 
-                        var_r5_2 = 0;
+                        bool var_r5_2 = false;
 
                         switch (this->mUnk_54) {
                             case 7:
                             case 8:
                                 if (param2 != 0) {
-                                    var_r5_2 = 1;
+                                    var_r5_2 = true;
                                 } else {
-                                    var_r5_2 = 0;
+                                    var_r5_2 = false;
 
                                     switch (this->mUnk_54) {
                                         case 7:
                                             if (this->mUnk_D2 < 0x0F) {
                                                 if (this->mUnk_4C->func_02015080(0xC000) != 0x00) {
-                                                    temp_r0_9                   = this->mUnk_48;
-                                                    ModelRender_UnkSystem1 *ptr = temp_r0_9->mUnk_028;
-                                                    temp_r0_9->mUnk_020->mUnk_00.func_ov000_020577f8(0x6000);
+                                                    ModelRender_UnkSystem1 *ptr = this->mUnk_48->mUnk_028;
+                                                    this->mUnk_48->mUnk_020->mUnk_00.func_ov000_020577f8(0x6000);
                                                     ptr->mUnk_00.func_ov000_020577f8(0x6000);
                                                     this->mUnk_BC.func_ov031_020e0368(*this->mUnk_40, this->mUnk_54);
                                                     this->mUnk_D2++;
                                                 }
                                             } else {
-                                                var_r5_2 = 1;
+                                                var_r5_2 = true;
                                             }
                                             break;
                                         case 8:
                                             if (this->mUnk_D2 < 0x11) {
                                                 if (this->mUnk_4C->func_02015080(0xB000) != 0x00) {
-                                                    temp_r0_9                   = this->mUnk_48;
-                                                    ModelRender_UnkSystem1 *ptr = temp_r0_9->mUnk_028;
-                                                    temp_r0_9->mUnk_020->mUnk_00.func_ov000_020577f8(0x6000);
+                                                    ModelRender_UnkSystem1 *ptr = this->mUnk_48->mUnk_028;
+                                                    this->mUnk_48->mUnk_020->mUnk_00.func_ov000_020577f8(0x6000);
                                                     ptr->mUnk_00.func_ov000_020577f8(0x6000);
                                                     this->mUnk_BC.func_ov031_020e0368(*this->mUnk_40, this->mUnk_54);
                                                     this->mUnk_D2++;
                                                 }
                                             } else {
-                                                var_r5_2 = 1;
+                                                var_r5_2 = true;
                                             }
                                             break;
                                         default:
                                             break;
                                     }
 
-                                    if (var_r5_2 != 0 &&
-                                        this->mUnk_4C->func_02015080((data_ov031_02110798 + this->mUnk_54 + 1)->unk_00 *
-                                                                     FX32_ONE) != 0) {
+                                    if (var_r5_2 && this->mUnk_4C->func_02015080(
+                                                        (data_ov031_02110798 + this->mUnk_54 + 1)->unk_00 * FX32_ONE) != 0) {
                                         this->mUnk_30->mUnk_2C.func_ov000_0208e71c(0x00, 0x05);
                                     }
                                 }
@@ -766,10 +708,9 @@ void LinkStateHit::vfunc_10(LinkState state, unk32 param2) {
                                     this->mUnk_58 = 0;
                                     this->mUnk_74 = 0;
 
-                                    temp_r2_4 = this->mUnk_4C;
-                                    temp_r5   = temp_r2_4->mUnk_0C;
-                                    var_r6_2  = temp_r2_4->mUnk_10;
-                                    var_r1_3  = 0x1000;
+                                    fx32 temp_r5  = this->mUnk_4C->mUnk_0C;
+                                    fx32 var_r6_2 = this->mUnk_4C->mUnk_10;
+                                    fx32 var_r1_3 = 0x1000;
 
                                     switch (this->mUnk_48->mUnk_030.mUnk_0E) {
                                         case 7:
@@ -795,20 +736,15 @@ void LinkStateHit::vfunc_10(LinkState state, unk32 param2) {
                                                 this->mUnk_48->func_ov000_02082adc(0x08, 0x01, 0x00, 0x400);
                                             }
                                             break;
-                                        case 8:
+                                        case 8: {
                                             if (this->mUnk_34->y - this->mUnk_A8.vec.y > 0xCCD) {
                                                 var_r1_3 = 0;
-                                            } else {
-                                                temp_r2_6 = this->mUnk_B8;
-
-                                                if (temp_r2_6 > this->mUnk_A8.vec.y) {
-                                                    var_r1_3 = FX32_ONE - FX_Div(this->mUnk_34->y - this->mUnk_A8.vec.y,
-                                                                                 temp_r2_6 - this->mUnk_A8.vec.y);
-                                                }
+                                            } else if (this->mUnk_B8 > this->mUnk_A8.vec.y) {
+                                                var_r1_3 = FX32_ONE - FX_Div(this->mUnk_34->y - this->mUnk_A8.vec.y,
+                                                                             this->mUnk_B8 - this->mUnk_A8.vec.y);
                                             }
 
-                                            temp_r2_7 = temp_r5 + FX_MUL(var_r6_2 - temp_r5, var_r1_3);
-
+                                            fx32 temp_r2_7         = temp_r5 + FX_MUL(var_r6_2 - temp_r5, var_r1_3);
                                             this->mUnk_4C->mUnk_08 = temp_r2_7;
                                             this->mUnk_50->mUnk_08 = temp_r2_7;
 
@@ -820,8 +756,10 @@ void LinkStateHit::vfunc_10(LinkState state, unk32 param2) {
                                             }
 
                                             break;
+                                        }
                                         case 9:
-                                            this->func_ov031_020de8ec(FX_Div(temp_r2_4->mUnk_08, var_r6_2 * 2) + FX32_HALF);
+                                            this->func_ov031_020de8ec(FX_Div(this->mUnk_4C->mUnk_08, var_r6_2 * 2) +
+                                                                      FX32_HALF);
                                             break;
                                         default:
                                             break;
@@ -884,7 +822,7 @@ void LinkStateHit::vfunc_10(LinkState state, unk32 param2) {
                                         var_r6_3               = this->mUnk_24->mUnk_094.mUnk_5C;
                                         func_ov000_02088834(&spE, this->mUnk_24, *this->mUnk_40);
 
-                                        if (var_r5_2 == 0) {
+                                        if (!var_r5_2) {
                                             if (var_r6_3 <= 0x19A) {
                                                 var_r6_3 = 0x19A;
                                                 spE      = this->mUnk_D4 * 0x1555;
@@ -893,10 +831,10 @@ void LinkStateHit::vfunc_10(LinkState state, unk32 param2) {
                                             fx32 x = ROUND_FX32(SIN(spE) * ROUND_FX32(var_r6_3 * 0x571));
                                             fx32 z = ROUND_FX32(COS(spE) * ROUND_FX32(var_r6_3 * 0x571));
 
-                                            temp_r2_8    = this->mUnk_3C;
-                                            temp_r2_8->x = x;
-                                            temp_r2_8->y = 0;
-                                            temp_r2_8->z = z;
+                                            VecFx32 *temp_r2_8 = this->mUnk_3C;
+                                            temp_r2_8->x       = x;
+                                            temp_r2_8->y       = 0;
+                                            temp_r2_8->z       = z;
                                         }
 
                                         this->mUnk_D4++;
@@ -913,7 +851,7 @@ void LinkStateHit::vfunc_10(LinkState state, unk32 param2) {
                                     if (this->mUnk_2C->func_ov000_020848f0(this->mUnk_2C->mUnk_C0)) {
                                         var_r2_2 = this->mUnk_2C->mUnk_C0;
                                     } else {
-                                        var_r2_2 = 0;
+                                        var_r2_2.Reset();
                                     }
 
                                     {
@@ -925,11 +863,9 @@ void LinkStateHit::vfunc_10(LinkState state, unk32 param2) {
                                         sp68   = *this->mUnk_34;
                                         sp68.y = spCC.center.y;
 
-                                        sp74   = spCC.center;
-                                        fx32 x = ROUND_FX32((sp74.x - sp68.x) * 0x99A);
-                                        fx32 z = ROUND_FX32((sp74.z - sp68.z) * 0x99A);
-                                        sp74.x -= x;
-                                        sp74.z -= z;
+                                        sp74 = spCC.center;
+                                        sp74.x -= ROUND_FX32((sp74.x - sp68.x) * 0x99A);
+                                        sp74.z -= ROUND_FX32((sp74.z - sp68.z) * 0x99A);
 
                                         sp80.mUnk_00.Reset();
                                         sp80.func_01ffe6c4(this->mUnk_78.mUnk_04, &sp74, &sp68, 0x1C, 0, &sp4C);
@@ -950,10 +886,9 @@ void LinkStateHit::vfunc_10(LinkState state, unk32 param2) {
                                             var_r10_2 = 0x8A4;
                                         }
 
-                                        unk32 unk_5C = this->mUnk_5C;
-                                        var_r7       = 1;
+                                        var_r7 = 1;
 
-                                        if (unk_5C == 0 || unk_5C < data_ov031_02110798[this->mUnk_54].unk_08) {
+                                        if (this->mUnk_5C == 0 || this->mUnk_5C < data_ov031_02110798[this->mUnk_54].unk_08) {
                                             if (this->mUnk_5C != 0) {
                                                 var_r7 = 0;
                                             }
@@ -961,16 +896,19 @@ void LinkStateHit::vfunc_10(LinkState state, unk32 param2) {
                                             VecFx32_Copy(this->mUnk_34, &this->mUnk_60);
                                             this->mUnk_60.y += var_r10_2;
 
-                                            VecFx32 *pspA8 = &spA8;
-                                            spA8.y         = 0;
-                                            spA8.x         = spCC.center.x - this->mUnk_60.x;
-                                            spA8.z         = spCC.center.z - this->mUnk_60.z;
+                                            fx32 z = *(fx32 *) &spCC.center.z - this->mUnk_60.z;
+                                            fx32 x = spCC.center.x - this->mUnk_60.x;
+                                            spA8.y = 0;
+                                            spA8.x = x;
+                                            spA8.z = z;
 
-                                            if (VEC_Mag(pspA8) < 0x266) {
+                                            VecFx32 *pspA8 = &spA8;
+
+                                            if (VEC_Mag(&spA8) < 0x266) {
                                                 this->mUnk_60.x = spCC.center.x;
                                                 this->mUnk_60.z = spCC.center.z;
                                             } else {
-                                                func_01ff9770(pspA8, 0x266);
+                                                func_01ff9770(&spA8, 0x266);
                                                 this->mUnk_60.x += spA8.x;
                                                 this->mUnk_60.z += spA8.z;
                                             }
@@ -1097,13 +1035,11 @@ void LinkStateHit::vfunc_10(LinkState state, unk32 param2) {
                 case LinkState_40:
                 case LinkState_41:
                     if (this->mUnk_4C->mUnk_08 < 0x9000) {
-                        var_r1_2 = (this->mUnk_24->mUnk_094.mUnk_54->mUnk_0C - this->mUnk_24->mUnk_094.mUnk_54->mUnk_08) / 4;
-
-                        if (var_r1_2 == 0) {
-                            var_r1_8 = 0;
+                        if (((this->mUnk_24->mUnk_094.mUnk_54->mUnk_0C - this->mUnk_24->mUnk_094.mUnk_54->mUnk_08) / 4) == 0) {
+                            bool var_r1_8 = false;
 
                             if (this->mUnk_44->mUnk_00 != NULL) {
-                                var_r1_8 = 1;
+                                var_r1_8 = true;
                             }
 
                             this->mUnk_24->func_ov000_02088524(var_r1_8, 0x00, this->mUnk_44->mUnk_00);
@@ -1164,9 +1100,4 @@ bool LinkStateHit::func_ov031_020e0110(unk32 param1, fx32 param2) {
 
     this->mUnk_30->func_ov000_020921e4(var_r7);
     return true;
-}
-
-LinkStateHit_BC::LinkStateHit_BC(unk32 param1) {
-    this->mUnk_00         = param1;
-    this->mUnk_04.mUnk_00 = 0x00;
 }

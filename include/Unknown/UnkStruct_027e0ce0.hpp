@@ -860,14 +860,14 @@ public:
     /* 154 */ PlayerLinkActor mPlayer;
     /* 328 */ PlayerZeldaActor *mpZelda;
     /* 32C */ PlayerActorBase *mPlayerActors[PlayerType_Max];
-    /* 334 */ ItemFlag mEquippedItem;
+    /* 334 */ ActorId mPhantomId;
     /* 338 */ bool mIsSceneTowerInsideStairs;
     /* 339 */ bool mIsSceneTowerOutsideStairs;
     /* 33A */ bool mIsSceneBossByrne;
     /* 33B */ bool mUnk_33B;
     /* 33C */
 
-    UnkStruct_027e0ce0_40(bool param1, UnkStruct_027e0ce0_20 *param2, ItemFlag *pEquippedItem, ItemManager *pItemMgr);
+    UnkStruct_027e0ce0_40(bool param1, UnkStruct_027e0ce0_20 *param2, ActorId *pPhantomId, ItemManager *pItemMgr);
     ~UnkStruct_027e0ce0_40();
 
     // overlay 0
@@ -954,7 +954,7 @@ class UnkStruct_027e0ce0 : public AutoInstance<UnkStruct_027e0ce0>, public UnkSt
 public:
     /* 02 */ bool mUnk_02;
     /* 03 */ bool mUnk_03;
-    /* 04 */ ItemFlag mEquippedItem;
+    /* 04 */ ActorId mPhantomId;
     /* 08 */ bool mUnk_08;
     /* 0C */ UnkStruct_027e0ce0_0C mUnk_0C;
     /* 1C */ UnkStruct_027e0ce0_1C *mUnk_1C;
