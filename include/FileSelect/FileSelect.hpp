@@ -71,18 +71,18 @@ public:
 
     // data_ov019_020d22b8 vtable
     /* 00 */ virtual ~FileSelectSubScreen() override {}
-    /* 08 */ virtual void vfunc_08(Input *pButtons, TouchControl *pTouchControl) override;
-    /* 10 */ virtual void vfunc_10(unk8 *param1) override;
+    /* 08 */ virtual void vfunc_08(Input* pButtons, TouchControl* pTouchControl) override;
+    /* 10 */ virtual void vfunc_10(unk8* param1) override;
 };
 
 class FileSelectManager : public GameModeManagerBase { // 0x02262DBC
 public:
     /* 000 (base) */
-    /* 154 */ GameModeManagerBase_104 *mUnk_154;
-    /* 158 */ FileSelectMain *mUnk_158;
-    /* 15C */ FileSelectSubScreen *mUnk_15C;
-    /* 160 */ FileSelectManager_160 *mUnk_160;
-    /* 164 */ FileSelectManager_164 *mUnk_164;
+    /* 154 */ GameModeManagerBase_104* mUnk_154;
+    /* 158 */ FileSelectMain* mUnk_158;
+    /* 15C */ FileSelectSubScreen* mUnk_15C;
+    /* 160 */ FileSelectManager_160* mUnk_160;
+    /* 164 */ FileSelectManager_164* mUnk_164;
     /* 168 */ UnkSystem1_ov019_Derived2 mUnk_168;
     /* 180 */
 
@@ -113,10 +113,10 @@ public:
     /* 08 */ virtual ~FileSelectManager() override;
     /* 10 */ virtual void vfunc_10(unk32 param1, unk32 param2, unk32 param3) override;
     /* 24 */ virtual void vfunc_24() override;
-    /* 28 */ virtual void vfunc_28(unk8 *param1) override;
-    /* 2C */ virtual void DrawUI(unk8 *param1) override;
+    /* 28 */ virtual void vfunc_28(unk8* param1) override;
+    /* 2C */ virtual void DrawUI(unk8* param1) override;
 
-    static GameModeManagerBase *Create(UnkStruct_0204a110_Sub2 *param1);
+    static GameModeManagerBase* Create(UnkStruct_0204a110_Sub2* param1);
 };
 
 // static initializers classes

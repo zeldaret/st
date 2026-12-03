@@ -7,10 +7,10 @@
 
 extern unk8 data_ov000_020af4d4[];
 
-MapObjectProfile *data_ov000_020b5d3c[MapObjectIndex_Max];
+MapObjectProfile* data_ov000_020b5d3c[MapObjectIndex_Max];
 UnkStruct_ov000_020b5d34 data_ov000_020b5d34;
 
-void MapObject_20::func_ov000_0209c790(MapObjectId mapObjId, MapObjectProfile *pProfile) {
+void MapObject_20::func_ov000_0209c790(MapObjectId mapObjId, MapObjectProfile* pProfile) {
     data_ov000_020b5d3c[UnkStruct_ov000_020b5d34::func_ov000_0209c718(mapObjId)] = pProfile;
 }
 
@@ -57,15 +57,15 @@ MapObjectProfile::~MapObjectProfile() {
     MapObject_20::func_ov000_0209c7ac(this->mMapObjId);
 }
 
-MapObjectProfile_Derived2_20 *MapObjectProfile::vfunc_04() {
+MapObjectProfile_Derived2_20* MapObjectProfile::vfunc_04() {
     return NULL;
 }
 
-unk32 MapObjectProfile::func_ov000_0209c8e4(MapObject_20 *param1) {
+unk32 MapObjectProfile::func_ov000_0209c8e4(MapObject_20* param1) {
     return this->mUnk_0E;
 }
 
-void MapObjectProfile::func_ov000_0209c8ec(MapObjectProfile *thisx) {
+void MapObjectProfile::func_ov000_0209c8ec(MapObjectProfile* thisx) {
     if (thisx->mUnk_0F == 0) {
         if (thisx->mUnk_14 != 0) {
             thisx->func_ov000_0209c8ec(data_ov000_020b5d34.GetProfileFromId(thisx->mUnk_14));
@@ -105,7 +105,7 @@ MapObjectProfile_Derived2::~MapObjectProfile_Derived2() {
     this->vfunc_10();
 }
 
-MapObjectProfile_Derived2_20 *MapObjectProfile_Derived2::vfunc_04() {
+MapObjectProfile_Derived2_20* MapObjectProfile_Derived2::vfunc_04() {
     return &this->mUnk_20;
 }
 
@@ -131,7 +131,7 @@ MapObjectProfile_Derived3::MapObjectProfile_Derived3(MapObjectId mapObjId1, MapO
     this->mUnk_14 = mapObjId2;
 }
 
-MapObjectProfile_Derived2_20 *MapObjectProfile_Derived3::vfunc_04() {
+MapObjectProfile_Derived2_20* MapObjectProfile_Derived3::vfunc_04() {
     return this->mUnk_20;
 }
 
@@ -156,12 +156,12 @@ MapObjectProfile_Derived1::MapObjectProfile_Derived1(MapObjectId mapObjId, unk32
     MapObjectProfile(mapObjId),
     mUnk_60(param3),
     mUnk_64(param2) {
-    for (MapObjectProfile_Derived2_20 **ptr = this->mUnk_20; ptr != &this->mUnk_20[ARRAY_LEN(this->mUnk_20)]; ptr++) {
+    for (MapObjectProfile_Derived2_20** ptr = this->mUnk_20; ptr != &this->mUnk_20[ARRAY_LEN(this->mUnk_20)]; ptr++) {
         *ptr = NULL;
     }
 }
 
-MapObjectProfile_Derived2_20 *MapObjectProfile_Derived1::vfunc_04() {
+MapObjectProfile_Derived2_20* MapObjectProfile_Derived1::vfunc_04() {
     if (this->mUnk_64 >= 0) {
         return this->mUnk_20[this->mUnk_64];
     }
@@ -169,7 +169,7 @@ MapObjectProfile_Derived2_20 *MapObjectProfile_Derived1::vfunc_04() {
     return NULL;
 }
 
-MapObjectProfile_Derived2_20 *MapObjectProfile_Derived1::vfunc_1C(unk32 param1) {
+MapObjectProfile_Derived2_20* MapObjectProfile_Derived1::vfunc_1C(unk32 param1) {
     if (param1 >= 0) {
         return this->mUnk_20[param1];
     }
@@ -178,15 +178,15 @@ MapObjectProfile_Derived2_20 *MapObjectProfile_Derived1::vfunc_1C(unk32 param1) 
 }
 
 MapObjectProfile_Derived1::~MapObjectProfile_Derived1() {
-    for (MapObjectProfile_Derived2_20 **ptr = this->mUnk_20; ptr != &this->mUnk_20[ARRAY_LEN(this->mUnk_20)]; ptr++) {
+    for (MapObjectProfile_Derived2_20** ptr = this->mUnk_20; ptr != &this->mUnk_20[ARRAY_LEN(this->mUnk_20)]; ptr++) {
         delete *ptr;
     }
 }
 
 void MapObjectProfile_Derived1::func_ov000_0209ccd8(unk32 param1, u32 param2) {
     if (this->mUnk_20[param1] == NULL) {
-        MapObjectProfile_Derived2_20 *ptr       = new(HeapIndex_1) MapObjectProfile_Derived2_20(param2);
-        MapObjectProfile_Derived2_20 **ppUnk_20 = this->mUnk_20;
+        MapObjectProfile_Derived2_20* ptr       = new(HeapIndex_1) MapObjectProfile_Derived2_20(param2);
+        MapObjectProfile_Derived2_20** ppUnk_20 = this->mUnk_20;
         ppUnk_20[param1]                        = ptr;
         ppUnk_20[param1]->func_ov000_0209cfdc(0, 0);
         ppUnk_20[param1]->func_ov000_020586b4(0, 0, 0, 0);
@@ -201,7 +201,7 @@ void MapObjectProfile_Derived1::vfunc_08() {
 }
 
 void MapObjectProfile_Derived1::vfunc_0C() {
-    for (MapObjectProfile_Derived2_20 **ptr = this->mUnk_20; ptr != &this->mUnk_20[ARRAY_LEN(this->mUnk_20)]; ptr++) {
+    for (MapObjectProfile_Derived2_20** ptr = this->mUnk_20; ptr != &this->mUnk_20[ARRAY_LEN(this->mUnk_20)]; ptr++) {
         if (*ptr != NULL && (*ptr)->mUnk_20.mUnk_04 != NULL) {
             (*ptr)->func_ov000_02058914(0);
         }
@@ -209,7 +209,7 @@ void MapObjectProfile_Derived1::vfunc_0C() {
 }
 
 void MapObjectProfile_Derived1::vfunc_10() {
-    for (MapObjectProfile_Derived2_20 **ptr = this->mUnk_20; ptr != &this->mUnk_20[ARRAY_LEN(this->mUnk_20)]; ptr++) {
+    for (MapObjectProfile_Derived2_20** ptr = this->mUnk_20; ptr != &this->mUnk_20[ARRAY_LEN(this->mUnk_20)]; ptr++) {
         if (*ptr != NULL) {
             DELETE(*ptr);
         }

@@ -54,7 +54,7 @@ public:
     ActorProfileUnkNSTN();
     ~ActorProfileUnkNSTN();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkNSTN *GetProfile();
+    static ActorProfileUnkNSTN* GetProfile();
 };

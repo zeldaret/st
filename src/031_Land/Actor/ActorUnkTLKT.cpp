@@ -9,7 +9,7 @@
 
 DECL_PROFILE(ActorProfileUnkTLKT);
 
-Actor *ActorProfileUnkTLKT::Create() {
+Actor* ActorProfileUnkTLKT::Create() {
     return new(HeapIndex_2) ActorUnkTLKT();
 }
 
@@ -82,7 +82,7 @@ void ActorUnkTLKT::vfunc_68() {
 void ActorUnkTLKT::vfunc_60(ActorState state) {
     switch (state) {
         case ActorUnkTLKTState_1: {
-            Actor *actor = this->func_ov031_020e3df8();
+            Actor* actor = this->func_ov031_020e3df8();
             if (this->mUnk_5C.mParams[0] == 0x0 && actor == NULL) {
                 this->vfunc_60(ActorUnkTLKTState_5);
                 return;
@@ -99,7 +99,7 @@ void ActorUnkTLKT::vfunc_60(ActorState state) {
             switch (this->mUnk_5C.mParams[1]) {
                 case 0x0: {
                     actorUnkSp40.mUnk_32 = 0x5;
-                    VecFx32 *pos         = data_027e0ce0->func_01fff148(PlayerType_Link);
+                    VecFx32* pos         = data_027e0ce0->func_01fff148(PlayerType_Link);
                     VecFx32_Copy(pos, &actorUnkSp40.mUnk_34);
                     actorUnkSp40.mUnk_08 |= 0x1;
                     actorUnkSp40.mUnk_08 |= 0x1;
@@ -135,7 +135,7 @@ void ActorUnkTLKT::vfunc_60(ActorState state) {
         case ActorUnkTLKTState_3:
             UnkStackStruct1 unkSp00;
             func_ov000_02072fd0(&unkSp00);
-            unkSp00.mUnk_04 = static_cast<MapObject_UnkStruct1 *>(static_cast<ActorUnkTLKT_9C *>(this));
+            unkSp00.mUnk_04 = static_cast<MapObject_UnkStruct1*>(static_cast<ActorUnkTLKT_9C*>(this));
 
             unkSp00.mUnk_3A   = 0x0;
             unkSp00.mUnk_3B   = 0x0;

@@ -33,7 +33,7 @@ public:
 
     ActorProfileUnkSCCN();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkSCCN *GetProfile();
+    static ActorProfileUnkSCCN* GetProfile();
 };

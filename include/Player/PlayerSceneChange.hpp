@@ -31,14 +31,14 @@ public:
     /* AD */ bool mUnk_AD;
     /* AE */ s16 mUnk_AE;
 
-    PlayerSceneChange(PlayerLinkActor_A0_84 *param1);
+    PlayerSceneChange(PlayerLinkActor_A0_84* param1);
 
     s16 func_ov112_02184bbc(s16 param1);
 
     /* 04 */ virtual ~PlayerSceneChange() override;
-    /* 0C */ virtual void vfunc_0C(const UnkStruct_PlayerGet_vfunc_0C_param1 *param1) override;
+    /* 0C */ virtual void vfunc_0C(const UnkStruct_PlayerGet_vfunc_0C_param1* param1) override;
     /* 10 */ virtual void vfunc_10(LinkState state, unk32 param2) override;
-    /* 1C */ virtual bool vfunc_1C(VecFx32 *param1) override;
+    /* 1C */ virtual bool vfunc_1C(VecFx32* param1) override;
 };
 
 class PlayerSceneChange2 : public LinkStateBase {
@@ -47,9 +47,9 @@ public:
     /* 54 */ VecFx32 mUnk_54;
     /* 60 */ VecFx32 mUnk_60;
 
-    PlayerSceneChange2(PlayerLinkActor_A0_84 *param1);
+    PlayerSceneChange2(PlayerLinkActor_A0_84* param1);
 
     /* 04 */ virtual ~PlayerSceneChange2() override;
-    /* 0C */ virtual void vfunc_0C(const UnkStruct_PlayerGet_vfunc_0C_param1 *param1) override;
+    /* 0C */ virtual void vfunc_0C(const UnkStruct_PlayerGet_vfunc_0C_param1* param1) override;
     /* 10 */ virtual void vfunc_10(LinkState state, unk32 param2) override;
 };

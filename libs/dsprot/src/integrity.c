@@ -13,7 +13,7 @@ u32 Integrity_ROMTest_IsGood(void);
 #define INTEGRITY_OBFS_OFFSET (ENC_VAL_1 & ~0xFFF)
 
 // This was likely not originally an inline, but an inline is able to match here nicely
-static inline u32 checkDecryptionWrapper(u8 *addr, u32 match_ret, u32 mismatch_ret) {
+static inline u32 checkDecryptionWrapper(u8* addr, u32 match_ret, u32 mismatch_ret) {
     u32 offset;
 
     addr += INTEGRITY_OBFS_OFFSET;
@@ -80,40 +80,40 @@ static inline u32 checkDecryptionWrapper(u8 *addr, u32 match_ret, u32 mismatch_r
 }
 
 u32 Integrity_MACOwner_IsBad(void) {
-    u8 *addr;
+    u8* addr;
     u32 ret;
 
-    addr = (u8 *) ADDR_PLUS_ADDEND(RunEncrypted_MACOwner_IsBad, ENC_VAL_1) - (ENC_VAL_1 * 2);
+    addr = (u8*) ADDR_PLUS_ADDEND(RunEncrypted_MACOwner_IsBad, ENC_VAL_1) - (ENC_VAL_1 * 2);
     ret  = (u32) addr + 1;
 
     return checkDecryptionWrapper(addr, 0, ret);
 }
 
 u32 Integrity_MACOwner_IsGood(void) {
-    u8 *addr;
+    u8* addr;
     u32 ret;
 
-    addr = (u8 *) ADDR_PLUS_ADDEND(RunEncrypted_MACOwner_IsGood, ENC_VAL_1) - (ENC_VAL_1 * 2);
+    addr = (u8*) ADDR_PLUS_ADDEND(RunEncrypted_MACOwner_IsGood, ENC_VAL_1) - (ENC_VAL_1 * 2);
     ret  = (u32) addr;
 
     return checkDecryptionWrapper(addr, ret + 1, 0);
 }
 
 u32 Integrity_ROMTest_IsBad(void) {
-    u8 *addr;
+    u8* addr;
     u32 ret;
 
-    addr = (u8 *) ADDR_PLUS_ADDEND(RunEncrypted_ROMTest_IsBad, ENC_VAL_1) - (ENC_VAL_1 * 2);
+    addr = (u8*) ADDR_PLUS_ADDEND(RunEncrypted_ROMTest_IsBad, ENC_VAL_1) - (ENC_VAL_1 * 2);
     ret  = (u32) addr + 1;
 
     return checkDecryptionWrapper(addr, 0, ret);
 }
 
 u32 Integrity_ROMTest_IsGood(void) {
-    u8 *addr;
+    u8* addr;
     u32 ret;
 
-    addr = (u8 *) ADDR_PLUS_ADDEND(RunEncrypted_ROMTest_IsGood, ENC_VAL_1) - (ENC_VAL_1 * 2);
+    addr = (u8*) ADDR_PLUS_ADDEND(RunEncrypted_ROMTest_IsGood, ENC_VAL_1) - (ENC_VAL_1 * 2);
     ret  = (u32) addr;
 
     return checkDecryptionWrapper(addr, ret + 1, 0);

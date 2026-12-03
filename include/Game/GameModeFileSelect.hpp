@@ -37,5 +37,5 @@ public:
     /* 20 */ virtual void vfunc_20() override;
     /* 30 */
 
-    static GameModeFileSelect *Create();
+    static GameModeFileSelect* Create();
 };

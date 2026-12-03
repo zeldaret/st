@@ -11,7 +11,7 @@
 
 class ActorUnkCAMA_C4 : public Actor_C4 {
 public:
-    ActorUnkCAMA_C4(Actor *param1);
+    ActorUnkCAMA_C4(Actor* param1);
 
     /* 00 */ virtual bool vfunc_00(RefStruct ref, unk32 param2) override;
     /* 04 */ virtual bool vfunc_04() override;
@@ -36,16 +36,16 @@ public:
     ActorProfileUnkCAMA();
     ~ActorProfileUnkCAMA();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkCAMA *GetProfile();
+    static ActorProfileUnkCAMA* GetProfile();
 };
 
 // --- Actor CAMB ---
 
 class ActorUnkCAMB_C4 : public Actor_C4 {
 public:
-    ActorUnkCAMB_C4(Actor *param1);
+    ActorUnkCAMB_C4(Actor* param1);
 
     /* 00 */ virtual bool vfunc_00(RefStruct ref, unk32 param2) override;
     /* 04 */ virtual bool vfunc_04() override;
@@ -70,16 +70,16 @@ public:
     ActorProfileUnkCAMB();
     ~ActorProfileUnkCAMB();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkCAMB *GetProfile();
+    static ActorProfileUnkCAMB* GetProfile();
 };
 
 // --- Actor CAMS ---
 
 class ActorUnkCAMS_C4 : public Actor_C4 {
 public:
-    ActorUnkCAMS_C4(Actor *param1);
+    ActorUnkCAMS_C4(Actor* param1);
 
     /* 00 */ virtual bool vfunc_00(RefStruct ref, unk32 param2) override;
     /* 04 */ virtual bool vfunc_04() override;
@@ -104,7 +104,7 @@ public:
     ActorProfileUnkCAMS();
     ~ActorProfileUnkCAMS();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkCAMS *GetProfile();
+    static ActorProfileUnkCAMS* GetProfile();
 };

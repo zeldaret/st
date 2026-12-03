@@ -6,8 +6,7 @@
 
 #include <nitro/gx.h>
 
-void UnkStruct_0204a110::func_ov001_020bd514(unk32 param1, GameModeMgrCreateCallback createCallback, bool param3,
-                                             bool param4) {
+void UnkStruct_0204a110::func_ov001_020bd514(unk32 param1, GameModeMgrCreateCallback createCallback, bool param3, bool param4) {
     this->func_02018c90(param1);
 
     if (param1 == 4) {
@@ -76,7 +75,7 @@ void UnkStruct_0204a110::func_ov001_020bd68c(void) {
     this->mpManager->func_02018a8c();
 }
 
-UnkStruct_0204a088 *UnkStruct_0204a088::Create() {
+UnkStruct_0204a088* UnkStruct_0204a088::Create() {
     return new(HeapIndex_1) UnkStruct_0204a088();
 }
 
@@ -100,7 +99,7 @@ void UnkStruct_0204a088::func_ov001_020bd6f8() {
 
 DECL_INSTANCE_CTOR(UnkStruct_0204a088, data_0204a088);
 
-void GameModeManagerBase_004::func_ov001_020bd734(const s16 *param1) {
+void GameModeManagerBase_004::func_ov001_020bd734(const s16* param1) {
     unk32 uVar3 = data_0204999c.func_02013014();
 
     for (int i = 0; param1[i] != 0x3C; i++) {

@@ -6,7 +6,7 @@
 
 DECL_PROFILE(ActorProfileUnkNORE);
 
-Actor *ActorProfileUnkNORE::Create() {
+Actor* ActorProfileUnkNORE::Create() {
     return new(HeapIndex_2) ActorUnkNORE();
 }
 
@@ -18,7 +18,7 @@ ActorUnkNORE::ActorUnkNORE() {}
 bool ActorUnkNORE::Init(unk32 param1) {
     Vec2bCpp local_vec;
 
-    MapManagerBase *unk_obj = gpCourseManager->mpMapMgr;
+    MapManagerBase* unk_obj = gpCourseManager->mpMapMgr;
 
     func_01ffedac(&local_vec, &this->mPos);
 

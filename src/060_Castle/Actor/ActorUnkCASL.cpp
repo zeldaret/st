@@ -5,7 +5,7 @@
 
 DECL_PROFILE(ActorProfileUnkCASL);
 
-Actor *ActorProfileUnkCASL::Create() {
+Actor* ActorProfileUnkCASL::Create() {
     return new(HeapIndex_2) ActorUnkCASL();
 }
 

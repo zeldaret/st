@@ -34,7 +34,7 @@ public:
     ActorProfileUnkEFIK();
     ~ActorProfileUnkEFIK();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkEFIK *GetProfile();
+    static ActorProfileUnkEFIK* GetProfile();
 };

@@ -54,7 +54,7 @@ typedef struct OSMessageQueue {
 } OSMessageQueue;
 
 // TODO: Maybe align is wrong? g_msgBuf in PM4 is aligned by 8 with 4 bytes of padding before it
-typedef void *OSMessage ATTRIBUTE_ALIGN(8);
+typedef void* OSMessage ATTRIBUTE_ALIGN(8);
 
 typedef struct OSDma {
     /* 00 */ vu32 src;
@@ -80,11 +80,11 @@ inline void OS_SpinWait(u32 param1) {
 void _OS_Panic();
 
 #ifdef DEBUG
-void OS_TPrintf(const char *format, ...) {}
-void OS_Printf(const char *format, ...) {}
-void OS_TVPrintf(const char *format, va_list args) {}
-void OS_TPanic(const char *message) {}
-void OS_Panic(const char *message) {}
+void OS_TPrintf(const char* format, ...) {}
+void OS_Printf(const char* format, ...) {}
+void OS_TVPrintf(const char* format, va_list args) {}
+void OS_TPanic(const char* message) {}
+void OS_Panic(const char* message) {}
 #else
     #define OS_TPrintf(...)
     #define OS_Printf(...)
@@ -98,18 +98,18 @@ void OS_ResetSystem(u32);
 void OS_Sleep(u32 time);
 
 #ifdef DEBUG
-void OS_CheckStack(OSThread *thread);
+void OS_CheckStack(OSThread* thread);
 #else
     #define OS_CheckStack(thread)
 #endif
 
-void OS_InitMessageQueue(OSMessageQueue *queue, OSMessage *buf, u32 bufLength);
-void OS_ReceiveMessage(OSMessageQueue *queue, OSMessage *message, u32 block);
-void OS_SendMessage(OSMessageQueue *queue, OSMessage message, u32 block);
+void OS_InitMessageQueue(OSMessageQueue* queue, OSMessage* buf, u32 bufLength);
+void OS_ReceiveMessage(OSMessageQueue* queue, OSMessage* message, u32 block);
+void OS_SendMessage(OSMessageQueue* queue, OSMessage message, u32 block);
 
-void OS_CreateAlarm(OSAlarm *alarm);
-void OS_SetPeriodicAlarm(OSAlarm *alarm, OSTime, OSTime, void (*callback)(void *arg), void *arg);
-void OS_CancelAlarm(OSAlarm *alarm);
+void OS_CreateAlarm(OSAlarm* alarm);
+void OS_SetPeriodicAlarm(OSAlarm* alarm, OSTime, OSTime, void (*callback)(void* arg), void* arg);
+void OS_CancelAlarm(OSAlarm* alarm);
 
 OSTime OS_GetTick(void);
 
@@ -128,7 +128,7 @@ void OSi_ReferSymbol(void);
 
 void OS_func_0013(s32, void (*)(u32), u32);
 
-void OS_func_0094(OSAlarm *timer, u64 time, void *callback, void *arg);
+void OS_func_0094(OSAlarm* timer, u64 time, void* callback, void* arg);
 
 u32 OS_func_0159(void);
 
@@ -139,17 +139,17 @@ s32 OS_func_0171(u32, u32, u32);
 s32 OS_func_0174(void);
 BOOL OS_IsRunOnEmulator(void);
 
-void OS_GetMacAddress(u8 *);
+void OS_GetMacAddress(u8*);
 void OS_ReleaseLockID(u32);
-void OS_GetLowEntropyData(void *param1);
+void OS_GetLowEntropyData(void* param1);
 
 void OS_func_0149(u32, u32, u32);
 
-inline void *OS_Alloc(u32 size) {
+inline void* OS_Alloc(u32 size) {
     return OS_AllocFromHeap(OS_ARENA_MAIN, OS_CURRENT_HEAP_HANDLE, size);
 }
 
-inline void OS_Free(void *ptr) {
+inline void OS_Free(void* ptr) {
     OS_FreeFromHeap(OS_ARENA_MAIN, OS_CURRENT_HEAP_HANDLE, ptr);
 }
 
@@ -180,7 +180,7 @@ inline void OS_SetNdsSlotAccess(u32 processor) {
     REG_EXMEM_CNT = (REG_EXMEM_CNT & ~OS_EXMEM_CNT_NDS_SLOT_ACCESS) | (processor << OS_EXMEM_CNT_NDS_SLOT_ACCESS_SHIFT);
 }
 
-int OS_SNPrintf(char *, size_t, const char *, ...);
+int OS_SNPrintf(char*, size_t, const char*, ...);
 
 #ifdef __cplusplus
 } // extern "C"

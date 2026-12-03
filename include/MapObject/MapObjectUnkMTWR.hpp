@@ -28,7 +28,7 @@ public:
     MapObjectProfileUnkMTWR();
     ~MapObjectProfileUnkMTWR();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkMTWR *GetProfile();
+    static MapObjectProfileUnkMTWR* GetProfile();
 };

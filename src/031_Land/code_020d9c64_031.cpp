@@ -15,15 +15,15 @@ UnkStruct_027e0ce0_1C_D4::UnkStruct_027e0ce0_1C_D4() :
 
 THUMB_END
 
-bool UnkStruct_ov031_02112b24::vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4 *param2, const VecFx32 *param3,
-                                        const VecFx32 *param4) {
+bool UnkStruct_ov031_02112b24::vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4* param2, const VecFx32* param3,
+                                        const VecFx32* param4) {
 #pragma unused(param2, param3, param4)
     if (ref.common.unk_00 == 0x1000) {
         RefStruct sp8;
         MapObjRef sp4 = ref.moRef;
         Vec2bCpp sp0  = sp4.GetUnk02();
 
-        MapObject *pMapObj = gpMapObjManager->func_01fff498(sp0);
+        MapObject* pMapObj = gpMapObjManager->func_01fff498(sp0);
 
         //! @bug: it doesn't check if `pMapObj` is NULL
         if (GET_FLAG(pMapObj->mFlags, MapObjFlag_7)) {
@@ -35,7 +35,7 @@ bool UnkStruct_ov031_02112b24::vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4 
     return false;
 }
 
-void UnkStruct_ov031_02112b24::func_ov031_020da274(const VecFx32 *param1, const VecFx32 *param2, u16 param3) {
+void UnkStruct_ov031_02112b24::func_ov031_020da274(const VecFx32* param1, const VecFx32* param2, u16 param3) {
     Sphere sp94;
     UnkStruct_ov031_020e5d18_00 sp7C;
     Sphere sp6C;
@@ -47,7 +47,7 @@ void UnkStruct_ov031_02112b24::func_ov031_020da274(const VecFx32 *param1, const 
         u32 pad[3];
         RefStruct ref;
     } sp24;
-    Actor **var_r8;
+    Actor** var_r8;
     bool var_r9;
 
     this->mUnk_08 = param3;
@@ -86,7 +86,7 @@ void UnkStruct_ov031_02112b24::func_ov031_020da274(const VecFx32 *param1, const 
 
     RefStruct unk_A4 = this->mUnk_04->mUnk_A4;
     if (!unk_A4.IsEmpty()) {
-        Actor *temp_r0_3 = gpActorManager->func_01fff3b4(unk_A4);
+        Actor* temp_r0_3 = gpActorManager->func_01fff3b4(unk_A4);
 
         if (temp_r0_3 == NULL) {
             this->mUnk_04->mUnk_A4.Reset();
@@ -117,7 +117,7 @@ void UnkStruct_ov031_02112b24::func_ov031_020da274(const VecFx32 *param1, const 
     }
 }
 
-bool UnkStruct_ov031_02112b18::vfunc_00(Actor *pActor) {
+bool UnkStruct_ov031_02112b18::vfunc_00(Actor* pActor) {
     bool var_r0 = false;
     bool var_r3 = pActor->IsVisible() && pActor->IsFlag12();
 

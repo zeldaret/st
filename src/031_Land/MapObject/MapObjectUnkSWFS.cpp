@@ -5,7 +5,7 @@
 
 DECL_PROFILE(MapObjectProfileUnkSWFS);
 
-MapObject *MapObjectProfileUnkSWFS::Create() {
+MapObject* MapObjectProfileUnkSWFS::Create() {
     return new(HeapIndex_2) MapObjectUnkSWFS();
 }
 
@@ -29,9 +29,9 @@ void MapObjectUnkSWFS::func_ov031_0210d664(void) {}
 void MapObjectUnkSWFS::func_ov031_0210d710(void) {}
 void MapObjectUnkSWFS::func_ov031_0210d750(void) {}
 #if IS_JP
-void MapObjectUnkSWFS::func_ov031_0210d794(VecFx32 *param1, unk32 param2) {}
+void MapObjectUnkSWFS::func_ov031_0210d794(VecFx32* param1, unk32 param2) {}
 #else
-void MapObjectUnkSWFS::func_ov031_0210d794(VecFx32 *param1, unk32 param2, unk32 param3) {}
+void MapObjectUnkSWFS::func_ov031_0210d794(VecFx32* param1, unk32 param2, unk32 param3) {}
 #endif
 void MapObjectUnkSWFS::func_ov031_0210d924(void) {}
 void MapObjectUnkSWFS::func_ov031_0210d968(void) {}

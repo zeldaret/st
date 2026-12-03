@@ -30,8 +30,8 @@ public:
     /* 18 */ virtual bool Init(unk32 param1) override;
     /* 20 */ virtual void Update(void) override;
     /* 24 */ virtual void vfunc_24(void) override;
-    /* 54 */ virtual G3d_Model *vfunc_54(void) override;
-    /* 58 */ virtual G3d_Model *vfunc_58(void) override;
+    /* 54 */ virtual G3d_Model* vfunc_54(void) override;
+    /* 58 */ virtual G3d_Model* vfunc_58(void) override;
 };
 
 class ActorProfileUnkRMSW : public ActorProfile_Derived1 {
@@ -40,7 +40,7 @@ public:
 
     ActorProfileUnkRMSW();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkRMSW *GetProfile();
+    static ActorProfileUnkRMSW* GetProfile();
 };

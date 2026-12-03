@@ -36,7 +36,7 @@ public:
     MapObjectProfileUnkMBBS();
     ~MapObjectProfileUnkMBBS();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkMBBS *GetProfile();
+    static MapObjectProfileUnkMBBS* GetProfile();
 };

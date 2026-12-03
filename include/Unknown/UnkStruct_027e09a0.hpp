@@ -30,27 +30,27 @@ public:
 
 class UnkStruct_027e09a0 : public AutoInstance<UnkStruct_027e09a0> {
 public:
-    /* 00 */ CourseListEntry **mpCourseTable; // elements from courselist.clb
-    /* 04 */ UnkFileSystem5 *mpCourseFile;
+    /* 00 */ CourseListEntry** mpCourseTable; // elements from courselist.clb
+    /* 04 */ UnkFileSystem5* mpCourseFile;
     /* 08 */ unk8 mUnk_08[0x10];
     /* 18 */
 
     UnkStruct_027e09a0();
     ~UnkStruct_027e09a0();
 
-    CourseListEntry *GetCourseEntry(u32 sceneIndex);
-    UnkStruct_func_ov000_020702a8 *func_ov000_020702a8(u32 sceneIndex);
+    CourseListEntry* GetCourseEntry(u32 sceneIndex);
+    UnkStruct_func_ov000_020702a8* func_ov000_020702a8(u32 sceneIndex);
     unk32 GetRoomEntryIndex();
-    CourseListRoomEntry *GetRoomEntry(u32 sceneIndex, unk32 param2);
-    u32 GetSceneIndexFromName(const char *sceneName);
+    CourseListRoomEntry* GetRoomEntry(u32 sceneIndex, unk32 param2);
+    u32 GetSceneIndexFromName(const char* sceneName);
     bool func_ov000_02070378(u32 param1);
-    void func_ov000_02070310(u32 sceneIndex, u8 roomIndex, void *param3);
+    void func_ov000_02070310(u32 sceneIndex, u8 roomIndex, void* param3);
 
     // overlay 1
     void InitCourseTable();
 
-    static UnkStruct_027e09a0 *Create();
+    static UnkStruct_027e09a0* Create();
     static void Destroy();
 };
 
-extern UnkStruct_027e09a0 *data_027e09a0;
+extern UnkStruct_027e09a0* data_027e09a0;

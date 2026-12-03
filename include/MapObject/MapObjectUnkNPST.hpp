@@ -48,7 +48,7 @@ public:
     MapObjectProfileUnkNPST();
     ~MapObjectProfileUnkNPST();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkNPST *GetProfile();
+    static MapObjectProfileUnkNPST* GetProfile();
 };

@@ -2,18 +2,18 @@
 #include "Player/PlayerSceneChange.hpp"
 #include "Unknown/UnkStruct_027e0ce0.hpp"
 
-PlayerSceneChange2::PlayerSceneChange2(PlayerLinkActor_A0_84 *param1) :
+PlayerSceneChange2::PlayerSceneChange2(PlayerLinkActor_A0_84* param1) :
     LinkStateBase(param1) {
     this->mUnk_54 = *this->mUnk_34;
     this->mUnk_60 = *this->mUnk_34;
 }
 
 // non-matching
-void PlayerSceneChange2::vfunc_0C(const UnkStruct_PlayerGet_vfunc_0C_param1 *param1) {
+void PlayerSceneChange2::vfunc_0C(const UnkStruct_PlayerGet_vfunc_0C_param1* param1) {
     s16 auStack_18[12];
     s16 auStack_2c;
 
-    VecFx32 *pVVar1 = this->mUnk_38;
+    VecFx32* pVVar1 = this->mUnk_38;
     pVVar1->x       = 0;
     pVVar1->y       = 0;
     pVVar1->z       = 0;
@@ -51,19 +51,18 @@ void PlayerSceneChange2::vfunc_0C(const UnkStruct_PlayerGet_vfunc_0C_param1 *par
             this->mUnk_54.z = this->mUnk_34->z;
             this->mUnk_60   = param1->params.type2.unk_00;
 
-            func_ov000_0205d65c(&auStack_2c, &this->mUnk_60, (VecFx32 *) &this->mUnk_54, this->mUnk_40->angle_u);
+            func_ov000_0205d65c(&auStack_2c, &this->mUnk_60, (VecFx32*) &this->mUnk_54, this->mUnk_40->angle_u);
             this->mUnk_40->angle_u = auStack_2c;
 
             this->mpLink->func_ov000_0208cac8(&this->mUnk_60, 0);
-            this->mUnk_48->func_ov000_020830a4(0x00, this->mpLink->mCharacter, 0x01, 0x01,
-                                               this->mpLink->func_ov000_0208dc98());
+            this->mUnk_48->func_ov000_020830a4(0x00, this->mpLink->mCharacter, 0x01, 0x01, this->mpLink->func_ov000_0208dc98());
             this->mUnk_48->func_ov000_020830d4(*this->mUnk_40, this->mUnk_30->func_ov000_02093718(),
                                                this->mUnk_30->func_ov000_0209378c(), NULL);
             break;
         case LinkState_68:
             this->mpLink->func_ov000_0208cac8(&this->mUnk_60, 0);
 
-            func_ov000_0205d65c(&auStack_2c, this->mUnk_34, (VecFx32 *) &this->mUnk_54, this->mUnk_40->angle_u);
+            func_ov000_0205d65c(&auStack_2c, this->mUnk_34, (VecFx32*) &this->mUnk_54, this->mUnk_40->angle_u);
             this->mUnk_40->angle_u = auStack_2c;
 
             this->mUnk_2C->mUnk_26 = 0;

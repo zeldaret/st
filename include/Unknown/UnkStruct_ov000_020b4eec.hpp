@@ -11,7 +11,7 @@ public:
 
     UnkStruct_ov000_020b4eec();
 
-    GameSaveSlot *func_ov001_020be12c();
+    GameSaveSlot* func_ov001_020be12c();
 };
 
 extern UnkStruct_ov000_020b4eec data_ov000_020b4eec;

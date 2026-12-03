@@ -14,22 +14,22 @@ public:
     /* 00 (base) */
     /* 24 */
 
-    ActorUnkNSSW_0E0(ActorUnkNSSW *param1);
+    ActorUnkNSSW_0E0(ActorUnkNSSW* param1);
 
     /* 00 */ virtual bool vfunc_00(RefStruct ref, unk32 param2) override;
     /* 04 */ virtual bool vfunc_04() override;
-    /* 0C */ virtual void vfunc_0C(VecFx32 *param1) override;
+    /* 0C */ virtual void vfunc_0C(VecFx32* param1) override;
 };
 
 class ActorUnkNSSW_104 : public UnkStruct_ov031_Items_01 {
 public:
     /* 00 (base) */
-    /* 2C */ ActorUnkNSSW *mUnk_2C;
+    /* 2C */ ActorUnkNSSW* mUnk_2C;
     /* 30 */
 
-    ActorUnkNSSW_104(ActorUnkNSSW *actor);
+    ActorUnkNSSW_104(ActorUnkNSSW* actor);
 
-    /* 10 */ virtual void vfunc_10(const Actor *actor) override;
+    /* 10 */ virtual void vfunc_10(const Actor* actor) override;
 };
 
 #if IS_JP
@@ -37,14 +37,14 @@ class ActorUnkNSSW_138 : public UnkStruct_ov031_Items_00 {
 public:
     /* 00 (base) */
     /* 04 */ unk32 mUnk_04;
-    /* 08 */ ActorUnkNSSW *mUnk_08;
+    /* 08 */ ActorUnkNSSW* mUnk_08;
 
-    ActorUnkNSSW_138(ActorUnkNSSW *actor) :
+    ActorUnkNSSW_138(ActorUnkNSSW* actor) :
         UnkStruct_ov031_Items_00(),
         mUnk_08(actor) {}
 
-    /* 0C */ virtual bool vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4 *param2, const VecFx32 *param3,
-                                   const VecFx32 *param4) override;
+    /* 0C */ virtual bool vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4* param2, const VecFx32* param3,
+                                   const VecFx32* param4) override;
 };
 #endif
 
@@ -69,8 +69,8 @@ public:
     /* 178 - 184 */ unk32 mUnk_178;
     /* 17C - 188 */ unk32 mUnk_17C;
     /* 180 - 18C */ unk32 mUnk_180;
-    /* 184 - 190 */ MapObjectUnkSWSW *mUnk_184;
-    /* 188 - 194 */ MapObjectUnkSWSW *mUnk_188;
+    /* 184 - 190 */ MapObjectUnkSWSW* mUnk_184;
+    /* 188 - 194 */ MapObjectUnkSWSW* mUnk_188;
     /* 18C - 198 */ unk16 mUnk_18C;
     /* 190 - 19C */ VecFx32Cpp mUnk_190;
     /* 19C - 1A8 */ bool mUnk_19C;
@@ -93,13 +93,13 @@ public:
     void func_ov032_02120894(unk32 param1);
     void func_ov032_02120b34(RefStruct ref);
     void func_ov032_02120b6c();
-    void func_ov032_02120b7c(VecFx32 *param1);
+    void func_ov032_02120b7c(VecFx32* param1);
     void func_ov032_02120bc0();
-    void func_ov032_02120bfc(Actor *actor);
+    void func_ov032_02120bfc(Actor* actor);
 #if IS_JP
-    void func_ov032_02122b0c(MapObject *mapObject);
+    void func_ov032_02122b0c(MapObject* mapObject);
 #endif
-    void func_ov032_02120c64(MapObjectUnkSWSW *param1);
+    void func_ov032_02120c64(MapObjectUnkSWSW* param1);
 };
 
 class ActorProfileUnkNSSW : public ActorProfile {
@@ -108,7 +108,7 @@ public:
 
     ActorProfileUnkNSSW();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkNSSW *GetProfile();
+    static ActorProfileUnkNSSW* GetProfile();
 };

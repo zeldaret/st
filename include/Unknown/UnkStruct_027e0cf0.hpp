@@ -17,4 +17,4 @@ public:
     ~UnkStruct_027e0cf0();
 };
 
-extern UnkStruct_027e0cf0 *data_027e0cf0;
+extern UnkStruct_027e0cf0* data_027e0cf0;

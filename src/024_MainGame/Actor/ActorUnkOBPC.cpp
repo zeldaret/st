@@ -9,7 +9,7 @@
 
 DECL_PROFILE(ActorProfileUnkOBPC);
 
-Actor *ActorProfileUnkOBPC::Create() {
+Actor* ActorProfileUnkOBPC::Create() {
     return new(HeapIndex_2) ActorUnkOBPC();
 }
 
@@ -117,8 +117,8 @@ void ActorUnkOBPC::SetState(ActorState state, int param2) {
 
 bool ActorUnkOBPC::func_ov024_020d7154(void) {
     u8 temp_r4              = this->mUnk_5C.mParams[0];
-    MapManagerBase *temp_r5 = gpCourseManager->mpMapMgr;
-    ActorManager *pActorMgr;
+    MapManagerBase* temp_r5 = gpCourseManager->mpMapMgr;
+    ActorManager* pActorMgr;
     VecFx32 sp10;
 
     switch (this->mUnk_94) {
@@ -132,7 +132,7 @@ bool ActorUnkOBPC::func_ov024_020d7154(void) {
         case 2: {
             pActorMgr = gpActorManager;
             UnkStruct_ov000_020b3000 sp8(ActorId_KEYB);
-            Actor **ppActor = pActorMgr->func_01fff350(&sp8, pActorMgr->mActorTable);
+            Actor** ppActor = pActorMgr->func_01fff350(&sp8, pActorMgr->mActorTable);
 
             if (ppActor == pActorMgr->mUnk_08) {
                 return false;
@@ -144,7 +144,7 @@ bool ActorUnkOBPC::func_ov024_020d7154(void) {
         default: {
             pActorMgr = gpActorManager;
             UnkStruct_ov000_020b3000 sp0(ActorId_KEYT);
-            Actor **ppActor = pActorMgr->func_01fff350(&sp0, pActorMgr->mActorTable);
+            Actor** ppActor = pActorMgr->func_01fff350(&sp0, pActorMgr->mActorTable);
 
             if (ppActor == pActorMgr->mUnk_08) {
                 return false;

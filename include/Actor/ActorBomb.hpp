@@ -23,31 +23,31 @@ enum ActorBombState_ {
 class ActorBomb_19C : public UnkStruct_ov031_Items_01 {
 public:
     /* 00 (base) */
-    /* 2C */ Actor *mUnk_2C;
+    /* 2C */ Actor* mUnk_2C;
     /* 30 */
 
-    ActorBomb_19C(Actor *param1);
+    ActorBomb_19C(Actor* param1);
 
     // data_ov031_02112c94
-    /* 10 */ virtual void vfunc_10(const Actor *actor) override;
+    /* 10 */ virtual void vfunc_10(const Actor* actor) override;
 };
 
 class ActorBomb_180 : public UnkStruct_ov031_Items_00 {
 public:
     /* 00 (base) */
     /* 04 */ u16 mUnk_04;
-    /* 08 */ Actor *mUnk_08;
+    /* 08 */ Actor* mUnk_08;
     /* 0C */ VecFx32 mUnk_0C; // cylinder ?
     /* 18 */ RefStruct mUnk_18;
     /* 1C */
 
-    ActorBomb_180(Actor *param1);
+    ActorBomb_180(Actor* param1);
 
     // data_ov031_02112c78
     /* 00 */ virtual ~ActorBomb_180() override;
-    /* 08 */ virtual bool vfunc_08(const UnkStruct_ov031_020f3310 *param1, unk32 param2) override;
-    /* 0C */ virtual bool vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4 *param2, const VecFx32 *param3,
-                                   const VecFx32 *param4) override;
+    /* 08 */ virtual bool vfunc_08(const UnkStruct_ov031_020f3310* param1, unk32 param2) override;
+    /* 0C */ virtual bool vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4* param2, const VecFx32* param3,
+                                   const VecFx32* param4) override;
     /* 10 */ virtual bool vfunc_10(RefStruct param1, unk32 param2) override;
 };
 
@@ -60,7 +60,7 @@ public:
     ~ActorBomb_ov031_020e2134() {} // required to fix function order
 
     // data_ov031_02112cb0
-    /* 08 */ virtual bool vfunc_08(const UnkStruct_ov031_020f3310 *param1, unk32 param2) override;
+    /* 08 */ virtual bool vfunc_08(const UnkStruct_ov031_020f3310* param1, unk32 param2) override;
 };
 
 class ActorBomb : public Actor {
@@ -73,7 +73,7 @@ public:
     /* 134 */ Actor_9C mUnk_134;
     /* 154 */ Sphere mUnk_154;
     /* 164 */ ActorBomb_unk mUnk_164[0x2];
-    /* 17C */ VecFx32 *mUnk_17C;
+    /* 17C */ VecFx32* mUnk_17C;
     /* 180 */ ActorBomb_180 mUnk_180;
     /* 19C */ ActorBomb_19C mUnk_19C;
     /* 1CC */ VecFx32 mUnk_1CC;
@@ -103,20 +103,20 @@ public:
     /* 24 */ virtual void vfunc_24() override;
     /* 2C */ virtual void vfunc_2C(unk32 param1) override;
     /* 38 */ virtual bool Grab(ActorGrabParams grabParams) override;
-    /* 3C */ virtual bool Drop(ActorGrabParams grabParams, const VecFx32 *pVel) override;
+    /* 3C */ virtual bool Drop(ActorGrabParams grabParams, const VecFx32* pVel) override;
 
     // check if really in ActorUnkBomb
-    G3d_Model *func_ov031_020e1540(u16 param1);
-    UnkStruct_ov000_02058a84 *func_ov031_020e15d0(u16 param1);
+    G3d_Model* func_ov031_020e1540(u16 param1);
+    UnkStruct_ov000_02058a84* func_ov031_020e15d0(u16 param1);
     void func_ov031_020e17f4();
 
-    static void func_ov031_020e1634(G3d_RenderState *param1);
+    static void func_ov031_020e1634(G3d_RenderState* param1);
 
     //
     void func_ov031_020e18a0();
     void SetState(ActorState state);
     void func_ov031_020e1908();
-    void func_ov031_020e1920(const VecFx32 *param1);
+    void func_ov031_020e1920(const VecFx32* param1);
     void func_ov031_020e193c();
     void func_ov031_020e1b1c();
     void func_ov031_020e1b7c();
@@ -140,10 +140,10 @@ public:
     void func_ov031_020e238c();
     bool func_ov031_020e25bc();
     bool func_ov031_020e262c();
-    void func_ov031_020e2680(VecFx32 *param1);
-    void func_ov031_020e2780(VecFx32 *param1);
-    fx32 func_ov031_020e2820(UnkStruct_ov031_Items_00 *param1);
-    fx32 func_ov031_020e295c(UnkStruct_ov031_Items_00 *param1);
+    void func_ov031_020e2680(VecFx32* param1);
+    void func_ov031_020e2780(VecFx32* param1);
+    fx32 func_ov031_020e2820(UnkStruct_ov031_Items_00* param1);
+    fx32 func_ov031_020e295c(UnkStruct_ov031_Items_00* param1);
     void func_ov031_020e2a9c();
     bool func_ov031_020e2b40();
     void func_ov031_020e2c2c();
@@ -155,7 +155,7 @@ public:
 
     ActorProfileBomb();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileBomb *GetProfile();
+    static ActorProfileBomb* GetProfile();
 };

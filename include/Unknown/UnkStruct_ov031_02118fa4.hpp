@@ -18,4 +18,4 @@ public:
     unk32 func_ov009_020b670c(unk32 param1);
 };
 
-extern UnkStruct_ov031_02118fa4 *data_ov031_02118fa4;
+extern UnkStruct_ov031_02118fa4* data_ov031_02118fa4;

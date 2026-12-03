@@ -7,7 +7,7 @@ void ActorEventIcon::vfunc_24() {
     this->func_ov017_020c002c();
 }
 
-void ActorEventIcon::vfunc_30(Actor_vfunc_30 *param1) {
+void ActorEventIcon::vfunc_30(Actor_vfunc_30* param1) {
     Vec2s sp4;
     bool var_r1;
 

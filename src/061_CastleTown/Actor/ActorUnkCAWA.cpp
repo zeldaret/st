@@ -5,7 +5,7 @@
 
 DECL_PROFILE(ActorProfileUnkCAWA);
 
-Actor *ActorProfileUnkCAWA::Create() {
+Actor* ActorProfileUnkCAWA::Create() {
     return new(HeapIndex_2) ActorUnkCAWA();
 }
 

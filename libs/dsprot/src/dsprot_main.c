@@ -8,12 +8,12 @@
 #include "dsprot/rom_test.h"
 
 // Functions to be encrypted (cannot be called directly)
-u32 DetectFlashcart(void *callback);
-u32 DetectNotFlashcart(void *callback);
-u32 DetectEmulator(void *callback);
-u32 DetectNotEmulator(void *callback);
-u32 DetectDummy(void *callback);
-u32 DetectNotDummy(void *callback);
+u32 DetectFlashcart(void* callback);
+u32 DetectNotFlashcart(void* callback);
+u32 DetectEmulator(void* callback);
+u32 DetectNotEmulator(void* callback);
+u32 DetectDummy(void* callback);
+u32 DetectNotDummy(void* callback);
 
 #define DSP_OBFS_OFFSET (0x320)
 
@@ -28,7 +28,7 @@ enum {
 };
 
 // This was likely not originally an inline, but an inline is able to match here nicely
-static inline u32 dsprotMain(u32 *func_queue, int expected_result, void *callback) {
+static inline u32 dsprotMain(u32* func_queue, int expected_result, void* callback) {
     BOOL ret;
     BOOL func_result;
     s32 compare_sum;
@@ -62,7 +62,7 @@ static inline u32 dsprotMain(u32 *func_queue, int expected_result, void *callbac
     return (u32) ret;
 }
 
-u32 DetectFlashcart(void *callback) {
+u32 DetectFlashcart(void* callback) {
     u32 func_queue[32];
 
     func_queue[2] = FUNC_QUEUE_END;
@@ -72,7 +72,7 @@ u32 DetectFlashcart(void *callback) {
     return dsprotMain(&func_queue[0], EXPECT_FALSE, callback);
 }
 
-u32 DetectNotFlashcart(void *callback) {
+u32 DetectNotFlashcart(void* callback) {
     u32 func_queue[32];
 
     func_queue[2] = FUNC_QUEUE_END;
@@ -82,7 +82,7 @@ u32 DetectNotFlashcart(void *callback) {
     return dsprotMain(&func_queue[0], EXPECT_TRUE, callback);
 }
 
-u32 DetectEmulator(void *callback) {
+u32 DetectEmulator(void* callback) {
     u32 func_queue[32];
 
     func_queue[2] = FUNC_QUEUE_END;
@@ -92,7 +92,7 @@ u32 DetectEmulator(void *callback) {
     return dsprotMain(&func_queue[0], EXPECT_FALSE, callback);
 }
 
-u32 DetectNotEmulator(void *callback) {
+u32 DetectNotEmulator(void* callback) {
     u32 func_queue[32];
 
     func_queue[2] = FUNC_QUEUE_END;
@@ -102,20 +102,20 @@ u32 DetectNotEmulator(void *callback) {
     return dsprotMain(&func_queue[0], EXPECT_TRUE, callback);
 }
 
-u32 DetectDummy(void *callback) {
+u32 DetectDummy(void* callback) {
     u32 func_queue[32];
 
     // Prevent optimization of the function queue processing
-    *(u32 *) &func_queue[0] = FUNC_QUEUE_END;
+    *(u32*) &func_queue[0] = FUNC_QUEUE_END;
 
     return dsprotMain(&func_queue[0], EXPECT_FALSE, callback);
 }
 
-u32 DetectNotDummy(void *callback) {
+u32 DetectNotDummy(void* callback) {
     u32 func_queue[32];
 
     // Prevent optimization of the function queue processing
-    *(u32 *) &func_queue[0] = FUNC_QUEUE_END;
+    *(u32*) &func_queue[0] = FUNC_QUEUE_END;
 
     return dsprotMain(&func_queue[0], EXPECT_TRUE, callback);
 }

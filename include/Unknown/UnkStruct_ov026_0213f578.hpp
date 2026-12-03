@@ -13,4 +13,4 @@ public:
     void func_ov026_020f4844();
 };
 
-extern UnkStruct_ov026_0213f578 *data_ov026_0213f578;
+extern UnkStruct_ov026_0213f578* data_ov026_0213f578;

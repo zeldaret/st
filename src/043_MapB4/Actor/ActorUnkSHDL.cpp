@@ -7,7 +7,7 @@ THUMB_BEGIN
 
 DECL_PROFILE(ActorProfileUnkSHDL);
 
-Actor *ActorProfileUnkSHDL::Create() {
+Actor* ActorProfileUnkSHDL::Create() {
     return new(HeapIndex_2) ActorUnkSHDL();
 }
 

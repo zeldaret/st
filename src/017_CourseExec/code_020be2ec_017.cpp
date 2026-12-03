@@ -11,7 +11,7 @@
 #include "nitro/fx.h"
 #include "nitro/math.h"
 
-void UnkStruct_027e0ce0_40_Base_7C::func_ov017_020be2ec(UnkStruct_027e0ce0_40_Base_14 *param1, bool param2, RefStruct param3) {
+void UnkStruct_027e0ce0_40_Base_7C::func_ov017_020be2ec(UnkStruct_027e0ce0_40_Base_14* param1, bool param2, RefStruct param3) {
     STACK_PAD(0x04);
 
     if (this->mUnk_04 != NULL) {
@@ -57,13 +57,13 @@ void UnkStruct_027e0ce0_40_Base_14::func_ov017_020be44c(unk32 param1, bool param
     Vec2s spC;
     u16 spA;
     u16 sp8;
-    VecFx32 *temp_r0;
+    VecFx32* temp_r0;
     s16 var_r1_3;
     s16 var_r1_4;
     s16 temp_r5;
     s16 temp_r7;
-    UnkStruct_027e09bc *temp_r8;
-    UnkStruct_027e09bc_0C *temp_r8_2;
+    UnkStruct_027e09bc* temp_r8;
+    UnkStruct_027e09bc_0C* temp_r8_2;
     s32 var_r5;
     s32 var_r7;
 
@@ -170,7 +170,7 @@ void UnkStruct_027e0ce0_40_Base_14::func_ov017_020be44c(unk32 param1, bool param
         this->mUnk_40 = 0;
         this->mUnk_5C = 0;
         this->mUnk_46 = this->mUnk_44;
-        Vec2s_Copy((Vec2s *) &this->mTouchControl.mState.touchPos, &this->mUnk_48);
+        Vec2s_Copy((Vec2s*) &this->mTouchControl.mState.touchPos, &this->mUnk_48);
         return;
     }
 
@@ -180,7 +180,7 @@ void UnkStruct_027e0ce0_40_Base_14::func_ov017_020be44c(unk32 param1, bool param
     if (this->mUnk_58 > 0x800) {
         this->mUnk_5C = temp_r7;
         this->mUnk_46 = this->mUnk_44;
-        Vec2s_Copy((Vec2s *) &this->mTouchControl.mState.touchPos, &this->mUnk_48);
+        Vec2s_Copy((Vec2s*) &this->mTouchControl.mState.touchPos, &this->mUnk_48);
     }
 
     s16 diffX  = this->mUnk_4C.x;
@@ -245,7 +245,7 @@ void UnkStruct_027e0cf8_08::func_ov017_020be8a8() {
     }
 
     //! TODO: fake match?
-    if (*(volatile s32 *) &this->mUnk_004 < this->mUnk_008 + this->mUnk_00C) {
+    if (*(volatile s32*) &this->mUnk_004 < this->mUnk_008 + this->mUnk_00C) {
         this->mUnk_004++;
     }
 }

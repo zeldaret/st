@@ -5,7 +5,7 @@
 extern "C" {
 #endif
 
-void __fill_mem(void *dst, int val, unsigned int n);
+void __fill_mem(void* dst, int val, unsigned int n);
 
 #ifdef __cplusplus
 }

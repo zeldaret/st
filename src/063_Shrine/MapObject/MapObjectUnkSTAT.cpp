@@ -15,7 +15,7 @@
 
 DECL_PROFILE(MapObjectProfileUnkSTAT);
 
-MapObject *MapObjectProfileUnkSTAT::Create() {
+MapObject* MapObjectProfileUnkSTAT::Create() {
     return new(HeapIndex_ITCM) MapObjectUnkSTAT();
 }
 
@@ -120,7 +120,7 @@ void MapObjectUnkSTAT::func_ov063_0215f7ac(void) {
         u16 counter = this->mUnk_5A.value;
         if (30 < counter && counter < 50) {
             u32 randomVal  = gRandom.Next32(0x15);
-            s32 gRandomVal = ((u32 *) gRandom.mRandomValue)[0];
+            s32 gRandomVal = ((u32*) gRandom.mRandomValue)[0];
             func_02039d60(func_02039f04(randomVal - 10) * 0.004f, 0);
 
             fx32 z;
@@ -133,7 +133,7 @@ void MapObjectUnkSTAT::func_ov063_0215f7ac(void) {
             }
 
             func_02039d60(func_02039f04(gRandom.Next32(0x15) - 10) * 0.004f, 0);
-            gRandomVal = ((u32 *) gRandom.mRandomValue)[0];
+            gRandomVal = ((u32*) gRandom.mRandomValue)[0];
 
             fx32 x;
             if (gRandomVal >= 0) {
@@ -142,7 +142,7 @@ void MapObjectUnkSTAT::func_ov063_0215f7ac(void) {
                 x = func_0203ad88(func_02039f04(gRandom.Next32(0x15) - 10) * 0.004f * 4096.0f, 0x3F000000);
             }
 
-            VecFx32_Init(x, 0, z, (VecFx32 *) &mUnk_60);
+            VecFx32_Init(x, 0, z, (VecFx32*) &mUnk_60);
         }
     } else {
         if (this->func_ov063_0215fce0()) {

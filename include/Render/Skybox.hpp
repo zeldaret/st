@@ -36,10 +36,10 @@ public:
 class SkyboxBase : public ModelRender {
 public:
     /* 00 (base) */
-    /* 60 */ SkyboxManager_00 *mUnk_60;
+    /* 60 */ SkyboxManager_00* mUnk_60;
     /* 64 */
 
-    SkyboxBase(SkyboxManager_00 *param1);
+    SkyboxBase(SkyboxManager_00* param1);
 
     // data_ov000_020b2964
     /* 00 */ virtual ~SkyboxBase() override;
@@ -55,11 +55,11 @@ public:
     /* 84 */ PAD(0x84, 0xA4);
     /* A4 */
 
-    SkyboxTrain(SkyboxManager_00 *param1);
+    SkyboxTrain(SkyboxManager_00* param1);
 
     // data_ov026_02136770
     /* 00 */ virtual ~SkyboxTrain() override;
-    /* 1C */ virtual void vfunc_1C(G3d_RenderState *param1) override;
+    /* 1C */ virtual void vfunc_1C(G3d_RenderState* param1) override;
     /* 24 */ virtual void vfunc_24() override;
 };
 
@@ -71,11 +71,11 @@ public:
     /* 84 */ PAD(0x84, 0xC4);
     /* C4 */
 
-    SkyboxSnowRealmA(SkyboxManager_00 *param1);
+    SkyboxSnowRealmA(SkyboxManager_00* param1);
 
     // data_ov026_021367a4
     /* 00 */ virtual ~SkyboxSnowRealmA() override;
-    /* 1C */ virtual void vfunc_1C(G3d_RenderState *param1) override;
+    /* 1C */ virtual void vfunc_1C(G3d_RenderState* param1) override;
     /* 24 */ virtual void vfunc_24() override;
 };
 
@@ -87,11 +87,11 @@ public:
     /* 84 */ PAD(0x84, 0xA4);
     /* A4 */
 
-    SkyboxSnowRealmB(SkyboxManager_00 *param1);
+    SkyboxSnowRealmB(SkyboxManager_00* param1);
 
     // data_ov028_021473c4
     /* 00 */ virtual ~SkyboxSnowRealmB() override;
-    /* 1C */ virtual void vfunc_1C(G3d_RenderState *param1) override;
+    /* 1C */ virtual void vfunc_1C(G3d_RenderState* param1) override;
     /* 24 */ virtual void vfunc_24() override;
 };
 
@@ -102,11 +102,11 @@ public:
     /* 64 */ PAD(0x64, 0x6C);
     /* 6C */
 
-    SkyboxFireRealmA(SkyboxManager_00 *param1);
+    SkyboxFireRealmA(SkyboxManager_00* param1);
 
     // data_ov030_02150fc8
     /* 00 */ virtual ~SkyboxFireRealmA() override;
-    /* 1C */ virtual void vfunc_1C(G3d_RenderState *param1) override;
+    /* 1C */ virtual void vfunc_1C(G3d_RenderState* param1) override;
     /* 24 */ virtual void vfunc_24() override;
 };
 
@@ -117,11 +117,11 @@ public:
     /* 64 */ PAD(0x64, 0x84);
     /* 84 */
 
-    SkyboxFireRealmB(SkyboxManager_00 *param1);
+    SkyboxFireRealmB(SkyboxManager_00* param1);
 
     // data_ov030_02150ffc
     /* 00 */ virtual ~SkyboxFireRealmB() override;
-    /* 1C */ virtual void vfunc_1C(G3d_RenderState *param1) override;
+    /* 1C */ virtual void vfunc_1C(G3d_RenderState* param1) override;
     /* 24 */ virtual void vfunc_24() override;
 };
 
@@ -132,7 +132,7 @@ public:
     /* 64 */ PAD(0x64, 0x84);
     /* 84 */
 
-    SkyboxDarkRealm(SkyboxManager_00 *param1);
+    SkyboxDarkRealm(SkyboxManager_00* param1);
 
     // data_ov092_0217ba34
     /* 00 */ virtual ~SkyboxDarkRealm() override;
@@ -150,19 +150,19 @@ public:
     /* AC */ bool mUnk_AC;
     /* B0 */
 
-    SkyboxLand(SkyboxManager_00 *param1);
+    SkyboxLand(SkyboxManager_00* param1);
 
     // data_ov031_02112aa0
     /* 00 */ virtual ~SkyboxLand() override;
-    /* 18 */ virtual void vfunc_18(VecFx32 *param1) override;
-    /* 1C */ virtual void vfunc_1C(G3d_RenderState *param1) override;
+    /* 18 */ virtual void vfunc_18(VecFx32* param1) override;
+    /* 1C */ virtual void vfunc_1C(G3d_RenderState* param1) override;
     /* 24 */ virtual void vfunc_24() override;
 };
 
 class SkyboxManager {
 public:
-    /* 00 */ SkyboxManager_00 *mUnk_00;
-    /* 04 */ SkyboxBase *mpSkybox;
+    /* 00 */ SkyboxManager_00* mUnk_00;
+    /* 04 */ SkyboxBase* mpSkybox;
     /* 08 */ SkyboxType mSkyboxType;
     /* 0C */ bool mIsVisible;
     /* 10 */

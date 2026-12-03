@@ -24,7 +24,7 @@ void AdventureModeManager_18C_14::vfunc_10(void) {
     data_0204a088->func_ov000_02061224();
 }
 
-AdventureModeManager_18C::AdventureModeManager_18C(GameModeManagerBase_104 *param1) :
+AdventureModeManager_18C::AdventureModeManager_18C(GameModeManagerBase_104* param1) :
     mUnk_0C(param1),
     mUnk_10(NULL),
     mUnk_38(false),

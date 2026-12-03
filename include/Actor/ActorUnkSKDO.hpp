@@ -19,14 +19,14 @@ public:
         UnkStruct_ov000_020b34c4(mapObjId) {}
 
     // data_ov031_02115ce8
-    virtual bool vfunc_00(MapObject *param1);
+    virtual bool vfunc_00(MapObject* param1);
 };
 
 class ActorUnkSKDO : public Actor {
 public:
     /* 00 (base) */
     /* 94 */ unk32 mUnk_94;
-    /* 98 */ MapObjectUnkSKDI *mUnk_98;
+    /* 98 */ MapObjectUnkSKDI* mUnk_98;
     /* 9C */
 
     ActorUnkSKDO();
@@ -43,7 +43,7 @@ public:
 
     ActorProfileUnkSKDO();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkSKDO *GetProfile();
+    static ActorProfileUnkSKDO* GetProfile();
 };

@@ -5,7 +5,7 @@
 
 DECL_PROFILE(ActorProfileUnkSNOW);
 
-Actor *ActorProfileUnkSNOW::Create() {
+Actor* ActorProfileUnkSNOW::Create() {
     return new(HeapIndex_2) ActorUnkSNOW();
 }
 

@@ -5,7 +5,7 @@
 
 DECL_PROFILE(ActorProfileUnkFIRB);
 
-Actor *ActorProfileUnkFIRB::Create() {
+Actor* ActorProfileUnkFIRB::Create() {
     return new(HeapIndex_2) ActorUnkFIRB();
 }
 

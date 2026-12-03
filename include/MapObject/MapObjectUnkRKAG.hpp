@@ -30,7 +30,7 @@ public:
     MapObjectProfileUnkRKAG();
     ~MapObjectProfileUnkRKAG();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkRKAG *GetProfile();
+    static MapObjectProfileUnkRKAG* GetProfile();
 };

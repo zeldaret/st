@@ -20,9 +20,9 @@ const UnkCargoStruct data_ov024_020d78c0[] = {
 };
 
 struct UnkStruct_ov024_020d86a8_Mgr {
-    const UnkStruct_ov024_020d86a8 *pInstance;
+    const UnkStruct_ov024_020d86a8* pInstance;
 
-    UnkStruct_ov024_020d86a8_Mgr(const UnkStruct_ov024_020d86a8 *pInstance) {
+    UnkStruct_ov024_020d86a8_Mgr(const UnkStruct_ov024_020d86a8* pInstance) {
         this->pInstance = pInstance;
     }
 };
@@ -64,7 +64,7 @@ void UnkTrainSystem2::func_ov024_020d5990() {
     }
 }
 
-void UnkTrainSystem2::func_ov024_020d5afc(const MtxFx33 *param1, const VecFx32 *param2, unk32 param3) {
+void UnkTrainSystem2::func_ov024_020d5afc(const MtxFx33* param1, const VecFx32* param2, unk32 param3) {
     if (this->mUnk_00 <= 0) {
         return;
     }

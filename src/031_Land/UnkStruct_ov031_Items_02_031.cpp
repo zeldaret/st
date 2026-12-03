@@ -7,7 +7,7 @@
 bool UnkStruct_ov031_Items_02_38::vfunc_08(RefStruct ref, unk32 param2, unk32 param3) {
 #pragma unused(param2, param3)
     if (ref.common.type != 0) {
-        Actor *pActor = gpActorManager->func_01fff3b4(ref);
+        Actor* pActor = gpActorManager->func_01fff3b4(ref);
 
         if (pActor == NULL) {
             return false;

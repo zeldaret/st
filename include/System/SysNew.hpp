@@ -27,14 +27,14 @@ enum HeapIndex_ {
     HeapIndex_Max  = 9
 };
 
-void *operator new(size_t length, u32 id, u32 alignment = 4);
-inline void *operator new[](size_t length, u32 id, u32 alignment = 4) {
+void* operator new(size_t length, u32 id, u32 alignment = 4);
+inline void* operator new[](size_t length, u32 id, u32 alignment = 4) {
     return ::operator new(length, id, alignment);
 }
 
 class UnkStruct_02011e10_2C {
 public:
-    /* 00 */ NNSiFndHeapHead *mUnk_00;
+    /* 00 */ NNSiFndHeapHead* mUnk_00;
     /* 04 */ PAD(0x04, 0x18);
     /* 18 */
 
@@ -47,14 +47,14 @@ public:
 
 class UnkStruct_02011e10 {
 public:
-    /* 00 */ NNSiFndHeapHead *mUnk_00[HeapIndex_Max]; // the pointer seems to match arena lo
+    /* 00 */ NNSiFndHeapHead* mUnk_00[HeapIndex_Max]; // the pointer seems to match arena lo
     /* 24 */ unk32 mUnk_24[2];
     /* 2C */ UnkStruct_02011e10_2C mUnk_2C;
     /* 44 */ UnkStruct_02011e10_2C mUnk_44;
     /* 5C */ unk32 mUnk_5C;
     /* 60 */ unk32 mUnk_60;
-    /* 64 */ void *mUnk_64;
-    /* 68 */ void *mUnk_68;
+    /* 64 */ void* mUnk_64;
+    /* 68 */ void* mUnk_68;
     /* 6C */ unk32 mUnk_6C;
     /* 70 */ unk32 mUnk_70;
     /* 74 */ unk32 mUnk_74;
@@ -94,7 +94,7 @@ public:
 
 extern UnkStruct_02011e10 data_0204999c;
 
-void *SysNew(NNSiFndHeapHead *param1, u32 length, u32 alignment);
-void SysDelete(void *ptr);
-void *func_02011f10(s32 length);
-void *func_02011f30(s32 length);
+void* SysNew(NNSiFndHeapHead* param1, u32 length, u32 alignment);
+void SysDelete(void* ptr);
+void* func_02011f10(s32 length);
+void* func_02011f30(s32 length);

@@ -9,7 +9,7 @@ static const ActorId data_ov031_02110b94[] = {ActorId_ChuChu};
 
 DECL_PROFILE(ActorProfileUnkFLEN);
 
-Actor *ActorProfileUnkFLEN::Create() {
+Actor* ActorProfileUnkFLEN::Create() {
     return new(HeapIndex_2) ActorUnkFLEN();
 }
 
@@ -30,7 +30,7 @@ bool ActorUnkFLEN::Init(int param1) {
         this->mUnk_94 = 0;
     }
 
-    if (ActorProfile *profile = data_ov000_020b539c_eur.GetProfileFromId(data_ov031_02110b94[this->mUnk_5C.mParams[0]])) {
+    if (ActorProfile* profile = data_ov000_020b539c_eur.GetProfileFromId(data_ov031_02110b94[this->mUnk_5C.mParams[0]])) {
         profile->vfunc_08();
     }
 

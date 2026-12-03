@@ -10,9 +10,9 @@
 #include "nitro/math.h"
 #include "nitro/types.h"
 
-Actor *UnkStruct_ItemManager_20_04_32C::func_ov031_020d9c64(RefStruct ref) {
+Actor* UnkStruct_ItemManager_20_04_32C::func_ov031_020d9c64(RefStruct ref) {
     if (ref.common.type == 1) {
-        Actor *pActor = gpActorManager->func_01fff3b4(ref);
+        Actor* pActor = gpActorManager->func_01fff3b4(ref);
 
         if (pActor != NULL && pActor->GetActorId() == ActorId_BMHN) {
             return pActor;
@@ -25,7 +25,7 @@ Actor *UnkStruct_ItemManager_20_04_32C::func_ov031_020d9c64(RefStruct ref) {
 s32 UnkStruct_ItemManager_20_04_32C::func_ov031_020d9ccc(RefStruct ref) {
     s32 count = 0;
 
-    for (UnkStruct_ItemManager_20_04_32C_00 *ptr = this->mUnk_00; ptr != this->GetUnkA0(); ptr++) {
+    for (UnkStruct_ItemManager_20_04_32C_00* ptr = this->mUnk_00; ptr != this->GetUnkA0(); ptr++) {
         if (ref == ptr->mRef) {
             count++;
         }
@@ -45,7 +45,7 @@ bool UnkStruct_ItemManager_20_04_32C::func_ov031_020d9d10(RefStruct ref, u16 par
             return false;
         }
 
-        Actor *pActor = func_ov031_020d9c64(ref.Copy());
+        Actor* pActor = func_ov031_020d9c64(ref.Copy());
 
         u32 var_r6 = pActor != NULL ? pActor->mUnk_5C.mParams[0] : 1;
         u32 var_r7 = this->GetCount() != 0 ? this->func_ov031_020d9ccc(ref) : 0;
@@ -55,7 +55,7 @@ bool UnkStruct_ItemManager_20_04_32C::func_ov031_020d9d10(RefStruct ref, u16 par
 
             if (pActor != NULL) {
                 if (var_r6 > 1) {
-                    Sphere *temp_r0_4 = pActor->mUnk_34;
+                    Sphere* temp_r0_4 = pActor->mUnk_34;
 
                     if (temp_r0_4 != NULL && temp_r0_4->radius > 0) {
                         u16 angle = (0xFFFF / var_r6) * var_r7;
@@ -70,7 +70,7 @@ bool UnkStruct_ItemManager_20_04_32C::func_ov031_020d9d10(RefStruct ref, u16 par
             }
 
             UnkStruct_ItemManager_20_04_32C_00 sp18;
-            UnkStruct_ItemManager_20_04_32C_00 *psp18 = (UnkStruct_ItemManager_20_04_32C_00 *) &sp18;
+            UnkStruct_ItemManager_20_04_32C_00* psp18 = (UnkStruct_ItemManager_20_04_32C_00*) &sp18;
             sp18.mRef                                 = ref.Copy();
             sp18.mUnk_04                              = param2;
             sp18.mUnk_08                              = sp38;
@@ -91,7 +91,7 @@ bool UnkStruct_ItemManager_20_04_32C::func_ov031_020d9d10(RefStruct ref, u16 par
 }
 
 bool UnkStruct_ItemManager_20_04_32C::func_ov031_020d9f34(RefStruct ref) {
-    for (UnkStruct_ItemManager_20_04_32C_00 *var_r3 = this->mUnk_00; var_r3 != this->mUnk_A0; var_r3++) {
+    for (UnkStruct_ItemManager_20_04_32C_00* var_r3 = this->mUnk_00; var_r3 != this->mUnk_A0; var_r3++) {
         if (ref == var_r3->mRef) {
             this->UnkAction1(var_r3);
             return true;
@@ -101,14 +101,14 @@ bool UnkStruct_ItemManager_20_04_32C::func_ov031_020d9f34(RefStruct ref) {
     return false;
 }
 
-bool UnkStruct_ItemManager_20_04_32C::func_ov031_020d9fd0(u16 param1, const VecFx32 *param2) {
-    for (UnkStruct_ItemManager_20_04_32C_00 *var_r4 = this->mUnk_00; var_r4 != this->mUnk_A0; var_r4++) {
+bool UnkStruct_ItemManager_20_04_32C::func_ov031_020d9fd0(u16 param1, const VecFx32* param2) {
+    for (UnkStruct_ItemManager_20_04_32C_00* var_r4 = this->mUnk_00; var_r4 != this->mUnk_A0; var_r4++) {
         if (var_r4->mUnk_04 != param1) {
             continue;
         }
 
         RefStruct temp_r8 = var_r4->mRef;
-        Actor *temp_r0    = UnkStruct_ItemManager_20_04_32C::func_ov031_020d9c64(temp_r8);
+        Actor* temp_r0    = UnkStruct_ItemManager_20_04_32C::func_ov031_020d9c64(temp_r8);
 
         if (temp_r0 == NULL) {
             continue;
@@ -117,15 +117,15 @@ bool UnkStruct_ItemManager_20_04_32C::func_ov031_020d9fd0(u16 param1, const VecF
         RefStruct sp0 = temp_r0->mUnk_5C.mUnk_28;
 
         if (sp0.common.type == 1) {
-            Actor *temp_r0_2 = gpActorManager->func_01fff3b4(sp0);
+            Actor* temp_r0_2 = gpActorManager->func_01fff3b4(sp0);
 
             if (temp_r0_2 != NULL) {
                 switch (temp_r0_2->GetActorId()) {
                     case ActorId_PSBL:
-                        ((ActorUnkPSBL *) temp_r0_2)->func_ov079_02152658((VecFx32 *) param2);
+                        ((ActorUnkPSBL*) temp_r0_2)->func_ov079_02152658((VecFx32*) param2);
                         break;
                     case ActorId_ICBS:
-                        ((ActorUnkICBS *) temp_r0_2)->func_ov080_02151970((VecFx32 *) param2);
+                        ((ActorUnkICBS*) temp_r0_2)->func_ov080_02151970((VecFx32*) param2);
                         break;
                     default:
                         break;
@@ -143,9 +143,8 @@ bool UnkStruct_ItemManager_20_04_32C::func_ov031_020d9fd0(u16 param1, const VecF
     return false;
 }
 
-void UnkStruct_ItemManager_20_04_32C::func_ov031_020da104(RefStruct *pRef, UnkStruct_ItemManager_20_04_32C *thisx,
-                                                          u16 param3) {
-    for (UnkStruct_ItemManager_20_04_32C_00 *var_ip = thisx->GetUnk00(); var_ip != thisx->GetUnkA0(); var_ip++) {
+void UnkStruct_ItemManager_20_04_32C::func_ov031_020da104(RefStruct* pRef, UnkStruct_ItemManager_20_04_32C* thisx, u16 param3) {
+    for (UnkStruct_ItemManager_20_04_32C_00* var_ip = thisx->GetUnk00(); var_ip != thisx->GetUnkA0(); var_ip++) {
         if (var_ip->mUnk_04 == param3) {
             *pRef = var_ip->mRef;
             return;
@@ -155,8 +154,8 @@ void UnkStruct_ItemManager_20_04_32C::func_ov031_020da104(RefStruct *pRef, UnkSt
     pRef->Reset();
 }
 
-void UnkStruct_ItemManager_20_04_32C::func_ov031_020da144(void *param1) {
-    for (UnkStruct_ItemManager_20_04_32C_00 *var_r4 = this->mUnk_00; var_r4 != this->mUnk_A0; var_r4++) {
+void UnkStruct_ItemManager_20_04_32C::func_ov031_020da144(void* param1) {
+    for (UnkStruct_ItemManager_20_04_32C_00* var_r4 = this->mUnk_00; var_r4 != this->mUnk_A0; var_r4++) {
         VecFx32 sp0;
 
         if (func_ov000_0205cbc4(var_r4->mRef, &sp0)) {

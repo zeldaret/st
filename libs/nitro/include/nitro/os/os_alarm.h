@@ -13,8 +13,8 @@ typedef struct OSAlarm {
     /* 08 */ u32 unk_08;
     /* 0c */ u32 unk_0c;
     /* 10 */ u32 unk_10;
-    /* 14 */ void *unk_14;
-    /* 18 */ void *unk_18;
+    /* 14 */ void* unk_14;
+    /* 18 */ void* unk_18;
     /* 1c */ u32 unk_1c;
     /* 20 */ u32 unk_20;
     /* 24 */ u32 unk_24;

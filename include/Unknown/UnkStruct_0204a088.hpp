@@ -39,14 +39,14 @@ public:
     }
 
     const bool IsUnknownCheck3(unk32 value1, unk32 value2) const {
-        return *(volatile u32 *) &this->mUnk_04 != value1 || this->mUnk_08 != value2;
+        return *(volatile u32*) &this->mUnk_04 != value1 || this->mUnk_08 != value2;
     }
 
     UnkStruct_0204a088();
 
     // overlay 0
     void func_ov000_02061098(void);
-    void func_ov000_020611dc(FileSelectManager_UnkDrawBase *param1, unk32 param2);
+    void func_ov000_020611dc(FileSelectManager_UnkDrawBase* param1, unk32 param2);
     bool func_ov000_020611fc(unk32 param2); // sets new index
     void func_ov000_02061224(void);
     void func_ov000_02061230(void);
@@ -55,7 +55,7 @@ public:
     // overlay 1
     void func_ov001_020bd6f8();
 
-    static UnkStruct_0204a088 *Create();
+    static UnkStruct_0204a088* Create();
 };
 
-extern UnkStruct_0204a088 *data_0204a088;
+extern UnkStruct_0204a088* data_0204a088;

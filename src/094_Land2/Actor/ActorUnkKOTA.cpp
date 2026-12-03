@@ -16,7 +16,7 @@
 
 DECL_PROFILE(ActorProfileUnkKOTA);
 
-Actor *ActorProfileUnkKOTA::Create() {
+Actor* ActorProfileUnkKOTA::Create() {
     return new(HeapIndex_2) ActorUnkKOTA();
 }
 
@@ -56,7 +56,7 @@ void ActorUnkKOTA::func_ov094_0216e4f0(void) {
     RefStruct pOutRef;
     this->func_ov000_020973f4(&pOutRef, &data_ov000_020b539c_eur, ActorId_Cucco, &params, 0);
 
-    Actor *actor = gpActorManager->func_01fff3b4(pOutRef);
+    Actor* actor = gpActorManager->func_01fff3b4(pOutRef);
     if (actor != NULL && GetUnkD4() - mUnk_94 < ARRAY_LEN_U(mUnk_94)) {
         if (mUnk_D4 != NULL) {
             *mUnk_D4 = actor;
@@ -67,7 +67,7 @@ void ActorUnkKOTA::func_ov094_0216e4f0(void) {
 }
 
 // non-matching
-void ActorUnkKOTA::func_ov094_0216e5a4(const ActorParams *param1) {
+void ActorUnkKOTA::func_ov094_0216e5a4(const ActorParams* param1) {
     VecFx32 sp68;
     VecFx32 sp5C;
     VecFx32 sp50;
@@ -86,14 +86,14 @@ void ActorUnkKOTA::func_ov094_0216e5a4(const ActorParams *param1) {
     Vec2bCpp sp4;
     Vec2bCpp sp2;
     Vec2bCpp sp0;
-    UnkStruct_027e0cd8_0C_Base_148_00 *ret = NULL;
+    UnkStruct_027e0cd8_0C_Base_148_00* ret = NULL;
 
     if (mUnk_5C.mParams[1] != 0) {
         ret = gpCourseManager->mpMapMgr->func_ov000_02080620(mUnk_5C.mParams[1]);
     }
 
     if (ret == NULL) {
-        this->func_ov094_0216e9fc((VecFx32 *) &param1->mInitialPos, &mPos, FX_F32_TO_FX32(5.f));
+        this->func_ov094_0216e9fc((VecFx32*) &param1->mInitialPos, &mPos, FX_F32_TO_FX32(5.f));
         return;
     }
 
@@ -104,7 +104,7 @@ void ActorUnkKOTA::func_ov094_0216e5a4(const ActorParams *param1) {
         sp68.y = gpCourseManager->mpMapMgr->vfunc_28(&sp68, 1, 0);
 
         u16 sp16[4] = {0};
-        for (Actor **ptr = mUnk_94; ptr != mUnk_D4; ptr++) {
+        for (Actor** ptr = mUnk_94; ptr != mUnk_D4; ptr++) {
             if (*ptr != NULL) {
                 VEC_Subtract(&(*ptr)->mPos, &sp68, &sp5C);
 
@@ -179,23 +179,23 @@ void ActorUnkKOTA::func_ov094_0216e5a4(const ActorParams *param1) {
         sp10.y = 0;
         sp10.x = sp14.x + gRandom.Next32(sp12.x - sp14.x + 1);
         sp10.y = sp14.y + gRandom.Next32(sp12.y - sp14.y + 1);
-        func_ov000_0205ad90(sp10, (VecFx32 *) &param1->mInitialPos);
+        func_ov000_0205ad90(sp10, (VecFx32*) &param1->mInitialPos);
         VEC_Subtract(&sp68, &param1->mInitialPos, &sp5C);
         func_01ff9770(&sp5C, 0xC00);
-        VEC_Add((VecFx32 *) &param1->mInitialPos, &sp5C, (VecFx32 *) &param1->mInitialPos);
+        VEC_Add((VecFx32*) &param1->mInitialPos, &sp5C, (VecFx32*) &param1->mInitialPos);
     } else if (ret->vfunc_04() == true) {
-        this->func_ov094_0216e9fc((VecFx32 *) &param1->mInitialPos, &ret->mUnk_14.unk_00, ret->mUnk_14.unk_0C.x);
+        this->func_ov094_0216e9fc((VecFx32*) &param1->mInitialPos, &ret->mUnk_14.unk_00, ret->mUnk_14.unk_0C.x);
     } else {
-        this->func_ov094_0216e9fc((VecFx32 *) &param1->mInitialPos, &mPos, FX_F32_TO_FX32(5.0f));
+        this->func_ov094_0216e9fc((VecFx32*) &param1->mInitialPos, &mPos, FX_F32_TO_FX32(5.0f));
     }
 }
 
-void ActorUnkKOTA::func_ov094_0216e9fc(VecFx32 *param1, const VecFx32 *param2, fx32 param3) const {
+void ActorUnkKOTA::func_ov094_0216e9fc(VecFx32* param1, const VecFx32* param2, fx32 param3) const {
     VecFx32_Copy(param2, param1);
     u16 below = 0, above = 0;
     param1->y = gpCourseManager->mpMapMgr->vfunc_28(param1, 1, 0);
 
-    for (Actor **ptr = (Actor **) mUnk_94; ptr != mUnk_D4; ptr++) {
+    for (Actor** ptr = (Actor**) mUnk_94; ptr != mUnk_D4; ptr++) {
         if (*ptr != NULL) {
             if (func_01ff9258(param2->x - (*ptr)->mPos.x, param2->z - (*ptr)->mPos.z) > param3 / 2) {
                 above++;
@@ -231,7 +231,7 @@ void ActorUnkKOTA::func_ov094_0216e9fc(VecFx32 *param1, const VecFx32 *param2, f
 
 unk32 ActorUnkKOTA::func_ov094_0216ed94(void) const {
     u16 uVar2;
-    SaveManager_00 *saveManager = gSaveManager.GetUnk000();
+    SaveManager_00* saveManager = gSaveManager.GetUnk000();
 
     if (mUnk_5C.mParams[0] == 0) {
         uVar2 = saveManager->unk_B78.unk_0A;

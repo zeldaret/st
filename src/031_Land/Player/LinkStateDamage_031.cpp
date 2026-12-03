@@ -50,15 +50,15 @@ void LinkStateDamage_84::func_ov031_020dacdc(bool param1) {
         VecFx32 sp0;
         this->mpLink->func_ov000_0208cc20(&sp0);
 
-        UnkStruct_027e0cec *temp_r0 = data_027e0cec;
+        UnkStruct_027e0cec* temp_r0 = data_027e0cec;
 
-        for (LinkStateDamage_84_10 *ptr = this->mUnk_10; ptr != &this->mUnk_10[ARRAY_LEN(this->mUnk_10)]; ptr++) {
+        for (LinkStateDamage_84_10* ptr = this->mUnk_10; ptr != &this->mUnk_10[ARRAY_LEN(this->mUnk_10)]; ptr++) {
             temp_r0->func_ov000_020a0140(ptr, &sp0);
         }
     } else {
-        UnkStruct_027e0cec *temp_r0 = data_027e0cec;
+        UnkStruct_027e0cec* temp_r0 = data_027e0cec;
 
-        for (LinkStateDamage_84_10 *ptr = this->mUnk_10; ptr != &this->mUnk_10[ARRAY_LEN(this->mUnk_10)]; ptr++) {
+        for (LinkStateDamage_84_10* ptr = this->mUnk_10; ptr != &this->mUnk_10[ARRAY_LEN(this->mUnk_10)]; ptr++) {
             temp_r0->func_ov000_020a0110(ptr);
         }
     }
@@ -70,7 +70,7 @@ void LinkStateDamage_AC::func_ov031_020dad80() {
 }
 
 void LinkStateDamage_AC::func_ov031_020dad98() {
-    PlayerActorBase_70 *temp_r2 = this->mUnk_1C;
+    PlayerActorBase_70* temp_r2 = this->mUnk_1C;
     VecFx32_Copy(&data_027e07d4, &temp_r2->mUnk_118.vec);
 
     data_027e0cec->func_ov000_0209feac(0x894, &this->mpLink2->mPos.vec, 0x01, 0x00, 0x00);
@@ -86,14 +86,14 @@ void LinkStateDamage_AC::func_ov031_020dae3c() {
     data_027e09a8->func_ov000_02071700(0x8C81, &this->mpLink2->mPos.vec);
 }
 
-bool LinkStateDamage_AC::func_ov031_020dae8c(UnkStruct_027e0ce0_40 *param1) {
+bool LinkStateDamage_AC::func_ov031_020dae8c(UnkStruct_027e0ce0_40* param1) {
     VecFx32 sp0;
     s32 temp_ip;
     s32 temp_r0;
     s32 temp_r4;
-    PlayerActorBase_70 *temp_r1;
-    LinkStateBase_2C *temp_r2;
-    void *temp_r3;
+    PlayerActorBase_70* temp_r1;
+    LinkStateBase_2C* temp_r2;
+    void* temp_r3;
 
     this->mUnk_24++;
     this->mUnk_1C->mUnk_12B = true;
@@ -147,6 +147,6 @@ void LinkStateDamage_AC::func_ov031_020db028() {
     data_027e0958->func_ov000_02058fc4(this, &sp0);
 
     s32 matId          = NNS_G3dGetUnkMatDataByName(NNS_G3dGetMat(this->mUnk_2C.mpModel), data_ov031_021106ec);
-    G3d_Model *temp_r4 = this->mUnk_2C.mpModel;
+    G3d_Model* temp_r4 = this->mUnk_2C.mpModel;
     func_0200ea38(temp_r4, matId, data_ov000_020b4ec4.func_01ffc768(0x00));
 }

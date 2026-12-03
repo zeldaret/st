@@ -7,10 +7,10 @@
 extern "C" {
 #endif
 
-int fseek(FILE *stream, unsigned int offset, int whence);
-int _fseek(FILE *stream, unsigned int offset, int whence);
-int ftell(FILE *stream);
-int _ftell(FILE *stream);
+int fseek(FILE* stream, unsigned int offset, int whence);
+int _fseek(FILE* stream, unsigned int offset, int whence);
+int ftell(FILE* stream);
+int _ftell(FILE* stream);
 
 #ifdef __cplusplus
 };

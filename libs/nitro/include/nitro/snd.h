@@ -18,7 +18,7 @@ extern "C" {
 
 #define SND_CHANNEL_DATASHIFT_NONE 0
 
-typedef void (*SNDAlarmCallback)(void *arg);
+typedef void (*SNDAlarmCallback)(void* arg);
 
 typedef u32 SNDCommandType;
 enum SNDCommandType_ {
@@ -32,7 +32,7 @@ enum SNDCommandType_ {
 };
 
 typedef struct SNDCommand {
-    /* 00 */ struct SNDCommand *next;
+    /* 00 */ struct SNDCommand* next;
     /* 04 */ SNDCommandType type;
     // Usage differs based on command type
     // For channels and alarms, each bit is a channel/alarm to apply to
@@ -45,7 +45,7 @@ typedef struct SNDCommand {
 } SNDCommand;
 
 void SND_Init(void);
-SNDCommand *SND_RecvCommandReply(u32);
+SNDCommand* SND_RecvCommandReply(u32);
 BOOL SND_FlushCommand(u32);
 
 void SND_UnlockChannel(u32 channel, u32);
@@ -53,10 +53,10 @@ void SND_LockChannel(u32 channel, u32);
 void SND_SetChannelVolume(u32 channel, u32 volume, u32 datashift);
 void SND_SetChannelPan(u32 channel, u32 pan);
 
-void SND_SetupChannelPcm(u32 channel, u32 format, void *buf, u32 loop, u32, u32 numSamples, u32 volume, u32 datashift, u32,
+void SND_SetupChannelPcm(u32 channel, u32 format, void* buf, u32 loop, u32, u32 numSamples, u32 volume, u32 datashift, u32,
                          u32);
 
-void SND_SetupAlarm(u32 num, u32, u32, SNDAlarmCallback callback, void *arg);
+void SND_SetupAlarm(u32 num, u32, u32, SNDAlarmCallback callback, void* arg);
 void SND_StartTimer(u32 channel, u32, u32 num, u32);
 void SND_StopTimer(u32 channel, u32, u32 alarm, u32);
 

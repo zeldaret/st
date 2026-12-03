@@ -25,10 +25,10 @@
 
 typedef long long intmax_t;
 
-#define PTRDIFF __typeof__((char *) 0 - (char *) 0)
+#define PTRDIFF __typeof__((char*) 0 - (char*) 0)
 typedef PTRDIFF ptrdiff_t;
 
-int vswprintf(wchar_t *s, size_t n, const wchar_t *format, va_list arg);
+int vswprintf(wchar_t* s, size_t n, const wchar_t* format, va_list arg);
 
 enum justification_options {
     left_justification,
@@ -77,7 +77,7 @@ typedef struct {
 } print_format;
 
 typedef struct {
-    char *CharStr;
+    char* CharStr;
     size_t MaxCharCount;
     size_t CharsWritten;
 } __OutStrCtrl;
@@ -86,9 +86,9 @@ typedef struct {
 #define conversion_max 509
 #define bad_conversion 0xFFFF
 
-static const wchar_t *parse_format(const wchar_t *format_string, va_list *arg, print_format *format) {
+static const wchar_t* parse_format(const wchar_t* format_string, va_list* arg, print_format* format) {
     print_format f;
-    const wchar_t *s = format_string;
+    const wchar_t* s = format_string;
     int c;
     int flag_found;
 
@@ -103,7 +103,7 @@ static const wchar_t *parse_format(const wchar_t *format_string, va_list *arg, p
     if ((c = *++s) == L'%') {
         f.conversion_char = c;
         *format           = f;
-        return ((const wchar_t *) s + 1);
+        return ((const wchar_t*) s + 1);
     }
 
     while (true) {
@@ -163,7 +163,7 @@ static const wchar_t *parse_format(const wchar_t *format_string, va_list *arg, p
     if (f.field_width > conversion_max) {
         f.conversion_char = bad_conversion;
         *format           = f;
-        return ((const wchar_t *) s + 1);
+        return ((const wchar_t*) s + 1);
     }
 
     if (c == L'.') {
@@ -323,12 +323,12 @@ static const wchar_t *parse_format(const wchar_t *format_string, va_list *arg, p
 
     *format = f;
 
-    return ((const wchar_t *) s + 1);
+    return ((const wchar_t*) s + 1);
 }
 
-wchar_t *long2str(long num, wchar_t *buff, print_format format) {
+wchar_t* long2str(long num, wchar_t* buff, print_format format) {
     unsigned long unsigned_num, base;
-    wchar_t *p;
+    wchar_t* p;
     int n, digits;
     int minus    = 0;
     unsigned_num = num;
@@ -435,9 +435,9 @@ wchar_t *long2str(long num, wchar_t *buff, print_format format) {
     return p;
 }
 
-wchar_t *longlong2str(long long num, wchar_t *pBuf, print_format fmt) {
+wchar_t* longlong2str(long long num, wchar_t* pBuf, print_format fmt) {
     unsigned long long unsigned_num, base;
-    wchar_t *p;
+    wchar_t* p;
     int n, digits;
     int minus    = 0;
     unsigned_num = num;
@@ -539,9 +539,9 @@ wchar_t *longlong2str(long long num, wchar_t *pBuf, print_format fmt) {
     return p;
 }
 
-static wchar_t *double2hex(long double num, wchar_t *buff, print_format format) {
-    wchar_t *p;
-    unsigned char *q;
+static wchar_t* double2hex(long double num, wchar_t* buff, print_format format) {
+    wchar_t* p;
+    unsigned char* q;
     unsigned char working_byte;
     long double ld;
     int expbits, expmask;
@@ -634,7 +634,7 @@ static wchar_t *double2hex(long double num, wchar_t *buff, print_format format) 
     exp_format.conversion_char       = L'd';
 
     int i;
-    unsigned char *nump = (unsigned char *) &num;
+    unsigned char* nump = (unsigned char*) &num;
     for (i = 0; i < TARGET_FLOAT_BYTES; i++) {
         unsigned char x                  = nump[i];
         nump[i]                          = nump[TARGET_FLOAT_BYTES - i + 3];
@@ -644,15 +644,15 @@ static wchar_t *double2hex(long double num, wchar_t *buff, print_format format) 
     expbits = TARGET_FLOAT_EXP_BITS;
     expmask = 0x7FF;
 
-    snum = ((unsigned char *) &num)[0] << 25;
+    snum = ((unsigned char*) &num)[0] << 25;
     if (TARGET_FLOAT_EXP_BITS > 7) {
-        snum |= ((unsigned char *) &num)[1] << 17;
+        snum |= ((unsigned char*) &num)[1] << 17;
     }
     if (TARGET_FLOAT_EXP_BITS > 15) {
-        snum |= ((unsigned char *) &num)[2] << 9;
+        snum |= ((unsigned char*) &num)[2] << 9;
     }
     if (TARGET_FLOAT_EXP_BITS > 23) {
-        snum |= ((unsigned char *) &num)[3] << 1;
+        snum |= ((unsigned char*) &num)[3] << 1;
     }
 
     snum = (snum >> (29 - expbits)) & expmask;
@@ -669,7 +669,7 @@ static wchar_t *double2hex(long double num, wchar_t *buff, print_format format) 
     } else {
         *--p = L'P';
     }
-    q = (unsigned char *) &num;
+    q = (unsigned char*) &num;
 
     if (TARGET_FLOAT_IMPLICIT_J_BIT) {
         mantissa_bit = (4 + expbits + format.precision * 4) - 1;
@@ -741,9 +741,9 @@ static wchar_t *double2hex(long double num, wchar_t *buff, print_format format) 
     return p;
 }
 
-void round_decimal(decimal *dec, int new_length) {
+void round_decimal(decimal* dec, int new_length) {
     unsigned char c;
-    unsigned char *p;
+    unsigned char* p;
     int carry;
 
     if (new_length < 0) {
@@ -758,11 +758,11 @@ void round_decimal(decimal *dec, int new_length) {
         return;
     }
 
-    p = (unsigned char *) dec->sig.text + new_length + 1;
+    p = (unsigned char*) dec->sig.text + new_length + 1;
     c = *--p - L'0';
 
     if (c == 5) {
-        unsigned char *q = &((unsigned char *) dec->sig.text)[dec->sig.length];
+        unsigned char* q = &((unsigned char*) dec->sig.text)[dec->sig.length];
 
         while (--q > p && *q == L'0')
             ;
@@ -794,13 +794,13 @@ void round_decimal(decimal *dec, int new_length) {
     dec->sig.length = new_length;
 }
 
-wchar_t *float2str(long double num, wchar_t *wbuff, print_format format) {
+wchar_t* float2str(long double num, wchar_t* wbuff, print_format format) {
     decimal dec;
     decform form;
-    wchar_t *pw;
-    unsigned char *p;
+    wchar_t* pw;
+    unsigned char* p;
     unsigned char buff[512];
-    unsigned char *q;
+    unsigned char* q;
     int n, digits, sign;
     int int_digits, frac_digits;
     int radix_marker;
@@ -814,7 +814,7 @@ wchar_t *float2str(long double num, wchar_t *wbuff, print_format format) {
     form.style  = 0;
     form.digits = 0x20;
     __num2dec(&form, num, &dec);
-    p = (unsigned char *) dec.sig.text + dec.sig.length;
+    p = (unsigned char*) dec.sig.text + dec.sig.length;
 
     while (dec.sig.length > 1 && *--p == L'0') {
         --dec.sig.length;
@@ -938,7 +938,7 @@ wchar_t *float2str(long double num, wchar_t *wbuff, print_format format) {
                 }
             }
 
-            for (n = dec.sig.length, q = (unsigned char *) dec.sig.text + dec.sig.length; --n;) {
+            for (n = dec.sig.length, q = (unsigned char*) dec.sig.text + dec.sig.length; --n;) {
                 *--p = *--q;
             }
 
@@ -982,7 +982,7 @@ wchar_t *float2str(long double num, wchar_t *wbuff, print_format format) {
                 return 0;
             }
 
-            q = (unsigned char *) dec.sig.text + dec.sig.length;
+            q = (unsigned char*) dec.sig.text + dec.sig.length;
 
             for (digits = 0; digits < (format.precision - frac_digits); ++digits) {
                 *--p = L'0';
@@ -1029,21 +1029,21 @@ wchar_t *float2str(long double num, wchar_t *wbuff, print_format format) {
 }
 
 // non-matching: https://decomp.me/scratch/bV2T9
-int __wpformatter(void *(*WriteProc)(void *, const wchar_t *, size_t), void *WriteProcArg, const wchar_t *format_str,
-                  va_list arg, bool is_secure) {
+int __wpformatter(void* (*WriteProc)(void*, const wchar_t*, size_t), void* WriteProcArg, const wchar_t* format_str, va_list arg,
+                  bool is_secure) {
     int num_chars, chars_written, field_width;
-    const wchar_t *format_ptr;
-    const wchar_t *curr_format;
+    const wchar_t* format_ptr;
+    const wchar_t* curr_format;
     print_format format;
     long long_num;
     long long long_long_num;
     long double long_double_num;
     wchar_t buff[512];
-    wchar_t *buff_ptr;
-    wchar_t *string_end;
-    char *cstring_end;
+    wchar_t* buff_ptr;
+    wchar_t* string_end;
+    char* cstring_end;
     wchar_t fill_char = ' ';
-    char *strptr;
+    char* strptr;
 
     format_ptr    = format_str;
     chars_written = 0;
@@ -1175,7 +1175,7 @@ int __wpformatter(void *(*WriteProc)(void *, const wchar_t *, size_t), void *Wri
 
             case L's':
                 if (format.argument_options == wchar_argument) {
-                    buff_ptr = va_arg(arg, wchar_t *);
+                    buff_ptr = va_arg(arg, wchar_t*);
 
                     if (is_secure && buff_ptr == NULL) {
                         __msl_runtime_constraint_violation_s(NULL, NULL, -1);
@@ -1195,14 +1195,14 @@ int __wpformatter(void *(*WriteProc)(void *, const wchar_t *, size_t), void *Wri
                     } else if (format.precision_specified) {
                         num_chars = format.precision;
 
-                        if ((string_end = (wchar_t *) wmemchr(buff_ptr, 0, num_chars)) != 0) {
+                        if ((string_end = (wchar_t*) wmemchr(buff_ptr, 0, num_chars)) != 0) {
                             num_chars = string_end - buff_ptr;
                         }
                     } else {
                         num_chars = wcslen(buff_ptr);
                     }
                 } else {
-                    strptr = va_arg(arg, char *);
+                    strptr = va_arg(arg, char*);
 
                     if (is_secure && strptr == NULL) {
                         __msl_runtime_constraint_violation_s(0, 0, -1);
@@ -1222,7 +1222,7 @@ int __wpformatter(void *(*WriteProc)(void *, const wchar_t *, size_t), void *Wri
                     } else if (format.precision_specified) {
                         num_chars = format.precision;
 
-                        if ((cstring_end = (char *) memchr(strptr, 0, num_chars)) != 0) {
+                        if ((cstring_end = (char*) memchr(strptr, 0, num_chars)) != 0) {
                             num_chars = cstring_end - strptr;
                         }
                     } else {
@@ -1243,29 +1243,29 @@ int __wpformatter(void *(*WriteProc)(void *, const wchar_t *, size_t), void *Wri
                     return -1;
                 }
 
-                buff_ptr = va_arg(arg, wchar_t *);
+                buff_ptr = va_arg(arg, wchar_t*);
 
                 switch (format.argument_options) {
                     case normal_argument:
-                        *(int *) buff_ptr = chars_written;
+                        *(int*) buff_ptr = chars_written;
                         break;
                     case short_argument:
-                        *(short *) buff_ptr = chars_written;
+                        *(short*) buff_ptr = chars_written;
                         break;
                     case long_argument:
-                        *(long *) buff_ptr = chars_written;
+                        *(long*) buff_ptr = chars_written;
                         break;
                     case intmax_argument:
-                        *(intmax_t *) buff_ptr = chars_written;
+                        *(intmax_t*) buff_ptr = chars_written;
                         break;
                     case size_t_argument:
-                        *(size_t *) buff_ptr = chars_written;
+                        *(size_t*) buff_ptr = chars_written;
                         break;
                     case ptrdiff_argument:
-                        *(ptrdiff_t *) buff_ptr = chars_written;
+                        *(ptrdiff_t*) buff_ptr = chars_written;
                         break;
                     case long_long_argument:
-                        *(long long *) buff_ptr = chars_written;
+                        *(long long*) buff_ptr = chars_written;
                         break;
                 }
 
@@ -1363,29 +1363,29 @@ int __wpformatter(void *(*WriteProc)(void *, const wchar_t *, size_t), void *Wri
 }
 
 typedef struct {
-    wchar_t *wCharStr;
+    wchar_t* wCharStr;
     size_t MaxCharCount;
     size_t CharsWritten;
 } __wOutStrCtrl;
 
-void *__wStringWrite(void *wosc, const wchar_t *buffer, size_t numchars) {
+void* __wStringWrite(void* wosc, const wchar_t* buffer, size_t numchars) {
     size_t tobewritten;
-    void *res;
-    __wOutStrCtrl *wOscp = (__wOutStrCtrl *) wosc;
+    void* res;
+    __wOutStrCtrl* wOscp = (__wOutStrCtrl*) wosc;
     tobewritten =
         ((wOscp->CharsWritten + numchars) <= wOscp->MaxCharCount) ? numchars : wOscp->MaxCharCount - wOscp->CharsWritten;
-    res = (void *) wmemcpy(wOscp->wCharStr + wOscp->CharsWritten, buffer, tobewritten);
+    res = (void*) wmemcpy(wOscp->wCharStr + wOscp->CharsWritten, buffer, tobewritten);
     wOscp->CharsWritten += tobewritten;
     return res;
 }
 
-int swprintf(wchar_t *s, size_t n, const wchar_t *format, ...) {
+int swprintf(wchar_t* s, size_t n, const wchar_t* format, ...) {
     va_list args;
     va_start(args, format);
     return vswprintf(s, n, format, args);
 }
 
-int vswprintf(wchar_t *s, size_t n, const wchar_t *format, va_list arg) {
+int vswprintf(wchar_t* s, size_t n, const wchar_t* format, va_list arg) {
     int count;
     __wOutStrCtrl wosc;
     wosc.wCharStr     = s;

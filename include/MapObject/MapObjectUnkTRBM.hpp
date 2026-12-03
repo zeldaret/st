@@ -32,7 +32,7 @@ public:
     MapObjectProfileUnkTRBM();
     ~MapObjectProfileUnkTRBM();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkTRBM *GetProfile();
+    static MapObjectProfileUnkTRBM* GetProfile();
 };

@@ -15,7 +15,7 @@ extern MapObject_10_Pot data_ov031_02118010;
 
 DECL_PROFILE(MapObjectProfilePot);
 
-MapObject *MapObjectProfilePot::Create() {
+MapObject* MapObjectProfilePot::Create() {
     return new(HeapIndex_ITCM) MapObjectPot();
 }
 
@@ -33,7 +33,7 @@ MapObjectProfilePot::MapObjectProfilePot() :
     this->mUnk_0C         = 0x1000;
 }
 
-ModelRender_ov000_020b198c::ModelRender_ov000_020b198c(G3d_Model *pModel, unk8 param2) :
+ModelRender_ov000_020b198c::ModelRender_ov000_020b198c(G3d_Model* pModel, unk8 param2) :
     ModelRenderBase(pModel),
     mUnk_08(param2),
     mUnk_0A(0x0),
@@ -53,7 +53,7 @@ void MapObjectPot::Setup() {
     this->mPos.y = func_01ffe868(&this->mPos, 0x1, 0x0);
 }
 
-bool MapObjectPot::vfunc_1C(RefStruct param1, unk32 param2, VecFx32 *param3) {
+bool MapObjectPot::vfunc_1C(RefStruct param1, unk32 param2, VecFx32* param3) {
     switch (param2) {
         case 0xD:
             this->SetState(0x1, 0x0);
@@ -75,7 +75,7 @@ bool MapObjectPot::vfunc_1C(RefStruct param1, unk32 param2, VecFx32 *param3) {
             break;
         case 0x4:
             if (data_027e0d38->func_ov031_020d9c04(0x1, 0x0, 0x0)) {
-                Actor *actor = gpActorManager->func_01fff3b4(param1);
+                Actor* actor = gpActorManager->func_01fff3b4(param1);
                 if (actor != NULL) {
                     this->mAngle.angle_s = actor->mAngle.angle_s;
                     this->SetState(0x3, 0x0);
@@ -127,11 +127,11 @@ unk32 MapObjectPot::vfunc_54() {
     return this->MapObjectPot_Base::vfunc_54();
 }
 
-void MapObjectPot::vfunc_24(MapObject *param1, VecFx32 param2) {
+void MapObjectPot::vfunc_24(MapObject* param1, VecFx32 param2) {
     this->MapObjectPot_Base::vfunc_24(param1, param2);
     param1->func_ov000_0209d614(0x1);
 
-    if (((MapObjectPot_Base *) param1)->MapObjectPot_Base::vfunc_54() != 0x65) {
+    if (((MapObjectPot_Base*) param1)->MapObjectPot_Base::vfunc_54() != 0x65) {
         return;
     }
 

@@ -22,11 +22,11 @@ public:
     /* 00 (base) */
     /* 60 */
 
-    ModelRender_ov000_020b4d64(G3d_Model *pModel);
+    ModelRender_ov000_020b4d64(G3d_Model* pModel);
 
     // data_ov000_020b4d64
     /* 0C */ virtual void vfunc_0C() override;
-    /* 1C */ virtual void vfunc_1C(G3d_RenderState *param1) override;
+    /* 1C */ virtual void vfunc_1C(G3d_RenderState* param1) override;
 };
 
 class ModelRender_ov031_02113670 : public ModelRender_ov000_020b4d64 {
@@ -34,7 +34,7 @@ public:
     /* 00 (base) */
     /* 60 */
 
-    ModelRender_ov031_02113670(G3d_Model *pModel);
+    ModelRender_ov031_02113670(G3d_Model* pModel);
 
     // data_ov031_02113670
     /* 0C */ virtual void vfunc_0C() override;
@@ -43,30 +43,30 @@ public:
 class UnkStruct_ov000_020b31a8 {
 public:
     /* 00 (vtable) */
-    /* 04 */ UnkSystem5 *mUnk_04;
-    /* 08 */ ModelRender *mUnk_08;
-    /* 0C */ UnkActorFileSystem2 *mUnk_0C;
-    /* 10 */ G3d_Model *mUnk_10;
+    /* 04 */ UnkSystem5* mUnk_04;
+    /* 08 */ ModelRender* mUnk_08;
+    /* 0C */ UnkActorFileSystem2* mUnk_0C;
+    /* 10 */ G3d_Model* mUnk_10;
     /* 14 */ unk32 mUnk_14;
     /* 18 */ unk8 mUnk_18;
     /* 19 */ PAD(0x19, 0x1C);
     /* 1C */
 
-    UnkStruct_ov000_020b31a8(UnkSystem5 *param1, ModelRender *param2, MapObjectProfile_Derived2_20_Base *param3);
-    UnkStruct_ov000_020b31a8(UnkSystem5 *param1, ModelRender_ov031_02113670 *param2, MapObjectProfile_Derived2_20_Base *param4,
-                             G3d_Model *pModel, unk32 param3);
+    UnkStruct_ov000_020b31a8(UnkSystem5* param1, ModelRender* param2, MapObjectProfile_Derived2_20_Base* param3);
+    UnkStruct_ov000_020b31a8(UnkSystem5* param1, ModelRender_ov031_02113670* param2, MapObjectProfile_Derived2_20_Base* param4,
+                             G3d_Model* pModel, unk32 param3);
 
     // data_ov000_020b31a8
     /* 00 */ virtual ~UnkStruct_ov000_020b31a8();
-    /* 08 */ virtual void vfunc_08(G3d_Model *param1);
+    /* 08 */ virtual void vfunc_08(G3d_Model* param1);
     /* 0C */ virtual void vfunc_0C();
-    /* 10 */ virtual UnkSystem5 *vfunc_10();
+    /* 10 */ virtual UnkSystem5* vfunc_10();
     /* 14 */ virtual void vfunc_14();
     /* 18 */ virtual void vfunc_18();
     /* 1C */ virtual void vfunc_1C(G3d_AnimTag param1, unk32 param2, unk32 param3, unk32 param4);
     /* 20 */ virtual void vfunc_20();
     /* 24 */ virtual void vfunc_24(unk32 param1);
-    /* 28 */ virtual UnkStruct_PlayerGet_50 *vfunc_28();
+    /* 28 */ virtual UnkStruct_PlayerGet_50* vfunc_28();
     /* 2C */ virtual void vfunc_2C();
     /* 30 */ virtual s8 vfunc_30();
     /* 34 */ virtual void vfunc_34();
@@ -96,7 +96,7 @@ public:
     /* 60 */ PAD(0x60, 0x6C);
     /* 6C */
 
-    ActorUnkZLSL_2700(ModelRender_ov031_02113670 *param1, G3d_Model *pModel, unk32 param3) :
+    ActorUnkZLSL_2700(ModelRender_ov031_02113670* param1, G3d_Model* pModel, unk32 param3) :
         UnkStruct_ov000_020b31a8(&this->mUnk_1C.mUnk_00, param1, data_027e0ce0->mUnk_1C->mUnk_08[PlayerCharacter_Zelda][1],
                                  pModel, param3) {
         if (pModel != NULL) {
@@ -115,7 +115,7 @@ public:
     /* 40 */ PAD(0x40, 0x5C);
     /* 5C */
 
-    ActorUnkZLSL_27CC(ModelRender *param2, MapObjectProfile_Derived2_20_Base *param3) :
+    ActorUnkZLSL_27CC(ModelRender* param2, MapObjectProfile_Derived2_20_Base* param3) :
         UnkStruct_ov000_020b31a8(&this->mUnk_1C.mUnk_00, param2, param3) {
         if (param3 != NULL) {
             this->mUnk_1C.mUnk_00.mpModel = this->mUnk_10;
@@ -132,7 +132,7 @@ public:
 class UnkStruct_ov000_020b31f0 : public UnkStruct_ov000_020b31a8 {
 public:
     /* 00 (vtable) */
-    /* 1C */ UnkSystem5 *mUnk_1C;
+    /* 1C */ UnkSystem5* mUnk_1C;
     /* 20 */ unk32 mUnk_20;
     /* 24 */ unk32 mUnk_24;
     /* 28 */ unk8 mUnk_28; // deduced from strb [..., 0x18]
@@ -140,18 +140,18 @@ public:
     /* 2A */ unk16 mUnk_2A;
     /* 2C */
 
-    UnkStruct_ov000_020b31f0(UnkSystem5 *param1, UnkSystem5 *param2, ModelRender *param3, UnkActorFileSystem2 *param4);
+    UnkStruct_ov000_020b31f0(UnkSystem5* param1, UnkSystem5* param2, ModelRender* param3, UnkActorFileSystem2* param4);
 
     // data_ov000_020b31f0
     /* 00 */ virtual ~UnkStruct_ov000_020b31f0() override; // In thumb
-    /* 08 */ virtual void vfunc_08(G3d_Model *param1) override;
+    /* 08 */ virtual void vfunc_08(G3d_Model* param1) override;
     /* 0C */ virtual void vfunc_0C() override;
-    /* 10 */ virtual UnkSystem5 *vfunc_10() override;
+    /* 10 */ virtual UnkSystem5* vfunc_10() override;
     /* 14 */ virtual void vfunc_14() override;
     // TODO : I'm pretty sure that param2 and param3 (at least) are FX32, see ActorLokomo::func_ov058_02146d74
     /* 1C */ virtual void vfunc_1C(G3d_AnimTag param1, unk32 param2, unk32 param3, unk32 param4) override;
     /* 20 */ virtual void vfunc_20() override;
-    /* 28 */ virtual UnkStruct_PlayerGet_50 *vfunc_28() override;
+    /* 28 */ virtual UnkStruct_PlayerGet_50* vfunc_28() override;
     /* 2C */ virtual void vfunc_2C() override;
     /* 30 */ virtual s8 vfunc_30() override;
     /* 34 */ virtual void vfunc_34() override;
@@ -163,19 +163,19 @@ public:
 // --- Actor ZLSL ---
 
 enum ActorUnkZLSLState_ {
-    ActorUnkZLSLState_OpenArms           = 0, // ZLSL arms are open
-    ActorUnkZLSLState_1                  = 1,
-    ActorUnkZLSLState_2                  = 2,
-    ActorUnkZLSLState_3                  = 3,
-    ActorUnkZLSLState_RotateClosedArms   = 4,  // Rotate body towards Actor go to state 5
-    ActorUnkZLSLState_ClosedArms         = 5,  // ZLSL arms are closed
-    ActorUnkZLSLState_FollowPath         = 6,  // used when ZLSL go ahead in first cave and encounter rats
-    ActorUnkZLSLState_RotateOpenArms     = 7,  // Rotate body towards Actor go to state 0
-    ActorUnkZLSLState_Idle               = 8,  // always on the side of Link
-    ActorUnkZLSLState_TakePhantomControl = 9,  // Control a Phantom
-    ActorUnkZLSLState_TakeHumanShape     = 10, // Take human shape and go to state 5 called when exiting Link or Phantom
-    ActorUnkZLSLState_GoOrbShapeAndIdle  = 11, // Return to Link in orb form and go to state idle
-    ActorUnkZLSLState_12                 = 12, // Return to Link in orb form and go to state idle
+    ActorUnkZLSLState_OpenArms                   = 0, // ZLSL arms are open
+    ActorUnkZLSLState_1                          = 1,
+    ActorUnkZLSLState_2                          = 2,
+    ActorUnkZLSLState_3                          = 3,
+    ActorUnkZLSLState_RotateClosedArms           = 4,  // Rotate body towards Actor go to state 5
+    ActorUnkZLSLState_ClosedArms                 = 5,  // ZLSL arms are closed
+    ActorUnkZLSLState_FollowPath                 = 6,  // used when ZLSL go ahead in first cave and encounter rats
+    ActorUnkZLSLState_RotateOpenArms             = 7,  // Rotate body towards Actor go to state 0
+    ActorUnkZLSLState_Idle                       = 8,  // always on the side of Link
+    ActorUnkZLSLState_TakePhantomControl         = 9,  // Control a Phantom
+    ActorUnkZLSLState_TakeHumanShape             = 10, // Take human shape and go to state 5 called when exiting Link or Phantom
+    ActorUnkZLSLState_GoOrbShapeAndIdle          = 11, // Return to Link in orb form and go to state idle
+    ActorUnkZLSLState_12                         = 12, // Return to Link in orb form and go to state idle
     ActorUnkZLSLState_TakeHumanShapeTrainStation = 13, // Take human shape and go to state 14 (train station)
     ActorUnkZLSLState_FollowLink                 = 14,
     ActorUnkZLSLState_DuetFinale                 = 15,
@@ -196,19 +196,19 @@ public:
 
 class ActorUnkZSRS_120_Base : public UnkStruct_ov000_020b31f0 {
 public:
-    ActorUnkZSRS_120_Base(UnkSystem5 *param1, UnkSystem5 *param2, ModelRender *param3, UnkActorFileSystem2 *ptr, G3d_Model *,
+    ActorUnkZSRS_120_Base(UnkSystem5* param1, UnkSystem5* param2, ModelRender* param3, UnkActorFileSystem2* ptr, G3d_Model*,
                           unk32 param4);
 
     /* 00 */ virtual ~ActorUnkZSRS_120_Base();
-    /* 08 */ virtual void vfunc_08(G3d_Model *param1);
+    /* 08 */ virtual void vfunc_08(G3d_Model* param1);
     /* 0C */ virtual void vfunc_0C();
-    /* 10 */ virtual UnkSystem5 *vfunc_10();
+    /* 10 */ virtual UnkSystem5* vfunc_10();
     /* 14 */ virtual void vfunc_14();
     /* 18 */ virtual void vfunc_18();
     /* 1C */ virtual void vfunc_1C(G3d_AnimTag param1, unk32 param2, unk32 param3, unk32 param4);
     /* 20 */ virtual void vfunc_20();
     /* 24 */ virtual void vfunc_24(unk32 param1);
-    /* 28 */ virtual UnkStruct_PlayerGet_50 *vfunc_28();
+    /* 28 */ virtual UnkStruct_PlayerGet_50* vfunc_28();
     /* 2C */ virtual void vfunc_2C();
     /* 30 */ virtual s8 vfunc_30();
     /* 34 */ virtual void vfunc_34();
@@ -224,7 +224,7 @@ public:
     /* 14A0 */ UnkSystem5_Derived3 mUnk_14A0;
     /* 1500 */
 
-    ActorUnkZSRS_120(ModelRender *param3, UnkActorFileSystem2 *ptr, G3d_Model *pModel, unk32 param4) :
+    ActorUnkZSRS_120(ModelRender* param3, UnkActorFileSystem2* ptr, G3d_Model* pModel, unk32 param4) :
         ActorUnkZSRS_120_Base(&mUnk_1440.mUnk_00, &mUnk_14A0.mUnk_00, param3, ptr, pModel, param4),
         mUnk_1440(NULL),
         mUnk_14A0(NULL) {
@@ -234,15 +234,15 @@ public:
     }
 
     /* 00 */ virtual ~ActorUnkZSRS_120() {}
-    /* 08 */ virtual void vfunc_08(G3d_Model *param1);
+    /* 08 */ virtual void vfunc_08(G3d_Model* param1);
     /* 0C */ virtual void vfunc_0C();
-    /* 10 */ virtual UnkSystem5 *vfunc_10();
+    /* 10 */ virtual UnkSystem5* vfunc_10();
     /* 14 */ virtual void vfunc_14();
     /* 18 */ virtual void vfunc_18();
     /* 1C */ virtual void vfunc_1C(G3d_AnimTag param1, unk32 param2, unk32 param3, unk32 param4);
     /* 20 */ virtual void vfunc_20();
     /* 24 */ virtual void vfunc_24(unk32 param1);
-    /* 28 */ virtual UnkStruct_PlayerGet_50 *vfunc_28();
+    /* 28 */ virtual UnkStruct_PlayerGet_50* vfunc_28();
     /* 2C */ virtual void vfunc_2C();
     /* 30 */ virtual s8 vfunc_30();
     /* 34 */ virtual void vfunc_34();
@@ -256,7 +256,7 @@ public:
     /* 0120 */ ActorUnkZSRS_120 mUnk_0120;
     /* 1620 */
 
-    ActorUnkZSRS(ModelRender *param1, G3d_Model *pModel, UnkActorFileSystem2 *param2, unk32 param3) :
+    ActorUnkZSRS(ModelRender* param1, G3d_Model* pModel, UnkActorFileSystem2* param2, unk32 param3) :
         Actor_Derived1(param1, &this->mUnk_0120),
         mUnk_0120(param1, param2, pModel, param3) {}
 
@@ -276,7 +276,7 @@ public:
         mUnk_08(0) {}
 };
 
-extern Actor *data_027e0d3c;
+extern Actor* data_027e0d3c;
 
 class ActorUnkZLSL : public ActorUnkZSRS {
 public:
@@ -328,7 +328,7 @@ public:
     ActorUnkZLSL();
 
     // data_ov031_02113880
-    /* 00 */ virtual void GetOffsetPos(VecFx32 *pPos) const override;
+    /* 00 */ virtual void GetOffsetPos(VecFx32* pPos) const override;
     /* 18 */ virtual bool Init(unk32 param1) override;
     /* 20 */ virtual void Update() override;
     /* 2C */ virtual void vfunc_2C(unk32 param1) override;
@@ -370,7 +370,7 @@ public:
     bool func_ov031_020ee724();
 
     static void func_ov031_020ea100();
-    static void func_ov031_020ee1f4(Actor *param1, G3d_RenderState *param2);
+    static void func_ov031_020ee1f4(Actor* param1, G3d_RenderState* param2);
 
     // not sure where they go
     void func_ov031_020ea8c0();
@@ -384,7 +384,7 @@ public:
     void func_ov031_020eafb0();
     void func_ov031_020eb158();
     void func_ov031_020eb218();
-    bool func_ov031_020eb2b0(VecFx32 *param1, unk32 param2);
+    bool func_ov031_020eb2b0(VecFx32* param1, unk32 param2);
     void func_ov031_020eb61c();
     void func_ov031_020eba8c();
     void func_ov031_020ec028();
@@ -407,7 +407,7 @@ public:
     bool func_ov031_020ed6cc(unk32 param1);
     bool func_ov031_020ed8ac(fx32 param1);
     void func_ov031_020edc80();
-    void func_ov031_020edd14(VecFx32 *param1);
+    void func_ov031_020edd14(VecFx32* param1);
     void func_ov031_020edd54(RefStruct ref);
     void func_ov031_020ede30(RefStruct ref);
     void func_ov031_020edf98(RefStruct ref);
@@ -423,9 +423,9 @@ public:
 
     ActorProfileUnkZSRS();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkZSRS *GetProfile();
+    static ActorProfileUnkZSRS* GetProfile();
 };
 
 class ActorProfileUnkZLSL : public ActorProfile {
@@ -434,7 +434,7 @@ public:
 
     ActorProfileUnkZLSL();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkZLSL *GetProfile();
+    static ActorProfileUnkZLSL* GetProfile();
 };

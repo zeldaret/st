@@ -3,7 +3,7 @@
 
 #include <nitro/types.h>
 
-u32 RC4_InitAndEncryptInstructions(void *key, void *dst, void *src, u32 size);
-u32 RC4_InitAndDecryptInstructions(void *key, void *dst, void *src, u32 size);
+u32 RC4_InitAndEncryptInstructions(void* key, void* dst, void* src, u32 size);
+u32 RC4_InitAndDecryptInstructions(void* key, void* dst, void* src, u32 size);
 
 #endif

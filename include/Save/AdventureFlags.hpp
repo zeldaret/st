@@ -33,17 +33,15 @@ enum AdventureFlag_ {
         FLAG(0, 21), // hyrule castle guard tells Link to get lost (before Cole shows up)
     /* 0x016 */ AdventureFlag_HyruleGuardMovesAfterCole =
         FLAG(0, 22), // hyrule castle guard moves out of the way of stairs leading to throne room
-    /* 0x017 */ AdventureFlag_WatchedHyruleGuardColeCS =
-        FLAG(0, 23), // hyrule castle intro Cole walks into throne room cs over
+    /* 0x017 */ AdventureFlag_WatchedHyruleGuardColeCS = FLAG(0, 23), // hyrule castle intro Cole walks into throne room cs over
     /* 0x018 */ AdventureFlag_ObtainedEngineerCertificate   = FLAG(0, 24),
     /* 0x019 */ AdventureFlag_WatchedZeldasBedroomFirstCS   = FLAG(0, 25), // zelda bedroom conversation pre-spirit zelda
     /* 0x01A */ AdventureFlag_WatchedSpiritTowerSplitCS     = FLAG(0, 26),
     /* 0x01B */ AdventureFlag_MayscoreLostWoodsHintBranches = FLAG(0, 27),
     /* 0x01C */ AdventureFlag_MayscoreLostWoodsHint4thTree  = FLAG(0, 28),
-    /* 0x01D */ AdventureFlag_TalkedToYamahikoFirstTime =
-        FLAG(0, 29), // talk to yellow guy (?) in Mayascore for the first time
-    /* 0x01E */ AdventureFlag_EnteredForestTemple = FLAG(0, 30),
-    /* 0x01F */ AdventureFlag_ObtainedTrainCannon = FLAG(0, 31), // set after alfonzo text, but before cannon exits garage
+    /* 0x01D */ AdventureFlag_TalkedToYamahikoFirstTime = FLAG(0, 29), // talk to yellow guy (?) in Mayascore for the first time
+    /* 0x01E */ AdventureFlag_EnteredForestTemple       = FLAG(0, 30),
+    /* 0x01F */ AdventureFlag_ObtainedTrainCannon       = FLAG(0, 31), // set after alfonzo text, but before cannon exits garage
 
     /* 0x020 */ AdventureFlag_ObtainedSpiritTrainCar                   = FLAG(1, 0),
     /* 0x021 */ AdventureFlag_ObtainedTrainWagon                       = FLAG(1, 1),

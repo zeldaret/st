@@ -90,7 +90,7 @@ void CargoManager::Update() {
     if (!CargoManager::IsNotUsingTimer(this->mCargo.mType)) {
         if (this->mCargo.mType != CargoType_None && this->mCargo.mAmount != 0) {
             //! TODO: fake match?
-            unk32 type = *((volatile unk32 *) &this->mCargo.mType);
+            unk32 type = *((volatile unk32*) &this->mCargo.mType);
 
             if (type == CargoType_DarkOre) {
                 if (this->func_ov017_020bec9c()) {
@@ -134,7 +134,7 @@ void CargoManager::Init(unk32 type, unk32 amount) {
     this->mCargo.Set(type, amount);
     this->mCargo2.Set(type, amount);
 
-    UnkStruct_027e0d00 *pUnkStruct_027e0d00 = UnkStruct_027e0d00::GetInstance();
+    UnkStruct_027e0d00* pUnkStruct_027e0d00 = UnkStruct_027e0d00::GetInstance();
     pUnkStruct_027e0d00->func_ov024_020d4d10();
     pUnkStruct_027e0d00->func_ov024_020d4cc0(this->mCargo.mType);
 
@@ -172,7 +172,7 @@ void CargoManager::RemoveAmount(unk32 decr) {
 }
 
 //! TODO: figure this out
-extern "C" bool func_ov026_02106aa8(UnkSystem3 *);
+extern "C" bool func_ov026_02106aa8(UnkSystem3*);
 
 bool CargoManager::func_ov017_020bec9c() {
     if (data_027e09a4->IsTrain()) {

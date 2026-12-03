@@ -29,7 +29,7 @@ public:
     MapObjectProfileUnkFNCE();
     ~MapObjectProfileUnkFNCE();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkFNCE *GetProfile();
+    static MapObjectProfileUnkFNCE* GetProfile();
 };

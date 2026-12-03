@@ -33,7 +33,7 @@ void ActorManager::func_ov017_020becd8(unk32 param1) {
 
     if (sp0.y != 0) {
         int i           = 0;
-        Actor **ppActor = this->mActorTable;
+        Actor** ppActor = this->mActorTable;
 
         while (ppActor < this->mUnk_08) {
             if (*ppActor != NULL && !(*ppActor)->IsAlive()) {
@@ -46,7 +46,7 @@ void ActorManager::func_ov017_020becd8(unk32 param1) {
     }
 }
 
-void ActorManager::func_ov017_020bee20(Actor *pActor, Actor_vfunc_30 *param2) {
+void ActorManager::func_ov017_020bee20(Actor* pActor, Actor_vfunc_30* param2) {
     if (param2->mUnk_00.data == 0 || !pActor->IsFlag2()) {
         if (param2->mUnk_02.data == 0) {
             return;
@@ -60,19 +60,19 @@ void ActorManager::func_ov017_020bee20(Actor *pActor, Actor_vfunc_30 *param2) {
     pActor->vfunc_24();
 }
 
-void ActorManager::func_ov017_020bee64(Actor *pActor, Actor_vfunc_30 *param2) {
+void ActorManager::func_ov017_020bee64(Actor* pActor, Actor_vfunc_30* param2) {
     if (pActor->IsVisible()) {
         pActor->vfunc_28(param2);
     }
 }
 
-void ActorManager::func_ov017_020bee84(Actor *pActor, Actor_vfunc_30 *param2) {
+void ActorManager::func_ov017_020bee84(Actor* pActor, Actor_vfunc_30* param2) {
     if (pActor->IsVisible()) {
         pActor->vfunc_2C((unk32) param2); //! TODO: solve this oddity
     }
 }
 
-void ActorManager::func_ov017_020beea4(Actor *pActor, Actor_vfunc_30 *param2) {
+void ActorManager::func_ov017_020beea4(Actor* pActor, Actor_vfunc_30* param2) {
     if (!pActor->IsVisible()) {
         return;
     }
@@ -84,7 +84,7 @@ void ActorManager::func_ov017_020beea4(Actor *pActor, Actor_vfunc_30 *param2) {
     pActor->vfunc_2C((unk32) param2); //! TODO: solve this oddity
 }
 
-void ActorManager::func_ov017_020beecc(Actor *pActor, Actor_vfunc_30 *param2) {
+void ActorManager::func_ov017_020beecc(Actor* pActor, Actor_vfunc_30* param2) {
     if (pActor->IsVisible()) {
         pActor->vfunc_30(param2);
     }

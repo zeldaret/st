@@ -21,21 +21,21 @@ double __ieee754_sqrt(double);
 double __ieee754_atan2(double, double);
 double __ieee754_asin(double);
 double __ieee754_exp(double);
-int __ieee754_rem_pio2(double, double *);
+int __ieee754_rem_pio2(double, double*);
 
 double __kernel_sin(double, double, int);
 double __kernel_cos(double, double);
 double __kernel_tan(double, double, int);
 
-double nan(const char *arg);
+double nan(const char* arg);
 double atan(double x);
 double ceil(double x);
 double copysign(double x, double y);
 double cos(double x);
 double floor(double x);
-double frexp(double x, int *eptr);
+double frexp(double x, int* eptr);
 double ldexp(double value, int exp);
-double modf(double x, double *iptr);
+double modf(double x, double* iptr);
 double sin(double x);
 double tan(double x);
 double acos(double x);

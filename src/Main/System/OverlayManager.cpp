@@ -53,7 +53,7 @@ void OverlayManager::Load(OverlaySlot slot, OverlayIndex index) {
 }
 
 void OverlayManager::Unload(OverlaySlot slot) {
-    OverlayManager *pOverlayManager = &gOverlayManager;
+    OverlayManager* pOverlayManager = &gOverlayManager;
 
     if (pOverlayManager->mLoadedOverlays[slot] != OverlayIndex_None) {
         FS_UnloadOverlay(NULL, data_0203e0e8[pOverlayManager->mLoadedOverlays[slot]]);
@@ -61,7 +61,7 @@ void OverlayManager::Unload(OverlaySlot slot) {
     }
 }
 
-OverlaySlot OverlayManager::func_02014878(void *addr) {
+OverlaySlot OverlayManager::func_02014878(void* addr) {
     for (int var_r4 = OverlaySlot_Second; var_r4 < OverlaySlot_COUNT; var_r4++) {
         OverlayIndex temp_r2 = gOverlayManager.mLoadedOverlays[var_r4];
         FSOverlayInfo sp0;

@@ -1,8 +1,8 @@
 #include <buffer_io.h>
 
-void __convert_from_newlines(unsigned char *p, int *n) {}
+void __convert_from_newlines(unsigned char* p, int* n) {}
 
-void __prep_buffer(FILE *file) {
+void __prep_buffer(FILE* file) {
     file->buffer_ptr = file->buffer;
     file->buffer_len = file->buffer_size;
     file->buffer_len = file->buffer_len - (file->position & file->buffer_alignment);
@@ -10,7 +10,7 @@ void __prep_buffer(FILE *file) {
     return;
 }
 
-int __flush_buffer(FILE *file, size_t *length) {
+int __flush_buffer(FILE* file, size_t* length) {
     size_t bufferLen;
     int writeCode;
 

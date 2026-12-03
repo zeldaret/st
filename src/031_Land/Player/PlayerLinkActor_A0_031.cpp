@@ -15,7 +15,7 @@
 
 void PlayerLinkActor_A0::func_ov031_020dda80(unk32 param1) {
     if (this->mState == LinkState_DoorTwoIdle) {
-        ((LinkStateActorPush *) this->mUnk_80)->mUnk_1C0 = param1;
+        ((LinkStateActorPush*) this->mUnk_80)->mUnk_1C0 = param1;
     }
 }
 
@@ -54,12 +54,12 @@ void PlayerLinkActor_A0::func_ov031_020ddb10() {
     data_027e0cec->func_ov000_0209ff24(0x893, &spC, &sp6, 0x01);
 }
 
-void PlayerLinkActor_A0::func_ov031_020ddbe4(const VecFx32 *param1, fx32 param2, UnkAngleStruct param3, u8 param4) {
-    void *temp_ip;
-    void *temp_lr;
+void PlayerLinkActor_A0::func_ov031_020ddbe4(const VecFx32* param1, fx32 param2, UnkAngleStruct param3, u8 param4) {
+    void* temp_ip;
+    void* temp_lr;
 
     if (this->mState == LinkState_87) {
-        this->mUnk_80->mUnk_04.data[1] = ((LinkStatePlayerDemo4 *) this->mUnk_80)->mUnk_54;
+        this->mUnk_80->mUnk_04.data[1] = ((LinkStatePlayerDemo4*) this->mUnk_80)->mUnk_54;
     } else {
         this->mUnk_80->mUnk_04.data[1] = 0;
     }
@@ -72,7 +72,7 @@ void PlayerLinkActor_A0::func_ov031_020ddbe4(const VecFx32 *param1, fx32 param2,
     this->func_ov000_020921e4(LinkState_71);
 }
 
-void PlayerLinkActor_A0::func_ov031_020ddc5c(s32 direction, const VecFx32 *param2, LinkState state1, LinkState state2) {
+void PlayerLinkActor_A0::func_ov031_020ddc5c(s32 direction, const VecFx32* param2, LinkState state1, LinkState state2) {
     switch (direction) {
         case 3:
             if (this->mState != state1) {
@@ -91,11 +91,11 @@ void PlayerLinkActor_A0::func_ov031_020ddc5c(s32 direction, const VecFx32 *param
     }
 }
 
-void PlayerLinkActor_A0::func_ov031_020ddcd8(VecFx32 *param1, UnkAngleStruct param2) {
+void PlayerLinkActor_A0::func_ov031_020ddcd8(VecFx32* param1, UnkAngleStruct param2) {
     this->mpLink->func_ov000_0208c99c(param1, param2);
     this->func_ov000_020921e4(LinkState_Idle);
 
-    PlayerActorBase_70 *temp_r7 = this->mpLink->mUnk_70;
+    PlayerActorBase_70* temp_r7 = this->mpLink->mUnk_70;
 
     temp_r7->mUnk_030.mUnk_12 = 0x1000;
     temp_r7->mUnk_030.mUnk_17 = 0;
@@ -108,7 +108,7 @@ void PlayerLinkActor_A0::func_ov031_020ddcd8(VecFx32 *param1, UnkAngleStruct par
     temp_r7->func_ov000_020830d4(this->mpLink->mAngle.angle_s, this->func_ov000_02093718(), this->func_ov000_0209378c(), 0);
 }
 
-void PlayerLinkActor_A0::func_ov031_020ddda8(VecFx32 *param1, UnkAngleStruct param2) {
+void PlayerLinkActor_A0::func_ov031_020ddda8(VecFx32* param1, UnkAngleStruct param2) {
     this->mpLink->func_ov000_0208c99c(param1, param2);
 
     if (this->mState != LinkState_69) {
@@ -119,7 +119,7 @@ void PlayerLinkActor_A0::func_ov031_020ddda8(VecFx32 *param1, UnkAngleStruct par
 void PlayerLinkActor_A0::func_ov031_020dddf8() {
     if (this->mState != LinkState_ItemPanFluteIdle) {
         if (this->mState == LinkState_87) {
-            this->mUnk_80->mUnk_04.data[0] = ((LinkStatePlayerDemo4 *) this->mUnk_80)->mUnk_54;
+            this->mUnk_80->mUnk_04.data[0] = ((LinkStatePlayerDemo4*) this->mUnk_80)->mUnk_54;
         } else {
             this->mUnk_80->mUnk_04.data[0] = 0;
         }
@@ -130,7 +130,7 @@ void PlayerLinkActor_A0::func_ov031_020dddf8() {
 
 void PlayerLinkActor_A0::func_ov031_020dde30(unk32 param1, unk32 param2, unk32 param3) {
     if (this->func_ov000_02091f08(LinkStateType_ItemPanFlute)) {
-        ((LinkStateItemPanFlute *) this->mUnk_80)->func_ov108_02185750(param1, param2, param3);
+        ((LinkStateItemPanFlute*) this->mUnk_80)->func_ov108_02185750(param1, param2, param3);
     }
 }
 
@@ -140,7 +140,7 @@ void PlayerLinkActor_A0::func_ov031_020dde6c() {
     s32 var_r1;
 
     if (this->func_ov000_02091f08(LinkStateType_ItemPanFlute)) {
-        sp0 = ((LinkStateItemPanFlute *) this->mUnk_80)->mUnk_58;
+        sp0 = ((LinkStateItemPanFlute*) this->mUnk_80)->mUnk_58;
 
         if (sp0.common.type == 1 && data_027e09b8->func_ov000_020732dc(0x02)) {
             *this->func_ov000_02093b84() = sp0;
@@ -157,7 +157,7 @@ void PlayerLinkActor_A0::func_ov031_020dde6c() {
 
 void PlayerLinkActor_A0::func_ov031_020ddf20(unk8 param1) {
     if (this->func_ov000_02091f08(LinkStateType_Stamp)) {
-        ((LinkStateStamp *) this->mUnk_80)->mUnk_78 = param1;
+        ((LinkStateStamp*) this->mUnk_80)->mUnk_78 = param1;
     }
 }
 
@@ -167,7 +167,7 @@ void PlayerLinkActor_A0::func_ov031_020ddf44() {
     }
 }
 
-void PlayerLinkActor_A0::func_ov031_020ddf6c(unk32 param1, const VecFx32 *param2) {
+void PlayerLinkActor_A0::func_ov031_020ddf6c(unk32 param1, const VecFx32* param2) {
     //! TODO: weird function
     struct {
         int unk_00;
@@ -178,11 +178,11 @@ void PlayerLinkActor_A0::func_ov031_020ddf6c(unk32 param1, const VecFx32 *param2
     if (this->mState == LinkState_48) {
         spC.unk_04 = 0;
         spC.unk_08 = 0;
-        this->mpLink->func_ov000_0208dd70(param1, 0x1E, (Sphere *) &spC.unk_04, param2, 0x00);
+        this->mpLink->func_ov000_0208dd70(param1, 0x1E, (Sphere*) &spC.unk_04, param2, 0x00);
     }
 }
 
-void PlayerLinkActor_A0::func_ov031_020ddfac(unk32 param1, const VecFx32 *param2) {
+void PlayerLinkActor_A0::func_ov031_020ddfac(unk32 param1, const VecFx32* param2) {
     //! TODO: weird function
     struct {
         int unk_00;
@@ -193,7 +193,7 @@ void PlayerLinkActor_A0::func_ov031_020ddfac(unk32 param1, const VecFx32 *param2
     if (this->mState == LinkState_50) {
         spC.unk_04 = 0;
         spC.unk_08 = 0;
-        this->mpLink->func_ov000_0208dd70(param1, 0x1F, (Sphere *) &spC.unk_04, param2, 0x00);
+        this->mpLink->func_ov000_0208dd70(param1, 0x1F, (Sphere*) &spC.unk_04, param2, 0x00);
     }
 }
 
@@ -245,7 +245,7 @@ bool PlayerLinkActor_A0::func_ov031_020ddfec(unk32 param1, RefStruct ref) {
 
     if (!var_r6 && (var_r7 & 0x08) && !((this->mUnk_34.mUnk_00 & 0x08) ? TRUE : FALSE)) {
         this->mUnk_34.mUnk_00 |= 0x08;
-        Actor *pActor = gpActorManager->func_01fff3b4(ref);
+        Actor* pActor = gpActorManager->func_01fff3b4(ref);
 
         if (pActor != NULL) {
             switch (pActor->GetActorId()) {

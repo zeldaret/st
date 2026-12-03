@@ -17,8 +17,8 @@ void PlayerLinkActor::func_ov031_020dccf0() {
     this->func_ov031_020dccbc();
 
     //! TODO: unrolled loop?
-    PlayerLinkActor_1B0 *ptr = &this->mUnk_1B0[0];
-    PlayerLinkActor_1B0 *ptr2;
+    PlayerLinkActor_1B0* ptr = &this->mUnk_1B0[0];
+    PlayerLinkActor_1B0* ptr2;
 
     ptr2          = ptr + 0;
     ptr2->mUnk_04 = 0xD04F + 0;
@@ -49,7 +49,7 @@ PlayerZeldaActor_CC::PlayerZeldaActor_CC() {
     VecFx32_Reset(&this->mPosZelda);
 }
 
-void PlayerZeldaActor_CC::func_ov031_020dcd70(const VecFx32 *pPosLink, const VecFx32 *pPosZelda) {
+void PlayerZeldaActor_CC::func_ov031_020dcd70(const VecFx32* pPosLink, const VecFx32* pPosZelda) {
     this->mUnk_00 = true;
     VecFx32_Copy(pPosLink, &this->mPosLink);
     VecFx32_Copy(pPosZelda, &this->mPosZelda);

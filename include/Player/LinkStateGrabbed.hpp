@@ -20,11 +20,11 @@ public:
     /* 70 */ unk32 mUnk_70;
     /* 74 */
 
-    LinkStateGrabbed(PlayerLinkActor_A0_84 *param1);
+    LinkStateGrabbed(PlayerLinkActor_A0_84* param1);
 
     // data_ov031_02112b8c
     /* 04 */ virtual ~LinkStateGrabbed();
-    /* 0C */ virtual void vfunc_0C(const UnkStruct_PlayerGet_vfunc_0C_param1 *param1);
+    /* 0C */ virtual void vfunc_0C(const UnkStruct_PlayerGet_vfunc_0C_param1* param1);
     /* 10 */ virtual void vfunc_10(LinkState state, unk32 param2);
 
     // overlay 31

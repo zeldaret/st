@@ -9,7 +9,7 @@
 
 class ActorUnkKGDB_C4 : public Actor_C4 {
 public:
-    ActorUnkKGDB_C4(Actor *param1);
+    ActorUnkKGDB_C4(Actor* param1);
 
     /* 00 */ virtual bool vfunc_00(RefStruct ref, unk32 param2) override;
     /* 04 */ virtual bool vfunc_04() override;
@@ -40,7 +40,7 @@ public:
     ActorProfileUnkKGDB();
     ~ActorProfileUnkKGDB();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkKGDB *GetProfile();
+    static ActorProfileUnkKGDB* GetProfile();
 };

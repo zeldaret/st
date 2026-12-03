@@ -7,7 +7,7 @@
 void SaveManager::func_ov001_020ba670() {
     this->mUnk_000 = new(HeapIndex_1) SaveManager_00(0);
 
-    GameSaveSlot *pGameSlot = gGame.mpSaveSlot;
+    GameSaveSlot* pGameSlot = gGame.mpSaveSlot;
     this->mUnk_000->unk_00  = pGameSlot->mInfoData.unk_000;
     MI_CpuCopyFast(&pGameSlot->mInfoData.unk_158, &this->mUnk_000->unk_004, sizeof(SaveFile_00000_0000_Data_158));
 
@@ -31,8 +31,8 @@ void SaveManager::func_ov001_020ba7a8() {
 }
 
 void SaveManager::func_ov001_020ba7c8(u16 saveSlotIndex) {
-    SaveSlot *pMgrSlot      = &this->mpSaveFile->mSlots[saveSlotIndex];
-    GameSaveSlot *pGameSlot = gGame.mpSaveSlot;
+    SaveSlot* pMgrSlot      = &this->mpSaveFile->mSlots[saveSlotIndex];
+    GameSaveSlot* pGameSlot = gGame.mpSaveSlot;
 
     MI_CpuCopyFast(pMgrSlot->mInfoData, &pGameSlot->mInfoData, sizeof(SaveInfoData));
     MI_CpuCopyFast(pMgrSlot->mTreasureData, &pGameSlot->mTreasureData, sizeof(SaveTreasureData));

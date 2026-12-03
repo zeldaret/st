@@ -37,7 +37,7 @@ public:
 
     ActorProfileUnkOBPC();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkOBPC *GetProfile();
+    static ActorProfileUnkOBPC* GetProfile();
 };

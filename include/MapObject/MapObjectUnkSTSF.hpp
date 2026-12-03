@@ -27,7 +27,7 @@ public:
     MapObjectProfileUnkSTSF();
     ~MapObjectProfileUnkSTSF();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkSTSF *GetProfile();
+    static MapObjectProfileUnkSTSF* GetProfile();
 };

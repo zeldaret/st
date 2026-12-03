@@ -57,7 +57,7 @@ bool UnkActorSystem2::func_ov024_020c4f7c() {
     return this->mUnk_094.mUnk_6E;
 }
 
-void UnkActorSystem2::vfunc_08(Input *pButtons, TouchControl *pTouchControl) {
+void UnkActorSystem2::vfunc_08(Input* pButtons, TouchControl* pTouchControl) {
     this->mUnk_01C.func_ov000_020609c4();
     this->mUnk_094.func_ov000_020609c4();
 
@@ -69,7 +69,7 @@ void UnkActorSystem2::vfunc_08(Input *pButtons, TouchControl *pTouchControl) {
     }
 }
 
-void UnkActorSystem2::vfunc_10(unk8 *param1) {
+void UnkActorSystem2::vfunc_10(unk8* param1) {
     Vec2us vec;
 
     if (this->func_ov024_020c510c()) {

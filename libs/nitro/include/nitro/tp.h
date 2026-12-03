@@ -39,26 +39,26 @@ typedef u32 TPRequestResult;
 
 void TP_Init(void);
 void TP_SetCallback(void (*callback)(TPRequestCommand command, TPRequestResult result, u16 index));
-BOOL TP_GetUserInfo(TPCalibrateParam *calibrate);
-void TP_SetCalibrateParam(const TPCalibrateParam *calibrate);
+BOOL TP_GetUserInfo(TPCalibrateParam* calibrate);
+void TP_SetCalibrateParam(const TPCalibrateParam* calibrate);
 
 void func_020711c0(void);
-BOOL func_02071254(TPData *data);
-BOOL TP_GetData(TPData *data);
+BOOL func_02071254(TPData* data);
+BOOL TP_GetData(TPData* data);
 
-void TP_GetCalibratedPoint(TPData *, TPData *);
+void TP_GetCalibratedPoint(TPData*, TPData*);
 
-void _TP_RequestAutoSamplingStart(u32 param1, u32 param2, TPData *sampleBuf, u32 sampleBufSize);
+void _TP_RequestAutoSamplingStart(u32 param1, u32 param2, TPData* sampleBuf, u32 sampleBufSize);
 void TP_func_02032704(u32 param1);
 void TP_func_0203271c(u32 param1);
-void TP_GetLatestCalibratedPointInAuto(TPData *data);
+void TP_GetLatestCalibratedPointInAuto(TPData* data);
 
-inline BOOL TP_RequestRawSampling(TPData *data) {
+inline BOOL TP_RequestRawSampling(TPData* data) {
     func_020711c0();
     return func_02071254(data);
 }
 
-inline void TP_RequestAutoSamplingStart(u32 param1, u32 param2, TPData *sampleBuf, u32 sampleBufSize) {
+inline void TP_RequestAutoSamplingStart(u32 param1, u32 param2, TPData* sampleBuf, u32 sampleBufSize) {
     _TP_RequestAutoSamplingStart(param1, param2, sampleBuf, sampleBufSize);
     TP_func_02032704(2);
     TP_func_0203271c(2);

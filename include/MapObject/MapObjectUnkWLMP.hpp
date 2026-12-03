@@ -34,7 +34,7 @@ public:
     MapObjectProfileUnkWLMP();
     ~MapObjectProfileUnkWLMP();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkWLMP *GetProfile();
+    static MapObjectProfileUnkWLMP* GetProfile();
 };

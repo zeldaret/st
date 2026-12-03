@@ -37,7 +37,7 @@ public:
     MapObjectProfileUnkTRSS();
     ~MapObjectProfileUnkTRSS();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkTRSS *GetProfile();
+    static MapObjectProfileUnkTRSS* GetProfile();
 };

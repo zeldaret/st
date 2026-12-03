@@ -20,14 +20,14 @@ MapObject::MapObject() {
     this->mUnk_20.Init();
     this->mRef.Reset();
 
-    UnkStruct_ov000_020b5d34 *ptr1 = &data_ov000_020b5d34;
+    UnkStruct_ov000_020b5d34* ptr1 = &data_ov000_020b5d34;
     this->mpProfile                = ptr1->mpProfile;
 
-    UnkStruct_ov000_020b5d34_00 *ptr2 = ptr1->mUnk_00;
+    UnkStruct_ov000_020b5d34_00* ptr2 = ptr1->mUnk_00;
 
     this->mRef = *ptr2->mUnk_00;
 
-    VecFx32 *ptr = ptr2->mUnk_08;
+    VecFx32* ptr = ptr2->mUnk_08;
     this->mPos.x = ptr->x;
     this->mPos.y = ptr->y;
     this->mPos.z = ptr->z;
@@ -50,13 +50,13 @@ bool MapObject::Init() {
 
 void MapObject::Setup() {}
 
-void MapObject::func_ov000_0209d0bc(Vec2bCpp *param1, MapObject *thisx) {
+void MapObject::func_ov000_0209d0bc(Vec2bCpp* param1, MapObject* thisx) {
     VecFx32 pos;
     Vec2p out;
 
-    UnkStruct_027e0cd8_10 *ptr = gpCourseManager->mUnk_10;
+    UnkStruct_027e0cd8_10* ptr = gpCourseManager->mUnk_10;
     pos                        = thisx->mPos;
-    func_01fff6d0(ptr, &pos, (fx32 *) &out.y, (fx32 *) &out.x);
+    func_01fff6d0(ptr, &pos, (fx32*) &out.y, (fx32*) &out.x);
 
     Vec2p temp;
     temp.y    = out.x;
@@ -67,17 +67,17 @@ void MapObject::func_ov000_0209d0bc(Vec2bCpp *param1, MapObject *thisx) {
 
 bool MapObject::func_ov000_0209d114() {
     bool result[2];
-    MapObject::func_ov000_0209d0bc((Vec2bCpp *) &result, this);
+    MapObject::func_ov000_0209d0bc((Vec2bCpp*) &result, this);
     return result[0];
 }
 
 bool MapObject::func_ov000_0209d12c() {
     bool result[2];
-    MapObject::func_ov000_0209d0bc((Vec2bCpp *) &result, this);
+    MapObject::func_ov000_0209d0bc((Vec2bCpp*) &result, this);
     return result[1];
 }
 
-bool MapObject::func_ov000_0209d144(Vec2s *param1, unk32 param2, UnkStruct_027e09bc_0C *param3) {
+bool MapObject::func_ov000_0209d144(Vec2s* param1, unk32 param2, UnkStruct_027e09bc_0C* param3) {
     if (this->mUnk_10 != NULL) {
         u32 stack[5];
 
@@ -86,7 +86,7 @@ bool MapObject::func_ov000_0209d144(Vec2s *param1, unk32 param2, UnkStruct_027e0
         stack[1] = 0;
         stack[2] = 0;
 
-        this->vfunc_2C((VecFx32 *) &stack);
+        this->vfunc_2C((VecFx32*) &stack);
         unk8 value = this->mpProfile->mUnk_04[param2];
         Vec2s stack2;
 
@@ -99,21 +99,21 @@ bool MapObject::func_ov000_0209d144(Vec2s *param1, unk32 param2, UnkStruct_027e0
     return false;
 }
 
-bool MapObject::vfunc_1C(RefStruct param1, unk32 param2, VecFx32 *param3) {
+bool MapObject::vfunc_1C(RefStruct param1, unk32 param2, VecFx32* param3) {
     return true;
 }
 
 void MapObject::vfunc_20(RefStruct param1) {}
 
-void MapObject::vfunc_24(MapObject *param1, VecFx32 param2) {
-    *(u32 *) this = 0; // ????
+void MapObject::vfunc_24(MapObject* param1, VecFx32 param2) {
+    *(u32*) this = 0; // ????
 }
 
 unk32 MapObject::vfunc_28(PlayerType playerType, unk32 param2, unk32 param3) {
     return 0;
 }
 
-bool MapObject::vfunc_2C(VecFx32 *param1) {
+bool MapObject::vfunc_2C(VecFx32* param1) {
     if (this->mUnk_10 != NULL) {
         this->mUnk_10->vfunc_18(param1);
         VEC_Add(param1, &this->mPos, param1);
@@ -123,7 +123,7 @@ bool MapObject::vfunc_2C(VecFx32 *param1) {
     return false;
 }
 
-void MapObject::func_ov000_0209d22c(unk16 *param1, MapObject *thisx, PlayerType playerType) {
+void MapObject::func_ov000_0209d22c(unk16* param1, MapObject* thisx, PlayerType playerType) {
     VecFx32 local_18;
     VEC_Subtract(data_027e0ce0->func_01fff148(playerType), &thisx->mPos, &local_18);
     *param1 = FX_Atan2Idx(local_18.x, local_18.z);
@@ -141,8 +141,8 @@ void MapObject::func_ov000_0209d2c4(unk32 param1, bool param2) {
     gpCourseManager->func_ov000_02081d7c(this->mUnk_20.mUnk_0A[param1], this->mUnk_20.mUnk_08[param1], param2);
 }
 
-void MapObject::func_ov000_0209d2f0(unk32 param1, unk32 param2, Vec2bCpp *param3) {
-    MapManagerBase *temp_r5 = gpCourseManager->mpMapMgr;
+void MapObject::func_ov000_0209d2f0(unk32 param1, unk32 param2, Vec2bCpp* param3) {
+    MapManagerBase* temp_r5 = gpCourseManager->mpMapMgr;
     Vec2bCpp sp0(0, 0);
 
     sp0.x = this->mRef.moRef.unk_02.x;
@@ -190,7 +190,7 @@ struct stack_struct {
     /* 08 */
 };
 
-void MapObject::func_ov000_0209d434(s8 *param1, UnkStruct_ov019_020d24c8_28_258_00 *param2, unk32 param3) {
+void MapObject::func_ov000_0209d434(s8* param1, UnkStruct_ov019_020d24c8_28_258_00* param2, unk32 param3) {
     Vec2s sp10;
     stack_struct spC;
     s32 var_r2;
@@ -209,21 +209,21 @@ void MapObject::func_ov000_0209d434(s8 *param1, UnkStruct_ov019_020d24c8_28_258_
         return;
     }
 
-    if (data_027e0998->vfunc_00(&this->mPos, &sp10, (RefStruct *) &this->mRef)) { //! TODO: ref conflicts
+    if (data_027e0998->vfunc_00(&this->mPos, &sp10, (RefStruct*) &this->mRef)) { //! TODO: ref conflicts
         spC.mUnk_06 = 0x00;
         MI_CpuFill32(0, &spC, sizeof(spC));
-        spC.mUnk_05             = -1;
-        *(unk32 *) &spC.mUnk_00 = data_027e0998->func_ov000_02061a70();
+        spC.mUnk_05            = -1;
+        *(unk32*) &spC.mUnk_00 = data_027e0998->func_ov000_02061a70();
         spC.mUnk_06 |= 0x01;
         data_0204af1c.func_0201aa44(param2, &sp10, param3, &spC);
     }
 }
 
-void MapObject::func_ov000_0209d518(VecFx32 *param1, unk32 param2, unk32 param3, u8 param4) {
+void MapObject::func_ov000_0209d518(VecFx32* param1, unk32 param2, unk32 param3, u8 param4) {
     data_027e09b4->func_01fff60c(param1, param2, param3, param4, 0, 0);
 }
 
-void MapObject::func_ov000_0209d54c(RefStruct *param1, MapObject *thisx, u16 param2, const VecFx32 *pPos, s16 param3,
+void MapObject::func_ov000_0209d54c(RefStruct* param1, MapObject* thisx, u16 param2, const VecFx32* pPos, s16 param3,
                                     u16 param4) {
     ActorParams params;
 
@@ -243,7 +243,7 @@ void MapObject::func_ov000_0209d54c(RefStruct *param1, MapObject *thisx, u16 par
 
 void MapObject::func_ov000_0209d5c8(RefStruct ref) {
     if (ref.common.unk_00 != 0) {
-        Actor *pActor = gpActorManager->func_01fff3b4(ref);
+        Actor* pActor = gpActorManager->func_01fff3b4(ref);
 
         if (pActor != NULL) {
             pActor->Kill();
@@ -260,7 +260,7 @@ void MapObject::func_ov000_0209d614(unk32 param1) {
         return;
     }
 
-    CourseManager *pUVar1 = gpCourseManager;
+    CourseManager* pUVar1 = gpCourseManager;
     unk32 uVar2           = this->mpProfile->func_ov000_0209c8e4(&this->mUnk_20);
     pUVar1->func_ov000_02081eec(this->mUnk_20.mUnk_14, uVar2, param1);
 }
@@ -270,14 +270,14 @@ bool MapObject::func_ov000_0209d668() {
         return false;
     }
 
-    CourseManager *pUVar1 = gpCourseManager;
+    CourseManager* pUVar1 = gpCourseManager;
     unk32 uVar2           = this->mpProfile->func_ov000_0209c8e4(&this->mUnk_20);
     return pUVar1->func_ov000_02081f3c(this->mUnk_20.mUnk_14, uVar2);
 }
 
-void MapObject::func_ov000_0209d6ac(VecFx32 *param1) {
+void MapObject::func_ov000_0209d6ac(VecFx32* param1) {
     if (this->mUnk_10 == NULL) {
-        volatile VecFx32 *tempPos = &this->mPos;
+        volatile VecFx32* tempPos = &this->mPos;
         VecFx32 pos;
 
         pos.x = tempPos->x;

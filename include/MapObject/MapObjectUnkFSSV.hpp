@@ -29,7 +29,7 @@ public:
     MapObjectProfileUnkFSSV();
     ~MapObjectProfileUnkFSSV();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkFSSV *GetProfile();
+    static MapObjectProfileUnkFSSV* GetProfile();
 };

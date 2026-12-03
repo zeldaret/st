@@ -7,7 +7,7 @@
 
 #include <nitro/mi.h>
 
-UnkStruct_027e09c0 *UnkStruct_027e09c0::Create() {
+UnkStruct_027e09c0* UnkStruct_027e09c0::Create() {
     return new(HeapIndex_1) UnkStruct_027e09c0();
 }
 
@@ -62,13 +62,13 @@ void UnkStruct_027e09c0::func_ov001_020be3c4() {
     data_027e0a48.func_ov000_0207f1f0();
 }
 
-void UnkStruct_027e09c0::func_ov001_020be3dc(UnkFileSystem3 *param1, MapManagerBase *param2) {
+void UnkStruct_027e09c0::func_ov001_020be3dc(UnkFileSystem3* param1, MapManagerBase* param2) {
     data_027e0a48.func_ov000_0207f280(param2);
     data_027e09e8.func_ov000_0207ba84(param1, param2);
 }
 
 void UnkStruct_027e09c0::func_ov001_020be400() {
-    for (UnkStruct_027e09c0_04 **pIt = this->mUnk_004; pIt != this->mUnk_044; pIt++) {
+    for (UnkStruct_027e09c0_04** pIt = this->mUnk_004; pIt != this->mUnk_044; pIt++) {
         if (*pIt != NULL) {
             (*pIt)->func_ov000_0207f4d4();
         }

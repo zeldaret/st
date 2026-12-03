@@ -1,6 +1,6 @@
 BasedOnStyle: LLVM
 IndentWidth: 4
-ColumnLimit: 127
+ColumnLimit: 128
 
 AllowShortFunctionsOnASingleLine: Empty
 AllowShortIfStatementsOnASingleLine: false
@@ -34,3 +34,5 @@ BraceWrapping:
   AfterControlStatement: Never
 
 InsertNewlineAtEOF: true
+
+PointerAlignment: Left

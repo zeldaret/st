@@ -25,7 +25,7 @@ public:
 
     ActorProfileUnkSWCH();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkSWCH *GetProfile();
+    static ActorProfileUnkSWCH* GetProfile();
 };

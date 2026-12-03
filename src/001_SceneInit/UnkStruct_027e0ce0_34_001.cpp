@@ -38,7 +38,7 @@ UnkStruct_027e0ce0_34::~UnkStruct_027e0ce0_34() {
     UnkStruct_027e0d00::Destroy();
 }
 
-void UnkStruct_027e0ce0_34::func_ov001_020bf22c(SaveFile_00000_0000_Data_D8 *param1, unk32 param2) {
+void UnkStruct_027e0ce0_34::func_ov001_020bf22c(SaveFile_00000_0000_Data_D8* param1, unk32 param2) {
     this->mUnk_2C           = param1->func_ov000_020a0cf4();
     this->mSpiritTrackFlags = param1->spiritTrackFlags;
 

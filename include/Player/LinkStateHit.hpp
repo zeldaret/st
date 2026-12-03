@@ -12,7 +12,7 @@ public:
     LinkStateHit_BC(unk32 param1);
 
     // overlay 31
-    void func_ov031_020e0284(UnkAngleStruct param1, unk32 param2, VecFx32 *param3);
+    void func_ov031_020e0284(UnkAngleStruct param1, unk32 param2, VecFx32* param3);
     void func_ov031_020e0368(UnkAngleStruct param1, unk32 param2);
     void func_ov031_020e0550(UnkAngleStruct param1, unk32 param2);
     void func_ov031_020e05fc();
@@ -48,22 +48,22 @@ public:
         return this->mUnk_54;
     }
 
-    LinkStateHit(PlayerLinkActor_A0_84 *param1);
+    LinkStateHit(PlayerLinkActor_A0_84* param1);
 
     // data_ov031_02112bb4
     /* 00 */ virtual unk32 vfunc_00() override;
     /* 04 */ virtual ~LinkStateHit() override;
-    /* 0C */ virtual void vfunc_0C(const UnkStruct_PlayerGet_vfunc_0C_param1 *param1) override;
+    /* 0C */ virtual void vfunc_0C(const UnkStruct_PlayerGet_vfunc_0C_param1* param1) override;
     /* 10 */ virtual void vfunc_10(LinkState state, unk32 param2) override;
 
     // overlay 31
-    void func_ov031_020de388(fx32 param1, VecFx32 *param2);
-    void func_ov031_020de458(fx32 param1, VecFx32 *param2);
-    bool func_ov031_020de664(fx32 param1, Sphere *param2, Sphere *param3);
+    void func_ov031_020de388(fx32 param1, VecFx32* param2);
+    void func_ov031_020de458(fx32 param1, VecFx32* param2);
+    bool func_ov031_020de664(fx32 param1, Sphere* param2, Sphere* param3);
     void func_ov031_020de80c(unk32 param1);
-    bool func_ov031_020de838(VecFx32 *param1, VecFx32 *param2, UnkStruct_ov031_02112b40 *param3);
+    bool func_ov031_020de838(VecFx32* param1, VecFx32* param2, UnkStruct_ov031_02112b40* param3);
     void func_ov031_020de8ec(unk32 arg1);
-    unk32 func_ov031_020de9a8(const UnkStruct_ov000_0208a38c *param1);
+    unk32 func_ov031_020de9a8(const UnkStruct_ov000_0208a38c* param1);
     bool func_ov031_020e0110(unk32 param1, fx32 param2);
 
     static LinkState func_ov031_020de944(LinkState state);

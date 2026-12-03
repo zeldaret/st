@@ -21,13 +21,13 @@ UnkStruct_027e0998::~UnkStruct_027e0998() {
 
 UnkStruct_027e0998::UnkStruct_027e0998() {}
 
-UnkStruct_027e0998 *UnkStruct_027e0998::Create() {
+UnkStruct_027e0998* UnkStruct_027e0998::Create() {
     return new(HeapIndex_1) UnkStruct_027e0998();
 }
 
-bool UnkStruct_027e0998::vfunc_00(VecFx32 *pPos, Vec2s *param2, RefStruct *param3) {
+bool UnkStruct_027e0998::vfunc_00(VecFx32* pPos, Vec2s* param2, RefStruct* param3) {
     if (data_027e09a4->IsCutscene()) {
-        CutsceneParamsEntry *pEntry = Cutscene_GetParamEntry(data_027e09a4->CurrentCSIndex());
+        CutsceneParamsEntry* pEntry = Cutscene_GetParamEntry(data_027e09a4->CurrentCSIndex());
 
         if (pEntry->mUnk_18 == 1) {
             return false;
@@ -58,7 +58,7 @@ bool UnkStruct_027e0998::vfunc_00(VecFx32 *pPos, Vec2s *param2, RefStruct *param
                 stack[2] = 0x200;
                 stack[3] = 0x000;
 
-                if (*(u32 *) &stack[2] != value) {
+                if (*(u32*) &stack[2] != value) {
                     return false;
                 }
 
@@ -95,7 +95,7 @@ bool UnkStruct_027e0998::func_ov024_020c716c() {
     return false;
 }
 
-bool UnkStruct_027e0998::func_ov024_020c7214(VecFx32 *pPos, Vec2s *param2, RefStruct *param3) {
+bool UnkStruct_027e0998::func_ov024_020c7214(VecFx32* pPos, Vec2s* param2, RefStruct* param3) {
     bool temp_r4 = this->UnkStruct_027e0998_Base::vfunc_00(pPos, param2, param3);
 
     if (data_027e09a4->IsTrain()) {
@@ -109,7 +109,7 @@ bool UnkStruct_027e0998::func_ov024_020c7214(VecFx32 *pPos, Vec2s *param2, RefSt
     return temp_r4;
 }
 
-bool UnkStruct_027e0998::func_ov024_020c727c(Vec2s *param1, RefStruct *param2) {
+bool UnkStruct_027e0998::func_ov024_020c727c(Vec2s* param1, RefStruct* param2) {
     if (!param2->acRef.UnkCheck1()) {
         return false;
     }
@@ -124,7 +124,7 @@ bool UnkStruct_027e0998::func_ov024_020c727c(Vec2s *param1, RefStruct *param2) {
 }
 
 bool UnkStruct_027e0998::func_ov024_020c7300(unk32 param1) {
-    UnkStruct_0204a088 *ptr = data_0204a088;
+    UnkStruct_0204a088* ptr = data_0204a088;
 
     unk32 unk_00;
     unk32 unk_04;

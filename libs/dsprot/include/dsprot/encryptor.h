@@ -16,8 +16,8 @@ enum {
 };
 
 u32 Encryptor_CategorizeInstruction(u32 instruction);
-void Encryptor_DecodeFunctionTable(FuncInfo *functions);
-void *Encryptor_DecryptFunction(u32 key, u32 func_addr, u32 size);
+void Encryptor_DecodeFunctionTable(FuncInfo* functions);
+void* Encryptor_DecryptFunction(u32 key, u32 func_addr, u32 size);
 u32 Encryptor_EncryptFunction(u32 key, u32 func_addr, u32 size);
 
 #endif

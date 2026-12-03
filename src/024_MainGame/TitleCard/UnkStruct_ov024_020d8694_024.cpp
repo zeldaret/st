@@ -2,7 +2,7 @@
 #include "System/SysNew.hpp"
 #include "Unknown/UnkStruct_ov024_020d8694.hpp"
 
-UnkStruct_ov024_020d8694 *data_ov024_020d8694 = NULL;
+UnkStruct_ov024_020d8694* data_ov024_020d8694 = NULL;
 
 static const u32 sBMGSceneMap[] = {
     BMG_ID(BMGGroup_maingame, MsgIndex_ForestLand),         // TC_SceneMsgIdx_ForestLand
@@ -65,11 +65,11 @@ static const u32 sBMGSceneMap[] = {
     BMG_ID(BMGGroup_maingame, MsgIndex_SlipperyStation),       // TC_SceneMsgIdx_SlipperyStation
 };
 
-UnkStruct_ov024_020d8694 *UnkStruct_ov024_020d8694::Create(GameModeManagerBase_004 *param1) {
+UnkStruct_ov024_020d8694* UnkStruct_ov024_020d8694::Create(GameModeManagerBase_004* param1) {
     return new(HeapIndex_1) UnkStruct_ov024_020d8694(param1);
 }
 
-UnkStruct_ov024_020d8694::UnkStruct_ov024_020d8694(GameModeManagerBase_004 *param1) :
+UnkStruct_ov024_020d8694::UnkStruct_ov024_020d8694(GameModeManagerBase_004* param1) :
     mUnk_01C(param1),
     mUnk_188(param1),
     mUnk_2FC(param1),
@@ -123,7 +123,7 @@ void UnkStruct_ov024_020d8694::func_ov024_020cb040() {
     this->mUnk_01C.func_ov024_020cc088(true);
 }
 
-void UnkStruct_ov024_020d8694::func_ov024_020cb054(unk32 param1, Vec2s *param2, Vec2s *param3) {
+void UnkStruct_ov024_020d8694::func_ov024_020cb054(unk32 param1, Vec2s* param2, Vec2s* param3) {
     this->func_ov024_020cb0c4();
 
     Vec2s local_20;
@@ -152,13 +152,13 @@ void UnkStruct_ov024_020d8694::func_ov024_020cb0c4() {
     this->mUnk_2FC.func_ov024_020cb5bc();
 }
 
-void UnkStruct_ov024_020d8694::vfunc_08(Input *pButtons, TouchControl *pTouchControl) {
+void UnkStruct_ov024_020d8694::vfunc_08(Input* pButtons, TouchControl* pTouchControl) {
     this->mUnk_01C.vfunc_00();
     this->mUnk_188.vfunc_00();
     this->mUnk_2FC.vfunc_00();
 }
 
-void UnkStruct_ov024_020d8694::vfunc_10(unk8 *param1) {
+void UnkStruct_ov024_020d8694::vfunc_10(unk8* param1) {
     this->mUnk_01C.vfunc_04(param1);
     this->mUnk_188.vfunc_04(param1);
     this->mUnk_2FC.vfunc_04(param1);

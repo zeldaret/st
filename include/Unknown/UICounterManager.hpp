@@ -77,13 +77,13 @@ public:
     /* 94 */ unk32 mUnk_94;
     /* 98 */
 
-    UnkStruct_020d8698_24_5C_Base(unk32 param1, const u16 *param2, u16 param3, unk32 param4);
+    UnkStruct_020d8698_24_5C_Base(unk32 param1, const u16* param2, u16 param3, unk32 param4);
 
     void func_ov000_02065884();
     void func_ov000_0206590c(u16 param1, unk32 param2);
     void func_ov000_02065930();
-    void func_ov000_02065988(u16 param1, const u16 *param2);
-    void func_ov000_020659d0(unk8 *param1, UnkDataStruct1 *param2);
+    void func_ov000_02065988(u16 param1, const u16* param2);
+    void func_ov000_020659d0(unk8* param1, UnkDataStruct1* param2);
 };
 
 class UnkStruct_020d8698_24_5C : public UnkStruct_020d8698_24_5C_Base {
@@ -93,7 +93,7 @@ public:
     /* 98 */ unk32 mUnk_9C;
     /* A0 */
 
-    UnkStruct_020d8698_24_5C(unk32 param1, const u16 *param2, u16 param3, unk32 param4);
+    UnkStruct_020d8698_24_5C(unk32 param1, const u16* param2, u16 param3, unk32 param4);
 
     void func_ov000_02065b48(unk32 param1, unk32 param2);
     void func_ov000_02065b8c();
@@ -116,7 +116,7 @@ public:
     void func_ov024_020ce518();
     void func_ov024_020ce570();
     void func_ov024_020ce5cc();
-    void func_ov024_020ce88c(unk8 *param1);
+    void func_ov024_020ce88c(unk8* param1);
     void func_ov024_020ce990(bool param1, bool param2);
     void func_ov024_020ce9ac();
 };
@@ -137,12 +137,12 @@ public:
 
     UnkStruct_020d8698_2C_14C();
 
-    void func_ov000_02060c50(const wchar_t *path, UnkStruct_020d8698_2C_198 *param2, unk32 param3,
-                             UnkStruct_ov019_020d24c8_28_258_00 *param4); // is param3 sizeof(param2)?
+    void func_ov000_02060c50(const wchar_t* path, UnkStruct_020d8698_2C_198* param2, unk32 param3,
+                             UnkStruct_ov019_020d24c8_28_258_00* param4); // is param3 sizeof(param2)?
     void func_ov000_02060c7c(unk32 param1);
     void func_ov000_02060d7c(unk32 param1, u16 param2);
     void func_ov000_02060db8(u16 param1);
-    void func_ov000_02060e3c(unk32 param1, const char *filename, wchar_t *param3);
+    void func_ov000_02060e3c(unk32 param1, const char* filename, wchar_t* param3);
 };
 
 class UICounter_Cargo {
@@ -178,7 +178,7 @@ public:
     void func_ov024_020cee64();
     void func_ov024_020cee84();
     void func_ov024_020cef58();
-    void func_ov024_020cf2b8(unk8 *param1);
+    void func_ov024_020cf2b8(unk8* param1);
     void func_ov024_020cf494(bool param1);
     void func_ov024_020cf4c4();
     void func_ov024_020cf514();
@@ -237,24 +237,24 @@ public:
 class UICounterManager : public GameModeManagerBase_104, AutoInstance<UICounterManager> {
 public:
     /* 000 (base) */
-    /* 01C */ UICounter_Health *mpHealth;
+    /* 01C */ UICounter_Health* mpHealth;
     /* 020 */ bool mUnk_020;
-    /* 024 */ UICounter_Rupees *mpRupees;
+    /* 024 */ UICounter_Rupees* mpRupees;
     /* 028 */ bool mUnk_028;
-    /* 02C */ UICounter_Cargo *mpCargo;
+    /* 02C */ UICounter_Cargo* mpCargo;
     /* 030 */ bool mUnk_030;
-    /* 034 */ UICounter_SmallKeys *mpKeys;
+    /* 034 */ UICounter_SmallKeys* mpKeys;
     /* 038 */ bool mUnk_038;
-    /* 03C */ UICounter_TearsOfLight *mpTears;
+    /* 03C */ UICounter_TearsOfLight* mpTears;
     /* 040 */ bool mUnk_040;
-    /* 044 */ UICounter_Items *mpItems;
+    /* 044 */ UICounter_Items* mpItems;
     /* 048 */ bool mUnk_048;
 
     UICounterManager();
 
     /* 00 */ virtual ~UICounterManager();
-    /* 08 */ virtual void vfunc_08(Input *pButtons, TouchControl *pTouchControl);
-    /* 10 */ virtual void vfunc_10(unk8 *param1);
+    /* 08 */ virtual void vfunc_08(Input* pButtons, TouchControl* pTouchControl);
+    /* 10 */ virtual void vfunc_10(unk8* param1);
 
     void func_ov024_020cd094();
     void func_ov024_020cd150();
@@ -274,7 +274,7 @@ public:
     bool func_ov024_020cd5c0(u16 param1);
     bool func_ov024_020cd604();
 
-    static UICounterManager *Create();
+    static UICounterManager* Create();
 };
 
-extern UICounterManager *gpUICounterManager;
+extern UICounterManager* gpUICounterManager;

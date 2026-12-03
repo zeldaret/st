@@ -8,7 +8,7 @@
 
 DECL_PROFILE(ActorProfileUnkPMTT);
 
-Actor *ActorProfileUnkPMTT::Create() {
+Actor* ActorProfileUnkPMTT::Create() {
     return new(HeapIndex_2) ActorUnkPMTT();
 }
 

@@ -25,8 +25,8 @@ public:
 
     MapObjectProfileMiniBlocks();
 
-    /* 00 */ virtual MapObject *Create();
+    /* 00 */ virtual MapObject* Create();
     /* 1C */ virtual ~MapObjectProfileMiniBlocks() override;
 
-    static MapObjectProfileMiniBlocks *GetProfile();
+    static MapObjectProfileMiniBlocks* GetProfile();
 };

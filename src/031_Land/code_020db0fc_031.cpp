@@ -9,7 +9,7 @@ void PlayerLinkActor_134::func_ov031_020db0fc() {
     }
 }
 
-void PlayerLinkActor_134::func_ov031_020db120(VecFx32 *param1) {
+void PlayerLinkActor_134::func_ov031_020db120(VecFx32* param1) {
     data_027e0cec->func_ov000_0209ff8c(&this->mUnk_00.mUnk_00, 0x88F, param1, 0x01);
     this->mUnk_04 = 0x1E;
 }
@@ -54,7 +54,7 @@ void UnkStruct_027e0ce0_40_108::vfunc_00() {
     func_ov000_0205be34(&sp14, 0x2F);
 
     for (u32 var_r5 = 0; var_r5 < temp_r4; var_r5++) {
-        UnkStruct_027e0ce0_40_108_10 *temp_ip = &this->mUnk_10[var_r5];
+        UnkStruct_027e0ce0_40_108_10* temp_ip = &this->mUnk_10[var_r5];
 
         if (temp_ip->mUnk_04 != 0) {
             Vec2s sp10;

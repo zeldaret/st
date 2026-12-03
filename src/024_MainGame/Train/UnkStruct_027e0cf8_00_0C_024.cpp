@@ -246,7 +246,7 @@ UnkStruct_027e0cf8_00::UnkStruct_027e0cf8_00() {
 
 UnkStruct_027e0cf8_00::~UnkStruct_027e0cf8_00() {}
 
-void UnkStruct_027e0cf8_00::func_ov024_020cf9d4(UnkStruct_027e0cf8_00_18_00 *param1) {
+void UnkStruct_027e0cf8_00::func_ov024_020cf9d4(UnkStruct_027e0cf8_00_18_00* param1) {
     switch (this->mRandom.Next32(3)) {
         case 0:
             param1->mUnk_00.func_ov000_0206082c(0x64, 0x00);
@@ -261,20 +261,20 @@ void UnkStruct_027e0cf8_00::func_ov024_020cf9d4(UnkStruct_027e0cf8_00_18_00 *par
             break;
     }
 
-    u32 value1 = this->mRandom.Next32(((u8 *) this->mUnk_2238 - (u8 *) &this->mUnk_0018.mUnk_18C0) / 8);
+    u32 value1 = this->mRandom.Next32(((u8*) this->mUnk_2238 - (u8*) &this->mUnk_0018.mUnk_18C0) / 8);
 
     u32 value2      = this->mRandom.Next32(17);
-    u32 value3      = *(u32 *) ((u8 *) &this->mUnk_0018.mUnk_18C0 + (value1 << 3));
+    u32 value3      = *(u32*) ((u8*) &this->mUnk_0018.mUnk_18C0 + (value1 << 3));
     param1->mUnk_78 = value3 + ((value2 - 8) << 12);
 
     u32 value4      = this->mRandom.Next32(17);
-    u32 value5      = *(u32 *) ((u8 *) &this->mUnk_0018.mUnk_18C0 + (value1 << 3) + 4);
+    u32 value5      = *(u32*) ((u8*) &this->mUnk_0018.mUnk_18C0 + (value1 << 3) + 4);
     param1->mUnk_7C = value5 + ((value4 - 8) << 12);
 
     param1->mUnk_80 = this->mRandom.Next32(25);
 }
 
-void UnkStruct_027e0cf8_00::func_ov024_020cfb7c(UnkDataStruct4 *param1, Vec2s *param2, unk32 param3, u16 param4, unk32 param5,
+void UnkStruct_027e0cf8_00::func_ov024_020cfb7c(UnkDataStruct4* param1, Vec2s* param2, unk32 param3, u16 param4, unk32 param5,
                                                 unk32 param6) {
     this->mUnk_224C = 0;
     this->mUnk_2244 = param5;
@@ -292,7 +292,7 @@ void UnkStruct_027e0cf8_00::func_ov024_020cfb7c(UnkDataStruct4 *param1, Vec2s *p
     VecFx32 spC = data_027e07d4;
 
     for (s16 i = 0; i < ARRAY_LEN(param1->mUnk_14); i++) {
-        UnkDataStruct4_14_2 **pUnk_14 = param1->mUnk_14;
+        UnkDataStruct4_14_2** pUnk_14 = param1->mUnk_14;
 
         for (s16 j = 0; j < ARRAY_LEN(param1->mUnk_14[0]->mUnk_00); j++) {
             if (pUnk_14[i]->mUnk_00[j].func_ov024_020d1d30(param3, param4)) {
@@ -302,7 +302,7 @@ void UnkStruct_027e0cf8_00::func_ov024_020cfb7c(UnkDataStruct4 *param1, Vec2s *p
                 temp2.x = spC.x;
                 temp2.y = spC.z;
 
-                Vec2p *unk_2238 = this->mUnk_2238;
+                Vec2p* unk_2238 = this->mUnk_2238;
                 if (unk_2238 != NULL) {
                     Vec2p_Copy(&temp2, unk_2238);
                     Vec2p_Copy(&temp2, unk_2238); //! TODO: fake match?
@@ -313,7 +313,7 @@ void UnkStruct_027e0cf8_00::func_ov024_020cfb7c(UnkDataStruct4 *param1, Vec2s *p
         }
     }
 
-    s32 value = (((u8 *) this->mUnk_2238 - (u8 *) &this->mUnk_0018.mUnk_18C0) / 8) * 2;
+    s32 value = (((u8*) this->mUnk_2238 - (u8*) &this->mUnk_0018.mUnk_18C0) / 8) * 2;
 
     if (value > ARRAY_LEN(this->mUnk_0018.mUnk_00)) {
         value = ARRAY_LEN(this->mUnk_0018.mUnk_00);
@@ -331,7 +331,7 @@ void UnkStruct_027e0cf8_00::func_ov024_020cfb7c(UnkDataStruct4 *param1, Vec2s *p
 
 s32 UnkStruct_027e0cf8_00::func_ov024_020cfd54(s32 param1, s32 stationSceneIdx, s32 param3, s32 param4) {
     u32 i;
-    const UnkStruct_ov024_020d8098 *ptr;
+    const UnkStruct_ov024_020d8098* ptr;
     bool var_r8;
     bool var_r9;
     bool var_r10;
@@ -355,7 +355,7 @@ s32 UnkStruct_027e0cf8_00::func_ov024_020cfd54(s32 param1, s32 stationSceneIdx, 
             temp[0] = param3;
             temp[1] = param4;
 
-            s8 *new_var4 = temp;
+            s8* new_var4 = temp;
             if (ptr->mUnk_04.x != new_var4[0] || ptr->mUnk_04.y != new_var4[1]) {
                 var_r9 = 0;
             }
@@ -391,7 +391,7 @@ s32 UnkStruct_027e0cf8_00::func_ov024_020cfe6c(s32 param1, s32 param2, s32 param
 
 s16 UnkStruct_027e0cf8_00::func_ov024_020cfe94(s32 param1) {
     for (u32 i = 0; i < ARRAY_LEN(data_ov024_020d8098); i++) {
-        const UnkStruct_ov024_020d8098 *ptr = &data_ov024_020d8098[i];
+        const UnkStruct_ov024_020d8098* ptr = &data_ov024_020d8098[i];
 
         if (ptr->mUnk_06 == param1) {
             return ptr->mStationSceneIdx;
@@ -433,7 +433,7 @@ UnkStruct_027e0cf8_0C::UnkStruct_027e0cf8_0C() :
 
 UnkStruct_027e0cf8_0C::~UnkStruct_027e0cf8_0C() {}
 
-void UnkStruct_027e0cf8_0C::func_ov024_020cff8c(UnkDataStruct4 *param1, Vec2s *param2) {
+void UnkStruct_027e0cf8_0C::func_ov024_020cff8c(UnkDataStruct4* param1, Vec2s* param2) {
     Vec2s_Copy(param2, &this->mUnk_168);
     this->mUnk_150.func_ov000_0205fc20(0x66, 0x00, NULL, NULL);
     this->mUnk_15C.func_ov000_0205fc20(0x66, 0x01, NULL, NULL);
@@ -448,16 +448,16 @@ void UnkStruct_027e0cf8_0C::func_ov024_020d0004() {
     }
 }
 
-void UnkStruct_027e0cf8_0C::func_ov024_020d002c(const UnkDataStruct4 *param1) {
+void UnkStruct_027e0cf8_0C::func_ov024_020d002c(const UnkDataStruct4* param1) {
     int i;
     int j;
     unk32 unk_16C;
-    const UnkStruct_ov024_020d8098 *temp_r6;
-    UnkStruct_027e0cf8_0C_00 *temp_r9;
+    const UnkStruct_ov024_020d8098* temp_r6;
+    UnkStruct_027e0cf8_0C_00* temp_r9;
     s8 temp_r8;
-    UnkDataStruct4_14_2 *const *sp8;
-    const UnkDataStruct4_14 *pUnk_14;
-    const UnkDataStruct4_14 *new_var;
+    UnkDataStruct4_14_2* const* sp8;
+    const UnkDataStruct4_14* pUnk_14;
+    const UnkDataStruct4_14* new_var;
     SceneIndex temp_r11;
     VecFx32 spC;
     s32 temp_r0;
@@ -536,14 +536,14 @@ void UnkStruct_027e0cf8_0C::func_ov024_020d002c(const UnkDataStruct4 *param1) {
     }
 }
 
-void UnkStruct_027e0cf8_0C::func_ov024_020d01c0(const UnkDataStruct4 *param1) {
+void UnkStruct_027e0cf8_0C::func_ov024_020d01c0(const UnkDataStruct4* param1) {
     SceneIndex sceneIndex = param1->mSceneIndex;
 
     for (u32 i = 0; i < ARRAY_LEN(data_ov024_020d7454); i++) {
-        const UnkStruct_ov024_020d7454 *temp_r7 = &data_ov024_020d7454[i];
+        const UnkStruct_ov024_020d7454* temp_r7 = &data_ov024_020d7454[i];
 
         if (sceneIndex == temp_r7->mSceneIndex) {
-            UnkStruct_027e0cf8_0C_00 *temp_r8 = &this->mUnk_000[this->mUnk_16C];
+            UnkStruct_027e0cf8_0C_00* temp_r8 = &this->mUnk_000[this->mUnk_16C];
 
             if (temp_r7->mAdvFlag == AdventureFlag_Unset) {
                 temp_r8->mUnk_18 = true;
@@ -580,10 +580,10 @@ void UnkStruct_027e0cf8_0C::func_ov024_020d01c0(const UnkDataStruct4 *param1) {
     }
 }
 
-bool UnkStruct_027e0cf8_0C::func_ov024_020d02e0(fx32 *pX, fx32 *pZ, s32 param3) {
+bool UnkStruct_027e0cf8_0C::func_ov024_020d02e0(fx32* pX, fx32* pZ, s32 param3) {
     //! TODO: fake match?
-    for (int i = 0; i < *(volatile unk32 *) &this->mUnk_16C; i++) {
-        UnkStruct_027e0cf8_0C_00 *iVar2 = &this->mUnk_000[i];
+    for (int i = 0; i < *(volatile unk32*) &this->mUnk_16C; i++) {
+        UnkStruct_027e0cf8_0C_00* iVar2 = &this->mUnk_000[i];
 
         if (iVar2->mUnk_14 == param3) {
             if (pX != NULL) {
@@ -601,7 +601,7 @@ bool UnkStruct_027e0cf8_0C::func_ov024_020d02e0(fx32 *pX, fx32 *pZ, s32 param3) 
     return false;
 }
 
-bool UnkStruct_027e0cf8_0C::func_ov024_020d0340(Vec2s *param1, unk32 param2) {
+bool UnkStruct_027e0cf8_0C::func_ov024_020d0340(Vec2s* param1, unk32 param2) {
     VecFx32 sp4 = data_027e07d4;
 
     if (this->func_ov024_020d02e0(&sp4.x, &sp4.z, param2)) {
@@ -620,14 +620,14 @@ bool UnkStruct_027e0cf8_0C::func_ov024_020d0340(Vec2s *param1, unk32 param2) {
     return false;
 }
 
-void UnkStruct_027e0cf8_0C::func_ov024_020d03f8(Vec2s *param1) {
+void UnkStruct_027e0cf8_0C::func_ov024_020d03f8(Vec2s* param1) {
     Vec2s local_8;
     local_8.x = param1->x;
     local_8.y = param1->y;
     UnkStruct_027e0cf8_00::func_ov024_020cfe94(this->func_ov024_020d041c(&local_8));
 }
 
-s32 UnkStruct_027e0cf8_0C::func_ov024_020d041c(Vec2s *param1) {
+s32 UnkStruct_027e0cf8_0C::func_ov024_020d041c(Vec2s* param1) {
     Vec2s sp0;
     s16 var_r0;
     s16 var_r2;
@@ -681,7 +681,7 @@ s32 UnkStruct_027e0cf8_0C::func_ov024_020d041c(Vec2s *param1) {
 
 bool UnkStruct_027e0cf8_0C::func_ov024_020d0510(s16 param1) {
     for (u32 i = 0; i < ARRAY_LEN(data_ov024_020d8098); i++) {
-        const UnkStruct_ov024_020d8098 *ptr = &data_ov024_020d8098[i];
+        const UnkStruct_ov024_020d8098* ptr = &data_ov024_020d8098[i];
 
         if (ptr->mUnk_06 == param1) {
             if (ptr->mUnk_0B) {

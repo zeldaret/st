@@ -23,8 +23,8 @@ public:
     ~UnkStruct_027e0954() {}
 
     // overlay 0
-    static UnkStruct_027e0954 *Create();
+    static UnkStruct_027e0954* Create();
     static void Destroy();
 };
 
-extern UnkStruct_027e0954 *data_027e0954;
+extern UnkStruct_027e0954* data_027e0954;

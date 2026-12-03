@@ -13,7 +13,7 @@
 #include "Unknown/UnkStruct_ov024_020d8694.hpp"
 #include <nitro/mi.h>
 
-UnkTitleCardSystem1::UnkTitleCardSystem1(GameModeManagerBase_004 *param1) :
+UnkTitleCardSystem1::UnkTitleCardSystem1(GameModeManagerBase_004* param1) :
     mUnk_004(4),
     mUnk_008(NULL),
     mUnk_00C(NULL),
@@ -21,8 +21,8 @@ UnkTitleCardSystem1::UnkTitleCardSystem1(GameModeManagerBase_004 *param1) :
     mUnk_014(param1),
     mUnk_134(false) {}
 
-void UnkTitleCardSystem1::func_ov024_020cb274(UnkSystem2_UnkSubSystem11_Derived2 *param1,
-                                              UnkSystem2_UnkSubSystem5_Base_10 *param2) {
+void UnkTitleCardSystem1::func_ov024_020cb274(UnkSystem2_UnkSubSystem11_Derived2* param1,
+                                              UnkSystem2_UnkSubSystem5_Base_10* param2) {
     this->mUnk_008 = param1;
     this->mUnk_00C = param2;
 }
@@ -41,7 +41,7 @@ void UnkTitleCardSystem1::func_ov024_020cb284(unk32 param1, unk32 param2) {
     this->mUnk_134 = true;
     this->mUnk_010 = param2;
 
-    EntryINF1 *pINF1 = data_ov000_020b504c.mUnk_000->func_ov000_02067a2c(param1);
+    EntryINF1* pINF1 = data_ov000_020b504c.mUnk_000->func_ov000_02067a2c(param1);
     u8 fontIndex     = pINF1->fontIndex;
     if (fontIndex == FontIndex_04) {
         fontIndex = FontIndex_DSZ2_msg;
@@ -51,7 +51,7 @@ void UnkTitleCardSystem1::func_ov024_020cb284(unk32 param1, unk32 param2) {
     this->vfunc_10();
     this->vfunc_0C();
 
-    UnkStruct_func_02019590 *puVar5 = data_0204a110.func_02019590(this->mUnk_004, this->vfunc_08());
+    UnkStruct_func_02019590* puVar5 = data_0204a110.func_02019590(this->mUnk_004, this->vfunc_08());
 
     s16 bitFieldVal2 = puVar5->c_b2;
     s16 bitFieldVal1 = puVar5->c_b1;
@@ -67,19 +67,19 @@ void UnkTitleCardSystem1::func_ov024_020cb284(unk32 param1, unk32 param2) {
     Vec2s sp4;
     sp4.x = bitFieldVal1;
     sp4.y = bitFieldVal2;
-    this->func_ov024_020cb490(&sp10, (unk32 *) &sp4);
+    this->func_ov024_020cb490(&sp10, (unk32*) &sp4);
     this->mUnk_008->mUnk_1C.mUnk_08 = pINF1->mUnk_07;
 
     spC.func_ov000_02067a60(data_ov000_020b504c.mUnk_000, param1);
     unk32 temp_r7                               = this->mUnk_00C->func_ov000_020691e0(&spC);
-    UnkSystem2_UnkSubSystem11_Derived2 *temp_r8 = this->mUnk_008;
+    UnkSystem2_UnkSubSystem11_Derived2* temp_r8 = this->mUnk_008;
     this->mUnk_130                              = temp_r7 + this->vfunc_18();
 
     unk32 temp_r0_3 = (this->mUnk_008->mUnk_04.unk_08 * 8);
     int temp_r5_3   = (this->mUnk_008->func_ov000_02061db8() / 2) + ((temp_r0_3 - this->mUnk_008->func_ov000_02061da8()) / 2);
     int temp_r6_2   = (((this->mUnk_008->mUnk_04.unk_04 * 8) - temp_r7) / 2);
 
-    UnkMsgDataStruct1 *ptr = (UnkMsgDataStruct1 *) &sp8; // cast is required
+    UnkMsgDataStruct1* ptr = (UnkMsgDataStruct1*) &sp8; // cast is required
     ptr->func_ov000_02067a60(data_ov000_020b504c.mUnk_000, param1);
     this->mUnk_00C->vfunc_14((unk32) ptr->mUnk_00);
     Vec2s sp0;
@@ -90,8 +90,8 @@ void UnkTitleCardSystem1::func_ov024_020cb284(unk32 param1, unk32 param2) {
 }
 
 //! TODO: fake match? see UnkStruct_func_02019590
-void UnkTitleCardSystem1::func_ov024_020cb490(UnkDataStruct2 *param1, unk32 *param2) {
-    UnkStruct_func_02019590 *ptr = data_0204a110.func_02019590(this->mUnk_004, this->vfunc_08());
+void UnkTitleCardSystem1::func_ov024_020cb490(UnkDataStruct2* param1, unk32* param2) {
+    UnkStruct_func_02019590* ptr = data_0204a110.func_02019590(this->mUnk_004, this->vfunc_08());
 
     u16 arg7_val = ptr->e;
     bool var_r2  = this->mUnk_010 == 1;
@@ -133,12 +133,12 @@ void UnkTitleCardSystem1::func_ov024_020cb5bc() {
 
 void UnkTitleCardSystem1::vfunc_00() {}
 
-void UnkTitleCardSystem1::vfunc_04(unk8 *param1) {
+void UnkTitleCardSystem1::vfunc_04(unk8* param1) {
     UnkDataStruct1 auStack_20(0x40);
     this->func_ov024_020cb654(param1, &auStack_20);
 }
 
-void UnkTitleCardSystem1::func_ov024_020cb654(unk8 *param1, UnkDataStruct1 *param2) {
+void UnkTitleCardSystem1::func_ov024_020cb654(unk8* param1, UnkDataStruct1* param2) {
     Vec2s sp34;
     Vec2s sp30;
     Vec2s sp2C;
@@ -152,7 +152,7 @@ void UnkTitleCardSystem1::func_ov024_020cb654(unk8 *param1, UnkDataStruct1 *para
     }
 
     if (r4) {
-        unk8 param = ((volatile unk8 *) param1)[this->mUnk_010];
+        unk8 param = ((volatile unk8*) param1)[this->mUnk_010];
 
         if (this->mUnk_008->mUnk_2C == param) {
             r3 = true;
@@ -168,11 +168,11 @@ void UnkTitleCardSystem1::func_ov024_020cb654(unk8 *param1, UnkDataStruct1 *para
 
     func_0201e8d4(&sp20, &this->mUnk_0A8);
 
-    Vec2s *pSp24 = (Vec2s *) &sp24;
+    Vec2s* pSp24 = (Vec2s*) &sp24;
     func_0201e8d4(pSp24, &this->mUnk_064);
     Vec2s_Add(pSp24, &sp20, &sp34);
 
-    data_0204af1c.func_0201aa44(&this->mUnk_030, &sp34, 1, (void *) param2);
+    data_0204af1c.func_0201aa44(&this->mUnk_030, &sp34, 1, (void*) param2);
     s16 unk_056 = this->mUnk_048.mUnk_0E.x;
 
     Vec2s sp18;
@@ -189,12 +189,12 @@ void UnkTitleCardSystem1::func_ov024_020cb654(unk8 *param1, UnkDataStruct1 *para
     offset.y = 0;
     func_0201e8d4(&sp10, &this->mUnk_0A8);
 
-    Vec2s *pSp14 = (Vec2s *) &sp14;
+    Vec2s* pSp14 = (Vec2s*) &sp14;
     func_0201e8d4(pSp14, &this->mUnk_064);
     Vec2s_OffsetAdd(pSp14, &sp10, &offset, &sp30);
 
     while (true) {
-        data_0204af1c.func_0201aa44(&this->mUnk_018, &sp30, 1, (void *) param2);
+        data_0204af1c.func_0201aa44(&this->mUnk_018, &sp30, 1, (void*) param2);
         s16 step_x = this->mUnk_018.mUnk_0E.x;
 
         var_r7 -= step_x;
@@ -212,15 +212,15 @@ void UnkTitleCardSystem1::func_ov024_020cb654(unk8 *param1, UnkDataStruct1 *para
     Vec2s spC;
     Vec2s sp8;
     func_0201e8d4(&sp8, &this->mUnk_0EC);
-    Vec2s *pSpC = (Vec2s *) &spC;
+    Vec2s* pSpC = (Vec2s*) &spC;
     func_0201e8d4(pSpC, &this->mUnk_064);
     Vec2s_Add(pSpC, &sp8, &sp2C);
 
-    data_0204af1c.func_0201aa44(&this->mUnk_048, &sp2C, 1, (void *) param2);
+    data_0204af1c.func_0201aa44(&this->mUnk_048, &sp2C, 1, (void*) param2);
 
     if (this->vfunc_14()) {
         Vec2s sp4;
-        Vec2s *pSp4 = (Vec2s *) &sp4;
+        Vec2s* pSp4 = (Vec2s*) &sp4;
         func_0201e8d4(pSp4, &this->mUnk_064);
         Vec2s_Add(pSp4, &this->mUnk_060, &sp28);
         this->mUnk_008->func_ov000_0206216c(&sp28, 0, 0);
@@ -235,7 +235,7 @@ unk32 UnkTitleCardSystem1::vfunc_18() {
     return 0x1E;
 }
 
-UnkTitleCardSystem1_Derived1::UnkTitleCardSystem1_Derived1(GameModeManagerBase_004 *param1) :
+UnkTitleCardSystem1_Derived1::UnkTitleCardSystem1_Derived1(GameModeManagerBase_004* param1) :
     UnkTitleCardSystem1(param1),
     mUnk_138(0),
     mUnk_13C(0),
@@ -399,7 +399,7 @@ void UnkTitleCardSystem1_Derived1::func_ov024_020cbf98() {
         return;
     }
 
-    UnkStruct_027e0cd8_04_0C *ptr = gpCourseManager->mUnk_04->mUnk_0C;
+    UnkStruct_027e0cd8_04_0C* ptr = gpCourseManager->mUnk_04->mUnk_0C;
     s32 unk_08                    = ptr->mUnk_08;
     u32 msgId                     = BMG_ID_NONE;
 
@@ -463,7 +463,7 @@ unk32 UnkTitleCardSystem1_Derived1::vfunc_18() {
     return 0x1E;
 }
 
-UnkStruct_ov024_020d8694_01C::UnkStruct_ov024_020d8694_01C(GameModeManagerBase_004 *param1) :
+UnkStruct_ov024_020d8694_01C::UnkStruct_ov024_020d8694_01C(GameModeManagerBase_004* param1) :
     UnkTitleCardSystem1_Derived1(param1),
     mUnk_168(false) {}
 
@@ -519,7 +519,7 @@ void UnkStruct_ov024_020d8694_01C::vfunc_00() {
     }
 }
 
-UnkStruct_ov024_020d8694_188::UnkStruct_ov024_020d8694_188(GameModeManagerBase_004 *param1) :
+UnkStruct_ov024_020d8694_188::UnkStruct_ov024_020d8694_188(GameModeManagerBase_004* param1) :
     UnkTitleCardSystem1_Derived1(param1) {}
 
 void UnkStruct_ov024_020d8694_188::vfunc_1C(u32 msgId, unk32 param2, bool param3) {
@@ -553,7 +553,7 @@ void UnkStruct_ov024_020d8694_188::vfunc_00() {
     this->mUnk_144.UpdateLogic();
 }
 
-void UnkStruct_ov024_020d8694_188::vfunc_04(unk8 *param1) {
+void UnkStruct_ov024_020d8694_188::vfunc_04(unk8* param1) {
     MtxFx22 local;
     local     = data_027e0120;
     local._11 = FX_Div(FX_F32_TO_FX32(1.0f), this->mUnk_144.func_0201ec30());
@@ -570,12 +570,12 @@ bool UnkStruct_ov024_020d8694_188::vfunc_14() {
     return false;
 }
 
-UnkStruct_ov024_020d8694_2FC::UnkStruct_ov024_020d8694_2FC(GameModeManagerBase_004 *param1) :
+UnkStruct_ov024_020d8694_2FC::UnkStruct_ov024_020d8694_2FC(GameModeManagerBase_004* param1) :
     UnkTitleCardSystem1(param1) {}
 
 void UnkStruct_ov024_020d8694_2FC::vfunc_00() {
     //! TODO: volatile hack
-    if ((*(volatile bool *) &this->mUnk_064.mUnk_0A)) {
+    if ((*(volatile bool*) &this->mUnk_064.mUnk_0A)) {
         this->mUnk_064.UpdateLogic();
         this->mUnk_0A8.UpdateLogic();
         this->mUnk_0EC.UpdateLogic();
@@ -587,7 +587,7 @@ void UnkStruct_ov024_020d8694_2FC::vfunc_10() {
     data_ov024_020d8694->func_ov024_020cb178(this->mUnk_004);
 }
 
-void UnkStruct_ov024_020d8694_2FC::func_ov024_020ccb10(unk32 param1, Vec2s *param2, Vec2s *param3) {
+void UnkStruct_ov024_020d8694_2FC::func_ov024_020ccb10(unk32 param1, Vec2s* param2, Vec2s* param3) {
     s16 x1;
     s16 x2;
 

@@ -61,7 +61,7 @@ public:
 
     ActorProfileUnkSWTM();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkSWTM *GetProfile();
+    static ActorProfileUnkSWTM* GetProfile();
 };
