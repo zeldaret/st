@@ -23,6 +23,7 @@
 #include "Unknown/UnkStruct_ov000_020b504c.hpp"
 #include "Unknown/UnkStruct_ov000_020b51b8.hpp"
 #include "Unknown/UnkStruct_ov000_020b51c0.hpp"
+#include "global.h"
 #include "versions.h"
 
 #include "Unknown/UnkStruct_027e0958.hpp"
@@ -475,24 +476,23 @@ bool PlayerGet::func_ov110_02186b8c() {
 #endif
 
 // https://decomp.me/scratch/ZAW2N
-void PlayerGet::vfunc_0C(UnkStruct_PlayerGet_vfunc_0C_param1 *param1) {
+void PlayerGet::vfunc_0C(const UnkStruct_PlayerGet_vfunc_0C_param1 *param1) {
     ItemId itemId;
     ItemManager *pItemManager;
     Actor *pActor;
     VecFx32 *pUnk_38;
     VecFx32 *pUnk_3c;
+    s32 auStack_108;
 
-    switch (param1->mUnk_04) {
-        case 0x39:
-            VecFx32 temp;
-            itemId                     = param1->mUnk_1C;
-            temp.x                     = param1->mUnk_10.x;
-            temp.y                     = param1->mUnk_10.y;
-            temp.z                     = param1->mUnk_10.z;
-            this->mUnk_54.mUnk_08      = temp.z;
-            this->mUnk_54.mUnk_00.data = temp.x;
-            this->mUnk_54.mUnk_04.data = temp.y;
-            pItemManager               = this->mpLink->mUnk_54;
+    STACK_PAD(4);
+
+    switch (param1->state) {
+        case LinkState_PlayerGetInit:
+            itemId                = param1->params.type1.itemId;
+            this->mUnk_54.mUnk_00 = param1->params.type1.GetRef1();
+            this->mUnk_54.mUnk_04 = param1->params.type1.GetRef2();
+            this->mUnk_54.mUnk_08 = param1->params.type1.unk_08;
+            pItemManager          = this->mpLink->mUnk_54;
 
             switch (itemId) {
                 case ItemId_BombBag:
@@ -525,8 +525,8 @@ void PlayerGet::vfunc_0C(UnkStruct_PlayerGet_vfunc_0C_param1 *param1) {
             this->mUnk_54.mItemId  = itemId;
             this->mAngle           = 0;
             this->mUnk_2C->mUnk_58 = 0;
-            char auStack_108[12];
-            func_ov000_0208ba10(auStack_108, &this->mUnk_24->mUnk_094, 0);
+
+            func_ov000_0208ba10(&auStack_108, &this->mUnk_24->mUnk_094, 0);
             this->mUnk_40->angle_s = 0x8000;
 
             pUnk_38    = this->mUnk_38;
@@ -538,7 +538,7 @@ void PlayerGet::vfunc_0C(UnkStruct_PlayerGet_vfunc_0C_param1 *param1) {
             pUnk_3c->y = 0;
             pUnk_3c->z = 0;
 
-            if (this->mUnk_54.mUnk_04.common.type != ActorRefType_1) {
+            if (this->mUnk_54.mUnk_00.common.type != ActorRefType_1) {
                 return;
             }
 
@@ -553,7 +553,7 @@ void PlayerGet::vfunc_0C(UnkStruct_PlayerGet_vfunc_0C_param1 *param1) {
                 pActor->mUnk_4A[0] = 0;
             }
             break;
-        case 0x3A: {
+        case LinkState_PlayerGetAnim: {
             if (this->mUnk_54.mItemId != ItemId_Nothing) {
                 u32 niVar10 = func_ov000_020a4c00(this->mUnk_54.mItemId);
 
@@ -627,13 +627,12 @@ void PlayerGet::vfunc_0C(UnkStruct_PlayerGet_vfunc_0C_param1 *param1) {
             }
 
             if (!var_r1_4) {
-                PlayerLinkActor *ptr0 = this->mpLink;
-                PlayerActorBase *ptr1 = ptr0->mpZelda;
+                PlayerActorBase *temp_r0_11 = this->mpLink->mpZelda;
 
-                if (ptr1 != NULL) {
-                    UnkStruct_PlayerGet_64 *ptr = *(UnkStruct_PlayerGet_64 **) &ptr1->mUnk_38;
-                    ptr->mUnk_08 |= 0x10;
-                    ptr1->mUnk_38.mUnk_00.func_ov000_0208a100();
+                if (temp_r0_11 != NULL) {
+                    UnkStruct_PlayerGet_64 *temp_r0_12 = &temp_r0_11->mUnk_38.mUnk_00;
+                    temp_r0_12->mUnk_08 |= 0x10;
+                    temp_r0_12->func_ov000_0208a100();
                 }
             }
 
@@ -654,7 +653,7 @@ void PlayerGet::vfunc_0C(UnkStruct_PlayerGet_vfunc_0C_param1 *param1) {
 
             break;
         }
-        case 0x3B: {
+        case LinkState_PlayerGetShowItem: {
             this->mUnk_72 = 0;
 
             if (this->mUnk_54.mItemId != ItemId_Nothing) {
@@ -682,7 +681,7 @@ void PlayerGet::vfunc_0C(UnkStruct_PlayerGet_vfunc_0C_param1 *param1) {
 
 const UnkStruct_ov110_021861ec data_ov110_021861ec(0x5E3, 0x152D, 0xCD);
 
-void PlayerGet::vfunc_10(unk32 param1, unk32 param2) {
+void PlayerGet::vfunc_10(LinkState state, unk32 param2) {
     unk32 var_r1;
     s32 temp_r5;
     bool temp_r6;
@@ -692,8 +691,8 @@ void PlayerGet::vfunc_10(unk32 param1, unk32 param2) {
     u32 var_r5_2;
     ActorUnkNSHD *temp_r0_3;
 
-    switch (param1) {
-        case 0x39:
+    switch (state) {
+        case LinkState_PlayerGetInit:
             if (data_027e09b8->func_ov000_020732ec(this->mUnk_54.mUnk_08) == 0) {
                 break;
             }
@@ -702,11 +701,11 @@ void PlayerGet::vfunc_10(unk32 param1, unk32 param2) {
                 break;
             }
 
-            this->mUnk_30->func_ov000_020921e4(0x3A);
+            this->mUnk_30->func_ov000_020921e4(LinkState_PlayerGetAnim);
             break;
-        case 0x3A:
+        case LinkState_PlayerGetAnim:
             if (this->mUnk_50->func_01ff8fa8()) {
-                this->mUnk_30->func_ov000_020921e4(0x3B);
+                this->mUnk_30->func_ov000_020921e4(LinkState_PlayerGetShowItem);
                 break;
             }
             if (this->mUnk_50->func_02015080(0x1C000) == 0) {
@@ -784,7 +783,7 @@ void PlayerGet::vfunc_10(unk32 param1, unk32 param2) {
             }
             data_ov000_020b51b8.func_ov000_0206d274(var_r1);
             break;
-        case 0x3B:
+        case LinkState_PlayerGetShowItem:
             var_r1_2 = false;
 
             if (data_ov000_020b504c.func_ov000_02067bc4(0)->vfunc_08() == 0) {
@@ -853,11 +852,9 @@ void PlayerGet::vfunc_10(unk32 param1, unk32 param2) {
                         break;
                 }
 
-                if (this->mUnk_54.mUnk_00.acRef.type_index == REF_TYPE_INDEX(ActorRefType_0, 0x1000)) {
-                    Vec2bCpp stack;
-                    stack.x = this->mUnk_54.mUnk_00.acRef.type_index;
-                    stack.y = this->mUnk_54.mUnk_00.acRef.unk_id;
-
+                if (this->mUnk_54.mUnk_00.common.unk_00 == 0x1000) {
+                    MapObjRef ref      = this->mUnk_54.mUnk_00.moRef;
+                    Vec2bCpp stack     = ref.GetUnk02();
                     MapObject *pMapObj = gpMapObjManager->func_01fff498(stack);
 
                     if (pMapObj != NULL) {
@@ -907,17 +904,17 @@ void PlayerGet::vfunc_10(unk32 param1, unk32 param2) {
                 this->mUnk_40->angle_u = 0;
 
                 if (temp_r6) {
-                    this->mUnk_30->func_ov000_020921e4(0x49);
+                    this->mUnk_30->func_ov000_020921e4(LinkState_73);
                     break;
                 }
 
                 if (this->mUnk_54.mUnk_04.common.type == ActorRefType_1 && data_027e09b8->func_ov000_020732dc(2) != 0) {
-                    this->mUnk_04.mUnk_00 = this->mUnk_54.mUnk_04;
-                    this->mUnk_30->func_ov000_020921e4(0x57);
+                    this->mUnk_04.type1.ref1 = this->mUnk_54.mUnk_04.data;
+                    this->mUnk_30->func_ov000_020921e4(LinkState_87);
                     break;
                 }
 
-                this->mUnk_30->func_ov000_020921e4(0);
+                this->mUnk_30->func_ov000_020921e4(LinkState_Idle);
                 break;
             }
 
@@ -957,14 +954,14 @@ void PlayerGet::vfunc_10(unk32 param1, unk32 param2) {
     }
 }
 
-void PlayerGet::vfunc_18(unk32 param1, unk32 param2, unk32 param3) {
+void PlayerGet::vfunc_18(unk32 param1, LinkState state, unk32 param3) {
     VecFx32 auStack_18;
 
-    switch (param2) {
-        case 0x39:
-        case 0x3A:
+    switch (state) {
+        case LinkState_PlayerGetInit:
+        case LinkState_PlayerGetAnim:
             break;
-        case 0x3B:
+        case LinkState_PlayerGetShowItem:
             if (param3 != 0 && this->mUnk_54.mItemId != ItemId_Nothing && this->mUnk_8C.mpModel != NULL) {
                 VEC_Add(this->mUnk_34, (VecFx32 *) &data_ov110_021861ec.mUnk_00, &auStack_18);
                 data_027e0958->func_ov000_02058fc4(&this->mUnk_74, &auStack_18);

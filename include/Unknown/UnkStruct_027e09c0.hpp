@@ -67,7 +67,7 @@ public:
     void func_ov000_0207e20c(UnkStruct_027e09c0_04 *, void *);
     void func_ov000_0207e240(ActorUnkSCCN_B8 *param1);
     void func_ov000_0207e254(ActorUnkSCCN_B8 *param1);
-    void func_ov000_0207e58c(RefStruct param1, unk32 param2, u8 param3, UnkStruct_ov031_Items_01 *param4);
+    void func_ov000_0207e58c(RefStruct param1, unk32 param2, u32 param3, UnkStruct_ov031_Items_01 *param4);
     bool func_ov000_0207e458(unk32 param1, unk32 param2, VecFx32 *param3, unk32 param4, VecFx32 *param5, RefStruct param6);
 
     // overlay 1

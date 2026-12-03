@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Item/Item.hpp"
+#include "Actor/ActorId.hpp"
 #include "Player/PlayerActorBase.hpp"
 
 class UnkStruct_027e0ce0_40;
@@ -39,6 +39,6 @@ public:
     /* 0EC */ PAD(0xEC, 0x154);
     /* 154 */
 
-    PlayerZeldaActor(void *param1, UnkStruct_027e0ce0_40 *param2, UnkStruct_027e0ce0_40_150 *param3, ItemFlag *pEquippedItem);
+    PlayerZeldaActor(void *param1, UnkStruct_027e0ce0_40 *param2, UnkStruct_027e0ce0_40_150 *param3, ActorId *pPhantomId);
     ~PlayerZeldaActor();
 };

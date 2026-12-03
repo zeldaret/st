@@ -981,9 +981,9 @@ const UnkStruct_ov000_020ad02c data_ov000_020ad02c[LinkState_Max] =
                 .unk_10    = 0x00000000,
                 .unk_14    = 0x00002CC1,
             },
-        [LinkState_89] =
+        [LinkState_BlockIdle] =
             {
-                .stateType = LinkStateType_21,
+                .stateType = LinkStateType_ActorPush,
                 .unk_04    = 0xFFFE,
                 .unk_06    = 0xFF,
                 .unk_07    = 0x00,
@@ -992,9 +992,9 @@ const UnkStruct_ov000_020ad02c data_ov000_020ad02c[LinkState_Max] =
                 .unk_10    = 0x00000002,
                 .unk_14    = 0x00043CE6,
             },
-        [LinkState_90] =
+        [LinkState_BlockPush] =
             {
-                .stateType = LinkStateType_21,
+                .stateType = LinkStateType_ActorPush,
                 .unk_04    = 0xFFFE,
                 .unk_06    = 0xFF,
                 .unk_07    = 0x00,
@@ -1003,9 +1003,9 @@ const UnkStruct_ov000_020ad02c data_ov000_020ad02c[LinkState_Max] =
                 .unk_10    = 0x00000000,
                 .unk_14    = 0x00080CE2,
             },
-        [LinkState_91] =
+        [LinkState_BlockPull] =
             {
-                .stateType = LinkStateType_21,
+                .stateType = LinkStateType_ActorPush,
                 .unk_04    = 0xFFFE,
                 .unk_06    = 0xFF,
                 .unk_07    = 0x00,
@@ -1014,9 +1014,9 @@ const UnkStruct_ov000_020ad02c data_ov000_020ad02c[LinkState_Max] =
                 .unk_10    = 0x00000000,
                 .unk_14    = 0x00080CE2,
             },
-        [LinkState_92] =
+        [LinkState_DoorTwoIdle] =
             {
-                .stateType = LinkStateType_21,
+                .stateType = LinkStateType_ActorPush,
                 .unk_04    = 0x26,
                 .unk_06    = 0xFF,
                 .unk_07    = 0x00,
@@ -1025,9 +1025,9 @@ const UnkStruct_ov000_020ad02c data_ov000_020ad02c[LinkState_Max] =
                 .unk_10    = 0x00000002,
                 .unk_14    = 0x00043CE6,
             },
-        [LinkState_93] =
+        [LinkState_DoorTwoPush] =
             {
-                .stateType = LinkStateType_21,
+                .stateType = LinkStateType_ActorPush,
                 .unk_04    = 0x27,
                 .unk_06    = 0xFF,
                 .unk_07    = 0x00,
@@ -1038,7 +1038,7 @@ const UnkStruct_ov000_020ad02c data_ov000_020ad02c[LinkState_Max] =
             },
         [LinkState_94] =
             {
-                .stateType = LinkStateType_21,
+                .stateType = LinkStateType_ActorPush,
                 .unk_04    = 0x28,
                 .unk_06    = 0xFF,
                 .unk_07    = 0x00,
@@ -1047,9 +1047,9 @@ const UnkStruct_ov000_020ad02c data_ov000_020ad02c[LinkState_Max] =
                 .unk_10    = 0x00000001,
                 .unk_14    = 0x00000CE2,
             },
-        [LinkState_95] =
+        [LinkState_DoorNoKey] =
             {
-                .stateType = LinkStateType_22,
+                .stateType = LinkStateType_DoorKey,
                 .unk_04    = 0x5B,
                 .unk_06    = 0xFF,
                 .unk_07    = 0x00,
@@ -1058,9 +1058,9 @@ const UnkStruct_ov000_020ad02c data_ov000_020ad02c[LinkState_Max] =
                 .unk_10    = 0x00000000,
                 .unk_14    = 0x00000CC3,
             },
-        [LinkState_96] =
+        [LinkState_DoorKeyOpen] =
             {
-                .stateType = LinkStateType_22,
+                .stateType = LinkStateType_DoorKey,
                 .unk_04    = 0x5C,
                 .unk_06    = 0xFF,
                 .unk_07    = 0x00,
@@ -1071,7 +1071,7 @@ const UnkStruct_ov000_020ad02c data_ov000_020ad02c[LinkState_Max] =
             },
         [LinkState_97] =
             {
-                .stateType = LinkStateType_22,
+                .stateType = LinkStateType_DoorKey,
                 .unk_04    = 0x5C,
                 .unk_06    = 0xFF,
                 .unk_07    = 0x00,

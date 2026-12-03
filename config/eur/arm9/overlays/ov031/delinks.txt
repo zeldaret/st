@@ -138,16 +138,24 @@ src/031_Land/Player/PlayerLinkActor_A0_14_031.cpp:
     .rodata     start:0x02110770 end:0x02110798
 
 src/031_Land/Player/LinkStateGrabbed_031.cpp:
+    complete
     .text       start:0x020dd384 end:0x020dda80
+    .data       start:0x02112b84 end:0x02112bac
 
 src/031_Land/Player/PlayerLinkActor_A0_031.cpp:
+    complete
     .text       start:0x020dda80 end:0x020de224
 
 src/031_Land/Player/LinkStateHit_031.cpp:
-    .text       start:0x020de224 end:0x020e0284
+    complete
+    .text       start:0x020de224 end:0x020e0278
+    .data       start:0x02112bac end:0x02112bd4
+    .rodata     start:0x02110798 end:0x02110874
 
-src/031_Land/code_020e0284_031.cpp:
-    .text       start:0x020e0284 end:0x020e0624
+src/031_Land/Player/LinkStateHit_BC_031.cpp:
+    complete
+    .text       start:0x020e0278 end:0x020e0624
+    .rodata     start:0x02110874 end:0x021108AC
 
 src/031_Land/Player/PlayerLinkActor_A0_10_031.cpp:
     .text       start:0x020e0624 end:0x020e096c

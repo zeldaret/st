@@ -1016,7 +1016,9 @@ struct UnkSystem7_UnkStruct_00 {
     /* 20 */ UnkSystem7_UnkStruct_00_20 *mUnk_20;
     /* 24 */ unk32 mUnk_24;
     /* 28 */ VecFx32 mUnk_28;
-    /* 34 */ PAD(0x34, 0x58);
+    /* 34 */ PAD(0x34, 0x50);
+    /* 50 */ VecFx16 mUnk_50;
+    /* 56 */ UnkAngleStruct mUnk_56;
     /* 58 */ unk32 mUnk_58;
     /* 5C */ PAD(0x5C, 0xA0);
     /* A0 */ unk32 mUnk_A0;

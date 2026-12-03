@@ -603,7 +603,7 @@ config.libs = [
             Object("031_Land/Player/LinkStateGrabbed_031.cpp"),
             Object("031_Land/Player/PlayerLinkActor_A0_031.cpp"),
             Object("031_Land/Player/LinkStateHit_031.cpp"),
-            Object("031_Land/code_020e0284_031.cpp"),
+            Object("031_Land/Player/LinkStateHit_BC_031.cpp"),
             Object("031_Land/Player/PlayerLinkActor_A0_10_031.cpp"),
             Object("031_Land/UnkStruct_ItemManager_20_00_20_031.cpp"),
             Object("031_Land/code_020e0c34_031.cpp"),

@@ -63,6 +63,10 @@ struct VecFx32Cpp {
         VecFx32_Copy(vec, &this->vec);
     }
 
+    VecFx32 *operator&() {
+        return &this->vec;
+    }
+
     void Set(fx32 X, fx32 Y, fx32 Z) {
         VecFx32_Init(X, Y, Z, &this->vec);
     }

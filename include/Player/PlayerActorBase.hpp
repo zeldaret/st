@@ -51,6 +51,13 @@ enum PlayerCharacter_ {
     /* 3 */ PlayerCharacter_Max,
 };
 
+struct UnkStruct_ov000_020ab4dc_54 {
+    /* 000 */ PAD(0x00, 0x14);
+    /* 14 */ fx32 unk_14;
+    /* 18 */ PAD(0x18, 0x20);
+    /* 20 */
+};
+
 struct UnkStruct_ov000_020ab4dc {
     /* 00 */ const char *mpDirectory;
     /* 04 */ const char mUnk_04[16];
@@ -58,7 +65,9 @@ struct UnkStruct_ov000_020ab4dc {
     /* 24 */ const char mUnk_24[16];
     /* 34 */ const char mUnk_34[16];
     /* 44 */ const char mUnk_44[16];
-    /* 54 */ PAD(0x54, 0x66);
+    /* 54 */ UnkStruct_ov000_020ab4dc_54 *mUnk_54;
+    /* 58 */ void *mUnk_58;
+    /* 5C */ PAD(0x5C, 0x66);
     /* 66 */ s16 mUnk_66;
     /* 66 */ unk16 mUnk_68;
     /* 66 */ unk16 mUnk_6A;
@@ -278,7 +287,9 @@ public:
 
 class PlayerActorBase_70_30 {
 public:
-    /* 00 */ PAD(0x00, 0x12);
+    /* 00 */ PAD(0x00, 0x0E);
+    /* 0E */ unk16 mUnk_0E;
+    /* 10 */ unk16 mUnk_10;
     /* 12 */ unk16 mUnk_12;
     /* 14 */ unk16 mUnk_14;
     /* 16 */ unk8 mUnk_16;
@@ -397,12 +408,12 @@ public:
     ~PlayerActorBase_70();
 
     // overlay 0
+    void func_ov000_02082adc(unk32 param1, unk32 param2, unk32 param3, unk32 param4);
     void func_ov000_02082c58(unk32 param1, UnkAngleStruct param2, unk32 param3, unk32 param4);
     void func_ov000_02082e54();
     void func_ov000_02082e78(unk32 param1, unk32 param2, unk32 param3, unk32 param4);
     void func_ov000_020830d4(UnkAngleStruct param1, u32 param2, u8 param3, PlayerLinkActor_A0_28 *param4);
-    void func_ov000_020830a4(unk32 param1, PlayerCharacter character, unk32 param3, unk32 param4);
-    void func_ov000_020830a4(unk32 param1, PlayerCharacter character, unk32 param3, unk32 param4, unk32);
+    void func_ov000_020830a4(unk32 param1, PlayerCharacter character, unk32 param3, unk32 param4, unk32 param5);
 
     // overlay 1
     void func_ov001_020bbe18(unk32 param1, UnkAngleStruct param2, u32 param3, u8 param4);
@@ -586,7 +597,7 @@ public:
     unk32 func_ov000_0208dc98();
     void func_ov000_0208dcf0();
     unk32 func_ov000_0208dd60(UnkStruct_027e0ce0_30_00 *param1);
-    bool func_ov000_0208dd70(unk32 param2, unk32 param3, Sphere *param4, void *param5, unk32 param6);
+    bool func_ov000_0208dd70(unk32 param1, unk32 param2, Sphere *param3, const VecFx32 *param4, unk32 param5);
     bool func_ov000_0208e538();
     bool func_ov000_0208e548(VecFx32 *param1, BOOL param2, BOOL param3);
     bool func_ov000_0208e558(unk32 param1, fx32 param2);
@@ -621,7 +632,7 @@ public:
     void func_ov093_0216e768(bool param1);
     bool func_ov093_0216e778();
     void func_ov093_0216e788();
-    bool func_ov093_0216eac4(unk32 param2, unk32 param3, Sphere *param4, void *param5, unk32 param6);
+    bool func_ov093_0216eac4(unk32 param2, unk32 param3, Sphere *param4, const VecFx32 *param5, unk32 param6);
     void func_ov093_0216f76c(VecFx32 *param1, unk32 param2);
     void func_ov093_0216f86c(VecFx32 *param1);
     bool func_ov093_0216f2a4();

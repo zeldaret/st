@@ -325,15 +325,18 @@ public:
 
 bool MapObjectUnkSKDI::vfunc_1C(RefStruct param1, unk32 param2, VecFx32 *param3) {
     bool var_r1 = false;
+
     if (param1.acRef.type_index == 0x102) {
         if (param1.acRef.unk_id == 1 || param1.acRef.unk_id == 3) {
             var_r1 = true;
         }
     }
+
     if (var_r1 != 0 && param1.acRef.unk_id == 1) {
-        if (data_027e0ce0->mEquippedItem != ActorId_PMTB) {
+        if (data_027e0ce0->mPhantomId != ActorId_PMTB) {
             return false;
         }
+
         this->func_ov031_02106678(MapObjUnkSKDIState_0, 0x0);
         return true;
     }
