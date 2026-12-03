@@ -38,7 +38,7 @@ public:
     MapObjectProfileUnkICEB();
     ~MapObjectProfileUnkICEB();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkICEB *GetProfile();
+    static MapObjectProfileUnkICEB* GetProfile();
 };

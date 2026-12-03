@@ -5,14 +5,14 @@
 #include <nitro/reg.h>
 
 // Functions to be encrypted (cannot be called directly)
-void ROMUtil_Read(void *dest, u32 addr, s32 num_bytes);
-u32 ROMUtil_CRC32(void *buf, u32 size);
+void ROMUtil_Read(void* dest, u32 addr, s32 num_bytes);
+u32 ROMUtil_CRC32(void* buf, u32 size);
 
-void ROMUtil_Read(void *dest, u32 addr, s32 num_bytes) {
+void ROMUtil_Read(void* dest, u32 addr, s32 num_bytes) {
     u8 buffer[8];
-    vu8 *vnull;
+    vu8* vnull;
     u32 register_base_1;
-    vu8 *register_base_2;
+    vu8* register_base_2;
     u32 card_ctrl_13;
     s32 addr_offset;
     u16 lock_id;
@@ -32,7 +32,7 @@ void ROMUtil_Read(void *dest, u32 addr, s32 num_bytes) {
     register_base_1 <<= 26;
 
     // Another alias for register base (0x04000000)
-    register_base_2 = (vu8 *) REG_BASE;
+    register_base_2 = (vu8*) REG_BASE;
 
     // External memory control register (0x04000204)
     // Save value to rewrite later
@@ -48,14 +48,14 @@ void ROMUtil_Read(void *dest, u32 addr, s32 num_bytes) {
     card_ctrl_13 -= 13;
 
     // Detect if the system is in DSi mode. If so, change the address to 0x02FFFE60
-    if (*(vu8 *) (register_base_1 + REG_A9ROM_OFFSET) & 1) {
+    if (*(vu8*) (register_base_1 + REG_A9ROM_OFFSET) & 1) {
         card_ctrl_13 |= 0x40000;
     }
 
     card_ctrl_13 <<= 5;
 
     // Read port setting and set page read flags
-    card_ctrl_cmd = (*(vs32 *) card_ctrl_13 & ~CARD_CTL_CMD_MASK) | (CARD_CTL_CMD_PAGE | CARD_CTL_READ | CARD_CTL_START);
+    card_ctrl_cmd = (*(vs32*) card_ctrl_13 & ~CARD_CTL_CMD_MASK) | (CARD_CTL_CMD_PAGE | CARD_CTL_READ | CARD_CTL_START);
 
     // Calculate offset to round back to nearest 0x200-byte block.
     // E.G. if we want to read starting from 0x1208, we actually need to
@@ -64,12 +64,12 @@ void ROMUtil_Read(void *dest, u32 addr, s32 num_bytes) {
     addr_offset = 0 - (addr & (CARD_ROM_PAGE_SIZE - 1));
 
     // Wait for card to not be busy
-    while (*(vu32 *) (register_base_1 + REG_CARD_CNT_OFFSET) & CARD_CTL_START) {
+    while (*(vu32*) (register_base_1 + REG_CARD_CNT_OFFSET) & CARD_CTL_START) {
         continue;
     }
 
     // Write enable flag to card ROM and SPI control register
-    *(vu8 *) (register_base_1 + REG_CARD_AUX_SPI_CNT_OFFSET + 1) = CARDMST_ENABLE;
+    *(vu8*) (register_base_1 + REG_CARD_AUX_SPI_CNT_OFFSET + 1) = CARDMST_ENABLE;
 
     // Read 8-byte command out from gamecard bus, write this back later
     for (i = 0; i < 8; i++) {
@@ -93,20 +93,20 @@ void ROMUtil_Read(void *dest, u32 addr, s32 num_bytes) {
         register_base_2[REG_CARD_CMD_OFFSET + 7] = 0x00;
 
         // Submit command
-        *(vu32 *) (register_base_1 + REG_CARD_CNT_OFFSET) = card_ctrl_cmd;
+        *(vu32*) (register_base_1 + REG_CARD_CNT_OFFSET) = card_ctrl_cmd;
 
         // Copy the output into the destination buffer, within the bounds of num_bytes
         // (Must read the output out of the I/O register regardless)
         do {
-            if (*(vu32 *) (register_base_1 + REG_CARD_CNT_OFFSET) & CARD_DATA_READY) {
-                output = *(vu32 *) (register_base_1 + REG_CARD_DATA_OFFSET);
+            if (*(vu32*) (register_base_1 + REG_CARD_CNT_OFFSET) & CARD_DATA_READY) {
+                output = *(vu32*) (register_base_1 + REG_CARD_DATA_OFFSET);
                 if (addr_offset >= 0 && addr_offset < num_bytes) {
-                    *(u32 *) ((u32) dest + addr_offset) = output;
+                    *(u32*) ((u32) dest + addr_offset) = output;
                 }
 
                 addr_offset += 4;
             }
-        } while (*(vu32 *) (register_base_1 + REG_CARD_CNT_OFFSET) & CARD_CTL_START);
+        } while (*(vu32*) (register_base_1 + REG_CARD_CNT_OFFSET) & CARD_CTL_START);
 
         // Advance address to next block
         addr += CARD_ROM_PAGE_SIZE;
@@ -120,19 +120,19 @@ void ROMUtil_Read(void *dest, u32 addr, s32 num_bytes) {
     }
 
     // Write original value back to to external memory control register
-    *(vu16 *) (register_base_1 + REG_EXMEM_CNT_OFFSET) = ext_mem_register_val_original;
+    *(vu16*) (register_base_1 + REG_EXMEM_CNT_OFFSET) = ext_mem_register_val_original;
 
     CARD_UnlockRom(lock_id);
     OS_ReleaseLockID(lock_id);
 }
 
-u32 ROMUtil_CRC32(void *buf, u32 size) {
+u32 ROMUtil_CRC32(void* buf, u32 size) {
     int i;
     u32 crc;
     u32 poly;
-    u8 *byte_ptr;
+    u8* byte_ptr;
 
-    byte_ptr = (u8 *) buf;
+    byte_ptr = (u8*) buf;
     crc      = 0xFFFFFFFF;
     poly     = 0xEDB88320;
     while (size-- != 0) {

@@ -24,7 +24,7 @@ public:
 
     ActorProfileUnkRMTG();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkRMTG *GetProfile();
+    static ActorProfileUnkRMTG* GetProfile();
 };

@@ -29,7 +29,7 @@ public:
     MapObjectProfileUnkBRGW();
     ~MapObjectProfileUnkBRGW();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkBRGW *GetProfile();
+    static MapObjectProfileUnkBRGW* GetProfile();
 };

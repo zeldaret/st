@@ -13,7 +13,7 @@ extern "C" {
     #define nullptr 0
 #endif
 
-#define offsetof(ST, M) ((size_t) &(((ST *) 0)->M))
+#define offsetof(ST, M) ((size_t) &(((ST*) 0)->M))
 
 typedef signed long intptr_t;
 typedef unsigned long uintptr_t;

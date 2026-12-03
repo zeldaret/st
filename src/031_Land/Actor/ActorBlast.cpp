@@ -17,7 +17,7 @@ extern VecFx32 data_027e07d4;
 
 DECL_PROFILE(ActorProfileBlast);
 
-Actor *ActorProfileBlast::Create() {
+Actor* ActorProfileBlast::Create() {
     return new(HeapIndex_2) ActorBlast();
 }
 
@@ -26,7 +26,7 @@ ActorProfileBlast::ActorProfileBlast() :
     VecFx32_Init(FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.0f), &this->mUnk_04.center);
 }
 
-bool ActorBlast_E8::vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4 *param2, const VecFx32 *param3, const VecFx32 *param4) {
+bool ActorBlast_E8::vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4* param2, const VecFx32* param3, const VecFx32* param4) {
     struct {
         VecFx32 unk_00;
         int pad;
@@ -39,9 +39,9 @@ bool ActorBlast_E8::vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4 *param2, co
     s32 temp_r2_2;
     s32 var_r0;
     s32 var_r0_2;
-    u16 *temp_r2;
-    Actor *temp_r0;
-    MapObject *temp_r0_2;
+    u16* temp_r2;
+    Actor* temp_r0;
+    MapObject* temp_r0_2;
 
     param2->vfunc_10(&sp24.unk_00);
 
@@ -122,7 +122,7 @@ bool ActorBlast::Init(unk32 param1) {
         data_027e0cec->func_ov000_0209feac(0x80F, &this->mPos, 0x2, 0x0, 0x0);
     }
 
-    MapManagerBase *data = gpCourseManager->mpMapMgr;
+    MapManagerBase* data = gpCourseManager->mpMapMgr;
     if (data->mUnk_110 == 0x7 && data->func_ov000_0208217c(&this->mPos, 0x1)) {
         ActorParams actorParams;
         RefStruct actorRef;
@@ -194,7 +194,7 @@ fx32 ActorBlast::func_ov031_020e3b94() {
     return FX_F32_TO_FX32(0.5f);
 }
 
-void ActorBlast::func_ov031_020e3b9c(Actor *spawner, unk16 param1, unk16 param2) {
+void ActorBlast::func_ov031_020e3b9c(Actor* spawner, unk16 param1, unk16 param2) {
     ActorParams actorParams;
     RefStruct ref;
 

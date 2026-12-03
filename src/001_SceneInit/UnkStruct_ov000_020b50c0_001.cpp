@@ -81,7 +81,7 @@ void UnkStruct_ov000_020b50c0::func_ov001_020bd934(bool param1) {
     }
 }
 
-void UnkStruct_ov000_020b50c0::func_ov001_020bd970(const EntranceInfo *param1) {
+void UnkStruct_ov000_020b50c0::func_ov001_020bd970(const EntranceInfo* param1) {
     SceneIndex scene = param1->sceneIndex;
     unk32 iVar7      = data_027e09a0->GetCourseEntry(scene)->unk_10;
     unk32 uVar6      = 0;
@@ -528,7 +528,7 @@ void UnkStruct_ov000_020b50c0::func_ov001_020bd970(const EntranceInfo *param1) {
     this->func_ov000_02069c78();
 }
 
-void UnkStruct_ov000_020b50c0::func_ov001_020bde04(const EntranceInfo *param1) {
+void UnkStruct_ov000_020b50c0::func_ov001_020bde04(const EntranceInfo* param1) {
     unk32 unk_10 = data_027e09a0->GetCourseEntry(param1->sceneIndex)->unk_10;
     data_027e099c->func_ov001_020bdfa0(param1);
 
@@ -540,7 +540,7 @@ void UnkStruct_ov000_020b50c0::func_ov001_020bde04(const EntranceInfo *param1) {
     data_ov000_020b52e8.mUnk_04 = 0;
 }
 
-void UnkStruct_ov000_020b50c0::func_ov001_020bde4c(const EntranceInfo *param1) {
+void UnkStruct_ov000_020b50c0::func_ov001_020bde4c(const EntranceInfo* param1) {
     data_027e099c->func_ov001_020bdfb8(param1);
 }
 
@@ -560,7 +560,7 @@ void UnkStruct_ov018_020c5ac0::func_ov001_020bde7c() {
     }
 }
 
-void UnkStruct_ov018_020c5ac0::func_ov001_020bde90(const EntranceInfo *param1) {
+void UnkStruct_ov018_020c5ac0::func_ov001_020bde90(const EntranceInfo* param1) {
     s32 scene    = param1->sceneIndex;
     unk32 unk_10 = data_027e09a0->GetCourseEntry(scene)->unk_10;
     unk32 var_r4 = 0;
@@ -641,7 +641,7 @@ void UnkStruct_ov018_020c5ac0::func_ov001_020bde90(const EntranceInfo *param1) {
     this->func_ov000_0206f61c(var_r4);
 }
 
-void UnkStruct_ov018_020c5ac0::func_ov001_020bdfa0(const EntranceInfo *param1) {
+void UnkStruct_ov018_020c5ac0::func_ov001_020bdfa0(const EntranceInfo* param1) {
     u8 csIndex = param1->csIndex;
 
     if (param1->isCS == true && csIndex != CutsceneIndex_Max) {
@@ -649,7 +649,7 @@ void UnkStruct_ov018_020c5ac0::func_ov001_020bdfa0(const EntranceInfo *param1) {
     }
 }
 
-void UnkStruct_ov018_020c5ac0::func_ov001_020bdfb8(const EntranceInfo *param1) {
+void UnkStruct_ov018_020c5ac0::func_ov001_020bdfb8(const EntranceInfo* param1) {
     if (gpCourseManager->mpMapMgr != NULL && GET_FLAG2(gpCourseManager->mpMapMgr->mUnk_128, UnkFlags2_7)) {
         if (param1->isCS == true && param1->csIndex == CutsceneIndex_FirstPhantomPossession) {
             this->func_ov000_0206f61c(0x00);

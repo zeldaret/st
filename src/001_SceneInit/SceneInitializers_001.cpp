@@ -48,7 +48,7 @@ static const SceneIndex data_ov001_020c25d4[10] = {
     SceneIndex_f_snow,   SceneIndex_f_water,   SceneIndex_f_flame5, SceneIndex_f_tetsuo, SceneIndex_f_ajito,
 };
 
-UnkStruct_027e09a4 *UnkStruct_027e09a4::Create(unk32 param1) {
+UnkStruct_027e09a4* UnkStruct_027e09a4::Create(unk32 param1) {
     return new(HeapIndex_1) UnkStruct_027e09a4(param1);
 }
 
@@ -92,7 +92,7 @@ UnkStruct_027e09a4::UnkStruct_027e09a4(SceneMode mode) :
 }
 
 void UnkStruct_027e09a4::func_ov001_020b662c() {
-    UnkStruct_WarpUnk1 *ptr = this->mpWarpUnk1;
+    UnkStruct_WarpUnk1* ptr = this->mpWarpUnk1;
     ptr->mCurEntrance       = this->mUnk_00;
     this->mUnk_14           = this->mUnk_00;
     this->func_ov001_020b6758(&this->mUnk_00, false);
@@ -103,7 +103,7 @@ void UnkStruct_027e09a4::func_ov001_020b66dc() {
     data_02049ba0.Unload(OverlaySlot_9);
 
     //! TODO: ???
-    UnkStruct_WarpUnk1 *ptr = this->mpWarpUnk1;
+    UnkStruct_WarpUnk1* ptr = this->mpWarpUnk1;
     if (ptr != NULL) {
         ptr->UnkStruct_WarpUnk1::~UnkStruct_WarpUnk1();
         ::operator delete(ptr);
@@ -129,7 +129,7 @@ void UnkStruct_027e09a4::func_ov001_020b66dc() {
     UnkStruct_027e09a0::Destroy();
 }
 
-void UnkStruct_027e09a4::func_ov001_020b6758(const EntranceInfo *param1, bool param2) {
+void UnkStruct_027e09a4::func_ov001_020b6758(const EntranceInfo* param1, bool param2) {
     OverlayIndex index;
     unk32 unk_10;
 
@@ -208,7 +208,7 @@ void UnkStruct_027e09a4::func_ov001_020b68a4(bool param1, bool param2, bool para
     UnkStruct_027e095c::Destroy();
 }
 
-void UnkStruct_027e09a4::func_ov001_020b6924(const EntranceInfo *param1, bool param2) {
+void UnkStruct_027e09a4::func_ov001_020b6924(const EntranceInfo* param1, bool param2) {
     unk32 iVar5;
     unk32 iVar6;
     u8 cVar1;
@@ -225,7 +225,7 @@ void UnkStruct_027e09a4::func_ov001_020b6924(const EntranceInfo *param1, bool pa
     this->func_ov001_020b6758(param1, param2);
 }
 
-void UnkStruct_027e09a4::func_ov001_020b69b4(const EntranceInfo *param1, bool param2) {
+void UnkStruct_027e09a4::func_ov001_020b69b4(const EntranceInfo* param1, bool param2) {
     VecFx32 vec1;
     VecFx32 vec2;
     unk32 local_34;
@@ -263,7 +263,7 @@ void UnkStruct_027e09a4::func_ov001_020b69b4(const EntranceInfo *param1, bool pa
         this->mUnk_2C.mSceneIndex = this->func_ov000_02070538()->mSceneIndex;
         this->mUnk_2C.mUnk_02     = this->func_ov000_02070538()->mUnk_10;
 
-        VecFx32 *psVar4         = &this->func_ov000_02070538()->mUnk_04;
+        VecFx32* psVar4         = &this->func_ov000_02070538()->mUnk_04;
         this->mUnk_2C.mUnk_04.x = psVar4->x;
         this->mUnk_2C.mUnk_04.y = psVar4->y;
         this->mUnk_2C.mUnk_04.z = psVar4->z;
@@ -399,7 +399,7 @@ DECL_INSTANCE_DTOR(UnkStruct_027e095c, data_027e095c);
 DECL_INSTANCE_DTOR(UnkStruct_027e0958, data_027e0958);
 DECL_INSTANCE_DTOR(UnkStruct_027e0954, data_027e0954);
 
-UnkStruct_027e09a4_54_Base::UnkStruct_027e09a4_54_Base(unk32 *param1) {
+UnkStruct_027e09a4_54_Base::UnkStruct_027e09a4_54_Base(unk32* param1) {
     this->mUnk_04.Clear();
     this->mUnk_0C[0] = L'\0';
     this->mUnk_0C[7] = L'\0';
@@ -431,7 +431,7 @@ void UnkStruct_027e09a4_54_Base::vfunc_0C() {
     data_027e0960->func_ov000_0205a160();
 }
 
-void UnkStruct_027e09a4_54_Base::func_ov001_020b6fa0(CourseListEntry *pCourseEntry) {
+void UnkStruct_027e09a4_54_Base::func_ov001_020b6fa0(CourseListEntry* pCourseEntry) {
     if (this->mUnk_1C.isCS == true) {
         data_0204a110.func_02018d78(Cutscene_GetParamEntry(this->mUnk_1C.csIndex)->mUnk_14);
     } else {
@@ -459,7 +459,7 @@ void UnkStruct_027e09a4_54_Base::func_ov001_020b6fa0(CourseListEntry *pCourseEnt
         }
     }
 
-    strncpy((char *) this->mUnk_0C, pCourseEntry->name, sizeof(this->mUnk_0C) - 1);
+    strncpy((char*) this->mUnk_0C, pCourseEntry->name, sizeof(this->mUnk_0C) - 1);
     this->mUnk_30 = pCourseEntry->unk_1A;
     this->vfunc_0C();
     gpCourseManager->func_ov001_020b7830(&this->mUnk_1C);
@@ -490,7 +490,7 @@ UnkStruct_WarpUnk1::UnkStruct_WarpUnk1() :
 bool UnkStruct_WarpUnk1::func_ov001_020b7144() {
     bool iVar9;
     u16 entryTransDuration;
-    UnkStruct_027e0ce0_38 *pTrainPlayer;
+    UnkStruct_027e0ce0_38* pTrainPlayer;
     unk16 local_18;
     unk32 uVar8;
     bool bVar2;
@@ -500,12 +500,12 @@ bool UnkStruct_WarpUnk1::func_ov001_020b7144() {
     pTrainPlayer       = data_027e0ce0->mUnk_38;
 
     if (pTrainPlayer == NULL) {
-        VecFx32 *pPos = data_027e0ce0->func_01fff148(PlayerType_Link);
+        VecFx32* pPos = data_027e0ce0->func_01fff148(PlayerType_Link);
         VecFx32_Copy(pPos, &this->mUnk_A0.mUnk_04);
         func_01fff17c(&local_18, data_027e0ce0, 0);
         this->mUnk_A0.mUnk_10 = local_18;
     } else {
-        VecFx32 *pPos = &pTrainPlayer->mPos;
+        VecFx32* pPos = &pTrainPlayer->mPos;
         VecFx32_Copy(pPos, &this->mUnk_A0.mUnk_04);
         this->mUnk_A0.mUnk_10 = pTrainPlayer->mUnk_056;
         this->mUnk_A0.mUnk_12 = func_ov026_02106564(NULL);
@@ -553,10 +553,10 @@ bool UnkStruct_WarpUnk1::func_ov001_020b7144() {
     this->mUnk_0C = false;
 
     //! TODO: find out why we need this
-    LinkListImpl::Detach((LinkListNode *) ((u8 *) &this->mUnk_24 + 4));
+    LinkListImpl::Detach((LinkListNode*) ((u8*) &this->mUnk_24 + 4));
     this->mUnk_24.mUnk_0C = false;
 
-    LinkListImpl::Detach((LinkListNode *) ((u8 *) &this->mUnk_50 + 4));
+    LinkListImpl::Detach((LinkListNode*) ((u8*) &this->mUnk_50 + 4));
     this->mUnk_50.mUnk_0C = false;
 
     if (this->mNextEntrance.isCS == true) {

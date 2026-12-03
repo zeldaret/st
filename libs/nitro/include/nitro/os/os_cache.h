@@ -10,16 +10,16 @@ extern "C" {
 #define OS_CACHE_LINE_SIZE 0x20
 
 void DC_StoreAll(void);
-void DC_StoreRange(void *ptr, u32 size);
+void DC_StoreRange(void* ptr, u32 size);
 
 void DC_FlushAll(void);
-void DC_FlushRange(void *ptr, u32 size);
+void DC_FlushRange(void* ptr, u32 size);
 
-void DC_InvalidateAll(void *ptr, u32 size);
-void DC_InvalidateRange(void *ptr, u32 size);
+void DC_InvalidateAll(void* ptr, u32 size);
+void DC_InvalidateRange(void* ptr, u32 size);
 
 void IC_InvalidateAll(void);
-void IC_InvalidateRange(void *ptr, u32 size);
+void IC_InvalidateRange(void* ptr, u32 size);
 
 #ifdef __cplusplus
 } // extern "C"

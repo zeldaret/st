@@ -54,7 +54,7 @@ static PTMF<ActorSpinut> data_ov032_02122348[ActorSpinutState_Max] = {
 
 DECL_PROFILE(ActorProfileSpinut);
 
-Actor *ActorProfileSpinut::Create() {
+Actor* ActorProfileSpinut::Create() {
     return new(HeapIndex_2) ActorSpinut();
 }
 
@@ -78,7 +78,7 @@ ActorSpinut::ActorSpinut() :
     mUnk_296(0, 0) {
     VecFx32_Init(FX_F32_TO_FX32(1.0f), FX_F32_TO_FX32(1.0f), FX_F32_TO_FX32(1.0f), &this->mUnk_27C);
 
-    this->mUnk_38          = (Actor_38 *) &this->mUnk_258;
+    this->mUnk_38          = (Actor_38*) &this->mUnk_258;
     this->mUnk_38->mUnk_08 = 0x01;
 
     this->mUnk_228.mUnk_04 |= 0x8000;
@@ -111,12 +111,12 @@ bool ActorSpinut::Init(unk32 param1) {
 void ActorSpinut::Setup() {
     if (this->mUnk_5C.mParams[0] == 0x2) {
         this->mUnk_294 = false;
-        Actor *actor   = func_02016fbc(ActorId_Soldier, &this->mPos, 0x0);
+        Actor* actor   = func_02016fbc(ActorId_Soldier, &this->mPos, 0x0);
 
         if (actor == NULL) {
             this->SetState(ActorSpinutState_0);
         } else {
-            fx32 z2      = *(volatile fx32 *) &actor->mPos.z;
+            fx32 z2      = *(volatile fx32*) &actor->mPos.z;
             this->mAngle = FX_Atan2Idx(actor->mPos.x - this->mPos.x, z2 - this->mPos.z);
             this->SetState(ActorSpinutState_11);
         }
@@ -142,7 +142,7 @@ void ActorSpinut::func_ov032_021194dc(ActorState state) {
         return;
     }
 
-    gpActorManager->func_01fff2fc(ActorSpinut::func_ov032_0211b37c, (void *) param2); //! TODO: cast is right?
+    gpActorManager->func_01fff2fc(ActorSpinut::func_ov032_0211b37c, (void*) param2); //! TODO: cast is right?
 }
 
 void ActorSpinut::SetState(ActorState state) {
@@ -316,13 +316,13 @@ void ActorSpinut::func_ov032_02119be8() {
 }
 
 void ActorSpinut::func_ov032_02119c80() {
-    UnkStruct_PlayerGet_50 *playerGet50 = this->mUnk_110.vfunc_28();
+    UnkStruct_PlayerGet_50* playerGet50 = this->mUnk_110.vfunc_28();
 
     fx32 val = FX_Div(playerGet50->mUnk_10 - playerGet50->mUnk_08, FX_F32_TO_FX32(1.3f));
     val >>= 0xC;
 
     s16 sp0;
-    s16 *psp0 = (s16 *) &sp0;
+    s16* psp0 = (s16*) &sp0;
     func_ov000_020986b4(psp0, this, 0x0);
 
     s16 value = *psp0;
@@ -354,7 +354,7 @@ void ActorSpinut::func_ov032_02119d7c() {
 
 void ActorSpinut::func_ov032_02119df4() {
     s16 sp0;
-    s16 *psp0 = (s16 *) &sp0;
+    s16* psp0 = (s16*) &sp0;
     s16 delta = this->mTimer.GetRemainingTime();
     func_ov000_020986b4(psp0, this, 0x0);
 
@@ -409,7 +409,7 @@ void ActorSpinut::func_ov032_02119f40() {
 
         case 0x1: {
             s16 var;
-            s16 *r5 = (s16 *) &var;
+            s16* r5 = (s16*) &var;
             func_ov000_020986b4(r5, this, 0x0);
             func_01ff930c(&this->mAngle.angle_s, *r5, 0x2D8);
 
@@ -603,7 +603,7 @@ void ActorSpinut::func_ov032_0211a86c() {
         return;
     }
 
-    Timer *ptr = &this->mUnk_248.mUnk_08;
+    Timer* ptr = &this->mUnk_248.mUnk_08;
     if (!ptr->HasReachedMaxU()) {
         this->SetState(ActorSpinutState_7);
         return;
@@ -662,7 +662,7 @@ void ActorSpinut::func_ov032_0211ab20() {
     this->Actor_Derived2::func_ov000_02098f34(&this->mUnk_228.mUnk_10);
 
     this->vfunc_40();
-    *((s16 *) &this->mUnk_44) &= ~0x20;
+    *((s16*) &this->mUnk_44) &= ~0x20;
     this->mUnk_2C = 0x0;
 
     this->mUnk_110.vfunc_1C(data_ov032_02122184, 0x1000, 0x19A, 0x0);
@@ -685,7 +685,7 @@ void ActorSpinut::func_ov032_0211abc0() {
 
     this->SetState(ActorSpinutState_7);
 
-    *((s16 *) &this->mUnk_44) |= 0x20;
+    *((s16*) &this->mUnk_44) |= 0x20;
 }
 
 void ActorSpinut::func_ov032_0211ac20() {
@@ -768,29 +768,29 @@ void ActorSpinut::func_ov032_0211b024() {
 }
 
 bool ActorSpinut::func_ov032_0211b064(unk32 param1) const {
-    VecFx32 *temp_r0;
+    VecFx32* temp_r0;
     bool var_r5;
 
     temp_r0 = data_027e0ce0->func_01fff148(PlayerType_Link);
     var_r5  = false;
 
-    if (func_ov000_0205adfc(temp_r0, (VecFx32 *) &this->mPos) &&
+    if (func_ov000_0205adfc(temp_r0, (VecFx32*) &this->mPos) &&
         func_01ff9258(temp_r0->x - this->mPos.x, temp_r0->z - this->mPos.z) < this->mUnk_264) {
         var_r5 = true;
     }
 
     if (param1 != 0) {
-        var_r5 = var_r5 && func_02016ae0((VecFx32 *) &this->mPos, temp_r0, this->mAngle, 0x4E39, 0x1);
+        var_r5 = var_r5 && func_02016ae0((VecFx32*) &this->mPos, temp_r0, this->mAngle, 0x4E39, 0x1);
     }
 
     return var_r5;
 }
 
 bool ActorSpinut::func_ov032_0211b114() {
-    UnkStruct_027e0ce0 *temp_r6 = data_027e0ce0;
+    UnkStruct_027e0ce0* temp_r6 = data_027e0ce0;
 
     s16 sp0;
-    s16 *psp0 = (s16 *) &sp0;
+    s16* psp0 = (s16*) &sp0;
     func_01fff17c(psp0, temp_r6, 0);
 
     s16 temp_r5 = *psp0;
@@ -858,9 +858,9 @@ void ActorSpinut::func_ov032_0211b298() {
     }
 }
 
-void ActorSpinut::func_ov032_0211b37c(Actor *thisx, Actor_vfunc_30 *param1) {
+void ActorSpinut::func_ov032_0211b37c(Actor* thisx, Actor_vfunc_30* param1) {
     if (thisx->GetActorId() == ActorId_Spinut) {
-        ((ActorSpinut *) thisx)->mUnk_294 = true;
+        ((ActorSpinut*) thisx)->mUnk_294 = true;
         thisx->mTimer.Set(0, (u16) param1); //! TODO: fake match
     }
 }
@@ -926,7 +926,7 @@ ActorSpinut_268::ActorSpinut_268() {
 
 ActorSpinut_268::~ActorSpinut_268() {}
 
-bool ActorSpinut_268::vfunc_08(const UnkStruct_ov031_020f3310 *param1, unk32 param2) {
+bool ActorSpinut_268::vfunc_08(const UnkStruct_ov031_020f3310* param1, unk32 param2) {
     VecFx16_Copy2VecFx32(&param1->mUnk_08, &this->mUnk_08);
     this->UnkStruct_ov031_Items_00::vfunc_08(param1, param2);
 }

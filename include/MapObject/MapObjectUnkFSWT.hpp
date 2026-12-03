@@ -27,7 +27,7 @@ public:
     MapObjectProfileUnkFSWT();
     ~MapObjectProfileUnkFSWT();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkFSWT *GetProfile();
+    static MapObjectProfileUnkFSWT* GetProfile();
 };

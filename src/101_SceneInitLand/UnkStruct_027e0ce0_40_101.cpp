@@ -8,8 +8,8 @@
 
 #include <nitro/math.h>
 
-UnkStruct_027e0ce0_40::UnkStruct_027e0ce0_40(bool param1, UnkStruct_027e0ce0_20 *param2, ActorId *pPhantomId,
-                                             ItemManager *pItemMgr) :
+UnkStruct_027e0ce0_40::UnkStruct_027e0ce0_40(bool param1, UnkStruct_027e0ce0_20* param2, ActorId* pPhantomId,
+                                             ItemManager* pItemMgr) :
     UnkStruct_027e0ce0_40_Base(-1, param2, pItemMgr),
     mUnk_14C(gOverlayManager.IsPlayerSub() ? new(HeapIndex_1) UnkStruct_027e0ce0_40_14C() : NULL),
     mUnk_150(data_027e09a4->IsCastleOrTown() ? new(HeapIndex_1) UnkStruct_027e0ce0_40_150() : NULL),
@@ -64,9 +64,9 @@ void UnkStruct_027e0ce0_40::func_ov101_02183004() {
     this->mPlayer.func_ov001_020bcba8();
 }
 
-void UnkStruct_027e0ce0_40::func_ov101_02183024(const UnkStruct_ov001_020c40f4 *param1, const UnkStruct_ov001_020c40f4 *param2,
-                                                unk32 param3, unk32 param4, ItemManager *pItemMgr,
-                                                UnkStruct_027e0ce0_30 *param6, bool param7, bool param8) {
+void UnkStruct_027e0ce0_40::func_ov101_02183024(const UnkStruct_ov001_020c40f4* param1, const UnkStruct_ov001_020c40f4* param2,
+                                                unk32 param3, unk32 param4, ItemManager* pItemMgr,
+                                                UnkStruct_027e0ce0_30* param6, bool param7, bool param8) {
     bool var_r7 = false;
 
     if (this->mpZelda != NULL) {

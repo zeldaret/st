@@ -25,7 +25,7 @@ static const unk32 data_ov031_02110bec[] = {0x90, 0x92, 0x94, 0x96, 0x98};
 
 DECL_PROFILE(ActorProfileUnkMLCK);
 
-Actor *ActorProfileUnkMLCK::Create() {
+Actor* ActorProfileUnkMLCK::Create() {
     return new(HeapIndex_2) ActorUnkMLCK();
 }
 
@@ -50,7 +50,7 @@ bool ActorUnkMLCK::Init(unk32 param1) {
     this->mUnk_B8 = this->mUnk_5C.mParams[0];
 
     UnkStruct_ov031_02112ad4 local_9c(ActorId_MLCK, this->mUnk_5C.mParams[0]);
-    Actor **lppActor = gpActorManager->func_01fff350(&local_9c, gpActorManager->mActorTable);
+    Actor** lppActor = gpActorManager->func_01fff350(&local_9c, gpActorManager->mActorTable);
 
     if (gpActorManager->mUnk_08 != lppActor) {
         return false;
@@ -137,7 +137,7 @@ void ActorUnkMLCK::vfunc_6C() {
         this->func_ov000_02098a88(0x0, 0x1);
     }
 
-    for (ActorUnkMLCK_A0 **ptr = this->mUnk_A0; ptr != this->mUnk_B4; ptr++) {
+    for (ActorUnkMLCK_A0** ptr = this->mUnk_A0; ptr != this->mUnk_B4; ptr++) {
         (*ptr)->vfunc_00();
     }
 }
@@ -212,7 +212,7 @@ void ActorUnkMLCK::func_ov031_020fb11c() {
     data_027e0d34->func_ov031_020d996c();
     this->vfunc_64(0x0);
 
-    for (ActorUnkMLCK_A0 **ptr = this->mUnk_A0; ptr != this->mUnk_B4; ptr++) {
+    for (ActorUnkMLCK_A0** ptr = this->mUnk_A0; ptr != this->mUnk_B4; ptr++) {
         (*ptr)->vfunc_08();
     }
 }
@@ -238,7 +238,7 @@ void ActorUnkMLCK_D8::vfunc2_04() {
     }
 }
 
-void ActorUnkMLCK::func_ov031_020fb1e8(ActorUnkMLCK_A0 *param1) {
+void ActorUnkMLCK::func_ov031_020fb1e8(ActorUnkMLCK_A0* param1) {
     if (this->mUnk_B4 != NULL) {
         *this->mUnk_B4 = param1;
     }
@@ -249,7 +249,7 @@ void ActorUnkMLCK::func_ov031_020fb1e8(ActorUnkMLCK_A0 *param1) {
 bool ActorUnkMLCK::func_ov031_020fb204(unk32 param1) {
 #pragma unused(param1)
 
-    for (ActorUnkMLCK_A0 **ptr = this->mUnk_A0; ptr != this->mUnk_B4; ptr++) {
+    for (ActorUnkMLCK_A0** ptr = this->mUnk_A0; ptr != this->mUnk_B4; ptr++) {
         if ((*ptr)->vfunc_04()) {
             return true;
         }

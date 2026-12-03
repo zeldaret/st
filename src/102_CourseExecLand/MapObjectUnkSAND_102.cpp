@@ -14,7 +14,7 @@ extern MapObject_10 data_ov031_02118aa4;
 
 struct UnkStruct_ov031_021189d0 {
     /* 00 */ PAD(0x00, 0x70);
-    /* 70 */ BMDSectionModel *unk_70;
+    /* 70 */ BMDSectionModel* unk_70;
 };
 extern UnkStruct_ov031_021189d0 data_ov031_021189d0;
 
@@ -33,7 +33,7 @@ static const char data_ov102_021848f0[][16] = {
     "s0", "s1", "s2", "s3", "s4", "s5",
 };
 
-void MapObjectUnkSAND_40::func_ov102_021835c4(VecFx32 *param1) {
+void MapObjectUnkSAND_40::func_ov102_021835c4(VecFx32* param1) {
     switch (this->mUnk_00) {
         case 1:
         case 2:
@@ -91,7 +91,7 @@ void MapObjectUnkSAND_40::func_ov102_021835c4(VecFx32 *param1) {
     }
 }
 
-void MapObjectUnkSAND_40::func_ov102_021837a8(Vec2bCpp param1, VecFx32 *param2) {
+void MapObjectUnkSAND_40::func_ov102_021837a8(Vec2bCpp param1, VecFx32* param2) {
     Vec2bCpp spC[4];
     s32 sp8;
     UnkAngleStruct sp6;
@@ -99,7 +99,7 @@ void MapObjectUnkSAND_40::func_ov102_021837a8(Vec2bCpp param1, VecFx32 *param2) 
     u16 var_r6;
     fx32 temp_r7;
     s32 var_r8;
-    MapManagerBase *temp_r9;
+    MapManagerBase* temp_r9;
 
     var_r6 = 0;
 
@@ -140,9 +140,9 @@ void MapObjectUnkSAND_40::func_ov102_021837a8(Vec2bCpp param1, VecFx32 *param2) 
         }
     }
 
-    const UnkStruct_ov102_021848b0 *ptr = &data_ov102_021848b0[var_r6];
-    UnkSystem6_Derived2 sp14(
-        G3d_GetUnkPtr(data_ov031_021189d0.unk_70, data_ov102_021848f0[data_ov102_021848b0[var_r6].unk_00]), true);
+    const UnkStruct_ov102_021848b0* ptr = &data_ov102_021848b0[var_r6];
+    UnkSystem6_Derived2 sp14(G3d_GetUnkPtr(data_ov031_021189d0.unk_70, data_ov102_021848f0[data_ov102_021848b0[var_r6].unk_00]),
+                             true);
     sp6.angle_s = ptr->unk_02;
     sp14.func_01ffc6d4(sp6, param2);
 }

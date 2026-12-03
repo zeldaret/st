@@ -15,8 +15,8 @@ public:
 
     /* 4C */ virtual ~ActorUnkRMSS() override;
 
-    /* 54 */ virtual G3d_Model *vfunc_54(void);
-    /* 58 */ virtual G3d_Model *vfunc_58(void);
+    /* 54 */ virtual G3d_Model* vfunc_54(void);
+    /* 58 */ virtual G3d_Model* vfunc_58(void);
 };
 
 class ActorProfileUnkRMSS : public ActorProfile_Derived1 {
@@ -26,7 +26,7 @@ public:
     ActorProfileUnkRMSS();
     ~ActorProfileUnkRMSS();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkRMSS *GetProfile();
+    static ActorProfileUnkRMSS* GetProfile();
 };

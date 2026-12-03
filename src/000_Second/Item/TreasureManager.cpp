@@ -51,24 +51,24 @@ static const u8 data_ov000_020afe79[] = {0x05, 0x1E, 0x05, 0x1E, 0x1E};
 static const u8 data_ov000_020afe7e[] = {0x28, 0x0A, 0x0A, 0x0A, 0x1E};
 static const u8 data_ov000_020afe83[] = {0x0A, 0x28, 0x0F, 0x0F, 0x14};
 
-static u8 *data_ov000_020b4e88[] = {
-    (u8 *) data_ov000_020afe42, (u8 *) data_ov000_020afe46, (u8 *) data_ov000_020afe4a,
-    (u8 *) data_ov000_020afe4e, (u8 *) data_ov000_020afe52,
+static u8* data_ov000_020b4e88[] = {
+    (u8*) data_ov000_020afe42, (u8*) data_ov000_020afe46, (u8*) data_ov000_020afe4a,
+    (u8*) data_ov000_020afe4e, (u8*) data_ov000_020afe52,
 };
 
-static u8 *data_ov000_020b4e74[] = {
-    (u8 *) data_ov000_020afe5b, (u8 *) data_ov000_020afe60, (u8 *) data_ov000_020afe65,
-    (u8 *) data_ov000_020afe6a, (u8 *) data_ov000_020afe6f,
+static u8* data_ov000_020b4e74[] = {
+    (u8*) data_ov000_020afe5b, (u8*) data_ov000_020afe60, (u8*) data_ov000_020afe65,
+    (u8*) data_ov000_020afe6a, (u8*) data_ov000_020afe6f,
 };
 
-static u8 *data_ov000_020b4e9c[] = {
-    (u8 *) data_ov000_020afe3e, (u8 *) data_ov000_020afe3c, (u8 *) data_ov000_020afe3a,
-    (u8 *) data_ov000_020afe40, (u8 *) data_ov000_020afe38,
+static u8* data_ov000_020b4e9c[] = {
+    (u8*) data_ov000_020afe3e, (u8*) data_ov000_020afe3c, (u8*) data_ov000_020afe3a,
+    (u8*) data_ov000_020afe40, (u8*) data_ov000_020afe38,
 };
 
-static u8 *data_ov000_020b4e60[] = {
-    (u8 *) data_ov000_020afe74, (u8 *) data_ov000_020afe79, (u8 *) data_ov000_020afe7e,
-    (u8 *) data_ov000_020afe83, (u8 *) data_ov000_020afe56,
+static u8* data_ov000_020b4e60[] = {
+    (u8*) data_ov000_020afe74, (u8*) data_ov000_020afe79, (u8*) data_ov000_020afe7e,
+    (u8*) data_ov000_020afe83, (u8*) data_ov000_020afe56,
 };
 
 extern u32 data_ov000_020afec4[];
@@ -85,7 +85,7 @@ extern u16 data_ov000_020afe8c;
 extern u16 data_ov000_020afe90;
 extern u16 data_ov000_020afe94;
 
-TreasureManager *TreasureManager::Create() {
+TreasureManager* TreasureManager::Create() {
     return new(HeapIndex_1) TreasureManager();
 }
 
@@ -95,7 +95,7 @@ TreasureManager::TreasureManager() {
 
 TreasureManager::~TreasureManager() {}
 
-void TreasureManager::func_ov000_020a9b10(void *param1) {
+void TreasureManager::func_ov000_020a9b10(void* param1) {
     MI_CpuCopyFast(param1, this, sizeof(TreasureManager));
 }
 
@@ -183,7 +183,7 @@ void TreasureManager::func_ov000_020a9cbc(TreasureType type, s32 amount) {
     this->mUnk_3C[type] = newAmount;
 }
 
-u32 TreasureManager::func_ov000_020a9cfc(u8 *param1, u8 param2) {
+u32 TreasureManager::func_ov000_020a9cfc(u8* param1, u8 param2) {
     s32 uVar2 = gRandom.Next32(100);
     s32 iVar1 = 0;
 

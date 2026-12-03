@@ -4,8 +4,7 @@
 #include <string.h>
 
 MapObjectProfile_Derived2_20::MapObjectProfile_Derived2_20(MapObjectId mapObjId2) :
-    MapObjectProfile_Derived2_20_Base("MapObj", (const char *) &mUnk_94, (const char *) &mUnk_94, (const char *) &mUnk_94, 0,
-                                      0),
+    MapObjectProfile_Derived2_20_Base("MapObj", (const char*) &mUnk_94, (const char*) &mUnk_94, (const char*) &mUnk_94, 0, 0),
     unk_94(L'\0'),
     unk_98(L'\0'),
     mUnk_B0(false),
@@ -22,7 +21,7 @@ void MapObjectProfile_Derived2_20::func_ov000_0209cef0() {
     char path[32 + 1];
     size_t curLength;
 
-    ((wchar_t *) &path)[(sizeof(path) - 1) / 2] = L'\0';
+    ((wchar_t*) &path)[(sizeof(path) - 1) / 2] = L'\0';
 
     // path = "MapObj/RESID/filename.zcb"
     strncpy(&path[0], "MapObj/", sizeof(path) - 1);
@@ -30,7 +29,7 @@ void MapObjectProfile_Derived2_20::func_ov000_0209cef0() {
     curLength = strlen(path);
     strncpy(&path[curLength], this->mArchiveName, sizeof(path) - 1 - curLength);
 
-    const char *ext = ".zcb";
+    const char* ext = ".zcb";
     curLength       = strlen(path);
     strncpy(&path[curLength], ext, sizeof(path) - 1 - curLength);
 

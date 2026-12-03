@@ -30,7 +30,7 @@ static PTMF<ActorCharacter> data_ov031_02113218[ActorCharacterState_Max] = {
     &ActorCharacter::vfunc_0DC, // ActorCharacterState_8
 };
 
-ActorCharacter::ActorCharacter(ModelRender *param1, UnkStruct_ov000_020b31f0 *param2) :
+ActorCharacter::ActorCharacter(ModelRender* param1, UnkStruct_ov000_020b31f0* param2) :
     Actor_Derived1(param1, param2),
     mUnk_120(0x64),
     mUnk_122(0xC8),
@@ -49,7 +49,7 @@ ActorCharacter::ActorCharacter(ModelRender *param1, UnkStruct_ov000_020b31f0 *pa
 
 ActorCharacter::~ActorCharacter() {}
 
-ActorCharacter_12C::ActorCharacter_12C(ActorCharacter *param1) :
+ActorCharacter_12C::ActorCharacter_12C(ActorCharacter* param1) :
     mUnk_08(param1),
     mUnk_0C(0, 0, 0) {}
 
@@ -58,7 +58,7 @@ ActorCharacter_12C::~ActorCharacter_12C() {
 }
 
 // non-matching
-bool ActorCharacter_12C::vfunc_08(const UnkStruct_ov031_020f3310 *param1, unk32 param2) {
+bool ActorCharacter_12C::vfunc_08(const UnkStruct_ov031_020f3310* param1, unk32 param2) {
 #pragma unused(param2)
     if (param1->mUnk_08.y > FX_F32_TO_FX32(0.0f)) {
         return true;
@@ -76,8 +76,8 @@ bool ActorCharacter_12C::vfunc_08(const UnkStruct_ov031_020f3310 *param1, unk32 
     return true;
 }
 // non-matching
-bool ActorCharacter_12C::vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4 *param2, const VecFx32 *param3,
-                                  const VecFx32 *param4) {}
+bool ActorCharacter_12C::vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4* param2, const VecFx32* param3,
+                                  const VecFx32* param4) {}
 
 void ActorCharacter::vfunc_AC() {
     this->mUnk_4A[0] = 0x5;
@@ -381,7 +381,7 @@ void ActorCharacter::vfunc_110() {
     for (unk32 index = 0x0; index < 2; ++index) {
         if (this->mUnk_094.mUnk_0C->vfunc_28()->func_02015080(this->mUnk_15C[index]) == 0x0) {
             u32 sp4;
-            u32 *sp4Ptr = &sp4;
+            u32* sp4Ptr = &sp4;
             func_01fff05c(sp4Ptr, gpCourseManager->mpMapMgr, &this->mPos);
             data_027e09a8->func_ov000_02071934(*sp4Ptr & 0x1F, &this->mPos, this->Actor::GetActorId(), index != 0);
             return;

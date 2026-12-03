@@ -42,7 +42,7 @@ public:
     /* 3E */ u16 mUnk_3E;
 
     UnkStruct_0204e5f8();
-    void func_0201b9a8(void *param1);
+    void func_0201b9a8(void* param1);
 };
 
 extern UnkStruct_0204e5f8 data_0204e5f8;

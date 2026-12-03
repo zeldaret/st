@@ -34,7 +34,7 @@ public:
     MapObjectProfileUnkTMSN();
     ~MapObjectProfileUnkTMSN();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkTMSN *GetProfile();
+    static MapObjectProfileUnkTMSN* GetProfile();
 };

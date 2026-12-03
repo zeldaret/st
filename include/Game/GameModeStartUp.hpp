@@ -24,8 +24,8 @@ public:
     /* 20 */ virtual void vfunc_20() override;
 
     // gets rid of the operator delete call in D0
-    void operator delete(void *ptr) {}
+    void operator delete(void* ptr) {}
 };
 
-extern void func_ov018_020c4b08(unk16 *param1);
+extern void func_ov018_020c4b08(unk16* param1);
 extern void func_ov018_020c4e8c(void);

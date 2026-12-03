@@ -37,12 +37,12 @@ void UnkStruct_027e0cf8_00::func_ov017_020c3414() {
         this->mUnk_2250 = (this->mUnk_223C * (this->mUnk_2248 - (this->mUnk_224C - this->mUnk_2244))) / this->mUnk_2248;
     }
 
-    if (*(volatile unk32 *) &this->mUnk_224C < this->mUnk_2244 + this->mUnk_2248) {
+    if (*(volatile unk32*) &this->mUnk_224C < this->mUnk_2244 + this->mUnk_2248) {
         this->mUnk_224C++;
     }
 }
 
-void UnkStruct_027e0cf8_00::func_ov017_020c3574(unk8 *param1) {
+void UnkStruct_027e0cf8_00::func_ov017_020c3574(unk8* param1) {
     if (this->UnkCheck1()) {
         for (int var_r4 = 0; var_r4 < this->mUnk_223C; var_r4++) {
             this->func_ov017_020c3668(&this->mUnk_0018.mUnk_00[var_r4], param1);
@@ -54,7 +54,7 @@ s32 UnkStruct_027e0cf8_00::func_ov017_020c35e8() {
     s32 var_r4 = 0;
 
     for (int var_r5 = 0; var_r5 < this->mUnk_223C; var_r5++) {
-        UnkStruct_027e0cf8_00_18_00 *ptr = &this->mUnk_0018.mUnk_00[var_r5];
+        UnkStruct_027e0cf8_00_18_00* ptr = &this->mUnk_0018.mUnk_00[var_r5];
 
         if (ptr->mUnk_80 > 0 || !ptr->mUnk_00.func_ov000_02060af8()) {
             var_r4++;
@@ -64,7 +64,7 @@ s32 UnkStruct_027e0cf8_00::func_ov017_020c35e8() {
     return var_r4;
 }
 
-void UnkStruct_027e0cf8_00::func_ov017_020c3644(UnkStruct_027e0cf8_00_18_00 *param1) {
+void UnkStruct_027e0cf8_00::func_ov017_020c3644(UnkStruct_027e0cf8_00_18_00* param1) {
     if (param1->mUnk_80 > 0) {
         param1->mUnk_80--;
         return;
@@ -73,7 +73,7 @@ void UnkStruct_027e0cf8_00::func_ov017_020c3644(UnkStruct_027e0cf8_00_18_00 *par
     param1->mUnk_00.func_ov000_020609c4();
 }
 
-void UnkStruct_027e0cf8_00::func_ov017_020c3668(const UnkStruct_027e0cf8_00_18_00 *param1, const unk8 *param2) const {
+void UnkStruct_027e0cf8_00::func_ov017_020c3668(const UnkStruct_027e0cf8_00_18_00* param1, const unk8* param2) const {
     VecFx32 spC;
     Vec2s sp8;
 
@@ -94,17 +94,17 @@ void UnkStruct_027e0cf8_00::func_ov017_020c3668(const UnkStruct_027e0cf8_00_18_0
     bool var_r4 = param1->mUnk_00.mUnk_60 & 0x01 ? true : false;
 
     if (param2[0x00] == var_r4 || param2[0x01] == var_r4) {
-        data_0204af1c.func_0201aad0((CellAnimObject *) &param1->mUnk_00, &sp8, 0x02, NULL);
+        data_0204af1c.func_0201aad0((CellAnimObject*) &param1->mUnk_00, &sp8, 0x02, NULL);
     }
 }
 
-void UnkStruct_027e0cf8_0C::func_ov017_020c3748(unk8 *param1) {
+void UnkStruct_027e0cf8_0C::func_ov017_020c3748(unk8* param1) {
     for (int var_r5 = 0; var_r5 < this->mUnk_16C; var_r5++) {
         this->func_ov017_020c378c(param1, &this->mUnk_000[var_r5]);
     }
 }
 
-void UnkStruct_027e0cf8_0C::func_ov017_020c378c(const unk8 *param1, const UnkStruct_027e0cf8_0C_00 *param2) const {
+void UnkStruct_027e0cf8_0C::func_ov017_020c378c(const unk8* param1, const UnkStruct_027e0cf8_0C_00* param2) const {
     VecFx32 spC;
     Vec2s sp8;
 
@@ -126,7 +126,7 @@ void UnkStruct_027e0cf8_0C::func_ov017_020c378c(const unk8 *param1, const UnkStr
         bool var_r5 = param2->mUnk_00.mUnk_04 & 0x01 ? true : false;
 
         if (param1[0x00] == var_r5 || param1[0x01] == var_r5) {
-            data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258_00 *) &param2->mUnk_00, &sp8, 2, 0);
+            data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258_00*) &param2->mUnk_00, &sp8, 2, 0);
         }
     }
 
@@ -134,7 +134,7 @@ void UnkStruct_027e0cf8_0C::func_ov017_020c378c(const unk8 *param1, const UnkStr
         bool var_r1 = this->mUnk_150.mUnk_04 & 0x01 ? true : false;
 
         if (param1[0x00] == var_r1 || param1[0x01] == var_r1) {
-            data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258_00 *) &this->mUnk_150, &sp8, 2, 0);
+            data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258_00*) &this->mUnk_150, &sp8, 2, 0);
         }
     }
 
@@ -142,12 +142,12 @@ void UnkStruct_027e0cf8_0C::func_ov017_020c378c(const unk8 *param1, const UnkStr
         bool var_r1_2 = this->mUnk_15C.mUnk_04 & 0x01 ? true : false;
 
         if (param1[0x00] == var_r1_2 || param1[0x01] == var_r1_2) {
-            data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258_00 *) &this->mUnk_15C, &sp8, 2, 0);
+            data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258_00*) &this->mUnk_15C, &sp8, 2, 0);
         }
     }
 }
 
-void UnkStruct_027e0cf8::func_ov017_020c390c(Input *pButtons, TouchControl *pTouchControl) {
+void UnkStruct_027e0cf8::func_ov017_020c390c(Input* pButtons, TouchControl* pTouchControl) {
 #pragma unused(pButtons, pTouchControl)
 
     data_0204a110.mUnk_D9C.func_0201c4d8(0x01, 0x0A, 0x06);
@@ -163,7 +163,7 @@ void UnkStruct_027e0cf8::func_ov017_020c390c(Input *pButtons, TouchControl *pTou
     }
 }
 
-void UnkStruct_027e0cf8::func_ov017_020c397c(unk8 *param1) {
+void UnkStruct_027e0cf8::func_ov017_020c397c(unk8* param1) {
     this->mUnk_0C->func_ov017_020c3748(param1);
 
     if (this->mUnk_18 >= 0) {
@@ -175,7 +175,7 @@ void UnkStruct_027e0cf8::func_ov017_020c397c(unk8 *param1) {
     }
 }
 
-void UnkStruct_027e0cf8::func_ov017_020c39d4(unk8 *param1) {
+void UnkStruct_027e0cf8::func_ov017_020c39d4(unk8* param1) {
     if (this->mUnk_18 >= 0) {
         this->mUnk_08->func_ov024_020d32b4(param1);
     }

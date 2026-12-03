@@ -43,32 +43,32 @@ extern UnkStruct_027e037c data_027e0208;
 #define GX_PACK_TEXCOORD_PARAM(s, t) (GX_ST((s), (t)))
 
 extern void NNS_G3dGeFlushBuffer();
-extern s32 func_02024d64(MtxFx44 *matrix);
-extern MtxFx43 *func_0200c198();
-extern MtxFx43 *func_0200c23c();
-extern MtxFx43 *func_0200c270();
-extern s32 func_02024d94(MtxFx33 *matrix);
-extern void G3_MultMtx43(void *param1);
-extern void G3_LoadMtx43(MtxFx43 *matrix);
-extern void func_01ff8dac(const void *param1, u32 param2);
-extern void G3_MultMtx33(MtxFx33 *param1);
+extern s32 func_02024d64(MtxFx44* matrix);
+extern MtxFx43* func_0200c198();
+extern MtxFx43* func_0200c23c();
+extern MtxFx43* func_0200c270();
+extern s32 func_02024d94(MtxFx33* matrix);
+extern void G3_MultMtx43(void* param1);
+extern void G3_LoadMtx43(MtxFx43* matrix);
+extern void func_01ff8dac(const void* param1, u32 param2);
+extern void G3_MultMtx33(MtxFx33* param1);
 extern MtxFx33 gGeomMatrix;
 extern VecFx32 gGeomTranslation;
-extern void G3d_GetCurrentMtx(MtxFx43 *mtx1, MtxFx33 *mtx2);
+extern void G3d_GetCurrentMtx(MtxFx43* mtx1, MtxFx33* mtx2);
 
 UnkStruct_0205ae08 data_02046c80;
 
 // Renders all SBC commands until the end of the list
-void G3d_RenderSBCCommands(G3d_RenderState *renderState) {
+void G3d_RenderSBCCommands(G3d_RenderState* renderState) {
     do {
         renderState->flag &= ~G3D_RENDERST_FLAG_SKIP_CALLBACK;
-        (*G3d_FuncSbcTable[(*renderState->currentCmd) & G3D_SBC_CMD_MASK])(renderState, (*renderState->currentCmd) &
-                                                                                            (u32) G3D_SBC_FLG_MASK);
+        (*G3d_FuncSbcTable[(*renderState->currentCmd) & G3D_SBC_CMD_MASK])(renderState,
+                                                                           (*renderState->currentCmd) & (u32) G3D_SBC_FLG_MASK);
     } while (!(renderState->flag & G3D_RENDERST_FLAG_END));
 }
 
 // Initializes the render state and starts rendering the SBC command list
-void G3d_InitRenderState(G3d_RenderState *renderState, G3d_RenderObject *renderObj) {
+void G3d_InitRenderState(G3d_RenderState* renderState, G3d_RenderObject* renderObj) {
     MI_CpuClearFast(renderState, sizeof(*renderState));
 
     renderState->mUnk_C4[0] = 1;
@@ -77,7 +77,7 @@ void G3d_InitRenderState(G3d_RenderState *renderState, G3d_RenderObject *renderO
     if (renderObj->unkCommandsList) {
         renderState->currentCmd = renderObj->unkCommandsList;
     } else {
-        renderState->currentCmd = (u8 *) renderObj->model + renderObj->model->offSbc;
+        renderState->currentCmd = (u8*) renderObj->model + renderObj->model->offSbc;
     }
 
     renderState->renderObj         = renderObj;
@@ -121,7 +121,7 @@ void G3d_InitRenderState(G3d_RenderState *renderState, G3d_RenderObject *renderO
 }
 
 // Sets the bits in the anim array according to the map data of the animation
-void G3d_SetRenderObjAnimationMap(u32 *arr, const G3d_Animation *anim) {
+void G3d_SetRenderObjAnimationMap(u32* arr, const G3d_Animation* anim) {
     while (anim) {
         int i;
         for (i = 0; i < anim->numElmnts; i++) {
@@ -134,7 +134,7 @@ void G3d_SetRenderObjAnimationMap(u32 *arr, const G3d_Animation *anim) {
 }
 
 // Renders a model by processing the SBC command list
-void NNS_G3dDraw(G3d_RenderObject *renderObj) {
+void NNS_G3dDraw(G3d_RenderObject* renderObj) {
     if ((renderObj->flag & G3D_RENDEROBJ_FLAG_ANIMMAP_OUTDATED) == G3D_RENDEROBJ_FLAG_ANIMMAP_OUTDATED) {
         MI_CpuFill32(0, &renderObj->matAnimBindMap[0], 8);
         MI_CpuFill32(0, &renderObj->jntAnimBindMap[0], 8);
@@ -163,7 +163,7 @@ void NNS_G3dDraw(G3d_RenderObject *renderObj) {
 }
 
 // Renders the NOP SBC command
-void G3d_SBCRender_NOP(G3d_RenderState *renderState, u32) {
+void G3d_SBCRender_NOP(G3d_RenderState* renderState, u32) {
     if (renderState->callbackFuncs[G3D_SBC_CMD_NOP]) {
         (*renderState->callbackFuncs[G3D_SBC_CMD_NOP])(renderState);
     }
@@ -171,7 +171,7 @@ void G3d_SBCRender_NOP(G3d_RenderState *renderState, u32) {
 }
 
 // Renders the END SBC command
-void G3d_SBCRender_END(G3d_RenderState *renderState, u32) {
+void G3d_SBCRender_END(G3d_RenderState* renderState, u32) {
     if (renderState->callbackFuncs[G3D_SBC_CMD_END]) {
         (*renderState->callbackFuncs[G3D_SBC_CMD_END])(renderState);
     }
@@ -179,7 +179,7 @@ void G3d_SBCRender_END(G3d_RenderState *renderState, u32) {
 }
 
 // Renders the SBC command 0x7 (unknown)
-void G3d_SBCRender_007(G3d_RenderState *renderState, u32 opCode) {
+void G3d_SBCRender_007(G3d_RenderState* renderState, u32 opCode) {
 
     u32 totalArgs = 2;
 
@@ -194,8 +194,8 @@ void G3d_SBCRender_007(G3d_RenderState *renderState, u32 opCode) {
     };
     // clang-format on
 
-    VecFx32 *translationVec = (VecFx32 *) &funcArgs[12];
-    VecFx32 *scaleVec       = (VecFx32 *) &funcArgs[15];
+    VecFx32* translationVec = (VecFx32*) &funcArgs[12];
+    VecFx32* scaleVec       = (VecFx32*) &funcArgs[15];
     MtxFx44 currentMtx;
     u8 callbackSkip;
     u32 callbackSegment;
@@ -256,13 +256,13 @@ void G3d_SBCRender_007(G3d_RenderState *renderState, u32 opCode) {
             ;
 
         if (data_027e0208.flags & 1) {
-            const MtxFx43 *mtx1 = func_0200c23c();
+            const MtxFx43* mtx1 = func_0200c23c();
             MtxFx44 mtx2;
 
             MtxFx43_CopyToMtxFx44(mtx1, &mtx2);
             MtxFx44_Multiply(&currentMtx, &mtx2, &currentMtx);
         } else if (data_027e0208.flags & 2) {
-            const MtxFx43 *mtx1 = &data_027e0208.mUnk_04C;
+            const MtxFx43* mtx1 = &data_027e0208.mUnk_04C;
             MtxFx44 mtx2;
 
             MtxFx43_CopyToMtxFx44(mtx1, &mtx2);
@@ -273,9 +273,9 @@ void G3d_SBCRender_007(G3d_RenderState *renderState, u32 opCode) {
         translationVec->y = currentMtx._31;
         translationVec->z = currentMtx._32;
 
-        scaleVec->x = VEC_Mag((VecFx32 *) &currentMtx._00);
-        scaleVec->y = VEC_Mag((VecFx32 *) &currentMtx._10);
-        scaleVec->z = VEC_Mag((VecFx32 *) &currentMtx._20);
+        scaleVec->x = VEC_Mag((VecFx32*) &currentMtx._00);
+        scaleVec->y = VEC_Mag((VecFx32*) &currentMtx._10);
+        scaleVec->z = VEC_Mag((VecFx32*) &currentMtx._20);
 
         if (data_027e0208.flags & 1) {
             REG_GFX_FIFO = 0x171012;                  // MTX_POP | MTX_MODE | MTX_LOAD_4x3
@@ -318,7 +318,7 @@ void G3d_SBCRender_007(G3d_RenderState *renderState, u32 opCode) {
 }
 
 // Renders the SBC command 0x8 (unknown)
-void G3d_SBCRender_008(G3d_RenderState *renderState, u32 opCode) {
+void G3d_SBCRender_008(G3d_RenderState* renderState, u32 opCode) {
     u32 totalArgs = 2;
     MtxFx44 currentMtx;
 
@@ -333,9 +333,9 @@ void G3d_SBCRender_008(G3d_RenderState *renderState, u32 opCode) {
     };
     // clang-format on
 
-    VecFx32 *translationVec = (VecFx32 *) &funcArgs[12];
-    VecFx32 *scaleVec       = (VecFx32 *) &funcArgs[15];
-    MtxFx43 *mtx            = (MtxFx43 *) &funcArgs[3];
+    VecFx32* translationVec = (VecFx32*) &funcArgs[12];
+    VecFx32* scaleVec       = (VecFx32*) &funcArgs[15];
+    MtxFx43* mtx            = (MtxFx43*) &funcArgs[3];
     u8 callbackSkip;
     u32 callbackSegment;
 
@@ -394,13 +394,13 @@ void G3d_SBCRender_008(G3d_RenderState *renderState, u32 opCode) {
             ;
 
         if (data_027e0208.flags & 1) {
-            const MtxFx43 *mtx1 = func_0200c23c();
+            const MtxFx43* mtx1 = func_0200c23c();
             MtxFx44 mtx2;
 
             MtxFx43_CopyToMtxFx44(mtx1, &mtx2);
             MtxFx44_Multiply(&currentMtx, &mtx2, &currentMtx);
         } else if (data_027e0208.flags & 2) {
-            const MtxFx43 *mtx1 = &data_027e0208.mUnk_04C;
+            const MtxFx43* mtx1 = &data_027e0208.mUnk_04C;
             MtxFx44 mtx2;
 
             MtxFx43_CopyToMtxFx44(mtx1, &mtx2);
@@ -411,17 +411,17 @@ void G3d_SBCRender_008(G3d_RenderState *renderState, u32 opCode) {
         translationVec->y = currentMtx._31;
         translationVec->z = currentMtx._32;
 
-        scaleVec->x = VEC_Mag((VecFx32 *) &currentMtx._00);
-        scaleVec->y = VEC_Mag((VecFx32 *) &currentMtx._10);
-        scaleVec->z = VEC_Mag((VecFx32 *) &currentMtx._20);
+        scaleVec->x = VEC_Mag((VecFx32*) &currentMtx._00);
+        scaleVec->y = VEC_Mag((VecFx32*) &currentMtx._10);
+        scaleVec->z = VEC_Mag((VecFx32*) &currentMtx._20);
 
         if (currentMtx._11 != 0 || currentMtx._12 != 0) {
-            VEC_Normalize((VecFx32 *) &currentMtx._10, (VecFx32 *) &mtx->_10);
+            VEC_Normalize((VecFx32*) &currentMtx._10, (VecFx32*) &mtx->_10);
 
             mtx->_21 = -mtx->_12;
             mtx->_22 = mtx->_11;
         } else {
-            VEC_Normalize((VecFx32 *) &currentMtx._20, (VecFx32 *) &mtx->_20);
+            VEC_Normalize((VecFx32*) &currentMtx._20, (VecFx32*) &mtx->_20);
 
             mtx->_12 = -mtx->_21;
             mtx->_11 = mtx->_22;
@@ -469,19 +469,19 @@ void G3d_SBCRender_008(G3d_RenderState *renderState, u32 opCode) {
 }
 
 // Renders the Skinning Equation SBC command
-void G3d_SBCRender_SKN(G3d_RenderState *renderState, u32) {
-    G3d_InvBindMtx *invBMtx =
-        (G3d_InvBindMtx *) ((u8 *) renderState->renderObj->model + renderState->renderObj->model->offInvBMtx);
+void G3d_SBCRender_SKN(G3d_RenderState* renderState, u32) {
+    G3d_InvBindMtx* invBMtx =
+        (G3d_InvBindMtx*) ((u8*) renderState->renderObj->model + renderState->renderObj->model->offInvBMtx);
     u32 numTerms = *(renderState->currentCmd + 2);
     s64 weight   = 0;
-    u8 *termPtr  = renderState->currentCmd + 3;
+    u8* termPtr  = renderState->currentCmd + 3;
     u32 i;
     struct {
         MtxFx43 mtx1;
         MtxFx33 mtx2;
     } mtxStruct;
-    MtxFx44 *mat4x;
-    MtxFx33 *mat3x;
+    MtxFx44* mat4x;
+    MtxFx33* mat3x;
 
     MI_CpuClearFast(&mtxStruct, sizeof(mtxStruct));
     NNS_G3dGeFlushBuffer();
@@ -563,7 +563,7 @@ void G3d_SBCRender_SKN(G3d_RenderState *renderState, u32) {
     mtxStruct.mtx2._21 += (weight * mat3x->_21) >> 0xC;
     mtxStruct.mtx2._22 += (weight * mat3x->_22) >> 0xC;
 
-    G3_LoadMtx43((MtxFx43 *) &mtxStruct.mtx2);
+    G3_LoadMtx43((MtxFx43*) &mtxStruct.mtx2);
     REG_GFX_FIFO_MATRIX_MODE = 1; // Position
     G3_LoadMtx43(&mtxStruct.mtx1);
     REG_GFX_FIFO_MATRIX_MODE    = 0; // Projection
@@ -574,7 +574,7 @@ void G3d_SBCRender_SKN(G3d_RenderState *renderState, u32) {
 }
 
 // Renders the SBC command 0xA (unknown)
-void G3d_SBCRender_00A(G3d_RenderState *renderState, u32) {
+void G3d_SBCRender_00A(G3d_RenderState* renderState, u32) {
     u32 callbackSkip;
     u32 callbackSegment;
 
@@ -621,7 +621,7 @@ void G3d_SBCRender_00A(G3d_RenderState *renderState, u32) {
 }
 
 // Renders the Scale SBC command
-void G3d_SBCRender_SCL(G3d_RenderState *renderState, u32 opCode) {
+void G3d_SBCRender_SCL(G3d_RenderState* renderState, u32 opCode) {
     VecFx32 scaleVector;
 
     if (!(renderState->flag & G3D_RENDERST_FLAG_SKIP_CMD) && !(renderState->flag & G3D_RENDERST_FLAG_SKIP_SBC_RENDER)) {
@@ -636,7 +636,7 @@ void G3d_SBCRender_SCL(G3d_RenderState *renderState, u32 opCode) {
 }
 
 // Renders the SBC command 0xC (unknown)
-void G3d_SBCRender_00C(G3d_RenderState *renderState, u32) {
+void G3d_SBCRender_00C(G3d_RenderState* renderState, u32) {
     if (!(renderState->flag & G3D_RENDERST_FLAG_SKIP_SBC_RENDER) && (renderState->flag & G3D_RENDERST_FLAG_BONE_VISIBLE)) {
         u32 callbackSkip;
         u32 callbackSegment;
@@ -682,7 +682,7 @@ void G3d_SBCRender_00C(G3d_RenderState *renderState, u32) {
             G3d_Scale_inline(width << 15, -height << 15, INT_TO_FX32(1) << 4);
 
             tmp = GX_PACK_TEXCOORD_PARAM(width << 11, height << 11);
-            PushGeometryCommand(0x22, (u32 *) &tmp, 1); // TEXCOORD
+            PushGeometryCommand(0x22, (u32*) &tmp, 1); // TEXCOORD
         }
 
         if (callbackSegment == 2) {
@@ -700,20 +700,20 @@ void G3d_SBCRender_00C(G3d_RenderState *renderState, u32) {
 
         if (!callbackSkip) {
             u32 matIndex                    = *(renderState->currentCmd + 1);
-            G3d_Material_List *materialList = renderState->materialList;
+            G3d_Material_List* materialList = renderState->materialList;
 
             if (materialList != NULL) {
-                G3d_NameList_Header *h = (G3d_NameList_Header *) ((u8 *) &materialList->materials);
+                G3d_NameList_Header* h = (G3d_NameList_Header*) ((u8*) &materialList->materials);
 
                 if (h != NULL) {
-                    int numMaterials = *((u8 *) &materialList->materials + 1);
+                    int numMaterials = *((u8*) &materialList->materials + 1);
 
                     if (numMaterials < matIndex) {
-                        u32 *materialOffset     = (u32 *) (&h->data[0] + h->element_size * matIndex);
-                        const G3d_Material *mat = (G3d_Material *) ((u8 *) materialList + *materialOffset);
+                        u32* materialOffset     = (u32*) (&h->data[0] + h->element_size * matIndex);
+                        const G3d_Material* mat = (G3d_Material*) ((u8*) materialList + *materialOffset);
 
                         if (mat->flag & 0x2000) {
-                            const u8 *p = (const u8 *) mat + sizeof(G3d_Material);
+                            const u8* p = (const u8*) mat + sizeof(G3d_Material);
 
                             if (!(mat->flag & 2)) {
                                 p += 8;
@@ -727,7 +727,7 @@ void G3d_SBCRender_00C(G3d_RenderState *renderState, u32) {
                                 p += 8;
                             }
 
-                            G3d_MtxMult44_inline((const MtxFx44 *) p); // MTX_MULT_4x4
+                            G3d_MtxMult44_inline((const MtxFx44*) p); // MTX_MULT_4x4
                         }
                     }
                 }
@@ -749,12 +749,12 @@ void G3d_SBCRender_00C(G3d_RenderState *renderState, u32) {
             G3d_SetMtxMode_inline(3); // MTX_MODE = Texture
 
             if (data_027e0208.flags & 1) {
-                G3d_MtxMult33_inline((const MtxFx33 *) &data_027e0208.mUnk_04C); // MTX_MULT_3x3
-                G3d_MtxMult33_inline(&gGeomMatrix);                              // MTX_MULT_3x3
-                G3d_MtxMult33_inline(&m);                                        // MTX_MULT_3x3
+                G3d_MtxMult33_inline((const MtxFx33*) &data_027e0208.mUnk_04C); // MTX_MULT_3x3
+                G3d_MtxMult33_inline(&gGeomMatrix);                             // MTX_MULT_3x3
+                G3d_MtxMult33_inline(&m);                                       // MTX_MULT_3x3
             } else if (data_027e0208.flags & 2) {
-                G3d_MtxMult33_inline((const MtxFx33 *) &data_027e0208.mUnk_04C); // MTX_MULT_3x3
-                G3d_MtxMult33_inline(&m);                                        // MTX_MULT_3x3
+                G3d_MtxMult33_inline((const MtxFx33*) &data_027e0208.mUnk_04C); // MTX_MULT_3x3
+                G3d_MtxMult33_inline(&m);                                       // MTX_MULT_3x3
             } else {
                 G3d_MtxMult33_inline(&m); // MTX_MULT_3x3
             }
@@ -766,7 +766,7 @@ void G3d_SBCRender_00C(G3d_RenderState *renderState, u32) {
 }
 
 // Renders the SBC command 0xD (unknown)
-void G3d_SBCRender_00D(G3d_RenderState *renderState, u32) {
+void G3d_SBCRender_00D(G3d_RenderState* renderState, u32) {
     if (!(renderState->flag & G3D_RENDERST_FLAG_SKIP_SBC_RENDER) && (renderState->flag & G3D_RENDERST_FLAG_BONE_VISIBLE)) {
         u32 callbackSkip;
         u32 callbackSegment;
@@ -838,14 +838,14 @@ void G3d_SBCRender_00D(G3d_RenderState *renderState, u32) {
         if (!callbackSkip) {
             u32 idxMat              = *(renderState->currentCmd + 1);
             u32 matIndex            = *(renderState->currentCmd + 1);
-            G3d_NameList_Header *h  = (G3d_NameList_Header *) ((u8 *) &renderState->materialList->materials +
-                                                               renderState->materialList->materials.ofsHeader);
-            u32 *materialOffset     = (u32 *) (&h->data[0] + h->element_size * matIndex);
-            const G3d_Material *mat = (G3d_Material *) ((u8 *) renderState->materialList + *materialOffset);
+            G3d_NameList_Header* h  = (G3d_NameList_Header*) ((u8*) &renderState->materialList->materials +
+                                                              renderState->materialList->materials.ofsHeader);
+            u32* materialOffset     = (u32*) (&h->data[0] + h->element_size * matIndex);
+            const G3d_Material* mat = (G3d_Material*) ((u8*) renderState->materialList + *materialOffset);
 
             if (mat->flag & 0x2000) {
-                const MtxFx44 *effect_mtx;
-                const u8 *p = (const u8 *) mat + sizeof(G3d_Material);
+                const MtxFx44* effect_mtx;
+                const u8* p = (const u8*) mat + sizeof(G3d_Material);
 
                 if (!(mat->flag & 2)) {
                     p += 8;
@@ -859,7 +859,7 @@ void G3d_SBCRender_00D(G3d_RenderState *renderState, u32) {
                     p += 8;
                 }
 
-                G3d_MtxMult44_inline((const MtxFx44 *) p); // MTX_MULT_4x4
+                G3d_MtxMult44_inline((const MtxFx44*) p); // MTX_MULT_4x4
             }
         }
 
@@ -903,7 +903,7 @@ void G3d_SBCRender_00D(G3d_RenderState *renderState, u32) {
 
             PushGeometryCommand(0x16, &mtx, 0x10);
             tmp = GX_PACK_TEXCOORD_PARAM((fx32) (mtx._30 >> 4), (fx32) (mtx._31 >> 4));
-            PushGeometryCommand(0x22, (u32 *) &tmp, 1); // TEXCOORD
+            PushGeometryCommand(0x22, (u32*) &tmp, 1); // TEXCOORD
         }
 
         G3d_SetMtxMode_inline(2); // MTX_MODE = Position + Vector

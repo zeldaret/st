@@ -65,7 +65,7 @@ static PTMF<ActorKeese> data_ov032_021225dc[ActorKeeseState_Max] = {
 
 DECL_PROFILE(ActorProfileKeese);
 
-Actor *ActorProfileKeese::Create() {
+Actor* ActorProfileKeese::Create() {
     return new(HeapIndex_2) ActorKeese();
 }
 
@@ -76,7 +76,7 @@ ActorProfileKeese::ActorProfileKeese() :
     this->vfunc_04()->mUnk_15 = 0x1;
 }
 
-ModelRender_ov032_02122568::ModelRender_ov032_02122568(G3d_Model *pModel) :
+ModelRender_ov032_02122568::ModelRender_ov032_02122568(G3d_Model* pModel) :
     UnkStruct_ov000_020b3268(pModel),
     mUnk_6C(this->ModelRenderBase::func_ov000_02057f18(&data_ov032_02121ed0.unk_04)) {}
 
@@ -99,12 +99,12 @@ ActorKeese::ActorKeese() :
     mUnk_2D4(0x0) {
     this->Actor::func_ov000_0209862c(0x4);
     SET_FLAG(this->mFlags, ActorFlag_6);
-    *(s16 *) &this->mUnk_44 &= ~0x20;
+    *(s16*) &this->mUnk_44 &= ~0x20;
     SET_FLAG(this->mFlags, ActorFlag_9);
     this->mUnk_A4 = &data_ov032_021224d8.vec;
 }
 
-ActorKeese_2AC::ActorKeese_2AC(ActorKeese *param1) :
+ActorKeese_2AC::ActorKeese_2AC(ActorKeese* param1) :
     mUnk_08(param1),
     mUnk_0C(FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.0f)) {}
 
@@ -112,16 +112,16 @@ ActorKeese_2AC::~ActorKeese_2AC() {
     this->mUnk_08 = NULL;
 }
 
-bool ActorKeese_2AC::vfunc_08(const UnkStruct_ov031_020f3310 *param1, unk32 param2) {
+bool ActorKeese_2AC::vfunc_08(const UnkStruct_ov031_020f3310* param1, unk32 param2) {
     VecFx16_Copy2VecFx32(&param1->mUnk_08, &this->mUnk_0C.vec);
     return this->UnkStruct_ov031_Items_00::vfunc_08(param1, param2);
 }
 
-bool ActorKeese_2AC::vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4 *param2, const VecFx32 *param3, const VecFx32 *param4) {
+bool ActorKeese_2AC::vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4* param2, const VecFx32* param3, const VecFx32* param4) {
     if (ref.moRef.unk_00_u16 & 0x1000) {
         MapObjRef moRef           = ref.moRef;
         Vec2bCpp pos              = moRef.GetUnk02();
-        MapObjectUnkSKDI *temp_r4 = (MapObjectUnkSKDI *) gpMapObjManager->func_01fff498(pos);
+        MapObjectUnkSKDI* temp_r4 = (MapObjectUnkSKDI*) gpMapObjManager->func_01fff498(pos);
 
         if (temp_r4->GetMapObjectId() == MapObjectId_Torch) {
             if (this->mUnk_08->mPos.y >= this->mUnk_08->mUnk_5C.mInitialPos.y + FX_F32_TO_FX32(0.2f)) {
@@ -175,7 +175,7 @@ void ActorKeese::func_ov032_0211e0d4(s16 param1, unk32 param2) {
 
             this->mUnk_278.func_ov000_020a0334();
 
-            for (ActorKeese_284 *ptr = this->mUnk_284; ptr != &this->mUnk_284[ARRAY_LEN(this->mUnk_284)]; ++ptr) {
+            for (ActorKeese_284* ptr = this->mUnk_284; ptr != &this->mUnk_284[ARRAY_LEN(this->mUnk_284)]; ++ptr) {
                 ptr->func_ov000_020a0334();
             }
             break;
@@ -183,14 +183,14 @@ void ActorKeese::func_ov032_0211e0d4(s16 param1, unk32 param2) {
         case 0x1: {
             this->mUnk_1CC.func_ov000_02099ddc(data_ov032_021224fc, 0x1000, 0x2000);
 
-            ActorKeese_284 *ptr = this->mUnk_284;
+            ActorKeese_284* ptr = this->mUnk_284;
             ptr[0].mUnk_04      = 0xD045;
             ptr[0].mUnk_08      = 0x2;
             ptr[1].mUnk_04      = 0xD046;
             ptr[1].mUnk_08      = 0x2;
 
-            UnkStruct_027e0cec *data = data_027e0cec;
-            for (ActorKeese_284 *ptr = this->mUnk_284; ptr != &this->mUnk_284[ARRAY_LEN(this->mUnk_284)]; ++ptr) {
+            UnkStruct_027e0cec* data = data_027e0cec;
+            for (ActorKeese_284* ptr = this->mUnk_284; ptr != &this->mUnk_284[ARRAY_LEN(this->mUnk_284)]; ++ptr) {
                 data->func_ov000_020a0140(ptr, &this->mUnk_2C4.vec);
             }
 
@@ -214,7 +214,7 @@ void ActorKeese::func_ov032_0211e0d4(s16 param1, unk32 param2) {
                 data_027e09a8->func_ov000_02071b30(0x9822, &this->mPos, 0x0);
             }
 
-            for (ActorKeese_284 *ptr = this->mUnk_284; ptr != &this->mUnk_284[ARRAY_LEN(this->mUnk_284)]; ++ptr) {
+            for (ActorKeese_284* ptr = this->mUnk_284; ptr != &this->mUnk_284[ARRAY_LEN(this->mUnk_284)]; ++ptr) {
                 ptr->func_ov000_020a0334();
             }
             break;
@@ -227,8 +227,8 @@ void ActorKeese::func_ov032_0211e0d4(s16 param1, unk32 param2) {
 void ActorKeese::func_ov032_0211e308() {
     switch (this->mUnk_22A) {
         case 0x1: {
-            UnkStruct_027e0cec *data = data_027e0cec;
-            for (ActorKeese_284 *ptr = this->mUnk_284; ptr != &this->mUnk_284[ARRAY_LEN(this->mUnk_284)]; ++ptr) {
+            UnkStruct_027e0cec* data = data_027e0cec;
+            for (ActorKeese_284* ptr = this->mUnk_284; ptr != &this->mUnk_284[ARRAY_LEN(this->mUnk_284)]; ++ptr) {
                 data->func_ov000_020a0140(ptr, &this->mUnk_2C4.vec);
             }
             break;
@@ -293,8 +293,7 @@ void ActorKeese::func_ov032_0211e468() {
         switch (this->mUnk_248.mUnk_1C) {
             case 12:
                 if (this->mUnk_22A != 0) {
-                    ActorItemBoomerang *temp_r0_2 =
-                        (ActorItemBoomerang *) gpActorManager->func_01fff3b4(this->mUnk_248.mUnk_0C);
+                    ActorItemBoomerang* temp_r0_2 = (ActorItemBoomerang*) gpActorManager->func_01fff3b4(this->mUnk_248.mUnk_0C);
 
                     if (temp_r0_2 != NULL) {
                         switch (this->mUnk_22A) {
@@ -450,7 +449,7 @@ void ActorKeese::vfunc_2C(unk32 param1) {
     if (!this->func_01fff5d0(param1, 0x0)) {
         this->mUnk_278.func_ov000_020a0334();
 
-        for (ActorKeese_284 *ptr = this->mUnk_284; ptr != &this->mUnk_284[ARRAY_LEN(this->mUnk_284)]; ++ptr) {
+        for (ActorKeese_284* ptr = this->mUnk_284; ptr != &this->mUnk_284[ARRAY_LEN(this->mUnk_284)]; ++ptr) {
             ptr->func_ov000_020a0334();
         }
     } else {
@@ -474,7 +473,7 @@ void ActorKeese::func_ov032_0211e9ec() {
     this->mTimer.Set(0, gRandom.Next32(31) + 30);
 
     u32 sp0;
-    u32 *psp0   = (u32 *) &sp0;
+    u32* psp0   = (u32*) &sp0;
     fx32 var_r5 = this->mUnk_5C.mInitialPos.y;
 
     func_01fff05c(psp0, gpCourseManager->mpMapMgr, &this->mPos);
@@ -527,7 +526,7 @@ void ActorKeese::func_ov032_0211eb60() {
         return;
     }
 
-    VecFx32 *vec = data_027e0ce0->func_01fff148(PlayerType_Link);
+    VecFx32* vec = data_027e0ce0->func_01fff148(PlayerType_Link);
 
     if (!func_02016b8c(&this->mPos, vec, 0x3000, this->mAngle, 0x1000, 0x1)) {
         return;
@@ -541,7 +540,7 @@ void ActorKeese::func_ov032_0211ece8() {
     s32 var_r4     = this->mUnk_5C.mInitialPos.y;
 
     u32 sp0;
-    u32 *psp0 = (u32 *) &sp0;
+    u32* psp0 = (u32*) &sp0;
     func_01fff05c(psp0, gpCourseManager->mpMapMgr, &this->mPos);
 
     bool var_r2 = false;
@@ -596,7 +595,7 @@ void ActorKeese::func_ov032_0211f0a8() {
     this->func_ov032_0211f93c(&this->mUnk_5C.mInitialPos, 0x38E);
 
     if (this->mTimer.HasExpired()) {
-        VecFx32 *vec = data_027e0ce0->func_01fff148(PlayerType_Link);
+        VecFx32* vec = data_027e0ce0->func_01fff148(PlayerType_Link);
         if (func_02016b8c(&this->mPos, vec, 0x3000, this->mAngle, 0x1000, 0x1)) {
             this->SetState(ActorKeeseState_2);
         }
@@ -655,7 +654,7 @@ void ActorKeese::func_ov032_0211f310() {
         if (this->mUnk_48 <= 0x0) {
             this->vfunc_54(0x0);
         } else {
-            Timer *pTimer = &this->mUnk_268.mUnk_08;
+            Timer* pTimer = &this->mUnk_268.mUnk_08;
 
             if (pTimer->HasReachedMaxU()) {
                 this->func_ov032_0211e380();
@@ -757,7 +756,7 @@ void ActorKeese::func_ov032_0211f604() {
 void ActorKeese::func_ov032_0211f614() {
     MapObjRef sp4             = this->mUnk_2D0.moRef;
     Vec2bCpp sp0              = sp4.GetUnk02();
-    MapObjectUnkSKDI *temp_r0 = (MapObjectUnkSKDI *) gpMapObjManager->func_01fff498(sp0);
+    MapObjectUnkSKDI* temp_r0 = (MapObjectUnkSKDI*) gpMapObjManager->func_01fff498(sp0);
 
     if (temp_r0->vfunc_40() == MapObjUnkSKDIState_2 || this->mUnk_22A != 0) {
         this->func_ov032_0211e380();
@@ -775,7 +774,7 @@ void ActorKeese::func_ov032_0211f6bc() {
 
     this->mUnk_278.func_ov000_020a0334();
 
-    for (ActorKeese_284 *ptr = this->mUnk_284; ptr != &this->mUnk_284[ARRAY_LEN(this->mUnk_284)]; ptr++) {
+    for (ActorKeese_284* ptr = this->mUnk_284; ptr != &this->mUnk_284[ARRAY_LEN(this->mUnk_284)]; ptr++) {
         ptr->func_ov000_020a0334();
     }
 
@@ -790,7 +789,7 @@ void ActorKeese::func_ov032_0211f6bc() {
     spC.y += FX_F32_TO_FX32(2.0f);
     fx32 var_r4 = this->mUnk_5C.mInitialPos.y;
 
-    u32 *psp8 = (u32 *) &sp8;
+    u32* psp8 = (u32*) &sp8;
     func_01fff05c(psp8, gpCourseManager->mpMapMgr, &this->mPos);
 
     bool var_r5_2 = false;
@@ -811,7 +810,7 @@ void ActorKeese::func_ov032_0211f6bc() {
 }
 
 void ActorKeese::func_ov032_0211f804() {
-    Actor *actor = gpActorManager->func_01fff3b4(this->mUnk_2D4);
+    Actor* actor = gpActorManager->func_01fff3b4(this->mUnk_2D4);
 
     switch (this->mUnk_228) {
         case 0x0:
@@ -849,7 +848,7 @@ void ActorKeese::func_ov032_0211f804() {
     }
 }
 
-bool ActorKeese::func_ov032_0211f93c(VecFx32 *param1, unk32 param2) {
+bool ActorKeese::func_ov032_0211f93c(VecFx32* param1, unk32 param2) {
     VecFx32 sp0;
 
     VEC_Subtract(param1, &this->mPos, &sp0);
@@ -872,7 +871,7 @@ bool ActorKeese::func_ov032_0211f9c4() {
     UnkStruct_ov032_0212251c sp04;
     STACK_PAD(4);
 
-    MapObject *pMapObj = sp04.func_020170ac(&this->mPos);
+    MapObject* pMapObj = sp04.func_020170ac(&this->mPos);
     if (pMapObj == NULL || func_01ff9258(pMapObj->mPos.x - this->mPos.x, pMapObj->mPos.z - this->mPos.z) > 0x3000) {
         return false;
     }
@@ -901,9 +900,9 @@ bool ActorKeese::func_ov032_0211fa4c(PlayerType playerType) {
     return true;
 }
 
-void ActorKeese::func_ov032_0211faf0(Actor *param1, G3d_RenderState *param2) {
-    ActorKeese *thisx               = (ActorKeese *) param1;
-    G3d_RenderObject *pRenderObject = param2->renderObj;
+void ActorKeese::func_ov032_0211faf0(Actor* param1, G3d_RenderState* param2) {
+    ActorKeese* thisx               = (ActorKeese*) param1;
+    G3d_RenderObject* pRenderObject = param2->renderObj;
     s32 var_r1                      = G3d_GetCurBoneMtxId(param2);
 
     if (var_r1 != thisx->mUnk_0B0.mUnk_6C) {
@@ -934,9 +933,8 @@ void ActorKeese::func_ov032_0211faf0(Actor *param1, G3d_RenderState *param2) {
 UnkStruct_ov032_0212251c::UnkStruct_ov032_0212251c() :
     UnkStruct_ov000_020b34c4(MapObjectId_Torch) {}
 
-bool UnkStruct_ov032_0212251c::vfunc_00(MapObject *param1) {
-    return this->UnkStruct_ov000_020b34c4::vfunc_00(param1) &&
-           ((MapObjectUnkSKDI *) param1)->vfunc_40() == MapObjUnkSKDIState_1;
+bool UnkStruct_ov032_0212251c::vfunc_00(MapObject* param1) {
+    return this->UnkStruct_ov000_020b34c4::vfunc_00(param1) && ((MapObjectUnkSKDI*) param1)->vfunc_40() == MapObjUnkSKDIState_1;
 }
 
 ActorKeese_284::ActorKeese_284() :

@@ -103,18 +103,18 @@ public:
 class UnkStruct_PlayerGet_74 : public UnkStruct_PlayerGet_74_base {
 public:
     /* 00 (base) */
-    /* 14 */ LinkStateBase *mUnk_14;
+    /* 14 */ LinkStateBase* mUnk_14;
 
     /* 00 */ virtual void vfunc_00(unk32 param1, unk32 param2) override;
 
-    UnkStruct_PlayerGet_74(LinkStateBase *param1) {
+    UnkStruct_PlayerGet_74(LinkStateBase* param1) {
         this->mUnk_14 = param1;
     }
 };
 
 class UnkStruct_PlayerGet_fc {
 public:
-    /* 00 */ UnkStruct_PlayerGet_ec *mUnk_00;
+    /* 00 */ UnkStruct_PlayerGet_ec* mUnk_00;
 };
 
 class PlayerGet_04 {
@@ -146,15 +146,15 @@ public:
     /* 074 */ UnkStruct_PlayerGet_74 mUnk_74;
     /* 08C */ ModelRender mUnk_8C;
     /* 0EC */ UnkStruct_PlayerGet_ec mUnk_EC[4];
-    /* 0FC */ void *mUnk_FC;
+    /* 0FC */ void* mUnk_FC;
     /* 100 */
 
     /* 04 */ virtual ~PlayerGet() override;
-    /* 0C */ virtual void vfunc_0C(const UnkStruct_PlayerGet_vfunc_0C_param1 *param1) override;
+    /* 0C */ virtual void vfunc_0C(const UnkStruct_PlayerGet_vfunc_0C_param1* param1) override;
     /* 10 */ virtual void vfunc_10(LinkState state, unk32 param2) override;
     /* 18 */ virtual void vfunc_18(unk32 param1, LinkState state, unk32 param3) override;
 
-    PlayerGet(PlayerLinkActor_A0_84 *param1);
+    PlayerGet(PlayerLinkActor_A0_84* param1);
 
 #if IS_JP
     bool func_ov110_02186b8c();

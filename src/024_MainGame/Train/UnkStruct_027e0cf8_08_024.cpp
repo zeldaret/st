@@ -48,7 +48,7 @@ u8 UnkStruct_027e0cf8_08::func_ov024_020d3158(SceneIndex sceneIndex) {
 }
 
 UnkStruct_027e0cf8_08::UnkStruct_027e0cf8_08() {
-    UnkStruct_027e0cf8_08_00 *ptr = new(HeapIndex_1) UnkStruct_027e0cf8_08_00(1);
+    UnkStruct_027e0cf8_08_00* ptr = new(HeapIndex_1) UnkStruct_027e0cf8_08_00(1);
     this->mUnk_000                = ptr;
     this->mUnk_004                = -1;
     this->mUnk_008                = 0;
@@ -63,7 +63,7 @@ UnkStruct_027e0cf8_08::~UnkStruct_027e0cf8_08() {
     DELETE(this->mUnk_000);
 }
 
-void UnkStruct_027e0cf8_08::func_ov024_020d32b4(unk8 *param1) {
+void UnkStruct_027e0cf8_08::func_ov024_020d32b4(unk8* param1) {
     this->mUnk_000->func_ov024_020d072c(param1);
     func_02019cec(this->mUnk_268, 0x0F);
 }
@@ -72,22 +72,22 @@ void UnkStruct_027e0cf8_08::func_ov024_020d32d8() {
     this->mUnk_000->func_ov024_020d06d0();
 }
 
-void UnkStruct_027e0cf8_08::func_ov024_020d32e8(Vec2s *param1) {
+void UnkStruct_027e0cf8_08::func_ov024_020d32e8(Vec2s* param1) {
     Vec2s temp;
     temp.x = param1->x;
     temp.y = param1->y;
     Vec2s_Copy(&temp, &this->mUnk_000->mUnk_174);
 }
 
-void UnkStruct_027e0cf8_08::func_ov024_020d3324(UnkDataStruct4 *param1) {
+void UnkStruct_027e0cf8_08::func_ov024_020d3324(UnkDataStruct4* param1) {
     this->func_ov024_020d336c(param1, -1, 0, 0, 0);
 }
 
-void UnkStruct_027e0cf8_08::func_ov024_020d3348(UnkDataStruct4 *param1, unk32 param2, u16 param3, unk32 param4, unk32 param5) {
+void UnkStruct_027e0cf8_08::func_ov024_020d3348(UnkDataStruct4* param1, unk32 param2, u16 param3, unk32 param4, unk32 param5) {
     this->func_ov024_020d336c(param1, param2, param3, param4, param5);
 }
 
-void UnkStruct_027e0cf8_08::func_ov024_020d336c(UnkDataStruct4 *param1, unk32 param2, unk32 param3, unk32 param4,
+void UnkStruct_027e0cf8_08::func_ov024_020d336c(UnkDataStruct4* param1, unk32 param2, unk32 param3, unk32 param4,
                                                 unk32 param5) {
     this->mUnk_26A = UnkStruct_027e0cf8_08::func_ov024_020d3158(param1->mSceneIndex);
     this->mUnk_008 = param4;
@@ -114,16 +114,15 @@ void UnkStruct_027e0cf8_08::func_ov024_020d341c(bool param1) {
     this->mUnk_000->mUnk_08 = param1;
 }
 
-void UnkStruct_027e0cf8_08::func_ov024_020d3428(const UnkDataStruct4 *param1, unk32 param2, u8 param3) {
-    UnkDataStruct4_14_2 *const *pUnk_14 = NULL;
+void UnkStruct_027e0cf8_08::func_ov024_020d3428(const UnkDataStruct4* param1, unk32 param2, u8 param3) {
+    UnkDataStruct4_14_2* const* pUnk_14 = NULL;
     unk32 auStack_30[3];
 
     for (int i = 0; i < ARRAY_LEN(param1->mUnk_14); i++) {
         for (int j = 0; j < ARRAY_LEN(param1->mUnk_14[0]->mUnk_00); j++) {
             pUnk_14                           = param1->mUnk_14;
-            UnkDataStruct4_14_2 *const *dummy = pUnk_14; // somehow required to match
-            this->func_ov024_020d351c(i, j, auStack_30, pUnk_14[i]->mUnk_00[j].func_ov024_020d1c3c(auStack_30, param2),
-                                      param3);
+            UnkDataStruct4_14_2* const* dummy = pUnk_14; // somehow required to match
+            this->func_ov024_020d351c(i, j, auStack_30, pUnk_14[i]->mUnk_00[j].func_ov024_020d1c3c(auStack_30, param2), param3);
         }
     }
 }
@@ -142,7 +141,7 @@ void UnkStruct_027e0cf8_08::func_ov024_020d34a0(UnkArrayDataType1 param1, u8 par
     }
 }
 
-void UnkStruct_027e0cf8_08::func_ov024_020d351c(unk32 param1, unk32 param2, unk32 *param3, unk32 param4, u8 param5) {
+void UnkStruct_027e0cf8_08::func_ov024_020d351c(unk32 param1, unk32 param2, unk32* param3, unk32 param4, u8 param5) {
     unk16 sVar1;
     unk16 sVar2;
 

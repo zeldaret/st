@@ -9,7 +9,7 @@
 
 DECL_PROFILE(ActorProfileUnkEFIK);
 
-Actor *ActorProfileUnkEFIK::Create() {
+Actor* ActorProfileUnkEFIK::Create() {
     return new(HeapIndex_2) ActorUnkEFIK();
 }
 
@@ -48,7 +48,7 @@ void ActorUnkEFIK::Update() {
     for (int i = 0; i < length; i++) {
         u8 j;
         u8 k;
-        MapManagerBase *pUVar5 = gpCourseManager->mpMapMgr;
+        MapManagerBase* pUVar5 = gpCourseManager->mpMapMgr;
 
         u8 bStack_3c[2];
         bStack_3c[0] = 0;

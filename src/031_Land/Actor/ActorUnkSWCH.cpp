@@ -3,7 +3,7 @@
 
 DECL_PROFILE(ActorProfileUnkSWCH);
 
-Actor *ActorProfileUnkSWCH::Create() {
+Actor* ActorProfileUnkSWCH::Create() {
     return new(HeapIndex_2) ActorUnkSWCH();
 }
 

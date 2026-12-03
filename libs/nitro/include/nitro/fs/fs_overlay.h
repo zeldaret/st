@@ -19,11 +19,11 @@ typedef void (*FSStaticInit)(void);
 
 typedef struct FSOverlay {
     /* 00 */ u32 id;
-    /* 04 */ void *addr;
+    /* 04 */ void* addr;
     /* 08 */ u32 textSize;
     /* 0C */ s32 bssSize;
-    /* 10 */ FSStaticInit *ctorStart;
-    /* 14 */ FSStaticInit *ctorEnd;
+    /* 10 */ FSStaticInit* ctorStart;
+    /* 14 */ FSStaticInit* ctorEnd;
     /* 18 */ s32 fileId;
     /* 1C */ u32 fileSize;
     /* 20 */
@@ -39,7 +39,7 @@ typedef struct FSOverlayInfo {
 
 BOOL FS_LoadOverlay(u32 arg0, u32 id);
 BOOL FS_UnloadOverlay(u32 arg0, u32 id);
-BOOL FS_LoadOverlayInfo(FSOverlayInfo *arg0, u32 arg1, u32 id);
+BOOL FS_LoadOverlayInfo(FSOverlayInfo* arg0, u32 arg1, u32 id);
 
 #ifdef __cplusplus
 } // extern "C"

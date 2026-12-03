@@ -21,12 +21,12 @@ Actor_Derived1_EC::Actor_Derived1_EC() {
 
 THUMB_END
 
-void Actor_Derived1_EC::func_ov024_020d6680(const VecFx32 *param1, u8 *param2) {
+void Actor_Derived1_EC::func_ov024_020d6680(const VecFx32* param1, u8* param2) {
     this->mUnk_00 = data_027e0960->func_ov000_0205a390(*param2);
     VecFx32_Copy(param1, &this->mUnk_0C);
 }
 
-void Actor_Derived1_EC::func_ov024_020d66c0(const VecFx32 *param1, unk32 param2) {
+void Actor_Derived1_EC::func_ov024_020d66c0(const VecFx32* param1, unk32 param2) {
     this->mUnk_00 = data_027e0960->func_ov000_0205a3fc(*param1, param2);
     VecFx32_Copy(param1, &this->mUnk_0C);
 }
@@ -43,7 +43,7 @@ void Actor_Derived1_EC::func_ov024_020d6730() {
     BOOL var_r0;
 
     this->mUnk_08 |= 0x02;
-    this->mUnk_05 = *(volatile u8 *) &this->mUnk_04;
+    this->mUnk_05 = *(volatile u8*) &this->mUnk_04;
 
     switch (this->mUnk_00->pRALB->unk_02) {
         case 1:
@@ -78,7 +78,7 @@ void Actor_Derived1_EC::func_ov024_020d6730() {
             break;
         case 2:
             if (this->mUnk_06) {
-                if (*(volatile u8 *) &this->mUnk_04 == 0) {
+                if (*(volatile u8*) &this->mUnk_04 == 0) {
                     var_r0 = true;
                 } else {
                     var_r0 = false;
@@ -157,8 +157,7 @@ void Actor_Derived1_EC::func_ov024_020d6730() {
     }
 }
 
-u16 *Actor_Derived1_EC::func_ov024_020d69d8(VecFx32 *pPos, s16 *pAngle, VecFx32 *pVel, unk32 param4, s16 param5,
-                                            unk32 param6) {
+u16* Actor_Derived1_EC::func_ov024_020d69d8(VecFx32* pPos, s16* pAngle, VecFx32* pVel, unk32 param4, s16 param5, unk32 param6) {
     VecFx32 sp1C;
     VecFx32 sp10;
     VecFx32 sp4;
@@ -179,11 +178,11 @@ u16 *Actor_Derived1_EC::func_ov024_020d69d8(VecFx32 *pPos, s16 *pAngle, VecFx32 
 
     temp_r1     = FX_Atan2Idx(sp10.x, sp10.z);
     sp0.angle_s = temp_r1;
-    func_01ff930c((s16 *) pAngle, temp_r1, param5);
+    func_01ff930c((s16*) pAngle, temp_r1, param5);
 
     temp_r4 = func_01ff9258(sp1C.x - pPos->x, sp1C.z - pPos->z);
 
-    var_r0 = FX_MUL(param4, func_02017f54((s16 *) pAngle, sp0));
+    var_r0 = FX_MUL(param4, func_02017f54((s16*) pAngle, sp0));
     if (var_r0 < param6) {
         var_r0 = param6;
     }
@@ -206,8 +205,7 @@ u16 *Actor_Derived1_EC::func_ov024_020d69d8(VecFx32 *pPos, s16 *pAngle, VecFx32 
     return &this->mUnk_08;
 }
 
-u16 *Actor_Derived1_EC::func_ov024_020d6b7c(VecFx32 *pPos, s16 *pAngle, VecFx32 *pVel, unk32 param4, s16 param5,
-                                            unk32 param6) {
+u16* Actor_Derived1_EC::func_ov024_020d6b7c(VecFx32* pPos, s16* pAngle, VecFx32* pVel, unk32 param4, s16 param5, unk32 param6) {
     VecFx32 sp28;
     VecFx32 sp1C;
     VecFx32 sp10;
@@ -230,11 +228,11 @@ u16 *Actor_Derived1_EC::func_ov024_020d6b7c(VecFx32 *pPos, s16 *pAngle, VecFx32 
 
     temp_r1     = FX_Atan2Idx(sp1C.x, sp1C.z);
     sp0.angle_s = temp_r1;
-    func_01ff930c((s16 *) pAngle, temp_r1, param5);
+    func_01ff930c((s16*) pAngle, temp_r1, param5);
 
     temp_r4 = func_01ff9258(sp28.x - pPos->x, sp28.z - pPos->z);
 
-    var_r0 = FX_MUL(param4, func_02017f54((s16 *) pAngle, sp0));
+    var_r0 = FX_MUL(param4, func_02017f54((s16*) pAngle, sp0));
     if (var_r0 < param6) {
         var_r0 = param6;
     }
@@ -261,7 +259,7 @@ u16 *Actor_Derived1_EC::func_ov024_020d6b7c(VecFx32 *pPos, s16 *pAngle, VecFx32 
     return &this->mUnk_08;
 }
 
-u16 *Actor_Derived1_EC::func_ov024_020d6d80(VecFx32 *pPos, VecFx32 *pVel) {
+u16* Actor_Derived1_EC::func_ov024_020d6d80(VecFx32* pPos, VecFx32* pVel) {
     VecFx32 sp18;
     VecFx32 spC;
     VecFx32 sp0;

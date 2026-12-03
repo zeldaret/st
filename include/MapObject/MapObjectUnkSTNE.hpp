@@ -21,8 +21,8 @@ public:
 
     /* 08 */ virtual void vfunc_08() override;
     /* 14 */ virtual void vfunc_14(unk32 param1) override;
-    /* 1C */ virtual bool vfunc_1C(RefStruct param1, unk32 param2, VecFx32 *param3) override;
-    /* 24 */ virtual void vfunc_24(MapObject *param1, VecFx32 param2) override;
+    /* 1C */ virtual bool vfunc_1C(RefStruct param1, unk32 param2, VecFx32* param3) override;
+    /* 24 */ virtual void vfunc_24(MapObject* param1, VecFx32 param2) override;
     /* 30 */ virtual ~MapObjectUnkSTNE() override;
     /* 44 */ virtual bool SetState(MapObjState state, unk32 param2) override;
     /* 48 */ virtual void vfunc_48() override;
@@ -39,7 +39,7 @@ public:
     MapObjectProfileUnkSTNE();
     ~MapObjectProfileUnkSTNE();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkSTNE *GetProfile();
+    static MapObjectProfileUnkSTNE* GetProfile();
 };

@@ -2,10 +2,10 @@
 #include "CommonFuncs.hpp"
 #include "nns/fnd.h"
 
-extern char *data_0204372c[];
+extern char* data_0204372c[];
 
-void *SysNew(NNSiFndHeapHead *param1, uint length, uint alignment) {
-    void *ptr = NULL;
+void* SysNew(NNSiFndHeapHead* param1, uint length, uint alignment) {
+    void* ptr = NULL;
 
     switch ((u32) param1->stamp) {
         case NNSFndHeapStamp_EXPH:
@@ -27,8 +27,8 @@ void *SysNew(NNSiFndHeapHead *param1, uint length, uint alignment) {
     return ptr;
 }
 
-void SysDelete(void *ptr) {
-    NNSiFndHeapHead *pHead;
+void SysDelete(void* ptr) {
+    NNSiFndHeapHead* pHead;
 
     if (ptr != NULL) {
         pHead = func_02001488();
@@ -49,17 +49,17 @@ void SysDelete(void *ptr) {
     }
 }
 
-void *func_02011f10(s32 length) {
+void* func_02011f10(s32 length) {
     return SysNew(data_0204999c.mUnk_00[HeapIndex_1], length, 4);
 }
 
-void *func_02011f30(s32 length) {
+void* func_02011f30(s32 length) {
     return func_02011f10(length);
 }
 
-void *operator new(size_t length, uint id, uint alignment) {
-    void *ptr;
-    NNSiFndHeapHead *pHead = data_0204999c.mUnk_00[id];
+void* operator new(size_t length, uint id, uint alignment) {
+    void* ptr;
+    NNSiFndHeapHead* pHead = data_0204999c.mUnk_00[id];
 
     ptr = SysNew(pHead, length, alignment);
 
@@ -78,10 +78,10 @@ void *operator new(size_t length, uint id, uint alignment) {
     return ptr;
 }
 
-void operator delete(void *ptr) {
+void operator delete(void* ptr) {
     SysDelete(ptr);
 }
 
-void operator delete[](void *ptr) {
+void operator delete[](void* ptr) {
     SysDelete(ptr);
 }

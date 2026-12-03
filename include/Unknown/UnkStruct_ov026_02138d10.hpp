@@ -20,4 +20,4 @@ public:
     bool func_ov026_020e6a6c();
 };
 
-extern UnkStruct_ov026_02138d10 *data_ov026_02138d10;
+extern UnkStruct_ov026_02138d10* data_ov026_02138d10;

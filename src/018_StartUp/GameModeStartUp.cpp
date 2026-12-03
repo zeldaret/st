@@ -22,7 +22,7 @@ static u8 data_ov018_020c5bc0;
 
 void SysFault::func_ov018_020c4840() {
     this->mUnk_05 = 0;
-    func_02027a28((void *) func_0201245c, 0);
+    func_02027a28((void*) func_0201245c, 0);
     DC_FlushAll();
     this->mUnk_00 = 0;
     this->mUnk_04 = 0;
@@ -41,7 +41,7 @@ void Game::func_ov018_020c48a4() {
     OS_EnableIrqMask(1);
     GX_VBlankIntr(1);
     OS_WakeupThreadDirect(&this->mUnk_1C.mUnk_04);
-    CARD_SetPulledOutCallback((void *) func_020131b0);
+    CARD_SetPulledOutCallback((void*) func_020131b0);
     this->TrySetCreateCallback((GameModeCreateCallback) Game::func_ov018_020c4ba8);
 }
 
@@ -61,8 +61,8 @@ UnkStruct_02049b18::UnkStruct_02049b18() {
 }
 
 void UnkStruct_02011e10::func_ov018_020c4980() {
-    u8 *arenaLo = (u8 *) OS_GetMainArenaLo();
-    u8 *arenaHi = (u8 *) OS_GetMainArenaHi();
+    u8* arenaLo = (u8*) OS_GetMainArenaLo();
+    u8* arenaHi = (u8*) OS_GetMainArenaHi();
 
     for (int i = 0; i < HeapIndex_Max; i++) {
         this->mUnk_00[i] = NULL;
@@ -74,10 +74,10 @@ void UnkStruct_02011e10::func_ov018_020c4980() {
 
     this->mUnk_00[HeapIndex_Main] = NNS_FndCreateFrmHeapEx(arenaLo, arenaHi - arenaLo, 2);
     unk32 length                  = func_0202d624(NULL, 0);
-    void *ptr                     = ::operator new(length, 0, 4);
+    void* ptr                     = ::operator new(length, 0, 4);
     func_0202d624(ptr, length);
     ptr         = ::operator new(0xBE000, 0, 4);
-    void *uVar3 = NNS_SndHeapCreate(ptr, 0xBE000);
+    void* uVar3 = NNS_SndHeapCreate(ptr, 0xBE000);
 
     this->mUnk_24[0] = (unk32) uVar3;
     this->mUnk_5C    = 0;
@@ -92,22 +92,22 @@ void UnkStruct_02011e10::func_ov018_020c4980() {
 }
 
 void UnkStruct_02011e10::func_ov018_020c4a5c() {
-    NNSiFndHeapHead *pHead;
+    NNSiFndHeapHead* pHead;
     uintptr_t allocSize;
-    u8 *pLo;
-    u8 *pHi;
+    u8* pLo;
+    u8* pHi;
 
     func_020013ac(this->mUnk_00[0]);
     pHead = this->mUnk_00[HeapIndex_Main];
 
     allocSize = ((uintptr_t) pHead->region.end - (uintptr_t) pHead);
-    pLo       = (u8 *) OS_GetArenaLo(0);
+    pLo       = (u8*) OS_GetArenaLo(0);
     pLo += allocSize;
 
-    pHi              = (u8 *) OS_GetMainArenaHi();
+    pHi              = (u8*) OS_GetMainArenaHi();
     this->mUnk_00[1] = NNS_FndCreateExpHeapEx(pLo, pHi - pLo, 2);
     this->mUnk_5C    = func_020011f4(this->mUnk_00[1]);
-    OS_SetMainArenaLo((void *) pHi);
+    OS_SetMainArenaLo((void*) pHi);
     this->mUnk_74 = 1;
 }
 
@@ -147,7 +147,7 @@ UnkStruct_0204e64c::UnkStruct_0204e64c() {
     this->mUnk_16 = 0;
 }
 
-GameModeStartUp *Game::func_ov018_020c4ba8() {
+GameModeStartUp* Game::func_ov018_020c4ba8() {
     static GameModeStartUp data_ov018_020c5bd4;
     return &data_ov018_020c5bd4;
 }

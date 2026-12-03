@@ -24,7 +24,7 @@ UnkFileSystem5::UnkFileSystem5() :
     this->mUnk_12    = 0;
 }
 
-UnkFileSystem5::UnkFileSystem5(const char *param1, unk32 param2, unk32 param3, u8 param4) :
+UnkFileSystem5::UnkFileSystem5(const char* param1, unk32 param2, unk32 param3, u8 param4) :
     UnkFileSystem1(param1) {
     this->mHeapIndex = param3;
     this->mUnk_12    = param4;
@@ -34,7 +34,7 @@ UnkFileSystem5::~UnkFileSystem5() {
     this->vfunc_0C();
 }
 
-void *UnkFileSystem5::vfunc_08(unk32 param1) {
+void* UnkFileSystem5::vfunc_08(unk32 param1) {
     if (this->mpFile == NULL) {
         this->mpFile = func_02012ec8(0, this->mHeapIndex, this->mUnk_04, &this->mFileSize, param1, this->mUnk_12);
     }
@@ -61,7 +61,7 @@ size_t UnkFileSystem5::vfunc_10(unk32 param1) {
     return prevFileSize;
 }
 
-UnkFileSystem4::UnkFileSystem4(const char *param1, unk32 param2, unk32 param3, unk32 param4) :
+UnkFileSystem4::UnkFileSystem4(const char* param1, unk32 param2, unk32 param3, unk32 param4) :
     UnkFileSystem1(param1) {
     this->mUnk_18 = param2;
     this->mUnk_10 = param3;
@@ -70,7 +70,7 @@ UnkFileSystem4::UnkFileSystem4(const char *param1, unk32 param2, unk32 param3, u
 
 UnkFileSystem4::~UnkFileSystem4() {}
 
-void *UnkFileSystem4::vfunc_08(unk32 param1) {
+void* UnkFileSystem4::vfunc_08(unk32 param1) {
     if (this->mpFile == NULL) {
         this->mpFile = func_02012ee4(this->mUnk_04, this->mUnk_10, this->mUnk_14, &this->mFileSize, this->mUnk_18);
     }
@@ -80,7 +80,7 @@ void *UnkFileSystem4::vfunc_08(unk32 param1) {
 
 UnkFileSystem3::~UnkFileSystem3() {}
 
-void *UnkFileSystem3::vfunc_08(unk32 param1) {
+void* UnkFileSystem3::vfunc_08(unk32 param1) {
     if (this->mpFile == NULL) {
         this->mpFile = func_02012f6c(this->mUnk_04, &this->mFileSize);
     }
@@ -89,14 +89,14 @@ void *UnkFileSystem3::vfunc_08(unk32 param1) {
 }
 
 // https://decomp.me/scratch/Y2SB8
-UnkFileSystem2::UnkFileSystem2(const char *param1, unk32 param2) :
+UnkFileSystem2::UnkFileSystem2(const char* param1, unk32 param2) :
     UnkFileSystem1(param1) {
     this->mUnk_14 = param2;
 }
 
 UnkFileSystem2::~UnkFileSystem2() {}
 
-void *UnkFileSystem2::vfunc_08(unk32 param1) {
+void* UnkFileSystem2::vfunc_08(unk32 param1) {
     this->mpFile = this->mUnk_10.mpFile =
         func_02012ec8(0, func_02015338(), this->mUnk_04, &this->mFileSize, -32, this->mUnk_14);
     return this->mpFile;

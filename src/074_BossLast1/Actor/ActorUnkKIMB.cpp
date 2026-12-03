@@ -5,7 +5,7 @@
 
 DECL_PROFILE(ActorProfileUnkKIMB);
 
-Actor *ActorProfileUnkKIMB::Create() {
+Actor* ActorProfileUnkKIMB::Create() {
     return new(HeapIndex_2) ActorUnkKIMB();
 }
 

@@ -28,9 +28,9 @@ s32 UnkStruct_027e09b4::func_ov017_020c08a4(void) {
     return data_027e09ac->mUnk_014.mUnk_06 * 3 < 0x1F ? data_027e09ac->mUnk_014.mUnk_06 * 3 : 0x1F;
 }
 
-bool UnkStruct_027e09b4::func_ov017_020c08c4(const VecFx32 *param1, unk32 param2, unk32 param3, s32 param4, s16 param5,
+bool UnkStruct_027e09b4::func_ov017_020c08c4(const VecFx32* param1, unk32 param2, unk32 param3, s32 param4, s16 param5,
                                              u8 param6) {
-    fx32 temp_r0_2 = gpCourseManager->mpMapMgr->vfunc_28((VecFx32 *) param1, 1, 0);
+    fx32 temp_r0_2 = gpCourseManager->mpMapMgr->vfunc_28((VecFx32*) param1, 1, 0);
 
     if (param1->y >= temp_r0_2 && temp_r0_2 >= -0x3000) {
         VecFx32 temp;
@@ -48,7 +48,7 @@ bool UnkStruct_027e09b4::func_ov017_020c08c4(const VecFx32 *param1, unk32 param2
     return false;
 }
 
-void UnkStruct_027e09b4::func_ov017_020c0970(const VecFx32 *param1, unk32 param2, unk32 param3, u16 param4, u16 param5,
+void UnkStruct_027e09b4::func_ov017_020c0970(const VecFx32* param1, unk32 param2, unk32 param3, u16 param4, u16 param5,
                                              u32 param6, fx32 param7) {
     NNS_G3dGeFlushBuffer();
     G3_TexImageParam(GX_TEXFMT_NONE, GX_TEXGEN_NONE, GX_TEXSIZE_S8, GX_TEXSIZE_T8, GX_TEXREPEAT_NONE, GX_TEXFLIP_NONE,
@@ -64,11 +64,11 @@ void UnkStruct_027e09b4::func_ov017_020c0970(const VecFx32 *param1, unk32 param2
     G3_PopMtx(1);
 }
 
-void UnkStruct_027e09b4::func_ov017_020c0a30(const VecFx32 *param1, unk32 param2, unk32 param3, u16 param4, u16 param5) {
+void UnkStruct_027e09b4::func_ov017_020c0a30(const VecFx32* param1, unk32 param2, unk32 param3, u16 param4, u16 param5) {
     this->func_ov017_020c0970(param1, param2, param3, param4, param5, data_027e09ac->mUnk_014.mUnk_06, this->mUnk_304);
 }
 
-void UnkStruct_027e09b4::func_ov017_020c0a6c(const VecFx32 *param1, s32 param2, s32 param3, s32 param4, u16 param5, u16 param6,
+void UnkStruct_027e09b4::func_ov017_020c0a6c(const VecFx32* param1, s32 param2, s32 param3, s32 param4, u16 param5, u16 param6,
                                              s32 param7, u16 param8) {
     NNS_G3dGeFlushBuffer();
     G3_TexImageParam(GX_TEXFMT_NONE, GX_TEXGEN_NONE, GX_TEXSIZE_S8, GX_TEXSIZE_T8, GX_TEXREPEAT_NONE, GX_TEXFLIP_NONE,
@@ -84,10 +84,10 @@ void UnkStruct_027e09b4::func_ov017_020c0a6c(const VecFx32 *param1, s32 param2, 
     G3_PopMtx(1);
 }
 
-void UnkStruct_027e09b4::func_ov017_020c0b24(const VecFx32 *param1, s32 param2, s32 param3) {
+void UnkStruct_027e09b4::func_ov017_020c0b24(const VecFx32* param1, s32 param2, s32 param3) {
     MtxFx33 sp0;
     u16 temp_r7    = data_027e09ac->mUnk_014.mUnk_06;
-    unk16 *temp_r0 = data_027e09b0->func_ov000_02072cb4(1);
+    unk16* temp_r0 = data_027e09b0->func_ov000_02072cb4(1);
     unk32 temp_r8;
     unk32 temp_r9;
     unk32 temp_r10;
@@ -196,14 +196,14 @@ void UnkStruct_027e09b4::func_ov017_020c0dec(void) {
 }
 
 void UnkStruct_027e09b4::func_ov017_020c0edc() {
-    UnkStruct_027e095c *temp_r4 = data_027e095c;
+    UnkStruct_027e095c* temp_r4 = data_027e095c;
 
     NNS_G3dGeFlushBuffer();
     G3_TexImageParam(GX_TEXFMT_NONE, GX_TEXGEN_NONE, GX_TEXSIZE_S8, GX_TEXSIZE_T8, GX_TEXREPEAT_NONE, GX_TEXFLIP_NONE,
                      GX_TEXPLTTCOLOR0_USE, temp_r4->mUnk_000[0].z);
     G3_TexPlttBase(G3_TEXPLTTBASE_ADDR(temp_r4->mUnk_000[0].y), G3_TEXPLTTBASE_FMT(temp_r4->mUnk_000[0].z));
 
-    for (UnkStruct_027e09b4_00 *var_r8 = this->mUnk_000; var_r8 != this->mUnk_300; var_r8++) {
+    for (UnkStruct_027e09b4_00* var_r8 = this->mUnk_000; var_r8 != this->mUnk_300; var_r8++) {
         u16 unk14  = var_r8->unk_14;
         u32 polyId = data_ov000_020b4ec4.func_01ffc768(2);
 

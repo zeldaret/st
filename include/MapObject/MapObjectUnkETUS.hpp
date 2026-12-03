@@ -30,7 +30,7 @@ public:
     MapObjectProfileUnkETUS();
     ~MapObjectProfileUnkETUS();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkETUS *GetProfile();
+    static MapObjectProfileUnkETUS* GetProfile();
 };

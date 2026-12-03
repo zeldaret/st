@@ -9,7 +9,7 @@
 
 class ActorUnkSNOW_C4 : public Actor_C4 {
 public:
-    ActorUnkSNOW_C4(Actor *param1);
+    ActorUnkSNOW_C4(Actor* param1);
 
     /* 00 */ virtual bool vfunc_00(RefStruct ref, unk32 param2) override;
     /* 04 */ virtual bool vfunc_04() override;
@@ -43,7 +43,7 @@ public:
     ActorProfileUnkSNOW();
     ~ActorProfileUnkSNOW();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkSNOW *GetProfile();
+    static ActorProfileUnkSNOW* GetProfile();
 };

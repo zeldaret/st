@@ -20,7 +20,7 @@ public:
     /* 14 */ unk32 mUnk_14;
     /* 18 */
 
-    UnkStruct_ov000_0208a38c(const VecFx32 *param1);
+    UnkStruct_ov000_0208a38c(const VecFx32* param1);
 };
 
 class LinkStateBase_14 {
@@ -43,7 +43,7 @@ class UnkStruct_PlayerGet_64_2 {
 public:
     /* 00 */ unk32 mUnk_00;
 
-    UnkStruct_PlayerGet_64_2(void *param1, unk32 param2);
+    UnkStruct_PlayerGet_64_2(void* param1, unk32 param2);
     ~UnkStruct_PlayerGet_64_2();
 
     void func_ov000_0208a100();
@@ -89,7 +89,7 @@ struct LinkStateParams_Type1 {
     /* 08 */ unk32 unk_08;
     /* 0C */ ItemId itemId;
     /* 10 */ unk32 unk_10;
-    /* 14 */ LinkStateBase_14 *unk_14; //! TODO: here?
+    /* 14 */ LinkStateBase_14* unk_14; //! TODO: here?
 
     RefStruct GetRef1() const {
         return this->ref1;
@@ -115,7 +115,7 @@ struct LinkStateParams_Type3 {
 // potions
 struct LinkStateParams_Type4 {
     /* 00 */ unk32 unk_00;
-    /* 04 */ void *unk_04;
+    /* 04 */ void* unk_04;
 };
 
 // talk to character
@@ -169,7 +169,7 @@ struct UnkStruct_PlayerGet_vfunc_0C_param1 {
 
 class LinkStateBase_44 {
 public:
-    void *mUnk_00;
+    void* mUnk_00;
 };
 
 class LinkStateBase {
@@ -180,37 +180,37 @@ public:
     /* 21 */ u8 mUnk_21;
     /* 22 */ u8 mUnk_22;
     /* 23 */ u8 mUnk_23;
-    /* 24 */ UnkStruct_027e0ce0_40 *mUnk_24;
-    /* 28 */ PlayerLinkActor *mpLink;
-    /* 2C */ LinkStateBase_2C *mUnk_2C;
-    /* 30 */ PlayerLinkActor_A0 *mUnk_30;
-    /* 34 */ VecFx32 *mUnk_34;
-    /* 38 */ VecFx32 *mUnk_38;
-    /* 3C */ VecFx32 *mUnk_3C;
-    /* 40 */ UnkAngleStruct *mUnk_40;
-    /* 44 */ LinkStateBase_44 *mUnk_44;
-    /* 48 */ PlayerActorBase_70 *mUnk_48;
-    /* 4C */ UnkStruct_PlayerGet_50 *mUnk_4C;
-    /* 50 */ UnkStruct_PlayerGet_50 *mUnk_50;
+    /* 24 */ UnkStruct_027e0ce0_40* mUnk_24;
+    /* 28 */ PlayerLinkActor* mpLink;
+    /* 2C */ LinkStateBase_2C* mUnk_2C;
+    /* 30 */ PlayerLinkActor_A0* mUnk_30;
+    /* 34 */ VecFx32* mUnk_34;
+    /* 38 */ VecFx32* mUnk_38;
+    /* 3C */ VecFx32* mUnk_3C;
+    /* 40 */ UnkAngleStruct* mUnk_40;
+    /* 44 */ LinkStateBase_44* mUnk_44;
+    /* 48 */ PlayerActorBase_70* mUnk_48;
+    /* 4C */ UnkStruct_PlayerGet_50* mUnk_4C;
+    /* 50 */ UnkStruct_PlayerGet_50* mUnk_50;
     /* 54 */
 
     // data_ov000_020b2c7c
     /* 00 */ virtual unk32 vfunc_00();
     /* 04 */ virtual ~LinkStateBase();
-    /* 0C */ virtual void vfunc_0C(const UnkStruct_PlayerGet_vfunc_0C_param1 *param1) = 0;
+    /* 0C */ virtual void vfunc_0C(const UnkStruct_PlayerGet_vfunc_0C_param1* param1) = 0;
     /* 10 */ virtual void vfunc_10(LinkState state, unk32 param2)                     = 0;
     /* 14 */ virtual void vfunc_14();
     /* 18 */ virtual void vfunc_18(unk32 param1, LinkState state, unk32 param3);
-    /* 1C */ virtual bool vfunc_1C(VecFx32 *param1);
+    /* 1C */ virtual bool vfunc_1C(VecFx32* param1);
     /* 20 */
 
-    LinkStateBase(PlayerLinkActor_A0_84 *param1);
+    LinkStateBase(PlayerLinkActor_A0_84* param1);
 
     // overlay 0
     LinkState func_ov000_0208fe9c(bool param1);
-    LinkState func_ov000_0208ff38(unk32 param1, UnkAngleStruct *param2, void *param3);
-    LinkState func_ov000_020901f4(void *param1, unk32 param2);
+    LinkState func_ov000_0208ff38(unk32 param1, UnkAngleStruct* param2, void* param3);
+    LinkState func_ov000_020901f4(void* param1, unk32 param2);
     LinkState func_ov000_0209078c(unk32 param1);
-    bool func_ov000_020914b0(unk32 param1, VecFx32 *param2, unk32 param3);
+    bool func_ov000_020914b0(unk32 param1, VecFx32* param2, unk32 param3);
     bool func_ov000_02091e68(unk32 param1);
 };

@@ -47,7 +47,7 @@
 #define DUMMY_RODATA()                                      \
     static const int DF_UNIQUE_IDENT(__data_align_fix) = 0; \
     void DF_UNIQUE_IDENT(__data_align_fix_func)() {         \
-        *(int *) &DF_UNIQUE_IDENT(__data_align_fix) = 0;    \
+        *(int*) &DF_UNIQUE_IDENT(__data_align_fix) = 0;     \
     }
 
 #ifndef typeof
@@ -108,7 +108,7 @@
     }                             \
     (void) 0
 
-#define FILE_BUFFER_OFFSETOF(offset) ((size_t) (((u8 *) 0) + (offset)))
+#define FILE_BUFFER_OFFSETOF(offset) ((size_t) (((u8*) 0) + (offset)))
 
 //! TODO: move in an appropriate place
 typedef union Vec2b {

@@ -43,7 +43,7 @@ public:
     /* 00 */ virtual bool Init() override;
     /* 08 */ virtual void vfunc_08() override;
     /* 14 */ virtual void vfunc_14(unk32 param1) override;
-    /* 18 */ virtual void vfunc_18(s8 *param1) override;
+    /* 18 */ virtual void vfunc_18(s8* param1) override;
     /* 30 */ virtual ~MapObjectDoorSwitch() override;
     /* 40 */ virtual void vfunc_40() override;
     /* 44 */ virtual void vfunc_44() override;
@@ -57,7 +57,7 @@ public:
     /* 74 */ virtual void vfunc_74() override;
 
     // (MapObject_UnkStruct1_Derived1)
-    /* 10 */ virtual G3d_Model *GetModel();
+    /* 10 */ virtual G3d_Model* GetModel();
 };
 
 class MapObjectProfileDoorSwitch : public MapObjectProfile_Derived2 {
@@ -67,7 +67,7 @@ public:
     MapObjectProfileDoorSwitch();
     ~MapObjectProfileDoorSwitch();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileDoorSwitch *GetProfile();
+    static MapObjectProfileDoorSwitch* GetProfile();
 };

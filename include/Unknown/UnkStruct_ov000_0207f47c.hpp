@@ -6,7 +6,7 @@
 
 class UnkStruct_ov000_0207f47c : public UnkStruct_027e09c0_04 {
 public:
-    /* 00 */ unk32 *mUnk_00;
+    /* 00 */ unk32* mUnk_00;
     /* 04 */ PAD(0x4, 0x10);
     /* 10 */
 

@@ -137,8 +137,8 @@ struct MapObjRef {
         u32 data;
     };
 
-    Vec2bCpp &GetUnk02() {
-        return *(Vec2bCpp *) &this->unk_02;
+    Vec2bCpp& GetUnk02() {
+        return *(Vec2bCpp*) &this->unk_02;
     }
 };
 
@@ -167,18 +167,18 @@ struct RefStruct {
 
     void Init() {
         u32 zero   = 0;
-        this->data = *(u32 *) &zero;
+        this->data = *(u32*) &zero;
     }
 
-    const bool operator==(const RefStruct &other) const {
+    const bool operator==(const RefStruct& other) const {
         return other.data == this->data;
     }
 
-    const bool operator!=(const RefStruct &other) const {
+    const bool operator!=(const RefStruct& other) const {
         return !(*this == other);
     }
 
-    RefStruct &operator=(const RefStruct &other) {
+    RefStruct& operator=(const RefStruct& other) {
         this->data = other.data;
         return *this;
     }
@@ -193,7 +193,7 @@ struct RefStruct {
 
     const bool IsEmpty() const {
         u32 zero = 0; //! TODO: why????? I hate this...
-        return this->data == *(u32 *) &zero;
+        return this->data == *(u32*) &zero;
     }
 };
 

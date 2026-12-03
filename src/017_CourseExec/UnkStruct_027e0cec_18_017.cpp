@@ -3,13 +3,13 @@
 #include "Unknown/UnkStruct_027e0cec.hpp"
 
 void UnkStruct_027e0cec_18::func_ov017_020c297c(unk32 param1, unk32 param2) {
-    UnkStruct_027e0cec_18_04 *pIt = GetBeginIterReverse(*this->mUnk_04);
-    UnkStruct_027e0cec_18_04 *pNext;
-    UnkStruct_027e0cec_18_04_20 *temp_r7;
+    UnkStruct_027e0cec_18_04* pIt = GetBeginIterReverse(*this->mUnk_04);
+    UnkStruct_027e0cec_18_04* pNext;
+    UnkStruct_027e0cec_18_04_20* temp_r7;
 
     while (pIt != NULL) {
         temp_r7 = *pIt->mUnk_20;
-        pNext   = (UnkStruct_027e0cec_18_04 *) pIt->GetNext();
+        pNext   = (UnkStruct_027e0cec_18_04*) pIt->GetNext();
 
         if (pIt->mUnk_24_04 == 0 && pIt->mUnk_4C >= temp_r7->mUnk_36) {
             pIt->mUnk_24_04 = 1;
@@ -39,12 +39,12 @@ void UnkStruct_027e0cec_18::func_ov017_020c297c(unk32 param1, unk32 param2) {
     }
 }
 
-bool UnkStruct_027e0cec_18::func_ov017_020c2ad8(void *param1, unk32 param2, unk32 param3) {
+bool UnkStruct_027e0cec_18::func_ov017_020c2ad8(void* param1, unk32 param2, unk32 param3) {
     bool var_r4 = false;
 
     NNS_G3dGeFlushBuffer();
 
-    this->mUnk_04->mUnk_40.SetPrev((LinkListNode *) param1);
+    this->mUnk_04->mUnk_40.SetPrev((LinkListNode*) param1);
 
     for (UnkStruct_027e0cec_18_04::Iterator it = GetBeginIterReverse(*this->mUnk_04); it != NULL; it++) {
         this->mUnk_04->mUnk_40.SetNext(it.GetNode());

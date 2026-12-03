@@ -16,7 +16,7 @@ LinkListImpl::~LinkListImpl() {
     this->GetPrev()->SetNext(this->GetNext());
 }
 
-void LinkListImpl::Detach(LinkListNode *node) {
+void LinkListImpl::Detach(LinkListNode* node) {
     // remove the links from `node`
 
     // A <- B <- C will become A <- C
@@ -29,10 +29,10 @@ void LinkListImpl::Detach(LinkListNode *node) {
     node->SetPrev(node);
 }
 
-void LinkListImpl::Append(LinkListNode *node) {
+void LinkListImpl::Append(LinkListNode* node) {
     LinkListImpl::Detach(node);
 
-    LinkListNode *nextNode = this->GetNext();
+    LinkListNode* nextNode = this->GetNext();
 
     // current: A -> C and A <- C
 
@@ -51,10 +51,10 @@ void LinkListImpl::Append(LinkListNode *node) {
     // updated: A -> B -> C and A <- B <- C
 }
 
-void LinkListImpl::Prepend(LinkListNode *node) {
+void LinkListImpl::Prepend(LinkListNode* node) {
     LinkListImpl::Detach(node);
 
-    LinkListNode *prevNode = this->GetPrev();
+    LinkListNode* prevNode = this->GetPrev();
 
     // current: A -> C and A <- C
 
@@ -73,9 +73,9 @@ void LinkListImpl::Prepend(LinkListNode *node) {
     // updated: A -> B -> C and A <- B <- C
 }
 
-void LinkListImpl::Extend(LinkListNode *node) {
-    LinkListNode *prevNode  = this->GetPrev();
-    LinkListNode *paramPrev = node->GetPrev();
+void LinkListImpl::Extend(LinkListNode* node) {
+    LinkListNode* prevNode  = this->GetPrev();
+    LinkListNode* paramPrev = node->GetPrev();
 
     prevNode->SetNext(node);
     paramPrev->SetNext(this);
@@ -93,7 +93,7 @@ s32 LinkListImpl::GetListLength() {
     return count;
 }
 
-bool LinkListImpl::Contains(LinkListNode *node) {
+bool LinkListImpl::Contains(LinkListNode* node) {
     // iterates through the list to try to find the node
     for (LinkListIterImpl it = this->GetBeginIterImpl(); it != this->GetEndIterImpl(); it++) {
         if (it == node) {

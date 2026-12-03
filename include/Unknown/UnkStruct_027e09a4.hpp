@@ -48,7 +48,7 @@ struct EntranceInfo {
         this->unk_10     = 0;
     }
 
-    EntranceInfo(CutsceneParamsEntry *pEntry, bool isCS) {
+    EntranceInfo(CutsceneParamsEntry* pEntry, bool isCS) {
         u8 sceneIndex    = pEntry->mSceneIndex;
         u8 cutsceneIndex = pEntry->mCutsceneIndex;
         u8 spawnIndex    = pEntry->mSpawnIndex;
@@ -66,7 +66,7 @@ struct EntranceInfo {
         this->unk_10     = 0;
     }
 
-    EntranceInfo(const ZMBEntryWARP *pEntry) {
+    EntranceInfo(const ZMBEntryWARP* pEntry) {
         SceneIndex sceneIndex = data_027e09a0->GetSceneIndexFromName(pEntry->destName);
         u8 unk_04             = pEntry->unk_01;
         s32 cutsceneIndex     = CutsceneIndex_None;
@@ -92,12 +92,12 @@ struct EntranceInfo {
         this->unk_10     = unk_10;
     }
 
-    EntranceInfo(const EntranceInfo *pSource) {
-        MI_CpuCopy32((void *) pSource, this, sizeof(EntranceInfo));
+    EntranceInfo(const EntranceInfo* pSource) {
+        MI_CpuCopy32((void*) pSource, this, sizeof(EntranceInfo));
     }
 
-    EntranceInfo(const EntranceInfo &refSource) {
-        MI_CpuCopy32((void *) &refSource, this, sizeof(EntranceInfo));
+    EntranceInfo(const EntranceInfo& refSource) {
+        MI_CpuCopy32((void*) &refSource, this, sizeof(EntranceInfo));
     }
 
     EntranceInfo(s32 sceneIndex, unk32 param2, unk16 param3, u8 roomIndex, u8 spawnIndex, bool isCS, u8 param7) {
@@ -267,14 +267,14 @@ public:
     /* 33 */ unk8 mUnk_33;
     /* 34 */
 
-    UnkStruct_027e09a4_54_Base(unk32 *param1);
+    UnkStruct_027e09a4_54_Base(unk32* param1);
 
-    /* 00 */ virtual bool vfunc_00(void *param1);
+    /* 00 */ virtual bool vfunc_00(void* param1);
     /* 04 */ virtual ~UnkStruct_027e09a4_54_Base();
     /* 0C */ virtual void vfunc_0C();
     /* 10 */
 
-    void func_ov001_020b6fa0(CourseListEntry *pCourseEntry);
+    void func_ov001_020b6fa0(CourseListEntry* pCourseEntry);
     void func_ov001_020b7048();
 };
 
@@ -283,37 +283,37 @@ public:
     /* 00 (base) */
     /* 34 */
 
-    UnkStruct_027e09a4_54_Derived1(unk32 *param1);
+    UnkStruct_027e09a4_54_Derived1(unk32* param1);
 
     // data_ov101_02183914
     /* 0C */ virtual void vfunc_0C() override;
-    /* 10 */ virtual void vfunc_10(UnkStruct_StackTitleScreen *param1);
+    /* 10 */ virtual void vfunc_10(UnkStruct_StackTitleScreen* param1);
     /* 14 */
 };
 
 class UnkStruct_027e09a4_54_Type1 : public UnkStruct_027e09a4_54_Derived1 {
 public:
-    UnkStruct_027e09a4_54_Type1(UnkStruct_027e09a4 *param1);
+    UnkStruct_027e09a4_54_Type1(UnkStruct_027e09a4* param1);
 };
 
 class UnkStruct_027e09a4_54_Type2 : public UnkStruct_027e09a4_54_Base {
 public:
-    UnkStruct_027e09a4_54_Type2(UnkStruct_027e09a4 *param1);
+    UnkStruct_027e09a4_54_Type2(UnkStruct_027e09a4* param1);
 };
 
 class UnkStruct_027e09a4_54_Type3 : public UnkStruct_027e09a4_54_Base {
 public:
-    UnkStruct_027e09a4_54_Type3(UnkStruct_027e09a4 *param1);
+    UnkStruct_027e09a4_54_Type3(UnkStruct_027e09a4* param1);
 };
 
 class UnkStruct_027e09a4_54_Type4 : public UnkStruct_027e09a4_54_Derived1 {
 public:
-    UnkStruct_027e09a4_54_Type4(UnkStruct_027e09a4 *param1);
+    UnkStruct_027e09a4_54_Type4(UnkStruct_027e09a4* param1);
 };
 
 class UnkStruct_027e09a4_54_Type5 : public UnkStruct_027e09a4_54_Derived1 {
 public:
-    UnkStruct_027e09a4_54_Type5(UnkStruct_027e09a4 *param1);
+    UnkStruct_027e09a4_54_Type5(UnkStruct_027e09a4* param1);
 };
 
 // loaded scene's game mode
@@ -331,8 +331,8 @@ public:
     /* 28 */ unk32 mUnk_28;
     /* 2C */ UnkStruct_027e09a4_2C mUnk_2C;
     /* 40 */ UnkStruct_027e09a4_2C mUnk_40;
-    /* 54 */ UnkStruct_027e09a4_54_Base *mUnk_54;
-    /* 58 */ UnkStruct_WarpUnk1 *mpWarpUnk1;
+    /* 54 */ UnkStruct_027e09a4_54_Base* mUnk_54;
+    /* 58 */ UnkStruct_WarpUnk1* mpWarpUnk1;
     /* 5C */ u16 mUnk_5C;
     /* 5E */ unk16 mUnk_5E;
     /* 60 */ SceneMode mSceneMode;
@@ -407,45 +407,45 @@ public:
     // itcm
     bool IsLand();
     bool IsTrain();
-    CourseListEntry *GetCurrentCourseEntry() const;
+    CourseListEntry* GetCurrentCourseEntry() const;
 
     // overlay 0
     unk8 func_ov000_02070bd0(unk32 csIndex, unk32 param2);
-    EntranceInfo *func_ov000_02070560();
-    void func_ov000_020707a8(void *param1);
-    void func_ov000_02070834(void *param1);
+    EntranceInfo* func_ov000_02070560();
+    void func_ov000_020707a8(void* param1);
+    void func_ov000_02070834(void* param1);
     void func_ov000_0207087c(unk32 param1);
     void func_ov000_020708d8(unk32 param1);
     void func_ov000_02070938(unk32 param1);
     void func_ov000_02070a4c(unk32 param1);
     EntryTransitionType GetEntryTransitionType(); // func_ov000_02070554
-    UnkStruct_WarpUnk1_A0 *func_ov000_02070538();
-    bool func_ov000_02070a9c(EntranceInfo *param1);
-    bool func_ov000_02072154(EntranceInfo *param1, unk32 param2);
+    UnkStruct_WarpUnk1_A0* func_ov000_02070538();
+    bool func_ov000_02070a9c(EntranceInfo* param1);
+    bool func_ov000_02072154(EntranceInfo* param1, unk32 param2);
     bool func_ov000_0207056c();
     bool func_ov000_0207059c();
-    void func_ov000_020705e8(GameSaveSlot *param1, unk32 param2);
-    unk32 func_ov000_02070c84(VecFx32 *, unk16);
-    void func_ov000_02070cc0(VecFx32 *, unk16);
+    void func_ov000_020705e8(GameSaveSlot* param1, unk32 param2);
+    unk32 func_ov000_02070c84(VecFx32*, unk16);
+    void func_ov000_02070cc0(VecFx32*, unk16);
 
     // overlay 1
     void func_ov001_020b662c();
     void func_ov001_020b66dc();
-    void func_ov001_020b6758(const EntranceInfo *param1, bool param2);
+    void func_ov001_020b6758(const EntranceInfo* param1, bool param2);
     void func_ov001_020b68a4(bool param1, bool param2, bool param3);
-    void func_ov001_020b6924(const EntranceInfo *param1, bool param2);
-    void func_ov001_020b69b4(const EntranceInfo *param1, bool param2);
+    void func_ov001_020b6924(const EntranceInfo* param1, bool param2);
+    void func_ov001_020b69b4(const EntranceInfo* param1, bool param2);
 
-    static UnkStruct_027e09a4 *Create(unk32 param1);
+    static UnkStruct_027e09a4* Create(unk32 param1);
 
     // overlay 17
     void func_ov017_020bb660(unk32 param1);
-    void func_ov017_020bb7f8(void *param1);
-    void func_ov017_020bb934(void *param1);
-    void func_ov017_020bb994(s8 *param1);
+    void func_ov017_020bb7f8(void* param1);
+    void func_ov017_020bb934(void* param1);
+    void func_ov017_020bb994(s8* param1);
 
     static void func_ov025_020c4a60();
     static void Destroy();
 };
 
-extern UnkStruct_027e09a4 *data_027e09a4;
+extern UnkStruct_027e09a4* data_027e09a4;

@@ -18,7 +18,7 @@ void UnkActorSystem1::vfunc_10(unk32 param1) {}
 
 void UnkActorSystem1::vfunc_14(unk32 param1) {}
 
-void UnkActorSystem1::vfunc_18(unk8 *param1) {}
+void UnkActorSystem1::vfunc_18(unk8* param1) {}
 
 void UnkActorSystem1::vfunc_1C(unk32 param1) {}
 

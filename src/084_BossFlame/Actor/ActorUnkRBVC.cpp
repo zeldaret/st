@@ -5,7 +5,7 @@
 
 DECL_PROFILE(ActorProfileUnkRBVC);
 
-Actor *ActorProfileUnkRBVC::Create() {
+Actor* ActorProfileUnkRBVC::Create() {
     return new(HeapIndex_2) ActorUnkRBVC();
 }
 

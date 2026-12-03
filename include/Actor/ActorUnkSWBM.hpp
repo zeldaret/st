@@ -21,32 +21,32 @@ public:
     /* 04 */
 
     // data_ov031_02113148
-    /* 08 */ virtual bool vfunc_08(const UnkStruct_ov031_020f3310 *param1, unk32 param2) override;
-    /* 0C */ virtual bool vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4 *param2, const VecFx32 *param3,
-                                   const VecFx32 *param4) override;
+    /* 08 */ virtual bool vfunc_08(const UnkStruct_ov031_020f3310* param1, unk32 param2) override;
+    /* 0C */ virtual bool vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4* param2, const VecFx32* param3,
+                                   const VecFx32* param4) override;
 };
 
 class ActorUnkSWBM_98 : public UnkStruct_ov031_Items_01 {
 public:
     /* 00 (base) */
-    /* 2C */ ActorUnkSWBM *mUnk_2C;
+    /* 2C */ ActorUnkSWBM* mUnk_2C;
     /* 30 */
 
-    ActorUnkSWBM_98(ActorUnkSWBM *param1) :
+    ActorUnkSWBM_98(ActorUnkSWBM* param1) :
         mUnk_2C(param1) {}
 
     // data_ov031_0211312c
-    /* 0C */ virtual bool vfunc_0C(Actor *param1, VecFx32 *vector) override;
-    /* 10 */ virtual void vfunc_10(const Actor *actor) override;
+    /* 0C */ virtual bool vfunc_0C(Actor* param1, VecFx32* vector) override;
+    /* 10 */ virtual void vfunc_10(const Actor* actor) override;
 };
 
 class ActorUnkSWBM_C8 : public UnkStruct_PlayerGet_74_base {
 public:
     /* 00 (base) */
-    /* 14 */ ActorUnkSWBM *mUnk_14;
+    /* 14 */ ActorUnkSWBM* mUnk_14;
     /* 18 */
 
-    ActorUnkSWBM_C8(ActorUnkSWBM *param1) :
+    ActorUnkSWBM_C8(ActorUnkSWBM* param1) :
         mUnk_14(param1) {}
 
     // data_ov031_02113110
@@ -75,7 +75,7 @@ public:
     void func_ov031_020e6d48();
     void func_ov031_020e6d80(unk32 param1);
     void func_ov031_020e6e84(ActorState state);
-    static void func_ov031_020e718c(const VecFx32 *param0, MtxFx33 *param1, s32 param2, s16 param3, s16 param4, s16 param5);
+    static void func_ov031_020e718c(const VecFx32* param0, MtxFx33* param1, s32 param2, s16 param3, s16 param4, s16 param5);
 };
 
 class ActorProfileUnkSWBM : public ActorProfile {
@@ -84,7 +84,7 @@ public:
 
     ActorProfileUnkSWBM();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkSWBM *GetProfile();
+    static ActorProfileUnkSWBM* GetProfile();
 };

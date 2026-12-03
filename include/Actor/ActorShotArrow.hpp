@@ -33,25 +33,25 @@ public:
     /* 27 */ unk8 mUnk_27;
     /* 28 */
 
-    ActorShotArrow_140(Actor *param1);
+    ActorShotArrow_140(Actor* param1);
 };
 
 class ActorShotArrow_178 : public UnkStruct_ov031_Items_00 {
 public:
     /* 00 (vtable) */
     /* 04 */ PAD(0x04, 0x08);
-    /* 08 */ ActorShotArrow *mUnk_08;
+    /* 08 */ ActorShotArrow* mUnk_08;
     /* 0C */ VecFx32 mUnk_0C;
     /* 18 */ u16 mUnk_18;
     /* 1A */
 
-    ActorShotArrow_178(ActorShotArrow *param1);
+    ActorShotArrow_178(ActorShotArrow* param1);
 
     // data_ov031_02114288
     /* 00 */ virtual ~ActorShotArrow_178() override;
-    /* 08 */ virtual bool vfunc_08(const UnkStruct_ov031_020f3310 *param1, unk32 param2) override;
-    /* 0C */ virtual bool vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4 *param2, const VecFx32 *param3,
-                                   const VecFx32 *param4) override;
+    /* 08 */ virtual bool vfunc_08(const UnkStruct_ov031_020f3310* param1, unk32 param2) override;
+    /* 0C */ virtual bool vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4* param2, const VecFx32* param3,
+                                   const VecFx32* param4) override;
 
     void func_ov031_020f3304();
 };
@@ -59,27 +59,27 @@ public:
 class ActorShotArrow_194 : public UnkStruct_ov031_Items_01 {
 public:
     /* 00 (base) */
-    /* 2C */ ActorShotArrow *mUnk_2C;
+    /* 2C */ ActorShotArrow* mUnk_2C;
     /* 30 */ unk32 mUnk_30;
     /* 34 */
 
     const bool IsParam1_3Or4() const {
-        Actor *pActor = (Actor *) this->mUnk_2C;
+        Actor* pActor = (Actor*) this->mUnk_2C;
         return pActor->mUnk_5C.mParams[1] == 0x03 || pActor->mUnk_5C.mParams[1] == 0x04;
     }
 
-    ActorShotArrow_194(ActorShotArrow *param1);
+    ActorShotArrow_194(ActorShotArrow* param1);
 
     // data_ov031_0211426c
-    /* 0C */ virtual bool vfunc_0C(Actor *param1, VecFx32 *vector) override; // func_ov031_020f3c38
-    /* 10 */ virtual void vfunc_10(const Actor *actor) override;             // func_ov031_020f38b0
+    /* 0C */ virtual bool vfunc_0C(Actor* param1, VecFx32* vector) override; // func_ov031_020f3c38
+    /* 10 */ virtual void vfunc_10(const Actor* actor) override;             // func_ov031_020f38b0
 
-    void func_ov031_020f374c(Actor *param1);
+    void func_ov031_020f374c(Actor* param1);
 };
 
 class ActorShotArrow_1C8 {
 public:
-    /* 00 */ Actor *mUnk_00;
+    /* 00 */ Actor* mUnk_00;
     /* 04 */ VecFx32 mUnk_04;
     /* 10 */ s16 mUnk_10;
     /* 12 */ s16 mUnk_12;
@@ -114,7 +114,7 @@ public:
     /* 194 */ ActorShotArrow_194 mUnk_194;
     /* 1C8 */ ActorShotArrow_1C8 mUnk_1C8;
     /* 1DC */ UnkStruct_ov031_Items_02 mUnk_1DC;
-    /* 224 */ MtxFx43 *mUnk_224;
+    /* 224 */ MtxFx43* mUnk_224;
     /* 228 */ MtxFx43 mUnk_228;
     /* 258 */ u16 mUnk_258;
     /* 25A */ bool mUnk_25A;
@@ -138,20 +138,20 @@ public:
     unk32 func_ov031_020f2270();
     void func_ov031_020f2280();
     void func_ov031_020f229c();
-    void func_ov031_020f22d4(MtxFx33 *param1, VecFx32 *param2);
-    void func_ov031_020f2654(MtxFx33 *param1);
+    void func_ov031_020f22d4(MtxFx33* param1, VecFx32* param2);
+    void func_ov031_020f2654(MtxFx33* param1);
     void func_ov031_020f2794(unk16 param1);
     void func_ov031_020f28ac();
     void func_ov031_020f2b8c();
     void func_ov031_020f2bbc();
     void func_ov031_020f2bec();
     void func_ov031_020f2c08(unk16 param1);
-    void func_ov031_020f2cac(const VecFx32 *param1, bool param2);
+    void func_ov031_020f2cac(const VecFx32* param1, bool param2);
     void func_ov031_020f2ef0();
-    void func_ov031_020f2f5c(VecFx32 *param1);
+    void func_ov031_020f2f5c(VecFx32* param1);
     bool func_ov031_020f2f9c();
     void func_ov031_020f3000();
-    void func_ov031_020f311c(MtxFx43 *param1);
+    void func_ov031_020f311c(MtxFx43* param1);
     bool func_ov031_020f3210(u16 param1);
     bool func_ov031_020f3258(u16 param1);
     void func_ov031_020f3d04(unk16 param1);
@@ -186,7 +186,7 @@ public:
 
     ActorProfileShotArrow();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileShotArrow *GetProfile();
+    static ActorProfileShotArrow* GetProfile();
 };

@@ -26,7 +26,7 @@ public:
     MapObjectProfileUnkCLMN();
     ~MapObjectProfileUnkCLMN();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkCLMN *GetProfile();
+    static MapObjectProfileUnkCLMN* GetProfile();
 };

@@ -21,11 +21,11 @@ extern const unk16 data_ov000_020ab3b8;
 extern const unk16 data_ov000_020ab3bc;
 extern const unk16 data_ov000_020ab3c0;
 
-bool PlayerLinkActor_9C::func_ov017_020bc640(u32 param1, bool param2, bool param3, u8 param4, u8 param5, VecFx32 *pAccel,
-                                             VecFx32 *pPos, VecFx32 *pVel) {
+bool PlayerLinkActor_9C::func_ov017_020bc640(u32 param1, bool param2, bool param3, u8 param4, u8 param5, VecFx32* pAccel,
+                                             VecFx32* pPos, VecFx32* pVel) {
     VecFx32 sp1C;
     s32 temp_r11;
-    UnkStruct_027e0ce0_24 *temp_r6;
+    UnkStruct_027e0ce0_24* temp_r6;
     s32 var_ge;
     s32 var_r0;
     s32 var_r0_2;
@@ -117,10 +117,10 @@ bool PlayerLinkActor_9C::func_ov017_020bc640(u32 param1, bool param2, bool param
             data_027e0ce0->func_ov000_0208bc1c(PlayerType_Link, this->mUnk_13A, this->mUnk_138, 0, &this->mUnk_13C, 0);
         } else {
             RefStruct sp14 = this->mUnk_008;
-            RefStruct *ptr = &sp14;
+            RefStruct* ptr = &sp14;
 
             if (sp14.acRef.type_index == 0x100) {
-                *(u32 *) &var_r1 = -1;
+                *(u32*) &var_r1 = -1;
             } else {
                 var_r1 = ptr->acRef.unk_id;
             }
@@ -129,7 +129,7 @@ bool PlayerLinkActor_9C::func_ov017_020bc640(u32 param1, bool param2, bool param
                 temp_r6->func_ov021_020eb870(var_r1, this->mUnk_138, 0, &this->mUnk_13C) != 0) {
 
                 RefStruct sp10 = this->mUnk_008;
-                RefStruct *ptr = &sp10;
+                RefStruct* ptr = &sp10;
 
                 if (sp10.acRef.type_index == 0x100) {
                     var_r1_2 = -1;
@@ -172,7 +172,7 @@ bool UnkStruct_027e0ce0_40::func_ov017_020bc95c(bool param1) {
         }
     }
 
-    UnkStruct_027e09bc_0C *temp_r0_2 = data_027e09bc->func_ov000_02077468(this->mUnk_000, 0);
+    UnkStruct_027e09bc_0C* temp_r0_2 = data_027e09bc->func_ov000_02077468(this->mUnk_000, 0);
     temp_r0_2->mUnk_268              = sp8;
 
     return var_r4;
@@ -183,7 +183,7 @@ const bool UnkStruct_027e0ce0_40_Base::UnknownInline1(bool param1, unk32 param2)
         if (data_027e0d34->func_ov031_020d9a4c(1) != 0) {
             bool ret = true;
 
-            UnkStruct_0204a088 *ptr = data_0204a088;
+            UnkStruct_0204a088* ptr = data_0204a088;
             if (ptr->mUnk_04 == OverlayIndex_None && ptr->mUnk_08 == OverlayIndex_None) {
                 ret = false;
             }
@@ -249,8 +249,8 @@ void UnkStruct_027e0ce0_40::func_ov017_020bca40(bool param1, unk32 param2) {
         }
     } else if (this->UnknownInline1(param1, param2)) {
         SET_FLAG2(this->mUnk_104, UnkFlags3_8);
-    } else if (GET_FLAG2(this->mUnk_104, UnkFlags3_8) &&
-               data_0204a088->IsUnknownCheck3(OverlayIndex_None, OverlayIndex_None) && !data_0204a088->IsUnknownCheck1(6, 1)) {
+    } else if (GET_FLAG2(this->mUnk_104, UnkFlags3_8) && data_0204a088->IsUnknownCheck3(OverlayIndex_None, OverlayIndex_None) &&
+               !data_0204a088->IsUnknownCheck1(6, 1)) {
         UNSET_FLAG2(this->mUnk_104, UnkFlags3_8);
     } else if (!param1) {
         UNSET_FLAG2(this->mUnk_104, UnkFlags3_8);
@@ -332,7 +332,7 @@ bool UnkStruct_027e0ce0_40::func_ov017_020bcde8(bool param1) {
     }
 
     RefStruct sp0;
-    RefStruct *ptr = (RefStruct *) &sp0;
+    RefStruct* ptr = (RefStruct*) &sp0;
     func_ov000_0208a7a4(ptr, &this->mUnk_094);
     this->mUnk_07C.func_ov017_020be2ec(&this->mUnk_014, var_r10, *ptr);
 
@@ -405,7 +405,7 @@ bool UnkStruct_027e0ce0_40::func_ov017_020bcde8(bool param1) {
                 }
             } else {
                 //! TODO: fake match
-                UNSET_FLAG2(*(volatile UnkFlags3 *) &this->mUnk_104, UnkFlags3_3);
+                UNSET_FLAG2(*(volatile UnkFlags3*) &this->mUnk_104, UnkFlags3_3);
                 this->mUnk_094.mUnk_64 = 0x00;
             }
         }

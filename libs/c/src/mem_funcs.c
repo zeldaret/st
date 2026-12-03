@@ -1,13 +1,13 @@
 #include <mem_funcs.h>
 
-#define cps ((unsigned char *) src)
-#define cpd ((unsigned char *) dst)
-#define lps ((unsigned int *) src)
-#define lpd ((unsigned int *) dst)
+#define cps ((unsigned char*) src)
+#define cpd ((unsigned char*) dst)
+#define lps ((unsigned int*) src)
+#define lpd ((unsigned int*) dst)
 
 #define deref_auto_inc(p) *(p)++
 
-void __fill_mem(void *dst, int val, unsigned int n) {
+void __fill_mem(void* dst, int val, unsigned int n) {
     unsigned int v = (unsigned char) val;
     unsigned int i;
 

@@ -52,7 +52,7 @@ bool Actor::func_ov017_020bef4c(unk32 param1) {
     return this->func_ov017_020beeec(param1);
 }
 
-void Actor::func_ov017_020bef88(Actor_vfunc_30 *param1, UnkStruct_ov019_020d24c8_28_258_00 *param2, unk32 param3) {
+void Actor::func_ov017_020bef88(Actor_vfunc_30* param1, UnkStruct_ov019_020d24c8_28_258_00* param2, unk32 param3) {
     Vec2s sp4;
     bool var_r2 = param2->mUnk_04 & 1;
 
@@ -65,13 +65,13 @@ void Actor::func_ov017_020bef88(Actor_vfunc_30 *param1, UnkStruct_ov019_020d24c8
     }
 }
 
-void Actor::func_ov017_020bf024(Actor_vfunc_30 *param1) {
+void Actor::func_ov017_020bf024(Actor_vfunc_30* param1) {
     if (this->IsFlag7()) {
         this->func_ov017_020bef88(param1, &gpActorManager->mUnk_14, 1);
     }
 }
 
-void Actor::func_ov017_020bf050(Actor_9C *param1, unk32 param2) {
+void Actor::func_ov017_020bf050(Actor_9C* param1, unk32 param2) {
     Sphere sp0;
     s16 temp_r2;
     s32 var_r1;
@@ -109,7 +109,7 @@ void Actor::func_ov017_020bf050(Actor_9C *param1, unk32 param2) {
     }
 }
 
-void Actor::func_ov017_020bf178(Actor_9C *param1, unk32 param2) {
+void Actor::func_ov017_020bf178(Actor_9C* param1, unk32 param2) {
     Sphere sp0;
     s32 temp_r2;
     s32 var_r1;
@@ -139,7 +139,7 @@ void Actor::func_ov017_020bf178(Actor_9C *param1, unk32 param2) {
     }
 }
 
-void Actor::func_ov017_020bf284(VecFx32 *param1, VecFx32 param2) {
+void Actor::func_ov017_020bf284(VecFx32* param1, VecFx32 param2) {
     VecFx32 sp0;
 
     sp0 = param2;
@@ -149,7 +149,7 @@ void Actor::func_ov017_020bf284(VecFx32 *param1, VecFx32 param2) {
     func_ov000_02098244(&sp0);
 }
 
-void Actor::func_ov017_020bf2d8(Actor_9C *param1, unk32 param2) {
+void Actor::func_ov017_020bf2d8(Actor_9C* param1, unk32 param2) {
     u16 var_r0_2;
     u16 var_r0_3;
     u16 temp_r0;
@@ -293,7 +293,7 @@ void Actor::func_ov017_020bf574(unk32 param1, unk32 param2) {
     func_ov000_020a1330(param1, this->mRef, this->mPos, this->mAngle, 8, param2);
 }
 
-void Actor::func_ov017_020bf5c4(VecFx32 *param1, unk32 param2, unk32 param3, unk32 param4, s16 param5) {
+void Actor::func_ov017_020bf5c4(VecFx32* param1, unk32 param2, unk32 param3, unk32 param4, s16 param5) {
     if (this->mUnk_46 & 0x01) {
         data_027e09b4->func_01fff60c(param1, param2, param3, param4, param5, 0);
     } else {
@@ -301,7 +301,7 @@ void Actor::func_ov017_020bf5c4(VecFx32 *param1, unk32 param2, unk32 param3, unk
     }
 }
 
-void Actor::func_ov017_020bf634(const VecFx32 *param1, u16 param2, unk32 param3) {
+void Actor::func_ov017_020bf634(const VecFx32* param1, u16 param2, unk32 param3) {
     UNSET_FLAG(this->mFlags, ActorFlag_5);
 
     this->mTimer.Set(0, param2);
@@ -332,7 +332,7 @@ void Actor::func_ov017_020bf688() {
     }
 }
 
-void Actor::func_ov017_020bf710(UnkStruct_ActorLobarrier_224 *param1, const VecFx32 *param2, u16 param3) {
+void Actor::func_ov017_020bf710(UnkStruct_ActorLobarrier_224* param1, const VecFx32* param2, u16 param3) {
     UNSET_FLAG(this->mFlags, ActorFlag_5);
 
     this->mUnk_54 = param1;
@@ -356,7 +356,7 @@ void Actor::func_ov017_020bf7a8() {
     SET_FLAG(this->mFlags, ActorFlag_15);
     this->func_ov000_02098838();
 
-    UnkStruct_ActorLobarrier_224 *temp_r4 = this->mUnk_54;
+    UnkStruct_ActorLobarrier_224* temp_r4 = this->mUnk_54;
     temp_r4->mUnk_08.Update();
 
     func_01ff93c0(&this->mVel, 0xC7B);
@@ -376,7 +376,7 @@ void Actor::func_ov017_020bf7a8() {
     }
 }
 
-void Actor::func_ov017_020bf894(UnkStruct_ActorLobarrier_224 *param1) {
+void Actor::func_ov017_020bf894(UnkStruct_ActorLobarrier_224* param1) {
     if (this->mUnk_48 <= 0) {
         param1->Destroy();
         return;
@@ -410,7 +410,7 @@ void Actor::func_ov017_020bf99c() {
     this->mTimer.Set(0, 1);
 }
 
-void Actor::func_ov017_020bf9c8(Actor *param1) {
+void Actor::func_ov017_020bf9c8(Actor* param1) {
     if (param1 != 0) {
         VEC_Subtract(&param1->mPos, &this->mPos, &this->mVel);
         func_01ff97c8(&this->mVel, 0x1000);
@@ -433,7 +433,7 @@ void Actor::func_ov017_020bf9c8(Actor *param1) {
     func_01ff97c8(&this->mVel, 0x1000);
 }
 
-void Actor::func_ov017_020bfa50(VecFx32 *param1, unk32 param2) {
+void Actor::func_ov017_020bfa50(VecFx32* param1, unk32 param2) {
     UNSET_FLAG(this->mFlags, ActorFlag_5);
 
     this->mTimer.Set(0, param2);
@@ -458,7 +458,7 @@ void Actor::func_ov017_020bfad4() {
     }
 }
 
-void Actor::func_ov017_020bfb18(Actor_9C *param1) {
+void Actor::func_ov017_020bfb18(Actor_9C* param1) {
     switch (param1->mUnk_1C) {
         case 8:
             if (param1->mUnk_0C.acRef.HasTypeIndexValue(0x102)) {
@@ -470,10 +470,10 @@ void Actor::func_ov017_020bfb18(Actor_9C *param1) {
             data_027e0d38->func_ov031_020d9c44(data_ov000_020aed00);
             break;
         case 12: {
-            Actor *pActor = gpActorManager->func_01fff3b4(param1->mUnk_0C);
+            Actor* pActor = gpActorManager->func_01fff3b4(param1->mUnk_0C);
 
             if (pActor != NULL) {
-                ((ActorItemBoomerang *) pActor)->func_ov031_020e49b0(0x8D70);
+                ((ActorItemBoomerang*) pActor)->func_ov031_020e49b0(0x8D70);
             }
 
             break;
@@ -509,10 +509,10 @@ void Actor::func_ov017_020bfb18(Actor_9C *param1) {
             break;
         }
         case 7: {
-            Actor *pActor = gpActorManager->func_01fff3b4(param1->mUnk_0C);
+            Actor* pActor = gpActorManager->func_01fff3b4(param1->mUnk_0C);
 
             if (pActor != NULL) {
-                ((ActorUnkSWBM *) pActor)->func_ov031_020e6d48();
+                ((ActorUnkSWBM*) pActor)->func_ov031_020e6d48();
             }
 
             break;
@@ -522,7 +522,7 @@ void Actor::func_ov017_020bfb18(Actor_9C *param1) {
     }
 }
 
-bool Actor::vfunc_14(Cylinder *param1) {
+bool Actor::vfunc_14(Cylinder* param1) {
     Sphere sp0;
 
     if (this->mUnk_34 == 0) {
@@ -534,7 +534,7 @@ bool Actor::vfunc_14(Cylinder *param1) {
     return true;
 }
 
-bool Actor::func_ov017_020bfd9c(Vec2s *param1, unk32 param2, UnkStruct_027e09bc_0C *param3, AABB *param4) {
+bool Actor::func_ov017_020bfd9c(Vec2s* param1, unk32 param2, UnkStruct_027e09bc_0C* param3, AABB* param4) {
     Cylinder sp4;
 
     sp4.radius   = 0;
@@ -547,7 +547,7 @@ bool Actor::func_ov017_020bfd9c(Vec2s *param1, unk32 param2, UnkStruct_027e09bc_
             bool var_r9 = false;
 
             //! TODO: fake match?
-            bool var_r3 = param4->max.x >= *(fx32 *) &param4->min.x && param4->max.y >= param4->min.y;
+            bool var_r3 = param4->max.x >= *(fx32*) &param4->min.x && param4->max.y >= param4->min.y;
 
             if (var_r3 != 0 && param4->max.z >= param4->min.z) {
                 var_r9 = true;
@@ -573,7 +573,7 @@ bool Actor::func_ov017_020bfd9c(Vec2s *param1, unk32 param2, UnkStruct_027e09bc_
 }
 
 bool Actor::vfunc_48(PlayerType playerType) {
-    VecFx32 *temp_r0;
+    VecFx32* temp_r0;
     VecFx32 sp0;
 
     temp_r0 = this->func_ov000_0209853c(playerType);

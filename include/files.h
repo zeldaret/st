@@ -22,7 +22,7 @@ enum FileType_ {
 };
 
 typedef struct FileInfos {
-    /* 00 */ void *pFile;
+    /* 00 */ void* pFile;
     /* 04 */ size_t size;
 } FileInfos;
 
@@ -175,11 +175,11 @@ typedef struct ZTBSectionLDMK {
 
 struct UnkDataStruct4;
 
-extern BOOL ZTB_ParseFile(FileInfos *pFileInfos, UnkDataStruct4 *pDst);
-extern BOOL ZTB_ParseGRDB(FileInfos *pFileInfos, UnkDataStruct4 *pDst, ZTBSectionGRDB *pGRDB);
-extern BOOL ZTB_ParseGRRL(FileInfos *pFileInfos, UnkDataStruct4 *pDst, ZTBSectionGRRL *pGRRL);
-extern BOOL ZTB_ParseSTAB(FileInfos *pFileInfos, UnkDataStruct4 *pDst, ZTBSectionSTAB *pSTAB);
-extern BOOL ZTB_ParseLDMK(FileInfos *pFileInfos, UnkDataStruct4 *pDst, ZTBSectionLDMK *pLDMK);
+extern BOOL ZTB_ParseFile(FileInfos* pFileInfos, UnkDataStruct4* pDst);
+extern BOOL ZTB_ParseGRDB(FileInfos* pFileInfos, UnkDataStruct4* pDst, ZTBSectionGRDB* pGRDB);
+extern BOOL ZTB_ParseGRRL(FileInfos* pFileInfos, UnkDataStruct4* pDst, ZTBSectionGRRL* pGRRL);
+extern BOOL ZTB_ParseSTAB(FileInfos* pFileInfos, UnkDataStruct4* pDst, ZTBSectionSTAB* pSTAB);
+extern BOOL ZTB_ParseLDMK(FileInfos* pFileInfos, UnkDataStruct4* pDst, ZTBSectionLDMK* pLDMK);
 
 // .zab
 typedef u32 ZABSectionType;
@@ -228,12 +228,12 @@ typedef struct ZABSectionCABI {
 struct UnkStruct_027e0cd8_04;
 struct UnkStruct_func_ov000_020702a8;
 
-extern BOOL ZAB_ParseFile(FileInfos *pFileInfos, u32 sceneIndex, UnkStruct_027e0cd8_04 *pDst, const CourseListEntry *pEntry,
-                          const UnkStruct_func_ov000_020702a8 *pUnk1, BOOL param6);
-extern BOOL ZAB_ParseCAMB(FileInfos *pFileInfos, ZABSectionCABM *pCABM, u32 sceneIndex, UnkStruct_027e0cd8_04 *pDst,
-                          const CourseListEntry *pEntry, const UnkStruct_func_ov000_020702a8 *pUnk1, BOOL param6);
-extern BOOL ZAB_ParseCABI(FileInfos *pFileInfos, ZABSectionCABI *pCABI, BOOL param3);
-extern BOOL ZAB_GetRoomEntry(FileInfos *pFileInfos, u8 param2, const CourseListEntry *pEntry, CourseListRoomEntry *param4);
+extern BOOL ZAB_ParseFile(FileInfos* pFileInfos, u32 sceneIndex, UnkStruct_027e0cd8_04* pDst, const CourseListEntry* pEntry,
+                          const UnkStruct_func_ov000_020702a8* pUnk1, BOOL param6);
+extern BOOL ZAB_ParseCAMB(FileInfos* pFileInfos, ZABSectionCABM* pCABM, u32 sceneIndex, UnkStruct_027e0cd8_04* pDst,
+                          const CourseListEntry* pEntry, const UnkStruct_func_ov000_020702a8* pUnk1, BOOL param6);
+extern BOOL ZAB_ParseCABI(FileInfos* pFileInfos, ZABSectionCABI* pCABI, BOOL param3);
+extern BOOL ZAB_GetRoomEntry(FileInfos* pFileInfos, u8 param2, const CourseListEntry* pEntry, CourseListRoomEntry* param4);
 
 // .zmb
 typedef u32 ZMBSectionType;
@@ -252,7 +252,7 @@ enum ZMBSectionType_ { // clang-format off
 }; // clang-format on
 
 typedef struct ZMBFileInfos {
-    /* 00 */ void *pFile;
+    /* 00 */ void* pFile;
     /* 04 */ size_t size;
     /* 08 */ unk16 unk_08;
     /* 0A */ unk16 unk_0A;
@@ -464,18 +464,18 @@ typedef struct ZMBSectionCMPT {
 
 struct MapManagerBase;
 
-extern BOOL ZMB_ParseFile(ZMBFileInfos *pFileInfos, MapManagerBase *pDst, bool param3);
-extern BOOL ZMB_ParseROMB(ZMBFileInfos *pFileInfos, ZMBSectionROMB *pROMB, MapManagerBase *pDst);
-extern BOOL ZMB_ParseLDLB(ZMBFileInfos *pFileInfos, ZMBSectionLDLB *pLDLB, MapManagerBase *pDst);
-extern BOOL ZMB_ParseARAB(ZMBFileInfos *pFileInfos, ZMBSectionARAB *pARAB, MapManagerBase *pDst);
-extern BOOL ZMB_ParseRALB(ZMBFileInfos *pFileInfos, ZMBSectionRALB *pRALB, MapManagerBase *pDst);
-extern BOOL ZMB_ParseWARP(ZMBFileInfos *pFileInfos, ZMBSectionWARP *pWARP, MapManagerBase *pDst);
-extern BOOL ZMB_ParseMapObjList(ZMBFileInfos *pFileInfos, ZMBSectionMapObjectList *pMapObjs, MapManagerBase *pDst);
-extern BOOL ZMB_ParseActorList(ZMBFileInfos *pFileInfos, ZMBSectionActorList *pNPCA, MapManagerBase *pDst);
-extern BOOL ZMB_ParseROOM(ZMBFileInfos *pFileInfos, ZMBSectionROOM *pROOM, MapManagerBase *pDst);
-extern BOOL ZMB_ParsePLYR(ZMBFileInfos *pFileInfos, ZMBSectionPLYR *pPLYR, MapManagerBase *pDst);
-extern BOOL ZMB_ParseCAME(ZMBFileInfos *pFileInfos, ZMBSectionCAME *pCAME, MapManagerBase *pDst);
-extern BOOL ZMB_ParseCMPT(ZMBFileInfos *pFileInfos, ZMBSectionCMPT *pCMPT, MapManagerBase *pDst);
+extern BOOL ZMB_ParseFile(ZMBFileInfos* pFileInfos, MapManagerBase* pDst, bool param3);
+extern BOOL ZMB_ParseROMB(ZMBFileInfos* pFileInfos, ZMBSectionROMB* pROMB, MapManagerBase* pDst);
+extern BOOL ZMB_ParseLDLB(ZMBFileInfos* pFileInfos, ZMBSectionLDLB* pLDLB, MapManagerBase* pDst);
+extern BOOL ZMB_ParseARAB(ZMBFileInfos* pFileInfos, ZMBSectionARAB* pARAB, MapManagerBase* pDst);
+extern BOOL ZMB_ParseRALB(ZMBFileInfos* pFileInfos, ZMBSectionRALB* pRALB, MapManagerBase* pDst);
+extern BOOL ZMB_ParseWARP(ZMBFileInfos* pFileInfos, ZMBSectionWARP* pWARP, MapManagerBase* pDst);
+extern BOOL ZMB_ParseMapObjList(ZMBFileInfos* pFileInfos, ZMBSectionMapObjectList* pMapObjs, MapManagerBase* pDst);
+extern BOOL ZMB_ParseActorList(ZMBFileInfos* pFileInfos, ZMBSectionActorList* pNPCA, MapManagerBase* pDst);
+extern BOOL ZMB_ParseROOM(ZMBFileInfos* pFileInfos, ZMBSectionROOM* pROOM, MapManagerBase* pDst);
+extern BOOL ZMB_ParsePLYR(ZMBFileInfos* pFileInfos, ZMBSectionPLYR* pPLYR, MapManagerBase* pDst);
+extern BOOL ZMB_ParseCAME(ZMBFileInfos* pFileInfos, ZMBSectionCAME* pCAME, MapManagerBase* pDst);
+extern BOOL ZMB_ParseCMPT(ZMBFileInfos* pFileInfos, ZMBSectionCMPT* pCMPT, MapManagerBase* pDst);
 
 // .zcb
 struct UnkStruct_027e09e8;
@@ -491,7 +491,7 @@ enum ZCBSectionType_ {
 };
 
 typedef struct ZCBFileInfos {
-    /* 00 */ UnkFileSystem1 *pFile;
+    /* 00 */ UnkFileSystem1* pFile;
     /* 04 */ size_t size;
 } ZCBFileInfos;
 
@@ -554,14 +554,12 @@ typedef struct ZCBSectionGRDB {
     /* 0C */
 } ZCBSectionGRDB;
 
-extern BOOL ZCB_ParseFile(ZCBFileInfos *pFileInfos, UnkStruct_027e09e8 *pDst, MapManagerBase *param3);
-extern void ZCB_ParseVTXB(ZCBFileInfos *pFileInfos, ZCBSectionVTXB *pSection, UnkStruct_027e09e8 *pDst,
-                          MapManagerBase *param3);
-extern void ZCB_ParseNRMB(ZCBFileInfos *pFileInfos, ZCBSectionNRMB *pSection, UnkStruct_027e09e8 *pDst);
-extern void ZCB_ParsePCLB(ZCBFileInfos *pFileInfos, ZCBSectionPCLB *pSection, UnkStruct_027e09e8 *pDst);
-extern void ZCB_ParseTRIB(ZCBFileInfos *pFileInfos, ZCBSectionTRIB *pSection, UnkStruct_027e09e8 *pDst);
-extern void ZCB_ParseGRDB(ZCBFileInfos *pFileInfos, ZCBSectionGRDB *pSection, UnkStruct_027e09e8 *pDst,
-                          MapManagerBase *param3);
+extern BOOL ZCB_ParseFile(ZCBFileInfos* pFileInfos, UnkStruct_027e09e8* pDst, MapManagerBase* param3);
+extern void ZCB_ParseVTXB(ZCBFileInfos* pFileInfos, ZCBSectionVTXB* pSection, UnkStruct_027e09e8* pDst, MapManagerBase* param3);
+extern void ZCB_ParseNRMB(ZCBFileInfos* pFileInfos, ZCBSectionNRMB* pSection, UnkStruct_027e09e8* pDst);
+extern void ZCB_ParsePCLB(ZCBFileInfos* pFileInfos, ZCBSectionPCLB* pSection, UnkStruct_027e09e8* pDst);
+extern void ZCB_ParseTRIB(ZCBFileInfos* pFileInfos, ZCBSectionTRIB* pSection, UnkStruct_027e09e8* pDst);
+extern void ZCB_ParseGRDB(ZCBFileInfos* pFileInfos, ZCBSectionGRDB* pSection, UnkStruct_027e09e8* pDst, MapManagerBase* param3);
 
 #ifdef __cplusplus
 } // extern "C"

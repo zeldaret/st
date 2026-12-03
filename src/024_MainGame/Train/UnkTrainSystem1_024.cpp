@@ -11,9 +11,9 @@
 #include "versions.h"
 
 struct UnkStruct_ov024_020d86a8_Mgr {
-    const UnkStruct_ov024_020d86a8 *pInstance;
+    const UnkStruct_ov024_020d86a8* pInstance;
 
-    UnkStruct_ov024_020d86a8_Mgr(const UnkStruct_ov024_020d86a8 *pInstance) {
+    UnkStruct_ov024_020d86a8_Mgr(const UnkStruct_ov024_020d86a8* pInstance) {
         this->pInstance = pInstance;
     }
 };
@@ -64,9 +64,9 @@ void UnkTrainSystem1::func_ov024_020d54f4() {
             this->mUnk_08 -= 2;
         }
 
-        PassengerManager *pPassengerMgr = gpPassengerManager;
+        PassengerManager* pPassengerMgr = gpPassengerManager;
         if (pPassengerMgr->CanCompleteTrip()) {
-            UnkStruct_027e0d00 *ptr = data_027e0d00;
+            UnkStruct_027e0d00* ptr = data_027e0d00;
             this->mUnk_14           = ptr->func_ov024_020d4b9c(pPassengerMgr->GetHappinessCond());
         }
     } else {
@@ -86,7 +86,7 @@ void UnkTrainSystem1::func_ov024_020d54f4() {
     }
 }
 
-void UnkTrainSystem1::func_ov024_020d562c(const VecFx32 *param1, fx32 param2) {
+void UnkTrainSystem1::func_ov024_020d562c(const VecFx32* param1, fx32 param2) {
     VecFx32 sp44;
     VecFx32 sp38;
     VecFx32 sp2C;
@@ -106,7 +106,7 @@ void UnkTrainSystem1::func_ov024_020d562c(const VecFx32 *param1, fx32 param2) {
     func_ov000_0205c1f0(sp4, this->mUnk_14);
 
     if (data_ov024_020d86a8.pInstance->mUnk_00_1 == 0) {
-        UnkStruct_027e09bc *ptr = data_027e09bc;
+        UnkStruct_027e09bc* ptr = data_027e09bc;
         fx32 temp               = this->mUnk_00 + this->mUnk_04;
         fx32 temp_r1            = FX_MUL(temp, param2);
         new_var3                = FX_MUL(param2, 0x266);
@@ -119,9 +119,9 @@ void UnkTrainSystem1::func_ov024_020d562c(const VecFx32 *param1, fx32 param2) {
         sp44.z = new_var5;
 
 #if IS_JP
-        UnkStruct_027e09bc_0C *temp_r8_2 = data_027e09bc->mUnk_04[0][0];
+        UnkStruct_027e09bc_0C* temp_r8_2 = data_027e09bc->mUnk_04[0][0];
 #else
-        UnkStruct_027e09bc_0C *temp_r8_2 = data_027e09bc->mUnk_04[1][0];
+        UnkStruct_027e09bc_0C* temp_r8_2 = data_027e09bc->mUnk_04[1][0];
 #endif
 
         temp_r1_3.x = temp_r8_2->mUnk_034.x;

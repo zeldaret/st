@@ -15,11 +15,11 @@ static const char data_ov031_0211069c[SKYBOX_NUM_MAT_LAND][16] = {
     "Mat_kumo_top", "Mat_kumo_yoko", "Mat_sun", "Mat_sun_core", "Mat_sunny",
 };
 
-SkyboxLand::SkyboxLand(SkyboxManager_00 *param1) :
+SkyboxLand::SkyboxLand(SkyboxManager_00* param1) :
     SkyboxBase(param1),
     mUnk_64(param1->func_ov000_02058a58(0x02, 0x00), NNS_G3dGetMdl(param1->mUnk_50)),
     mUnk_AC(false) {
-    EntranceInfo *pEntrance = data_027e09a4->func_ov000_02070560();
+    EntranceInfo* pEntrance = data_027e09a4->func_ov000_02070560();
 
     if (pEntrance->sceneIndex == SceneIndex_f_forest3 && pEntrance->roomIndex == 2) {
         this->mUnk_AC = true;
@@ -29,7 +29,7 @@ SkyboxLand::SkyboxLand(SkyboxManager_00 *param1) :
         this->mUnk_98[i] = 0;
     }
 
-    G3d_Material_List *pMatList = NNS_G3dGetMat(this->mpModel);
+    G3d_Material_List* pMatList = NNS_G3dGetMat(this->mpModel);
 
     for (int i = 0; i < SKYBOX_NUM_MAT_LAND; i++) {
         this->mUnk_84[i] = NNS_G3dGetUnkMatDataByName(pMatList, data_ov031_0211069c[i]);
@@ -41,7 +41,7 @@ SkyboxLand::SkyboxLand(SkyboxManager_00 *param1) :
 
 SkyboxLand::~SkyboxLand() {}
 
-void SkyboxLand::vfunc_18(VecFx32 *param1) {
+void SkyboxLand::vfunc_18(VecFx32* param1) {
     if (this->mUnk_AC || data_027e09b8->func_01ffd420()) {
         this->ModelRender::vfunc_18(param1);
     }
@@ -56,8 +56,8 @@ void SkyboxLand::vfunc_24() {
 
 #pragma opt_propagation off
 
-void SkyboxLand::vfunc_1C(G3d_RenderState *param1) {
-    G3d_MaterialAnimation *pMatAnim = param1->matAnim;
+void SkyboxLand::vfunc_1C(G3d_RenderState* param1) {
+    G3d_MaterialAnimation* pMatAnim = param1->matAnim;
     s32 matId                       = G3d_GetCurMatId(param1);
     s32 matIndex;
 
@@ -68,7 +68,7 @@ void SkyboxLand::vfunc_1C(G3d_RenderState *param1) {
     }
 
     if (data_ov031_0211067c[matIndex]) {
-        G3d_Model *pMdl = this->mpModel;
+        G3d_Model* pMdl = this->mpModel;
         func_0200ea38(pMdl, matId, data_ov000_020b4ec4.func_01ffc768(0x06));
     }
 

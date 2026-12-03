@@ -11,7 +11,7 @@
 
 class ActorUnkWAWB_C4 : public Actor_C4 {
 public:
-    ActorUnkWAWB_C4(Actor *param1);
+    ActorUnkWAWB_C4(Actor* param1);
 
     /* 00 */ virtual bool vfunc_00(RefStruct ref, unk32 param2) override;
     /* 04 */ virtual bool vfunc_04() override;
@@ -36,16 +36,16 @@ public:
     ActorProfileUnkWAWB();
     ~ActorProfileUnkWAWB();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkWAWB *GetProfile();
+    static ActorProfileUnkWAWB* GetProfile();
 };
 
 // --- Actor WAWS ---
 
 class ActorUnkWAWS_C4 : public Actor_C4 {
 public:
-    ActorUnkWAWS_C4(Actor *param1);
+    ActorUnkWAWS_C4(Actor* param1);
 
     /* 00 */ virtual bool vfunc_00(RefStruct ref, unk32 param2) override;
     /* 04 */ virtual bool vfunc_04() override;
@@ -70,7 +70,7 @@ public:
     ActorProfileUnkWAWS();
     ~ActorProfileUnkWAWS();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkWAWS *GetProfile();
+    static ActorProfileUnkWAWS* GetProfile();
 };

@@ -5,7 +5,7 @@
 
 DECL_PROFILE(ActorProfileUnkVOLV);
 
-Actor *ActorProfileUnkVOLV::Create() {
+Actor* ActorProfileUnkVOLV::Create() {
     return new(HeapIndex_2) ActorUnkVOLV();
 }
 

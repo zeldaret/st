@@ -2,7 +2,7 @@
 #include "System/SysNew.hpp"
 #include "Unknown/UnkStruct_027e095c.hpp"
 
-UnkStruct_027e095c *UnkStruct_027e095c::Create() {
+UnkStruct_027e095c* UnkStruct_027e095c::Create() {
     return new(HeapIndex_1) UnkStruct_027e095c();
 }
 
@@ -12,7 +12,7 @@ UnkStruct_027e095c::UnkStruct_027e095c() {
     func_02006d8c(func_0202447c() >> 0x11, 0x01);
     func_02006aa8(func_02024494(), 0x01);
 
-    for (VecFx32 *pIt = this->mUnk_000; pIt != &this->mUnk_000[ARRAY_LEN(this->mUnk_000)]; pIt++) {
+    for (VecFx32* pIt = this->mUnk_000; pIt != &this->mUnk_000[ARRAY_LEN(this->mUnk_000)]; pIt++) {
         VecFx32_Init(0, 0, 0, pIt);
     }
 }

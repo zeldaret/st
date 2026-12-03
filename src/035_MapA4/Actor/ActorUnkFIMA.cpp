@@ -5,7 +5,7 @@
 
 DECL_PROFILE(ActorProfileUnkFIMA);
 
-Actor *ActorProfileUnkFIMA::Create() {
+Actor* ActorProfileUnkFIMA::Create() {
     return new(HeapIndex_2) ActorUnkFIMA();
 }
 

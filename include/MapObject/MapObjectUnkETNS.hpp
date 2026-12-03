@@ -26,7 +26,7 @@ public:
     MapObjectProfileUnkETNS();
     ~MapObjectProfileUnkETNS();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkETNS *GetProfile();
+    static MapObjectProfileUnkETNS* GetProfile();
 };

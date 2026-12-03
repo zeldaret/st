@@ -131,38 +131,38 @@ void GX_SetBankForTexPltt(u32);
 void GX_SetGraphicsMode(u32, u32, u32);
 void GXS_SetGraphicsMode(u32);
 
-void GX_LoadOAM(GXOamAttr *oam, u32 offset, u32 size);
-void GXS_LoadOAM(GXOamAttr *oam, u32 offset, u32 size);
+void GX_LoadOAM(GXOamAttr* oam, u32 offset, u32 size);
+void GXS_LoadOAM(GXOamAttr* oam, u32 offset, u32 size);
 
-void GX_LoadBG0Char(void *ptr, u32 offset, u32 size);
-void GX_LoadBG0Scr(void *ptr, u32 offset, u32 size);
-void GX_LoadBG1Char(void *ptr, u32 offset, u32 size);
-void GX_LoadBG1Scr(void *ptr, u32 offset, u32 size);
-void GX_LoadBG2Bmp(void *ptr, u32 offset, u32 size);
-void GX_LoadBG2Char(void *ptr, u32 offset, u32 size);
-void GX_LoadBG2Scr(void *ptr, u32 offset, u32 size);
-void GX_LoadBG3Bmp(void *ptr, u32 offset, u32 size);
-void GX_LoadBG3Char(void *ptr, u32 offset, u32 size);
-void GX_LoadBG3Scr(void *ptr, u32 offset, u32 size);
+void GX_LoadBG0Char(void* ptr, u32 offset, u32 size);
+void GX_LoadBG0Scr(void* ptr, u32 offset, u32 size);
+void GX_LoadBG1Char(void* ptr, u32 offset, u32 size);
+void GX_LoadBG1Scr(void* ptr, u32 offset, u32 size);
+void GX_LoadBG2Bmp(void* ptr, u32 offset, u32 size);
+void GX_LoadBG2Char(void* ptr, u32 offset, u32 size);
+void GX_LoadBG2Scr(void* ptr, u32 offset, u32 size);
+void GX_LoadBG3Bmp(void* ptr, u32 offset, u32 size);
+void GX_LoadBG3Char(void* ptr, u32 offset, u32 size);
+void GX_LoadBG3Scr(void* ptr, u32 offset, u32 size);
 
-void GXS_LoadBG0Char(void *ptr, u32 offset, u32 size);
-void GXS_LoadBG0Scr(void *ptr, u32 offset, u32 size);
-void GXS_LoadBG1Char(void *ptr, u32 offset, u32 size);
-void GXS_LoadBG1Scr(void *ptr, u32 offset, u32 size);
-void GXS_LoadBG2Bmp(void *ptr, u32 offset, u32 size);
-void GXS_LoadBG2Char(void *ptr, u32 offset, u32 size);
-void GXS_LoadBG2Scr(void *ptr, u32 offset, u32 size);
-void GXS_LoadBG3Bmp(void *ptr, u32 offset, u32 size);
-void GXS_LoadBG3Char(void *ptr, u32 offset, u32 size);
-void GXS_LoadBG3Scr(void *ptr, u32 offset, u32 size);
+void GXS_LoadBG0Char(void* ptr, u32 offset, u32 size);
+void GXS_LoadBG0Scr(void* ptr, u32 offset, u32 size);
+void GXS_LoadBG1Char(void* ptr, u32 offset, u32 size);
+void GXS_LoadBG1Scr(void* ptr, u32 offset, u32 size);
+void GXS_LoadBG2Bmp(void* ptr, u32 offset, u32 size);
+void GXS_LoadBG2Char(void* ptr, u32 offset, u32 size);
+void GXS_LoadBG2Scr(void* ptr, u32 offset, u32 size);
+void GXS_LoadBG3Bmp(void* ptr, u32 offset, u32 size);
+void GXS_LoadBG3Char(void* ptr, u32 offset, u32 size);
+void GXS_LoadBG3Scr(void* ptr, u32 offset, u32 size);
 
-void GX_LoadBGPltt(void *ptr, u32 offset, u32 size);
-void GX_LoadOBJPltt(void *ptr, u32 offset, u32 size);
-void GXS_LoadBGPltt(void *ptr, u32 offset, u32 size);
-void GXS_LoadOBJPltt(void *ptr, u32 offset, u32 size);
+void GX_LoadBGPltt(void* ptr, u32 offset, u32 size);
+void GX_LoadOBJPltt(void* ptr, u32 offset, u32 size);
+void GXS_LoadBGPltt(void* ptr, u32 offset, u32 size);
+void GXS_LoadOBJPltt(void* ptr, u32 offset, u32 size);
 
-void GX_LoadOBJ(void *ptr, u32 offset, u32 size);
-void GXS_LoadOBJ(void *ptr, u32 offset, u32 size);
+void GX_LoadOBJ(void* ptr, u32 offset, u32 size);
+void GXS_LoadOBJ(void* ptr, u32 offset, u32 size);
 
 BOOL GX_TrySetBankForBGExtPltt(s32);
 BOOL GX_TrySetBankForSubBGExtPltt(s32);
@@ -182,30 +182,30 @@ void GX_ResetBankForClearImage();
 void GX_ResetBankForARM7();
 
 void GX_BeginLoadBGExtPltt(void);
-void GX_LoadBGExtPltt(void *ptr, u32 offset, u32 size);
+void GX_LoadBGExtPltt(void* ptr, u32 offset, u32 size);
 void GX_EndLoadBGExtPltt(void);
 
 void GXS_BeginLoadBGExtPltt(void);
-void GXS_LoadBGExtPltt(void *ptr, u32 offset, u32 size);
+void GXS_LoadBGExtPltt(void* ptr, u32 offset, u32 size);
 void GXS_EndLoadBGExtPltt(void);
 
 void GX_BeginLoadOBJExtPltt(void);
-void GX_LoadOBJExtPltt(void *ptr, u32 offset, u32 size);
+void GX_LoadOBJExtPltt(void* ptr, u32 offset, u32 size);
 void GX_EndLoadOBJExtPltt(void);
 
 void GXS_BeginLoadOBJExtPltt(void);
-void GXS_LoadOBJExtPltt(void *ptr, u32 offset, u32 size);
+void GXS_LoadOBJExtPltt(void* ptr, u32 offset, u32 size);
 void GXS_EndLoadOBJExtPltt(void);
 
 void GX_BeginLoadTexPltt(void);
-void GX_LoadTexPltt(void *ptr, u32 offset, u32 size);
+void GX_LoadTexPltt(void* ptr, u32 offset, u32 size);
 void GX_EndLoadTexPltt(void);
 
 void GX_BeginLoadTex(void);
-void GX_LoadTex(void *ptr, u32 offset, u32 size);
+void GX_LoadTex(void* ptr, u32 offset, u32 size);
 void GX_EndLoadTex(void);
 
-void G2x_SetBlendBrightness_(u16 *reg, s32 param1, s32 param2);
+void G2x_SetBlendBrightness_(u16* reg, s32 param1, s32 param2);
 
 inline void GX_SetBlendBrightness(s32 param1, s32 param2) {
     G2x_SetBlendBrightness_(&REG_BLDCNT, param1, param2);
@@ -286,8 +286,8 @@ inline void GXS_SetVisibleWindows(s32 windows) {
     REG_DISPCNT_SUB = (REG_DISPCNT_SUB & ~0xE000) | (windows << 13);
 }
 
-void GXx_SetMasterBrightness_(u16 *reg, s32 brightness);
-u16 GXx_GetMasterBrightness_(u16 *reg); // name assumed based on `GXx_SetMasterBrightness_` and usage
+void GXx_SetMasterBrightness_(u16* reg, s32 brightness);
+u16 GXx_GetMasterBrightness_(u16* reg); // name assumed based on `GXx_SetMasterBrightness_` and usage
 
 inline void GX_SetMasterBrightness(s32 brightness) {
     GXx_SetMasterBrightness_(&REG_MASTER_BRIGHT, brightness);
@@ -318,7 +318,7 @@ void GX_DisableBankForSubOBJ();
 void GX_DisableBankForSubOBJExtPltt();
 void GX_DisableBankForBGExtPltt();
 void GX_DisableBankForOBJExtPltt();
-void GX_LoadVramCommon(void *pData, u32 addr, u32 size, u32 vram);
+void GX_LoadVramCommon(void* pData, u32 addr, u32 size, u32 vram);
 void GX_Destory();
 
 #ifdef __cplusplus

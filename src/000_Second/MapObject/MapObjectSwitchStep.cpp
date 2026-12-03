@@ -16,7 +16,7 @@ UnkStruct_ov019_020d24c8_28_258_00 MapObjectSwitchStep_data_020b6118(NULL, 0);
 
 DECL_PROFILE(MapObjectProfileSwitchStep);
 
-MapObject *MapObjectProfileSwitchStep::Create() {
+MapObject* MapObjectProfileSwitchStep::Create() {
     return new(HeapIndex_ITCM) MapObjectSwitchStep();
 }
 
@@ -53,8 +53,8 @@ void MapObjectSwitchStep_40::func_ov000_0209dde0(void) {
     this->func_ov000_02057c38(6, 2);
 }
 
-void MapObjectSwitchStep_40::vfunc_1C(G3d_RenderState *param1) {
-    G3d_NameList *iVar1 = G3d_GetBoneList(param1->renderObj->model);
+void MapObjectSwitchStep_40::vfunc_1C(G3d_RenderState* param1) {
+    G3d_NameList* iVar1 = G3d_GetBoneList(param1->renderObj->model);
     uint uVar2          = iVar1 != NULL ? func_0200f218(iVar1, data_ov000_020af560) : -1;
 
     if (param1->currentCmd[1] == uVar2) {
@@ -79,7 +79,7 @@ MapObjectSwitchStep::MapObjectSwitchStep() :
     this->mUnk_40.vfunc_08(GetModelFromProfile<MapObjectProfileSwitchStep>());
     this->mUnk_A4.mpModel = this->mUnk_40.mpModel;
 
-    MapObjectProfile_Derived2_20 *temp_r6 = GET_PROFILE_20(MapObjectProfileSwitchStep);
+    MapObjectProfile_Derived2_20* temp_r6 = GET_PROFILE_20(MapObjectProfileSwitchStep);
     unk32 temp_r5                         = temp_r6->func_ov000_02058a24();
     this->mUnk_A4.func_ov000_020577a4(temp_r6->func_ov000_02058a84(3, data_ov000_020af550), temp_r5, true);
 
@@ -184,7 +184,7 @@ struct stack_struct {
     /* 08 */
 };
 
-void MapObjectSwitchStep::vfunc_18(s8 *param1) {
+void MapObjectSwitchStep::vfunc_18(s8* param1) {
     if (!GET_FLAG(this->mFlags, MapObjFlag_5)) {
         return;
     }

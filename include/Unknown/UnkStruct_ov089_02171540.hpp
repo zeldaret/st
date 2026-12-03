@@ -12,7 +12,7 @@ public:
     UnkStruct_ov089_02171540();
     ~UnkStruct_ov089_02171540();
 
-    void func_ov089_02165c80(void *param1, ActorUnkVCFT_328 *param2);
+    void func_ov089_02165c80(void* param1, ActorUnkVCFT_328* param2);
     void func_ov089_02165d9c(void);
 };
 

@@ -39,7 +39,7 @@ public:
     MapObjectProfileUnkTREE();
     ~MapObjectProfileUnkTREE();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkTREE *GetProfile();
+    static MapObjectProfileUnkTREE* GetProfile();
 };

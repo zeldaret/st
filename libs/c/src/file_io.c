@@ -1,6 +1,6 @@
 #include <stdio.h>
 
-int fflush(FILE *file) {
+int fflush(FILE* file) {
     if (file == NULL) {
         return __flush_all();
     }

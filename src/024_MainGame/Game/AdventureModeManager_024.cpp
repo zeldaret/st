@@ -31,7 +31,7 @@
 #include <nitro/g2.h>
 #include <nitro/os.h>
 
-extern void *data_ov000_020b64f8;
+extern void* data_ov000_020b64f8;
 
 AdventureModeManager::~AdventureModeManager() {
     delete this->mUnk_1B8;
@@ -185,7 +185,7 @@ void AdventureModeManager::vfunc_24() {
         for (GameModeManagerBase_104::Iterator it1 = GetBeginIter(this->mUnk_15C->mUnk_04);
              it1 != GetEndIter(this->mUnk_15C->mUnk_04); it1++) {
             //! TODO: regalloc issues when using the iterator
-            for (GameModeManagerBase_104_0C *it2 = GetBeginIter(it1->mUnk_0C); it2 != GetEndIter(it1->mUnk_0C);
+            for (GameModeManagerBase_104_0C* it2 = GetBeginIter(it1->mUnk_0C); it2 != GetEndIter(it1->mUnk_0C);
                  GetNextIter(it2)) {
                 it2->vfunc_08(&sp24);
             }
@@ -431,7 +431,7 @@ void AdventureModeManager::func_ov024_020c5cec() {
     }
 
     if (this->mUnk_160 != NULL && this->mUnk_160->mUnk_18 != NULL) {
-        AdventureModeManager_160_18 *ptr = this->mUnk_160->mUnk_18;
+        AdventureModeManager_160_18* ptr = this->mUnk_160->mUnk_18;
         this->mUnk_104.Append(this->mUnk_160->mUnk_18);
         ptr->vfunc_18();
     }
@@ -525,7 +525,7 @@ bool AdventureModeManager::func_ov024_020c623c() {
     return true;
 }
 
-void AdventureModeManager::vfunc_28(unk8 *param1) {
+void AdventureModeManager::vfunc_28(unk8* param1) {
     this->GameModeManagerBase::vfunc_28(param1);
     data_027e0998->func_ov000_02061768();
     this->func_02018a14(param1);
@@ -539,7 +539,7 @@ void AdventureModeManager::vfunc_28(unk8 *param1) {
     }
 }
 
-void AdventureModeManager::DrawUI(unk8 *param1) {
+void AdventureModeManager::DrawUI(unk8* param1) {
     s8 value = *param1;
 
     this->func_02018984(param1);
@@ -679,7 +679,7 @@ void AdventureModeManager::func_ov024_020c6770(SceneIndex sceneIndex, u8 roomInd
     data_027e0cf8->func_ov024_020c7780();
 
     if (this->mUnk_1AC->GetListLength() == 0) {
-        AdventureModeManager_1AC *ptr = this->mUnk_1AC;
+        AdventureModeManager_1AC* ptr = this->mUnk_1AC;
         this->mUnk_158->Append(ptr);
         ptr->vfunc_18();
     }
@@ -710,7 +710,7 @@ void AdventureModeManager::func_ov024_020c6840(SceneIndex sceneIndex) {
     }
 }
 
-void AdventureModeManager::func_ov024_020c68d4(Vec2s *param1, unk32 param2) {
+void AdventureModeManager::func_ov024_020c68d4(Vec2s* param1, unk32 param2) {
     data_027e0cf8->func_ov024_020c77d0(param1, param2);
 }
 
@@ -840,7 +840,7 @@ void AdventureModeManager::func_ov024_020c6b8c() {
     }
 
     if (gpUICounterManager != NULL) {
-        UICounterManager *ptr = gpUICounterManager;
+        UICounterManager* ptr = gpUICounterManager;
         this->mUnk_104.Append(ptr);
         ptr->vfunc_18();
 
@@ -853,7 +853,7 @@ void AdventureModeManager::func_ov024_020c6b8c() {
 
     if (!data_027e09a4->IsTrain()) {
         if (!this->mUnk_1B5 && this->mUnk_1B0 != NULL) {
-            AdventureModeManager_1B0 *ptr = this->mUnk_1B0;
+            AdventureModeManager_1B0* ptr = this->mUnk_1B0;
             this->mUnk_104.Append(ptr);
             ptr->vfunc_18();
 
@@ -888,7 +888,7 @@ bool AdventureModeManager::func_ov024_020c6ce4() {
     return false;
 }
 
-AdventureModeManager_194_0C *AdventureModeManager::func_ov024_020c6d04() {
+AdventureModeManager_194_0C* AdventureModeManager::func_ov024_020c6d04() {
     return this->mUnk_194->mUnk_0C;
 }
 
@@ -945,14 +945,14 @@ AdventureModeManager_1AC::AdventureModeManager_1AC() {
 
 AdventureModeManager_1AC::~AdventureModeManager_1AC() {}
 
-void AdventureModeManager_1AC::vfunc_08(Input *pButtons, TouchControl *pTouchControl) {
+void AdventureModeManager_1AC::vfunc_08(Input* pButtons, TouchControl* pTouchControl) {
     data_027e0cf8->func_ov017_020c390c(pButtons, pTouchControl);
 }
 
-void AdventureModeManager_1AC::vfunc_10(unk8 *param1) {
+void AdventureModeManager_1AC::vfunc_10(unk8* param1) {
     data_027e0cf8->func_ov017_020c397c(param1);
 }
 
-void AdventureModeManager_1AC::vfunc_14(unk8 *param1) {
+void AdventureModeManager_1AC::vfunc_14(unk8* param1) {
     data_027e0cf8->func_ov017_020c39d4(param1);
 }

@@ -5,7 +5,7 @@
 
 DECL_PROFILE(ActorProfileUnkSYRN);
 
-Actor *ActorProfileUnkSYRN::Create() {
+Actor* ActorProfileUnkSYRN::Create() {
     return new(HeapIndex_2) ActorUnkSYRN();
 }
 

@@ -33,7 +33,7 @@ public:
     /* 5C */ virtual void vfunc_5C();
     /* 60 */ virtual void vfunc_60(ActorState state);
 
-    Actor *func_ov031_020e3df8();
+    Actor* func_ov031_020e3df8();
     void func_ov031_020e3e6c();
 };
 
@@ -80,7 +80,7 @@ public:
 
     ActorProfileUnkTLKT();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkTLKT *GetProfile();
+    static ActorProfileUnkTLKT* GetProfile();
 };

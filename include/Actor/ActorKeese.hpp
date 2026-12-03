@@ -35,26 +35,26 @@ public:
     UnkStruct_ov032_0212251c();
 
     // data_ov032_0212251c
-    /* 00 */ virtual bool vfunc_00(MapObject *param1) override;
+    /* 00 */ virtual bool vfunc_00(MapObject* param1) override;
 
-    MapObject *func_020170ac(VecFx32 *param1);
+    MapObject* func_020170ac(VecFx32* param1);
 };
 
 class ActorKeese_2AC : public UnkStruct_ov031_Items_00 {
 public:
     /* 00 (base) */
     /* 04 */ PAD(0x04, 0x08);
-    /* 08 */ ActorKeese *mUnk_08;
+    /* 08 */ ActorKeese* mUnk_08;
     /* 0C */ VecFx32Cpp mUnk_0C;
     /* 18 */
 
-    ActorKeese_2AC(ActorKeese *param1);
+    ActorKeese_2AC(ActorKeese* param1);
 
     // data_ov032_02122528
     /* 00 */ virtual ~ActorKeese_2AC() override;
-    /* 08 */ virtual bool vfunc_08(const UnkStruct_ov031_020f3310 *param1, unk32 param2) override;
-    /* 0C */ virtual bool vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4 *param2, const VecFx32 *param3,
-                                   const VecFx32 *param4) override;
+    /* 08 */ virtual bool vfunc_08(const UnkStruct_ov031_020f3310* param1, unk32 param2) override;
+    /* 0C */ virtual bool vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4* param2, const VecFx32* param3,
+                                   const VecFx32* param4) override;
 };
 
 class ModelRender_ov032_02122568 : public UnkStruct_ov000_020b3268 {
@@ -64,7 +64,7 @@ public:
     /* 6C */ unk32 mUnk_6C;
     /* 70 */
 
-    ModelRender_ov032_02122568(G3d_Model *pModel);
+    ModelRender_ov032_02122568(G3d_Model* pModel);
 
     // data_ov032_02122568
 };
@@ -142,10 +142,10 @@ public:
     void func_ov032_0211f614();
     void func_ov032_0211f6bc();
     void func_ov032_0211f804();
-    bool func_ov032_0211f93c(VecFx32 *param1, unk32 param2);
+    bool func_ov032_0211f93c(VecFx32* param1, unk32 param2);
     bool func_ov032_0211f9c4();
     bool func_ov032_0211fa4c(PlayerType playerType);
-    static void func_ov032_0211faf0(Actor *param1, G3d_RenderState *param2);
+    static void func_ov032_0211faf0(Actor* param1, G3d_RenderState* param2);
 };
 
 class ActorProfileKeese : public ActorProfile_Derived1 {
@@ -154,7 +154,7 @@ public:
 
     ActorProfileKeese();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileKeese *GetProfile();
+    static ActorProfileKeese* GetProfile();
 };

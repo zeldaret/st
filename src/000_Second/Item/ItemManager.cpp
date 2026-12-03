@@ -191,7 +191,7 @@ bool Inventory::PotionSlotsFull() {
     return true;
 }
 
-UnkStruct_ov000_020afc48 *ItemManager::func_ov000_020a8974(ItemFlag itemFlag) {
+UnkStruct_ov000_020afc48* ItemManager::func_ov000_020a8974(ItemFlag itemFlag) {
     return &data_ov000_020afc48[itemFlag];
 }
 
@@ -199,7 +199,7 @@ ItemFlag ItemManager::GetEquippedItemFlag(ItemId itemId) {
     ItemFlag itemFlag;
 
     for (itemFlag = 0; itemFlag < ItemFlag_EQUIP_COUNT; itemFlag++) {
-        UnkStruct_ov000_020afc48 *pEquipItem = ItemManager::func_ov000_020a8974(itemFlag);
+        UnkStruct_ov000_020afc48* pEquipItem = ItemManager::func_ov000_020a8974(itemFlag);
 
         if (itemId == pEquipItem->mItemId) {
             return itemFlag;
@@ -245,7 +245,7 @@ void ItemManager::func_ov000_020a8a5c() {
     this->mUnk_20->func_ov031_020db8cc();
 }
 
-bool ItemManager::func_ov000_020a8a74(UnkStruct_027e0ce0_30_00 *param1) {
+bool ItemManager::func_ov000_020a8a74(UnkStruct_027e0ce0_30_00* param1) {
     if (this->mUnk_20 == NULL) {
         return false;
     }
@@ -253,18 +253,18 @@ bool ItemManager::func_ov000_020a8a74(UnkStruct_027e0ce0_30_00 *param1) {
     return this->mUnk_20->func_ov031_020db8f8(param1);
 }
 
-UnkStruct_ItemManager_20_00 *ItemManager::func_ov000_020a8a90() {
+UnkStruct_ItemManager_20_00* ItemManager::func_ov000_020a8a90() {
     return this->mUnk_20 != NULL ? this->mUnk_20->mUnk_00 : NULL;
 }
 
-UnkStruct_ItemManager_20_04 *ItemManager::func_ov000_020a8aa4() {
+UnkStruct_ItemManager_20_04* ItemManager::func_ov000_020a8aa4() {
     return this->mUnk_20 != NULL ? this->mUnk_20->mUnk_04 : NULL;
 }
 
-UnkStruct_ItemManager_20_0C *ItemManager::func_ov000_020a8ab8() {
+UnkStruct_ItemManager_20_0C* ItemManager::func_ov000_020a8ab8() {
     return this->mUnk_20 != NULL ? this->mUnk_20->mUnk_0C : NULL;
 }
 
-UnkStruct_ItemManager_20_10 *ItemManager::func_ov000_020a8acc() {
+UnkStruct_ItemManager_20_10* ItemManager::func_ov000_020a8acc() {
     return this->mUnk_20 != NULL ? this->mUnk_20->mUnk_10 : NULL;
 }

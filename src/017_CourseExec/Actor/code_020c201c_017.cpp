@@ -20,7 +20,7 @@ struct ActorEffectBase {
     /* 1D4 */ unk32 mUnk_1D4;
 };
 
-void Actor::func_ov017_020c2038(RefStruct *pRef, unk32 param2, unk32 param3, const VecFx32 *param4, unk32 param5) {
+void Actor::func_ov017_020c2038(RefStruct* pRef, unk32 param2, unk32 param3, const VecFx32* param4, unk32 param5) {
 #pragma unused(param2, param3)
 
     ActorParams params;
@@ -58,18 +58,18 @@ void Actor::func_ov017_020c2038(RefStruct *pRef, unk32 param2, unk32 param3, con
 
     Actor::func_ov000_020973f4(pRef, &data_ov000_020b539c_eur, actorId, &params, 0x00);
 
-    Actor *pActor = gpActorManager->func_01fff3b4(*pRef);
+    Actor* pActor = gpActorManager->func_01fff3b4(*pRef);
 
     if (pActor == NULL) {
         return;
     }
 
     if (param5 != 0x1000) {
-        ((ActorEffectBase *) pActor)->mUnk_1D4 = param5;
+        ((ActorEffectBase*) pActor)->mUnk_1D4 = param5;
     }
 }
 
-bool Actor::func_ov017_020c219c(unk32 param1, const VecFx32 *param2, unk32 param3, bool param4) {
+bool Actor::func_ov017_020c219c(unk32 param1, const VecFx32* param2, unk32 param3, bool param4) {
 #pragma unused(param1, param4)
 
     ActorParams params;
@@ -108,20 +108,20 @@ bool Actor::func_ov017_020c219c(unk32 param1, const VecFx32 *param2, unk32 param
     RefStruct ref;
     Actor::func_ov000_020973f4(&ref, &data_ov000_020b539c_eur, actorId, &params, 0x00);
 
-    Actor *pActor = gpActorManager->func_01fff3b4(ref);
+    Actor* pActor = gpActorManager->func_01fff3b4(ref);
 
     if (pActor == NULL) {
         return false;
     }
 
     if (param3 != 0x1000) {
-        ((ActorEffectBase *) pActor)->mUnk_1AC = param3;
+        ((ActorEffectBase*) pActor)->mUnk_1AC = param3;
     }
 
     return true;
 }
 
-bool Actor::func_ov017_020c2310(const VecFx32 *param1, unk32 param2) {
+bool Actor::func_ov017_020c2310(const VecFx32* param1, unk32 param2) {
     ActorParams params;
     params.mUnk_28 = 0;
     params.func_ov000_020975f8();
@@ -130,20 +130,20 @@ bool Actor::func_ov017_020c2310(const VecFx32 *param1, unk32 param2) {
     RefStruct sp4;
     Actor::func_ov000_020973f4(&sp4, &data_ov000_020b539c_eur, ActorId_EFWL, &params, 0x00);
 
-    Actor *pActor = gpActorManager->func_01fff3b4(sp4);
+    Actor* pActor = gpActorManager->func_01fff3b4(sp4);
 
     if (pActor == NULL) {
         return false;
     }
 
     if (param2 != 0x1000) {
-        ((ActorEffectBase *) pActor)->mUnk_1B8 = param2;
+        ((ActorEffectBase*) pActor)->mUnk_1B8 = param2;
     }
 
     return true;
 }
 
-bool Actor::func_ov017_020c23a4(unk32 param1, const VecFx32 *param2, unk32 param3, bool param4) {
+bool Actor::func_ov017_020c23a4(unk32 param1, const VecFx32* param2, unk32 param3, bool param4) {
 #pragma unused(param1, param4)
 
     ActorParams params;
@@ -154,24 +154,24 @@ bool Actor::func_ov017_020c23a4(unk32 param1, const VecFx32 *param2, unk32 param
     RefStruct sp4;
     Actor::func_ov000_020973f4(&sp4, &data_ov000_020b539c_eur, ActorId_EFRL, &params, 0x00);
 
-    Actor *pActor = gpActorManager->func_01fff3b4(sp4);
+    Actor* pActor = gpActorManager->func_01fff3b4(sp4);
 
     if (pActor == NULL) {
         return false;
     }
 
     if (param3 != 0x1000) {
-        ((ActorEffectBase *) pActor)->mUnk_1AC = param3;
+        ((ActorEffectBase*) pActor)->mUnk_1AC = param3;
     }
 
     return true;
 }
 
-void Actor::func_ov017_020c2438(RefStruct *pRef, unk32 param2, const VecFx32 *param3, unk32 param4, bool param5) {
+void Actor::func_ov017_020c2438(RefStruct* pRef, unk32 param2, const VecFx32* param3, unk32 param4, bool param5) {
 #pragma unused(param4)
 
     pRef->Reset();
-    MapManagerBase *temp_r5 = gpCourseManager->mpMapMgr;
+    MapManagerBase* temp_r5 = gpCourseManager->mpMapMgr;
     VecFx32 sp18            = *param3;
 
     if (param5) {
@@ -224,10 +224,10 @@ void Actor::func_ov017_020c2438(RefStruct *pRef, unk32 param2, const VecFx32 *pa
     }
 }
 
-void Actor::func_ov017_020c26f8(unk32 param1, const VecFx32 *param2, unk32 param3, bool param4) {
+void Actor::func_ov017_020c26f8(unk32 param1, const VecFx32* param2, unk32 param3, bool param4) {
 #pragma unused(param3)
 
-    MapManagerBase *temp_r5 = gpCourseManager->mpMapMgr;
+    MapManagerBase* temp_r5 = gpCourseManager->mpMapMgr;
     VecFx32 sp8             = *param2;
 
     if (param4) {
@@ -262,7 +262,7 @@ void Actor::func_ov017_020c26f8(unk32 param1, const VecFx32 *param2, unk32 param
     }
 }
 
-void Actor::func_ov017_020c28b4(VecFx32 *param1, UnkAngleStruct param2, unk32 param3) {
+void Actor::func_ov017_020c28b4(VecFx32* param1, UnkAngleStruct param2, unk32 param3) {
     VecFx16 sp4;
 
     sp4.x = SIN((s16) -param2.angle_s);

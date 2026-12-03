@@ -5,9 +5,9 @@
 #define K1 0x80808080
 #define K2 0xFEFEFEFF
 
-size_t strlen(const char *str) {
+size_t strlen(const char* str) {
     int length       = -1;
-    unsigned char *p = (unsigned char *) str;
+    unsigned char* p = (unsigned char*) str;
 
     do {
         length++;
@@ -16,13 +16,13 @@ size_t strlen(const char *str) {
     return length;
 }
 
-char *strcpy(char *dest, const char *src) {
+char* strcpy(char* dest, const char* src) {
     register unsigned char *destb, *fromb;
     register unsigned int w, t, align;
     register unsigned int k1, k2;
 
-    fromb = (unsigned char *) src;
-    destb = (unsigned char *) dest;
+    fromb = (unsigned char*) src;
+    destb = (unsigned char*) dest;
 
     if ((align = ((unsigned int) fromb & 3)) != ((unsigned int) destb & 3)) {
         goto bytecopy;
@@ -45,7 +45,7 @@ char *strcpy(char *dest, const char *src) {
     k1 = K1;
     k2 = K2;
 
-    w = *((int *) fromb);
+    w = *((int*) fromb);
     t = w + k2;
     t &= ~w;
     t &= k1;
@@ -54,12 +54,12 @@ char *strcpy(char *dest, const char *src) {
         goto bytecopy;
     }
 
-    --((int *) (destb));
+    --((int*) (destb));
 
     do {
-        *(++((int *) destb)) = w;
-        w                    = *(++((int *) fromb));
-        t                    = w + k2;
+        *(++((int*) destb)) = w;
+        w                   = *(++((int*) fromb));
+        t                   = w + k2;
         t &= ~w;
         t &= k1;
         if (t != 0) {
@@ -68,7 +68,7 @@ char *strcpy(char *dest, const char *src) {
     } while (true);
 
 adjust:
-    ++((int *) destb);
+    ++((int*) destb);
 bytecopy:
     if ((*destb = *fromb) == 0) {
         return dest;
@@ -83,9 +83,9 @@ bytecopy:
     return dest;
 }
 
-char *strncpy(char *dest, const char *src, size_t n) {
-    const unsigned char *p = (const unsigned char *) src;
-    unsigned char *q       = (unsigned char *) dest;
+char* strncpy(char* dest, const char* src, size_t n) {
+    const unsigned char* p = (const unsigned char*) src;
+    unsigned char* q       = (unsigned char*) dest;
 
     n++;
 
@@ -101,9 +101,9 @@ char *strncpy(char *dest, const char *src, size_t n) {
     return dest;
 }
 
-int strcmp(char *str1, char *str2) {
-    register unsigned char *left  = (unsigned char *) str1;
-    register unsigned char *right = (unsigned char *) str2;
+int strcmp(char* str1, char* str2) {
+    register unsigned char* left  = (unsigned char*) str1;
+    register unsigned char* right = (unsigned char*) str2;
     unsigned int k1, k2, align, l1, r1, x;
 
     l1 = *left;
@@ -136,16 +136,16 @@ int strcmp(char *str1, char *str2) {
     k1 = K1;
     k2 = K2;
 
-    l1 = *(unsigned int *) left;
-    r1 = *(unsigned int *) right;
+    l1 = *(unsigned int*) left;
+    r1 = *(unsigned int*) right;
     x  = l1 + k2;
     x &= ~l1;
     if (x & k1) {
         goto adjust;
     }
     while (l1 == r1) {
-        l1 = *(++((unsigned int *) (left)));
-        r1 = *(++((unsigned int *) (right)));
+        l1 = *(++((unsigned int*) (left)));
+        r1 = *(++((unsigned int*) (right)));
         x  = l1 + k2;
         if (x & k1) {
             goto adjust;
@@ -179,9 +179,9 @@ bytecopy:
     } while (true);
 }
 
-int strncmp(char *str1, char *str2, size_t n) {
-    const unsigned char *p1 = (unsigned char *) str1;
-    const unsigned char *p2 = (unsigned char *) str2;
+int strncmp(char* str1, char* str2, size_t n) {
+    const unsigned char* p1 = (unsigned char*) str1;
+    const unsigned char* p2 = (unsigned char*) str2;
     unsigned int c1, c2;
 
     n++;

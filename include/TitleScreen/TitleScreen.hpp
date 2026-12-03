@@ -8,7 +8,7 @@
 #include <nitro/g2.h>
 #include <nitro/reg.h>
 
-DECL_PTMF(TitleScreenPTMF, Input *pButtons, TouchControl *pTouchControl);
+DECL_PTMF(TitleScreenPTMF, Input* pButtons, TouchControl* pTouchControl);
 
 typedef u32 TitleScreenState;
 enum TitleScreenState_ {
@@ -96,28 +96,28 @@ public:
     void func_ov025_020c5988();
 
     // data_ov025_020c5aec
-    void func_ov025_020c5200(Input *pButtons, TouchControl *pTouchControl);
-    void func_ov025_020c5204(Input *pButtons, TouchControl *pTouchControl);
-    void func_ov025_020c5240(Input *pButtons, TouchControl *pTouchControl);
-    void func_ov025_020c53d0(Input *pButtons, TouchControl *pTouchControl);
-    void func_ov025_020c55a4(Input *pButtons, TouchControl *pTouchControl);
-    void func_ov025_020c55e4(Input *pButtons, TouchControl *pTouchControl);
+    void func_ov025_020c5200(Input* pButtons, TouchControl* pTouchControl);
+    void func_ov025_020c5204(Input* pButtons, TouchControl* pTouchControl);
+    void func_ov025_020c5240(Input* pButtons, TouchControl* pTouchControl);
+    void func_ov025_020c53d0(Input* pButtons, TouchControl* pTouchControl);
+    void func_ov025_020c55a4(Input* pButtons, TouchControl* pTouchControl);
+    void func_ov025_020c55e4(Input* pButtons, TouchControl* pTouchControl);
 
     // data_ov025_020c5b30 vtable
     /* 00 */ virtual ~TitleScreen() override;
-    /* 08 */ virtual void vfunc_08(Input *pButtons, TouchControl *pTouchControl) override;
+    /* 08 */ virtual void vfunc_08(Input* pButtons, TouchControl* pTouchControl) override;
     /* 0C */ virtual void vfunc_0C(unk32 param1) override;
-    /* 10 */ virtual void vfunc_10(unk8 *param1) override;
-    /* 14 */ virtual void vfunc_14(unk8 *param1) override;
+    /* 10 */ virtual void vfunc_10(unk8* param1) override;
+    /* 14 */ virtual void vfunc_14(unk8* param1) override;
 };
 
 class TitleScreenManager : public TitleScreenManager_Base {
 public:
     /* 000 (base) */
-    /* 154 */ GameModeBase *mpGameMode;
+    /* 154 */ GameModeBase* mpGameMode;
     /* 158 */
 
-    TitleScreenManager(UnkStruct_0204a110_Sub2 *param1) NO_INLINE {
+    TitleScreenManager(UnkStruct_0204a110_Sub2* param1) NO_INLINE {
         this->mpGameMode = NULL;
         GX_SetGraphicsMode(1, 0, 1);
         GXS_SetGraphicsMode(5);
@@ -133,9 +133,9 @@ public:
     /* 14 */ virtual void vfunc_14() override;
     /* 18 */ virtual void vfunc_18() override;
     /* 24 */ virtual void vfunc_24() override;
-    /* 28 */ virtual void vfunc_28(unk8 *param1) override;
-    /* 2C */ virtual void DrawUI(unk8 *param1) override;
+    /* 28 */ virtual void vfunc_28(unk8* param1) override;
+    /* 2C */ virtual void DrawUI(unk8* param1) override;
     /* 38 */ virtual void vfunc_38(u32 sceneIndex, u8 roomIndex, unk16 param3, unk16 param4) override;
 
-    static GameModeManagerBase *Create(UnkStruct_0204a110_Sub2 *param1);
+    static GameModeManagerBase* Create(UnkStruct_0204a110_Sub2* param1);
 };

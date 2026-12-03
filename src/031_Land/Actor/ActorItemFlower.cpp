@@ -31,7 +31,7 @@ static PTMF<ActorItemFlower> data_ov031_02114174[ActorItemFlowerState_Max] = {
 
 DECL_PROFILE(ActorProfileItemFlower);
 
-Actor *ActorProfileItemFlower::Create() {
+Actor* ActorProfileItemFlower::Create() {
     return new(HeapIndex_2) ActorItemFlower();
 }
 

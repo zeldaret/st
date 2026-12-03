@@ -27,7 +27,7 @@ void SaveManager::func_ov017_020c2b68(u16 param1) {
     gSaveManager.func_ov000_020a0b58();
 }
 
-void SaveManager::func_ov017_020c2c08(GameSaveSlot *param1) {
+void SaveManager::func_ov017_020c2c08(GameSaveSlot* param1) {
     SaveSlot::func_ov000_020a1028(&param1->mInfoData);
 
     MI_CpuClearFast(&param1->mTreasureData, sizeof(SaveTreasureData));
@@ -37,15 +37,15 @@ void SaveManager::func_ov017_020c2c08(GameSaveSlot *param1) {
 
     //! TODO: clarify what is `SaveFile_00000_2600_Data` exactly
     MI_CpuClearFast(&param1->mUnk_2600, sizeof(SaveFile_00000_2600_Data));
-    for (int var_r7_2 = 0; var_r7_2 < ARRAY_LEN(((SaveTreasureData *) &param1->mUnk_2600)->unk_3C); var_r7_2++) {
-        ((SaveTreasureData *) &param1->mUnk_2600)->unk_3C[var_r7_2] = -1;
+    for (int var_r7_2 = 0; var_r7_2 < ARRAY_LEN(((SaveTreasureData*) &param1->mUnk_2600)->unk_3C); var_r7_2++) {
+        ((SaveTreasureData*) &param1->mUnk_2600)->unk_3C[var_r7_2] = -1;
     }
 
     gpCourseManager->func_ov000_02081ca0();
     data_027e0ce0->func_ov000_0208ba40(&param1->mInfoData.inventory.data);
     data_027e0ce0->mUnk_34->func_ov024_020d3c60(&param1->mInfoData.unk_0D8);
 
-    EntranceInfo *pInfos         = &data_027e09a4->mUnk_14;
+    EntranceInfo* pInfos         = &data_027e09a4->mUnk_14;
     param1->mInfoData.unk_000    = this->mUnk_000->unk_00;
     param1->mInfoData.unk_004    = 0;
     param1->mInfoData.sceneIndex = pInfos->sceneIndex;
@@ -61,7 +61,7 @@ void SaveManager::func_ov017_020c2c08(GameSaveSlot *param1) {
     VecFx32_Copy(&gpCourseManager->mUnk_24, &param1->mInfoData.unk_008);
 
     param1->mInfoData.mUnk_02C = data_027e09a4->mUnk_28;
-    UnkStruct_027e09a4_2C *ptr = &data_027e09a4->mUnk_40;
+    UnkStruct_027e09a4_2C* ptr = &data_027e09a4->mUnk_40;
     VecFx32_Copy(&data_027e09a4->mUnk_40.mUnk_04, &param1->mInfoData.mUnk_01C);
     param1->mInfoData.mSceneIndex = ptr->mSceneIndex;
     param1->mInfoData.mUnk_02A    = ptr->mUnk_10;
@@ -103,7 +103,7 @@ void SaveManager::func_ov017_020c2c08(GameSaveSlot *param1) {
     MI_CpuCopyFast(&param1->mTreasureData, &param1->mUnk_2600, sizeof(param1->mTreasureData));
 }
 
-bool SaveManager::func_ov017_020c2f88(GameSaveSlot *param1) {
+bool SaveManager::func_ov017_020c2f88(GameSaveSlot* param1) {
     if (this->mUnk_214 != 0) {
         return false;
     }
@@ -130,7 +130,7 @@ void SaveManager::func_ov017_020c2fc4(u16 param1) {
     gSaveManager.func_ov000_020a0b58();
 }
 
-bool SaveManager::func_ov017_020c3040(GameSaveSlot *param1, unk32 param2) {
+bool SaveManager::func_ov017_020c3040(GameSaveSlot* param1, unk32 param2) {
     if (this->mUnk_206 < 0) {
         return false;
     }
@@ -139,9 +139,9 @@ bool SaveManager::func_ov017_020c3040(GameSaveSlot *param1, unk32 param2) {
         return false;
     }
 
-    param1->mUnk_1D00.unk_0FE = MATH_CalcCRC16(
-        &this->mUnk_004, param1, offsetof(GameSaveSlot, mUnk_1D00) + offsetof(SaveFile_00000_1D00_Data, unk_0FE));
-    this->mUnk_208 = param2;
+    param1->mUnk_1D00.unk_0FE = MATH_CalcCRC16(&this->mUnk_004, param1,
+                                               offsetof(GameSaveSlot, mUnk_1D00) + offsetof(SaveFile_00000_1D00_Data, unk_0FE));
+    this->mUnk_208            = param2;
     this->func_ov000_020a0b2c(SaveManager::func_ov017_020c2fc4, param1);
     return true;
 }

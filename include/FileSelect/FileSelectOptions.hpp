@@ -30,7 +30,7 @@ public:
 
 class UnkStruct_ov019_020d24c8_2C_24_FB0 {
 public:
-    /* 00 */ UnkSystem2_UnkSubSystem5 *mUnk_00[6];
+    /* 00 */ UnkSystem2_UnkSubSystem5* mUnk_00[6];
     /* 18 */
 
     UnkStruct_ov019_020d24c8_2C_24_FB0() {}
@@ -38,7 +38,7 @@ public:
 
 class UnkStruct_ov019_020d24c8_2C_24_FB8 {
 public:
-    /* 00 */ UnkSystem2_UnkSubSystem1_Derived1 *mUnk_00[6];
+    /* 00 */ UnkSystem2_UnkSubSystem1_Derived1* mUnk_00[6];
     /* 18 */
 
     UnkStruct_ov019_020d24c8_2C_24_FB8() {}
@@ -68,10 +68,10 @@ public:
     /* 0EF0 */ UnkSystem2_UnkSubSystem1_Derived1 mUnk_EF0; // left arrow
     /* 0F50 */ UnkSystem2_UnkSubSystem1_Derived1 mUnk_F50; // right arrow
 
-    /* 0FB0 */ UnkStruct_ov019_020d24c8_2C_24_FB0 *mUnk_FB0;
-    /* 0FB4 */ UnkStruct_ov019_020d24c8_2C_24_FB0 *mUnk_FB4;
-    /* 0FB8 */ UnkStruct_ov019_020d24c8_2C_24_FB8 *mUnk_FB8;
-    /* 0FBC */ UnkStruct_ov019_020d24c8_2C_24_FB8 *mUnk_FBC;
+    /* 0FB0 */ UnkStruct_ov019_020d24c8_2C_24_FB0* mUnk_FB0;
+    /* 0FB4 */ UnkStruct_ov019_020d24c8_2C_24_FB0* mUnk_FB4;
+    /* 0FB8 */ UnkStruct_ov019_020d24c8_2C_24_FB8* mUnk_FB8;
+    /* 0FBC */ UnkStruct_ov019_020d24c8_2C_24_FB8* mUnk_FBC;
     /* 0FC0 */ u8 mUnk_FC0;
     /* 0FC1 */ u8 mUnk_FC1;
     /* 0FC2 */ u8 mUnk_FC2;
@@ -80,7 +80,7 @@ public:
     /* 103E */ unk16 mUnk_103E;
     /* 1040 */
 
-    UnkStruct_ov019_020d24c8_2C_24(GameModeManagerBase_104_0C *param1, s32 saveSlotIndex);
+    UnkStruct_ov019_020d24c8_2C_24(GameModeManagerBase_104_0C* param1, s32 saveSlotIndex);
     ~UnkStruct_ov019_020d24c8_2C_24();
 
     void func_ov019_020ce414();
@@ -163,8 +163,8 @@ public:
 
     // data_ov019_020d2200 vtable
     /* 00 */ virtual ~FileSelectOptions() override;
-    /* 08 */ virtual void vfunc_08(Input *pButtons, TouchControl *pTouchControl) override;
-    /* 10 */ virtual void vfunc_10(unk8 *param1) override;
+    /* 08 */ virtual void vfunc_08(Input* pButtons, TouchControl* pTouchControl) override;
+    /* 10 */ virtual void vfunc_10(unk8* param1) override;
 
-    static GameModeManagerBase_104 *Create(void *param1, s32 saveSlotIndex);
+    static GameModeManagerBase_104* Create(void* param1, s32 saveSlotIndex);
 };

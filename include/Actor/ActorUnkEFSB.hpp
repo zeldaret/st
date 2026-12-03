@@ -31,7 +31,7 @@ public:
 
     ActorProfileUnkEFSB();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkEFSB *GetProfile();
+    static ActorProfileUnkEFSB* GetProfile();
 };

@@ -6,7 +6,7 @@
 
 THUMB_BEGIN
 
-void UnkStruct_027e0d2c::Create(UnkStruct_ItemManager_20_04 *param1) {
+void UnkStruct_027e0d2c::Create(UnkStruct_ItemManager_20_04* param1) {
     new(HeapIndex_1) UnkStruct_027e0d2c(param1);
 }
 
@@ -24,11 +24,11 @@ bool UnkStruct_027e0d2c::func_ov031_020d95ec(RefStruct ref) {
     return this->mUnk_00->mUnk_008.mUnk_32C.func_ov031_020d9ccc(ref) != 0;
 }
 
-void UnkStruct_027e0d2c::func_ov031_020d961c(RefStruct *pRef, UnkStruct_027e0d2c *thisx) {
+void UnkStruct_027e0d2c::func_ov031_020d961c(RefStruct* pRef, UnkStruct_027e0d2c* thisx) {
     *pRef = thisx->mUnk_00->mRef;
 }
 
-bool UnkStruct_027e0d2c::func_ov031_020d962c(VecFx32 *param1, unk32 param2, VecFx32 *param3, RefStruct *param4) {
+bool UnkStruct_027e0d2c::func_ov031_020d962c(VecFx32* param1, unk32 param2, VecFx32* param3, RefStruct* param4) {
     return this->mUnk_00->mUnk_008.func_ov031_020dc700(param1, param2, param3, param4);
 }
 

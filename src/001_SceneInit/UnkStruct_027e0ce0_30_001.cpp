@@ -7,9 +7,9 @@
 
 extern fx32 data_ov000_020afd14;
 
-UnkStruct_027e0ce0_30_00::UnkStruct_027e0ce0_30_00(UnkStruct_027e0ce0_38 *param1, UnkStruct_027e0ce0_3C *param2,
-                                                   UnkStruct_027e0ce0_40 *param3, PlayerLinkActor *pLink,
-                                                   PlayerActorBase *pZelda) {
+UnkStruct_027e0ce0_30_00::UnkStruct_027e0ce0_30_00(UnkStruct_027e0ce0_38* param1, UnkStruct_027e0ce0_3C* param2,
+                                                   UnkStruct_027e0ce0_40* param3, PlayerLinkActor* pLink,
+                                                   PlayerActorBase* pZelda) {
     this->mUnk_00[PlayerType_Link].x = 0;
     this->mUnk_00[PlayerType_Link].y = 0;
     this->mUnk_00[PlayerType_Link].z = 0;
@@ -37,7 +37,7 @@ UnkStruct_027e0ce0_30_00::UnkStruct_027e0ce0_30_00(UnkStruct_027e0ce0_38 *param1
             VecFx32_Copy(&param2->mUnk_00[PlayerType_Link], &this->mUnk_00[PlayerType_Link]);
         } else {
             //! TODO: fake match
-            func_ov000_0208dd60(*(unk32 *volatile *) &pLink, this);
+            func_ov000_0208dd60(*(unk32* volatile*) &pLink, this);
         }
 
         this->mUnk_00[PlayerType_Link].y += data_ov000_020afd14;
@@ -62,16 +62,16 @@ void UnkStruct_027e0ce0_30::func_ov001_020bbf00(int index, unk32 param2) {
     this->mUnk_08[index] = new(HeapIndex_1) UnkStruct_027e0ce0_30_08(param2);
 }
 
-void UnkStruct_027e0ce0_30::func_ov001_020bbf24(UnkStruct_027e0ce0_38 *param1) {
+void UnkStruct_027e0ce0_30::func_ov001_020bbf24(UnkStruct_027e0ce0_38* param1) {
     this->mUnk_00 = new(HeapIndex_1) UnkStruct_027e0ce0_30_00(param1, NULL, 0x00, NULL, 0x00);
 }
 
-void UnkStruct_027e0ce0_30::func_ov001_020bbf50(UnkStruct_027e0ce0_3C *param1) {
+void UnkStruct_027e0ce0_30::func_ov001_020bbf50(UnkStruct_027e0ce0_3C* param1) {
     this->mUnk_00 = new(HeapIndex_1) UnkStruct_027e0ce0_30_00(NULL, param1, 0x00, NULL, 0x00);
 }
 
-void UnkStruct_027e0ce0_30::func_ov001_020bbf7c(UnkStruct_027e0ce0_40 *param1, PlayerLinkActor *param2,
-                                                PlayerActorBase *param3) {
+void UnkStruct_027e0ce0_30::func_ov001_020bbf7c(UnkStruct_027e0ce0_40* param1, PlayerLinkActor* param2,
+                                                PlayerActorBase* param3) {
     this->mUnk_00 = new(HeapIndex_1) UnkStruct_027e0ce0_30_00(NULL, NULL, param1, param2, param3);
 
     if (gOverlayManager.IsPlayerSub()) {

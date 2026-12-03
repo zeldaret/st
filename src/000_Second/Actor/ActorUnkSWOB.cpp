@@ -9,7 +9,7 @@
 
 DECL_PROFILE(ActorProfileUnkSWOB);
 
-Actor *ActorProfileUnkSWOB::Create() {
+Actor* ActorProfileUnkSWOB::Create() {
     return new(HeapIndex_2) ActorUnkSWOB();
 }
 

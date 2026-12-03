@@ -10,7 +10,7 @@ static MapObject_10_Pot data_ov058_0215775c = MapObject_10_Pot();
 
 DECL_PROFILE(MapObjectProfileUnkSTNE);
 
-MapObject *MapObjectProfileUnkSTNE::Create() {
+MapObject* MapObjectProfileUnkSTNE::Create() {
     return new(HeapIndex_ITCM) MapObjectUnkSTNE();
 }
 
@@ -38,7 +38,7 @@ MapObjectUnkSTNE::MapObjectUnkSTNE() :
     SET_FLAG(this->mFlags, MapObjFlag_8);
 }
 
-bool MapObjectUnkSTNE::vfunc_1C(RefStruct param1, unk32 param2, VecFx32 *param3) {
+bool MapObjectUnkSTNE::vfunc_1C(RefStruct param1, unk32 param2, VecFx32* param3) {
 #pragma unused(param3)
     switch (param2) {
         case 0x0:
@@ -48,7 +48,7 @@ bool MapObjectUnkSTNE::vfunc_1C(RefStruct param1, unk32 param2, VecFx32 *param3)
 
         case 0x4:
             if (data_027e0d38->func_ov031_020d9c04(0x2, 0x0, 0x0)) {
-                Actor *actor = gpActorManager->func_01fff3b4(param1);
+                Actor* actor = gpActorManager->func_01fff3b4(param1);
                 if (actor != NULL) {
                     this->mAngle.angle_s = actor->mAngle.angle_s;
                     this->SetState(0x3, 0x0);
@@ -111,8 +111,8 @@ bool MapObjectUnkSTNE::func_ov058_0214efb8() {
 }
 
 // non-matching
-void MapObjectUnkSTNE::vfunc_24(MapObject *param1, VecFx32 param2) {
-    ((MapObjectPot_Base *) param1)->MapObjectPot_Base::vfunc_24(param1, param2);
+void MapObjectUnkSTNE::vfunc_24(MapObject* param1, VecFx32 param2) {
+    ((MapObjectPot_Base*) param1)->MapObjectPot_Base::vfunc_24(param1, param2);
 }
 
 bool MapObjectUnkSTNE::vfunc_4C() {

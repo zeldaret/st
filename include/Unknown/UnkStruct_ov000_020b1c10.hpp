@@ -12,7 +12,7 @@ public:
     /* 20 */ u16 mUnk_20;
     /* 22 */
 
-    UnkStruct_ov000_020b1c10(Vec2s *param1, unk32 param2);
+    UnkStruct_ov000_020b1c10(Vec2s* param1, unk32 param2);
 
     /* 00 */ virtual void vfunc_00(void);
 };

@@ -3,7 +3,7 @@
 
 DECL_PROFILE(ActorProfileEventIcon);
 
-Actor *ActorProfileEventIcon::Create() {
+Actor* ActorProfileEventIcon::Create() {
     return new(HeapIndex_2) ActorEventIcon();
 }
 

@@ -7,11 +7,11 @@
 
 class UnkStruct_027e0d08 : public AutoInstance<UnkStruct_027e0d08> {
 public:
-    /* 00 */ void *mUnk_00;
-    /* 04 */ s16 *mUnk_04;
-    /* 08 */ s16 *mUnk_08;
-    /* 0C */ s16 *mUnk_0C;
-    /* 10 */ s16 *mUnk_10;
+    /* 00 */ void* mUnk_00;
+    /* 04 */ s16* mUnk_04;
+    /* 08 */ s16* mUnk_08;
+    /* 0C */ s16* mUnk_0C;
+    /* 10 */ s16* mUnk_10;
     /* 14 */ u32 mUnk_14;
     /* 18 */ u32 mUnk_18;
     /* 1C */ unk32 mUnk_1C;
@@ -42,10 +42,10 @@ public:
     void func_ov024_020d5dd4(unk32 param1);
     void func_ov024_020d5e20();
     void func_ov024_020d5fac();
-    void func_ov024_020d5fe4(s16 *param1, s16 *param2, u32 param3);
+    void func_ov024_020d5fe4(s16* param1, s16* param2, u32 param3);
 
-    static UnkStruct_027e0d08 *Create();
-    static void func_ov024_020d5fb8(s16 *param1, s16 *param2, u32 param3);
+    static UnkStruct_027e0d08* Create();
+    static void func_ov024_020d5fb8(s16* param1, s16* param2, u32 param3);
 };
 
-extern UnkStruct_027e0d08 *data_027e0d08;
+extern UnkStruct_027e0d08* data_027e0d08;

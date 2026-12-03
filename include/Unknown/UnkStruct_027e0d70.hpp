@@ -12,4 +12,4 @@ public:
     void func_ov071_0215eb18();
 };
 
-extern UnkStruct_027e0d70 *data_027e0d70;
+extern UnkStruct_027e0d70* data_027e0d70;

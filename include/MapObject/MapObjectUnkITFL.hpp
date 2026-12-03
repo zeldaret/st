@@ -30,7 +30,7 @@ public:
     MapObjectProfileUnkITFL();
     ~MapObjectProfileUnkITFL();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkITFL *GetProfile();
+    static MapObjectProfileUnkITFL* GetProfile();
 };

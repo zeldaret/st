@@ -114,8 +114,8 @@ unk32 UnkSystem1_ov019_Derived1::func_ov019_020c5540(bool param1, unk16 param2) 
         if (param1 != 1 || this->mUnk_18 != 0) {
             this->mUnk_18                             = param2;
             unk32 sVar1                               = this->mUnk_18 + 1;
-            UnkStruct_ov000_020b504c_0C_Base *pTest   = data_ov000_020b504c.func_ov000_02067bc4(0);
-            pTest->mUnk_08->mUnk_020.mCellAnim.unk_34 = (void *) sVar1; //! TODO: real?
+            UnkStruct_ov000_020b504c_0C_Base* pTest   = data_ov000_020b504c.func_ov000_02067bc4(0);
+            pTest->mUnk_08->mUnk_020.mCellAnim.unk_34 = (void*) sVar1; //! TODO: real?
         }
 
         return 1;

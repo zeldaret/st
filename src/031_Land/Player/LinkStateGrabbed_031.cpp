@@ -11,7 +11,7 @@
 #include "nitro/fx/consts.h"
 #include "nitro/math.h"
 
-LinkStateGrabbed::LinkStateGrabbed(PlayerLinkActor_A0_84 *param1) :
+LinkStateGrabbed::LinkStateGrabbed(PlayerLinkActor_A0_84* param1) :
     LinkStateBase(param1),
     mUnk_54(0x00),
     mUnk_58(0),
@@ -28,7 +28,7 @@ LinkStateGrabbed::LinkStateGrabbed(PlayerLinkActor_A0_84 *param1) :
     mUnk_70(-2) {}
 
 LinkStateGrabbed::~LinkStateGrabbed() {
-    PlayerLinkActor *pLink = this->mpLink;
+    PlayerLinkActor* pLink = this->mpLink;
 
     pLink->mUnk_38.mUnk_00.mUnk_08 &= ~0x04;
 
@@ -89,10 +89,10 @@ bool LinkStateGrabbed::func_ov031_020dd570() {
 
 extern unk16 data_ov000_020ace80;
 
-void LinkStateGrabbed::vfunc_0C(const UnkStruct_PlayerGet_vfunc_0C_param1 *param1) {
+void LinkStateGrabbed::vfunc_0C(const UnkStruct_PlayerGet_vfunc_0C_param1* param1) {
     unk32 sp18;
     s32 var_r2;
-    UnkStruct_027e0ce0_40 *temp_r1_2;
+    UnkStruct_027e0ce0_40* temp_r1_2;
 
     STACK_PAD(8);
 
@@ -225,7 +225,7 @@ void LinkStateGrabbed::vfunc_10(LinkState state, unk32 param2) {
 
             this->mUnk_64++;
 
-            if (*(u32 *) &this->mUnk_30->mUnk_34.mUnk_00 & 8) {
+            if (*(u32*) &this->mUnk_30->mUnk_34.mUnk_00 & 8) {
                 if (data_027e0ce0->mHealth == 0) {
                     this->mUnk_30->mUnk_34.mUnk_00 &= ~0x08;
                     return;

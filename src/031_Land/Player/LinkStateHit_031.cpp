@@ -46,7 +46,7 @@ static const UnkStruct_ov031_02110798 data_ov031_02110798[] = {
     {0x0000, 0x0000, 0x1000, 0x0000, 0xF666, 0xFFFF, 0x00, 0x00, DEG_TO_ANG(0), FX_F32_TO_FX32(0.0f)},
 };
 
-LinkStateHit::LinkStateHit(PlayerLinkActor_A0_84 *param1) :
+LinkStateHit::LinkStateHit(PlayerLinkActor_A0_84* param1) :
     LinkStateBase(param1),
     mUnk_54(-1),
     mUnk_58(0x00),
@@ -77,7 +77,7 @@ LinkStateHit::~LinkStateHit() {
     this->mUnk_BC.func_ov031_020e05fc();
 }
 
-void LinkStateHit::func_ov031_020de388(fx32 param1, VecFx32 *param2) {
+void LinkStateHit::func_ov031_020de388(fx32 param1, VecFx32* param2) {
     fx32 unk_10 = data_ov031_02110798[this->mUnk_54].unk_10;
     u16 unk_0E  = data_ov031_02110798[this->mUnk_54].unk_0E;
 
@@ -97,7 +97,7 @@ inline fx32 inline_fn(fx32 param1) {
     return FX32_ONE - param1;
 }
 
-void LinkStateHit::func_ov031_020de458(fx32 param1, VecFx32 *param2) {
+void LinkStateHit::func_ov031_020de458(fx32 param1, VecFx32* param2) {
     switch (this->mUnk_54) {
         case 0:
         case 4: {
@@ -148,7 +148,7 @@ void LinkStateHit::func_ov031_020de458(fx32 param1, VecFx32 *param2) {
     }
 }
 
-bool LinkStateHit::func_ov031_020de664(fx32 param1, Sphere *param2, Sphere *param3) {
+bool LinkStateHit::func_ov031_020de664(fx32 param1, Sphere* param2, Sphere* param3) {
     if (this->mUnk_54 == -1 || this->mUnk_74 <= 0 || this->mUnk_CF) {
         if (param2 != NULL) {
             VecFx32_Copy(&data_027e07d4, &param2->center);
@@ -192,7 +192,7 @@ void LinkStateHit::func_ov031_020de80c(unk32 param1) {
     }
 }
 
-bool LinkStateHit::func_ov031_020de838(VecFx32 *param1, VecFx32 *param2, UnkStruct_ov031_02112b40 *param3) {
+bool LinkStateHit::func_ov031_020de838(VecFx32* param1, VecFx32* param2, UnkStruct_ov031_02112b40* param3) {
     bool var_r4 = false;
 
     VecFx32 sp0;
@@ -246,7 +246,7 @@ LinkState LinkStateHit::func_ov031_020de944(LinkState state) {
     return (func_ov000_020704c8()->Next32(0) & 0x80000000) ? LinkState_36 : LinkState_37;
 }
 
-unk32 LinkStateHit::func_ov031_020de9a8(const UnkStruct_ov000_0208a38c *param1) {
+unk32 LinkStateHit::func_ov031_020de9a8(const UnkStruct_ov000_0208a38c* param1) {
     if (param1->mUnk_00 != 0x04) {
         return 0x00;
     }
@@ -263,7 +263,7 @@ unk32 LinkStateHit::func_ov031_020de9a8(const UnkStruct_ov000_0208a38c *param1) 
     }
 
     s16 sp0;
-    func_ov000_0205d65c(&sp0, this->mUnk_34, (VecFx32 *) &param1->mUnk_04, *this->mUnk_40);
+    func_ov000_0205d65c(&sp0, this->mUnk_34, (VecFx32*) &param1->mUnk_04, *this->mUnk_40);
     this->mUnk_40->angle_s = sp0;
     return func_ov000_02090154(var_r4);
 }
@@ -273,7 +273,7 @@ unk32 LinkStateHit::vfunc_00() {
     RefStruct spC;
     s16 sp0;
     s32 var_r6                     = 0x00;
-    UnkStruct_027e0ce0_40 *temp_r8 = this->mUnk_24;
+    UnkStruct_027e0ce0_40* temp_r8 = this->mUnk_24;
 
     STACK_PAD(4);
 
@@ -301,10 +301,10 @@ unk32 LinkStateHit::vfunc_00() {
     return var_r6;
 }
 
-void LinkStateHit::vfunc_0C(const UnkStruct_PlayerGet_vfunc_0C_param1 *param1) {
+void LinkStateHit::vfunc_0C(const UnkStruct_PlayerGet_vfunc_0C_param1* param1) {
     unk32 sp0;
     s32 var_r0;
-    VecFx32 *temp_r0_3;
+    VecFx32* temp_r0_3;
     fx32 x, z;
 
     this->mUnk_2C->mUnk_58 = 0x00;
@@ -415,9 +415,9 @@ void LinkStateHit::vfunc_0C(const UnkStruct_PlayerGet_vfunc_0C_param1 *param1) {
     }
 }
 
-static inline BOOL UnkInline1(LinkStateHit *thisx) {
+static inline BOOL UnkInline1(LinkStateHit* thisx) {
     //! TODO: fake match? the inline is technically not required
-    if (*(u16 *) ((u8 *) &data_ov031_02110798[0].unk_04 + (thisx->mUnk_54 * sizeof(UnkStruct_ov031_02110798)) + 0x12) & 0x01) {
+    if (*(u16*) ((u8*) &data_ov031_02110798[0].unk_04 + (thisx->mUnk_54 * sizeof(UnkStruct_ov031_02110798)) + 0x12) & 0x01) {
         return true;
     }
 
@@ -624,7 +624,7 @@ void LinkStateHit::vfunc_10(LinkState state, unk32 param2) {
                                         case 7:
                                             if (this->mUnk_D2 < 0x0F) {
                                                 if (this->mUnk_4C->func_02015080(0xC000) != 0x00) {
-                                                    ModelRender_UnkSystem1 *ptr = this->mUnk_48->mUnk_028;
+                                                    ModelRender_UnkSystem1* ptr = this->mUnk_48->mUnk_028;
                                                     this->mUnk_48->mUnk_020->mUnk_00.func_ov000_020577f8(0x6000);
                                                     ptr->mUnk_00.func_ov000_020577f8(0x6000);
                                                     this->mUnk_BC.func_ov031_020e0368(*this->mUnk_40, this->mUnk_54);
@@ -637,7 +637,7 @@ void LinkStateHit::vfunc_10(LinkState state, unk32 param2) {
                                         case 8:
                                             if (this->mUnk_D2 < 0x11) {
                                                 if (this->mUnk_4C->func_02015080(0xB000) != 0x00) {
-                                                    ModelRender_UnkSystem1 *ptr = this->mUnk_48->mUnk_028;
+                                                    ModelRender_UnkSystem1* ptr = this->mUnk_48->mUnk_028;
                                                     this->mUnk_48->mUnk_020->mUnk_00.func_ov000_020577f8(0x6000);
                                                     ptr->mUnk_00.func_ov000_020577f8(0x6000);
                                                     this->mUnk_BC.func_ov031_020e0368(*this->mUnk_40, this->mUnk_54);
@@ -709,8 +709,7 @@ void LinkStateHit::vfunc_10(LinkState state, unk32 param2) {
                                     switch (this->mUnk_48->mUnk_030.mUnk_0E) {
                                         case 7:
                                             if (this->mUnk_38->y > 0 && this->mUnk_B4 > 0) {
-                                                var_r6_2 -=
-                                                    FX_MUL(var_r6_2 - temp_r5, FX_Div(this->mUnk_38->y, this->mUnk_B4));
+                                                var_r6_2 -= FX_MUL(var_r6_2 - temp_r5, FX_Div(this->mUnk_38->y, this->mUnk_B4));
                                             }
 
                                             this->mUnk_4C->mUnk_08 = var_r6_2;
@@ -752,8 +751,7 @@ void LinkStateHit::vfunc_10(LinkState state, unk32 param2) {
                                             break;
                                         }
                                         case 9:
-                                            this->func_ov031_020de8ec(FX_Div(this->mUnk_4C->mUnk_08, var_r6_2 * 2) +
-                                                                      FX32_HALF);
+                                            this->func_ov031_020de8ec(FX_Div(this->mUnk_4C->mUnk_08, var_r6_2 * 2) + FX32_HALF);
                                             break;
                                         default:
                                             break;
@@ -829,7 +827,7 @@ void LinkStateHit::vfunc_10(LinkState state, unk32 param2) {
                                             fx32 x = ROUND_FX32(SIN(spE) * ROUND_FX32(var_r6_3 * 0x571));
                                             fx32 z = ROUND_FX32(COS(spE) * ROUND_FX32(var_r6_3 * 0x571));
 
-                                            VecFx32 *temp_r2_8 = this->mUnk_3C;
+                                            VecFx32* temp_r2_8 = this->mUnk_3C;
                                             temp_r2_8->x       = x;
                                             temp_r2_8->y       = 0;
                                             temp_r2_8->z       = z;
@@ -897,7 +895,7 @@ void LinkStateHit::vfunc_10(LinkState state, unk32 param2) {
                                             VecFx32_Copy(this->mUnk_34, &this->mUnk_60);
                                             this->mUnk_60.y += var_r10_2;
 
-                                            fx32 z = *(fx32 *) &spCC.center.z - this->mUnk_60.z;
+                                            fx32 z = *(fx32*) &spCC.center.z - this->mUnk_60.z;
                                             fx32 x = spCC.center.x - this->mUnk_60.x;
                                             spA8.y = 0;
                                             spA8.x = x;
@@ -991,8 +989,8 @@ void LinkStateHit::vfunc_10(LinkState state, unk32 param2) {
                                         }
 
                                         data_027e09c0->func_ov000_0207e58c(this->mUnk_78.mUnk_04, 8, var_r3, &this->mUnk_78);
-                                        data_027e0ce0->func_ov000_0208bc1c(PlayerType_Zelda, 0x00, 0x15,
-                                                                           &this->mUnk_78.mUnk_0C, 0x00, 0x00);
+                                        data_027e0ce0->func_ov000_0208bc1c(PlayerType_Zelda, 0x00, 0x15, &this->mUnk_78.mUnk_0C,
+                                                                           0x00, 0x00);
                                     }
                                 }
 
@@ -1095,7 +1093,7 @@ bool LinkStateHit::func_ov031_020e0110(unk32 param1, fx32 param2) {
     func_ov031_020e0d98(param1, this->mpLink->mUnk_50.mUnk_00.Copy(), this->mUnk_34, &sp8, *this->mUnk_40);
 
     if (param2 > 0) {
-        VecFx32 *pVec = this->mUnk_38;
+        VecFx32* pVec = this->mUnk_38;
 
         fx16 angle = this->mUnk_40->angle_s - DEG_TO_ANG(180);
         (void) ((f32) angle);

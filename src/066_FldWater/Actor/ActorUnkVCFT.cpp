@@ -974,7 +974,7 @@ static u16 data_ov066_02161d60[] = {0x30D0, 0x30B0, 0x0000, 0x0000};
 
 DECL_PROFILE(ActorProfileUnkVCFT);
 
-Actor *ActorProfileUnkVCFT::Create() {
+Actor* ActorProfileUnkVCFT::Create() {
     return new(HeapIndex_2) ActorUnkVCFT();
 }
 
@@ -986,7 +986,7 @@ ActorProfileUnkVCFT::ActorProfileUnkVCFT() :
     this->vfunc_04()->mUnk_15 = 1;
 }
 
-ActorUnkVCFT_328::ActorUnkVCFT_328(ActorUnkVCFT *pActor) :
+ActorUnkVCFT_328::ActorUnkVCFT_328(ActorUnkVCFT* pActor) :
     ActorUnkVCFT_328_Base(data_ov066_0216080c),
     mUnk_34(pActor),
     mUnk_38(1),
@@ -1642,7 +1642,7 @@ bool ActorUnkVCFT_328::vfunc_08(void) {
     return true;
 }
 
-void ActorUnkVCFT_328::func_ov066_0215ac68(UnkDataStruct5 *param1) {
+void ActorUnkVCFT_328::func_ov066_0215ac68(UnkDataStruct5* param1) {
     this->mUnk_30 = param1;
 }
 
@@ -1667,7 +1667,7 @@ ActorUnkVCFT::ActorUnkVCFT() :
 
 unk32 ActorUnkVCFT::vfunc_7C(unk32 param1) {
     UnkStackStruct2 sp0;
-    UnkStruct_ov000_020b504c_28 *temp_r0;
+    UnkStruct_ov000_020b504c_28* temp_r0;
 
     switch (param1) {
         case 0:
@@ -1787,9 +1787,9 @@ unk32 ActorUnkVCFT::vfunc_7C(unk32 param1) {
             data_027e09bc->mUnk_04[1][0]->func_ov000_0207834c(&this->mPos, &sp0, 0);
 
             temp_r0                                              = data_ov000_020b504c.func_ov000_02067bc4(0);
-            temp_r0->mUnk_08->mUnk_020.mCellAnim.unk_34          = (void *) 0xC;
+            temp_r0->mUnk_08->mUnk_020.mCellAnim.unk_34          = (void*) 0xC;
             temp_r0->mUnk_08->mUnk_020.mCellAnim.unk_38          = 1;
-            temp_r0->mUnk_08->mUnk_020.mCellAnim.animCtrl.unk_1C = (void *) UnkMsgDataStruct1::func_ov066_0215b2f4;
+            temp_r0->mUnk_08->mUnk_020.mCellAnim.animCtrl.unk_1C = (void*) UnkMsgDataStruct1::func_ov066_0215b2f4;
             break;
         case 3:
             GetAdventureModeManager()->func_ov024_020c6a48(4, 1);
@@ -1835,18 +1835,18 @@ unk32 ActorUnkVCFT::vfunc_7C(unk32 param1) {
     return 1;
 }
 
-void UnkMsgDataStruct1::func_ov066_0215b2f4(UnkMsgDataStruct1 *thisx, s32 param2) {
+void UnkMsgDataStruct1::func_ov066_0215b2f4(UnkMsgDataStruct1* thisx, s32 param2) {
     UnkStruct_ov000_020b3000 sp4(ActorId_VCFT);
 
-    Actor **temp_r0 = gpActorManager->func_01fff350(&sp4, gpActorManager->mActorTable);
+    Actor** temp_r0 = gpActorManager->func_01fff350(&sp4, gpActorManager->mActorTable);
 
-    ActorUnkVCFT *var_r3 = NULL;
+    ActorUnkVCFT* var_r3 = NULL;
     if (temp_r0 != gpActorManager->mUnk_08) {
         RefStruct ref = (*temp_r0)->mRef;
-        var_r3        = (ActorUnkVCFT *) gpActorManager->func_01fff3b4(ref);
+        var_r3        = (ActorUnkVCFT*) gpActorManager->func_01fff3b4(ref);
     }
 
-    UnkStruct_ov000_020b504c_Sub3 *ptr = data_ov000_020b504c.mUnk_000;
+    UnkStruct_ov000_020b504c_Sub3* ptr = data_ov000_020b504c.mUnk_000;
 
     //! @bug: `var_r3` can be NULL
     switch (param2) {
@@ -1943,8 +1943,8 @@ void ActorUnkVCFT::vfunc_2C(unk32 param1) {
         this->mUnk_3B0.mUnk_1C = Vec2s(0x80, 0xA0);
 #endif
 
-        UnkStruct_027e0954_00 *ptr = &data_027e0954->mUnk_00[1];
-        ptr->mUnk_04.Prepend((ActorUnkVCFT_3B0 *) GetLinkListRef(this->mUnk_3B0));
+        UnkStruct_027e0954_00* ptr = &data_027e0954->mUnk_00[1];
+        ptr->mUnk_04.Prepend((ActorUnkVCFT_3B0*) GetLinkListRef(this->mUnk_3B0));
     }
 }
 
@@ -2030,12 +2030,12 @@ void ActorUnkVCFT::func_ov066_0215b864(s32 index) {
 
 void ActorUnkVCFT::func_ov066_0215b8c4(void) {
     UnkStruct_ov000_020b3000 sp0(ActorId_RMW0);
-    ActorManager *pActorMgr = gpActorManager;
+    ActorManager* pActorMgr = gpActorManager;
 
-    Actor **temp_r0 = pActorMgr->func_01fff350(&sp0, pActorMgr->mActorTable);
+    Actor** temp_r0 = pActorMgr->func_01fff350(&sp0, pActorMgr->mActorTable);
 
     if (temp_r0 != pActorMgr->mUnk_08) {
-        ActorUnkRMW0 *pActor = (ActorUnkRMW0 *) pActorMgr->func_01fff3b4((*temp_r0)->mRef);
+        ActorUnkRMW0* pActor = (ActorUnkRMW0*) pActorMgr->func_01fff3b4((*temp_r0)->mRef);
 
         if (pActor != NULL) {
             pActor->func_ov066_0215c80c();
@@ -2045,12 +2045,12 @@ void ActorUnkVCFT::func_ov066_0215b8c4(void) {
 
 void ActorUnkVCFT::func_ov066_0215b938(void) {
     UnkStruct_ov000_020b3000 sp0(ActorId_RMW0);
-    ActorManager *pActorMgr = gpActorManager;
+    ActorManager* pActorMgr = gpActorManager;
 
-    Actor **temp_r0 = pActorMgr->func_01fff350(&sp0, pActorMgr->mActorTable);
+    Actor** temp_r0 = pActorMgr->func_01fff350(&sp0, pActorMgr->mActorTable);
 
     if (temp_r0 != pActorMgr->mUnk_08) {
-        ActorUnkRMW0 *pActor = (ActorUnkRMW0 *) pActorMgr->func_01fff3b4((*temp_r0)->mRef);
+        ActorUnkRMW0* pActor = (ActorUnkRMW0*) pActorMgr->func_01fff3b4((*temp_r0)->mRef);
 
         if (pActor != NULL) {
             pActor->func_ov066_0215c868();

@@ -34,8 +34,8 @@ public:
     /* 04 */
 
     // data_ov031_02114a5c
-    /* 0C */ virtual bool vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4 *param2, const VecFx32 *param3,
-                                   const VecFx32 *param4) override;
+    /* 0C */ virtual bool vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4* param2, const VecFx32* param3,
+                                   const VecFx32* param4) override;
     /* 10 */ virtual bool vfunc_10(RefStruct param1, unk32 param2) override; // func_ov031_020f83e4
     /* 14 */
 };
@@ -43,15 +43,15 @@ public:
 class ActorRollingStone_D4 : public UnkStruct_ov031_Items_01 {
 public:
     /* 00 (vtable) */
-    /* 2C */ ActorRollingStone *mUnk_2C;
+    /* 2C */ ActorRollingStone* mUnk_2C;
     /* 30 */
 
-    ActorRollingStone_D4(ActorRollingStone *param1) {
+    ActorRollingStone_D4(ActorRollingStone* param1) {
         this->mUnk_2C = param1;
     }
 
     // data_ov031_02114a40
-    /* 10 */ virtual void vfunc_10(const Actor *param1) override; // func_ov031_020f849c
+    /* 10 */ virtual void vfunc_10(const Actor* param1) override; // func_ov031_020f849c
 };
 
 class ActorRollingStone : public Actor {
@@ -124,7 +124,7 @@ public:
 
     ActorProfileRollingStone();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileRollingStone *GetProfile();
+    static ActorProfileRollingStone* GetProfile();
 };

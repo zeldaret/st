@@ -152,11 +152,11 @@ public:
     /* 1C04 */ UnkSystem1_ov019_Derived3 mUnk_1C04;
     /* 1C28 */
 
-    UnkSubStruct9 &GetUnk03E0(int saveSlotIndex) {
+    UnkSubStruct9& GetUnk03E0(int saveSlotIndex) {
         return this->mUnk_03E0.Get(saveSlotIndex);
     }
 
-    UnkSubStruct9 &GetUnk03E0() {
+    UnkSubStruct9& GetUnk03E0() {
         return this->GetUnk03E0(this->mSaveSlotIndex);
     }
 
@@ -267,7 +267,7 @@ public:
 
     // data_ov019_020d1ec0 vtable
     /* 00 */ virtual ~FileSelectMain() override;
-    /* 08 */ virtual void vfunc_08(Input *pButtons, TouchControl *pTouchControl) override;
-    /* 10 */ virtual void vfunc_10(unk8 *param1) override;
+    /* 08 */ virtual void vfunc_08(Input* pButtons, TouchControl* pTouchControl) override;
+    /* 10 */ virtual void vfunc_10(unk8* param1) override;
     /* 18 */ virtual void vfunc_18(void) override;
 };

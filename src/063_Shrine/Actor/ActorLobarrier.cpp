@@ -82,7 +82,7 @@ static PTMF<ActorLobarrier> data_ov063_02162fb0[ActorLobarrierState_Max] = {
     &ActorLobarrier::func_ov063_02159ec0, // ActorLobarrierState_10
 };
 
-Actor *ActorProfileLobarrier::Create() {
+Actor* ActorProfileLobarrier::Create() {
     return new(HeapIndex_2) ActorLobarrier();
 }
 
@@ -92,16 +92,16 @@ ActorProfileLobarrier::ActorProfileLobarrier() :
     this->mUnk_04.Init(0xCCD);
 }
 
-UnkStruct_ov063_02162ee8::UnkStruct_ov063_02162ee8(G3d_Model *pModel) :
+UnkStruct_ov063_02162ee8::UnkStruct_ov063_02162ee8(G3d_Model* pModel) :
     UnkStruct_ov000_020b3268(pModel),
     mUnk_6C(ModelRenderBase::func_ov000_02057f40(data_ov063_02162528)),
     mUnk_70(ModelRenderBase::func_ov000_02057f18(data_ov063_02162538)),
     mUnk_74(ModelRenderBase::func_ov000_02057f18(data_ov063_02162548)) {}
 
-UnkStruct_ov063_02162e88::UnkStruct_ov063_02162e88(ActorLobarrier *param1) :
+UnkStruct_ov063_02162e88::UnkStruct_ov063_02162e88(ActorLobarrier* param1) :
     mUnk_20(param1) {}
 
-unk32 UnkStruct_ov063_02162e88::vfunc_04(RefStruct param1, unk32 param2, unk32 param3, unk32 *param4) {
+unk32 UnkStruct_ov063_02162e88::vfunc_04(RefStruct param1, unk32 param2, unk32 param3, unk32* param4) {
     unk32 ret1 = Actor_9C::vfunc_04(param1, param2, param3, param4);
 
     if (ret1 == 0) {
@@ -113,7 +113,7 @@ unk32 UnkStruct_ov063_02162e88::vfunc_04(RefStruct param1, unk32 param2, unk32 p
     }
 
     if (this->mUnk_20->func_ov063_0215a56c((unk16) FX_Atan2Idx(param4[0], param4[2])) && param1.common.type != 0) {
-        ActorShotArrow *ret4 = (ActorShotArrow *) gpActorManager->func_01fff3b4(param1);
+        ActorShotArrow* ret4 = (ActorShotArrow*) gpActorManager->func_01fff3b4(param1);
 
         if (ret4 != NULL && ret4->GetActorId() == ActorId_ShotArrow) {
             u16 angle    = this->mUnk_20->mAngle.angle_s;
@@ -145,7 +145,7 @@ ActorLobarrier::ActorLobarrier() :
     mUnk_274(0),
     mUnk_270(FX_F32_TO_FX32(0.05f)) {
     SET_FLAG(mFlags, ActorFlag_6);
-    Actor_38 *actor_38 = (Actor_38 *) &mUnk_1F4;
+    Actor_38* actor_38 = (Actor_38*) &mUnk_1F4;
     mUnk_38            = actor_38;
     actor_38->mUnk_08  = 4;
     this->func_ov000_0209862c(4);
@@ -162,10 +162,10 @@ bool ActorLobarrier::Init(unk32 param1) {
     this->mUnk_0B0.func_ov000_0209a7b8(this, (UnkSystem4_UnkCallback) ActorLobarrier::func_ov063_0215a678);
 
     RefStruct var;
-    ActorManager *actorManager = gpActorManager;
+    ActorManager* actorManager = gpActorManager;
 
     ActorLobarrierShield::func_ov063_0215acec(&var, this->mRef);
-    this->shield = (ActorLobarrierShield *) actorManager->func_01fff3b4(var);
+    this->shield = (ActorLobarrierShield*) actorManager->func_01fff3b4(var);
 
     return true;
 }
@@ -174,10 +174,10 @@ void ActorLobarrier::Setup() {
     mUnk_26C = mUnk_5C.mInitialAngle;
 
     s16 var;
-    func_ov000_020986b4((s16 *) &var, this, 0);
+    func_ov000_020986b4((s16*) &var, this, 0);
 
     s16 r2_val = var;
-    s16 r3_val = *((volatile s16 *) &var);
+    s16 r3_val = *((volatile s16*) &var);
 
     var       = r2_val - mUnk_26C;
     int iVar2 = (s16) (r3_val - (s16) (mUnk_26C - DEG_TO_ANG(180)));
@@ -270,9 +270,9 @@ void ActorLobarrier::Update() {
                 switch (mUnk_200.mUnk_1C) {
                     case 12:
                         if (var_r5 != 0) {
-                            Actor *iVar6 = gpActorManager->func_01fff3b4(mUnk_200.mUnk_0C);
+                            Actor* iVar6 = gpActorManager->func_01fff3b4(mUnk_200.mUnk_0C);
                             if (iVar6 != NULL) {
-                                ((ActorItemBoomerang *) iVar6)->func_ov031_020e49b0(0x8D70);
+                                ((ActorItemBoomerang*) iVar6)->func_ov031_020e49b0(0x8D70);
                             }
                             if (mState != 4) {
                                 this->SetState(ActorLobarrierState_RisingShield);
@@ -408,8 +408,8 @@ void ActorLobarrier::vfunc_2C(unk32 param1) {
 void ActorLobarrier::func_ov063_02158b0c() {
     this->shield     = NULL;
     mUnk_38->mUnk_08 = 1;
-    mUnk_34          = (Sphere *) &data_ov063_02162e90;
-    mUnk_30          = (Sphere *) &data_ov063_02162e90;
+    mUnk_34          = (Sphere*) &data_ov063_02162e90;
+    mUnk_30          = (Sphere*) &data_ov063_02162e90;
 }
 
 void ActorLobarrier::func_ov063_02158b34() {
@@ -460,7 +460,7 @@ void ActorLobarrier::func_ov063_02158db0() {
     }
 
     s16 sp0;
-    s16 *psp0 = (s16 *) &sp0;
+    s16* psp0 = (s16*) &sp0;
     func_ov000_020986b4(psp0, this, 0);
 
     fx16 val = ((mUnk_276 << 14) + mUnk_26C) - *psp0;
@@ -522,7 +522,7 @@ void ActorLobarrier::func_ov063_02159100() {
         return;
     }
 
-    u16 *tmpArr = (u16 *) &mUnk_224.mUnk_08;
+    u16* tmpArr = (u16*) &mUnk_224.mUnk_08;
     if (tmpArr[0] < tmpArr[1]) {
         this->SetState(ActorLobarrierState_Stunned);
         return;
@@ -743,7 +743,7 @@ void ActorLobarrier::func_ov063_02159ca8() {
     mVel.z   = FX_F32_TO_FX32(0.0f);
     mUnk_270 = FX_F32_TO_FX32(0.0f);
     volatile u16 var;
-    func_ov000_020986b4((s16 *) &var, this, 0);
+    func_ov000_020986b4((s16*) &var, this, 0);
 
     var = (s16) var - mUnk_26C;
     if ((s16) var > 0) {
@@ -793,7 +793,7 @@ void ActorLobarrier::func_ov063_02159e20() {
     vfunc_40();
 
     mUnk_2C = 0;
-    *(s16 *) &mUnk_44 &= 0xFFDF;
+    *(s16*) &mUnk_44 &= 0xFFDF;
 
     mUnk_128.vfunc_1C(data_ov063_02163068[0], 0x1000, 0x19A, 0);
 
@@ -819,7 +819,7 @@ void ActorLobarrier::func_ov063_02159ec0() {
 
     this->SetState(ActorLobarrierState_Stunned);
 
-    *(s16 *) &mUnk_44 |= 0x20;
+    *(s16*) &mUnk_44 |= 0x20;
 }
 
 bool ActorLobarrier::func_ov063_02159f3c(fx32 param1) const {
@@ -827,7 +827,7 @@ bool ActorLobarrier::func_ov063_02159f3c(fx32 param1) const {
     VecFx32 sp4;
     s16 sp0;
 
-    func_ov000_020986b4(&sp0, (Actor *) this, 0);
+    func_ov000_020986b4(&sp0, (Actor*) this, 0);
 
     if (ABS((s16) (sp0 - this->mUnk_26C)) >= 0x4000) {
         return 0;
@@ -846,7 +846,7 @@ bool ActorLobarrier::func_ov063_02159f3c(fx32 param1) const {
 
 bool ActorLobarrier::func_ov063_0215a0f0() const {
     s16 var1;
-    func_ov000_020986b4((s16 *) &var1, (Actor *) this, 0);
+    func_ov000_020986b4((s16*) &var1, (Actor*) this, 0);
 
     if (ABS((s16) (var1 - mUnk_26C)) >= DEG_TO_ANG(90)) {
         return false;
@@ -854,8 +854,8 @@ bool ActorLobarrier::func_ov063_0215a0f0() const {
 
     s16 ret1 = FX_Atan2Idx(mUnk_23C.mUnk_08.x, mUnk_23C.mUnk_08.z);
     s16 var2;
-    s16 *pvar2 = (s16 *) &var2;
-    func_ov000_020986b4(pvar2, (Actor *) this, 0);
+    s16* pvar2 = (s16*) &var2;
+    func_ov000_020986b4(pvar2, (Actor*) this, 0);
     s16 val2 = (*pvar2 - ret1);
 
     if ((mUnk_46 & 0x3C) && ABS(val2) > DEG_TO_ANG(90)) {
@@ -865,8 +865,8 @@ bool ActorLobarrier::func_ov063_0215a0f0() const {
     unk32 val3;
     if (!VecFx32_IsCleared(&this->mVel)) {
         s16 sp0;
-        s16 *psp0 = (s16 *) &sp0;
-        func_ov000_020986b4((s16 *) psp0, (Actor *) this, 0);
+        s16* psp0 = (s16*) &sp0;
+        func_ov000_020986b4((s16*) psp0, (Actor*) this, 0);
         s16 value = *psp0;
 
         unk32 ret2 = FX_Atan2Idx(mVel.x, mVel.z);
@@ -881,12 +881,12 @@ bool ActorLobarrier::func_ov063_0215a0f0() const {
     sp4.x = mPos.x + FX_MUL(SIN(mUnk_26C), 0x4000);
     sp4.z = mPos.z + FX_MUL(COS(mUnk_26C), 0x4000);
 
-    return func_01ff9a5c(data_027e0ce0->func_01fff148(PlayerType_Link), (VecFx32 *) &this->mPos, &sp4) < 0x4CD;
+    return func_01ff9a5c(data_027e0ce0->func_01fff148(PlayerType_Link), (VecFx32*) &this->mPos, &sp4) < 0x4CD;
 }
 
 bool ActorLobarrier::func_ov063_0215a2c0() const {
     s16 var1;
-    func_ov000_020986b4((s16 *) &var1, (Actor *) this, 0);
+    func_ov000_020986b4((s16*) &var1, (Actor*) this, 0);
 
     if (ABS((s16) (var1 - mUnk_26C)) >= DEG_TO_ANG(90)) {
         return false;
@@ -894,8 +894,8 @@ bool ActorLobarrier::func_ov063_0215a2c0() const {
 
     s16 ret1 = FX_Atan2Idx(mUnk_23C.mUnk_08.x, mUnk_23C.mUnk_08.z);
     s16 var2;
-    s16 *pvar2 = (s16 *) &var2;
-    func_ov000_020986b4(pvar2, (Actor *) this, 0);
+    s16* pvar2 = (s16*) &var2;
+    func_ov000_020986b4(pvar2, (Actor*) this, 0);
     s16 val2 = (*pvar2 - ret1);
 
     if ((mUnk_46 & 0x3C) && ABS(val2) > DEG_TO_ANG(90)) {
@@ -910,16 +910,16 @@ bool ActorLobarrier::func_ov063_0215a2c0() const {
 #if IS_JP
     VecFx32 result = *data_027e0ce0->func_01fff148(PlayerType_Link);
     result.y       = this->mPos.y;
-    fx32 ret       = func_01ff9a5c(&result, (VecFx32 *) &mPos, &sp4);
+    fx32 ret       = func_01ff9a5c(&result, (VecFx32*) &mPos, &sp4);
 #else
-    fx32 ret = func_01ff9a5c(data_027e0ce0->func_01fff148(PlayerType_Link), (VecFx32 *) &mPos, &sp4);
+    fx32 ret = func_01ff9a5c(data_027e0ce0->func_01fff148(PlayerType_Link), (VecFx32*) &mPos, &sp4);
 #endif
 
     return ret < 0xB33;
 }
 
 void ActorLobarrier::func_ov063_0215a428() {
-    Timer *pTimer = &this->mUnk_224.mUnk_08;
+    Timer* pTimer = &this->mUnk_224.mUnk_08;
 
     if (!pTimer->HasReachedMaxU()) {
         this->SetState(ActorLobarrierState_Stunned);
@@ -934,7 +934,7 @@ unk32 ActorLobarrier::func_ov063_0215a474() {
     s16 var;
     VecFx32 stackVec;
 
-    func_ov000_020986b4((s16 *) &var, this, 0);
+    func_ov000_020986b4((s16*) &var, this, 0);
 
     s32 val = ABS((s16) (var - mAngle.angle_s));
     if (val >= DEG_TO_ANG(90)) {
@@ -943,7 +943,7 @@ unk32 ActorLobarrier::func_ov063_0215a474() {
 
     this->func_ov063_0215a5a0(&stackVec);
 
-    VecFx32 *otherVec = data_027e0ce0->func_01fff148(PlayerType_Link);
+    VecFx32* otherVec = data_027e0ce0->func_01fff148(PlayerType_Link);
 
 #if IS_JP
     unk32 ret;
@@ -962,7 +962,7 @@ unk32 ActorLobarrier::func_ov063_0215a474() {
 unk32 ActorLobarrier::func_ov063_0215a514() {
     s16 var;
 
-    func_ov000_020986b4((s16 *) &var, this, 0);
+    func_ov000_020986b4((s16*) &var, this, 0);
 
     var = (volatile s16) var - mUnk_26C;
     return DEG_TO_ANG(105) + 1 < ABS(var);
@@ -976,7 +976,7 @@ bool ActorLobarrier::func_ov063_0215a56c(unk32 param1) {
     return ABS((s16) (param1 - mAngle.angle_s)) >= DEG_TO_ANG(90);
 }
 
-void ActorLobarrier::func_ov063_0215a5a0(VecFx32 *param1) const {
+void ActorLobarrier::func_ov063_0215a5a0(VecFx32* param1) const {
     VecFx32_Copy(&this->mUnk_250, param1);
 }
 
@@ -996,8 +996,8 @@ unk32 ActorLobarrier::func_ov063_0215a5d8() {
     return data_ov000_020aecfc[0];
 }
 
-void ActorLobarrier::vfunc_10(Sphere *param1) const {
-    Sphere *temp_r3 = this->mUnk_34;
+void ActorLobarrier::vfunc_10(Sphere* param1) const {
+    Sphere* temp_r3 = this->mUnk_34;
     param1->center  = temp_r3->center;
     param1->radius  = temp_r3->radius;
     VEC_Add(&param1->center, &this->mPos, &param1->center);
@@ -1010,8 +1010,8 @@ void ActorLobarrier::vfunc_10(Sphere *param1) const {
     }
 }
 
-void ActorLobarrier::func_ov063_0215a678(ActorLobarrier *actor, UnkStruct_func_ov063_0215a678 *param2) {
-    ModelRender *modelRender = param2->mUnk_04;
+void ActorLobarrier::func_ov063_0215a678(ActorLobarrier* actor, UnkStruct_func_ov063_0215a678* param2) {
+    ModelRender* modelRender = param2->mUnk_04;
 
     if (actor->shield == NULL) {
         func_0200eab0(modelRender->mpModel, actor->mUnk_0B0.mUnk_6C, 0x00);
@@ -1021,13 +1021,13 @@ void ActorLobarrier::func_ov063_0215a678(ActorLobarrier *actor, UnkStruct_func_o
 
     unk32 var2 = param2->mUnk_08 & 0x10 ? param2->mUnk_AE : -1;
     if (var2 == actor->mUnk_0B0.mUnk_70) {
-        if (((u8 *) &modelRender->mRenderObj.mUnk_1C)[1] == 2) {
-            param2->mUnk_92                              = 3;
-            ((u8 *) &modelRender->mRenderObj.mUnk_1C)[1] = 3;
+        if (((u8*) &modelRender->mRenderObj.mUnk_1C)[1] == 2) {
+            param2->mUnk_92                             = 3;
+            ((u8*) &modelRender->mRenderObj.mUnk_1C)[1] = 3;
             return;
         }
 
-        if (((u8 *) &modelRender->mRenderObj.mUnk_1C)[1] != 3) {
+        if (((u8*) &modelRender->mRenderObj.mUnk_1C)[1] != 3) {
             return;
         }
 
@@ -1044,20 +1044,20 @@ void ActorLobarrier::func_ov063_0215a678(ActorLobarrier *actor, UnkStruct_func_o
         actor->mUnk_250.y = vec.y;
         actor->mUnk_250.z = vec.z;
 
-        param2->mUnk_92                              = 2;
-        ((u8 *) &modelRender->mRenderObj.mUnk_1C)[1] = 2;
+        param2->mUnk_92                             = 2;
+        ((u8*) &modelRender->mRenderObj.mUnk_1C)[1] = 2;
         return;
     }
 
     unk32 var3 = param2->mUnk_08 & 0x10 ? param2->mUnk_AE : -1;
     if (var3 == actor->mUnk_0B0.mUnk_74) {
-        if (((u8 *) &modelRender->mRenderObj.mUnk_1C)[1] == 2) {
-            param2->mUnk_92                              = 3;
-            ((u8 *) &modelRender->mRenderObj.mUnk_1C)[1] = 3;
+        if (((u8*) &modelRender->mRenderObj.mUnk_1C)[1] == 2) {
+            param2->mUnk_92                             = 3;
+            ((u8*) &modelRender->mRenderObj.mUnk_1C)[1] = 3;
             return;
         }
 
-        if (((u8 *) &modelRender->mRenderObj.mUnk_1C)[1] != 3) {
+        if (((u8*) &modelRender->mRenderObj.mUnk_1C)[1] != 3) {
             return;
         }
 
@@ -1074,8 +1074,8 @@ void ActorLobarrier::func_ov063_0215a678(ActorLobarrier *actor, UnkStruct_func_o
         actor->mUnk_25C.y = vec.y;
         actor->mUnk_25C.z = vec.z;
 
-        param2->mUnk_92                              = 2;
-        ((u8 *) &modelRender->mRenderObj.mUnk_1C)[1] = 2;
+        param2->mUnk_92                             = 2;
+        ((u8*) &modelRender->mRenderObj.mUnk_1C)[1] = 2;
     }
 }
 
@@ -1085,7 +1085,7 @@ UnkStruct_ov063_02162ea8::UnkStruct_ov063_02162ea8() {
 
 UnkStruct_ov063_02162ea8::~UnkStruct_ov063_02162ea8() {}
 
-bool UnkStruct_ov063_02162ea8::vfunc_08(const UnkStruct_ov031_020f3310 *param1, unk32 param2) {
+bool UnkStruct_ov063_02162ea8::vfunc_08(const UnkStruct_ov031_020f3310* param1, unk32 param2) {
     bool retVal = UnkStruct_ov031_Items_00::vfunc_08(param1, param2);
     if (retVal && func_01ff9258(param1->mUnk_08.x, param1->mUnk_08.z) > 0) {
         VecFx16_Copy2VecFx32(&param1->mUnk_08, &mUnk_08);
@@ -1093,13 +1093,13 @@ bool UnkStruct_ov063_02162ea8::vfunc_08(const UnkStruct_ov031_020f3310 *param1, 
     return retVal;
 }
 
-bool UnkStruct_ov063_02162ea8::vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4 *param2, const VecFx32 *param3,
-                                        const VecFx32 *param4) {
+bool UnkStruct_ov063_02162ea8::vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4* param2, const VecFx32* param3,
+                                        const VecFx32* param4) {
     if (ref.moRef.unk_00_u16 & 0x1000) {
         MapObjRef moRef = ref.moRef;
         Vec2bCpp pos    = moRef.GetUnk02();
 
-        MapObject *mapObject = gpMapObjManager->func_01fff498(pos);
+        MapObject* mapObject = gpMapObjManager->func_01fff498(pos);
 
         if (mapObject != NULL) {
             MapObjectId id = mapObject->GetMapObjectId();

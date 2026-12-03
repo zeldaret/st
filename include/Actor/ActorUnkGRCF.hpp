@@ -9,7 +9,7 @@
 
 class ActorUnkGRCF_C4 : public Actor_C4 {
 public:
-    ActorUnkGRCF_C4(Actor *param1);
+    ActorUnkGRCF_C4(Actor* param1);
 
     /* 00 */ virtual bool vfunc_00(RefStruct ref, unk32 param2) override;
     /* 04 */ virtual bool vfunc_04() override;
@@ -37,7 +37,7 @@ public:
     ActorProfileUnkGRCF();
     ~ActorProfileUnkGRCF();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkGRCF *GetProfile();
+    static ActorProfileUnkGRCF* GetProfile();
 };

@@ -38,7 +38,7 @@ public:
     MapObjectProfileUnkLVVT();
     ~MapObjectProfileUnkLVVT();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkLVVT *GetProfile();
+    static MapObjectProfileUnkLVVT* GetProfile();
 };

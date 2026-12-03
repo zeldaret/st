@@ -194,12 +194,12 @@ void SaveFile::func_ov019_020d0d50() {
     stack[1].mUnk_04 = 0x1A;
     MI_CpuFill16(0, &stack[1].mUnk_06, 0x16);
 
-    CARD_WriteAndVerifyFlashAsync((u32) stack, (void *) (SAVE_DATA_SIZE * 2), sizeof(stack_struct) * 2, NULL, NULL);
+    CARD_WriteAndVerifyFlashAsync((u32) stack, (void*) (SAVE_DATA_SIZE * 2), sizeof(stack_struct) * 2, NULL, NULL);
 }
 
 void SaveFile::func_ov019_020d0e18(unk32 param1) {
     size_t offset    = SAVE_FILE_OFFSET(param1);
-    SaveSlot *puVar3 = &this->mSlots[param1];
+    SaveSlot* puVar3 = &this->mSlots[param1];
 
     if (!func_ov000_020a0a90(offset + offsetof(SaveSlot, mInfoData), (unk32) &puVar3->mInfoData, sizeof(puVar3->mInfoData))) {
         return;
@@ -239,9 +239,9 @@ void SaveFile::func_ov019_020d13b8() {
                         (unk32) this->mSlots[this->mSaveSlotIndex].mUnk_2600, sizeof(this->mSlots->mUnk_2600));
 }
 
-void SaveSlot::func_ov019_020d1400(SaveFile_00000_2600_Data *param1) {
+void SaveSlot::func_ov019_020d1400(SaveFile_00000_2600_Data* param1) {
     param1->unk_7E = MATH_CalcCRC16(&gSaveManager.mUnk_004, param1, sizeof(SaveFile_00000_2600_Data) - sizeof(u16));
-    MI_CpuCopyFast(param1, (u8 *) param1 + sizeof(SaveFile_00000_2600_Data), sizeof(SaveFile_00000_2600_Data));
+    MI_CpuCopyFast(param1, (u8*) param1 + sizeof(SaveFile_00000_2600_Data), sizeof(SaveFile_00000_2600_Data));
 }
 
 void SaveFile::func_ov019_020d1434() {
@@ -262,14 +262,14 @@ void SaveFile::func_ov019_020d1434() {
     this->func_ov019_020d13b8();
 }
 
-void SaveSlot::func_ov019_020d14c0(SaveFile_00000_1D00_Data *param1) {
+void SaveSlot::func_ov019_020d14c0(SaveFile_00000_1D00_Data* param1) {
     param1->unk_3FE = MATH_CalcCRC16(&gSaveManager.mUnk_004, param1, offsetof(SaveFile_00000_1D00_Data, unk_3FE));
-    MI_CpuCopyFast(param1, (u8 *) param1 + sizeof(SaveFile_00000_1D00_Data), sizeof(SaveFile_00000_1D00_Data));
+    MI_CpuCopyFast(param1, (u8*) param1 + sizeof(SaveFile_00000_1D00_Data), sizeof(SaveFile_00000_1D00_Data));
 }
 
-void SaveSlot::func_ov019_020d14fc(SaveInfoData *param1) {
+void SaveSlot::func_ov019_020d14fc(SaveInfoData* param1) {
     param1->unk_DFE = MATH_CalcCRC16(&gSaveManager.mUnk_004, param1, offsetof(SaveInfoData, unk_DFE));
-    MI_CpuCopyFast(param1, (u8 *) param1 + sizeof(SaveInfoData), sizeof(SaveInfoData));
+    MI_CpuCopyFast(param1, (u8*) param1 + sizeof(SaveInfoData), sizeof(SaveInfoData));
 }
 
 void SaveFile::func_ov019_020d1538() {
@@ -290,19 +290,19 @@ void SaveFile::func_ov019_020d1538() {
     this->func_ov019_020d1434();
 }
 
-void SaveSlot::func_ov019_020d15cc(SaveFile_00000_2500_Data *param1) {
+void SaveSlot::func_ov019_020d15cc(SaveFile_00000_2500_Data* param1) {
     param1->unk_7E = MATH_CalcCRC16(&gSaveManager.mUnk_004, param1, offsetof(SaveFile_00000_2500_Data, unk_7E));
-    MI_CpuCopyFast(param1, (u8 *) param1 + sizeof(SaveFile_00000_2500_Data), sizeof(SaveFile_00000_2500_Data));
+    MI_CpuCopyFast(param1, (u8*) param1 + sizeof(SaveFile_00000_2500_Data), sizeof(SaveFile_00000_2500_Data));
 }
 
-void SaveSlot::func_ov019_020d1600(SaveTreasureData *param1) {
+void SaveSlot::func_ov019_020d1600(SaveTreasureData* param1) {
     param1->unk_5C.unk_22 = MATH_CalcCRC16(&gSaveManager.mUnk_004, param1,
                                            offsetof(SaveTreasureData, unk_5C) + offsetof(TreasureManager_5C, unk_22));
-    MI_CpuCopyFast(param1, (u8 *) param1 + sizeof(SaveTreasureData), sizeof(SaveTreasureData));
+    MI_CpuCopyFast(param1, (u8*) param1 + sizeof(SaveTreasureData), sizeof(SaveTreasureData));
 }
 
 void SaveFile::func_ov019_020d1634() {
-    SaveSlot *pSlot = &this->mSlots[this->mSaveSlotIndex];
+    SaveSlot* pSlot = &this->mSlots[this->mSaveSlotIndex];
     size_t offset   = SAVE_FILE_OFFSET(this->mSaveSlotIndex);
 
     for (int i = 0; i < NUM_UNK_BLOCKS; i++) {
@@ -316,8 +316,8 @@ void SaveFile::func_ov019_020d1634() {
 // non-matching
 void SaveFile::func_ov019_020d16d0() {
     u16 saveSlotIndex = this->mSaveSlotIndex == 0;
-    SaveSlot *pSub2   = &this->mSlots[this->mSaveSlotIndex];
-    SaveSlot *pSub3   = &this->mSlots[saveSlotIndex];
+    SaveSlot* pSub2   = &this->mSlots[this->mSaveSlotIndex];
+    SaveSlot* pSub3   = &this->mSlots[saveSlotIndex];
 
     MI_CpuCopyFast(&pSub2->mInfoData, &pSub3->mInfoData, sizeof(SaveInfoData));
     MI_CpuCopyFast(&pSub2->mTreasureData, &pSub3->mTreasureData, sizeof(SaveTreasureData));
@@ -354,10 +354,10 @@ struct stack_struct2 {
 
 // non-matching
 void SaveFile::func_ov019_020d1808(unk32 param1) {
-    SaveSlot *pSub2 = &this->mSlots[param1];
+    SaveSlot* pSub2 = &this->mSlots[param1];
     stack_struct2 stack1[5];
 
-    if (CARD_ReadFlashAsync((u32) pSub2, (void *) (param1 * SAVE_DATA_SIZE), sizeof(SaveSlot), NULL, NULL) == 0) {
+    if (CARD_ReadFlashAsync((u32) pSub2, (void*) (param1 * SAVE_DATA_SIZE), sizeof(SaveSlot), NULL, NULL) == 0) {
         return;
     }
 
@@ -385,7 +385,7 @@ void SaveFile::func_ov019_020d1808(unk32 param1) {
     }
 
     for (u32 i = 0; i < 5; i++) {
-        u8 *puVar5 = &((u8 *) pSub2)[data_ov019_020d1be8[i]];
+        u8* puVar5 = &((u8*) pSub2)[data_ov019_020d1be8[i]];
 
         if (stack1[i].mUnk_00 != 0) {
             if (stack1[i].mUnk_04 == 0 || stack1[i].mUnk_00 != stack1[i * 2].mUnk_04) {
@@ -404,20 +404,20 @@ void SaveFile::func_ov019_020d1808(unk32 param1) {
     }
 }
 
-void SaveFile::func_ov019_020d1aac(unk32 param1, const wchar_t *param2) {
+void SaveFile::func_ov019_020d1aac(unk32 param1, const wchar_t* param2) {
     wchar_t awStack_28[LENGTH_PLAYER_NAME + 1];
 
     awStack_28[8] = L'\0';
     wcsncpy(awStack_28, param2, LENGTH_PLAYER_NAME);
-    MI_CpuCopy16((u16 *) awStack_28, (u16 *) this->mSlots[param1].mInfoData[0].unk_D9C.mPlayerName,
+    MI_CpuCopy16((u16*) awStack_28, (u16*) this->mSlots[param1].mInfoData[0].unk_D9C.mPlayerName,
                  sizeof(wchar_t) * (LENGTH_PLAYER_NAME + 1));
-    MI_CpuCopy16((u16 *) awStack_28, (u16 *) this->mSlots[param1].mUnk_1D00[0].unk_3C4,
+    MI_CpuCopy16((u16*) awStack_28, (u16*) this->mSlots[param1].mUnk_1D00[0].unk_3C4,
                  sizeof(wchar_t) * (LENGTH_PLAYER_NAME + 1));
 }
 
 // https://decomp.me/scratch/34KCr
 void SaveFile::func_ov019_020d1b14(unk32 param1) {
-    SaveSlot *pSVar3;
+    SaveSlot* pSVar3;
 
     pSVar3 = &this->mSlots[param1];
     SaveSlot::func_ov000_020a1028(pSVar3->mInfoData);

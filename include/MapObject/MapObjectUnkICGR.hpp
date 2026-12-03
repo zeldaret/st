@@ -33,7 +33,7 @@ public:
     MapObjectProfileUnkICGR();
     ~MapObjectProfileUnkICGR();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkICGR *GetProfile();
+    static MapObjectProfileUnkICGR* GetProfile();
 };

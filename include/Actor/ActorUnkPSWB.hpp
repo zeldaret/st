@@ -23,27 +23,27 @@ struct ActorUnkPSWB;
 class UnkStruct_ov094_02176fb8 : public UnkStruct_ov048_021375e4 {
 public:
     /* 00 (vtable) */
-    /* 0C */ ActorUnkPSWB *mUnk_0C;
+    /* 0C */ ActorUnkPSWB* mUnk_0C;
     /* 10 */
 
-    UnkStruct_ov094_02176fb8(ActorUnkPSWB *param1);
+    UnkStruct_ov094_02176fb8(ActorUnkPSWB* param1);
 
     /* 00 */ virtual ~UnkStruct_ov094_02176fb8() override;
-    /* 08 */ virtual bool vfunc_08(const UnkStruct_ov031_020f3310 *param1, unk32 param2) override;
+    /* 08 */ virtual bool vfunc_08(const UnkStruct_ov031_020f3310* param1, unk32 param2) override;
 };
 
 class ActorUnkPSWB_184 : public UnkSystem7 {
 public:
-    ActorUnkPSWB_184(UnkSystem7_UnkStruct_00 *param1) :
+    ActorUnkPSWB_184(UnkSystem7_UnkStruct_00* param1) :
         UnkSystem7(param1) {}
 };
 
 class ActorUnkPSWB_194 : public ActorUnkSCCN_B8 {
 public:
     /* 00 (vtable) */
-    /* 10 */ ActorUnkPSWB *mUnk_10;
+    /* 10 */ ActorUnkPSWB* mUnk_10;
 
-    ActorUnkPSWB_194(ActorUnkPSWB *param1) {
+    ActorUnkPSWB_194(ActorUnkPSWB* param1) {
         mUnk_10 = param1;
     }
 
@@ -98,7 +98,7 @@ public:
     /* 24 */ virtual void vfunc_24() override;
     /* 2C */ virtual void vfunc_2C(unk32 param1) override;
     /* 4C */ virtual ~ActorUnkPSWB();
-    /* 58 */ virtual bool vfunc_58(VecFx32 *param1) override;
+    /* 58 */ virtual bool vfunc_58(VecFx32* param1) override;
     /* 5C */ virtual unk32 vfunc_5C(void) override;
     /* 60 */ virtual unk32 vfunc_60(void) override;
     /* 6C */ virtual void vfunc_6C(void) override;
@@ -119,7 +119,7 @@ public:
     void func_ov094_02167224(void);
     void func_ov094_0216723c(void);
     unk32 func_ov094_02167518(void);
-    void func_ov094_021675ac(VecFx32 *vec);
+    void func_ov094_021675ac(VecFx32* vec);
     unk32 func_ov094_02167614(void);
     void func_ov094_02167688(void);
     void func_ov094_021676f4(void);
@@ -133,7 +133,7 @@ public:
     void func_ov094_02167d20(void);
     void func_ov094_02167dbc(void);
     void func_ov094_02167e58(void);
-    void func_ov094_0216825c(VecFx32 *param1, unk32 param2);
+    void func_ov094_0216825c(VecFx32* param1, unk32 param2);
 };
 
 class ActorProfileUnkPSWB_Base_D8 : public MapObject_10 {
@@ -161,7 +161,7 @@ public:
 
     ActorProfileUnkPSWB();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkPSWB *GetProfile();
+    static ActorProfileUnkPSWB* GetProfile();
 };

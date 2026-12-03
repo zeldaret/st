@@ -1,6 +1,6 @@
 #include "MainGame/UnkAdventureModeSystem1.hpp"
 
-UnkAdventureModeSystem1::UnkAdventureModeSystem1(Vec2s *param1, Vec2s *param2, bool param3) {
+UnkAdventureModeSystem1::UnkAdventureModeSystem1(Vec2s* param1, Vec2s* param2, bool param3) {
     Vec2s local_24;
     Vec2s local_20;
 
@@ -33,7 +33,7 @@ UnkAdventureModeSystem1::UnkAdventureModeSystem1(bool param3) {
     }
 }
 
-void UnkAdventureModeSystem1::func_ov024_020cab58(Vec2s *param1, Vec2s *param2) {
+void UnkAdventureModeSystem1::func_ov024_020cab58(Vec2s* param1, Vec2s* param2) {
     Vec2s local_24;
     Vec2s local_20;
 

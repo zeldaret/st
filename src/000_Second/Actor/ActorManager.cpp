@@ -15,5 +15,5 @@ static ActorId gActorProfileLookupTable[] = {
 // };
 
 DTCM_BEGIN;
-ActorManager *gpActorManager;
+ActorManager* gpActorManager;
 DTCM_END;

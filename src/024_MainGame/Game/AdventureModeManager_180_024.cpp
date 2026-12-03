@@ -14,7 +14,7 @@ void AdventureModeManager_180_18::vfunc_0C(void) {
     data_0204a088->func_ov000_02061224();
 }
 
-AdventureModeManager_180::AdventureModeManager_180(GameModeManagerBase_104 *param1) :
+AdventureModeManager_180::AdventureModeManager_180(GameModeManagerBase_104* param1) :
     mUnk_0C(0),
     mUnk_10(0),
     mUnk_14(param1),
@@ -206,16 +206,15 @@ void AdventureModeManager_180::func_ov024_020c957c() {
     this->mUnk_0C = 2;
 
     struct {
-        void *ptr;
+        void* ptr;
         unk32 actorId;
     } local_10;
     local_10.ptr     = &data_ov000_020b34c4;
     local_10.actorId = MapObjectId_SPTB;
 
-    MapObject **ppMapObj =
-        gpMapObjManager->func_01fff520((UnkStruct_ov000_020b34c4 *) &local_10, gpMapObjManager->mMapObjTable);
+    MapObject** ppMapObj = gpMapObjManager->func_01fff520((UnkStruct_ov000_020b34c4*) &local_10, gpMapObjManager->mMapObjTable);
     if (gpMapObjManager->mUnk_08 != ppMapObj) {
-        MapObjectUnkSPTB *pStampStation = (MapObjectUnkSPTB *) *ppMapObj;
+        MapObjectUnkSPTB* pStampStation = (MapObjectUnkSPTB*) *ppMapObj;
         pStampStation->func_ov031_0210b9c4();
     }
 }
@@ -225,16 +224,15 @@ void AdventureModeManager_180::func_ov024_020c95c4() {
     this->mUnk_0C = 3;
 
     struct {
-        void *ptr;
+        void* ptr;
         unk32 actorId;
     } local_10;
     local_10.ptr     = &data_ov000_020b34c4;
     local_10.actorId = MapObjectId_SPTB;
 
-    MapObject **ppMapObj =
-        gpMapObjManager->func_01fff520((UnkStruct_ov000_020b34c4 *) &local_10, gpMapObjManager->mMapObjTable);
+    MapObject** ppMapObj = gpMapObjManager->func_01fff520((UnkStruct_ov000_020b34c4*) &local_10, gpMapObjManager->mMapObjTable);
     if (gpMapObjManager->mUnk_08 != ppMapObj) {
-        MapObjectUnkSPTB *pStampStation = (MapObjectUnkSPTB *) *ppMapObj;
+        MapObjectUnkSPTB* pStampStation = (MapObjectUnkSPTB*) *ppMapObj;
         pStampStation->func_ov031_0210b9e0();
     }
 }

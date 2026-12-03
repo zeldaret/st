@@ -43,7 +43,7 @@ public:
     MapObjectProfileUnkRPFL();
     ~MapObjectProfileUnkRPFL();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkRPFL *GetProfile();
+    static MapObjectProfileUnkRPFL* GetProfile();
 };

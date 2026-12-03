@@ -21,9 +21,9 @@ typedef struct RTCTime {
 } RTCTime;
 
 void RTC_Init(void);
-s32 RTC_GetDate(RTCDate *date);
-s32 RTC_GetTime(RTCTime *time);
-u64 RTC_ConvertDateTimeToSecond(const RTCDate *date, const RTCTime *time);
+s32 RTC_GetDate(RTCDate* date);
+s32 RTC_GetTime(RTCTime* time);
+u64 RTC_ConvertDateTimeToSecond(const RTCDate* date, const RTCTime* time);
 
 #ifdef __cplusplus
 } // extern "C"

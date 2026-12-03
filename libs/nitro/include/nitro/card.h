@@ -74,7 +74,7 @@ CARDBackupType CARD_GetBackupType();
 #define CARD_IsBackupFlash() (CARD_GetBackupType() & 0xff) == CARD_BACKUP_TYPE_FLASH
 #define CARD_IsBackupFram() (CARD_GetBackupType() & 0xff) == CARD_BACKUP_TYPE_FRAM
 u32 CARD_GetBackupTotalSize(void);
-BOOL CARD_ReadWriteBackupAsync(u32 offset, void *buf, u32 size, void *, void *, u32, u32, u32, u32);
+BOOL CARD_ReadWriteBackupAsync(u32 offset, void* buf, u32 size, void*, void*, u32, u32, u32, u32);
 void CARD_WaitBackupAsync(void);
 CARDResult CARD_GetResultCode(void);
 void CARD_TerminateForPulledOut();
@@ -82,48 +82,48 @@ void CARD_TerminateForPulledOut();
 void CARD_LockRom(u16 lock);
 void CARD_UnlockRom(u16 lock);
 BOOL CARD_IsPulledOut(void);
-void CARDi_ReadRom(u32 arg0, void *arg1, void *arg2, void (*callback)(void *param), void *param, u32 arg5);
+void CARDi_ReadRom(u32 arg0, void* arg1, void* arg2, void (*callback)(void* param), void* param, u32 arg5);
 
-CARD_UnkStruct2 *CARD_func_0058(void);
-CARD_UnkStruct1 *CARD_func_0059(void);
+CARD_UnkStruct2* CARD_func_0058(void);
+CARD_UnkStruct1* CARD_func_0059(void);
 
-void CARD_SetPulledOutCallback(void *param1);
+void CARD_SetPulledOutCallback(void* param1);
 
-inline void CARD_ReadEeprom(u32 offset, void *buf, u32 size) {
+inline void CARD_ReadEeprom(u32 offset, void* buf, u32 size) {
     // TODO: Implement from GameSpy ReadFromBackup
 }
-inline void CARD_ReadFlash(u32 offset, void *buf, u32 size) {
+inline void CARD_ReadFlash(u32 offset, void* buf, u32 size) {
     // TODO: Implement from GameSpy ReadFromBackup
 }
-inline void CARD_ReadFram(u32 offset, void *buf, u32 size) {
+inline void CARD_ReadFram(u32 offset, void* buf, u32 size) {
     // TODO: Implement from GameSpy ReadFromBackup
 }
-inline void CARD_WriteAndVerifyEeprom(u32 offset, void *buf, u32 size) {
+inline void CARD_WriteAndVerifyEeprom(u32 offset, void* buf, u32 size) {
     // TODO: Implement from GameSpy WriteToBackup
 }
-inline void CARD_WriteAndVerifyFlash(u32 offset, void *buf, u32 size) {
+inline void CARD_WriteAndVerifyFlash(u32 offset, void* buf, u32 size) {
     // TODO: Implement from GameSpy WriteToBackup
 }
-inline void CARD_WriteAndVerifyFram(u32 offset, void *buf, u32 size) {
+inline void CARD_WriteAndVerifyFram(u32 offset, void* buf, u32 size) {
     // TODO: Implement from GameSpy WriteToBackup
 }
 
-inline BOOL CARD_ReadEepromAsync(u32 offset, void *buf, u32 size, void *param4, void *param5) {
+inline BOOL CARD_ReadEepromAsync(u32 offset, void* buf, u32 size, void* param4, void* param5) {
     return CARD_ReadWriteBackupAsync(offset, buf, size, param4, param5, 1, 6, 1, 0);
 }
-inline BOOL CARD_ReadFlashAsync(u32 offset, void *buf, u32 size, void *param4, void *param5) {
+inline BOOL CARD_ReadFlashAsync(u32 offset, void* buf, u32 size, void* param4, void* param5) {
     return CARD_ReadWriteBackupAsync(offset, buf, size, param4, param5, 0, 6, 1, 0);
 }
-inline BOOL CARD_ReadFramAsync(u32 offset, void *buf, u32 size, void *param4, void *param5) {
+inline BOOL CARD_ReadFramAsync(u32 offset, void* buf, u32 size, void* param4, void* param5) {
     return CARD_ReadWriteBackupAsync(offset, buf, size, param4, param5, 1, 6, 1, 0);
 }
-inline BOOL CARD_WriteAndVerifyEepromAsync(u32 offset, void *buf, u32 size, void *param4, void *param5) {
+inline BOOL CARD_WriteAndVerifyEepromAsync(u32 offset, void* buf, u32 size, void* param4, void* param5) {
     return CARD_ReadWriteBackupAsync(offset, buf, size, param4, param5, 1, 8, 10, 2);
 }
-inline BOOL CARD_WriteAndVerifyFlashAsync(u32 offset, void *buf, u32 size, void *param4, void *param5) {
+inline BOOL CARD_WriteAndVerifyFlashAsync(u32 offset, void* buf, u32 size, void* param4, void* param5) {
     return CARD_ReadWriteBackupAsync(offset, buf, size, param4, param5, 0, 7, 10, 2);
 }
-inline BOOL CARD_WriteAndVerifyFramAsync(u32 offset, void *buf, u32 size, void *param4, void *param5) {
+inline BOOL CARD_WriteAndVerifyFramAsync(u32 offset, void* buf, u32 size, void* param4, void* param5) {
     return CARD_ReadWriteBackupAsync(offset, buf, size, param4, param5, 1, 8, 10, 2);
 }
 

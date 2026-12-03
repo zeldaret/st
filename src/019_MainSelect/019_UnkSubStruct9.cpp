@@ -21,7 +21,7 @@ UnkSubStruct9::UnkSubStruct9(stack_struct1 param1) :
     mUnk_68C(0x89, 0x08),
     mUnk_704(0x89, 0x09) {
     // Vec2s stack;
-    void *stack;
+    void* stack;
     if (this->mSaveSlotIndex == 0) {
         this->mUnk_004.func_ov000_020633c0(0x40, 0x89, 0x02, 0x1F, 0x89, 0x00);
         this->mUnk_77C.x = 0;
@@ -39,7 +39,7 @@ UnkSubStruct9::UnkSubStruct9(stack_struct1 param1) :
         this->mUnk_77C.y = spE;
     }
 
-    this->mUnk_004.Append((LinkListNode *) param1.param1);
+    this->mUnk_004.Append((LinkListNode*) param1.param1);
     this->mUnk_004.mUnk_2C = 1;
 }
 
@@ -53,7 +53,7 @@ bool UnkSubStruct9::IsPlayerNameSet() {
 }
 
 void UnkSubStruct9::func_ov019_020cbb40() {
-    SaveSlot *pSlotArray = gSaveManager.GetSaveSlots();
+    SaveSlot* pSlotArray = gSaveManager.GetSaveSlots();
 
     if (this->IsPlayerNameSet()) {
         this->mUnk_064.func_0201fb78(pSlotArray[this->mSaveSlotIndex].GetPlayerName());
@@ -95,9 +95,9 @@ struct struct_sStack_100 {
     /* 0A */ unk16 mUnk_0A;
     /* 0C */
 
-    struct_sStack_100(UnkSubStruct9 *thisx, UnkStruct_ov019_020d24c8_28_258 *pUnkSub258, Vec2s *pLocal_c4, u16 iVar12,
+    struct_sStack_100(UnkSubStruct9* thisx, UnkStruct_ov019_020d24c8_28_258* pUnkSub258, Vec2s* pLocal_c4, u16 iVar12,
                       u16 iVar11) {
-        func_ov000_02062e44((Vec2s *) this, &thisx->mUnk_004);
+        func_ov000_02062e44((Vec2s*) this, &thisx->mUnk_004);
         this->mUnk_06 = pUnkSub258->mPos.x - this->mUnk_02;
         this->mUnk_04 = pUnkSub258->mPos.y - this->mUnk_00;
         this->mUnk_08 = pLocal_c4->x + thisx->mUnk_77C.x + iVar11 + this->mUnk_00;
@@ -111,7 +111,7 @@ extern unk16 data_ov019_020d1e98[];
 void UnkSubStruct9::func_ov019_020cbc0c() {
     struct_auStack_c0 auStack_c0;
 
-    SaveSlot *pSlot    = gSaveManager.GetSaveSlot(this->mSaveSlotIndex);
+    SaveSlot* pSlot    = gSaveManager.GetSaveSlot(this->mSaveSlotIndex);
     auStack_c0.mUnk_06 = 0;
     MI_CpuFill32(0, &auStack_c0, sizeof(auStack_c0));
     auStack_c0.mUnk_05 = -1;
@@ -132,7 +132,7 @@ void UnkSubStruct9::func_ov019_020cbc0c() {
 
     Vec2s pos = this->mUnk_004.mPos;
 
-    func_ov000_02062e44((Vec2s *) local_d0, (void *) &this->mUnk_004);
+    func_ov000_02062e44((Vec2s*) local_d0, (void*) &this->mUnk_004);
 
     unk16 test[2];
     unk16 sVar4 = this->mUnk_77C.y;
@@ -143,7 +143,7 @@ void UnkSubStruct9::func_ov019_020cbc0c() {
     this->mUnk_064.mUnk_142 = test[1];
     this->mUnk_064.func_0201f4b4(0);
 
-    func_ov000_02062e44((Vec2s *) local_d8, &this->mUnk_004);
+    func_ov000_02062e44((Vec2s*) local_d8, &this->mUnk_004);
 
     local_dc[0] = local_c4.x + pos.x + this->mUnk_29C.mPos.x - local_d8[0];
     local_dc[1] = local_c4.y + pos.y + this->mUnk_29C.mPos.y - local_d8[1];
@@ -168,15 +168,15 @@ void UnkSubStruct9::func_ov019_020cbc0c() {
     unk32 uVar1 = uVar13 >> 2;
     uVar13      = uVar13 & 3;
 
-    void *pUVar7;
-    void *psVar8;
+    void* pUVar7;
+    void* psVar8;
 
     if ((uVar6 >> 2) != 0) {
         for (int i = 0; i < (uVar6 >> 2); i++) {
             unk16 sStack_e0[2];
             unk16 uVar3 = data_ov019_020d1e98[i];
             UnkStruct_ov019_020d24c8_28_258 uStack_40(0x89, uVar3);
-            func_ov000_02062e44((Vec2s *) &sStack_e0, &this->mUnk_004.mPos);
+            func_ov000_02062e44((Vec2s*) &sStack_e0, &this->mUnk_004.mPos);
 
             unk16 iVar5 = uStack_40.mPos.x - sStack_e0[0];
             unk16 iVar2 = uStack_40.mPos.y - sStack_e0[1];
@@ -260,7 +260,7 @@ void UnkSubStruct9::func_ov019_020cbc0c() {
     }
 }
 
-void UnkSubStruct9::func_ov019_020cc5ac(Vec2us *param1) {
+void UnkSubStruct9::func_ov019_020cc5ac(Vec2us* param1) {
     s16 x = param1->x;
     s16 y = param1->y;
 

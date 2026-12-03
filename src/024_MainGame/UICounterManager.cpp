@@ -12,7 +12,7 @@
 #include "Unknown/UnkStruct_ov024_020d8660.hpp"
 #include "versions.h"
 
-UICounterManager *gpUICounterManager = NULL;
+UICounterManager* gpUICounterManager = NULL;
 
 static const u16 data_ov024_020d73d8[] = {
     0x09,
@@ -44,7 +44,7 @@ static const u16 data_ov024_020d7432[] = {
     0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x0E, 0x0F, 0x00,
 };
 
-UICounterManager *UICounterManager::Create() {
+UICounterManager* UICounterManager::Create() {
     return new(HeapIndex_1) UICounterManager();
 }
 
@@ -112,7 +112,7 @@ void UICounterManager::func_ov024_020cd094() {
 #if __MWERKS__
     local.data = data_ov000_020b504c.func_ov000_02067bc4(0)->mUnk_028.data;
 #else
-    UnkTextStruct1 *pData = &data_ov000_020b504c.func_ov000_02067bc4(0)->mUnk_028;
+    UnkTextStruct1* pData = &data_ov000_020b504c.func_ov000_02067bc4(0)->mUnk_028;
 
     local.mUnk_00 = pData->mUnk_00;
     local.mUnk_02 = pData->mUnk_02;
@@ -150,7 +150,7 @@ void UICounterManager::func_ov024_020cd150() {
     }
 }
 
-void UICounterManager::vfunc_08(Input *pButtons, TouchControl *pTouchControl) {
+void UICounterManager::vfunc_08(Input* pButtons, TouchControl* pTouchControl) {
     if (this->mUnk_020 && !this->func_ov024_020cd604()) {
         this->mpHealth->func_ov024_020cd9f0();
     }
@@ -172,7 +172,7 @@ void UICounterManager::vfunc_08(Input *pButtons, TouchControl *pTouchControl) {
     }
 }
 
-void UICounterManager::vfunc_10(unk8 *param1) {
+void UICounterManager::vfunc_10(unk8* param1) {
     if (data_0204a110.mUnk_DF4 == 0 && !this->func_ov024_020cd604()) {
         if (this->mUnk_020) {
             this->mpHealth->func_ov024_020cdaac();
@@ -428,8 +428,8 @@ void UICounter_Health::func_ov024_020cdaac() {
             }
 
             //! TODO: regalloc fix
-            Vec2s *ptr2          = &sp4;
-            CellAnimObject *ptr3 = &this->mUnk_3E4[1];
+            Vec2s* ptr2          = &sp4;
+            CellAnimObject* ptr3 = &this->mUnk_3E4[1];
 
             switch (this->GetIterValue(var_r8)) {
                 case 0:
@@ -898,14 +898,14 @@ void UICounter_Rupees::func_ov024_020ce5cc() {
     }
 }
 
-void UICounter_Rupees::func_ov024_020ce88c(unk8 *param1) {
+void UICounter_Rupees::func_ov024_020ce88c(unk8* param1) {
     UnkDataStruct1 sp14;
     Vec2s sp10;
     Vec2s spC;
     Vec2s sp8;
     Vec2s sp4;
 
-    Vec2s *pSpC = (Vec2s *) &spC;
+    Vec2s* pSpC = (Vec2s*) &spC;
     func_0201e8d4(pSpC, &this->mUnk_018);
     Vec2s_Add(pSpC, &this->mUnk_106, &sp10);
     data_0204af1c.func_0201aa44(&this->mUnk_000, &sp10, 2, NULL);
@@ -913,7 +913,7 @@ void UICounter_Rupees::func_ov024_020ce88c(unk8 *param1) {
     sp14.Init();
     sp14.SetUnk04(2);
 
-    Vec2s *pSp4 = (Vec2s *) &sp4;
+    Vec2s* pSp4 = (Vec2s*) &sp4;
     func_0201e8d4(pSp4, &this->mUnk_018);
     Vec2s_OffsetAdd(pSp4, &this->mUnk_0FC, &this->mUnk_106, &sp8);
     Vec2s_Copy(&sp8, &this->mUnk_05C.mUnk_00);
@@ -1152,7 +1152,7 @@ void UICounter_Cargo::func_ov024_020cef58() {
     }
 }
 
-void UICounter_Cargo::func_ov024_020cf2b8(unk8 *param1) {
+void UICounter_Cargo::func_ov024_020cf2b8(unk8* param1) {
     UnkDataStruct1 sp24;
     Vec2s sp20;
     Vec2s sp1C;
@@ -1163,17 +1163,17 @@ void UICounter_Cargo::func_ov024_020cf2b8(unk8 *param1) {
     Vec2s sp8;
     Vec2s sp4;
 
-    Vec2s *pSp1C = (Vec2s *) &sp1C;
+    Vec2s* pSp1C = (Vec2s*) &sp1C;
     func_0201e8d4(pSp1C, &this->mUnk_04C);
     Vec2s_Add(pSp1C, &this->mUnk_218, &sp20);
     data_0204af1c.func_0201aa44(&this->mUnk_004, &sp20, 2, NULL);
 
-    Vec2s *pSp14 = (Vec2s *) &sp14;
+    Vec2s* pSp14 = (Vec2s*) &sp14;
     func_0201e8d4(&sp14, &this->mUnk_04C);
     Vec2s_OffsetAdd2(pSp14, &this->mUnk_138, &this->mUnk_218, &sp18);
     data_0204af1c.func_0201aa44(&this->mUnk_01C, &sp18, 2, NULL);
 
-    Vec2s *pSpC = (Vec2s *) &spC;
+    Vec2s* pSpC = (Vec2s*) &spC;
     func_0201e8d4(&spC, &this->mUnk_04C);
     Vec2s_OffsetAdd2(pSpC, &this->mUnk_134, &this->mUnk_218, &sp10);
     data_0204af1c.func_0201aa44(&this->mUnk_034, &sp10, 2, NULL);
@@ -1181,7 +1181,7 @@ void UICounter_Cargo::func_ov024_020cf2b8(unk8 *param1) {
     sp24.Init();
     sp24.SetUnk04(2);
 
-    Vec2s *pSp4 = (Vec2s *) &sp4;
+    Vec2s* pSp4 = (Vec2s*) &sp4;
     func_0201e8d4(&sp4, &this->mUnk_04C);
     Vec2s_OffsetAdd(pSp4, &this->mUnk_130, &this->mUnk_218, &sp8);
     Vec2s_Copy(&sp8, &this->mUnk_090.mUnk_00);

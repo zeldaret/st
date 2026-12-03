@@ -10,7 +10,7 @@ public:
     UnkStruct_02049be0();
     ~UnkStruct_02049be0();
 
-    char *func_02014ff4();
+    char* func_02014ff4();
 };
 
 extern UnkStruct_02049be0 data_02049be0;

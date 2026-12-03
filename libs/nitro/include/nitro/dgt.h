@@ -7,7 +7,7 @@ extern "C" {
 
 #include "nitro/types.h"
 
-void DGT_Hash2CalcHmac(void *, void *, u32, void *, u32);
+void DGT_Hash2CalcHmac(void*, void*, u32, void*, u32);
 
 #ifdef __cplusplus
 }

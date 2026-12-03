@@ -22,9 +22,9 @@ void UnkStruct_ItemManager_20_00::func_ov031_020dba74(ItemFlag itemFlag) {
     }
 }
 
-bool UnkStruct_ItemManager_20_00::func_ov031_020dba8c(bool param1, VecFx32 *param2) {
+bool UnkStruct_ItemManager_20_00::func_ov031_020dba8c(bool param1, VecFx32* param2) {
     if (!this->mUnk_00.IsEmpty()) {
-        Actor *pActor = gpActorManager->func_01fff3b4(this->mUnk_00.Copy());
+        Actor* pActor = gpActorManager->func_01fff3b4(this->mUnk_00.Copy());
 
         if (pActor != NULL && pActor->GetActorId() == ActorId_ItemTornado) {
             VecFx32_Copy(&pActor->mPos, param2);
@@ -42,13 +42,13 @@ bool UnkStruct_ItemManager_20_00::func_ov031_020dba8c(bool param1, VecFx32 *para
     return false;
 }
 
-bool UnkStruct_ItemManager_20_00::func_ov031_020dbb38(bool param1, VecFx32 *param2) {
+bool UnkStruct_ItemManager_20_00::func_ov031_020dbb38(bool param1, VecFx32* param2) {
 #pragma unused(param1, param2)
     VecFx32 pos;
     return this->func_ov031_020dba8c(false, &pos);
 }
 
-bool UnkStruct_ItemManager_20_00::func_ov031_020dbb54(const VecFx32 *pInitialPos, UnkAngleStruct initialAngle, RefStruct ref) {
+bool UnkStruct_ItemManager_20_00::func_ov031_020dbb54(const VecFx32* pInitialPos, UnkAngleStruct initialAngle, RefStruct ref) {
     ActorParams sp10;
     RefStruct spC;
 
@@ -61,7 +61,7 @@ bool UnkStruct_ItemManager_20_00::func_ov031_020dbb54(const VecFx32 *pInitialPos
     this->mUnk_00 = spC;
 
     if (!this->mUnk_00.IsEmpty()) {
-        data_027e09a8->func_ov000_02071700(0x8CA5, (VecFx32 *) pInitialPos);
+        data_027e09a8->func_ov000_02071700(0x8CA5, (VecFx32*) pInitialPos);
         this->mUnk_08.func_ov031_020e14a8();
 
         return true;
@@ -72,7 +72,7 @@ bool UnkStruct_ItemManager_20_00::func_ov031_020dbb54(const VecFx32 *pInitialPos
 
 bool UnkStruct_ItemManager_20_00::func_ov031_020dbc18(u16 param1) {
     if (!this->mUnk_00.Copy().IsEmpty()) {
-        ActorItemTornado *pActor = (ActorItemTornado *) gpActorManager->func_01fff3b4(this->mUnk_00);
+        ActorItemTornado* pActor = (ActorItemTornado*) gpActorManager->func_01fff3b4(this->mUnk_00);
 
         if (pActor != NULL && pActor->GetActorId() == ActorId_ItemTornado) {
             return pActor->func_ov031_020e6314(param1);
@@ -116,7 +116,7 @@ bool UnkStruct_ItemManager_20_00::func_ov031_020dbd24(unk32 param1, unk32 param2
     return value;
 }
 
-bool UnkStruct_ItemManager_20_00::func_ov031_020dbd98(RefStruct ref, VecFx32 *param2, VecFx32 *param3) {
+bool UnkStruct_ItemManager_20_00::func_ov031_020dbd98(RefStruct ref, VecFx32* param2, VecFx32* param3) {
     this->mUnk_04 = ref;
 
     if (this->mUnk_1C != 0 && this->mUnk_1C < 4) {

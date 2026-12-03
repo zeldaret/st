@@ -24,7 +24,7 @@ PlayerLinkActor_A0_14::PlayerLinkActor_A0_14() :
 }
 
 void PlayerLinkActor_A0_14::func_ov031_020dd124() {
-    UnkStruct_027e0ce0_1C *temp_r4 = data_027e0ce0->mUnk_1C;
+    UnkStruct_027e0ce0_1C* temp_r4 = data_027e0ce0->mUnk_1C;
 
     if (data_027e0ce0->mUnk_2C->GetInventory()->func_ov000_020a86a4() == 0x01) {
         this->mUnk_04.vfunc_08(temp_r4->func_ov000_0208ed30(0x00, 0x01, data_ov031_02110770[0].name));
@@ -33,7 +33,7 @@ void PlayerLinkActor_A0_14::func_ov031_020dd124() {
     }
 }
 
-void PlayerLinkActor_A0_14::func_ov031_020dd1a4(bool param1, VecFx32 *param2, UnkAngleStruct param3) {
+void PlayerLinkActor_A0_14::func_ov031_020dd1a4(bool param1, VecFx32* param2, UnkAngleStruct param3) {
     this->mUnk_14.mUnk_30 = param3.angle_s;
 
     if (param1) {

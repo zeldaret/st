@@ -36,7 +36,7 @@ public:
     MapObjectProfileUnkETYG();
     ~MapObjectProfileUnkETYG();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkETYG *GetProfile();
+    static MapObjectProfileUnkETYG* GetProfile();
 };

@@ -16,8 +16,8 @@ public:
     /* 00 */ virtual ~GameModeContactMode() override;
 
     // overlay 1
-    static GameModeBase *Create();
+    static GameModeBase* Create();
 
     // overlay 23
-    static GameModeBase *CreateInstance();
+    static GameModeBase* CreateInstance();
 };

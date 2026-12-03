@@ -9,7 +9,7 @@ const UnkStruct_ov031_021150b0 data_ov031_02115184(0x1E66);
 
 DECL_PROFILE(MapObjectProfileDoorKey);
 
-MapObject *MapObjectProfileDoorKey::Create() {
+MapObject* MapObjectProfileDoorKey::Create() {
     return new(HeapIndex_ITCM) MapObjectDoorKey();
 }
 
@@ -40,7 +40,7 @@ void MapObjectDoorKey::vfunc_08(void) {
     this->mUnk_A4 = false;
 }
 
-void MapObjectDoorKey::vfunc_18(s8 *param1) {
+void MapObjectDoorKey::vfunc_18(s8* param1) {
     this->MapObjectDoorBase::func_ov031_020fcb78(param1);
 }
 

@@ -7,7 +7,7 @@
 
 DECL_PROFILE(ActorProfileUnkKEYN);
 
-Actor *ActorProfileUnkKEYN::Create() {
+Actor* ActorProfileUnkKEYN::Create() {
     return new(HeapIndex_2) ActorUnkKEYN();
 }
 
@@ -16,7 +16,7 @@ ActorProfileUnkKEYN::ActorProfileUnkKEYN() :
 
 ActorUnkKEYN::ActorUnkKEYN() {}
 
-void ActorUnkKEYN::func_ov070_0214143c(RefStruct *param1, VecFx32 *param2, RefStruct param3, s16 param4, u8 param5,
+void ActorUnkKEYN::func_ov070_0214143c(RefStruct* param1, VecFx32* param2, RefStruct param3, s16 param4, u8 param5,
                                        u16 param6) {}
 void ActorUnkKEYN::func_ov070_02141618(void) {}
 void ActorUnkKEYN::func_ov070_0214162c(void) {}

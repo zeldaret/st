@@ -16,8 +16,8 @@ typedef struct CPContext {
     /* 1c */
 } CPContext;
 
-void CP_SaveContext(CPContext *param1);
-void CPi_RestoreContext(CPContext *param1);
+void CP_SaveContext(CPContext* param1);
+void CPi_RestoreContext(CPContext* param1);
 
 #ifdef __cplusplus
 } // extern "C"

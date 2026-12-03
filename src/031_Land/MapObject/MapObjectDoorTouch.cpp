@@ -6,7 +6,7 @@ extern u32 data_ov031_02110c3c[];
 
 DECL_PROFILE(MapObjectProfileDoorTouch);
 
-MapObject *MapObjectProfileDoorTouch::Create() {
+MapObject* MapObjectProfileDoorTouch::Create() {
     return new(HeapIndex_ITCM) MapObjectDoorTouch();
 }
 
@@ -27,7 +27,7 @@ bool MapObjectDoorTouch::Init(void) {
 }
 
 void MapObjectDoorTouch::vfunc2_10(void) {
-    MapObjectProfileDoorTouch *p = GET_PROFILE(MapObjectProfileDoorTouch);
+    MapObjectProfileDoorTouch* p = GET_PROFILE(MapObjectProfileDoorTouch);
     unk32 index                  = this->mUnk_20.mParams[0];
     this->mUnk_94.vfunc_08(GetModelFromProfile2<MapObjectProfileDoorTouch>(index, data_ov031_02110c3c[index]));
 }

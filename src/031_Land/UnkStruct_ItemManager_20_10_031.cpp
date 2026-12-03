@@ -4,7 +4,7 @@
 
 void UnkStruct_ItemManager_20_10::func_ov031_020db2b0() {
     for (u32 i = 0; i < ARRAY_LEN(this->mUnk_00); i++) {
-        this->mUnk_00[*(u32 *) &i].ref.Reset(); //! TODO: fake match
+        this->mUnk_00[*(u32*) &i].ref.Reset(); //! TODO: fake match
     }
 }
 

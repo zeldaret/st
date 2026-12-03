@@ -35,12 +35,12 @@ enum ActorItemDropState_ {
 class ActorItemDrop_C4 : public Actor_C4 {
 public:
     // func_ov031_020fa9f8
-    ActorItemDrop_C4(Actor *param1);
+    ActorItemDrop_C4(Actor* param1);
 
     virtual bool vfunc_00(RefStruct ref, unk32 param2) override;
     virtual bool vfunc_04() override;
     virtual void vfunc_08() override;
-    virtual void vfunc_0C(VecFx32 *param1) override;
+    virtual void vfunc_0C(VecFx32* param1) override;
 };
 
 class ActorItemDrop : public Actor_Derived2 {
@@ -71,7 +71,7 @@ public:
     void SetState(ActorState state);
     void func_ov031_020fa900();
 
-    static void func_ov031_020f9f8c(RefStruct *pOutRef, const VecFx32 *pPos, u32 params, RefStruct ref);
+    static void func_ov031_020f9f8c(RefStruct* pOutRef, const VecFx32* pPos, u32 params, RefStruct ref);
 
     // data_ov031_02114bb0
     void func_ov031_020fa46c();
@@ -98,9 +98,9 @@ public:
 
     ActorProfileArrowDrop();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileArrowDrop *GetProfile();
+    static ActorProfileArrowDrop* GetProfile();
 };
 
 class ActorProfileBombDrop : public ActorProfile {
@@ -109,9 +109,9 @@ public:
 
     ActorProfileBombDrop();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileBombDrop *GetProfile();
+    static ActorProfileBombDrop* GetProfile();
 };
 
 class ActorProfileRedPotionDrop : public ActorProfile {
@@ -120,9 +120,9 @@ public:
 
     ActorProfileRedPotionDrop();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileRedPotionDrop *GetProfile();
+    static ActorProfileRedPotionDrop* GetProfile();
 };
 
 class ActorProfileTreasureDrop : public ActorProfile {
@@ -131,7 +131,7 @@ public:
 
     ActorProfileTreasureDrop();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileTreasureDrop *GetProfile();
+    static ActorProfileTreasureDrop* GetProfile();
 };

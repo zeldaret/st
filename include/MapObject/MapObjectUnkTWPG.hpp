@@ -42,7 +42,7 @@ public:
     MapObjectProfileUnkTWPG();
     ~MapObjectProfileUnkTWPG();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkTWPG *GetProfile();
+    static MapObjectProfileUnkTWPG* GetProfile();
 };

@@ -27,7 +27,7 @@ static const u32 data_ov031_02110bc8[] = {
 
 DECL_PROFILE(ActorProfileArrowDrop);
 
-Actor *ActorProfileArrowDrop::Create() {
+Actor* ActorProfileArrowDrop::Create() {
     return new(HeapIndex_2) ActorItemDrop();
 }
 
@@ -38,7 +38,7 @@ ActorProfileArrowDrop::ActorProfileArrowDrop() :
 
 DECL_PROFILE(ActorProfileBombDrop);
 
-Actor *ActorProfileBombDrop::Create() {
+Actor* ActorProfileBombDrop::Create() {
     return new(HeapIndex_2) ActorItemDrop();
 }
 
@@ -49,7 +49,7 @@ ActorProfileBombDrop::ActorProfileBombDrop() :
 
 DECL_PROFILE(ActorProfileRedPotionDrop);
 
-Actor *ActorProfileRedPotionDrop::Create() {
+Actor* ActorProfileRedPotionDrop::Create() {
     return new(HeapIndex_2) ActorItemDrop();
 }
 
@@ -60,7 +60,7 @@ ActorProfileRedPotionDrop::ActorProfileRedPotionDrop() :
 
 DECL_PROFILE(ActorProfileTreasureDrop);
 
-Actor *ActorProfileTreasureDrop::Create() {
+Actor* ActorProfileTreasureDrop::Create() {
     return new(HeapIndex_2) ActorItemDrop();
 }
 
@@ -69,7 +69,7 @@ ActorProfileTreasureDrop::ActorProfileTreasureDrop() :
     this->mUnk_04.Init(0x400);
 }
 
-void ActorItemDrop::func_ov031_020f9f8c(RefStruct *pOutRef, const VecFx32 *pPos, u32 params, RefStruct ref) {
+void ActorItemDrop::func_ov031_020f9f8c(RefStruct* pOutRef, const VecFx32* pPos, u32 params, RefStruct ref) {
     ActorParams actorParams;
 
     actorParams.mUnk_28.Reset();
@@ -164,7 +164,7 @@ ActorItemDrop::ActorItemDrop() :
     func_01ffedac(&sp0, &this->mPos);
 
     if (gpCourseManager->mpMapMgr->func_ov000_02080180(&sp0) == 0x5) {
-        this->mUnk_34 = (Sphere *) &data_ov031_02114ba0;
+        this->mUnk_34 = (Sphere*) &data_ov031_02114ba0;
     }
 }
 
@@ -392,7 +392,7 @@ public:
 };
 
 void ActorItemDrop::func_ov031_020fa678() {
-    UnkActor_ov031_020fa678 *actor = (UnkActor_ov031_020fa678 *) gpActorManager->func_01fff3b4(this->mUnk_E0);
+    UnkActor_ov031_020fa678* actor = (UnkActor_ov031_020fa678*) gpActorManager->func_01fff3b4(this->mUnk_E0);
 
     if (actor == NULL) {
         this->SetState(ActorItemDropState_1);
@@ -517,7 +517,7 @@ void ActorItemDrop::func_ov031_020fa900() {
     }
 }
 
-ActorItemDrop_C4::ActorItemDrop_C4(Actor *param1) :
+ActorItemDrop_C4::ActorItemDrop_C4(Actor* param1) :
     Actor_C4(param1) {
     this->mUnk_20 = param1;
     this->mUnk_04 = 0x1;
@@ -525,7 +525,7 @@ ActorItemDrop_C4::ActorItemDrop_C4(Actor *param1) :
 
 bool ActorItemDrop_C4::vfunc_00(RefStruct ref, unk32 param2) {
     if (param2 != 0) {
-        ActorItemDrop *actorDroppedItem = this->GetActorPtr<ActorItemDrop>();
+        ActorItemDrop* actorDroppedItem = this->GetActorPtr<ActorItemDrop>();
         actorDroppedItem->mUnk_E0       = ref;
         actorDroppedItem->SetState(ActorItemDropState_4);
     }
@@ -538,7 +538,7 @@ bool ActorItemDrop_C4::vfunc_04() {
     return Actor_C4::vfunc_04();
 }
 
-void ActorItemDrop_C4::vfunc_0C(VecFx32 *param1) {
+void ActorItemDrop_C4::vfunc_0C(VecFx32* param1) {
     this->GetActorPtr<ActorItemDrop>()->SetState(ActorItemDropState_1);
     Actor_C4::vfunc_0C(param1);
 }

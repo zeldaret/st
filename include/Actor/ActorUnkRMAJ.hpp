@@ -9,7 +9,7 @@
 
 class ActorUnkRMAJ_C4 : public Actor_C4 {
 public:
-    ActorUnkRMAJ_C4(Actor *param1);
+    ActorUnkRMAJ_C4(Actor* param1);
 
     /* 00 */ virtual bool vfunc_00(RefStruct ref, unk32 param2) override;
     /* 04 */ virtual bool vfunc_04() override;
@@ -39,7 +39,7 @@ public:
     ActorProfileUnkRMAJ();
     ~ActorProfileUnkRMAJ();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkRMAJ *GetProfile();
+    static ActorProfileUnkRMAJ* GetProfile();
 };

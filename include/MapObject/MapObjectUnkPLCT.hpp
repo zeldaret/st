@@ -28,7 +28,7 @@ public:
     MapObjectProfileUnkPLCT();
     ~MapObjectProfileUnkPLCT();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkPLCT *GetProfile();
+    static MapObjectProfileUnkPLCT* GetProfile();
 };

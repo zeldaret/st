@@ -17,10 +17,10 @@ public:
     /* 6A */ unk16 mUnk_6A;
     /* 6C */
 
-    MapObjectUnkSWSW_40(G3d_Model *pModel);
+    MapObjectUnkSWSW_40(G3d_Model* pModel);
 
     // data_ov032_021227ac
-    /* 1C */ virtual void vfunc_1C(G3d_RenderState *param1) override;
+    /* 1C */ virtual void vfunc_1C(G3d_RenderState* param1) override;
 
     void func_ov032_021210a0(fx32 param1);
 };
@@ -33,7 +33,7 @@ public:
     /* 0CC */ unk32 mUnk_0CC;
     /* 0E0 */ PAD(0xD0, 0xEC);
     /* 0EC */ VecFx32Cpp mUnk_0EC;
-    /* 0F8 */ ActorUnkNSSW *mUnk_0F8;
+    /* 0F8 */ ActorUnkNSSW* mUnk_0F8;
     /* 0FC */ unk32 mUnk_0FC;
     /* 100 */ Timer mUnk_100;
     /* 104 */ u8 mUnk_104;
@@ -42,7 +42,7 @@ public:
     /* 108 */ fx32 mUnk_108;
     /* 10C */ unk16 mUnk_10C;
     /* 10E */ Timer mUnk_10E;
-    /* 114 */ ActorUnkNSSW *mUnk_114;
+    /* 114 */ ActorUnkNSSW* mUnk_114;
     /* 118 */
 
     MapObjectUnkSWSW();
@@ -50,12 +50,12 @@ public:
     /* 00 */ virtual bool Init() override;
     /* 08 */ virtual void vfunc_08() override;
     /* 14 */ virtual void vfunc_14(unk32 param1) override;
-    /* 1C */ virtual bool vfunc_1C(RefStruct param1, unk32 param2, VecFx32 *param3) override;
+    /* 1C */ virtual bool vfunc_1C(RefStruct param1, unk32 param2, VecFx32* param3) override;
     /* 38 */ virtual void vfunc_38();
     /* 3C */ virtual void vfunc_3C(unk32 param1);
 
     void func_ov032_02121b90();
-    ActorUnkNSSW *func_ov032_02121dc8(VecFx32 *param1);
+    ActorUnkNSSW* func_ov032_02121dc8(VecFx32* param1);
 };
 
 class MapObject_10_SWSW : public MapObject_10 {
@@ -80,7 +80,7 @@ public:
 
     MapObjectProfileUnkSWSW();
 
-    /* 00 */ virtual MapObject *Create();
+    /* 00 */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkSWSW *GetProfile();
+    static MapObjectProfileUnkSWSW* GetProfile();
 };

@@ -30,7 +30,7 @@ public:
     MapObjectProfileUnkSKBN();
     ~MapObjectProfileUnkSKBN();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkSKBN *GetProfile();
+    static MapObjectProfileUnkSKBN* GetProfile();
 };

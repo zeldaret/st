@@ -38,7 +38,7 @@ public:
     MapObjectProfileUnkTMDE();
     ~MapObjectProfileUnkTMDE();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkTMDE *GetProfile();
+    static MapObjectProfileUnkTMDE* GetProfile();
 };

@@ -73,7 +73,7 @@ static PTMF<ActorBomb> data_ov031_02112c38[ActorBombState_Max] = {
 
 DECL_PROFILE(ActorProfileBomb);
 
-Actor *ActorProfileBomb::Create() {
+Actor* ActorProfileBomb::Create() {
     return new(HeapIndex_2) ActorBomb();
 }
 
@@ -82,28 +82,28 @@ ActorProfileBomb::ActorProfileBomb() :
     this->mUnk_04.Init(FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.2999f), FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.4f));
 }
 
-G3d_Model *ActorBomb::func_ov031_020e1540(u16 param1) {
+G3d_Model* ActorBomb::func_ov031_020e1540(u16 param1) {
     if (param1 == 0x0) {
-        return data_027e0ce0->mUnk_1C->func_ov000_0208ed30(0x0, 0x1, (char *) data_ov031_02110a40[2]);
+        return data_027e0ce0->mUnk_1C->func_ov000_0208ed30(0x0, 0x1, (char*) data_ov031_02110a40[2]);
     }
 
     return NNS_G3dGetMdl(
-        ((MapObjectProfileBombFlower *) data_ov000_020b5d34.GetProfileFromId(MapObjectId_BombFlower))->mUnk_20.mUnk_50);
+        ((MapObjectProfileBombFlower*) data_ov000_020b5d34.GetProfileFromId(MapObjectId_BombFlower))->mUnk_20.mUnk_50);
 }
 
-UnkStruct_ov000_02058a84 *ActorBomb::func_ov031_020e15d0(u16 param1) {
+UnkStruct_ov000_02058a84* ActorBomb::func_ov031_020e15d0(u16 param1) {
     if (param1 == 0x0) {
-        return data_027e0ce0->mUnk_1C->func_ov000_0208ee94(0x0, 0x1, (char *) data_ov031_02110a40[3], 0x1);
+        return data_027e0ce0->mUnk_1C->func_ov000_0208ee94(0x0, 0x1, (char*) data_ov031_02110a40[3], 0x1);
     }
 
-    MapObjectProfileBombFlower *pProfile =
-        ((MapObjectProfileBombFlower *) data_ov000_020b5d34.GetProfileFromId(MapObjectId_BombFlower));
+    MapObjectProfileBombFlower* pProfile =
+        ((MapObjectProfileBombFlower*) data_ov000_020b5d34.GetProfileFromId(MapObjectId_BombFlower));
 
-    return pProfile->mUnk_20.func_ov000_02058a84(0x1, (char *) data_ov031_02110a40[1]);
+    return pProfile->mUnk_20.func_ov000_02058a84(0x1, (char*) data_ov031_02110a40[1]);
 }
 
-void ActorBomb::func_ov031_020e1634(G3d_RenderState *param1) {
-    G3d_NameList *iVar1 = G3d_GetBoneList(param1->renderObj->model);
+void ActorBomb::func_ov031_020e1634(G3d_RenderState* param1) {
+    G3d_NameList* iVar1 = G3d_GetBoneList(param1->renderObj->model);
     uint uVar2          = iVar1 != NULL ? func_0200f218(iVar1, data_ov031_021109fc) : -1;
     uint uVar3          = G3d_GetCurBoneId(param1);
 
@@ -135,10 +135,10 @@ ActorBomb::ActorBomb() :
 {
     if (this->mUnk_5C.mParams[0] != 0x1) {
         this->mUnk_1EF = false;
-        this->mUnk_17C = (VecFx32 *) &data_ov031_02110a28;
+        this->mUnk_17C = (VecFx32*) &data_ov031_02110a28;
     } else {
         NNS_G3dRenderObjSetCallBack(&this->mUnk_094.mRenderObj, ActorBomb::func_ov031_020e1634, 0x0, 0x2, 0x2);
-        this->mUnk_17C = (VecFx32 *) &data_ov031_02110a10;
+        this->mUnk_17C = (VecFx32*) &data_ov031_02110a10;
         this->mUnk_1EF = true;
     }
     this->mUnk_164[0].mUnk_04 = 0x810;
@@ -154,7 +154,7 @@ ActorBomb::ActorBomb() :
 void ActorBomb::func_ov031_020e17f4() {}
 
 bool ActorBomb::Init(unk32 param1) {
-    Sphere *pSphere = &this->mpProfile->mUnk_04;
+    Sphere* pSphere = &this->mpProfile->mUnk_04;
 
     this->mUnk_154.center = pSphere->center;
     this->mUnk_154.radius = pSphere->radius;
@@ -188,7 +188,7 @@ void ActorBomb::func_ov031_020e1908() {
     this->mUnk_1F0 = true;
 }
 
-void ActorBomb::func_ov031_020e1920(const VecFx32 *param1) {
+void ActorBomb::func_ov031_020e1920(const VecFx32* param1) {
     VecFx32_Copy(param1, &this->mUnk_1CC);
 }
 
@@ -203,7 +203,7 @@ void ActorBomb::func_ov031_020e193c() {
         data_027e0cec->func_ov000_020a0140(&this->mUnk_164[0], &sp0C);
         data_027e0cec->func_ov000_020a0140(&this->mUnk_164[1], &sp00);
 
-        for (ActorBomb_unk *ptr = this->mUnk_164; ptr != this->mUnk_164 + ARRAY_LEN(this->mUnk_164); ptr++) {
+        for (ActorBomb_unk* ptr = this->mUnk_164; ptr != this->mUnk_164 + ARRAY_LEN(this->mUnk_164); ptr++) {
             if (ptr->mUnk_00 != NULL) {
                 ptr->mUnk_00->mUnk_24 &= ~0x8;
             }
@@ -211,7 +211,7 @@ void ActorBomb::func_ov031_020e193c() {
 
         return;
     }
-    for (ActorBomb_unk *ptr = this->mUnk_164; ptr != this->mUnk_164 + ARRAY_LEN(this->mUnk_164); ptr++) {
+    for (ActorBomb_unk* ptr = this->mUnk_164; ptr != this->mUnk_164 + ARRAY_LEN(this->mUnk_164); ptr++) {
         ptr->func_ov000_020a0334();
     }
 }
@@ -256,7 +256,7 @@ void ActorBomb::vfunc_24() {
 }
 
 void ActorBomb::func_ov031_020e1b1c() {
-    UnkStruct_ov000_02058a84 *param1 = this->func_ov031_020e15d0(this->mUnk_5C.mParams[0]);
+    UnkStruct_ov000_02058a84* param1 = this->func_ov031_020e15d0(this->mUnk_5C.mParams[0]);
     BOOL var_r3;
 
     // weird but less weird than `func_ov019_020d0c90`
@@ -403,7 +403,7 @@ void ActorBomb::func_ov031_020e1f18() {
             if (!this->mUnk_1F1)
 #endif
             {
-                ItemManager *itemManager = data_027e0ce0->mUnk_2C;
+                ItemManager* itemManager = data_027e0ce0->mUnk_2C;
                 if (itemManager != NULL && itemManager->GetInventory()->GetBombAmount() > 0) {
                     itemManager->GetInventory()->GiveBombs(-1);
 #if IS_JP
@@ -511,14 +511,14 @@ void ActorBomb::func_ov031_020e2134() {
 
 void ActorBomb::vfunc_2C(unk32 param1) {
     if (!this->Actor::func_01fff5d0(param1, 0x0)) {
-        for (ActorBomb_unk *ptr = this->mUnk_164; ptr != this->mUnk_164 + ARRAY_LEN(this->mUnk_164); ptr++) {
+        for (ActorBomb_unk* ptr = this->mUnk_164; ptr != this->mUnk_164 + ARRAY_LEN(this->mUnk_164); ptr++) {
             ptr->func_ov000_020a0334();
         }
         return;
     }
 
     if (!data_027e09b8->mUnk_97) {
-        for (ActorBomb_unk *ptr = this->mUnk_164; ptr != this->mUnk_164 + ARRAY_LEN(this->mUnk_164); ptr++) {
+        for (ActorBomb_unk* ptr = this->mUnk_164; ptr != this->mUnk_164 + ARRAY_LEN(this->mUnk_164); ptr++) {
             if (ptr->mUnk_00 != NULL) {
                 ptr->mUnk_00->mUnk_24 |= 0x8;
             }
@@ -526,7 +526,7 @@ void ActorBomb::vfunc_2C(unk32 param1) {
         return;
     }
 
-    for (ActorBomb_unk *ptr = this->mUnk_164; ptr != this->mUnk_164 + ARRAY_LEN(this->mUnk_164); ptr++) {
+    for (ActorBomb_unk* ptr = this->mUnk_164; ptr != this->mUnk_164 + ARRAY_LEN(this->mUnk_164); ptr++) {
         if (ptr->mUnk_00 != NULL) {
             ptr->mUnk_00->mUnk_24 &= ~0x8;
         }
@@ -584,7 +584,7 @@ bool ActorBomb::Grab(ActorGrabParams grabParams) {
     this->Actor::Grab(grabParams);
 }
 
-bool ActorBomb::Drop(ActorGrabParams grabParams, const VecFx32 *pVel) {
+bool ActorBomb::Drop(ActorGrabParams grabParams, const VecFx32* pVel) {
     this->SetState(ActorBombState_2);
     this->mUnk_1E4 = this->mUnk_1E0;
     this->mUnk_1E0 = 0x0;
@@ -604,7 +604,7 @@ bool ActorBomb::Drop(ActorGrabParams grabParams, const VecFx32 *pVel) {
         this->mPrevPos.x        = sp0C.x;
         this->mPrevPos.z        = sp0C.z;
     } else {
-        Actor *actor = gpActorManager->func_01fff3b4(grabParams.mUnk_00);
+        Actor* actor = gpActorManager->func_01fff3b4(grabParams.mUnk_00);
 
         if (actor != NULL) {
             VecFx32 sp00            = actor->mPos;
@@ -637,7 +637,7 @@ bool ActorBomb::func_ov031_020e262c() {
     return true;
 }
 
-void ActorBomb::func_ov031_020e2680(VecFx32 *param1) {
+void ActorBomb::func_ov031_020e2680(VecFx32* param1) {
     if (this->mVel.y == FX_F32_TO_FX32(0.0f)) {
         return;
     }
@@ -662,7 +662,7 @@ void ActorBomb::func_ov031_020e2680(VecFx32 *param1) {
     this->mVel.z = FX_MUL(sp00.z, FX_MUL(velLength, FX_F32_TO_FX32(0.2f)));
 }
 
-void ActorBomb::func_ov031_020e2780(VecFx32 *param1) {
+void ActorBomb::func_ov031_020e2780(VecFx32* param1) {
     VecFx32 sp00 = *param1;
 
     if (!VecFx32_TryNormalize(&sp00)) {
@@ -679,7 +679,7 @@ void ActorBomb::func_ov031_020e2780(VecFx32 *param1) {
     this->mVel.z = ROUND_FX32(this->mVel.z * FX_F32_TO_FX32(0.75f));
 }
 
-fx32 ActorBomb::func_ov031_020e2820(UnkStruct_ov031_Items_00 *param1) {
+fx32 ActorBomb::func_ov031_020e2820(UnkStruct_ov031_Items_00* param1) {
     UnkStruct_ov031_020e5d18_00 sp60;
     VecFx32 sp54;
     VecFx32 sp48;
@@ -729,7 +729,7 @@ fx32 ActorBomb::func_ov031_020e2820(UnkStruct_ov031_Items_00 *param1) {
     return var_r11;
 }
 
-fx32 ActorBomb::func_ov031_020e295c(UnkStruct_ov031_Items_00 *param1) {
+fx32 ActorBomb::func_ov031_020e295c(UnkStruct_ov031_Items_00* param1) {
     UnkStruct_ov031_020e5d18_00 sp60;
     VecFx32 sp54;
     VecFx32 sp48;
@@ -863,7 +863,7 @@ void ActorBomb::func_ov031_020e2c2c() {
     this->func_ov031_020e2780(&this->mUnk_180.mUnk_0C);
 }
 
-ActorBomb_180::ActorBomb_180(Actor *param1) :
+ActorBomb_180::ActorBomb_180(Actor* param1) :
     mUnk_08(param1) {
     VecFx32_Init(FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.0f), &this->mUnk_0C);
     this->mUnk_18 = 0x0;
@@ -873,7 +873,7 @@ ActorBomb_180::~ActorBomb_180() {
     this->mUnk_08 = NULL;
 }
 
-bool ActorBomb_180::vfunc_08(const UnkStruct_ov031_020f3310 *param1, unk32 param2) {
+bool ActorBomb_180::vfunc_08(const UnkStruct_ov031_020f3310* param1, unk32 param2) {
     if (((param1->mUnk_04->mUnk_24[param1->mUnk_00->mUnk_06] >> 0x19) & 0x01) == 0x01) {
         return false;
     }
@@ -885,7 +885,7 @@ bool ActorBomb_180::vfunc_08(const UnkStruct_ov031_020f3310 *param1, unk32 param
     return this->UnkStruct_ov031_Items_00::vfunc_08(param1, param2);
 }
 
-bool ActorBomb_180::vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4 *param2, const VecFx32 *param3, const VecFx32 *param4) {
+bool ActorBomb_180::vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4* param2, const VecFx32* param3, const VecFx32* param4) {
     MapObjRef sp54;
     VecFx32 sp24;
     VecFx32 sp18;
@@ -910,7 +910,7 @@ bool ActorBomb_180::vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4 *param2, co
         sp54 = ref.moRef;
         sp0  = sp54.GetUnk02();
 
-        MapObject *temp_r0 = gpMapObjManager->func_01fff498(sp0);
+        MapObject* temp_r0 = gpMapObjManager->func_01fff498(sp0);
 
         if (temp_r0 != NULL) {
             switch (temp_r0->GetMapObjectId()) {
@@ -1039,11 +1039,11 @@ bool ActorBomb_180::vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4 *param2, co
     this->mUnk_18.data = ref.data;
 
     if (var_r5 != 0) {
-        if (((ActorBomb *) this->mUnk_08)->func_ov031_020e1d58()) {
-            ((ActorBomb *) this->mUnk_08)->func_ov031_020e2680(&sp24);
+        if (((ActorBomb*) this->mUnk_08)->func_ov031_020e1d58()) {
+            ((ActorBomb*) this->mUnk_08)->func_ov031_020e2680(&sp24);
         }
     } else {
-        ((ActorBomb *) this->mUnk_08)->func_ov031_020e2780(&sp24);
+        ((ActorBomb*) this->mUnk_08)->func_ov031_020e2780(&sp24);
     }
 
     return true;
@@ -1051,17 +1051,17 @@ bool ActorBomb_180::vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4 *param2, co
 
 bool ActorBomb_180::vfunc_10(RefStruct param1, unk32 param2) {
     if (param1.common.type == 0x1) {
-        Actor *actor = gpActorManager->func_01fff3b4(param1);
+        Actor* actor = gpActorManager->func_01fff3b4(param1);
         if (actor != NULL && actor->GetActorId() == ActorId_Bomb) {
             ActorBlast::func_ov031_020e3b9c(this->mUnk_08, 0x0, 0x0);
             this->mUnk_08->func_ov000_020984d0();
-            ((ActorBomb *) actor)->SetState(ActorBombState_5);
+            ((ActorBomb*) actor)->SetState(ActorBombState_5);
         }
     }
     return true;
 }
 
-bool ActorBomb_ov031_020e2134::vfunc_08(const UnkStruct_ov031_020f3310 *param1, unk32 param2) {
+bool ActorBomb_ov031_020e2134::vfunc_08(const UnkStruct_ov031_020f3310* param1, unk32 param2) {
     // the cast is required otherwise the compiler will ignore that condition since it's always false
     //! TODO: is this a macro/inline?
     if ((s32) ((param1->mUnk_04->mUnk_24[param1->mUnk_00->mUnk_06] >> 0x09) & 0x07) == 0x0A) {
@@ -1071,13 +1071,13 @@ bool ActorBomb_ov031_020e2134::vfunc_08(const UnkStruct_ov031_020f3310 *param1, 
     return this->UnkStruct_ov031_Items_00::vfunc_08(param1, param2);
 }
 
-ActorBomb_19C::ActorBomb_19C(Actor *param1) :
+ActorBomb_19C::ActorBomb_19C(Actor* param1) :
     mUnk_2C(param1) {}
 
-void ActorBomb_19C::vfunc_10(const Actor *actor) {
+void ActorBomb_19C::vfunc_10(const Actor* actor) {
 #pragma unused(actor)
 
-    Actor *bomb = this->mUnk_2C;
+    Actor* bomb = this->mUnk_2C;
 
     if (!GET_FLAG(bomb->mFlags, ActorFlag_Alive)) {
         return;

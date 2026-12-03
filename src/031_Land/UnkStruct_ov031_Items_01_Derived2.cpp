@@ -11,7 +11,7 @@ UnkStruct_ov031_Items_01_Derived2::UnkStruct_ov031_Items_01_Derived2(PlayerType 
     this->mUnk_04.common.unk_02 = this->mPlayerType == PlayerType_Link ? 0x00 : 0x01;
 }
 
-bool UnkStruct_ov031_Items_01_Derived2::vfunc_0C(Actor *param1, VecFx32 *vector) {
+bool UnkStruct_ov031_Items_01_Derived2::vfunc_0C(Actor* param1, VecFx32* vector) {
     bool result = this->UnkStruct_ov031_Items_01::vfunc_0C(param1, vector);
 
     if (result) {

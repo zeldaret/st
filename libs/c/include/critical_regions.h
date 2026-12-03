@@ -21,7 +21,7 @@ extern int __cs_id[num_critical_regions];
 extern int __cs_ref[num_critical_regions];
 
 static inline void __begin_critical_region(int region) {
-    OSThread *currentThread;
+    OSThread* currentThread;
 
     if (OS_TryLockMutex(&__cs[region]) == 0) {
         currentThread    = OS_GetCurrentThread();

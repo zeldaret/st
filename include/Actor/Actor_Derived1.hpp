@@ -12,7 +12,7 @@ class UnkStruct_ov000_020b31f0;
 class ActorUnk_vfunc_B0 {
 public:
     /* 00 */ bool mUnk_00;
-    /* 04 */ MapObject_UnkStruct1 *mUnk_04;
+    /* 04 */ MapObject_UnkStruct1* mUnk_04;
     /* 08 */ u16 mUnk_08;
     /* 0C */ unk32 mUnk_0C;
     /* 10 */ unk32 mUnk_10;
@@ -24,9 +24,9 @@ public:
     /* 21 */ bool mUnk_21;
     /* 22 */ unk8 mUnk_22;
     /* 23 */ unk8 mUnk_23;
-    /* 24 */ Actor *mpActor;
+    /* 24 */ Actor* mpActor;
     /* 28 */ unk32 mUnk_28;
-    /* 2C */ Actor *mUnk_2C;
+    /* 2C */ Actor* mUnk_2C;
     /* 30 */ unk16 mUnk_30;
     /* 32 */ unk16 mUnk_32;
     /* 34 */ VecFx32 mUnk_34;
@@ -65,23 +65,23 @@ public:
 class Actor_Derived1_94_Derived1 : public Actor_Derived1_94 {
 public:
     /* 00 (base) */
-    /* 0C */ UnkStruct_ov000_020b31f0 *mUnk_0C;
+    /* 0C */ UnkStruct_ov000_020b31f0* mUnk_0C;
     /* 10 */
 
-    Actor_Derived1_94_Derived1(UnkStruct_ov000_020b31f0 *param1) {
+    Actor_Derived1_94_Derived1(UnkStruct_ov000_020b31f0* param1) {
         this->mUnk_0C = param1;
     }
 };
 
 class Actor_Derived1_a4 {
 public:
-    /* 00 */ ModelRender *mpModelRender;
+    /* 00 */ ModelRender* mpModelRender;
     /* 08 */ unk16 mUnk_04;
     /* 08 */ unk16 mUnk_06;
     /* 0A */ unk32 mUnk_08;
     /* 0C */
 
-    Actor_Derived1_a4(ModelRender *pModelRender) {
+    Actor_Derived1_a4(ModelRender* pModelRender) {
         this->mpModelRender = pModelRender;
         this->mUnk_04       = 0;
         this->mUnk_08       = 0;
@@ -92,7 +92,7 @@ public:
 
 class Actor_Derived1_EC {
 public:
-    /* 00 */ UnkStruct_027e0960_TableEntry *mUnk_00;
+    /* 00 */ UnkStruct_027e0960_TableEntry* mUnk_00;
     /* 04 */ u8 mUnk_04;
     /* 05 */ u8 mUnk_05;
     /* 06 */ bool mUnk_06;
@@ -104,13 +104,13 @@ public:
     Actor_Derived1_EC();
     ~Actor_Derived1_EC() {}
 
-    void func_ov024_020d6680(const VecFx32 *param1, u8 *param2);
-    void func_ov024_020d66c0(const VecFx32 *param1, unk32 param2);
+    void func_ov024_020d6680(const VecFx32* param1, u8* param2);
+    void func_ov024_020d66c0(const VecFx32* param1, unk32 param2);
     bool func_ov024_020d6704();
     void func_ov024_020d6730();
-    u16 *func_ov024_020d69d8(VecFx32 *pPos, s16 *pAngle, VecFx32 *pVel, unk32 param4, s16 param5, unk32 param6);
-    u16 *func_ov024_020d6b7c(VecFx32 *pPos, s16 *pAngle, VecFx32 *pVel, unk32 param4, s16 param5, unk32 param6);
-    u16 *func_ov024_020d6d80(VecFx32 *pPos, VecFx32 *pVel);
+    u16* func_ov024_020d69d8(VecFx32* pPos, s16* pAngle, VecFx32* pVel, unk32 param4, s16 param5, unk32 param6);
+    u16* func_ov024_020d6b7c(VecFx32* pPos, s16* pAngle, VecFx32* pVel, unk32 param4, s16 param5, unk32 param6);
+    u16* func_ov024_020d6d80(VecFx32* pPos, VecFx32* pVel);
 };
 
 class Actor_Derived1 : public Actor {
@@ -120,7 +120,7 @@ public:
     /* 0A4 */ Actor_Derived1_a4 mUnk_0A4;
     /* 0B0 */ u16 mUnk_0B0;
     /* 0B4 */ unk32 mUnk_0B4;
-    /* 0B8 */ G3d_AnimTag *mUnk_0B8;
+    /* 0B8 */ G3d_AnimTag* mUnk_0B8;
     /* 0BC */ RefStruct mUnk_0BC;
     /* 0C0 */ VecFx32Cpp mUnk_0C0;
     /* 0CC */ unk16 mUnk_0CC;
@@ -142,7 +142,7 @@ public:
     /* 11C */ unk32 mUnk_11C;
     /* 120 */
 
-    /* 14 */ virtual bool vfunc_14(Cylinder *param1) override;
+    /* 14 */ virtual bool vfunc_14(Cylinder* param1) override;
     /* 18 */ virtual bool Init(unk32 param1) override;
     /* 1C */ virtual void Setup() override;
     /* 20 */ virtual void Update() override;
@@ -177,7 +177,7 @@ public:
     /* B8 */ virtual void vfunc_B8();
     /* BC */
 
-    Actor_Derived1(ModelRender *param1, UnkStruct_ov000_020b31f0 *param2);
+    Actor_Derived1(ModelRender* param1, UnkStruct_ov000_020b31f0* param2);
 
     const u16 GetUnk0B0() const {
         return this->mUnk_0B0;
@@ -188,9 +188,9 @@ public:
     bool func_ov000_020a8db0();
     bool func_ov000_020a8dd0();
     void func_ov000_020a8df0(RefStruct param1, unk32 param2);
-    void func_ov000_020a8e9c(VecFx32 *param1);
-    bool func_ov000_020a8ff4(VecFx32 *param1);
-    void func_ov000_020a91b8(VecFx32 *param1, unk32 param2);
+    void func_ov000_020a8e9c(VecFx32* param1);
+    bool func_ov000_020a8ff4(VecFx32* param1);
+    void func_ov000_020a91b8(VecFx32* param1, unk32 param2);
     void func_ov000_020a9200();
     bool func_ov000_020a9248(unk32 param1);
     void func_ov000_020a94b0();
@@ -201,7 +201,7 @@ public:
     void func_ov000_020a9a94();
     void func_ov000_020a9abc();
 
-    static void func_ov000_020a9804(Actor *param1, G3d_RenderState *param2);
+    static void func_ov000_020a9804(Actor* param1, G3d_RenderState* param2);
 
     // overlay 1
     void func_ov001_020bff2c();

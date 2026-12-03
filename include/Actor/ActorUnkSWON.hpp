@@ -23,7 +23,7 @@ public:
     ActorProfileUnkSWON();
     ~ActorProfileUnkSWON();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkSWON *GetProfile();
+    static ActorProfileUnkSWON* GetProfile();
 };

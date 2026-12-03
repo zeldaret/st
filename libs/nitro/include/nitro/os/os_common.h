@@ -8,15 +8,15 @@ extern "C" {
 #include "nitro/types.h"
 
 typedef struct OSLinkedList {
-    /* 00 */ void *head;
-    /* 04 */ void *tail;
+    /* 00 */ void* head;
+    /* 04 */ void* tail;
     /* 08 */
 } OSLinkedList;
 
 struct OSThread;
 typedef struct OSThreadQueue {
-    /* 0x00 */ struct OSThread *head;
-    /* 0x04 */ struct OSThread *tail;
+    /* 0x00 */ struct OSThread* head;
+    /* 0x04 */ struct OSThread* tail;
 } OSThreadQueue;
 
 #ifdef __cplusplus

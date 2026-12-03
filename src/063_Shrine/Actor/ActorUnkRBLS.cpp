@@ -9,7 +9,7 @@ static G3d_AnimTag data_ov063_02163740 = {0, "RBLS", 0x00};
 
 DECL_PROFILE(ActorProfileUnkRBLS);
 
-Actor *ActorProfileUnkRBLS::Create() {
+Actor* ActorProfileUnkRBLS::Create() {
     return new(HeapIndex_2) ActorUnkRBLS();
 }
 

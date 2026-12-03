@@ -33,8 +33,8 @@ Actor::Actor() {
 
 Actor::~Actor() {}
 
-void Actor::func_ov000_0209848c(ActorProfile *param1) {
-    Sphere *temp_r3 = &param1->mUnk_04;
+void Actor::func_ov000_0209848c(ActorProfile* param1) {
+    Sphere* temp_r3 = &param1->mUnk_04;
     unk32 temp_r2   = param1->mUnk_1C;
 
     this->mpProfile = param1;
@@ -53,11 +53,11 @@ void Actor::Update() {}
 
 void Actor::vfunc_24() {}
 
-void Actor::vfunc_28(Actor_vfunc_30 *param1) {}
+void Actor::vfunc_28(Actor_vfunc_30* param1) {}
 
 void Actor::vfunc_2C(unk32 param1) {}
 
-void Actor::vfunc_30(Actor_vfunc_30 *param1) {}
+void Actor::vfunc_30(Actor_vfunc_30* param1) {}
 
 unk32 Actor::vfunc_34() {
     return 1;
@@ -77,14 +77,14 @@ void Actor::func_ov000_020984f0() {
     }
 }
 
-void Actor::GetOffsetPos(VecFx32 *pPos) const {
+void Actor::GetOffsetPos(VecFx32* pPos) const {
     pPos->x = this->mPos.x;
     pPos->y = this->mPos.y;
     pPos->z = this->mPos.z;
     pPos->y += this->mYOffset;
 }
 
-VecFx32 *Actor::func_ov000_0209853c(PlayerType playerType) {
+VecFx32* Actor::func_ov000_0209853c(PlayerType playerType) {
     return data_027e0ce0->func_01fff148(playerType);
 }
 
@@ -102,7 +102,7 @@ unk8 Actor::vfunc_0C() {
 
 bool Actor::Grab(ActorGrabParams grabParams) {
     // fake match?
-    if (GET_FLAG((volatile ActorFlags *) this->mFlags, ActorFlag_Grabbed)) {
+    if (GET_FLAG((volatile ActorFlags*) this->mFlags, ActorFlag_Grabbed)) {
         return false;
     }
 
@@ -127,9 +127,9 @@ bool Actor::Grab(ActorGrabParams grabParams) {
     return true;
 }
 
-bool Actor::Drop(ActorGrabParams param2, const VecFx32 *pVel) {
+bool Actor::Drop(ActorGrabParams param2, const VecFx32* pVel) {
     // fake match?
-    if (!GET_FLAG((volatile ActorFlags *) this->mFlags, ActorFlag_Grabbed)) {
+    if (!GET_FLAG((volatile ActorFlags*) this->mFlags, ActorFlag_Grabbed)) {
         return false;
     }
 

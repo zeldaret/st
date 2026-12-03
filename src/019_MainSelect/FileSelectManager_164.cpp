@@ -4,7 +4,7 @@
 #include "Unknown/UnkStruct_0204a110.hpp"
 #include "Unknown/UnkStruct_ov000_020b50c0.hpp"
 
-FileSelectManager_164::FileSelectManager_164(GameModeManagerBase_104 *param1, FileSelectMain *param2) {
+FileSelectManager_164::FileSelectManager_164(GameModeManagerBase_104* param1, FileSelectMain* param2) {
     this->mUnk_10 = param2;
     this->mUnk_14 = param1;
     this->mUnk_18 = param1;
@@ -54,7 +54,7 @@ void FileSelectManager_164::vfunc_54(unk32 param1, unk32 param2) {
     data_0204a110.func_02019538(0x26, 1);
     FileSelectOptionsManager::Create(this->mUnk_18, this->mUnk_10->mSaveSlotIndex);
 
-    FileSelectOptionsManager *pVar1 = gpFSOptionsManager;
+    FileSelectOptionsManager* pVar1 = gpFSOptionsManager;
     this->mUnk_14->Append(pVar1);
     pVar1->vfunc_18();
 
@@ -95,7 +95,7 @@ void FileSelectManager_164::vfunc_58(unk32 param1, unk32 param2) {
     FileSelectManager_164::func_ov019_020d02f4();
     data_0204a110.func_02019538(0x25, 1);
 
-    FileSelectMain *temp_r4 = this->mUnk_10;
+    FileSelectMain* temp_r4 = this->mUnk_10;
     this->mUnk_14->Append(temp_r4);
     temp_r4->vfunc_18();
 

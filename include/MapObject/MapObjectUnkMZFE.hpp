@@ -32,7 +32,7 @@ public:
     MapObjectProfileUnkMZFE();
     ~MapObjectProfileUnkMZFE();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkMZFE *GetProfile();
+    static MapObjectProfileUnkMZFE* GetProfile();
 };

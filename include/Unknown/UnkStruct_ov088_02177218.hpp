@@ -12,4 +12,4 @@ public:
     /* 00 */ virtual ~UnkStruct_ov088_02177218();
 };
 
-extern UnkStruct_ov088_02177218 *data_ov088_02177218;
+extern UnkStruct_ov088_02177218* data_ov088_02177218;
