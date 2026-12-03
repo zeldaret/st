@@ -23,21 +23,18 @@ PlayerLinkActor_A0_10::~PlayerLinkActor_A0_10() {
     delete this->mUnk_14;
 }
 
-// https://decomp.me/scratch/ba0oH
+#pragma opt_propagation off
 void PlayerLinkActor_A0_10::func_ov031_020e076c() {
+    ItemManager* pItems            = data_027e0ce0->mUnk_2C;
     UnkStruct_027e0ce0_1C* temp_r0 = data_027e0ce0->mUnk_1C;
-    bool var_r5                    = true;
 
-    if (!data_027e0ce0->mUnk_2C->HasItem(ItemFlag_LokomoSword)) {
-        var_r5 = false;
-    }
-
-    if (var_r5) {
+    if (pItems->GetInventory()->CheckFlag(ItemFlag_LokomoSword)) {
         this->mUnk_08.vfunc_08(temp_r0->func_ov000_0208ed30(0x00, 0x01, data_ov031_021108ac));
     } else {
         this->mUnk_08.vfunc_08(temp_r0->func_ov000_0208ed30(0x00, 0x01, data_ov031_021108c0));
     }
 }
+#pragma opt_propagation reset
 
 THUMB_END
 

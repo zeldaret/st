@@ -460,6 +460,19 @@ public:
         this->mBombAmount = this->GetBombBagCapacity();
     }
 
+    const bool CheckFlag(ItemFlag flag) {
+        bool ret = true;
+
+        u32 idx = flag >> 5;
+        u32 bit = flag & 0x1F;
+
+        if (!(this->mFlags[idx] & (1 << bit))) {
+            ret = false;
+        }
+
+        return ret;
+    }
+
     Inventory();
     ~Inventory();
 
