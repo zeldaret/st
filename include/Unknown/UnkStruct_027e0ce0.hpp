@@ -26,6 +26,7 @@ class UnkStruct_027e0ce0_38;
 class UnkStruct_027e0ce0_3C;
 class UnkStruct_027e0ce0_40;
 class UnkStruct_ov001_020c40f4;
+class UnkStruct_ov000_0208a38c;
 
 class UnkStruct_027e0ce0_0C : public LinkList<UnkStruct_027e0ce0_0C> {
 public:
@@ -687,6 +688,7 @@ public:
     ~UnkStruct_027e0ce0_40_Base_94();
 
     // overlay 0
+    bool func_ov000_0208a82c(unk32 param1, unk32 param2, VecFx32 *paramm3);
     void func_ov000_0208aee4();
 
     // overlay 17
@@ -858,19 +860,24 @@ public:
     /* 154 */ PlayerLinkActor mPlayer;
     /* 328 */ PlayerZeldaActor *mpZelda;
     /* 32C */ PlayerActorBase *mPlayerActors[PlayerType_Max];
-    /* 334 */ ItemFlag mEquippedItem;
+    /* 334 */ ActorId mPhantomId;
     /* 338 */ bool mIsSceneTowerInsideStairs;
     /* 339 */ bool mIsSceneTowerOutsideStairs;
     /* 33A */ bool mIsSceneBossByrne;
     /* 33B */ bool mUnk_33B;
     /* 33C */
 
-    UnkStruct_027e0ce0_40(bool param1, UnkStruct_027e0ce0_20 *param2, ItemFlag *pEquippedItem, ItemManager *pItemMgr);
+    UnkStruct_027e0ce0_40(bool param1, UnkStruct_027e0ce0_20 *param2, ActorId *pPhantomId, ItemManager *pItemMgr);
     ~UnkStruct_027e0ce0_40();
 
     // overlay 0
     void func_ov000_02087ee8();
     void func_ov000_02088060(bool param1);
+    void func_ov000_02088268();
+    bool func_ov000_02088524(unk32 param1, vu32 param2, void *param3);
+    bool func_ov000_02088700(UnkStruct_ov000_0208a38c *param1);
+    bool func_ov000_02088854();
+    void func_ov000_02088d10(VecFx32 *param1);
 
     // overlay 17
     bool func_ov017_020bc95c(bool param1);
@@ -889,7 +896,8 @@ public:
     void func_ov031_020dbf7c(PlayerType playerType);
     void func_ov031_020dbfa0(PlayerType playerType, VecFx32 *param2);
     void func_ov031_020dc058(PlayerType playerType, VecFx32 *param2, UnkAngleStruct param3);
-    bool func_ov031_020dc12c(PlayerType playerType, unk32 param2, unk32 param3, Sphere *param4, void *param5, unk32 param6);
+    bool func_ov031_020dc12c(PlayerType playerType, unk32 param2, unk32 param3, Sphere *param4, const VecFx32 *param5,
+                             unk32 param6);
     bool func_ov031_020dc1bc(PlayerType playerType, unk32 param2, fx32 param3);
     bool func_ov031_020dc1f0(PlayerType playerType, unk32 param2, unk32 param3, VecFx32 *param4);
     void func_ov031_020dc218(RefStruct ref, unk32 param2);
@@ -946,7 +954,7 @@ class UnkStruct_027e0ce0 : public AutoInstance<UnkStruct_027e0ce0>, public UnkSt
 public:
     /* 02 */ bool mUnk_02;
     /* 03 */ bool mUnk_03;
-    /* 04 */ ItemFlag mEquippedItem;
+    /* 04 */ ActorId mPhantomId;
     /* 08 */ bool mUnk_08;
     /* 0C */ UnkStruct_027e0ce0_0C mUnk_0C;
     /* 1C */ UnkStruct_027e0ce0_1C *mUnk_1C;

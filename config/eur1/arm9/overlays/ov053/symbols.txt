@@ -112,7 +112,7 @@ _ZN12ActorUnkRAT019func_ov053_0213c9ccEv kind:function(arm,size=0x84) addr:0x021
 _ZN12ActorUnkRAT019func_ov053_0213ca50Ev kind:function(arm,size=0x8c) addr:0x0213cb70
 _ZN19ActorProfileUnkRAT0D1Ev kind:function(arm,size=0x14) addr:0x0213cbfc
 _ZN27UnkStruct_ItemManager_20_1419func_ov053_0213caf0Ev kind:function(arm,size=0x98) addr:0x0213cc10
-func_ov053_0213cb88 kind:function(arm,size=0x194) addr:0x0213cca8
+_ZN16LinkStateGrabbed19func_ov053_0213cb88Ev kind:function(arm,size=0x194) addr:0x0213cca8
 data_ov053_0213ce3c kind:data(any) addr:0x0213ce3c
 data_ov053_0213ce4c kind:data(any) addr:0x0213ce4c
 data_ov053_0213ce5c kind:data(any) addr:0x0213ce5c

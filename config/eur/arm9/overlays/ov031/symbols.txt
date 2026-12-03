@@ -69,19 +69,19 @@ _ZN18UnkStruct_027e0d3411TryItemGiveEi kind:function(arm,size=0x10) addr:0x020d9
 _ZN18UnkStruct_027e0d3419func_ov031_020d9844Ev kind:function(arm,size=0x10) addr:0x020d9844
 _ZN18UnkStruct_027e0d3419func_ov031_020d9854EP7VecFx32i kind:function(arm,size=0x34) addr:0x020d9854
 _ZN18UnkStruct_027e0d3419func_ov031_020d9888EP7VecFx32i14UnkAngleStruct kind:function(arm,size=0x34) addr:0x020d9888
-_ZN18UnkStruct_027e0d3419func_ov031_020d98bcEii kind:function(arm,size=0x1c) addr:0x020d98bc
-_ZN18UnkStruct_027e0d3419func_ov031_020d98d8Eii kind:function(arm,size=0x1c) addr:0x020d98d8
+_ZN18UnkStruct_027e0d3419func_ov031_020d98bcEiPK7VecFx32 kind:function(arm,size=0x1c) addr:0x020d98bc
+_ZN18UnkStruct_027e0d3419func_ov031_020d98d8EiPK7VecFx32 kind:function(arm,size=0x1c) addr:0x020d98d8
 _ZN18UnkStruct_027e0d3419func_ov031_020d98f4EP7VecFx3214UnkAngleStruct kind:function(arm,size=0x2c) addr:0x020d98f4
 _ZN18UnkStruct_027e0d3419func_ov031_020d9920EP7VecFx3214UnkAngleStruct kind:function(arm,size=0x2c) addr:0x020d9920
 _ZN18UnkStruct_027e0d3419func_ov031_020d994cEv kind:function(arm,size=0x10) addr:0x020d994c
 _ZN18UnkStruct_027e0d3419func_ov031_020d995cEiii kind:function(arm,size=0x10) addr:0x020d995c
 _ZN18UnkStruct_027e0d3419func_ov031_020d996cEv kind:function(arm,size=0x10) addr:0x020d996c
-_ZN18UnkStruct_027e0d3419func_ov031_020d997cEi kind:function(arm,size=0x30) addr:0x020d997c
+_ZN18UnkStruct_027e0d3419func_ov031_020d997cE10LinkState_ kind:function(arm,size=0x30) addr:0x020d997c
 _ZN18UnkStruct_027e0d3419func_ov031_020d99acEc kind:function(arm,size=0x10) addr:0x020d99ac
 _ZN18UnkStruct_027e0d3419func_ov031_020d99bcEv kind:function(arm,size=0x10) addr:0x020d99bc
 _ZN18UnkStruct_027e0d3419func_ov031_020d99ccEv kind:function(arm,size=0x10) addr:0x020d99cc
-_ZN18UnkStruct_027e0d3419func_ov031_020d99dcEi kind:function(arm,size=0x10) addr:0x020d99dc
-_ZN18UnkStruct_027e0d3419func_ov031_020d99ecEi kind:function(arm,size=0x10) addr:0x020d99ec
+_ZN18UnkStruct_027e0d3419func_ov031_020d99dcEiPK7VecFx32 kind:function(arm,size=0x10) addr:0x020d99dc
+_ZN18UnkStruct_027e0d3419func_ov031_020d99ecEiPK7VecFx32 kind:function(arm,size=0x10) addr:0x020d99ec
 _ZN18UnkStruct_027e0d3419func_ov031_020d99fcEi9RefStruct kind:function(arm,size=0x20) addr:0x020d99fc
 _ZN18UnkStruct_027e0d3419func_ov031_020d9a1cEi kind:function(arm,size=0x18) addr:0x020d9a1c
 _ZN18UnkStruct_027e0d3419func_ov031_020d9a34Ei kind:function(arm,size=0x18) addr:0x020d9a34
@@ -133,7 +133,7 @@ _ZN18LinkStateDamage_8419func_ov031_020dacdcEb kind:function(arm,size=0xa4) addr
 _ZN18LinkStateDamage_AC19func_ov031_020dad80Ev kind:function(arm,size=0x18) addr:0x020dad80
 _ZN18LinkStateDamage_AC19func_ov031_020dad98Ev kind:function(arm,size=0xa4) addr:0x020dad98
 _ZN18LinkStateDamage_AC19func_ov031_020dae3cEv kind:function(arm,size=0x50) addr:0x020dae3c
-_ZN18LinkStateDamage_AC19func_ov031_020dae8cEi kind:function(arm,size=0x15c) addr:0x020dae8c
+_ZN18LinkStateDamage_AC19func_ov031_020dae8cEP21UnkStruct_027e0ce0_40 kind:function(arm,size=0x15c) addr:0x020dae8c
 _ZN18LinkStateDamage_AC19func_ov031_020dafe8Eb kind:function(arm,size=0x40) addr:0x020dafe8
 _ZN18LinkStateDamage_AC19func_ov031_020db028Ev kind:function(arm,size=0xd4) addr:0x020db028
 _ZN19PlayerLinkActor_13419func_ov031_020db0fcEv kind:function(arm,size=0x24) addr:0x020db0fc
@@ -190,7 +190,7 @@ _ZN21UnkStruct_027e0ce0_4019func_ov031_020dbf58E11PlayerType_ kind:function(arm,
 _ZN21UnkStruct_027e0ce0_4019func_ov031_020dbf7cE11PlayerType_ kind:function(arm,size=0x24) addr:0x020dbf7c
 _ZN21UnkStruct_027e0ce0_4019func_ov031_020dbfa0E11PlayerType_P7VecFx32 kind:function(arm,size=0xb8) addr:0x020dbfa0
 _ZN21UnkStruct_027e0ce0_4019func_ov031_020dc058E11PlayerType_P7VecFx3214UnkAngleStruct kind:function(arm,size=0xd4) addr:0x020dc058
-_ZN21UnkStruct_027e0ce0_4019func_ov031_020dc12cE11PlayerType_iiP6SpherePvi kind:function(arm,size=0x90) addr:0x020dc12c
+_ZN21UnkStruct_027e0ce0_4019func_ov031_020dc12cE11PlayerType_iiP6SpherePK7VecFx32i kind:function(arm,size=0x90) addr:0x020dc12c
 _ZN21UnkStruct_027e0ce0_4019func_ov031_020dc1bcE11PlayerType_ii kind:function(arm,size=0x34) addr:0x020dc1bc
 _ZN21UnkStruct_027e0ce0_4019func_ov031_020dc1f0E11PlayerType_iiP7VecFx32 kind:function(arm,size=0x28) addr:0x020dc1f0
 _ZN21UnkStruct_027e0ce0_4019func_ov031_020dc218E9RefStructi kind:function(thumb,size=0x3e) addr:0x020dc218
@@ -233,20 +233,20 @@ _ZN21PlayerLinkActor_A0_1419func_ov031_020dd1a4EbP7VecFx3214UnkAngleStruct kind:
 _ZN21PlayerLinkActor_A0_148vfunc_08Ev kind:function(arm,size=0xb8) addr:0x020dd274
 _ZN21PlayerLinkActor_A0_14D1Ev kind:function(arm,size=0x28) addr:0x020dd32c
 _ZN21PlayerLinkActor_A0_14D0Ev kind:function(arm,size=0x30) addr:0x020dd354
-func_ov031_020dd384 kind:function(arm,size=0x64) addr:0x020dd384
-_ZN19func_ov031_020dd3e8D1Ev kind:function(arm,size=0x6c) addr:0x020dd3e8
-_ZN19func_ov031_020dd454D0Ev kind:function(arm,size=0x74) addr:0x020dd454
-func_ov031_020dd4c8 kind:function(arm,size=0x20) addr:0x020dd4c8
-func_ov031_020dd4e8 kind:function(arm,size=0x88) addr:0x020dd4e8
-func_ov031_020dd570 kind:function(arm,size=0xd4) addr:0x020dd570
-func_ov031_020dd644 kind:function(arm,size=0x1b4) addr:0x020dd644
-func_ov031_020dd7f8 kind:function(arm,size=0x288) addr:0x020dd7f8
-func_ov031_020dda80 kind:function(arm,size=0x14) addr:0x020dda80
+_ZN16LinkStateGrabbedC1EP21PlayerLinkActor_A0_84 kind:function(arm,size=0x64) addr:0x020dd384
+_ZN16LinkStateGrabbedD1Ev kind:function(arm,size=0x6c) addr:0x020dd3e8
+_ZN16LinkStateGrabbedD0Ev kind:function(arm,size=0x74) addr:0x020dd454
+_ZN16LinkStateGrabbed19func_ov031_020dd4c8Ev kind:function(arm,size=0x20) addr:0x020dd4c8
+_ZN16LinkStateGrabbed19func_ov031_020dd4e8Ev kind:function(arm,size=0x88) addr:0x020dd4e8
+_ZN16LinkStateGrabbed19func_ov031_020dd570Ev kind:function(arm,size=0xd4) addr:0x020dd570
+_ZN16LinkStateGrabbed8vfunc_0CEPK35UnkStruct_PlayerGet_vfunc_0C_param1 kind:function(arm,size=0x1b4) addr:0x020dd644
+_ZN16LinkStateGrabbed8vfunc_10E10LinkState_i kind:function(arm,size=0x288) addr:0x020dd7f8
+_ZN18PlayerLinkActor_A019func_ov031_020dda80Ei kind:function(arm,size=0x14) addr:0x020dda80
 _ZN18PlayerLinkActor_A019func_ov031_020dda94Ev kind:function(arm,size=0x5c) addr:0x020dda94
-_ZN18PlayerLinkActor_A019func_ov031_020ddaf0Eii kind:function(arm,size=0x20) addr:0x020ddaf0
-func_ov031_020ddb10 kind:function(arm,size=0xd4) addr:0x020ddb10
-_ZN18PlayerLinkActor_A019func_ov031_020ddbe4EP7VecFx32i14UnkAngleStructi kind:function(arm,size=0x78) addr:0x020ddbe4
-_ZN18PlayerLinkActor_A019func_ov031_020ddc5cEiiii kind:function(arm,size=0x7c) addr:0x020ddc5c
+_ZN18PlayerLinkActor_A019func_ov031_020ddaf0Ejj kind:function(arm,size=0x20) addr:0x020ddaf0
+_ZN18PlayerLinkActor_A019func_ov031_020ddb10Ev kind:function(arm,size=0xd4) addr:0x020ddb10
+_ZN18PlayerLinkActor_A019func_ov031_020ddbe4EPK7VecFx32i14UnkAngleStructh kind:function(arm,size=0x78) addr:0x020ddbe4
+_ZN18PlayerLinkActor_A019func_ov031_020ddc5cEiPK7VecFx3210LinkState_S3_ kind:function(arm,size=0x7c) addr:0x020ddc5c
 _ZN18PlayerLinkActor_A019func_ov031_020ddcd8EP7VecFx3214UnkAngleStruct kind:function(arm,size=0xd0) addr:0x020ddcd8
 _ZN18PlayerLinkActor_A019func_ov031_020ddda8EP7VecFx3214UnkAngleStruct kind:function(arm,size=0x50) addr:0x020ddda8
 _ZN18PlayerLinkActor_A019func_ov031_020dddf8Ev kind:function(arm,size=0x38) addr:0x020dddf8
@@ -254,35 +254,35 @@ _ZN18PlayerLinkActor_A019func_ov031_020dde30Eiii kind:function(arm,size=0x3c) ad
 _ZN18PlayerLinkActor_A019func_ov031_020dde6cEv kind:function(arm,size=0xb4) addr:0x020dde6c
 _ZN18PlayerLinkActor_A019func_ov031_020ddf20Ec kind:function(arm,size=0x24) addr:0x020ddf20
 _ZN18PlayerLinkActor_A019func_ov031_020ddf44Ev kind:function(arm,size=0x28) addr:0x020ddf44
-_ZN18PlayerLinkActor_A019func_ov031_020ddf6cEi kind:function(arm,size=0x40) addr:0x020ddf6c
-_ZN18PlayerLinkActor_A019func_ov031_020ddfacEi kind:function(arm,size=0x40) addr:0x020ddfac
+_ZN18PlayerLinkActor_A019func_ov031_020ddf6cEiPK7VecFx32 kind:function(arm,size=0x40) addr:0x020ddf6c
+_ZN18PlayerLinkActor_A019func_ov031_020ddfacEiPK7VecFx32 kind:function(arm,size=0x40) addr:0x020ddfac
 _ZN18PlayerLinkActor_A019func_ov031_020ddfecEi9RefStruct kind:function(arm,size=0x238) addr:0x020ddfec
-func_ov031_020de224 kind:function(arm,size=0xac) addr:0x020de224
-func_ov031_020de2d0 kind:function(arm,size=0x58) addr:0x020de2d0
-_ZN19func_ov031_020de328D0Ev kind:function(arm,size=0x60) addr:0x020de328
-func_ov031_020de388 kind:function(arm,size=0xd0) addr:0x020de388
-func_ov031_020de458 kind:function(arm,size=0x20c) addr:0x020de458
-func_ov031_020de664 kind:function(arm,size=0x1a8) addr:0x020de664
-func_ov031_020de80c kind:function(arm,size=0x2c) addr:0x020de80c
-func_ov031_020de838 kind:function(arm,size=0xb4) addr:0x020de838
-func_ov031_020de8ec kind:function(arm,size=0x58) addr:0x020de8ec
-func_ov031_020de944 kind:function(arm,size=0x64) addr:0x020de944
-func_ov031_020de9a8 kind:function(arm,size=0xc8) addr:0x020de9a8
-func_ov031_020dea70 kind:function(arm,size=0x100) addr:0x020dea70
-func_ov031_020deb70 kind:function(arm,size=0x388) addr:0x020deb70
-func_ov031_020deef8 kind:function(arm,size=0x1218) addr:0x020deef8
-func_ov031_020e0110 kind:function(arm,size=0x168) addr:0x020e0110
-func_ov031_020e0278 kind:function(arm,size=0xc) addr:0x020e0278
-func_ov031_020e0284 kind:function(arm,size=0xe4) addr:0x020e0284
-func_ov031_020e0368 kind:function(arm,size=0x1e8) addr:0x020e0368
-func_ov031_020e0550 kind:function(arm,size=0xac) addr:0x020e0550
-func_ov031_020e05fc kind:function(arm,size=0x28) addr:0x020e05fc
+_ZN12LinkStateHitC1EP21PlayerLinkActor_A0_84 kind:function(arm,size=0xac) addr:0x020de224
+_ZN12LinkStateHitD1Ev kind:function(arm,size=0x58) addr:0x020de2d0
+_ZN12LinkStateHitD0Ev kind:function(arm,size=0x60) addr:0x020de328
+_ZN12LinkStateHit19func_ov031_020de388EiP7VecFx32 kind:function(arm,size=0xd0) addr:0x020de388
+_ZN12LinkStateHit19func_ov031_020de458EiP7VecFx32 kind:function(arm,size=0x20c) addr:0x020de458
+_ZN12LinkStateHit19func_ov031_020de664EiP6SphereS1_ kind:function(arm,size=0x1a8) addr:0x020de664
+_ZN12LinkStateHit19func_ov031_020de80cEi kind:function(arm,size=0x2c) addr:0x020de80c
+_ZN12LinkStateHit19func_ov031_020de838EP7VecFx32S1_P24UnkStruct_ov031_02112b40 kind:function(arm,size=0xb4) addr:0x020de838
+_ZN12LinkStateHit19func_ov031_020de8ecEi kind:function(arm,size=0x58) addr:0x020de8ec
+_ZN12LinkStateHit19func_ov031_020de944E10LinkState_ kind:function(arm,size=0x64) addr:0x020de944
+_ZN12LinkStateHit19func_ov031_020de9a8EPK24UnkStruct_ov000_0208a38c kind:function(arm,size=0xc8) addr:0x020de9a8
+_ZN12LinkStateHit8vfunc_00Ev kind:function(arm,size=0x100) addr:0x020dea70
+_ZN12LinkStateHit8vfunc_0CEPK35UnkStruct_PlayerGet_vfunc_0C_param1 kind:function(arm,size=0x388) addr:0x020deb70
+_ZN12LinkStateHit8vfunc_10E10LinkState_i kind:function(arm,size=0x1218) addr:0x020deef8
+_ZN12LinkStateHit19func_ov031_020e0110Eii kind:function(arm,size=0x168) addr:0x020e0110
+_ZN15LinkStateHit_BCC1Ei kind:function(arm,size=0xc) addr:0x020e0278
+_ZN15LinkStateHit_BC19func_ov031_020e0284E14UnkAngleStructiP7VecFx32 kind:function(arm,size=0xe4) addr:0x020e0284
+_ZN15LinkStateHit_BC19func_ov031_020e0368E14UnkAngleStructi kind:function(arm,size=0x1e8) addr:0x020e0368
+_ZN15LinkStateHit_BC19func_ov031_020e0550E14UnkAngleStructi kind:function(arm,size=0xac) addr:0x020e0550
+_ZN15LinkStateHit_BC19func_ov031_020e05fcEv kind:function(arm,size=0x28) addr:0x020e05fc
 func_ov031_020e0624 kind:function(thumb,size=0x4c) addr:0x020e0624
 func_ov031_020e0670 kind:function(thumb,size=0x68) addr:0x020e0670
 func_ov031_020e06d8 kind:function(thumb,size=0x70) addr:0x020e06d8
 func_ov031_020e0748 kind:function(arm,size=0x24) addr:0x020e0748
 _ZN21PlayerLinkActor_A0_1019func_ov031_020e076cEv kind:function(thumb,size=0x64) addr:0x020e076c
-func_ov031_020e07d0 kind:function(arm,size=0xb8) addr:0x020e07d0
+_ZN21PlayerLinkActor_A0_1019func_ov031_020e07d0Ev kind:function(arm,size=0xb8) addr:0x020e07d0
 func_ov031_020e0888 kind:function(arm,size=0x1c) addr:0x020e0888
 func_ov031_020e08a4 kind:function(arm,size=0x50) addr:0x020e08a4
 func_ov031_020e08f4 kind:function(arm,size=0x30) addr:0x020e08f4
@@ -1971,18 +1971,10 @@ data_ov031_02110720 kind:data(any) addr:0x02110720 ambiguous
 data_ov031_02110724 kind:data(any) addr:0x02110724 local
 data_ov031_02110734 kind:data(any) addr:0x02110734 local
 data_ov031_02110770 kind:data(any) addr:0x02110770 local
-data_ov031_02110798 kind:data(any) addr:0x02110798
-data_ov031_0211079e kind:data(any) addr:0x0211079e
-data_ov031_021107a0 kind:data(any) addr:0x021107a0
-data_ov031_021107a2 kind:data(any) addr:0x021107a2
-data_ov031_021107a4 kind:data(any) addr:0x021107a4
-data_ov031_021107a5 kind:data(any) addr:0x021107a5
-data_ov031_021107a6 kind:data(any) addr:0x021107a6
-data_ov031_021107a8 kind:data(any) addr:0x021107a8
-data_ov031_021107ac kind:data(any) addr:0x021107ac
-data_ov031_02110874 kind:data(any) addr:0x02110874
-data_ov031_02110886 kind:data(any) addr:0x02110886
-data_ov031_02110898 kind:data(any) addr:0x02110898
+data_ov031_02110798 kind:data(any) addr:0x02110798 local
+data_ov031_02110874 kind:data(byte[0x12]) addr:0x02110874 local
+data_ov031_02110886 kind:data(byte[0x12]) addr:0x02110886 local
+data_ov031_02110898 kind:data(byte[0x12]) addr:0x02110898 local
 data_ov031_021108ac kind:data(any) addr:0x021108ac
 data_ov031_021108c0 kind:data(any) addr:0x021108c0
 data_ov031_021108d4 kind:data(any) addr:0x021108d4 ambiguous
@@ -2236,9 +2228,9 @@ data_ov031_02112b54 kind:data(any) addr:0x02112b54
 _ZTV25UnkStruct_027e0ce0_40_108 kind:data(any) addr:0x02112b58
 _ZTV30UnkStruct_ItemManager_20_04_08 kind:data(any) addr:0x02112b64
 _ZTV21PlayerLinkActor_A0_14 kind:data(any) addr:0x02112b70
-_ZTV19data_ov031_02112b84 kind:data(any) addr:0x02112b84
-_ZTV19data_ov031_02112bac kind:data(any) addr:0x02112bac
-data_ov031_02112bdc kind:data(any) addr:0x02112bdc
+_ZTV16LinkStateGrabbed kind:data(any) addr:0x02112b84
+_ZTV12LinkStateHit kind:data(any) addr:0x02112bac
+_ZTV19data_ov031_02112bdc kind:data(any) addr:0x02112bd4
 data_ov031_02112be8 kind:data(any) addr:0x02112be8 local
 data_ov031_02112c00 kind:data(any) addr:0x02112c00 local
 data_ov031_02112c38 kind:data(any) addr:0x02112c38 local

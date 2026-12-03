@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Player/PlayerActorBase.hpp"
+#include "Unknown/UnkStruct_ov000_020b2cec.hpp"
 #include "Unknown/UnkStruct_ov031_Items.hpp"
 #include "math.hpp"
 #include "nitro/fx.h"
@@ -13,23 +14,16 @@ class ItemManager;
 class LinkStateBase;
 union UnkStruct_027e0478;
 
-class PlayerLinkActor_A0_04 {
-public:
-    /* 00 */ unk32 mUnk_00;
-
-    // overlay 0
-    void func_ov000_02088268();
-};
-
 class PlayerLinkActor_A0_10 {
 public:
-    /* 00 */ unk32 mUnk_00;
-    /* 04 */ unk32 mUnk_04;
+    /* 00 (vtable) */
+    /* 04 */ RefStruct mUnk_04;
 
     /* 00 */ virtual ~PlayerLinkActor_A0_10();
 
     // overlay 31
     void func_ov031_020e076c();
+    bool func_ov031_020e07d0();
 };
 
 class PlayerLinkActor_A0_14_Base {
@@ -100,6 +94,7 @@ public:
 
     // overlay 0
     void func_ov000_0208e704();
+    void func_ov000_0208e71c(unk32 param1, unk32 param2);
 };
 
 class PlayerLinkActor_A0_34 {
@@ -110,6 +105,8 @@ public:
 
     // overlay 0
     void func_ov000_02082748();
+    bool func_ov000_0208275c(RefStruct ref);
+    void func_ov000_02082804();
 };
 
 class PlayerLinkActor_A0_38_04_Base : public LinkList<PlayerLinkActor_A0_38_04_Base> {
@@ -194,10 +191,10 @@ public:
 
 class PlayerLinkActor_A0 {
 public:
-    /* 00 */ unk32 mUnk_00;
-    /* 04 */ PlayerLinkActor_A0_04 *mUnk_04;
-    /* 08 */ unk32 mUnk_08;
-    /* 0C */ unk32 mUnk_0C;
+    /* 00 */ ItemManager *mpItemMgr;
+    /* 04 */ UnkStruct_027e0ce0_40 *mUnk_04;
+    /* 08 */ PlayerLinkActor *mpLink;
+    /* 0C */ PlayerLinkActor_9C *mUnk_0C;
     /* 10 */ PlayerLinkActor_A0_10 *mUnk_10;
     /* 14 */ PlayerLinkActor_A0_14 *mUnk_14;
     /* 18 */ PlayerLinkActor_A0_18 *mUnk_18;
@@ -206,12 +203,13 @@ public:
     /* 24 */ void *mUnk_24;
     /* 28 */ PlayerLinkActor_A0_28 *mUnk_28;
     /* 2C */ PlayerLinkActor_A0_2C mUnk_2C;
-    /* 30 */ unk32 mUnk_30;
+    /* 30 */ u16 mUnk_30;
+    /* 32 */ unk16 mUnk_32;
     /* 34 */ PlayerLinkActor_A0_34 mUnk_34;
     /* 38 */ PlayerLinkActor_A0_38 *mUnk_38;
     /* 3C */ PAD(0x3C, 0x5C);
     /* 5C */ UnkStruct_PlayerGet_64 mUnk_5C;
-    /* 68 */ u32 mUnk_68;
+    /* 68 */ LinkState mState;
     /* 6C */ unk32 mUnk_6C;
     /* 70 */ u32 mUnk_70;
     /* 74 */ unk32 mUnk_74;
@@ -223,18 +221,24 @@ public:
     /* 84 */ PlayerLinkActor_A0_84 mUnk_84;
     /* 94 */
 
+    // check is state is default or lift/throw
+    const bool UnkCheck1() const {
+        return (u32) this->mState - LinkState_ActorThrow <= 2;
+    }
+
     PlayerLinkActor_A0(ItemManager *pItemMgr, UnkStruct_027e0ce0_40 *param2, PlayerActorBase *pPlayer,
                        PlayerLinkActor_9C *param4);
     ~PlayerLinkActor_A0();
 
     // overlay 0
     void func_ov000_02091ea0();
-    bool func_ov000_02091f08(unk32 param1);
-    void func_ov000_020921e4(unk32 param1);
+    bool func_ov000_02091f08(LinkStateType stateType);
+    void func_ov000_020921e4(LinkState state);
     void func_ov000_02092e38();
     void func_ov000_02092648(unk32 param1);
     void func_ov000_02092ea8(unk32 param1, unk32 param2);
     void func_ov000_02092ecc(void *param1, bool param2);
+    bool func_ov000_02093068();
     bool func_ov000_020930b8(bool param1);
     unk32 func_ov000_0209316c();
     unk32 func_ov000_02093250(bool param1);
@@ -250,9 +254,11 @@ public:
     unk32 func_ov000_020938d0();
     void func_ov000_02093a04();
     unk32 func_ov000_02093ad8();
+    RefStruct *func_ov000_02093b84();
     bool func_ov000_02093bc8(unk32 param1);
     void func_ov000_02093d0c();
     bool func_ov000_02093da0(bool param1);
+    bool func_ov000_02093f58();
     bool func_ov000_02093f74(RefStruct ref);
     void func_ov000_02093fd0();
     void func_ov000_02093fe8();
@@ -296,10 +302,12 @@ public:
     void func_ov001_020bd388(bool param1, bool param2);
 
     // overlay 31
+    void func_ov031_020dda80(unk32 param1);
     bool func_ov031_020dda94();
-    void func_ov031_020ddaf0(unk32 param1, unk32 param2);
-    void func_ov031_020ddbe4(VecFx32 *param1, fx32 param2, UnkAngleStruct param3, unk32 param4);
-    void func_ov031_020ddc5c(unk32 param1, unk32 param2, unk32 param3, unk32 param4);
+    void func_ov031_020ddaf0(u32 data1, u32 data2);
+    void func_ov031_020ddb10();
+    void func_ov031_020ddbe4(const VecFx32 *param1, fx32 param2, UnkAngleStruct param3, u8 param4);
+    void func_ov031_020ddc5c(s32 direction, const VecFx32 *param2, LinkState state1, LinkState state2);
     void func_ov031_020ddcd8(VecFx32 *param1, UnkAngleStruct param2);
     void func_ov031_020ddda8(VecFx32 *param1, UnkAngleStruct param2);
     void func_ov031_020dddf8();
@@ -307,12 +315,14 @@ public:
     void func_ov031_020dde6c();
     void func_ov031_020ddf20(unk8 param1);
     void func_ov031_020ddf44();
-    bool func_ov031_020ddf6c(unk32 param1);
-    bool func_ov031_020ddfac(unk32 param1);
-    void func_ov031_020ddfec(unk32 param1, RefStruct ref);
+    void func_ov031_020ddf6c(unk32 param1, const VecFx32 *param2);
+    void func_ov031_020ddfac(unk32 param1, const VecFx32 *param2);
+    bool func_ov031_020ddfec(unk32 param1, RefStruct ref);
 
     // overlay 82
     void func_ov082_02158654();
+    void func_ov082_02158758(unk32 param1);
+    void func_ov082_02158810(unk32 param1);
 };
 
 class PlayerLinkActor_A4 {

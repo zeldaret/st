@@ -149,8 +149,9 @@ _ZN16MapObjectUnkRDSDD1Ev kind:function(arm,size=0x28) addr:0x02129330
 _ZN16MapObjectUnkRDSDD0Ev kind:function(arm,size=0x30) addr:0x02129358
 _ZN23MapObjectProfileUnkRDSDD1Ev kind:function(arm,size=0x14) addr:0x02129388
 _ZN19func_ov045_0212939cD0Ev kind:function(arm,size=0x1c) addr:0x0212939c
-func_ov045_021293b8 kind:function(arm,size=0x64) addr:0x021293b8
-func_ov045_0212941c kind:function(arm,size=0xa4) addr:0x0212941c
+func_ov045_021293b8 kind:function(arm,size=0x10) addr:0x021293b8
+_ZN16LinkStateGrabbed19func_ov045_021293c8Ev kind:function(arm,size=0x54) addr:0x021293c8
+_ZN16LinkStateGrabbed19func_ov045_0212941cEi kind:function(arm,size=0xa4) addr:0x0212941c
 data_ov045_021294c0 kind:data(any) addr:0x021294c0
 data_ov045_021294d0 kind:data(any) addr:0x021294d0
 data_ov045_021294e0 kind:data(any) addr:0x021294e0

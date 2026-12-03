@@ -86,7 +86,7 @@ void LinkStateDamage_AC::func_ov031_020dae3c() {
     data_027e09a8->func_ov000_02071700(0x8C81, &this->mpLink2->mPos.vec);
 }
 
-bool LinkStateDamage_AC::func_ov031_020dae8c(unk32 param1) {
+bool LinkStateDamage_AC::func_ov031_020dae8c(UnkStruct_027e0ce0_40 *param1) {
     VecFx32 sp0;
     s32 temp_ip;
     s32 temp_r0;
@@ -109,18 +109,18 @@ bool LinkStateDamage_AC::func_ov031_020dae8c(unk32 param1) {
     this->mUnk_8C.func_01ffc3b4();
     VecFx32_Copy(&data_027e07d4, &this->mUnk_1C->mUnk_118.vec);
 
-    if (func_ov000_02088854(param1)) {
+    if (param1->func_ov000_02088854()) {
         data_ov000_020b5214.func_ov000_0206db44(0x70);
     }
 
-    if (func_ov000_02088854(param1) || data_027e0ce0->mHealth == 0) {
+    if (param1->func_ov000_02088854() || data_027e0ce0->mHealth == 0) {
         this->mUnk_28--;
 
         if (this->mUnk_28 <= 0) {
             return false;
         }
 
-        func_ov000_02088d10(param1, &sp0);
+        param1->func_ov000_02088d10(&sp0);
         VecFx32_Copy(&sp0, &this->mUnk_1C->mUnk_118.vec);
     } else if (this->mUnk_24 % 60 == 0) {
         data_027e0ce0->func_ov000_0208bc9c(-1, 0x01);
