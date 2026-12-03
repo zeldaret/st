@@ -345,7 +345,7 @@ void func_ov102_02183414(s16* param1, PlayerLinkActor_A0_1C* param2, bool param3
                          s32 param6) {
     s16 sp6;
     s16 sp4;
-    s16 sp2;
+    UnkAngleStruct sp2;
     bool var_r5 = false;
 
     if (param3) {
@@ -372,8 +372,8 @@ void func_ov102_02183414(s16* param1, PlayerLinkActor_A0_1C* param2, bool param3
                         param5.angle_u = sp4;
                     }
                 } else {
-                    func_ov031_020dcea4(&sp2, param2->mUnk_00->GetUnk78(), param5);
-                    param5.angle_u = sp2 + 0x4000;
+                    UnkStruct_027e0ce0_40_Base_78::func_ov031_020dcea4(&sp2, param2->mUnk_00->GetUnk78(), param5);
+                    param5.angle_u = sp2.angle_s + 0x4000;
                 }
             }
         }

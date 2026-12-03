@@ -168,7 +168,11 @@ src/031_Land/UnkStruct_ItemManager_20_00_20_031.cpp:
     .text       start:0x020e096c end:0x020e0c34
 
 src/031_Land/code_020e0c34_031.cpp:
-    .text       start:0x020e0c34 end:0x020e14c4
+    complete
+    .text       start:0x020e0c34 end:0x020e0fa8
+
+src/031_Land/UnkStruct_ItemManager_20_00_08_031.cpp:
+    .text       start:0x020e0fa8 end:0x020e14c4
 
 src/031_Land/Actor/ActorBomb.cpp:
     complete

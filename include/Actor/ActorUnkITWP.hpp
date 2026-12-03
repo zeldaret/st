@@ -33,6 +33,10 @@ public:
 
     /* 4C */ virtual ~ActorUnkITWP() override;
 
+    // overlay 31
+    static void func_ov031_020e0f30(RefStruct ref);
+
+    // overlay 105
     void func_ov105_02188ebc(void);
     void func_ov105_02188f08(void);
     void func_ov105_02188f64(void);

@@ -294,11 +294,11 @@ _ZN30UnkStruct_ItemManager_20_00_2019func_ov031_020e0ad4EPK7VecFx32 kind:functio
 _ZN30UnkStruct_ItemManager_20_00_2019func_ov031_020e0b08EPK7VecFx32 kind:function(arm,size=0x30) addr:0x020e0b08
 _ZN30UnkStruct_ItemManager_20_00_2019func_ov031_020e0b38E9RefStructb kind:function(arm,size=0xfc) addr:0x020e0b38
 _ZN29UnkStruct_027e0ce0_40_Base_7419func_ov031_020e0c34Ev kind:function(arm,size=0x44) addr:0x020e0c34
-func_ov031_020e0c78 kind:function(arm,size=0x24) addr:0x020e0c78
-func_ov031_020e0c9c kind:function(arm,size=0x54) addr:0x020e0c9c
-func_ov031_020e0cf0 kind:function(arm,size=0xa8) addr:0x020e0cf0
-func_ov031_020e0d98 kind:function(arm,size=0x198) addr:0x020e0d98
-func_ov031_020e0f30 kind:function(arm,size=0x78) addr:0x020e0f30
+_ZN5Actor21IsWhipBirdOrPropellerEj kind:function(arm,size=0x24) addr:0x020e0c78
+_ZN5Actor19func_ov031_020e0c9cEjb kind:function(arm,size=0x54) addr:0x020e0c9c
+_ZN5Actor19func_ov031_020e0cf0E9RefStruct kind:function(arm,size=0xa8) addr:0x020e0cf0
+_Z19func_ov031_020e0d98i9RefStructPK7VecFx32PK6Sphere14UnkAngleStruct kind:function(arm,size=0x198) addr:0x020e0d98
+_ZN12ActorUnkITWP19func_ov031_020e0f30E9RefStruct kind:function(arm,size=0x78) addr:0x020e0f30
 _ZN30UnkStruct_ItemManager_20_00_0819func_ov031_020e0fa8Ev kind:function(arm,size=0x30) addr:0x020e0fa8
 func_ov031_020e0fd8 kind:function(arm,size=0x50) addr:0x020e0fd8
 func_ov031_020e1028 kind:function(arm,size=0x84) addr:0x020e1028
