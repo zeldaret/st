@@ -250,8 +250,8 @@ void ActorUnkSWBM::Update() {
             actorSpC.mUnk_00.Reset();
             actorSpC.func_01ffe6c4(this->mRef, &this->mPos, &this->mPrevPos, this->mUnk_44, &this->mPos, &this->mUnk_094);
 
-            unk32 val = Actor::func_ov000_0207df88(&actorSpC, this->mUnk_30, 0x07) |
-                        Actor::func_ov000_0207e294(&actorSpC.mUnk_00, this->mUnk_30);
+            unk32 val     = Actor::func_ov000_0207df88(&actorSpC, this->mUnk_30, 0x07) |
+                            Actor::func_ov000_0207e294(&actorSpC.mUnk_00, this->mUnk_30);
             this->mUnk_46 = val;
 
             if (val == 0x0) {

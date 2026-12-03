@@ -125,7 +125,7 @@ void LinkStateHit::func_ov031_020de458(fx32 param1, VecFx32 *param2) {
                 var_r1 += (param1 * data_ov031_02110798[this->mUnk_54].unk_04) / FX32_HALF;
             } else {
                 //! TODO: remove inline
-                var_r1 += ((inline_fn(param1)) *data_ov031_02110798[this->mUnk_54].unk_04) / FX32_HALF;
+                var_r1 += ((inline_fn(param1)) * data_ov031_02110798[this->mUnk_54].unk_04) / FX32_HALF;
             }
 
             fx32 x = FX_MUL(SIN(this->mUnk_40->angle_s), var_r1);

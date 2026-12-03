@@ -839,7 +839,7 @@ void G3d_SBCRender_00D(G3d_RenderState *renderState, u32) {
             u32 idxMat              = *(renderState->currentCmd + 1);
             u32 matIndex            = *(renderState->currentCmd + 1);
             G3d_NameList_Header *h  = (G3d_NameList_Header *) ((u8 *) &renderState->materialList->materials +
-                                                              renderState->materialList->materials.ofsHeader);
+                                                               renderState->materialList->materials.ofsHeader);
             u32 *materialOffset     = (u32 *) (&h->data[0] + h->element_size * matIndex);
             const G3d_Material *mat = (G3d_Material *) ((u8 *) renderState->materialList + *materialOffset);
 
