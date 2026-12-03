@@ -14,7 +14,7 @@
 
 static const UnkStruct_ov019_020d1d80 data_ov019_020d1d80(0x00020001);
 
-GameModeFileSelect *GameModeFileSelect::Create() {
+GameModeFileSelect* GameModeFileSelect::Create() {
     return new(HeapIndex_1) GameModeFileSelect();
 }
 
@@ -32,7 +32,7 @@ void GameModeFileSelect::vfunc_08() {
     gSaveManager.func_ov019_020d0964();
     this->GameModeBase::vfunc_08();
 
-    const UnkStruct_ov019_020d1d80 *ptr2 = &data_ov019_020d1d80;
+    const UnkStruct_ov019_020d1d80* ptr2 = &data_ov019_020d1d80;
     this->mUnk_04.mUnk_14                = gSaveManager.mpSaveFile;
     data_ov000_020b504c.func_ov000_0206807c(ptr2->mUnk_00, &this->mUnk_04);
 

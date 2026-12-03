@@ -10,4 +10,4 @@ public:
     void func_ov003_020b69d8(unk32 param1);
 };
 
-extern UnkStruct_ov003_020ba740 *data_ov003_020ba740;
+extern UnkStruct_ov003_020ba740* data_ov003_020ba740;

@@ -36,7 +36,7 @@ void UnkStruct_ItemManager_20::func_ov101_02182d5c() {
     this->mUnk_00->func_ov031_020dba40();
     this->mUnk_04->func_ov031_020db338();
 
-    UnkStruct_ItemManager_20_08 *pUnk_08 = this->mUnk_08;
+    UnkStruct_ItemManager_20_08* pUnk_08 = this->mUnk_08;
     pUnk_08->mUnk_00                     = 0;
     pUnk_08->mUnk_02                     = 1;
     pUnk_08->func_ov031_020db5b4();

@@ -5,7 +5,7 @@
 
 DECL_PROFILE(ActorProfileUnkMRD2);
 
-Actor *ActorProfileUnkMRD2::Create() {
+Actor* ActorProfileUnkMRD2::Create() {
     return new(HeapIndex_2) ActorUnkMRD2();
 }
 
@@ -102,7 +102,7 @@ void ActorUnkMRD2::func_ov075_0215b4dc(void) {}
 void ActorUnkMRD2::func_ov075_0215b578(void) {}
 void ActorUnkMRD2::func_ov075_0215b914(void) {}
 void ActorUnkMRD2::func_ov075_0215bbe8(void) {}
-bool ActorUnkMRD2::func_ov075_0215bbf0(RefStruct *param1, unk32 *param2) {
+bool ActorUnkMRD2::func_ov075_0215bbf0(RefStruct* param1, unk32* param2) {
     return false;
 }
 void ActorUnkMRD2::func_ov075_0215bc50(void) {}

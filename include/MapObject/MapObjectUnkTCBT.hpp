@@ -44,7 +44,7 @@ public:
     MapObjectProfileUnkTCBT();
     ~MapObjectProfileUnkTCBT();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkTCBT *GetProfile();
+    static MapObjectProfileUnkTCBT* GetProfile();
 };

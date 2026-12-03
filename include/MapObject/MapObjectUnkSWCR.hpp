@@ -12,10 +12,10 @@
 class MapObjectUnkSWCR_160 : public ActorUnkMLCK_A0 {
 public:
     /* 00 (base) */
-    /* 04 */ MapObject *mUnk_04;
+    /* 04 */ MapObject* mUnk_04;
     /* 08 */
 
-    MapObjectUnkSWCR_160(MapObject *param1);
+    MapObjectUnkSWCR_160(MapObject* param1);
 
     /* 00 */ virtual void vfunc_00();
     /* 04 */ virtual bool vfunc_04();
@@ -80,7 +80,7 @@ public:
 
     MapObjectProfileUnkSWCR();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkSWCR *GetProfile();
+    static MapObjectProfileUnkSWCR* GetProfile();
 };

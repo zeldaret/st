@@ -12,7 +12,7 @@ THUMB_BEGIN
 
 DECL_PROFILE(ActorProfileUnkYKAP);
 
-Actor *ActorProfileUnkYKAP::Create() {
+Actor* ActorProfileUnkYKAP::Create() {
     return new(HeapIndex_2) ActorUnkYKAP();
 }
 
@@ -25,7 +25,7 @@ ActorUnkYKAP::ActorUnkYKAP() {}
 
 DECL_PROFILE(ActorProfileUnkYKCP);
 
-Actor *ActorProfileUnkYKCP::Create() {
+Actor* ActorProfileUnkYKCP::Create() {
     return new(HeapIndex_2) ActorUnkYKCP();
 }
 
@@ -38,7 +38,7 @@ ActorUnkYKCP::ActorUnkYKCP() {}
 
 DECL_PROFILE(ActorProfileUnkYKEP);
 
-Actor *ActorProfileUnkYKEP::Create() {
+Actor* ActorProfileUnkYKEP::Create() {
     return new(HeapIndex_2) ActorUnkYKEP();
 }
 

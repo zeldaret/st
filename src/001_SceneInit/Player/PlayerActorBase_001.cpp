@@ -11,8 +11,8 @@ static const char data_ov001_020c26bc[][16] = {
     "center", "body_chn", "waist_chn", "cl_podA", "cl_LhandA", "cl_RhandA", "LlegB_jnt", "RlegB_jnt", "head_jnt",
 };
 
-ModelRender_Derived4::ModelRender_Derived4(PlayerCharacter character, unk32 param2, G3d_Model *pModel,
-                                           G3d_BoneMtxStruct *pCacheJntAnm) :
+ModelRender_Derived4::ModelRender_Derived4(PlayerCharacter character, unk32 param2, G3d_Model* pModel,
+                                           G3d_BoneMtxStruct* pCacheJntAnm) :
     ModelRender_Derived3(character, pModel),
     mUnk_78(param2),
     mUnk_BC(0) {
@@ -34,8 +34,8 @@ ModelRender_Derived4::ModelRender_Derived4(PlayerCharacter character, unk32 para
     this->func_ov000_0208c058(this->mUnk_7C[1]);
 }
 
-PlayerActorBase::PlayerActorBase(PlayerCharacter character, unk32 param2, ItemManager *pItemMgr,
-                                 UnkStruct_027e0ce0_40 *param4) :
+PlayerActorBase::PlayerActorBase(PlayerCharacter character, unk32 param2, ItemManager* pItemMgr,
+                                 UnkStruct_027e0ce0_40* param4) :
     mPos(0, 0, 0),
     mPrevPos(0, 0, 0),
     mVel(0, 0, 0),
@@ -58,9 +58,9 @@ PlayerActorBase::PlayerActorBase(PlayerCharacter character, unk32 param2, ItemMa
     this->mUnk_70 = new(HeapIndex_1) PlayerActorBase_70(character, param2);
     this->mUnk_74 = data_027e09a4->IsLand() ? new(HeapIndex_1) PlayerActorBase_74() : NULL;
 
-    const UnkStruct_ov000_020ab4dc *ptr      = &data_ov000_020ab4dc[(u32) this->mCharacter];
+    const UnkStruct_ov000_020ab4dc* ptr      = &data_ov000_020ab4dc[(u32) this->mCharacter];
     s32 sVar1                                = ptr->mUnk_74;
-    const UnkStruct_ov000_020ab4dc *new_var5 = &data_ov000_020ab4dc[this->mCharacter];
+    const UnkStruct_ov000_020ab4dc* new_var5 = &data_ov000_020ab4dc[this->mCharacter];
     func_ov000_0205c584(&this->mUnk_78, sVar1, new_var5->mUnk_66 / 2);
 
     this->mUnk_84.Init();

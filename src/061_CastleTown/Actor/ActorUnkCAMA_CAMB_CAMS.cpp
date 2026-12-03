@@ -7,7 +7,7 @@
 
 DECL_PROFILE(ActorProfileUnkCAMA);
 
-Actor *ActorProfileUnkCAMA::Create() {
+Actor* ActorProfileUnkCAMA::Create() {
     return new(HeapIndex_2) ActorUnkCAMA();
 }
 
@@ -20,7 +20,7 @@ ActorUnkCAMA::ActorUnkCAMA() {}
 
 DECL_PROFILE(ActorProfileUnkCAMB);
 
-Actor *ActorProfileUnkCAMB::Create() {
+Actor* ActorProfileUnkCAMB::Create() {
     return new(HeapIndex_2) ActorUnkCAMB();
 }
 
@@ -33,7 +33,7 @@ ActorUnkCAMB::ActorUnkCAMB() {}
 
 DECL_PROFILE(ActorProfileUnkCAMS);
 
-Actor *ActorProfileUnkCAMS::Create() {
+Actor* ActorProfileUnkCAMS::Create() {
     return new(HeapIndex_2) ActorUnkCAMS();
 }
 

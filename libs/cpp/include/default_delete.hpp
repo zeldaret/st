@@ -10,7 +10,7 @@ namespace std {
     namespace detail {
 
         template <typename T> struct default_delete {
-            void operator()(T *ptr) {
+            void operator()(T* ptr) {
                 delete ptr;
             }
         };

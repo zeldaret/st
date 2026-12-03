@@ -10,13 +10,13 @@ extern "C" {
 #include "nitro/reg.h"
 #include "nitro/types.h"
 
-void G2x_SetBGyAffine_(u32 *addr, MtxFx22 *mtx, fx32 centerX, fx32 centerY, fx32 x1, fx32 y1);
+void G2x_SetBGyAffine_(u32* addr, MtxFx22* mtx, fx32 centerX, fx32 centerY, fx32 x1, fx32 y1);
 
-void _G2_SetBlend(u32 *reg, u32 srcPlane, u32 dstPlane, u32 srcAlpha, u32 dstAlpha);
+void _G2_SetBlend(u32* reg, u32 srcPlane, u32 dstPlane, u32 srcAlpha, u32 dstAlpha);
 
-void *G2_GetBG2ScrPtr(void);
-void *G2_GetBG3ScrPtr(void);
-void *G2S_GetBG0ScrPtr();
+void* G2_GetBG2ScrPtr(void);
+void* G2_GetBG3ScrPtr(void);
+void* G2S_GetBG0ScrPtr();
 
 inline void G2_SetBG0Priority(u32 value) {
     REG_BG0CNT = (REG_BG0CNT & ~REG_G2_BG0CNT_PRIORITY_MASK) | (value);
@@ -210,20 +210,20 @@ inline void G2S_SetBG3ControlText(GXBGScrSizeText scrSize, GXBGColorMode colMode
     G2S_SetBG3Control(scrSize, colMode, scrBase, charBase, GX_BG_AREAOVER_XLU);
 }
 
-inline void G2_SetBG2Affine(MtxFx22 *mtx, s32 x0, s32 y0, s32 x1, s32 y1) {
-    G2x_SetBGyAffine_((u32 *) &REG_BG2PA, mtx, x0, y0, x1, y1);
+inline void G2_SetBG2Affine(MtxFx22* mtx, s32 x0, s32 y0, s32 x1, s32 y1) {
+    G2x_SetBGyAffine_((u32*) &REG_BG2PA, mtx, x0, y0, x1, y1);
 }
 
-inline void G2_SetBG3Affine(MtxFx22 *mtx, s32 x0, s32 y0, s32 x1, s32 y1) {
-    G2x_SetBGyAffine_((u32 *) &REG_BG3PA, mtx, x0, y0, x1, y1);
+inline void G2_SetBG3Affine(MtxFx22* mtx, s32 x0, s32 y0, s32 x1, s32 y1) {
+    G2x_SetBGyAffine_((u32*) &REG_BG3PA, mtx, x0, y0, x1, y1);
 }
 
-inline void G2S_SetBG2Affine(MtxFx22 *mtx, s32 x0, s32 y0, s32 x1, s32 y1) {
-    G2x_SetBGyAffine_((u32 *) &REG_BG2PA_SUB, mtx, x0, y0, x1, y1);
+inline void G2S_SetBG2Affine(MtxFx22* mtx, s32 x0, s32 y0, s32 x1, s32 y1) {
+    G2x_SetBGyAffine_((u32*) &REG_BG2PA_SUB, mtx, x0, y0, x1, y1);
 }
 
-inline void G2S_SetBG3Affine(MtxFx22 *mtx, s32 x0, s32 y0, s32 x1, s32 y1) {
-    G2x_SetBGyAffine_((u32 *) &REG_BG3PA_SUB, mtx, x0, y0, x1, y1);
+inline void G2S_SetBG3Affine(MtxFx22* mtx, s32 x0, s32 y0, s32 x1, s32 y1) {
+    G2x_SetBGyAffine_((u32*) &REG_BG3PA_SUB, mtx, x0, y0, x1, y1);
 }
 
 inline void G2_ChangeBlendAlpha(u32 eva, u32 evb) {
@@ -323,19 +323,19 @@ inline void G2S_BlendNone() {
 }
 
 inline void G2_SetBlendAlpha(u32 srcPlane, u32 dstPlane, u32 srcAlpha, u32 dstAlpha) {
-    _G2_SetBlend((u32 *) &REG_BLDCNT, srcPlane, dstPlane, srcAlpha, dstAlpha);
+    _G2_SetBlend((u32*) &REG_BLDCNT, srcPlane, dstPlane, srcAlpha, dstAlpha);
 }
 
 inline void G2S_SetBlendAlpha(u32 srcPlane, u32 dstPlane, u32 srcAlpha, u32 dstAlpha) {
-    _G2_SetBlend((u32 *) &REG_BLDCNT_SUB, srcPlane, dstPlane, srcAlpha, dstAlpha);
+    _G2_SetBlend((u32*) &REG_BLDCNT_SUB, srcPlane, dstPlane, srcAlpha, dstAlpha);
 }
 
-inline void G2_GetOBJPosition(const GXOamAttr *oam, u32 *x, u32 *y) {
+inline void G2_GetOBJPosition(const GXOamAttr* oam, u32* x, u32* y) {
     *x = (oam->attr01 & GX_OAM_ATTR01_X_MASK) >> GX_OAM_ATTR01_X_SHIFT;
     *y = oam->attr01 & GX_OAM_ATTR01_Y_MASK;
 }
 
-inline void G2_SetOBJPosition(GXOamAttr *oam, s32 x, s32 y) {
+inline void G2_SetOBJPosition(GXOamAttr* oam, s32 x, s32 y) {
     oam->attr01 =
         (oam->attr01 & (GX_OAM_ATTR01_RSENABLE_MASK | GX_OAM_ATTR01_MODE_MASK | GX_OAM_ATTR01_MOSAIC_MASK |
                         GX_OAM_ATTR01_CM_MASK | GX_OAM_ATTR01_SHAPE_MASK | GX_OAM_ATTR01_RS_MASK | GX_OAM_ATTR01_FLIP_MASK |
@@ -343,38 +343,38 @@ inline void G2_SetOBJPosition(GXOamAttr *oam, s32 x, s32 y) {
         (y & GX_OAM_ATTR01_Y_MASK) | ((x & (GX_OAM_ATTR01_X_MASK >> GX_OAM_ATTR01_X_SHIFT)) << GX_OAM_ATTR01_X_SHIFT);
 }
 
-inline s32 G2_GetOBJCharName(const GXOamAttr *oam) {
+inline s32 G2_GetOBJCharName(const GXOamAttr* oam) {
     return oam->attr2 & GX_OAM_ATTR2_NAME_MASK;
 }
 
-inline void G2_SetOBJCharName(volatile GXOamAttr *oam, s32 name) {
+inline void G2_SetOBJCharName(volatile GXOamAttr* oam, s32 name) {
     oam->attr2 = (oam->attr2 & ~GX_OAM_ATTR2_NAME_MASK) | (name);
 }
 
-inline s32 G2_GetOBJColorParam(const GXOamAttr *oam) {
+inline s32 G2_GetOBJColorParam(const GXOamAttr* oam) {
     return (oam->attr2 & GX_OAM_ATTR2_CPARAM_MASK) >> GX_OAM_ATTR2_CPARAM_SHIFT;
 }
 
-inline GXOamMode G2_GetOBJMode(const GXOamAttr *oam) {
+inline GXOamMode G2_GetOBJMode(const GXOamAttr* oam) {
     return (GXOamMode) ((oam->attr01 & GX_OAM_ATTR01_MODE_MASK) >> GX_OAM_ATTR01_MODE_SHIFT);
 }
 
-inline void G2_SetOBJMode(GXOamAttr *oam, GXOamMode mode, u32 cParam) {
+inline void G2_SetOBJMode(GXOamAttr* oam, GXOamMode mode, u32 cParam) {
     oam->attr01 = (oam->attr01 & ~GX_OAM_ATTR01_MODE_MASK) | (mode << GX_OAM_ATTR01_MODE_SHIFT);
     oam->attr2  = (oam->attr2 & ~GX_OAM_ATTR2_CPARAM_MASK) | (cParam << GX_OAM_ATTR2_CPARAM_SHIFT);
 }
 
-inline void G2_SetOBJPriority(GXOamAttr *oam, s32 priority) {
+inline void G2_SetOBJPriority(GXOamAttr* oam, s32 priority) {
     //! TODO: implementation guessed based on the other ones
     oam->attr2 = (oam->attr2 & ~GX_OAM_ATTR2_PRIORITY_MASK) | (priority << GX_OAM_ATTR2_PRIORITY_SHIFT);
 }
 
-inline s32 G2_GetOBJPriority(const GXOamAttr *oam) {
+inline s32 G2_GetOBJPriority(const GXOamAttr* oam) {
     //! TODO: implementation guessed based on the other ones
     return (oam->attr2 & GX_OAM_ATTR2_PRIORITY_MASK) >> GX_OAM_ATTR2_PRIORITY_SHIFT;
 }
 
-inline void G2_SetOBJAttr(GXOamAttr *oam, fx32 x, fx32 y, s32 priority, GXOamMode mode, BOOL mosaic, GXOamEffect effect,
+inline void G2_SetOBJAttr(GXOamAttr* oam, fx32 x, fx32 y, s32 priority, GXOamMode mode, BOOL mosaic, GXOamEffect effect,
                           GXOamShape shape, GXOamColorMode color, s32 charName, s32 cParam, s32 rsParam) {
     //! TODO: figure out where `effect` is
     oam->attr01 =
@@ -384,7 +384,7 @@ inline void G2_SetOBJAttr(GXOamAttr *oam, fx32 x, fx32 y, s32 priority, GXOamMod
     oam->attr2 = charName | (priority << GX_OAM_ATTR2_PRIORITY_SHIFT) | (cParam << GX_OAM_ATTR2_CPARAM_SHIFT);
 }
 
-inline void G2_GetOBJAffine(const GXOamAffine *oam, MtxFx22 *mtx) {
+inline void G2_GetOBJAffine(const GXOamAffine* oam, MtxFx22* mtx) {
     mtx->_00 = oam->PA << 4;
     mtx->_01 = oam->PB << 4;
     mtx->_10 = oam->PC << 4;
@@ -418,14 +418,14 @@ inline void G2S_SetWndOutsidePlane(s32 param1, s32 param2) {
 }
 
 //! TODO: figure out
-void G2_SetOBJEffect(GXOamAttr *oam, GXOamEffect effect, s32 rsParam);
-GXOamEffect G2_GetOBJEffect(const GXOamAttr *oam);
-void G2_SetOBJShape(GXOamAttr *oam, GXOamShape shape);
-GXOamShape G2_GetOBJShape(const GXOamAttr *oam);
-void G2_SetOBJColorMode(GXOamAttr *oam, GXOamColorMode color);
-GXOamColorMode G2_GetOBJColorMode(const GXOamAttr *oam);
-void G2_OBJMosaic(GXOamAttr *oam, BOOL enable);
-void G2_SetOBJAffine(GXOamAffine *oam, MtxFx22 *mtx);
+void G2_SetOBJEffect(GXOamAttr* oam, GXOamEffect effect, s32 rsParam);
+GXOamEffect G2_GetOBJEffect(const GXOamAttr* oam);
+void G2_SetOBJShape(GXOamAttr* oam, GXOamShape shape);
+GXOamShape G2_GetOBJShape(const GXOamAttr* oam);
+void G2_SetOBJColorMode(GXOamAttr* oam, GXOamColorMode color);
+GXOamColorMode G2_GetOBJColorMode(const GXOamAttr* oam);
+void G2_OBJMosaic(GXOamAttr* oam, BOOL enable);
+void G2_SetOBJAffine(GXOamAffine* oam, MtxFx22* mtx);
 void G2_SetWnd0Position(s32 param1, s32 param2, s32 param3, s32 param4);
 void G2_SetWnd1Position(s32 param1, s32 param2, s32 param3, s32 param4);
 

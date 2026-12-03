@@ -14,21 +14,21 @@ struct Random {
      * @brief Gets the seed's value
      */
     u64 GetRandomValue() {
-        return *(u64 *) this->mRandomValue;
+        return *(u64*) this->mRandomValue;
     }
 
     /**
      * @brief Sets the seed's value from a u64
      */
     void SetRandomValue(u64 value) {
-        *(u64 *) this->mRandomValue = value;
+        *(u64*) this->mRandomValue = value;
     }
 
     /**
      * @brief Sets the seed's value from a u16 array
      */
-    void SetRandomValue(u16 *value) {
-        this->SetRandomValue(*(u64 *) value);
+    void SetRandomValue(u16* value) {
+        this->SetRandomValue(*(u64*) value);
     }
 
     /**
@@ -42,7 +42,7 @@ struct Random {
     /**
      * @brief Setup the randomizer with a set seed as a u16 array
      */
-    void Setup(u16 *initial) {
+    void Setup(u16* initial) {
         this->SetRandomValue(initial);
         this->SetFactorAddend();
     }
@@ -67,7 +67,7 @@ struct Random {
      * @brief Updates the seed's value
      */
     void UpdateRandomValue() {
-        *(u64 *) this->mRandomValue = this->mAddend + (this->mFactor * this->GetRandomValue());
+        *(u64*) this->mRandomValue = this->mAddend + (this->mFactor * this->GetRandomValue());
     }
 
     /**

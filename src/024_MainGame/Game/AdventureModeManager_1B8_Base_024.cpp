@@ -18,7 +18,7 @@ static u16 data_ov024_020d869c;
 static const AdventureModeManager_1B8_Base_1C data_ov024_020d8200(0x14, 0x08, 0xD8, 0xB0);
 
 AdventureModeManager_1B8_Base::AdventureModeManager_1B8_Base(u8 bgType, bool param2,
-                                                             const AdventureModeManager_1B8_Base_1C &param3, bool param4,
+                                                             const AdventureModeManager_1B8_Base_1C& param3, bool param4,
                                                              bool param5) {
     this->mUnk_00      = ADVMGR_UNK;
     this->mUnk_04      = ADVMGR_UNK;
@@ -31,8 +31,8 @@ AdventureModeManager_1B8_Base::AdventureModeManager_1B8_Base(u8 bgType, bool par
     this->mIsTopScreen = param2;
     this->mUnk_10      = param4;
     this->mUnk_14      = GetUnkValue_ImplS(param3.mUnk_06, param4);
-    this->mUnk_18      = (u8 *) ::operator new(this->mUnk_14, HeapIndex_1, 4);
-    MI_CpuCopy16((void *) &param3, &this->mUnk_1C, sizeof(AdventureModeManager_1B8_Base_1C));
+    this->mUnk_18      = (u8*) ::operator new(this->mUnk_14, HeapIndex_1, 4);
+    MI_CpuCopy16((void*) &param3, &this->mUnk_1C, sizeof(AdventureModeManager_1B8_Base_1C));
     this->func_ov024_020d0698();
 }
 
@@ -63,13 +63,13 @@ void AdventureModeManager_1B8_Base::func_ov024_020d06d0() {
     this->func_ov024_020d0a64();
 }
 
-void AdventureModeManager_1B8_Base::func_ov024_020d072c(unk8 *param1) {
+void AdventureModeManager_1B8_Base::func_ov024_020d072c(unk8* param1) {
     if (this->mUnk_0A) {
         this->func_ov024_020d0a64();
     }
 }
 
-static inline void SetUnkValue4(int a, int b, int *pVal) {
+static inline void SetUnkValue4(int a, int b, int* pVal) {
     if (a <= b) {
         if (*pVal < 0) {
             *pVal = -*pVal;
@@ -198,7 +198,7 @@ bool AdventureModeManager_1B8_Base::func_ov024_020d0924(unk32 param1, unk32 para
     for (; var_r7_2 <= var_r8; var_r7_2++) {
         for (var_r4 = var_r5; var_r4 <= var_r6; var_r4++) {
             unk32 index = this->func_ov024_020d0db4(var_r4, var_r7_2);
-            u8 *pBuffer = this->mUnk_18;
+            u8* pBuffer = this->mUnk_18;
 
             if (this->mUnk_10) {
                 u8 value = pBuffer[index];
@@ -233,7 +233,7 @@ void AdventureModeManager_1B8_Base::func_ov024_020d0a64() {
     u32 var_r6;
     s32 var_r6_2;
     s32 var_r7;
-    u8 *temp_r7;
+    u8* temp_r7;
     s32 var_r8;
 
     if (this->mUnk_0D) {
@@ -305,7 +305,7 @@ void AdventureModeManager_1B8_Base::func_ov024_020d0a64() {
     this->mUnk_0C = 0;
 }
 
-void AdventureModeManager_1B8_Base::TryLoadBGChar(void *ptr, u32 offset, u32 size) {
+void AdventureModeManager_1B8_Base::TryLoadBGChar(void* ptr, u32 offset, u32 size) {
     DC_StoreAll();
 
     if (!this->mIsTopScreen) {
@@ -387,7 +387,7 @@ bool AdventureModeManager_1B8_Base::func_ov024_020d0df8(unk32 param1, unk32 para
     return var_r4;
 }
 
-void AdventureModeManager_1B8_Base::func_ov024_020d0e64(void *ptr, u32 size) {
+void AdventureModeManager_1B8_Base::func_ov024_020d0e64(void* ptr, u32 size) {
     DC_FlushRange(ptr, size * 2);
     GXS_BeginLoadBGExtPltt();
     GXS_LoadBGExtPltt(ptr, 0x4000, size * 2);
@@ -402,7 +402,7 @@ bool AdventureModeManager_1B8_Base::func_ov024_020d0e98() {
     return false;
 }
 
-void AdventureModeManager_1B8_Base::func_ov024_020d0ec0(s32 *pFlags, s32 position, bool doSet) {
+void AdventureModeManager_1B8_Base::func_ov024_020d0ec0(s32* pFlags, s32 position, bool doSet) {
     if (doSet) {
         SET_FLAG_ALT(pFlags, position);
     } else {
@@ -410,7 +410,7 @@ void AdventureModeManager_1B8_Base::func_ov024_020d0ec0(s32 *pFlags, s32 positio
     }
 }
 
-bool AdventureModeManager_1B8_Base::func_ov024_020d0f0c(s32 *pFlags, s32 position) {
+bool AdventureModeManager_1B8_Base::func_ov024_020d0f0c(s32* pFlags, s32 position) {
     if (GET_FLAG_ALT(pFlags, position)) {
         return true;
     }
@@ -431,7 +431,7 @@ AdventureModeManager_1B8::AdventureModeManager_1B8(u8 bgType, bool param2, bool 
 
 AdventureModeManager_1B8::~AdventureModeManager_1B8() {}
 
-void AdventureModeManager_1B8::func_ov024_020d0fb4(unk32 param1, unk32 param2, u8 param3, u8 param4, TouchControl *param5) {
+void AdventureModeManager_1B8::func_ov024_020d0fb4(unk32 param1, unk32 param2, u8 param3, u8 param4, TouchControl* param5) {
     param1 -= data_0204a110.mUnk_E02;
 
     if (CHECK_TOUCH_FLAGS(param5, TouchFlag_TouchedNow) ||
@@ -479,18 +479,18 @@ void AdventureModeManager_1B8::func_ov024_020d114c() {
 bool AdventureModeManager_1B8::func_ov024_020d1160() {
     UnkDataStruct2 sp1C(0x4A90);
 
-    s32 *unk_00  = (s32 *) sp1C.unk_00;
-    void *sp14   = (void *) ((u8 *) sp1C.unk_00 + 0x1290);
-    void *unk_28 = this->mUnk_28;
+    s32* unk_00  = (s32*) sp1C.unk_00;
+    void* sp14   = (void*) ((u8*) sp1C.unk_00 + 0x1290);
+    void* unk_28 = this->mUnk_28;
 
-    this->func_ov024_020d14a8((AdventureModeManager_1B8_Base_1C *) &data_ov024_020d8200, 0x1290, unk_00);
+    this->func_ov024_020d14a8((AdventureModeManager_1B8_Base_1C*) &data_ov024_020d8200, 0x1290, unk_00);
 
     for (int spC = 0; spC < 4; spC++) {
         u32 temp_r0 = func_0202955c(unk_00, 0x1290, unk_28, 4, sp14);
 
         if (temp_r0 != 0 && temp_r0 <= 0xFFC) {
             if (0xFFC - temp_r0 != 0) {
-                MI_CpuFill8((void *) ((u8 *) unk_28 + temp_r0), 0, 0xFFC - temp_r0);
+                MI_CpuFill8((void*) ((u8*) unk_28 + temp_r0), 0, 0xFFC - temp_r0);
             }
 
             return true;
@@ -569,10 +569,10 @@ void AdventureModeManager_1B8::func_ov024_020d13cc(s32 param1) {
 
     if (GET_FLAG(gSaveManager.mUnk_000->unk_B30.unk_00, this->mUnk_24)) {
         UnkDataStruct2 sp4(0x2290);
-        void *unk_00 = sp4.unk_00;
+        void* unk_00 = sp4.unk_00;
 
         if (gSaveManager.func_ov000_020a0b70(unk_00, this->mUnk_24)) {
-            s32 *ptr = (s32 *) ((u8 *) sp4.unk_00 + 0x1000);
+            s32* ptr = (s32*) ((u8*) sp4.unk_00 + 0x1000);
             func_02029058(unk_00, ptr);
             this->func_ov024_020d1564(&data_ov024_020d8200, 0x1290, ptr, 1);
             return; // this is required
@@ -580,7 +580,7 @@ void AdventureModeManager_1B8::func_ov024_020d13cc(s32 param1) {
     }
 }
 
-bool AdventureModeManager_1B8::func_ov024_020d14a8(AdventureModeManager_1B8_Base_1C *param1, unk32 param2, s32 *pFlags) {
+bool AdventureModeManager_1B8::func_ov024_020d14a8(AdventureModeManager_1B8_Base_1C* param1, unk32 param2, s32* pFlags) {
     int i;
     int var_r5;
     int temp_r6;
@@ -608,7 +608,7 @@ bool AdventureModeManager_1B8::func_ov024_020d14a8(AdventureModeManager_1B8_Base
     return ret;
 }
 
-void AdventureModeManager_1B8::func_ov024_020d1564(const AdventureModeManager_1B8_Base_1C *param1, unk32 param2, s32 *pFlags,
+void AdventureModeManager_1B8::func_ov024_020d1564(const AdventureModeManager_1B8_Base_1C* param1, unk32 param2, s32* pFlags,
                                                    const u8 param4) {
     int i;
     int var_r5;
@@ -631,7 +631,7 @@ void AdventureModeManager_1B8::func_ov024_020d1564(const AdventureModeManager_1B
     }
 }
 
-void AdventureModeManager_1B8::func_ov024_020d1614(GameSaveSlot *param1) {
+void AdventureModeManager_1B8::func_ov024_020d1614(GameSaveSlot* param1) {
     this->mUnk_28 = param1;
     MI_CpuClearFast(this->mUnk_28, 0x1000);
     StaticInstance<UnkStruct_ov017_020c3f70>::sInstance.func_ov017_020bba78();

@@ -54,7 +54,7 @@ public:
     /* 20 */ virtual void Update() override;
     /* 24 */ virtual void vfunc_24() override;
     /* 38 */ virtual bool Grab(ActorGrabParams grabParams) override;
-    /* 3C */ virtual bool Drop(ActorGrabParams grabParams, const VecFx32 *pVel) override;
+    /* 3C */ virtual bool Drop(ActorGrabParams grabParams, const VecFx32* pVel) override;
     /* 40 */ virtual void vfunc_40() override;
     /* 44 */ virtual void vfunc_44() override;
     /* 54 */ virtual void vfunc_54();
@@ -113,7 +113,7 @@ public:
 
     ActorProfilePot();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfilePot *GetProfile();
+    static ActorProfilePot* GetProfile();
 };

@@ -32,7 +32,7 @@ public:
     MapObjectProfileUnkBLCC();
     ~MapObjectProfileUnkBLCC();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkBLCC *GetProfile();
+    static MapObjectProfileUnkBLCC* GetProfile();
 };

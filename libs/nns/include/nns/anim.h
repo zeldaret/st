@@ -16,19 +16,19 @@ typedef struct AnimCallbackFunctor {
     // and in `func_02007498` it goes with two when set to 1
     /* 00 */ unk32 unk_00;
     /* 04 */ unk32 unk_04;
-    /* 08 */ void *pFunc;
+    /* 08 */ void* pFunc;
     /* 0C */ unk32 unk_0C;
 } AnimCallbackFunctor; // size = 0x10
 
 typedef struct AnimController {
-    /* 00 */ void *unk_00;
-    /* 04 */ void *unk_04;
+    /* 00 */ void* unk_00;
+    /* 04 */ void* unk_04;
     /* 08 */ unk32 unk_08;
     /* 0C */ unk32 unk_0C; // pause the animation timer
     /* 10 */ unk32 unk_10; // animation timer
     /* 14 */ unk32 unk_14; // animation speed (also affects above timer)
     /* 18 */ unk32 unk_18;
-    /* 1C */ void *unk_1C; // pointer to animation bank ("ABNK")? is it actually a callback??
+    /* 1C */ void* unk_1C; // pointer to animation bank ("ABNK")? is it actually a callback??
     /* 20 */ AnimCallbackFunctor callbackFunctor;
 } AnimController; // size = 0x30
 
@@ -51,8 +51,8 @@ typedef struct UnkAnimStruct2 {
 
 typedef struct CellAnim {
     /* 00 */ AnimController animCtrl;
-    /* 30 */ UnkAnimStruct2 *unk_30; // pointer to somewhere inside "CEBK"
-    /* 34 */ void *unk_34;
+    /* 30 */ UnkAnimStruct2* unk_30; // pointer to somewhere inside "CEBK"
+    /* 34 */ void* unk_34;
     /* 38 */ unk32 unk_38;
     /* 3C */ UnkAnimStruct1 unk_3C;
 } CellAnim; // size = 0x50

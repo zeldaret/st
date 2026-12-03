@@ -17,9 +17,9 @@ struct UnkStruct_ov031_02110650 {
     /* 06 */ unk16 unk_06;
 };
 
-static const char *data_ov031_02112948[] = {"MA0", "MA1", "MA2", "MA3"};
+static const char* data_ov031_02112948[] = {"MA0", "MA1", "MA2", "MA3"};
 
-static const char *data_ov031_0211298c[] = {
+static const char* data_ov031_0211298c[] = {
     "",
     "Map/anm/sanctuary.bin",
     "Map/anm/seat_kiwa.bin",
@@ -30,11 +30,11 @@ static const char *data_ov031_0211298c[] = {
     "Map/anm/f1.bin",
 };
 
-static const char *data_ov031_0211296c[] = {
+static const char* data_ov031_0211296c[] = {
     "", "sanctuary", "seat_kiwa", "lava_kiwa", "d0_wt", "di_wtf_sp1", "di_wtf", "f1_wt",
 };
 
-static const char *data_ov031_02112958[] = {"nsbca", "nsbva", "nsbma", "nsbtp", "nsbta"};
+static const char* data_ov031_02112958[] = {"nsbca", "nsbva", "nsbma", "nsbtp", "nsbta"};
 
 static const UnkStruct_ov031_02110650 data_ov031_02110650 = {
     .unk_00 = 0x00,
@@ -113,7 +113,7 @@ void MapManagerLand::func_ov031_020d88c0() {
 
         for (int var_r6 = 0; var_r6 < var_r8; var_r6++) {
             if (this->mUnk_160[var_r6] != NULL &&
-                STD_CompareString(data_ov031_0211298c[temp_r5], (const char *) this->mUnk_160[var_r6]->mUnk_00) == 0) {
+                STD_CompareString(data_ov031_0211298c[temp_r5], (const char*) this->mUnk_160[var_r6]->mUnk_00) == 0) {
                 sp10 = var_r6;
                 break;
             }
@@ -121,24 +121,24 @@ void MapManagerLand::func_ov031_020d88c0() {
 
         if (sp10 == var_r8) {
             this->mUnk_160[var_r8] = new(HeapIndex_1) UnkSystem3(0, 0x9B, 1, 1);
-            this->mUnk_160[var_r8]->Reset((void *) data_ov031_0211298c[temp_r5]);
+            this->mUnk_160[var_r8]->Reset((void*) data_ov031_0211298c[temp_r5]);
             this->mUnk_160[var_r8]->func_0201541c(data_ov031_02112948[var_r8], 0x10);
         }
 
-        u8 *spC = (u8 *) data_ov031_02110650.unk_01[temp_r5];
+        u8* spC = (u8*) data_ov031_02110650.unk_01[temp_r5];
 
         for (int var_r9 = 0; var_r9 < ARRAY_LEN(data_ov031_02110650.unk_01[temp_r5]); var_r9++) {
             if (spC[var_r9]) {
                 wchar_t sp24[16];
                 sp24[0]                   = '\0';
                 sp24[ARRAY_LEN(sp24) - 1] = '\0';
-                OS_SNPrintf((char *) &sp24, 0x20, "%s:/%s.%s", data_ov031_02112948[sp10], data_ov031_0211296c[temp_r5],
+                OS_SNPrintf((char*) &sp24, 0x20, "%s:/%s.%s", data_ov031_02112948[sp10], data_ov031_0211296c[temp_r5],
                             data_ov031_02112958[var_r9]);
 
-                UnkFileSystem3 sp14((const char *) sp24);
+                UnkFileSystem3 sp14((const char*) sp24);
 
-                this->mUnk_170[var_r8][var_r9] = new(HeapIndex_1)
-                    ModelRender_UnkSystem1_Derived2(func_ov000_0205ac34(&sp14, 0), this->mSceneRender.mpModel);
+                this->mUnk_170[var_r8][var_r9] =
+                    new(HeapIndex_1) ModelRender_UnkSystem1_Derived2(func_ov000_0205ac34(&sp14, 0), this->mSceneRender.mpModel);
                 this->mSceneRender.func_ov000_02057c98(&this->mUnk_170[var_r8][var_r9]->mUnk_00);
             }
         }
@@ -146,7 +146,7 @@ void MapManagerLand::func_ov031_020d88c0() {
 }
 
 void MapManagerLand::func_ov031_020d8ae4() {
-    G3d_NameList *var_r0 = G3d_GetBoneList(this->mSceneRender.mpModel);
+    G3d_NameList* var_r0 = G3d_GetBoneList(this->mSceneRender.mpModel);
     this->mUnk_1D8       = var_r0 != NULL ? func_0200f218(var_r0, data_ov031_02110640) : -1;
 
     if (this->mUnk_1D8 != -1) {
@@ -155,7 +155,7 @@ void MapManagerLand::func_ov031_020d8ae4() {
     }
 }
 
-void MapManagerLand::vfunc_1C(const EntranceInfo *param1, bool param2, bool param3) {
+void MapManagerLand::vfunc_1C(const EntranceInfo* param1, bool param2, bool param3) {
 #pragma unused(param2)
 
     u8 roomIndex;
@@ -185,7 +185,7 @@ void MapManagerLand::vfunc_1C(const EntranceInfo *param1, bool param2, bool para
 
     sceneIndex                        = param1->sceneIndex;
     roomIndex                         = gpCourseManager->mUnk_04->mUnk_0C->mRoomIndex;
-    AdventureModeManager *pAdvModeMgr = GetAdventureModeManager();
+    AdventureModeManager* pAdvModeMgr = GetAdventureModeManager();
 
     if (sceneIndex == SceneIndex_f_passenger) {
         sceneIndex = SceneIndex_d_main_f;
@@ -199,12 +199,12 @@ void MapManagerLand::vfunc_1C(const EntranceInfo *param1, bool param2, bool para
     }
 }
 
-void MapManagerLand::func_ov031_020d8cb8(G3d_RenderState *param1) {
+void MapManagerLand::func_ov031_020d8cb8(G3d_RenderState* param1) {
     MapManagerLand::func_ov031_020d8cd0(param1->renderObj->modelRender, param1);
 }
 
-void MapManagerLand::func_ov031_020d8cd0(void *modelRender, G3d_RenderState *param1) {
-    MapManagerLand *thisx = (MapManagerLand *) modelRender;
+void MapManagerLand::func_ov031_020d8cd0(void* modelRender, G3d_RenderState* param1) {
+    MapManagerLand* thisx = (MapManagerLand*) modelRender;
 
     int var_r3 = G3d_GetCurBoneId(param1);
 

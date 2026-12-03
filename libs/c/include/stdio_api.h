@@ -22,29 +22,29 @@ enum __WReadProcActions {
 };
 
 typedef struct {
-    char *CharStr;
+    char* CharStr;
     size_t MaxCharCount;
     size_t CharsWritten;
 } __OutStrCtrl;
 
 typedef struct {
-    char *NextChar;
+    char* NextChar;
     int NullCharDetected;
 } __InStrCtrl;
 
 typedef struct {
-    wchar_t *wCharStr;
+    wchar_t* wCharStr;
     size_t MaxCharCount;
     size_t CharsWritten;
 } __wOutStrCtrl;
 
 typedef struct {
-    wchar_t *wNextChar;
+    wchar_t* wNextChar;
     int wNullCharDetected;
 } __wInStrCtrl;
 
-size_t __fwrite(const void *pPtr, size_t memb_size, size_t num_memb, FILE *file);
-int __StringRead(void *, int, int);
+size_t __fwrite(const void* pPtr, size_t memb_size, size_t num_memb, FILE* file);
+int __StringRead(void*, int, int);
 
 #ifdef __cplusplus
 }

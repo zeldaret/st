@@ -15,7 +15,7 @@
 #if IS_JP
 static const VecFx32Cpp data_ov031_02116344(FX_F32_TO_FX32(1.5f), FX_F32_TO_FX32(2.0f), FX_F32_TO_FX32(0.0f));
 #else
-static char *data_ov031_021145a4 = "target";
+static char* data_ov031_021145a4 = "target";
 #endif
 
 UnkStruct_ov019_020d24c8_28_258_00_Derived1 data_ov031_02116b58;
@@ -26,7 +26,7 @@ DECL_PROFILE(ActorProfileUnkTGTZ);
 DUMMY_RODATA();
 DUMMY_DATA(1);
 
-Actor *ActorProfileUnkTGTZ::Create() {
+Actor* ActorProfileUnkTGTZ::Create() {
     return new(HeapIndex_2) ActorUnkTGTZ();
 }
 
@@ -189,7 +189,7 @@ void ActorUnkTGTZ::Update() {
     }
 
     if (this->mUnk_1CC == 0x1) {
-        ActorUnkNTTZ *actor = this->mUnk_1B4;
+        ActorUnkNTTZ* actor = this->mUnk_1B4;
         VecFx32 vecSp0C     = actor->mPos;
         vecSp0C.y           = this->mPos.y + this->mUnk_1C4 + FX_F32_TO_FX32(1.5f);
 
@@ -209,13 +209,13 @@ void ActorUnkTGTZ::func_ov031_020f6e5c(RefStruct param1) {
     if (param1.common.unk_00 == 0x0) {
         return;
     }
-    Actor *actor = gpActorManager->func_01fff3b4(param1);
+    Actor* actor = gpActorManager->func_01fff3b4(param1);
     if (actor != NULL) {
         UNSET_FLAG(actor->mFlags, ActorFlag_Alive);
     }
 }
 
-void ActorUnkTGTZ::func_ov031_020f6ea8(RefStruct *param0, u16 param1, const VecFx32 *param2, s16 param3, u16 param4) {
+void ActorUnkTGTZ::func_ov031_020f6ea8(RefStruct* param0, u16 param1, const VecFx32* param2, s16 param3, u16 param4) {
     ActorParams params;
 
     params.mUnk_28 = 0;
@@ -259,10 +259,10 @@ void ActorUnkTGTZ::func_ov031_020f6f20(unk32 param1) {
 
             VecFx32 vec1;
 #if IS_JP
-            MTX_MultVec33((VecFx32 *) &data_ov031_02116344, &this->mUnk_190, &vec1);
+            MTX_MultVec33((VecFx32*) &data_ov031_02116344, &this->mUnk_190, &vec1);
 #else
             this->mUnk_094.func_ov000_02057d9c();
-            VecFx32 *pVec = this->mUnk_094.func_ov000_0205a7a8(this->mUnk_094.func_ov000_0205a778(data_ov031_021145a4));
+            VecFx32* pVec = this->mUnk_094.func_ov000_0205a7a8(this->mUnk_094.func_ov000_0205a778(data_ov031_021145a4));
             MTX_MultVec33(pVec, &this->mUnk_190, &vec1);
 #endif
 
@@ -277,7 +277,7 @@ void ActorUnkTGTZ::func_ov031_020f6f20(unk32 param1) {
 
             VecFx32 vec3 = vec2;
 
-            ActorUnkNTTZ *actor = this->mUnk_1B4;
+            ActorUnkNTTZ* actor = this->mUnk_1B4;
             VecFx32_Init(vec3.x, vec3.y, vec3.z, &actor->mPos);
             VecFx32_Init(vec3.x, vec3.y, vec3.z, &actor->mPrevPos);
 
@@ -309,7 +309,7 @@ void ActorUnkTGTZ::func_ov031_020f6f20(unk32 param1) {
     }
 }
 
-void ActorUnkTGTZ::vfunc_30(Actor_vfunc_30 *param1) {
+void ActorUnkTGTZ::vfunc_30(Actor_vfunc_30* param1) {
     Vec2s sp10;
     struct {
         /* 00 */ unk32 unk_00;
@@ -398,7 +398,7 @@ void ActorUnkTGTZ::func_ov031_020f7358() {
 
     Actor::func_ov000_020973f4(&ref, &data_ov000_020b539c_eur, ActorId_NTTZ, &params, 0x0);
 
-    ActorUnkNTTZ *actor = (ActorUnkNTTZ *) gpActorManager->func_01fff3b4(ref);
+    ActorUnkNTTZ* actor = (ActorUnkNTTZ*) gpActorManager->func_01fff3b4(ref);
     this->mUnk_1B4      = actor;
 
     u16 value = this->mUnk_5C.mParams[0];

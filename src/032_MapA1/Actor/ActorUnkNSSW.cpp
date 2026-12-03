@@ -31,7 +31,7 @@ static const char data_ov032_02121ee4[16] = "muchi_sword";
 
 DECL_PROFILE(ActorProfileUnkNSSW);
 
-Actor *ActorProfileUnkNSSW::Create() {
+Actor* ActorProfileUnkNSSW::Create() {
     return new(HeapIndex_2) ActorUnkNSSW();
 }
 
@@ -42,7 +42,7 @@ ActorProfileUnkNSSW::ActorProfileUnkNSSW() :
 
 ActorUnkNSSW::ActorUnkNSSW() :
     mUnk_0B0(
-        G3d_GetUnkPtr(((MapObjectProfile_Derived2 *) data_ov000_020b5d34.GetProfileFromId(MapObjectId_SWSW))->mUnk_20.mUnk_50,
+        G3d_GetUnkPtr(((MapObjectProfile_Derived2*) data_ov000_020b5d34.GetProfileFromId(MapObjectId_SWSW))->mUnk_20.mUnk_50,
                       data_ov032_02121ee4),
         true),
     mUnk_0BC(0x7),
@@ -94,8 +94,8 @@ void ActorUnkNSSW::Update() {
 
     fx16 x1 = sp10.vec.x;
 
-    VecFx16_Init(x1, y1, z1, (VecFx16 *) &this->mUnk_0E0.mUnk_08);
-    VecFx16_Init(x2, y2, z2, (VecFx16 *) &this->mUnk_0E0.mUnk_0E);
+    VecFx16_Init(x1, y1, z1, (VecFx16*) &this->mUnk_0E0.mUnk_08);
+    VecFx16_Init(x2, y2, z2, (VecFx16*) &this->mUnk_0E0.mUnk_0E);
 
     this->mUnk_0E0.mUnk_1C = 0x1;
 
@@ -115,7 +115,7 @@ void ActorUnkNSSW::Update() {
                 break;
             }
 
-            MapManagerBase *data = gpCourseManager->mpMapMgr;
+            MapManagerBase* data = gpCourseManager->mpMapMgr;
             Vec2bCpp sp0;
             func_01ffedac(&sp0, &this->mPos);
 
@@ -135,7 +135,7 @@ void ActorUnkNSSW::Update() {
             this->func_ov032_02120190();
 #if IS_JP
             {
-                ActorUnkITWP *actor = (ActorUnkITWP *) gpActorManager->func_01fff3b4(this->mUnk_134);
+                ActorUnkITWP* actor = (ActorUnkITWP*) gpActorManager->func_01fff3b4(this->mUnk_134);
                 if (actor != NULL) {
                     actor->mUnk_17F = this->mUnk_19C = true;
                 }
@@ -167,7 +167,7 @@ void ActorUnkNSSW::Update() {
 }
 
 void ActorUnkNSSW::func_ov032_02120118() {
-    ActorUnkITWP *actor = (ActorUnkITWP *) gpActorManager->func_01fff3b4(this->mUnk_134);
+    ActorUnkITWP* actor = (ActorUnkITWP*) gpActorManager->func_01fff3b4(this->mUnk_134);
     if (actor == NULL) {
         return;
     }
@@ -181,15 +181,15 @@ void ActorUnkNSSW::func_ov032_02120118() {
 }
 
 void ActorUnkNSSW::func_ov032_02120190() {
-    ActorUnkITWP *actor = (ActorUnkITWP *) gpActorManager->func_01fff3b4(this->mUnk_134);
+    ActorUnkITWP* actor = (ActorUnkITWP*) gpActorManager->func_01fff3b4(this->mUnk_134);
 
     if (actor == NULL) {
         this->func_ov032_02120894(0x6);
         return;
     }
 
-    VecFx16_Init(FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.0f), (VecFx16 *) &this->mUnk_0E0.mUnk_08);
-    VecFx16_Init(FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.0f), (VecFx16 *) &this->mUnk_0E0.mUnk_0E);
+    VecFx16_Init(FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.0f), (VecFx16*) &this->mUnk_0E0.mUnk_08);
+    VecFx16_Init(FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.0f), (VecFx16*) &this->mUnk_0E0.mUnk_0E);
     VecFx32_Copy(&this->mPos, &this->mPrevPos);
 
     VecFx32 vec;
@@ -231,7 +231,7 @@ void ActorUnkNSSW::func_ov032_021202d8() {
     fx32 y = gpCourseManager->mpMapMgr->vfunc_28(&vec, 0x1, 0x0);
     if (this->mPos.y <= y) {
         Vec2bCpp sp00;
-        MapManagerBase *data_0C = gpCourseManager->mpMapMgr;
+        MapManagerBase* data_0C = gpCourseManager->mpMapMgr;
         func_01ffedac(&sp00, &vec);
         if (data_0C->func_ov000_02080180(&sp00) == 0x14) {
             this->func_ov032_02120894(0x5);
@@ -275,7 +275,7 @@ void ActorUnkNSSW::func_ov032_021203fc() {
 #endif
 
         if (this->mUnk_0BC == 0x0) {
-            MapObjectUnkSWSW *objectSWSW = this->mUnk_188;
+            MapObjectUnkSWSW* objectSWSW = this->mUnk_188;
             if (objectSWSW == NULL) {
                 return;
             }
@@ -310,7 +310,7 @@ void ActorUnkNSSW::func_ov032_021203fc() {
 
     if (!sp84.TryNormalize()) {
         sp84.CopyOut(&data_027e0108);
-        unk16 *ptr = (unk16 *) &spC;
+        unk16* ptr = (unk16*) &spC;
         func_01fff17c(ptr, data_027e0ce0, 0);
         func_01ff9638(&sp84.vec, *ptr);
     }
@@ -342,7 +342,7 @@ void ActorUnkNSSW::func_ov032_021203fc() {
 #endif
 
     if (this->mUnk_0BC == 0x0) {
-        MapObjectUnkSWSW *objectSWSW = this->mUnk_188;
+        MapObjectUnkSWSW* objectSWSW = this->mUnk_188;
         if (objectSWSW == NULL) {
             return;
         }
@@ -445,7 +445,7 @@ void ActorUnkNSSW::func_ov032_02120894(unk32 param1) {
 
         case 0x4:
             this->mUnk_138.CopyIn(&this->mUnk_144);
-            *(s16 *) &this->mUnk_44 &= ~0x20;
+            *(s16*) &this->mUnk_44 &= ~0x20;
             this->mUnk_1A0 = 0x0;
             break;
 
@@ -483,12 +483,12 @@ void ActorUnkNSSW::func_ov032_02120894(unk32 param1) {
 
             MTX_RotY33_(&this->mUnk_150, SIN(angle), COS(angle));
 
-            *(s16 *) &this->mUnk_44 &= ~0x20;
+            *(s16*) &this->mUnk_44 &= ~0x20;
 
 #if IS_JP || IS_EUR1
             UnkStruct_ov031_020e5d18_00 spC;
             spC.mUnk_00.Reset();
-            VecFx32 *vec2 = this->Actor::func_ov000_0209853c(PlayerType_Link);
+            VecFx32* vec2 = this->Actor::func_ov000_0209853c(PlayerType_Link);
 
             spC.func_01ffe6c4(this->mRef, &this->mPos, vec2, this->mUnk_44, &this->mPos, NULL);
             Actor::func_ov000_0207df88(&spC, this->mUnk_30, 0x10);
@@ -514,7 +514,7 @@ void ActorUnkNSSW::func_ov032_02120b6c() {
     this->func_ov032_02120894(0x3);
 }
 
-void ActorUnkNSSW::func_ov032_02120b7c(VecFx32 *param1) {
+void ActorUnkNSSW::func_ov032_02120b7c(VecFx32* param1) {
     fx32 x = param1->x;
     fx32 y = param1->y;
     fx32 z = param1->z;
@@ -535,7 +535,7 @@ void ActorUnkNSSW::func_ov032_02120bc0() {
     this->func_ov032_02120894(0x6);
 }
 
-void ActorUnkNSSW::func_ov032_02120bfc(Actor *actor) {
+void ActorUnkNSSW::func_ov032_02120bfc(Actor* actor) {
 #if IS_EUR1
     if (this->mUnk_0BC != 0x4) {
         return;
@@ -550,7 +550,7 @@ void ActorUnkNSSW::func_ov032_02120bfc(Actor *actor) {
                 this->mUnk_19D = false;
                 break;
             case ActorId_RCHU:
-                if (((ActorUnkRCHU *) actor)->mUnk_268 != 0x0) {
+                if (((ActorUnkRCHU*) actor)->mUnk_268 != 0x0) {
                     this->mUnk_19D = false;
                 }
                 break;
@@ -569,7 +569,7 @@ void ActorUnkNSSW::func_ov032_02120bfc(Actor *actor) {
 }
 
 #if IS_JP
-void ActorUnkNSSW::func_ov032_02122b0c(MapObject *mapObject) {
+void ActorUnkNSSW::func_ov032_02122b0c(MapObject* mapObject) {
     if (mapObject == NULL) {
         return;
     }
@@ -590,7 +590,7 @@ void ActorUnkNSSW::func_ov032_02122b0c(MapObject *mapObject) {
 }
 #endif
 
-void ActorUnkNSSW::func_ov032_02120c64(MapObjectUnkSWSW *param1) {
+void ActorUnkNSSW::func_ov032_02120c64(MapObjectUnkSWSW* param1) {
     if (this->mUnk_0BC != 0x4) {
         return;
     }
@@ -614,7 +614,7 @@ void ActorUnkNSSW::func_ov032_02120c64(MapObjectUnkSWSW *param1) {
     this->mUnk_188 = param1;
 }
 
-ActorUnkNSSW_0E0::ActorUnkNSSW_0E0(ActorUnkNSSW *actor) :
+ActorUnkNSSW_0E0::ActorUnkNSSW_0E0(ActorUnkNSSW* actor) :
     Actor_C4(actor, 0x1) {
     this->mUnk_20 = actor;
     this->mUnk_04 = 0x1;
@@ -622,7 +622,7 @@ ActorUnkNSSW_0E0::ActorUnkNSSW_0E0(ActorUnkNSSW *actor) :
 
 bool ActorUnkNSSW_0E0::vfunc_00(RefStruct ref, unk32 param2) {
     if (param2 != 0x0) {
-        ActorUnkNSSW *actor = this->GetActorPtr<ActorUnkNSSW>();
+        ActorUnkNSSW* actor = this->GetActorPtr<ActorUnkNSSW>();
         actor->func_ov032_02120b34(ref);
     }
 
@@ -634,7 +634,7 @@ bool ActorUnkNSSW_0E0::vfunc_04() {
     return this->Actor_C4::vfunc_04();
 }
 
-void ActorUnkNSSW_0E0::vfunc_0C(VecFx32 *param1) {
+void ActorUnkNSSW_0E0::vfunc_0C(VecFx32* param1) {
     if (VEC_Mag(param1) < FX_F32_TO_FX32(0.01f)) {
         this->GetActorPtr<ActorUnkNSSW>()->func_ov032_02120bc0();
     } else {
@@ -644,21 +644,20 @@ void ActorUnkNSSW_0E0::vfunc_0C(VecFx32 *param1) {
     return this->Actor_C4::vfunc_0C(param1);
 }
 
-ActorUnkNSSW_104::ActorUnkNSSW_104(ActorUnkNSSW *actor) :
+ActorUnkNSSW_104::ActorUnkNSSW_104(ActorUnkNSSW* actor) :
     mUnk_2C(actor) {}
 
-void ActorUnkNSSW_104::vfunc_10(const Actor *actor) {
-    this->mUnk_2C->func_ov032_02120bfc((Actor *) actor);
+void ActorUnkNSSW_104::vfunc_10(const Actor* actor) {
+    this->mUnk_2C->func_ov032_02120bfc((Actor*) actor);
 }
 
 #if IS_JP
-bool ActorUnkNSSW_138::vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4 *param2, const VecFx32 *param3,
-                                const VecFx32 *param4) {
+bool ActorUnkNSSW_138::vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4* param2, const VecFx32* param3, const VecFx32* param4) {
     if (ref.moRef.unk_00_u16 & 0x1000) {
         MapObjRef moRef = ref.moRef;
         Vec2bCpp pos    = moRef.GetUnk02();
 
-        MapObject *mapObject = gpMapObjManager->func_01fff498(pos);
+        MapObject* mapObject = gpMapObjManager->func_01fff498(pos);
 
         if (mapObject != NULL) {
             this->mUnk_08->func_ov032_02122b0c(mapObject);

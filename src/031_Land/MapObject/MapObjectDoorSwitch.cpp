@@ -10,7 +10,7 @@ const UnkStruct_ov031_021150b0 data_ov031_02115254(0x1E66);
 
 DECL_PROFILE(MapObjectProfileDoorSwitch);
 
-MapObject *MapObjectProfileDoorSwitch::Create() {
+MapObject* MapObjectProfileDoorSwitch::Create() {
     return new(HeapIndex_ITCM) MapObjectDoorSwitch();
 }
 
@@ -120,7 +120,7 @@ void MapObjectDoorSwitch::vfunc_14(unk32 param1) {
     this->mUnk_094.vfunc_14(&m, &local_40);
 }
 
-void MapObjectDoorSwitch::vfunc_18(s8 *param1) {
+void MapObjectDoorSwitch::vfunc_18(s8* param1) {
     this->func_ov031_020fcb78(param1);
 }
 
@@ -143,7 +143,7 @@ void MapObjectDoorSwitch::vfunc_74(void) {
     }
 }
 
-G3d_Model *MapObjectDoorSwitch::GetModel(void) {
+G3d_Model* MapObjectDoorSwitch::GetModel(void) {
     return GetModelFromProfile<MapObjectProfileDoorSwitch>();
 }
 

@@ -373,7 +373,7 @@ public:
         return GET_FLAG(this->mInfoData[0].inventory.adventureFlags, flag);
     }
 
-    wchar_t *GetPlayerName() {
+    wchar_t* GetPlayerName() {
         return this->mInfoData[0].unk_D9C.mPlayerName;
     }
 
@@ -381,7 +381,7 @@ public:
         return this->mInfoData[0].unk_D9C.mPlayerName[0] != L'\0';
     }
 
-    SaveFile_00000_2600_Data *Get2600Ptr() {
+    SaveFile_00000_2600_Data* Get2600Ptr() {
         return this->mUnk_2600;
     }
 
@@ -397,15 +397,15 @@ public:
         return this->mUnk_2600[0].unk_02;
     }
 
-    static void func_ov000_020a1028(SaveInfoData *param1);
-    static void func_ov000_020a10f4(SaveFile_00000_2600_Data *param1);
-    static void func_ov000_020a12a0(SaveFile_00000_1D00_Data *param1);
+    static void func_ov000_020a1028(SaveInfoData* param1);
+    static void func_ov000_020a10f4(SaveFile_00000_2600_Data* param1);
+    static void func_ov000_020a12a0(SaveFile_00000_1D00_Data* param1);
 
-    static void func_ov019_020d14c0(SaveFile_00000_1D00_Data *param1);
-    static void func_ov019_020d14fc(SaveInfoData *param1);
-    static void func_ov019_020d15cc(SaveFile_00000_2500_Data *param1);
-    static void func_ov019_020d1400(SaveFile_00000_2600_Data *param1);
-    static void func_ov019_020d1600(SaveTreasureData *param1);
+    static void func_ov019_020d14c0(SaveFile_00000_1D00_Data* param1);
+    static void func_ov019_020d14fc(SaveInfoData* param1);
+    static void func_ov019_020d15cc(SaveFile_00000_2500_Data* param1);
+    static void func_ov019_020d1400(SaveFile_00000_2600_Data* param1);
+    static void func_ov019_020d1600(SaveTreasureData* param1);
 };
 
 struct SaveFile_04E00 {
@@ -440,6 +440,6 @@ public:
     void func_ov019_020d16d0();
     void func_ov019_020d17e0();
     void func_ov019_020d1808(unk32 param1);
-    void func_ov019_020d1aac(unk32 param1, const wchar_t *param2);
+    void func_ov019_020d1aac(unk32 param1, const wchar_t* param2);
     void func_ov019_020d1b14(unk32 param1);
 };

@@ -28,7 +28,7 @@ static PTMF<ActorUnkNSTN> data_ov058_021545e0[ActorUnkNSTNState_Max] = {
 
 DECL_PROFILE(ActorProfileUnkNSTN);
 
-Actor *ActorProfileUnkNSTN::Create() {
+Actor* ActorProfileUnkNSTN::Create() {
     return new(HeapIndex_2) ActorUnkNSTN();
 }
 

@@ -5,7 +5,7 @@
 
 extern unk16 data_ov000_020ab3c8;
 
-void UnkStruct_027e0ce0_40_Base_94::func_ov017_020bd300(const UnkStruct_027e0ce0_40_Base_14 *param1, unk32 param2,
+void UnkStruct_027e0ce0_40_Base_94::func_ov017_020bd300(const UnkStruct_027e0ce0_40_Base_14* param1, unk32 param2,
                                                         bool param3) {
     RefStruct sp0;
     s16 temp_r0_2;

@@ -426,7 +426,7 @@ public:
     void Load(OverlaySlot slot, OverlayIndex index);
     void LoadIfNotLoaded(OverlaySlot slot, OverlayIndex index);
     void Unload(OverlaySlot slot);
-    OverlaySlot func_02014878(void *addr);
+    OverlaySlot func_02014878(void* addr);
     void func_020148d0(OverlayIndex index);
     void func_02014918(OverlayIndex index);
     void func_02014944(OverlayIndex index);
@@ -439,4 +439,4 @@ public:
 
 extern OverlayManager gOverlayManager;
 extern OverlayManager data_02049ba0;
-extern char *data_02043c88[OverlayIndex_COUNT];
+extern char* data_02043c88[OverlayIndex_COUNT];

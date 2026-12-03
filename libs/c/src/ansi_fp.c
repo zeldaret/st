@@ -7,7 +7,7 @@ typedef unsigned long long d_int;
 #define SIGDIGLEN 32
 
 static inline int count_trailing(double x) {
-    return __builtin___count_trailing_zero64(*(unsigned long long *) &x | 0x0010000000000000);
+    return __builtin___count_trailing_zero64(*(unsigned long long*) &x | 0x0010000000000000);
 }
 
 static inline int __count_trailing_zerol(unsigned int x) {
@@ -15,7 +15,7 @@ static inline int __count_trailing_zerol(unsigned int x) {
 }
 
 static inline int __count_trailing_zero(double n) {
-    unsigned int *array = (unsigned int *) &n;
+    unsigned int* array = (unsigned int*) &n;
 
     unsigned int hi = array[1] | 0x100000;
     unsigned int lo = array[0];
@@ -28,8 +28,8 @@ static inline int __count_trailing_zero(double n) {
     return zeros;
 }
 
-static int __must_round(const decimal *d, int digits) {
-    unsigned char const *i = d->sig.text + digits;
+static int __must_round(const decimal* d, int digits) {
+    unsigned char const* i = d->sig.text + digits;
 
     if (*i > 5) {
         return 1;
@@ -40,7 +40,7 @@ static int __must_round(const decimal *d, int digits) {
     }
 
     {
-        unsigned char const *e = d->sig.text + d->sig.length;
+        unsigned char const* e = d->sig.text + d->sig.length;
 
         for (i++; i < e; i++) {
             if (*i != 0) {
@@ -56,9 +56,9 @@ static int __must_round(const decimal *d, int digits) {
     return -1;
 }
 
-static void __dorounddecup(decimal *d, int digits) {
-    unsigned char *b = d->sig.text;
-    unsigned char *i = b + digits - 1;
+static void __dorounddecup(decimal* d, int digits) {
+    unsigned char* b = d->sig.text;
+    unsigned char* i = b + digits - 1;
 
     while (1) {
         if (*i < 9) {
@@ -74,7 +74,7 @@ static void __dorounddecup(decimal *d, int digits) {
     }
 }
 
-static void __rounddec(decimal *d, int digits) {
+static void __rounddec(decimal* d, int digits) {
     if (digits > 0 && digits < d->sig.length) {
         int unkBool   = __must_round(d, digits);
         d->sig.length = digits;
@@ -85,7 +85,7 @@ static void __rounddec(decimal *d, int digits) {
     }
 }
 
-void __ull2dec(decimal *result, unsigned long long val) {
+void __ull2dec(decimal* result, unsigned long long val) {
     result->sgn        = 0;
     result->sig.length = 0;
 
@@ -94,8 +94,8 @@ void __ull2dec(decimal *result, unsigned long long val) {
     }
 
     {
-        unsigned char *i = result->sig.text;
-        unsigned char *j = result->sig.text + result->sig.length;
+        unsigned char* i = result->sig.text;
+        unsigned char* j = result->sig.text + result->sig.length;
 
         for (; i < --j; ++i) {
             unsigned char t = *i;
@@ -107,13 +107,13 @@ void __ull2dec(decimal *result, unsigned long long val) {
     result->exp = result->sig.length - 1;
 }
 
-void __timesdec(decimal *result, const decimal *x, const decimal *y) {
+void __timesdec(decimal* result, const decimal* x, const decimal* y) {
     unsigned int accumulator = 0;
     unsigned char mantissa[SIGDIGLEN * 2];
     int i = x->sig.length + y->sig.length - 1;
-    unsigned char *pDigit;
-    unsigned char *ip = mantissa + i + 1;
-    unsigned char *ep = ip;
+    unsigned char* pDigit;
+    unsigned char* ip = mantissa + i + 1;
+    unsigned char* ep = ip;
 
     result->sgn = 0;
 
@@ -122,8 +122,8 @@ void __timesdec(decimal *result, const decimal *x, const decimal *y) {
         int j = i - k - 1;
         int l;
         int t;
-        const unsigned char *jp;
-        const unsigned char *kp;
+        const unsigned char* jp;
+        const unsigned char* kp;
 
         if (j < 0) {
             j = 0;
@@ -161,7 +161,7 @@ void __timesdec(decimal *result, const decimal *x, const decimal *y) {
 
     if (ip < ep && *ip >= 5) {
         if (*ip == 5) {
-            unsigned char *jp = ip + 1;
+            unsigned char* jp = ip + 1;
             for (; jp < ep; jp++) {
                 if (*jp != 0) {
                     goto round;
@@ -176,8 +176,8 @@ void __timesdec(decimal *result, const decimal *x, const decimal *y) {
     }
 }
 
-void __str2dec(decimal *d, const char *str, short exp) {
-    const unsigned char *s = (const unsigned char *) str;
+void __str2dec(decimal* d, const char* str, short exp) {
+    const unsigned char* s = (const unsigned char*) str;
     int i;
 
     d->exp = exp;
@@ -197,7 +197,7 @@ void __str2dec(decimal *d, const char *str, short exp) {
         }
 
         {
-            const unsigned char *p = s + 1;
+            const unsigned char* p = s + 1;
 
             for (; *p != 0; p++) {
                 if (*p != '0') {
@@ -214,7 +214,7 @@ void __str2dec(decimal *d, const char *str, short exp) {
     }
 }
 
-void __two_exp(decimal *result, long exp) {
+void __two_exp(decimal* result, long exp) {
     switch (exp) {
         case -64:
             __str2dec(result, "542101086242752217003726400434970855712890625", -20);
@@ -302,7 +302,7 @@ void __two_exp(decimal *result, long exp) {
 }
 
 // non-matching: https://decomp.me/scratch/xVomE
-void __num2dec_internal(decimal *d, double x) {
+void __num2dec_internal(decimal* d, double x) {
     char sign = (char) (signbit(x) != 0);
 
     if (x == 0) {
@@ -338,7 +338,7 @@ void __num2dec_internal(decimal *d, double x) {
     }
 }
 
-void __num2dec(const decform *form, double x, decimal *d) {
+void __num2dec(const decform* form, double x, decimal* d) {
     short digits = form->digits;
     int i;
     __num2dec_internal(d, x);

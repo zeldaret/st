@@ -79,17 +79,17 @@ public:
 
     // overlay 0
     void func_ov000_020723f4();
-    void func_ov000_02072684(void *param1);
+    void func_ov000_02072684(void* param1);
     void func_ov000_020726f0(u16 param1, unk32 param2, unk32 param3);
-    void func_ov000_020729c4(UnkStruct_027e09ac_14 *param1, u16 param2, u16 param3, s16 param4, s16 param5);
+    void func_ov000_020729c4(UnkStruct_027e09ac_14* param1, u16 param2, u16 param3, s16 param4, s16 param5);
     void func_ov000_02072b08(unk32 param1, unk32 param2);
 
     // overlay 1
     void func_ov001_020bebb8();
     void func_ov001_020bec8c();
 
-    static UnkStruct_027e09ac *Create();
+    static UnkStruct_027e09ac* Create();
     static void Destroy();
 };
 
-extern UnkStruct_027e09ac *data_027e09ac;
+extern UnkStruct_027e09ac* data_027e09ac;

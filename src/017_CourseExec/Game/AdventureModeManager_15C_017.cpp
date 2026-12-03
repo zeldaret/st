@@ -32,7 +32,7 @@ bool AdventureModeManager_15C::func_ov017_020c39f8() {
     return true;
 }
 
-bool AdventureModeManager_15C::func_ov017_020c3a00(Input *pButtons, TouchControl *pTouchControl) {
+bool AdventureModeManager_15C::func_ov017_020c3a00(Input* pButtons, TouchControl* pTouchControl) {
 #pragma unused(pButtons, pTouchControl)
     bool ptmfResult;
     CALL_PTMF_RET(data_ov017_020c3f40[this->mUnk_00]);
@@ -48,7 +48,7 @@ bool AdventureModeManager_15C::func_ov017_020c3a38() {
         this->mUnk_20.mUnk_00->func_ov017_020c18e4();
         this->mUnk_20.mUnk_00->func_ov017_020c1a0c(1);
 
-        AdventureModeManager_15C_20_00 *ptr = this->mUnk_20.mUnk_00;
+        AdventureModeManager_15C_20_00* ptr = this->mUnk_20.mUnk_00;
         this->mUnk_20.mUnk_04->Append(ptr);
         ptr->vfunc_18();
 

@@ -35,7 +35,7 @@ public:
     /* 00 */ virtual bool Init() override;
     /* 08 */ virtual void vfunc_08() override;
     /* 14 */ virtual void vfunc_14(unk32 param1) override;
-    /* 18 */ virtual void vfunc_18(s8 *param1) override;
+    /* 18 */ virtual void vfunc_18(s8* param1) override;
     /* 28 */ virtual unk32 vfunc_28(PlayerType playerType, unk32 param2, unk32 param3) override;
     /* 30 */ virtual ~MapObjectDoorKey() override;
     /* 40 */ virtual void vfunc_40() override;
@@ -60,7 +60,7 @@ public:
     MapObjectProfileDoorKey();
     ~MapObjectProfileDoorKey();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileDoorKey *GetProfile();
+    static MapObjectProfileDoorKey* GetProfile();
 };

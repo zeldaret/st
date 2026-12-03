@@ -16,7 +16,7 @@ void AdventureModeManager_190_38::vfunc_0C() {
     this->mpParent->func_ov024_020ca280();
 }
 
-AdventureModeManager_190::AdventureModeManager_190(GameModeManagerBase_104 *param1) :
+AdventureModeManager_190::AdventureModeManager_190(GameModeManagerBase_104* param1) :
     mUnk_0C(param1),
     mUnk_10(NULL),
     mUnk_38(this),

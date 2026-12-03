@@ -38,7 +38,7 @@ public:
     MapObjectProfileUnkSPTB();
     ~MapObjectProfileUnkSPTB();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkSPTB *GetProfile();
+    static MapObjectProfileUnkSPTB* GetProfile();
 };

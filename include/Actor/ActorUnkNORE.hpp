@@ -21,7 +21,7 @@ public:
 
     ActorProfileUnkNORE();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkNORE *GetProfile();
+    static ActorProfileUnkNORE* GetProfile();
 };

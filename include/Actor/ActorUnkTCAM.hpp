@@ -9,7 +9,7 @@
 
 class ActorUnkTCAM_C4 : public Actor_C4 {
 public:
-    ActorUnkTCAM_C4(Actor *param1);
+    ActorUnkTCAM_C4(Actor* param1);
 
     /* 00 */ virtual bool vfunc_00(RefStruct ref, unk32 param2) override;
     /* 04 */ virtual bool vfunc_04() override;
@@ -41,7 +41,7 @@ public:
     ActorProfileUnkTCAM();
     ~ActorProfileUnkTCAM();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkTCAM *GetProfile();
+    static ActorProfileUnkTCAM* GetProfile();
 };

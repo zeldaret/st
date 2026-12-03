@@ -34,7 +34,7 @@ public:
     MapObjectProfileUnkETNL();
     ~MapObjectProfileUnkETNL();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkETNL *GetProfile();
+    static MapObjectProfileUnkETNL* GetProfile();
 };

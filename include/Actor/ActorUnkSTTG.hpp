@@ -14,23 +14,22 @@
 
 class UnkStruct_ov094_02177670 : public ModelRender_ov000_020b1a1c {
 public:
-    /* 00 (vtable) */
-    /* 60 */
+    ActorUnkSTTG_C4(Actor* param1);
 
-    UnkStruct_ov094_02177670(G3d_Model *pModel) :
+    UnkStruct_ov094_02177670(G3d_Model* pModel) :
         ModelRender_ov000_020b1a1c(pModel) {};
 };
 
 class UnkStruct_ov094_02177610 : public UnkStruct_ov031_Items_00_Base {
 public:
     /* 00 (vtable) */
-    /* 04 */ VecFx32 *mUnk_04;
+    /* 04 */ VecFx32* mUnk_04;
 
-    UnkStruct_ov094_02177610(VecFx32 *param1) :
+    UnkStruct_ov094_02177610(VecFx32* param1) :
         mUnk_04(param1) {}
 
     // /* 00 */ virtual ~UnkStruct_ov094_02177610();
-    /* 08 */ virtual bool vfunc_08(const UnkStruct_ov031_020f3310 *param1, unk32 param2);
+    /* 08 */ virtual bool vfunc_08(const UnkStruct_ov031_020f3310* param1, unk32 param2);
 };
 
 class UnkStruct_ov094_02177600 : public Actor_9C {
@@ -54,7 +53,7 @@ class ActorUnkSTTG : public Actor {
 public:
     /* 000 (base) */
     /* 094 */ UnkStruct_ov094_02177670 mUnk_94;
-    /* 0F4 */ void *mUnk_F4;
+    /* 0F4 */ void* mUnk_F4;
     /* 0F8 */ unk16 mUnk_F8;
     /* 0FA */ unk16 mUnk_FA;
     /* 0FC */ unk32 mUnk_FC;
@@ -62,7 +61,7 @@ public:
     /* 104 */ unk32 mUnk_104;
     /* 108 */ unk32 mUnk_108;
     /* 10C */ UnkStruct_ov094_02177600 mUnk_10C;
-    /* 12C */ void *mUnk_12C;
+    /* 12C */ void* mUnk_12C;
     /* 130 */ MtxFx33 mUnk_130;
     /* 154 */ Sphere mUnk_154;
     /* 164 */ VecFx32Cpp mUnk_164;
@@ -92,9 +91,9 @@ public:
     void func_ov094_0216aa78(void);
     unk32 func_ov094_0216ab34(void);
     void func_ov094_0216ada8(void);
-    static void func_ov094_0216aec0(VecFx32 *vec, ActorUnkSTTG *actor);
+    static void func_ov094_0216aec0(VecFx32* vec, ActorUnkSTTG* actor);
     void func_ov094_0216aee8(void);
-    static void func_ov094_0216b150(VecFx32 *vec, ActorUnkSTTG *actor);
+    static void func_ov094_0216b150(VecFx32* vec, ActorUnkSTTG* actor);
 };
 
 class ActorProfileUnkSTTG : public ActorProfile_Derived1 {
@@ -104,7 +103,7 @@ public:
 
     ActorProfileUnkSTTG();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkSTTG *GetProfile();
+    static ActorProfileUnkSTTG* GetProfile();
 };

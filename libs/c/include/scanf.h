@@ -7,8 +7,8 @@ extern "C" {
 
 #include <stdarg.h>
 
-int vsscanf(const char *, const char *, va_list);
-int sscanf(const char *, const char *, ...);
+int vsscanf(const char*, const char*, va_list);
+int sscanf(const char*, const char*, ...);
 
 #ifdef __cplusplus
 }

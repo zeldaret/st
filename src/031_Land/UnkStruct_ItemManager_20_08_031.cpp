@@ -32,7 +32,7 @@ u16 UnkStruct_ItemManager_20_08::func_ov031_020db5e8() {
     return var_r3;
 }
 
-void UnkStruct_ItemManager_20_08::func_ov031_020db614(u16 param1, const VecFx32 *param2) {
+void UnkStruct_ItemManager_20_08::func_ov031_020db614(u16 param1, const VecFx32* param2) {
     if (param1 > this->mUnk_00) {
         this->mUnk_00 = param1;
 
@@ -56,7 +56,7 @@ void UnkStruct_ItemManager_20_08::func_ov031_020db614(u16 param1, const VecFx32 
     this->mUnk_13 = 45;
 }
 
-unk32 UnkStruct_ItemManager_20_08::func_ov031_020db6a4(VecFx32 *param1) {
+unk32 UnkStruct_ItemManager_20_08::func_ov031_020db6a4(VecFx32* param1) {
     if ((this->mUnk_10 & 0x01) && !data_027e0cdc->func_ov000_02082a28(0x0F)) {
         VecFx32 temp;
 
@@ -93,7 +93,7 @@ void UnkStruct_ItemManager_20_08::func_ov031_020db704(bool param1, bool param2) 
     }
 
     //! TODO: fake match
-    if (!(*(vu16 *) &this->mUnk_10 & 0x01)) {
+    if (!(*(vu16*) &this->mUnk_10 & 0x01)) {
         return;
     }
 

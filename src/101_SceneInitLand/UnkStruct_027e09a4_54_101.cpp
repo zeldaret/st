@@ -5,7 +5,7 @@
 
 #include <string.h>
 
-UnkStruct_027e09a4_54_Derived1::UnkStruct_027e09a4_54_Derived1(unk32 *param1) :
+UnkStruct_027e09a4_54_Derived1::UnkStruct_027e09a4_54_Derived1(unk32* param1) :
     UnkStruct_027e09a4_54_Base(param1) {
     this->mUnk_04.Init(sizeof(UnkStruct_027e09a4_54_04) * 4);
 }
@@ -33,20 +33,20 @@ void UnkStruct_027e09a4_54_Derived1::vfunc_0C() {
     }
 
     if (unk_1B_and_0x40) {
-        const char *pcVar2 = data_02049be0.func_02014ff4();
+        const char* pcVar2 = data_02049be0.func_02014ff4();
 
         wchar_t acStack_6c[32];
         acStack_6c[ARRAY_LEN(acStack_6c) - 1] = L'\0';
 
-        strncpy((char *) acStack_6c, pcVar2, sizeof(acStack_6c) - 1);
+        strncpy((char*) acStack_6c, pcVar2, sizeof(acStack_6c) - 1);
 
-        const char *pathEnd = "/Screen/tex2d.bin";
-        size_t length       = strlen((char *) acStack_6c);
-        strncpy((char *) acStack_6c + length, pathEnd, sizeof(acStack_6c) - 1 - length);
+        const char* pathEnd = "/Screen/tex2d.bin";
+        size_t length       = strlen((char*) acStack_6c);
+        strncpy((char*) acStack_6c + length, pathEnd, sizeof(acStack_6c) - 1 - length);
 
-        UnkStruct_StackTitleScreen austack_80((char *) acStack_6c, 0x01);
+        UnkStruct_StackTitleScreen austack_80((char*) acStack_6c, 0x01);
         austack_80.func_ov000_02059270(0x2D, "scratchText", 0x34B00000);
     }
 }
 
-void UnkStruct_027e09a4_54_Derived1::vfunc_10(UnkStruct_StackTitleScreen *param1) {}
+void UnkStruct_027e09a4_54_Derived1::vfunc_10(UnkStruct_StackTitleScreen* param1) {}

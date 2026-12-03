@@ -85,9 +85,9 @@ bool ActorUnkMLCK_C4::func_ov102_021847e8(unk32 param1, unk32 param2) {
     return false;
 }
 
-bool UnkStruct_ov102_02184a24::vfunc_00(Actor *pActor) {
+bool UnkStruct_ov102_02184a24::vfunc_00(Actor* pActor) {
     if (pActor != NULL && pActor->GetActorId() == this->mActorId) {
-        BOOL var_r1 = ((ActorUnkMLCK *) pActor)->mUnk_BC == 0 || ((ActorUnkMLCK *) pActor)->mUnk_BC == 1;
+        BOOL var_r1 = ((ActorUnkMLCK*) pActor)->mUnk_BC == 0 || ((ActorUnkMLCK*) pActor)->mUnk_BC == 1;
         return !var_r1;
     }
 

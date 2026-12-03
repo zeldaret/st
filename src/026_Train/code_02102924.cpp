@@ -95,6 +95,6 @@ static TrainSpeedPreset data_ov026_02135fec[TrainPresetType_Max] = {
     },
 };
 
-const TrainSpeedPreset *func_ov026_02102924(int index) {
+const TrainSpeedPreset* func_ov026_02102924(int index) {
     return &data_ov026_02135fec[index];
 }

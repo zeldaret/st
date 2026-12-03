@@ -62,10 +62,10 @@ typedef struct __file_state {
     unsigned char error;
 } __file_state;
 
-typedef void *__ref_con;
+typedef void* __ref_con;
 typedef void (*__idle_proc)(void);
-typedef int (*__pos_proc)(unsigned int file, unsigned int *position, int mode, void *ref);
-typedef int (*__io_proc)(unsigned int handle, unsigned char *buffer, int *count, void *ref);
+typedef int (*__pos_proc)(unsigned int file, unsigned int* position, int mode, void* ref);
+typedef int (*__io_proc)(unsigned int handle, unsigned char* buffer, int* count, void* ref);
 typedef int (*__close_proc)(unsigned int file);
 
 struct _FILE {
@@ -77,9 +77,9 @@ struct _FILE {
     unsigned char ungetc_buffer[__ungetc_buffer_size];
     wchar_t ungetwc_buffer[__ungetc_buffer_size];
     unsigned int position;
-    unsigned char *buffer;
+    unsigned char* buffer;
     unsigned int buffer_size;
-    unsigned char *buffer_ptr;
+    unsigned char* buffer_ptr;
     unsigned int buffer_len;
     unsigned int buffer_alignment;
     unsigned int saved_buffer_len;

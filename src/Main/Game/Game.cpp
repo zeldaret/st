@@ -32,7 +32,7 @@ void Game::Run() {
 
             {
                 UnkDataStruct2 local_28(sizeof(GameSaveSlot));
-                this->mpSaveSlot = (GameSaveSlot *) local_28.unk_00;
+                this->mpSaveSlot = (GameSaveSlot*) local_28.unk_00;
 
                 if (this->mpCurrentGameMode != NULL) {
                     delete this->mpCurrentGameMode;
@@ -133,7 +133,7 @@ void Game::Run() {
 
         {
             int enabled = OS_DisableInterrupts();
-            this->mUnk_1C.func_02013e18((void *) func_020132dc, 0);
+            this->mUnk_1C.func_02013e18((void*) func_020132dc, 0);
             G3_SwapBuffers(GX_SORTMODE_MANUAL, GX_BUFFERMODE_1);
             OS_RestoreInterrupts(enabled);
         }
@@ -142,7 +142,7 @@ void Game::Run() {
 
         if (this->mUnk_18 != NULL) {
             while (this->mUnk_18() != 0) {
-                while (this->mUnk_1C.func_02013e18((void *) func_02013354, 0) == 0) {
+                while (this->mUnk_1C.func_02013e18((void*) func_02013354, 0) == 0) {
                 }
 
                 func_020132c8();

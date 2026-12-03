@@ -82,13 +82,13 @@ public:
     /* 78 */ virtual void vfunc_78();
     /* 7C */ virtual void vfunc_7C();
     /* 80 */ virtual void vfunc_80();
-    /* 84 */ virtual void vfunc_84(unk32 param1, VecFx32 *param2, UnkAngleStruct *param3);
+    /* 84 */ virtual void vfunc_84(unk32 param1, VecFx32* param2, UnkAngleStruct* param3);
     /* 88 */ virtual bool vfunc_88();
     /* 8C */ virtual unk32 vfunc_8C();
     /* 90 */
 
     void func_ov031_020fbf10(bool param1, bool param2);
-    void func_ov031_020fcb78(s8 *param1);
+    void func_ov031_020fcb78(s8* param1);
     void func_ov031_020fcd40();
     void func_ov031_020fcf0c(unk32 param1);
     bool func_ov031_020fcf30();

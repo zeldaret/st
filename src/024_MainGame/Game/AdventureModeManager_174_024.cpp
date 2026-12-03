@@ -6,7 +6,7 @@
 
 THUMB_BEGIN
 
-AdventureModeManager_174::AdventureModeManager_174(GameModeManagerBase_104 *param1) :
+AdventureModeManager_174::AdventureModeManager_174(GameModeManagerBase_104* param1) :
     AdventureModeManager_174_Base(param1),
     mUnk_B8(0) {
     data_0204a088->func_ov000_020611dc(this, 5);

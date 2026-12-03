@@ -30,7 +30,7 @@ UnkStruct_027e0ce0_40_Base_94::~UnkStruct_027e0ce0_40_Base_94() {
     delete this->mUnk_50;
 }
 
-UnkStruct_027e0ce0 *UnkStruct_027e0ce0::Create() {
+UnkStruct_027e0ce0* UnkStruct_027e0ce0::Create() {
     return new(HeapIndex_1) UnkStruct_027e0ce0();
 }
 
@@ -63,9 +63,9 @@ UnkStruct_027e0ce0::~UnkStruct_027e0ce0() {
     delete this->mUnk_1C;
 }
 
-void UnkStruct_027e0ce0::func_ov001_020bc4d8(InvImportData *pInvData, SaveFile_00000_0000_Data_D8 *param2, unk32 param3) {
-    UnkStruct_027e09bc *ptr      = data_027e09bc;
-    UnkStruct_027e0ce0_0C *pList = GetLinkListRef(this->mUnk_0C);
+void UnkStruct_027e0ce0::func_ov001_020bc4d8(InvImportData* pInvData, SaveFile_00000_0000_Data_D8* param2, unk32 param3) {
+    UnkStruct_027e09bc* ptr      = data_027e09bc;
+    UnkStruct_027e0ce0_0C* pList = GetLinkListRef(this->mUnk_0C);
     ptr->mUnk_48.Prepend(pList);
 
     if (this->mUnk_28 != NULL) {
@@ -94,7 +94,7 @@ void UnkStruct_027e0ce0::func_ov001_020bc524(bool param1) {
         this->mUnk_34->func_ov001_020bf2b8(param1);
     }
 
-    UnkStruct_027e0ce0_40 *uVar3 = NULL;
+    UnkStruct_027e0ce0_40* uVar3 = NULL;
 
     if (this->mUnk_24 != NULL) {
         this->mUnk_24->func_ov021_020eaa08(this->mUnk_20);
@@ -197,16 +197,16 @@ void UnkStruct_027e0ce0::func_ov001_020bc69c() {
     this->mUnk_1C->func_ov001_020bd1ec();
 }
 
-void UnkStruct_027e0ce0::func_ov001_020bc6d8(unk32 param1, const UnkStruct_ov001_020c40f4 *param2) {
+void UnkStruct_027e0ce0::func_ov001_020bc6d8(unk32 param1, const UnkStruct_ov001_020c40f4* param2) {
     this->mUnk_24->func_ov021_020eab14(param1, param2, this->mUnk_30);
 }
 
-void UnkStruct_027e0ce0::func_ov001_020bc6e8(const UnkStruct_ov001_020c40f4 *param1) {
+void UnkStruct_027e0ce0::func_ov001_020bc6e8(const UnkStruct_ov001_020c40f4* param1) {
     this->mUnk_38->func_ov026_020dc9bc(param1);
     this->mUnk_30->func_ov001_020bbf24(this->mUnk_38);
 }
 
-void UnkStruct_027e0ce0::func_ov001_020bc6fc(const UnkStruct_ov001_020c40f4 *param1, const UnkStruct_ov001_020c40f4 *param2,
+void UnkStruct_027e0ce0::func_ov001_020bc6fc(const UnkStruct_ov001_020c40f4* param1, const UnkStruct_ov001_020c40f4* param2,
                                              unk32 param3, unk32 param4) {
     if (this->mUnk_3C != NULL) {
         this->mUnk_3C->func_ov088_0216fbc4(0x00, param1);

@@ -35,7 +35,7 @@ struct Sphere {
         this->radius = size;
     }
 
-    void Init(VecFx32 *vec, fx32 size) {
+    void Init(VecFx32* vec, fx32 size) {
         VecFx32_Copy(vec, &this->center);
 
         this->radius = size;

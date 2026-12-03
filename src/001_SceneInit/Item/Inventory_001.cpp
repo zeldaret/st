@@ -29,10 +29,10 @@ Inventory::Inventory() {
 
 Inventory::~Inventory() {}
 
-void Inventory::func_ov001_020bb8bc(const InvImportData *pSrc) {
+void Inventory::func_ov001_020bb8bc(const InvImportData* pSrc) {
     this->mEquippedItem = pSrc->equippedItem;
 
-    MI_CpuCopy32((void *) &pSrc->flags, this->mFlags, sizeof(this->mFlags));
+    MI_CpuCopy32((void*) &pSrc->flags, this->mFlags, sizeof(this->mFlags));
 
     this->mNumRupees  = pSrc->numRupees;
     vu16 stack_unused = pSrc->unk_0E;
@@ -72,11 +72,11 @@ void Inventory::func_ov001_020bb8bc(const InvImportData *pSrc) {
         this->mNumRupees = MAX_RUPEES;
     }
 
-    if ((*(vu16 *) &this->mUnk_12 & 0x01) && !GET_FLAG(this->mFlags, ItemFlag_RecruitUniform)) {
+    if ((*(vu16*) &this->mUnk_12 & 0x01) && !GET_FLAG(this->mFlags, ItemFlag_RecruitUniform)) {
         this->mUnk_12 &= ~0x01;
     }
 
-    if ((*(vu16 *) &this->mUnk_12 & 0x02) && !GET_FLAG(this->mFlags, ItemFlag_AncientShield)) {
+    if ((*(vu16*) &this->mUnk_12 & 0x02) && !GET_FLAG(this->mFlags, ItemFlag_AncientShield)) {
         this->mUnk_12 &= ~0x02;
     }
 
@@ -102,7 +102,7 @@ void Inventory::func_ov001_020bb9f8() {
         this->mTearsAmount = 0;
     }
 
-    CourseListEntry *pEntry = data_027e09a0->GetCourseEntry(data_027e09a4->CurrentSceneIndex());
+    CourseListEntry* pEntry = data_027e09a0->GetCourseEntry(data_027e09a4->CurrentSceneIndex());
 
     if (pEntry->saveCourseIndex < SaveCourseIndex_Max) {
         this->mKeyAmount = gSaveManager.mUnk_000->unk_030[pEntry->saveCourseIndex].keyAmount;
@@ -125,7 +125,7 @@ void Inventory::func_ov001_020bba54() {
 
 void Inventory::func_ov001_020bba6c() {
     UnkStruct_ov000_020b3000 uStack_18(ActorId_TearLight);
-    Actor **ppActor = gpActorManager->func_01fff350(&uStack_18, gpActorManager->mActorTable);
+    Actor** ppActor = gpActorManager->func_01fff350(&uStack_18, gpActorManager->mActorTable);
 
     while (ppActor != gpActorManager->mUnk_08) {
         UNSET_FLAG((*ppActor)->mFlags, ActorFlag_Alive);

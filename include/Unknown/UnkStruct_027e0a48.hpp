@@ -15,7 +15,7 @@ public:
     void func_ov000_0207ef30();
     void func_ov000_0207f048();
     void func_ov000_0207f1f0();
-    void func_ov000_0207f280(MapManagerBase *param1);
+    void func_ov000_0207f280(MapManagerBase* param1);
     void func_ov000_0207f2d8();
 };
 

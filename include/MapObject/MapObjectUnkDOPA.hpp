@@ -48,7 +48,7 @@ public:
     MapObjectProfileUnkDOPA();
     ~MapObjectProfileUnkDOPA();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkDOPA *GetProfile();
+    static MapObjectProfileUnkDOPA* GetProfile();
 };

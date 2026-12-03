@@ -5,7 +5,7 @@
 
 DECL_PROFILE(MapObjectProfileUnkEXIT);
 
-MapObject *MapObjectProfileUnkEXIT::Create() {
+MapObject* MapObjectProfileUnkEXIT::Create() {
     return new(HeapIndex_2) MapObjectUnkEXIT();
 }
 

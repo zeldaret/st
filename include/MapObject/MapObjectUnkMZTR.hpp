@@ -28,7 +28,7 @@ public:
     MapObjectProfileUnkMZTR();
     ~MapObjectProfileUnkMZTR();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkMZTR *GetProfile();
+    static MapObjectProfileUnkMZTR* GetProfile();
 };

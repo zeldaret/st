@@ -49,7 +49,7 @@ extern "C" {
 typedef u8 FSCmd;
 
 typedef struct FSiCmdReadFile {
-    /* 00 */ void *buf;
+    /* 00 */ void* buf;
     /* 04 */ u32 size;
     /* 08 */
 } FSiCmdReadFile;
@@ -67,13 +67,13 @@ typedef struct FSiCmd2 {
 } FSiCmd2;
 
 typedef struct FSiCmd3 {
-    /* 00 */ FS_UnkStruct13 *unk_00;
+    /* 00 */ FS_UnkStruct13* unk_00;
     /* 04 */
 } FSiCmd3;
 
 typedef struct FSiCmd4 {
     /* 00 */ u32 unk_00;
-    /* 04 */ char *path;
+    /* 04 */ char* path;
     /* 08 */ u32 unk_08;
     /* 0c */ u32 unk_0c;
     /* 10 */
@@ -102,7 +102,7 @@ typedef struct FSiCmd7 {
 
 typedef struct FSiCmdOpenFile {
     /* 00 */ u32 unk_00;
-    /* 04 */ char *path;
+    /* 04 */ char* path;
     /* 08 */ u32 flags;
     /* 0c */
 } FSiCmdOpenFile;
@@ -151,8 +151,8 @@ typedef struct FSiCmd22 {
 
 typedef struct FSiCmd23 {
     /* 00 */ u32 unk_00;
-    /* 04 */ char *path;
-    /* 08 */ FS_UnkStruct15 *unk_08;
+    /* 04 */ char* path;
+    /* 08 */ FS_UnkStruct15* unk_08;
     /* 0c */
 } FSiCmd23;
 
@@ -185,7 +185,7 @@ typedef struct FSiCmd27 {
 } FSiCmd27;
 
 typedef struct FSiCmd28 {
-    /* 00 */ FS_UnkStruct16 *unk_00;
+    /* 00 */ FS_UnkStruct16* unk_00;
     /* 04 */
 } FSiCmd28;
 
@@ -196,7 +196,7 @@ typedef struct FSiCmd31 {
 
 typedef struct FSiCmd32 {
     /* 00 */ u32 unk_00;
-    /* 04 */ char *path;
+    /* 04 */ char* path;
     /* 08 */ u32 unk_08;
     /* 0c */
 } FSiCmd32;
@@ -210,11 +210,11 @@ typedef struct FSiCmd34 {
 struct FSFile;
 struct FSArchive;
 
-BOOL FSi_SendCommand(struct FSFile *file, s32 cmdType, BOOL sync);
-FSResult FSi_TranslateCommand(struct FSFile *file, u8 cmdType);
-void FSi_ReleaseCommand(struct FSFile *file, FSResult result);
-struct FSFile *FSi_NextCommand(struct FSArchive *archive, BOOL arg1);
-void FSi_ExecuteAsyncCommand(struct FSFile *file);
+BOOL FSi_SendCommand(struct FSFile* file, s32 cmdType, BOOL sync);
+FSResult FSi_TranslateCommand(struct FSFile* file, u8 cmdType);
+void FSi_ReleaseCommand(struct FSFile* file, FSResult result);
+struct FSFile* FSi_NextCommand(struct FSArchive* archive, BOOL arg1);
+void FSi_ExecuteAsyncCommand(struct FSFile* file);
 
 #ifdef __cplusplus
 } // extern "C"

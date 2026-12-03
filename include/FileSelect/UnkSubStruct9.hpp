@@ -35,7 +35,7 @@ public:
         u16 param1;
         u16 param2;
 
-        void operator=(stack_struct2 &from) {
+        void operator=(stack_struct2& from) {
             this->param1 = from.param1;
             this->param2 = from.param2;
         }
@@ -49,7 +49,7 @@ public:
     void func_ov019_020cbb40();
     void func_ov019_020cbb94();
     void func_ov019_020cbc0c();
-    void func_ov019_020cc5ac(Vec2us *param1);
+    void func_ov019_020cc5ac(Vec2us* param1);
 
     void func_ov000_02062be0();
 };

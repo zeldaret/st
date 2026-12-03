@@ -61,7 +61,7 @@ public:
     MapObjectProfileUnkPTFL();
     ~MapObjectProfileUnkPTFL();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkPTFL *GetProfile();
+    static MapObjectProfileUnkPTFL* GetProfile();
 };

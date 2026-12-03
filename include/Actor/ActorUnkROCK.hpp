@@ -30,7 +30,7 @@ public:
     /* 20 */ virtual void Update() override;
     /* 2C */ virtual void vfunc_2C(unk32 param1) override;
     /* 38 */ virtual bool Grab(ActorGrabParams param1) override;
-    /* 38 */ virtual bool Drop(ActorGrabParams param1, const VecFx32 *param2) override;
+    /* 38 */ virtual bool Drop(ActorGrabParams param1, const VecFx32* param2) override;
 
     void func_ov031_020e8a48(ActorState state);
     void func_ov031_020e8acc();
@@ -55,7 +55,7 @@ public:
 
     ActorProfileUnkROCK();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkROCK *GetProfile();
+    static ActorProfileUnkROCK* GetProfile();
 };

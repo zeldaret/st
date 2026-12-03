@@ -5,7 +5,7 @@
 
 DECL_PROFILE(ActorProfileUnkCTFS);
 
-Actor *ActorProfileUnkCTFS::Create() {
+Actor* ActorProfileUnkCTFS::Create() {
     return new(HeapIndex_2) ActorUnkCTFS();
 }
 

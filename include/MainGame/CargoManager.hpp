@@ -59,7 +59,7 @@ public:
     /* 1C */ bool mUnk_1C;
     /* 20 */
 
-    Cargo *GetCargo() {
+    Cargo* GetCargo() {
         return &this->mCargo;
     }
 
@@ -85,11 +85,11 @@ public:
 
     // overlay 24
     void SetCargo(unk32 type, unk32 amount);
-    void GetTypeAndAmount(unk32 *pType, unk32 *pAmount);
+    void GetTypeAndAmount(unk32* pType, unk32* pAmount);
     void func_ov024_020d5900();
     void func_ov024_020d591c();
 
-    static CargoManager *Create();
+    static CargoManager* Create();
 };
 
 struct UnkCargoStruct {
@@ -97,5 +97,5 @@ struct UnkCargoStruct {
     u16 requiredAmount;
 };
 
-extern CargoManager *gpCargoManager;
+extern CargoManager* gpCargoManager;
 extern const UnkCargoStruct data_ov024_020d78c0[];

@@ -11,7 +11,7 @@
 
 class ActorUnkSOLB_C4 : public Actor_C4 {
 public:
-    ActorUnkSOLB_C4(Actor *param1);
+    ActorUnkSOLB_C4(Actor* param1);
 
     /* 00 */ virtual bool vfunc_00(RefStruct ref, unk32 param2) override;
     /* 04 */ virtual bool vfunc_04() override;
@@ -36,16 +36,16 @@ public:
     ActorProfileUnkSOLB();
     ~ActorProfileUnkSOLB();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkSOLB *GetProfile();
+    static ActorProfileUnkSOLB* GetProfile();
 };
 
 // --- Actor SOLC ---
 
 class ActorUnkSOLC_C4 : public Actor_C4 {
 public:
-    ActorUnkSOLC_C4(Actor *param1);
+    ActorUnkSOLC_C4(Actor* param1);
 
     /* 00 */ virtual bool vfunc_00(RefStruct ref, unk32 param2) override;
     /* 04 */ virtual bool vfunc_04() override;
@@ -70,16 +70,16 @@ public:
     ActorProfileUnkSOLC();
     ~ActorProfileUnkSOLC();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkSOLC *GetProfile();
+    static ActorProfileUnkSOLC* GetProfile();
 };
 
 // --- Actor SOLD ---
 
 class ActorUnkSOLD_C4 : public Actor_C4 {
 public:
-    ActorUnkSOLD_C4(Actor *param1);
+    ActorUnkSOLD_C4(Actor* param1);
 
     /* 00 */ virtual bool vfunc_00(RefStruct ref, unk32 param2) override;
     /* 04 */ virtual bool vfunc_04() override;
@@ -104,7 +104,7 @@ public:
     ActorProfileUnkSOLD();
     ~ActorProfileUnkSOLD();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkSOLD *GetProfile();
+    static ActorProfileUnkSOLD* GetProfile();
 };

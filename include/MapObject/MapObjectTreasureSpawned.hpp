@@ -13,7 +13,7 @@ public:
     /* 30 */ virtual ~MapObjectTreasureSpawned() override;
     /* 3C */ virtual unk32 vfunc_3C() override;
     /* 40 */ virtual bool vfunc_40() override;
-    /* 54 */ virtual Vec2p *vfunc_54() override;
+    /* 54 */ virtual Vec2p* vfunc_54() override;
 
     void func_ov031_02102f64(void);
     void func_ov031_02102f90(void);
@@ -27,7 +27,7 @@ public:
     MapObjectProfileTreasureSpawned();
     ~MapObjectProfileTreasureSpawned();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileTreasureSpawned *GetProfile();
+    static MapObjectProfileTreasureSpawned* GetProfile();
 };

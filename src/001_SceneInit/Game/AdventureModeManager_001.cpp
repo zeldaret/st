@@ -27,11 +27,11 @@ static const s16 data_ov001_020c276c[] = {
     0x0014, 0x0015, 0x0018, 0x0019, 0x001A, 0x001B, 0x001E, 0x001F, 0x0020, 0x0021, 0x0022, 0x0026, 0x0027, 0x003C, 0x0000,
 };
 
-GameModeManagerBase *AdventureModeManager::Create(UnkStruct_0204a110_Sub2 *param1) {
+GameModeManagerBase* AdventureModeManager::Create(UnkStruct_0204a110_Sub2* param1) {
     return new(HeapIndex_1) AdventureModeManager(param1);
 }
 
-AdventureModeManager::AdventureModeManager(UnkStruct_0204a110_Sub2 *param1) {
+AdventureModeManager::AdventureModeManager(UnkStruct_0204a110_Sub2* param1) {
     this->mUnk_154       = 0;
     this->mUnk_158       = &this->mUnk_104;
     this->mUnk_15C       = new(HeapIndex_1) AdventureModeManager_15C();
@@ -159,11 +159,11 @@ void AdventureModeManager::vfunc_14() {
             this->mUnk_1A8 = new(HeapIndex_1) AdventureModeManager_1A8(&this->mUnk_104);
         }
 
-        AdventureModeManager_1B0 *var_r5 = new(HeapIndex_1) AdventureModeManager_1B0();
+        AdventureModeManager_1B0* var_r5 = new(HeapIndex_1) AdventureModeManager_1B0();
         this->mUnk_1B0                   = var_r5;
 
         if (data_027e09a4->IsNotCutscene()) {
-            GameModeManagerBase_104 *pList = GetLinkListRef(this->mUnk_104);
+            GameModeManagerBase_104* pList = GetLinkListRef(this->mUnk_104);
             pList->Append(var_r5);
             var_r5->vfunc_18();
 
@@ -180,8 +180,8 @@ void AdventureModeManager::vfunc_14() {
     UICounterManager::Create();
 
     if (data_027e09a4->IsNotCutscene()) {
-        GameModeManagerBase_104 *pList = GetLinkListRef(this->mUnk_104);
-        UICounterManager *ptr          = gpUICounterManager;
+        GameModeManagerBase_104* pList = GetLinkListRef(this->mUnk_104);
+        UICounterManager* ptr          = gpUICounterManager;
         pList->Append(ptr);
         ptr->vfunc_18();
 

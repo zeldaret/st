@@ -102,7 +102,7 @@ struct SectionINF1 {
     /* 0C */ u16 groupId;
     /* 0E */ u8 colorId;
     /* 0F */ u8 mUnk_0F[0x1]; // alignment padding?
-    /* 10 */ EntryINF1 *entries;
+    /* 10 */ EntryINF1* entries;
     /* 14 */
 };
 
@@ -151,9 +151,9 @@ struct SectionFLW1 {
     /* 04 */ u16 numInstructions;
     /* 08 */ u16 numLabels;
     /* 0C */ u32 mUnk_0C; // always zero?
-    /* 10 */ FLW1Instr *instructions;
-    /* 14 */ s16 *flwEntries;
-    /* 18 */ s8 *bmgFileIndices;
+    /* 10 */ FLW1Instr* instructions;
+    /* 14 */ s16* flwEntries;
+    /* 18 */ s8* bmgFileIndices;
     /* 1C */
 };
 
@@ -168,28 +168,28 @@ struct SectionFLI1 {
     /* 04 */ u16 numEntries;
     /* 08 */ u16 entrySize;
     /* 0C */ u32 mUnk_0C; // always zero?
-    /* 10 */ EntryFLI1 *entries;
+    /* 10 */ EntryFLI1* entries;
     /* 14 */
 };
 
 struct EntryDAT1 {
-    /* 00 */ char *text;
+    /* 00 */ char* text;
     /* 04 */
 };
 
 struct SectionDAT1 {
     /* 00 */ SectionBase base;
-    /* 08 */ EntryDAT1 *entries;
+    /* 08 */ EntryDAT1* entries;
     /* 0C */
 };
 
 struct BMGFileInfo {
-    /* 00 */ BMGHeader *pHeader; // pointer to the file's header
-    /* 04 */ SectionINF1 *pINF1; // pointer to the data informations (INF -> informations)
-    /* 08 */ SectionFLW1 *pFLW1; // pointer to the message flow data (FLW -> flow)
-    /* 0C */ SectionFLI1 *pFLI1; // pointer to the message flow index table (FLI -> flow index table)
-    /* 10 */ SectionDAT1 *pDAT1; // pointer to the data (DAT -> data)
-    /* 14 */ BMGHeader *mUnk_14; // same as pHeader (?)
+    /* 00 */ BMGHeader* pHeader; // pointer to the file's header
+    /* 04 */ SectionINF1* pINF1; // pointer to the data informations (INF -> informations)
+    /* 08 */ SectionFLW1* pFLW1; // pointer to the message flow data (FLW -> flow)
+    /* 0C */ SectionFLI1* pFLI1; // pointer to the message flow index table (FLI -> flow index table)
+    /* 10 */ SectionDAT1* pDAT1; // pointer to the data (DAT -> data)
+    /* 14 */ BMGHeader* mUnk_14; // same as pHeader (?)
     /* 18 */ s16 mUnk_18;        // stores `func_020372F0`->param3 value (currently undetermined purpose)
     /* 1A */ s16 groupId;        // stores the group id
     /* 1C */
@@ -197,7 +197,7 @@ struct BMGFileInfo {
 
 class BMGGroups {
 public:
-    /* 00 */ BMGFileInfo *entries; // accessed with `groupId`
+    /* 00 */ BMGFileInfo* entries; // accessed with `groupId`
     /* 04 */ s32 numEntries;
     /* 08 */
 

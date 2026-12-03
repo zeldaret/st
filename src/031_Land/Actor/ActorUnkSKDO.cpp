@@ -8,7 +8,7 @@
 
 DECL_PROFILE(ActorProfileUnkSKDO);
 
-Actor *ActorProfileUnkSKDO::Create() {
+Actor* ActorProfileUnkSKDO::Create() {
     return new(HeapIndex_2) ActorUnkSKDO();
 }
 
@@ -27,10 +27,10 @@ void ActorUnkSKDO::Setup() {
     stack.mUnk_08 = this->mPos;
     stack.mUnk_14 = FX_F32_TO_FX32(2.0f);
 
-    MapObject **mapObject = gpMapObjManager->func_01fff520(&stack, gpMapObjManager->mMapObjTable);
+    MapObject** mapObject = gpMapObjManager->func_01fff520(&stack, gpMapObjManager->mMapObjTable);
 
     if (gpMapObjManager->mUnk_08 != mapObject) {
-        this->mUnk_98 = (MapObjectUnkSKDI *) *mapObject;
+        this->mUnk_98 = (MapObjectUnkSKDI*) *mapObject;
     }
 }
 
@@ -46,7 +46,7 @@ void ActorUnkSKDO::vfunc_54(unk32 param1) {
     this->mUnk_94 = param1;
 }
 
-bool ActorUnkSKDO_ov031_02115ce8::vfunc_00(MapObject *param1) {
+bool ActorUnkSKDO_ov031_02115ce8::vfunc_00(MapObject* param1) {
     if (this->UnkStruct_ov000_020b34c4::vfunc_00(param1)) {
         if (func_01ffb9cc(&param1->mPos, &this->mUnk_08) < this->mUnk_14) {
             return true;

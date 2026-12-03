@@ -11,13 +11,13 @@ typedef struct {
 } RC4_Ctx;
 
 // Functions to be encoded (cannot be static)
-void RC4_Init(RC4_Ctx *ctx, const void *key, u32 key_len);
-u8 RC4_Byte(RC4_Ctx *ctx);
-u32 RC4_InitSBox(u8 *sbox);
-u32 RC4_EncryptInstructions(RC4_Ctx *ctx, void *src, void *dst, u32 size);
-u32 RC4_DecryptInstructions(RC4_Ctx *ctx, void *src, void *dst, u32 size);
+void RC4_Init(RC4_Ctx* ctx, const void* key, u32 key_len);
+u8 RC4_Byte(RC4_Ctx* ctx);
+u32 RC4_InitSBox(u8* sbox);
+u32 RC4_EncryptInstructions(RC4_Ctx* ctx, void* src, void* dst, u32 size);
+u32 RC4_DecryptInstructions(RC4_Ctx* ctx, void* src, void* dst, u32 size);
 
-void RC4_Init(RC4_Ctx *ctx, const void *key, u32 key_len) {
+void RC4_Init(RC4_Ctx* ctx, const void* key, u32 key_len) {
     u8 tmp1;
     u8 tmp2;
     int Ki;
@@ -37,7 +37,7 @@ void RC4_Init(RC4_Ctx *ctx, const void *key, u32 key_len) {
     // Modification to RC4: i = 255 -> 0, instead of 0 -> 255
     for (i = 255; i >= 0; i--) {
         tmp1 = ctx->S[i];
-        Si   = Si + ((u8 *) key)[Ki] + tmp1;
+        Si   = Si + ((u8*) key)[Ki] + tmp1;
         tmp2 = ctx->S[Si];
 
         ctx->S[Si] = tmp1;
@@ -50,7 +50,7 @@ void RC4_Init(RC4_Ctx *ctx, const void *key, u32 key_len) {
     }
 }
 
-u8 RC4_Byte(RC4_Ctx *ctx) {
+u8 RC4_Byte(RC4_Ctx* ctx) {
     u8 i;
     u8 ival;
     u8 j;
@@ -70,7 +70,7 @@ u8 RC4_Byte(RC4_Ctx *ctx) {
     return ctx->S[(ival + jval) & 0xFF];
 }
 
-u32 RC4_InitSBox(u8 *sbox) {
+u32 RC4_InitSBox(u8* sbox) {
     int i;
     for (i = 0; i < 256; i++) {
         sbox[i] = (u8) i ^ ENC_SBOX_XOR;
@@ -79,29 +79,29 @@ u32 RC4_InitSBox(u8 *sbox) {
     return 0;
 }
 
-u32 RC4_EncryptInstructions(RC4_Ctx *ctx, void *src, void *dst, u32 size) {
+u32 RC4_EncryptInstructions(RC4_Ctx* ctx, void* src, void* dst, u32 size) {
     u8 sbox[256];
     unsigned long offset;
-    u8 *src_bytes;
-    u8 *dst_bytes;
+    u8* src_bytes;
+    u8* dst_bytes;
 
     if (size & 3) {
         return -1;
     }
 
-    src_bytes = (u8 *) src;
-    dst_bytes = (u8 *) dst;
+    src_bytes = (u8*) src;
+    dst_bytes = (u8*) dst;
 
     RC4_InitSBox(&sbox[0]);
 
     for (offset = 0; offset < size; offset += 4) {
-        switch (Encryptor_CategorizeInstruction(*(u32 *) (src_bytes + offset))) {
+        switch (Encryptor_CategorizeInstruction(*(u32*) (src_bytes + offset))) {
             case INS_TYPE_BLXIMM:
             case INS_TYPE_BL: {
                 u32 opcode;
                 u32 operands;
-                u32 *src_addr = (u32 *) (src_bytes + offset);
-                u32 *dst_addr = (u32 *) (dst_bytes + offset);
+                u32* src_addr = (u32*) (src_bytes + offset);
+                u32* dst_addr = (u32*) (dst_bytes + offset);
 
                 *dst_addr = *src_addr;
 
@@ -114,8 +114,8 @@ u32 RC4_EncryptInstructions(RC4_Ctx *ctx, void *src, void *dst, u32 size) {
             case INS_TYPE_B: {
                 u32 opcode;
                 u32 operands;
-                u32 *src_addr = (u32 *) (src_bytes + offset);
-                u32 *dst_addr = (u32 *) (dst_bytes + offset);
+                u32* src_addr = (u32*) (src_bytes + offset);
+                u32* dst_addr = (u32*) (dst_bytes + offset);
 
                 *dst_addr = *src_addr;
 
@@ -137,29 +137,29 @@ u32 RC4_EncryptInstructions(RC4_Ctx *ctx, void *src, void *dst, u32 size) {
     return 0;
 }
 
-u32 RC4_DecryptInstructions(RC4_Ctx *ctx, void *src, void *dst, u32 size) {
+u32 RC4_DecryptInstructions(RC4_Ctx* ctx, void* src, void* dst, u32 size) {
     u8 sbox[256];
     unsigned long offset;
-    u8 *src_bytes;
-    u8 *dst_bytes;
+    u8* src_bytes;
+    u8* dst_bytes;
 
     if (size & 3) {
         return -1;
     }
 
-    src_bytes = (u8 *) src;
-    dst_bytes = (u8 *) dst;
+    src_bytes = (u8*) src;
+    dst_bytes = (u8*) dst;
 
     RC4_InitSBox(&sbox[0]);
 
     for (offset = 0; offset < size; offset += 4) {
-        switch (Encryptor_CategorizeInstruction(*(u32 *) (src_bytes + offset))) {
+        switch (Encryptor_CategorizeInstruction(*(u32*) (src_bytes + offset))) {
             case INS_TYPE_BLXIMM:
             case INS_TYPE_BL: {
                 u32 opcode;
                 u32 operands;
-                u32 *src_addr = (u32 *) (src_bytes + offset);
-                u32 *dst_addr = (u32 *) (dst_bytes + offset);
+                u32* src_addr = (u32*) (src_bytes + offset);
+                u32* dst_addr = (u32*) (dst_bytes + offset);
 
                 *dst_addr = *src_addr;
 
@@ -172,8 +172,8 @@ u32 RC4_DecryptInstructions(RC4_Ctx *ctx, void *src, void *dst, u32 size) {
             case INS_TYPE_B: {
                 u32 opcode;
                 u32 operands;
-                u32 *src_addr = (u32 *) (src_bytes + offset);
-                u32 *dst_addr = (u32 *) (dst_bytes + offset);
+                u32* src_addr = (u32*) (src_bytes + offset);
+                u32* dst_addr = (u32*) (dst_bytes + offset);
 
                 *dst_addr = *src_addr;
 
@@ -195,14 +195,14 @@ u32 RC4_DecryptInstructions(RC4_Ctx *ctx, void *src, void *dst, u32 size) {
     return 0;
 }
 
-u32 RC4_InitAndEncryptInstructions(void *key, void *dst, void *src, u32 size) {
+u32 RC4_InitAndEncryptInstructions(void* key, void* dst, void* src, u32 size) {
     RC4_Ctx ctx;
     RC4_Init(&ctx, key, RC4_KEY_SIZE);
     // Must coerce output to -1 or 0 like this to match
     return RC4_EncryptInstructions(&ctx, dst, src, size) == -1 ? -1 : 0;
 }
 
-u32 RC4_InitAndDecryptInstructions(void *key, void *dst, void *src, u32 size) {
+u32 RC4_InitAndDecryptInstructions(void* key, void* dst, void* src, u32 size) {
     RC4_Ctx ctx;
     RC4_Init(&ctx, key, RC4_KEY_SIZE);
     // Must coerce output to -1 or 0 like this to match

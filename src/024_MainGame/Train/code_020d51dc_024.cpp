@@ -36,7 +36,7 @@ extern char data_ov024_020d85a8[];
 extern char data_ov024_020d85bc[];
 
 // unused, probably a debug leftover?
-const char *data_ov024_020d8520[] = {
+const char* data_ov024_020d8520[] = {
     data_ov024_020d8588, data_ov024_020d8590, data_ov024_020d8560, data_ov024_020d8568,
     data_ov024_020d859c, data_ov024_020d8570, data_ov024_020d8580, data_ov024_020d8558,
     data_ov024_020d8550, data_ov024_020d85a8, data_ov024_020d85bc, data_ov024_020d8578,
@@ -265,11 +265,11 @@ static const UnkStruct_ov024_020d76c0 data_ov024_020d76c0[] = {
     },
 };
 
-void func_ov024_020d51dc(Vec2s *param1, SceneIndex sceneIndex) {
+void func_ov024_020d51dc(Vec2s* param1, SceneIndex sceneIndex) {
     static const Vec2s data_ov024_020d851c(-8, -6);
 
     Vec2s local_10;
-    Vec2s *ptr = (Vec2s *) &local_10;
+    Vec2s* ptr = (Vec2s*) &local_10;
     func_ov024_020d524c(ptr, sceneIndex);
 
     Vec2s temp;
@@ -280,7 +280,7 @@ void func_ov024_020d51dc(Vec2s *param1, SceneIndex sceneIndex) {
     param1->y = temp.y;
 }
 
-void func_ov024_020d524c(Vec2s *param1, SceneIndex sceneIndex) {
+void func_ov024_020d524c(Vec2s* param1, SceneIndex sceneIndex) {
     switch ((s32) sceneIndex) {
         case SceneIndex_t_area0:
         case SceneIndex_t_tutorial:
@@ -326,7 +326,7 @@ bool func_ov024_020d5340(SceneIndex sceneIndex) {
     return sceneIndex - SceneIndex_t_area0 <= SceneIndex_t_area3 - SceneIndex_t_area0;
 }
 
-bool func_ov024_020d5354(s32 *pFlagPos, s16 *pFlagValue, ItemId itemId) {
+bool func_ov024_020d5354(s32* pFlagPos, s16* pFlagValue, ItemId itemId) {
     for (int i = 0; i < ARRAY_LEN(data_ov024_020d76c0); i++) {
         if (data_ov024_020d76c0[i].itemId == itemId) {
             *pFlagPos   = data_ov024_020d76c0[i].flagPos;

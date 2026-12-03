@@ -8,9 +8,9 @@ class PlayerActorBase;
 
 class UnkStruct_027e0d8c {
 public:
-    /* 00 */ PlayerActorBase *mpZelda;
-    /* 04 */ void *mUnk_04; // pointer to `PlayerZeldaActor::mUnk_0BC`?
-    /* 08 */ void *mUnk_08; // pointer to `PlayerZeldaActor::mUnk_0B8`
+    /* 00 */ PlayerActorBase* mpZelda;
+    /* 04 */ void* mUnk_04; // pointer to `PlayerZeldaActor::mUnk_0BC`?
+    /* 08 */ void* mUnk_08; // pointer to `PlayerZeldaActor::mUnk_0B8`
     /* 0C */ unk32 mUnk_0C; // pointer?
     /* 10 */
 
@@ -31,4 +31,4 @@ public:
     void func_ov093_02166220();
 };
 
-extern UnkStruct_027e0d8c *data_027e0d8c;
+extern UnkStruct_027e0d8c* data_027e0d8c;

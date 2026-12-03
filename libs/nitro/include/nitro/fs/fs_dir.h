@@ -15,7 +15,7 @@ typedef struct FSFntDirectory {
 } FSFntDirectory;
 
 typedef struct FSDirEntry {
-    /* 00 */ FSArchive *archive;
+    /* 00 */ FSArchive* archive;
     /* 04 */ union {
         u32 unk_04u;
         struct {
@@ -30,9 +30,9 @@ typedef struct FSDirEntry {
     /* 94 */
 } FSDirEntry;
 
-FSResult FS_FindDir(FSFile *file, const char *path);
-FSResult FS_ReadDir(FSFile *file, FSDirEntry *dir);
-FSResult FS_CloseDirectory(FSFile *file);
+FSResult FS_FindDir(FSFile* file, const char* path);
+FSResult FS_ReadDir(FSFile* file, FSDirEntry* dir);
+FSResult FS_CloseDirectory(FSFile* file);
 
 #ifdef __cplusplus
 } // extern "C"

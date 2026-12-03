@@ -1,6 +1,6 @@
 #include <wstring.h>
 
-size_t wcslen(const wchar_t *str) {
+size_t wcslen(const wchar_t* str) {
     size_t len = -1;
 
     do {
@@ -10,9 +10,9 @@ size_t wcslen(const wchar_t *str) {
     return len;
 }
 
-wchar_t *wcscpy(wchar_t *dest, const wchar_t *src) {
-    const wchar_t *p = src;
-    wchar_t *q       = dest;
+wchar_t* wcscpy(wchar_t* dest, const wchar_t* src) {
+    const wchar_t* p = src;
+    wchar_t* q       = dest;
 
     while ((*q++ = *p++) != L'\0')
         ;
@@ -20,9 +20,9 @@ wchar_t *wcscpy(wchar_t *dest, const wchar_t *src) {
     return dest;
 }
 
-wchar_t *wcsncpy(wchar_t *dest, const wchar_t *src, size_t n) {
-    const wchar_t *p = src;
-    wchar_t *q       = dest;
+wchar_t* wcsncpy(wchar_t* dest, const wchar_t* src, size_t n) {
+    const wchar_t* p = src;
+    wchar_t* q       = dest;
 
     n++;
 
@@ -38,16 +38,16 @@ wchar_t *wcsncpy(wchar_t *dest, const wchar_t *src, size_t n) {
     return dest;
 }
 
-const wchar_t *wcschr(const wchar_t *str, wchar_t chr) {
-    const wchar_t *p = str;
+const wchar_t* wcschr(const wchar_t* str, wchar_t chr) {
+    const wchar_t* p = str;
     wchar_t c        = chr;
     wchar_t ch;
 
     while (ch = *p++) {
         if (ch == c) {
-            return ((char *) (p - 1));
+            return ((char*) (p - 1));
         }
     }
 
-    return (c ? 0 : (char *) (p - 1));
+    return (c ? 0 : (char*) (p - 1));
 }

@@ -47,7 +47,7 @@ extern unk32 data_ov063_021642fc[];
 // --- Actor SYOS ---
 DECL_PROFILE(ActorProfileUnkSYOS);
 
-Actor *ActorProfileUnkSYOS::Create() {
+Actor* ActorProfileUnkSYOS::Create() {
     return NULL;
 }
 
@@ -57,7 +57,7 @@ ActorProfileUnkSYOS::ActorProfileUnkSYOS() :
 // --- Actor SYSS ---
 DECL_PROFILE(ActorProfileUnkSYSS);
 
-Actor *ActorProfileUnkSYSS::Create() {
+Actor* ActorProfileUnkSYSS::Create() {
     return NULL;
 }
 
@@ -67,7 +67,7 @@ ActorProfileUnkSYSS::ActorProfileUnkSYSS() :
 // --- Actor SYWS ---
 DECL_PROFILE(ActorProfileUnkSYWS);
 
-Actor *ActorProfileUnkSYWS::Create() {
+Actor* ActorProfileUnkSYWS::Create() {
     return NULL;
 }
 
@@ -77,7 +77,7 @@ ActorProfileUnkSYWS::ActorProfileUnkSYWS() :
 // --- Actor SYIS ---
 DECL_PROFILE(ActorProfileUnkSYIS);
 
-Actor *ActorProfileUnkSYIS::Create() {
+Actor* ActorProfileUnkSYIS::Create() {
     return NULL;
 }
 
@@ -87,7 +87,7 @@ ActorProfileUnkSYIS::ActorProfileUnkSYIS() :
 // --- Actor SYDS ---
 DECL_PROFILE(ActorProfileUnkSYDS);
 
-Actor *ActorProfileUnkSYDS::Create() {
+Actor* ActorProfileUnkSYDS::Create() {
     return NULL;
 }
 
@@ -97,7 +97,7 @@ ActorProfileUnkSYDS::ActorProfileUnkSYDS() :
 // --- Actor SYOL ---
 DECL_PROFILE(ActorProfileUnkSYOL);
 
-Actor *ActorProfileUnkSYOL::Create() {
+Actor* ActorProfileUnkSYOL::Create() {
     return NULL;
 }
 
@@ -107,7 +107,7 @@ ActorProfileUnkSYOL::ActorProfileUnkSYOL() :
 // --- Actor SYSL ---
 DECL_PROFILE(ActorProfileUnkSYSL);
 
-Actor *ActorProfileUnkSYSL::Create() {
+Actor* ActorProfileUnkSYSL::Create() {
     return NULL;
 }
 
@@ -117,7 +117,7 @@ ActorProfileUnkSYSL::ActorProfileUnkSYSL() :
 // --- Actor SYWL ---
 DECL_PROFILE(ActorProfileUnkSYWL);
 
-Actor *ActorProfileUnkSYWL::Create() {
+Actor* ActorProfileUnkSYWL::Create() {
     return NULL;
 }
 
@@ -127,7 +127,7 @@ ActorProfileUnkSYWL::ActorProfileUnkSYWL() :
 // --- Actor SYIL ---
 DECL_PROFILE(ActorProfileUnkSYIL);
 
-Actor *ActorProfileUnkSYIL::Create() {
+Actor* ActorProfileUnkSYIL::Create() {
     return NULL;
 }
 
@@ -137,7 +137,7 @@ ActorProfileUnkSYIL::ActorProfileUnkSYIL() :
 // --- Actor SYDL ---
 DECL_PROFILE(ActorProfileUnkSYDL);
 
-Actor *ActorProfileUnkSYDL::Create() {
+Actor* ActorProfileUnkSYDL::Create() {
     return NULL;
 }
 
@@ -147,7 +147,7 @@ ActorProfileUnkSYDL::ActorProfileUnkSYDL() :
 // --- Actor SYFO ---
 DECL_PROFILE(ActorProfileUnkSYFO);
 
-Actor *ActorProfileUnkSYFO::Create() {
+Actor* ActorProfileUnkSYFO::Create() {
     return new(HeapIndex_2) ActorLokomo();
 }
 
@@ -169,7 +169,7 @@ ActorProfileUnkSYFO::ActorProfileUnkSYFO() :
 // --- Actor SYSN ---
 DECL_PROFILE(ActorProfileUnkSYSN);
 
-Actor *ActorProfileUnkSYSN::Create() {
+Actor* ActorProfileUnkSYSN::Create() {
     return new(HeapIndex_2) ActorLokomo();
 }
 
@@ -191,7 +191,7 @@ ActorProfileUnkSYSN::ActorProfileUnkSYSN() :
 // --- Actor SYWA ---
 DECL_PROFILE(ActorProfileUnkSYWA);
 
-Actor *ActorProfileUnkSYWA::Create() {
+Actor* ActorProfileUnkSYWA::Create() {
     return new(HeapIndex_2) ActorLokomo();
 }
 
@@ -213,7 +213,7 @@ ActorProfileUnkSYWA::ActorProfileUnkSYWA() :
 // --- Actor SYFI ---
 DECL_PROFILE(ActorProfileUnkSYFI);
 
-Actor *ActorProfileUnkSYFI::Create() {
+Actor* ActorProfileUnkSYFI::Create() {
     return new(HeapIndex_2) ActorLokomo();
 }
 
@@ -235,7 +235,7 @@ ActorProfileUnkSYFI::ActorProfileUnkSYFI() :
 // --- Actor SYDE ---
 DECL_PROFILE(ActorProfileUnkSYDE);
 
-Actor *ActorProfileUnkSYDE::Create() {
+Actor* ActorProfileUnkSYDE::Create() {
     return new(HeapIndex_2) ActorLokomo();
 }
 
@@ -295,7 +295,7 @@ static G3d_AnimTag data_ov058_02154cdc[] = {
     {15, "play_armRC", 0}, {16, "rhythm", 0},     {17, "fear", 0},       {18, "tremble", 0},    {19, "fly", 0},
 };
 
-UnkActorFileSystem2 *ActorLokomo::func_ov058_02143438(unk32 param1) {
+UnkActorFileSystem2* ActorLokomo::func_ov058_02143438(unk32 param1) {
     ActorLokomoId lokomoId;
     if (param1 != 0) {
         ActorId id = data_ov000_020b539c_eur.mUnk_30->mActorId;
@@ -322,7 +322,7 @@ UnkActorFileSystem2 *ActorLokomo::func_ov058_02143438(unk32 param1) {
         lokomoId = ActorLokomo_Rael;
     }
 
-    ActorProfile *profile;
+    ActorProfile* profile;
     switch (lokomoId) {
         case ActorLokomo_Gage:
             profile = data_ov000_020b539c_eur.GetProfileFromId(GetGageModelId());
@@ -350,8 +350,8 @@ UnkActorFileSystem2 *ActorLokomo::func_ov058_02143438(unk32 param1) {
     return profile->vfunc_04();
 }
 
-inline ActorProfile_Derived1 *GetLokomoProfile(ActorId currentActorId) {
-    ActorProfile_Derived1 *profile;
+inline ActorProfile_Derived1* GetLokomoProfile(ActorId currentActorId) {
+    ActorProfile_Derived1* profile;
     // switch according to M2C but could not match
     if (currentActorId == ActorId_Gage) {
         profile = GET_PROFILE(ActorProfileUnkSYFO);
@@ -370,7 +370,7 @@ inline ActorProfile_Derived1 *GetLokomoProfile(ActorId currentActorId) {
     return profile;
 }
 
-inline G3d_Model *GetLokomoModel(ActorId currentActorId, const char *names) {
+inline G3d_Model* GetLokomoModel(ActorId currentActorId, const char* names) {
     u32 index;
     // switch according to M2C but could not match
     if (currentActorId == ActorId_Gage) {
@@ -388,9 +388,9 @@ inline G3d_Model *GetLokomoModel(ActorId currentActorId, const char *names) {
 }
 
 ActorLokomo::ActorLokomo() :
-    ActorKenzo_Base(&this->mUnk_24C, (UnkActorFileSystem2 *) GetLokomoProfile(data_ov000_020b539c_eur.mUnk_30->mActorId)
-                                         ->vfunc_04()
-                                         ->func_ov000_02058a24()),
+    ActorKenzo_Base(
+        &this->mUnk_24C,
+        (UnkActorFileSystem2*) GetLokomoProfile(data_ov000_020b539c_eur.mUnk_30->mActorId)->vfunc_04()->func_ov000_02058a24()),
     mUnk_24C(GetLokomoModel(data_ov000_020b539c_eur.mUnk_30->mActorId, data_ov058_02153100[0])),
     mUnk_2BC(GetLokomoModel(data_ov000_020b539c_eur.mUnk_30->mActorId, data_ov058_02153100[1])),
     mUnk_328(GetLokomoModel(data_ov000_020b539c_eur.mUnk_30->mActorId, data_ov058_02153100[2])),
@@ -670,8 +670,8 @@ bool ActorLokomo::Init(unk32 param1) {
     this->mUnk_0E4 = &ActorLokomo::func_ov058_02147760;
 
     if (this->mUnk_904) {
-        unk32 *array           = data_ov058_02152fac[this->func_ov058_021456d8()];
-        ActorUnkKOKO_unk *koko = this->mUnk_894;
+        unk32* array           = data_ov058_02152fac[this->func_ov058_021456d8()];
+        ActorUnkKOKO_unk* koko = this->mUnk_894;
         for (int idx = 0; idx < 5; ++idx) {
             koko[idx].mUnk_04 = array[idx];
             koko[idx].mUnk_08 = 0x2;
@@ -909,7 +909,7 @@ void ActorLokomo::func_ov058_02145ef0() {
 
         UnkAngleStruct angle = this->mAngle.angle_s - DEG_TO_ANG(180);
 
-        UnkStruct_027e0ce0 *data = data_027e0ce0;
+        UnkStruct_027e0ce0* data = data_027e0ce0;
         sp1C                     = *data->func_01fff148(PlayerType_Link);
 
         data->func_ov000_0208bbd4(PlayerType_Link, &sp1C, angle);
@@ -939,7 +939,7 @@ void ActorLokomo::func_ov058_02146070() {
         return;
     }
 
-    UnkStruct_027e0960_TableEntry *tableEntry = data_027e0960->func_ov000_0205a390(param1);
+    UnkStruct_027e0960_TableEntry* tableEntry = data_027e0960->func_ov000_0205a390(param1);
 
     VecFx32Cpp sp04;
     tableEntry->mTable.GetPtr(0)->vfunc_0C(&sp04.vec);
@@ -1156,7 +1156,7 @@ void ActorLokomo::vfunc_100() {
 // non-matching
 void ActorLokomo::vfunc_124() {
     unk32 val;
-    UnkStruct_ov063_021641c8 *data = &data_ov063_021641c8;
+    UnkStruct_ov063_021641c8* data = &data_ov063_021641c8;
     if (this->mUnk_903) {
         val = this->vfunc_08();
     } else {
@@ -1168,7 +1168,7 @@ void ActorLokomo::vfunc_124() {
     if (this->mUnk_903) {
         switch (this->mUnk_8F4) {
             case 0x1: {
-                UnkStruct_027e0ce0 *data = data_027e0ce0;
+                UnkStruct_027e0ce0* data = data_027e0ce0;
                 UnkAngleStruct sp04;
                 unk16 sp00;
                 if (!this->mUnk_900) {
@@ -1191,7 +1191,7 @@ void ActorLokomo::vfunc_124() {
             }
 
             case 0x3: {
-                UnkStruct_027e0ce0 *data = data_027e0ce0;
+                UnkStruct_027e0ce0* data = data_027e0ce0;
                 VecFx32 sp14             = *data->func_01fff148(PlayerType_Link);
                 data->func_ov000_0208bbd4(PlayerType_Link, &sp14, this->mUnk_8FE);
                 this->func_ov058_02146848(&sp14, 0x0);
@@ -1271,7 +1271,7 @@ void ActorLokomo::vfunc_124() {
     this->func_ov058_021471f4(param);
 }
 
-void ActorLokomo::func_ov058_02146848(VecFx32 *param1, UnkAngleStruct param2) {
+void ActorLokomo::func_ov058_02146848(VecFx32* param1, UnkAngleStruct param2) {
     VecFx32 sp04 = *param1;
 
     sp04.x += SIN(param2.angle_u) * 0xA000;
@@ -1450,12 +1450,12 @@ void ActorLokomo::func_ov058_02146d74(unk32 param1, unk32 param2) {
             }
 
             if (this->mUnk_903) {
-                G3d_AnimTag *data = data_ov058_02154cdc;
+                G3d_AnimTag* data = data_ov058_02154cdc;
                 this->mUnk_5B0.vfunc_1C(data[this->func_ov058_02146ccc()], FX_MUL(var4, 0x1000), var, 0x0);
                 this->mUnk_69C.vfunc_1C(data[this->func_ov058_02146cec(0x0)], 0x0, var, 0x0);
                 this->mUnk_788.vfunc_1C(data[this->func_ov058_02146d30(0x0)], 0x0, var, 0x0);
             } else {
-                G3d_AnimTag *data = data_ov058_02154cdc;
+                G3d_AnimTag* data = data_ov058_02154cdc;
                 this->mUnk_5B0.vfunc_1C(data[this->func_ov058_02146ccc()], 0x1000, var, 0x0);
                 this->mUnk_69C.vfunc_1C(data[this->func_ov058_02146cec(0x0)], 0x1000, var, 0x0);
                 this->mUnk_788.vfunc_1C(data[this->func_ov058_02146d30(0x0)], 0x1000, var, 0x0);
@@ -1544,12 +1544,12 @@ void ActorLokomo::func_ov058_021471f4(unk32 param1) {
             }
             SET_FLAG(this->mFlags, ActorFlag_Visible);
 
-            UnkStruct_027e0cec *data = data_027e0cec;
-            for (ActorUnkKOKO_unk *ptr = this->mUnk_894; ptr < this->mUnk_894 + ARRAY_LEN(this->mUnk_894); ++ptr) {
+            UnkStruct_027e0cec* data = data_027e0cec;
+            for (ActorUnkKOKO_unk* ptr = this->mUnk_894; ptr < this->mUnk_894 + ARRAY_LEN(this->mUnk_894); ++ptr) {
                 data->func_ov000_020a0140(ptr, &this->mPos);
             }
 
-            VecFx32 *vec = &data_ov058_02152f10[this->func_ov058_021456d8()];
+            VecFx32* vec = &data_ov058_02152f10[this->func_ov058_021456d8()];
             for (int idx = 0; idx < 3; ++idx) {
                 data_027e0cec->func_ov000_0209feac(vec->values[idx], &this->mPos, 0x2, 0x0, 0x0);
             }
@@ -1584,7 +1584,7 @@ void ActorLokomo::func_ov058_021471f4(unk32 param1) {
         }
 
         case ActorLokomo_Steem: {
-            UnkStruct_PlayerGet_50 *pGet50_69C = this->mUnk_69C.vfunc_28();
+            UnkStruct_PlayerGet_50* pGet50_69C = this->mUnk_69C.vfunc_28();
             if (!pGet50_69C->func_01ff8fa8() && pGet50_69C->mUnk_08 != pGet50_69C->mUnk_0C) {
                 break;
             }
@@ -1595,12 +1595,12 @@ void ActorLokomo::func_ov058_021471f4(unk32 param1) {
 
             pGet50_69C->mUnk_04 = 0x3CCD;
             pGet50_69C->mUnk_08 = 0x0;
-            *(u16 *) &pGet50_69C->mUnk_02 &= 0xFFF7;
+            *(u16*) &pGet50_69C->mUnk_02 &= 0xFFF7;
 
-            UnkStruct_PlayerGet_50 *pGet50_788 = this->mUnk_788.vfunc_28();
+            UnkStruct_PlayerGet_50* pGet50_788 = this->mUnk_788.vfunc_28();
             pGet50_788->mUnk_04                = 0x3CCD;
             pGet50_788->mUnk_08                = 0x0;
-            *(u16 *) &pGet50_788->mUnk_02 &= 0xFFF7;
+            *(u16*) &pGet50_788->mUnk_02 &= 0xFFF7;
 
             this->func_ov058_02146c6c();
             break;
@@ -1609,8 +1609,8 @@ void ActorLokomo::func_ov058_021471f4(unk32 param1) {
         case ActorLokomo_Embrose: {
             u8 arg1                            = (u8) param1;
             bool var6                          = false;
-            UnkStruct_PlayerGet_50 *pGet50_69C = this->mUnk_69C.vfunc_28();
-            UnkStruct_PlayerGet_50 *pGet50_788 = this->mUnk_788.vfunc_28();
+            UnkStruct_PlayerGet_50* pGet50_69C = this->mUnk_69C.vfunc_28();
+            UnkStruct_PlayerGet_50* pGet50_788 = this->mUnk_788.vfunc_28();
 
             if (pGet50_69C->func_01ff8fa8() || pGet50_69C->mUnk_08 == pGet50_69C->mUnk_0C) {
                 switch (arg1) {
@@ -1631,7 +1631,7 @@ void ActorLokomo::func_ov058_021471f4(unk32 param1) {
                         pGet50_69C->mUnk_08 = 0x0;
                         break;
                 }
-                *(u16 *) &pGet50_69C->mUnk_02 &= 0xFFF7;
+                *(u16*) &pGet50_69C->mUnk_02 &= 0xFFF7;
             }
 
             if (pGet50_788->func_01ff8fa8() || pGet50_788->mUnk_08 == pGet50_788->mUnk_0C) {
@@ -1653,7 +1653,7 @@ void ActorLokomo::func_ov058_021471f4(unk32 param1) {
                         pGet50_788->mUnk_08 = 0x0;
                         break;
                 }
-                *(u16 *) &pGet50_788->mUnk_02 &= 0xFFF7;
+                *(u16*) &pGet50_788->mUnk_02 &= 0xFFF7;
             }
 
             if (!var6) {
@@ -1670,13 +1670,13 @@ void ActorLokomo::func_ov058_021471f4(unk32 param1) {
 }
 
 void ActorLokomo_874::vfunc2_00() {
-    data_ov063_021641d0[((ActorLokomo *) this->mUnk_04)->func_ov058_021456d8()] = this->mUnk_04;
+    data_ov063_021641d0[((ActorLokomo*) this->mUnk_04)->func_ov058_021456d8()] = this->mUnk_04;
 }
 
-void ActorLokomo::func_ov058_02147760(Actor *param0, G3d_RenderState_ *param1) {
-    ActorLokomo *thiz = (ActorLokomo *) param0;
+void ActorLokomo::func_ov058_02147760(Actor* param0, G3d_RenderState_* param1) {
+    ActorLokomo* thiz = (ActorLokomo*) param0;
 
-    G3d_RenderObject *renderObj = param1->renderObj;
+    G3d_RenderObject* renderObj = param1->renderObj;
     s32 val                     = G3d_GetCurBoneMtxId(param1);
     if (val == thiz->mUnk_908) {
         if (renderObj->mUnk_25 == 0x2) {
@@ -1734,10 +1734,10 @@ void ActorLokomo::func_ov058_02147760(Actor *param0, G3d_RenderState_ *param1) {
     renderObj->mUnk_25         = 0x2;
 }
 
-void ActorLokomo::func_ov058_02147860(Actor *param0, G3d_RenderState_ *param1) {
-    ActorLokomo *thiz = (ActorLokomo *) param0;
+void ActorLokomo::func_ov058_02147860(Actor* param0, G3d_RenderState_* param1) {
+    ActorLokomo* thiz = (ActorLokomo*) param0;
 
-    G3d_RenderObject *renderObj = param1->renderObj;
+    G3d_RenderObject* renderObj = param1->renderObj;
     s32 val                     = G3d_GetCurBoneMtxId(param1);
 
     if (val == thiz->mUnk_8D0) {
@@ -1822,7 +1822,7 @@ void ActorLokomo::func_ov058_02147860(Actor *param0, G3d_RenderState_ *param1) {
 
 bool ActorLokomo::vfunc_9C() {
     if (this->GetActorId() == ActorId_Carben) {
-        PassengerManager *instance = gpPassengerManager;
+        PassengerManager* instance = gpPassengerManager;
         instance->TryBoardTrain(this->GetActorId(), SceneIndex_f_water2, 0xFF);
     }
 
@@ -1857,7 +1857,7 @@ bool ActorLokomo::func_ov058_02147aec() {
         return false;
     }
 
-    PassengerManager *instance = gpPassengerManager;
+    PassengerManager* instance = gpPassengerManager;
     if (instance->CanCompleteTrip()) {
         instance = instance->GetInstance();
 
@@ -1887,7 +1887,7 @@ void ActorLokomo::func_ov058_02147b98() {
 }
 
 // non-matching (something on the stack (params))
-void ActorLokomo::func_ov058_02147bc4(VecFx32 *vec, UnkAngleStruct param1) {
+void ActorLokomo::func_ov058_02147bc4(VecFx32* vec, UnkAngleStruct param1) {
     if (this->mUnk_904) {
         this->mPos   = *vec;
         this->mAngle = param1;

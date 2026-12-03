@@ -42,7 +42,7 @@ public:
     MapObjectProfileUnkDRTY();
     ~MapObjectProfileUnkDRTY();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkDRTY *GetProfile();
+    static MapObjectProfileUnkDRTY* GetProfile();
 };

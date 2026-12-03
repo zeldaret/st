@@ -12,9 +12,9 @@ public:
     MapObjectProfileDoorClick();
     ~MapObjectProfileDoorClick() {}
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileDoorClick *GetProfile();
+    static MapObjectProfileDoorClick* GetProfile();
 };
 
 enum MapObjDoorClickState_ {
@@ -44,7 +44,7 @@ public:
     /* 00 */ virtual bool Init() override;
     /* 08 */ virtual void vfunc_08() override;
     /* 14 */ virtual void vfunc_14(unk32 param1) override;
-    /* 18 */ virtual void vfunc_18(s8 *param1) override;
+    /* 18 */ virtual void vfunc_18(s8* param1) override;
     /* 28 */ virtual unk32 vfunc_28(PlayerType playerType, unk32 param2, unk32 param3) override;
     /* 30 */ virtual ~MapObjectDoorClick() override {}
     /* 40 */ virtual void vfunc_40() override;
@@ -60,7 +60,7 @@ public:
     /* 7C */ virtual void vfunc_7C() override;
 
     /* 10 */ virtual void vfunc2_10();
-    /* 14 */ virtual MapObject_10 *vfunc2_14();
+    /* 14 */ virtual MapObject_10* vfunc2_14();
     /* 18 */ virtual void vfunc2_18();
     /* 1C */ virtual u16 vfunc2_1C(unk32 param2);
 

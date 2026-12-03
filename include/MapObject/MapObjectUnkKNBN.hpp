@@ -42,7 +42,7 @@ public:
     MapObjectProfileUnkKNBN();
     ~MapObjectProfileUnkKNBN();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkKNBN *GetProfile();
+    static MapObjectProfileUnkKNBN* GetProfile();
 };

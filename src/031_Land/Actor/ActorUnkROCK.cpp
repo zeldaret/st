@@ -11,7 +11,7 @@ extern MtxFx33 data_027e0130;
 
 DECL_PROFILE(ActorProfileUnkROCK);
 
-Actor *ActorProfileUnkROCK::Create() {
+Actor* ActorProfileUnkROCK::Create() {
     return new(HeapIndex_2) ActorUnkROCK();
 }
 
@@ -118,7 +118,7 @@ bool ActorUnkROCK::Grab(ActorGrabParams param1) {
     return true;
 }
 
-bool ActorUnkROCK::Drop(ActorGrabParams param1, const VecFx32 *param2) {
+bool ActorUnkROCK::Drop(ActorGrabParams param1, const VecFx32* param2) {
     if (!this->Actor::Drop(param1, param2)) {
         return false;
     }

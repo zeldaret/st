@@ -9,40 +9,40 @@ extern "C" {
 
 #define MI_DMA_MAX_NUM 3
 
-void MI_DmaFill32(u32, void *ptr, u8 value, u32 size);
-void MI_DmaCopy16(u32, const void *src, void *dst, u32 size);
-void MI_DmaCopy32(u32, const void *src, void *dst, u32 size);
-void MI_func_0206d87c(u32, void *src, void *dst, u32 size, u32, u32);
+void MI_DmaFill32(u32, void* ptr, u8 value, u32 size);
+void MI_DmaCopy16(u32, const void* src, void* dst, u32 size);
+void MI_DmaCopy32(u32, const void* src, void* dst, u32 size);
+void MI_func_0206d87c(u32, void* src, void* dst, u32 size, u32, u32);
 void MI_func_0206d934(u32);
 BOOL MI_IsDmaBusy(u32);
 
-void _MI_CpuCopy(const void *src, void *dest, u32 size);
-void _MI_CpuFill(u32 value, void *ptr, u32 size);
-void MI_CpuFill8(void *ptr, u8 value, u32 size);
-void MI_CpuCopy8(const void *src, void *dst, u32 size);
-void MI_CpuCopy16(const void *src, void *dst, u32 size);
-void MI_CpuCopy32(const void *src, void *dst, u32 size);
-void MI_CpuFill16(u16 value, void *dst, u32 size);
-void MI_CpuFill32(u32 value, void *ptr, u32 size);
-void MI_Swap(u32 *a, u32 *b);
+void _MI_CpuCopy(const void* src, void* dest, u32 size);
+void _MI_CpuFill(u32 value, void* ptr, u32 size);
+void MI_CpuFill8(void* ptr, u8 value, u32 size);
+void MI_CpuCopy8(const void* src, void* dst, u32 size);
+void MI_CpuCopy16(const void* src, void* dst, u32 size);
+void MI_CpuCopy32(const void* src, void* dst, u32 size);
+void MI_CpuFill16(u16 value, void* dst, u32 size);
+void MI_CpuFill32(u32 value, void* ptr, u32 size);
+void MI_Swap(u32* a, u32* b);
 
-void MI_Copy36B(void *, MtxFx33 *);
+void MI_Copy36B(void*, MtxFx33*);
 
-void MIi_UncompressBackward(void *addr);
+void MIi_UncompressBackward(void* addr);
 
-void MIi_CardDmaCopy32(s32 dmaChannel, void *param2, u32 param3, s32 param4);
+void MIi_CardDmaCopy32(s32 dmaChannel, void* param2, u32 param3, s32 param4);
 void MI_Init(void);
-s32 MI_func_0010(s32 dmaChannel, void *param2, u32 param3, u32 param4, u32 param5);
+s32 MI_func_0010(s32 dmaChannel, void* param2, u32 param3, u32 param4, u32 param5);
 
-inline void MI_CpuClearFast(void *ptr, u32 size) {
+inline void MI_CpuClearFast(void* ptr, u32 size) {
     _MI_CpuFill(0, ptr, size);
 }
 
-inline void MI_CpuFillFast(void *ptr, u8 value, u32 size) {
+inline void MI_CpuFillFast(void* ptr, u8 value, u32 size) {
     _MI_CpuFill(value, ptr, size);
 }
 
-inline void MI_CpuCopyFast(void *src, void *dest, u32 size) {
+inline void MI_CpuCopyFast(void* src, void* dest, u32 size) {
     _MI_CpuCopy(src, dest, size);
 }
 

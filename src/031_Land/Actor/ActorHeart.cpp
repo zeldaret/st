@@ -32,7 +32,7 @@ static PTMF<ActorHeart> data_ov031_02113d74[ActorHeartState_Max] = {
 
 DECL_PROFILE(ActorProfileHeart);
 
-Actor *ActorProfileHeart::Create() {
+Actor* ActorProfileHeart::Create() {
     return new(HeapIndex_2) ActorHeart();
 }
 
@@ -41,7 +41,7 @@ ActorProfileHeart::ActorProfileHeart() :
     this->mUnk_04.Init(FX_F32_TO_FX32(0.25));
 }
 
-void ActorHeart::func_ov031_020eed64(RefStruct *pOutRef, const VecFx32 *pPos, u32 params, RefStruct ref) {
+void ActorHeart::func_ov031_020eed64(RefStruct* pOutRef, const VecFx32* pPos, u32 params, RefStruct ref) {
     ActorParams actorParams;
 
     actorParams.mUnk_28.Reset();
@@ -78,7 +78,7 @@ ActorHeart::ActorHeart() :
     func_01ffedac(&sp0, &this->mPos);
 
     if (gpCourseManager->mpMapMgr->func_ov000_02080180(&sp0) == 0x5) {
-        this->mUnk_34 = (Sphere *) &data_ov031_02113d64;
+        this->mUnk_34 = (Sphere*) &data_ov031_02113d64;
     }
 }
 
@@ -99,7 +99,7 @@ void ActorHeart::Update() {
     sp2.y = 0x666;
     sp2.z = -0x4CD;
 
-    unk16 *psp0 = (unk16 *) &sp0;
+    unk16* psp0 = (unk16*) &sp0;
     func_01fff17c(psp0, data_027e0ce0, 0);
     func_02018114(&sp2.x, *psp0);
 
@@ -306,7 +306,7 @@ typedef struct {
 
 void ActorHeart::func_ov031_020ef458() {
     // which actor is this ?
-    UnkActor_02ef458 *actor = (UnkActor_02ef458 *) gpActorManager->func_01fff3b4(this->mUnk_C4);
+    UnkActor_02ef458* actor = (UnkActor_02ef458*) gpActorManager->func_01fff3b4(this->mUnk_C4);
     if (actor == nullptr) {
         this->SetState(ActorHeartState_FallingDown);
         return;
@@ -403,7 +403,7 @@ void ActorHeart::func_ov031_020ef698() {
     }
 }
 
-ActorHeart_C4::ActorHeart_C4(Actor *param1) :
+ActorHeart_C4::ActorHeart_C4(Actor* param1) :
     Actor_C4(param1) {
     this->mUnk_20 = param1;
     this->mUnk_04 = 1;
@@ -411,7 +411,7 @@ ActorHeart_C4::ActorHeart_C4(Actor *param1) :
 
 bool ActorHeart_C4::vfunc_00(RefStruct ref, unk32 param3) {
     if (param3 != 0) {
-        ActorHeart *pHeart = this->GetActorPtr<ActorHeart>();
+        ActorHeart* pHeart = this->GetActorPtr<ActorHeart>();
         pHeart->mUnk_C4    = ref;
         pHeart->SetState(ActorHeartState_Sliding);
     }
@@ -424,7 +424,7 @@ bool ActorHeart_C4::vfunc_04() {
     return this->Actor_C4::vfunc_04();
 }
 
-void ActorHeart_C4::vfunc_0C(VecFx32 *param1) {
+void ActorHeart_C4::vfunc_0C(VecFx32* param1) {
     this->GetActorPtr<ActorHeart>()->SetState(ActorHeartState_FallingDown);
     this->Actor_C4::vfunc_0C(param1);
 }

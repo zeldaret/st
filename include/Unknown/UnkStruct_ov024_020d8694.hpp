@@ -64,10 +64,10 @@ public:
     /* 000 (vtable) */
     /* 004 */ unk16 mUnk_004;
     /* 006 */ unk16 mUnk_006; // pad?
-    /* 008 */ UnkSystem2_UnkSubSystem11_Derived2 *mUnk_008;
-    /* 00C */ UnkSystem2_UnkSubSystem5_Base_10 *mUnk_00C;
+    /* 008 */ UnkSystem2_UnkSubSystem11_Derived2* mUnk_008;
+    /* 00C */ UnkSystem2_UnkSubSystem5_Base_10* mUnk_00C;
     /* 010 */ unk32 mUnk_010;
-    /* 014 */ GameModeManagerBase_004 *mUnk_014;
+    /* 014 */ GameModeManagerBase_004* mUnk_014;
     /* 018 */ UnkStruct_ov019_020d24c8_28_258 mUnk_018;
     /* 030 */ UnkStruct_ov019_020d24c8_28_258 mUnk_030;
     /* 048 */ UnkStruct_ov019_020d24c8_28_258 mUnk_048;
@@ -82,11 +82,11 @@ public:
     /* 137 */ unk8 mUnk_137; // pad?
     /* 138 */
 
-    UnkTitleCardSystem1(GameModeManagerBase_004 *param1);
+    UnkTitleCardSystem1(GameModeManagerBase_004* param1);
 
     // data_ov024_020d7fd0
     /* 00 */ virtual void vfunc_00();
-    /* 04 */ virtual void vfunc_04(unk8 *param1);
+    /* 04 */ virtual void vfunc_04(unk8* param1);
     /* 08 */ virtual unk32 vfunc_08();
     /* 0C */ virtual void vfunc_0C();
     /* 10 */ virtual void vfunc_10();
@@ -94,13 +94,13 @@ public:
     /* 18 */ virtual unk32 vfunc_18();
     /* 1C */
 
-    void func_ov024_020cb274(UnkSystem2_UnkSubSystem11_Derived2 *param1, UnkSystem2_UnkSubSystem5_Base_10 *param2);
+    void func_ov024_020cb274(UnkSystem2_UnkSubSystem11_Derived2* param1, UnkSystem2_UnkSubSystem5_Base_10* param2);
     void func_ov024_020cb280();
     void func_ov024_020cb284(unk32 param1, unk32 param2);
-    void func_ov024_020cb490(UnkDataStruct2 *param1, unk32 *param2);
-    void func_ov024_020cb490(UnkDataStruct2 *param1, unk32 *param2, void *);
+    void func_ov024_020cb490(UnkDataStruct2* param1, unk32* param2);
+    void func_ov024_020cb490(UnkDataStruct2* param1, unk32* param2, void*);
     void func_ov024_020cb5bc();
-    void func_ov024_020cb654(unk8 *param1, UnkDataStruct1 *param2);
+    void func_ov024_020cb654(unk8* param1, UnkDataStruct1* param2);
 };
 
 class UnkTitleCardSystem1_Derived1 : public UnkTitleCardSystem1 {
@@ -115,7 +115,7 @@ public:
     /* 143 */ unk8 mUnk_143; // pad?
     /* 144 */
 
-    UnkTitleCardSystem1_Derived1(GameModeManagerBase_004 *param1);
+    UnkTitleCardSystem1_Derived1(GameModeManagerBase_004* param1);
 
     // data_ov024_020d8044
     /* 08 */ virtual unk32 vfunc_08() override;
@@ -144,7 +144,7 @@ public:
     /* 16B */ unk8 mUnk_16B; // pad?
     /* 16C */
 
-    UnkStruct_ov024_020d8694_01C(GameModeManagerBase_004 *param1);
+    UnkStruct_ov024_020d8694_01C(GameModeManagerBase_004* param1);
 
     // data_ov024_020d7ff4
     /* 00 */ virtual void vfunc_00() override;
@@ -157,11 +157,11 @@ public:
     /* 144 */ UnkStruct_0204a110_Sub7_08 mUnk_144;
     /* 174 */
 
-    UnkStruct_ov024_020d8694_188(GameModeManagerBase_004 *param1);
+    UnkStruct_ov024_020d8694_188(GameModeManagerBase_004* param1);
 
     // data_ov024_020d801c
     /* 00 */ virtual void vfunc_00() override;
-    /* 04 */ virtual void vfunc_04(unk8 *param1) override;
+    /* 04 */ virtual void vfunc_04(unk8* param1) override;
     /* 14 */ virtual bool vfunc_14() override;
     /* 1C */ virtual void vfunc_1C(u32 msgId, unk32 param2, bool param3) override;
 };
@@ -171,7 +171,7 @@ public:
     /* 000 (base) */
     /* 138 */
 
-    UnkStruct_ov024_020d8694_2FC(GameModeManagerBase_004 *param1);
+    UnkStruct_ov024_020d8694_2FC(GameModeManagerBase_004* param1);
 
     // data_ov024_020d7fac
     /* 00 */ virtual void vfunc_00() override;
@@ -179,7 +179,7 @@ public:
     /* 0C */ virtual void vfunc_0C() override;
     /* 10 */ virtual void vfunc_10() override;
 
-    void func_ov024_020ccb10(unk32 param1, Vec2s *param2, Vec2s *param3);
+    void func_ov024_020ccb10(unk32 param1, Vec2s* param2, Vec2s* param3);
 };
 
 class UnkStruct_ov024_020d8694 : public GameModeManagerBase_104, public AutoInstance<UnkStruct_ov024_020d8694> {
@@ -188,31 +188,31 @@ public:
     /* 01C */ UnkStruct_ov024_020d8694_01C mUnk_01C;
     /* 188 */ UnkStruct_ov024_020d8694_188 mUnk_188;
     /* 2FC */ UnkStruct_ov024_020d8694_2FC mUnk_2FC;
-    /* 434 */ UnkSystem2_UnkSubSystem11_Derived2 *mUnk_434;
-    /* 438 */ UnkSystem2_UnkSubSystem5_Base_10 *mUnk_438;
-    /* 43C */ GameModeManagerBase_004 *mUnk_43C;
+    /* 434 */ UnkSystem2_UnkSubSystem11_Derived2* mUnk_434;
+    /* 438 */ UnkSystem2_UnkSubSystem5_Base_10* mUnk_438;
+    /* 43C */ GameModeManagerBase_004* mUnk_43C;
     /* 440 */
 
-    UnkStruct_ov024_020d8694(GameModeManagerBase_004 *param1);
+    UnkStruct_ov024_020d8694(GameModeManagerBase_004* param1);
 
     // data_ov024_020d7f88
     /* 00 */ virtual ~UnkStruct_ov024_020d8694();
-    /* 08 */ virtual void vfunc_08(Input *pButtons, TouchControl *pTouchControl);
-    /* 10 */ virtual void vfunc_10(unk8 *param1);
+    /* 08 */ virtual void vfunc_08(Input* pButtons, TouchControl* pTouchControl);
+    /* 10 */ virtual void vfunc_10(unk8* param1);
 
     void func_ov024_020cafb8(unk32 param1);
     void func_ov024_020cafd8(unk32 param1);
     void func_ov024_020cb000(unk32 param1);
     void func_ov024_020cb020(unk32 param1);
     void func_ov024_020cb040();
-    void func_ov024_020cb054(unk32 param1, Vec2s *param2, Vec2s *param3);
+    void func_ov024_020cb054(unk32 param1, Vec2s* param2, Vec2s* param3);
     u32 GetMessageID(int index);
     void func_ov024_020cb0c4();
     void func_ov024_020cb178(unk32 param1);
     void func_ov024_020cb194(unk16 param1);
 
-    static UnkStruct_ov024_020d8694 *Create(GameModeManagerBase_004 *param1);
+    static UnkStruct_ov024_020d8694* Create(GameModeManagerBase_004* param1);
 };
 
 // related to title cards
-extern UnkStruct_ov024_020d8694 *data_ov024_020d8694;
+extern UnkStruct_ov024_020d8694* data_ov024_020d8694;

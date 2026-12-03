@@ -5,7 +5,7 @@
 
 DECL_PROFILE(MapObjectProfileUnkDOPA);
 
-MapObject *MapObjectProfileUnkDOPA::Create() {
+MapObject* MapObjectProfileUnkDOPA::Create() {
     return new(HeapIndex_2) MapObjectUnkDOPA();
 }
 

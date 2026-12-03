@@ -50,7 +50,7 @@ public:
 class UnkStruct_ov023_020f1d94 {
 public:
     /* 00 */ unk32 mUnk_00;
-    /* 04 */ UnkStruct_ov001_020c46f4_Base *mUnk_04;
+    /* 04 */ UnkStruct_ov001_020c46f4_Base* mUnk_04;
     /* 08 */
 
     UnkStruct_ov023_020f1d94();

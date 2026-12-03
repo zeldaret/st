@@ -5,7 +5,7 @@
 
 DECL_PROFILE(ActorProfileUnkLIKE);
 
-Actor *ActorProfileUnkLIKE::Create() {
+Actor* ActorProfileUnkLIKE::Create() {
     return new(HeapIndex_2) ActorUnkLIKE();
 }
 

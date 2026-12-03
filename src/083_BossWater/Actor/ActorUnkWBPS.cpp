@@ -5,7 +5,7 @@
 
 DECL_PROFILE(ActorProfileUnkWBPS);
 
-Actor *ActorProfileUnkWBPS::Create() {
+Actor* ActorProfileUnkWBPS::Create() {
     return new(HeapIndex_2) ActorUnkWBPS();
 }
 

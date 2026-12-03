@@ -30,13 +30,13 @@ class FileSelectManager_160 : public FileSelectManager_UnkDrawBase {
 public:
     /* 00 (vtable) */
     /* 0C */ unk32 mUnk_0C;
-    /* 10 */ FileSelectMain *mUnk_10;
-    /* 14 */ GameModeManagerBase_104 *mUnk_14;
-    /* 18 */ GameModeManagerBase_104 *mUnk_18;
-    /* 1C */ void *mUnk_1C;
+    /* 10 */ FileSelectMain* mUnk_10;
+    /* 14 */ GameModeManagerBase_104* mUnk_14;
+    /* 18 */ GameModeManagerBase_104* mUnk_18;
+    /* 1C */ void* mUnk_1C;
     /* 20 */
 
-    FileSelectManager_160(GameModeManagerBase_104 *param1, FileSelectMain *param2);
+    FileSelectManager_160(GameModeManagerBase_104* param1, FileSelectMain* param2);
 
     // data_ov019_020d23e0 vtable
     /* 00 */ virtual ~FileSelectManager_160() override;
@@ -55,12 +55,12 @@ class FileSelectManager_164 : public FileSelectManager_UnkDrawBase {
 public:
     /* 00 (base) */
     /* 0C */ unk32 mUnk_0C;
-    /* 10 */ FileSelectMain *mUnk_10;
-    /* 14 */ GameModeManagerBase_104 *mUnk_14;
-    /* 18 */ GameModeManagerBase_104 *mUnk_18;
+    /* 10 */ FileSelectMain* mUnk_10;
+    /* 14 */ GameModeManagerBase_104* mUnk_14;
+    /* 18 */ GameModeManagerBase_104* mUnk_18;
     /* 1C */
 
-    FileSelectManager_164(GameModeManagerBase_104 *param1, FileSelectMain *param2);
+    FileSelectManager_164(GameModeManagerBase_104* param1, FileSelectMain* param2);
 
     // data_ov019_020d2410 vtable
     /* 04 */ virtual ~FileSelectManager_164() override;

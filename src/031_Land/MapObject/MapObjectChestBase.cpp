@@ -21,12 +21,12 @@ static const Vec2pCpp data_ov031_02115830(FX32_HALF, FX32_HALF);
 static const UnkStruct_ov031_02117c84 data_ov031_02117c84(0x3C);
 static const CellAnimObject data_ov031_02115c84;
 
-MapObjectTreasureSpawned_74::MapObjectTreasureSpawned_74(G3d_Model *param1) :
+MapObjectTreasureSpawned_74::MapObjectTreasureSpawned_74(G3d_Model* param1) :
     ModelRender(param1),
     mUnk_60(1) {}
 
-void MapObjectTreasureSpawned_74::vfunc_1C(G3d_RenderState *param1) {
-    G3d_NameList *iVar1 = G3d_GetBoneList(param1->renderObj->model);
+void MapObjectTreasureSpawned_74::vfunc_1C(G3d_RenderState* param1) {
+    G3d_NameList* iVar1 = G3d_GetBoneList(param1->renderObj->model);
     uint uVar2          = iVar1 != NULL ? func_0200f218(iVar1, "box_B") : -1;
 
     if (param1->currentCmd[1] == uVar2 && !this->mUnk_60) {
@@ -55,7 +55,7 @@ bool MapObjectChestBase::Init() {
     SET_FLAG(this->mFlags, MapObjFlag_9);
     this->mUnk_18[0] = 0x0D;
 
-    MapManagerBase *pUVar2 = gpCourseManager->mpMapMgr;
+    MapManagerBase* pUVar2 = gpCourseManager->mpMapMgr;
 
     if (this->mUnk_20.mParams[3] == 1) {
         this->mPos.x += 0x7FC;
@@ -75,7 +75,7 @@ bool MapObjectChestBase::Init() {
 // non-matching
 void MapObjectChestBase::Setup() {
     fx32 iVar2;
-    MapManagerBase *pUVar5;
+    MapManagerBase* pUVar5;
     VecFx32 sp48;
     VecFx32 sp3C;
     VecFx32 local_44[2];
@@ -108,22 +108,22 @@ void MapObjectChestBase::Setup() {
     spC.y = FX_F32_TO_FX32(1.0f);
     spC.z = FX_F32_TO_FX32(0.5f);
 
-    VEC_Add((VecFx32 *) &sp3C, &spC, (VecFx32 *) &sp3C);
+    VEC_Add((VecFx32*) &sp3C, &spC, (VecFx32*) &sp3C);
 
     local_68.x = this->mRef.moRef.unk_02.x;
     local_68.y = this->mRef.moRef.unk_02.y;
-    iVar2      = pUVar5->func_01ffedf4((Vec2bCpp *) &local_68);
+    iVar2      = pUVar5->func_01ffedf4((Vec2bCpp*) &local_68);
 
     if (this->mUnk_20.mParams[3] == 1) {
         Vec2bCpp temp_r0(this->mRef.moRef.unk_02.x, this->mRef.moRef.unk_02.y);
         temp_r0.x--;
 
-        if (pUVar5->func_01ffedf4((Vec2bCpp *) &temp_r0) > iVar2 || gpMapObjManager->func_01fff498(local_5e) != NULL) {
+        if (pUVar5->func_01ffedf4((Vec2bCpp*) &temp_r0) > iVar2 || gpMapObjManager->func_01fff498(local_5e) != NULL) {
             sp48.x -= FX_F32_TO_FX32(0.5f);
         }
 
         temp_r0.x += 3;
-        if (pUVar5->func_01ffedf4((Vec2bCpp *) &temp_r0) > iVar2 || gpMapObjManager->func_01fff498(local_5e) != NULL) {
+        if (pUVar5->func_01ffedf4((Vec2bCpp*) &temp_r0) > iVar2 || gpMapObjManager->func_01fff498(local_5e) != NULL) {
             sp3C.x += FX_F32_TO_FX32(0.5f);
         }
     } else {
@@ -163,7 +163,7 @@ void MapObjectChestBase::Setup() {
         }
     }
 
-    func_01ffcfcc((fx32 *) local_44, &sp48, (VecFx32 *) &sp3C);
+    func_01ffcfcc((fx32*) local_44, &sp48, (VecFx32*) &sp3C);
 
     this->mUnk_050.mUnk_0C.x = local_44[0].x;
     this->mUnk_050.mUnk_0C.y = local_44[0].y;
@@ -221,7 +221,7 @@ void MapObjectChestBase::func_ov031_02103878() {
 }
 
 void MapObjectChestBase::vfunc_38(unk32 param1, unk32 param2) {}
-void MapObjectChestBase::vfunc_18(s8 *param1) {}
+void MapObjectChestBase::vfunc_18(s8* param1) {}
 void MapObjectChestBase::vfunc_14(unk32 param1) {}
 unk32 MapObjectChestBase::vfunc_3C() {}
 
@@ -247,6 +247,6 @@ void MapObjectChestBase::vfunc_50() {
     data_027e09a8->func_ov000_02071b30(0x151, &this->mPos, 0);
 }
 
-Vec2p *MapObjectChestBase::vfunc_54() {
-    return (Vec2p *) &data_ov031_02115830;
+Vec2p* MapObjectChestBase::vfunc_54() {
+    return (Vec2p*) &data_ov031_02115830;
 }

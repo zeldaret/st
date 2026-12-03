@@ -15,7 +15,7 @@
 
 class UnkStruct_ov063_02163910 : public ActorUnkTLKT_9C_Base {
 public:
-    UnkStruct_ov063_02163910(Actor *param1);
+    UnkStruct_ov063_02163910(Actor* param1);
 
     /* 00 */ virtual void vfunc2_00() override;
     /* 04 */ virtual void vfunc2_04() override;
@@ -55,7 +55,7 @@ public:
     /* 08 */ virtual void vfunc_08() override;
 #endif
     /* 14 */ virtual void vfunc_14(unk32 param1) override;
-    /* 18 */ virtual void vfunc_18(s8 *param1) override;
+    /* 18 */ virtual void vfunc_18(s8* param1) override;
     /* 28 */ virtual unk32 vfunc_28(PlayerType playerType, unk32 param2, unk32 param3) override;
     /* 38 */ virtual void vfunc_38(void) override;
     /* 60 */ virtual void vfunc_60(void);
@@ -75,7 +75,7 @@ public:
 
     MapObjectProfileUnkWLMS();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkWLMS *GetProfile();
+    static MapObjectProfileUnkWLMS* GetProfile();
 };

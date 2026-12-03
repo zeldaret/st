@@ -35,7 +35,7 @@ u8 UnkDataStruct4_14::func_ov024_020d1a98(unk32 param1, unk32 param2) {
     return data_ov024_020d7555[param1 + 1 + ((param2 + 1) * 3)];
 }
 
-void UnkDataStruct4_14::func_ov024_020d1ab8(unk32 param1, unk32 *param2, unk32 *param3) {
+void UnkDataStruct4_14::func_ov024_020d1ab8(unk32 param1, unk32* param2, unk32* param3) {
     switch (param1) {
         case 0x10:
             *param2 = 0;
@@ -78,7 +78,7 @@ void UnkDataStruct4_14::func_ov024_020d1ab8(unk32 param1, unk32 *param2, unk32 *
     }
 }
 
-s32 UnkDataStruct4_14::func_ov024_020d1b98(unk32 *param1, unk32 param2) {
+s32 UnkDataStruct4_14::func_ov024_020d1b98(unk32* param1, unk32 param2) {
     s32 var_r3 = 0;
 
     if (param2 & 0x01) {
@@ -117,7 +117,7 @@ s32 UnkDataStruct4_14::func_ov024_020d1be0(s32 param1) {
     return 0x00;
 }
 
-s32 UnkDataStruct4_14::func_ov024_020d1c3c(unk32 *param1, unk32 param2) const {
+s32 UnkDataStruct4_14::func_ov024_020d1c3c(unk32* param1, unk32 param2) const {
     s32 j = 0;
 
     for (int i = 0; i < 4; i++) {
@@ -196,7 +196,7 @@ bool UnkDataStruct4_14::func_ov024_020d1df4(unk32 param1) const {
     return func_ov024_020d1a18(param1) & this->func_ov024_020d1da0();
 }
 
-void UnkDataStruct4_14::func_ov024_020d1e20(unk16 *param1, unk32 param2) {
+void UnkDataStruct4_14::func_ov024_020d1e20(unk16* param1, unk32 param2) {
     switch (param2) {
         case 0x10:
             param1[0] = 0;

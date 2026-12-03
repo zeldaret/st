@@ -55,7 +55,7 @@ public:
     MapObjectProfileUnkSTSH();
     ~MapObjectProfileUnkSTSH();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkSTSH *GetProfile();
+    static MapObjectProfileUnkSTSH* GetProfile();
 };

@@ -33,11 +33,11 @@ typedef struct FS_UnkStruct6 {
 } FS_UnkStruct6;
 
 BOOL FSi_InitRom(s32 dmaCount);
-BOOL FSi_GetLengthFromRom(FSFile *file, FSiCmdGetLength *cmd);
-BOOL FSi_GetPositionFromRom(FSFile *file, FSiCmdGetPosition *cmd);
-BOOL FSi_SeekFileFromRom(FSFile *arg0, FS_UnkStruct14 arg1, s32 mode);
+BOOL FSi_GetLengthFromRom(FSFile* file, FSiCmdGetLength* cmd);
+BOOL FSi_GetPositionFromRom(FSFile* file, FSiCmdGetPosition* cmd);
+BOOL FSi_SeekFileFromRom(FSFile* arg0, FS_UnkStruct14 arg1, s32 mode);
 
-FSResult FS_func_0037(FSFile *file, FSResult result);
+FSResult FS_func_0037(FSFile* file, FSResult result);
 
 #ifdef __cplusplus
 } // extern "C"

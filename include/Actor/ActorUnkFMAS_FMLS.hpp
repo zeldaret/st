@@ -11,7 +11,7 @@
 
 class ActorUnkFMAS_C4 : public Actor_C4 {
 public:
-    ActorUnkFMAS_C4(Actor *param1);
+    ActorUnkFMAS_C4(Actor* param1);
 
     /* 00 */ virtual bool vfunc_00(RefStruct ref, unk32 param2) override;
     /* 04 */ virtual bool vfunc_04() override;
@@ -36,16 +36,16 @@ public:
     ActorProfileUnkFMAS();
     ~ActorProfileUnkFMAS();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkFMAS *GetProfile();
+    static ActorProfileUnkFMAS* GetProfile();
 };
 
 // --- Actor FMLS ---
 
 class ActorUnkFMLS_C4 : public Actor_C4 {
 public:
-    ActorUnkFMLS_C4(Actor *param1);
+    ActorUnkFMLS_C4(Actor* param1);
 
     /* 00 */ virtual bool vfunc_00(RefStruct ref, unk32 param2) override;
     /* 04 */ virtual bool vfunc_04() override;
@@ -70,7 +70,7 @@ public:
     ActorProfileUnkFMLS();
     ~ActorProfileUnkFMLS();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkFMLS *GetProfile();
+    static ActorProfileUnkFMLS* GetProfile();
 };

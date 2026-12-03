@@ -74,7 +74,7 @@ public:
     /* 04 */ PAD(0x04, 0x30);
     /* 30 */
 
-    UnkStruct_027e09b8_08(void *param1);
+    UnkStruct_027e09b8_08(void* param1);
     ~UnkStruct_027e09b8_08();
 
     /* 10 */ virtual void vfunc_10() override;
@@ -129,29 +129,29 @@ public:
 
 class UnkStruct_027e09b8 : public AutoInstance<UnkStruct_027e09b8> {
 public:
-    /* 00 */ UnkStruct_027e09b8_00 *mUnk_00;
-    /* 04 */ UnkStruct_027e09b8_04_Base *mUnk_04[4];
+    /* 00 */ UnkStruct_027e09b8_00* mUnk_00;
+    /* 04 */ UnkStruct_027e09b8_04_Base* mUnk_04[4];
     /* 14 */ u32 mAdventureFlags[32]; //! TODO
     /* 94 */ u16 mUnk_94;
     /* 96 */ bool mUnk_96;
     /* 97 */ bool mUnk_97;
-    /* 98 */ UnkStruct_027e09b8_98 *mUnk_98;
+    /* 98 */ UnkStruct_027e09b8_98* mUnk_98;
     /* 9C */
 
-    UnkStruct_027e09b8_04 *GetUnk04() {
-        return (UnkStruct_027e09b8_04 *) this->mUnk_04[0];
+    UnkStruct_027e09b8_04* GetUnk04() {
+        return (UnkStruct_027e09b8_04*) this->mUnk_04[0];
     }
 
-    UnkStruct_027e09b8_08 *GetUnk08() {
-        return (UnkStruct_027e09b8_08 *) this->mUnk_04[1];
+    UnkStruct_027e09b8_08* GetUnk08() {
+        return (UnkStruct_027e09b8_08*) this->mUnk_04[1];
     }
 
-    UnkStruct_027e09b8_0C *GetUnk0C() {
-        return (UnkStruct_027e09b8_0C *) this->mUnk_04[2];
+    UnkStruct_027e09b8_0C* GetUnk0C() {
+        return (UnkStruct_027e09b8_0C*) this->mUnk_04[2];
     }
 
-    UnkStruct_027e09b8_10 *GetUnk10() {
-        return (UnkStruct_027e09b8_10 *) this->mUnk_04[3];
+    UnkStruct_027e09b8_10* GetUnk10() {
+        return (UnkStruct_027e09b8_10*) this->mUnk_04[3];
     }
 
     bool HasAdventureFlag(AdventureFlag flag) {
@@ -170,23 +170,23 @@ public:
     bool func_ov000_020732dc(unk32 param1);
     unk32 func_ov000_0207330c();
     void func_ov000_0207332c();
-    PlayerType func_ov000_02073388(void *param1, unk32 param2); //! TODO: real return type?
-    PlayerType func_ov000_02073470(void *param1, unk32 param2); //! TODO: real return type?
-    void func_ov000_02073578(void *param1, unk32 param2);
-    void func_ov000_02073610(void *param1, unk32 param2);
+    PlayerType func_ov000_02073388(void* param1, unk32 param2); //! TODO: real return type?
+    PlayerType func_ov000_02073470(void* param1, unk32 param2); //! TODO: real return type?
+    void func_ov000_02073578(void* param1, unk32 param2);
+    void func_ov000_02073610(void* param1, unk32 param2);
 
 #if IS_JP || IS_EUR1
     void func_ov000_02074d78(unk32 param1);
 #endif
 
     // overlay 1
-    void ImportAdventureFlags(AdventureFlag *pAdventureFlags);
+    void ImportAdventureFlags(AdventureFlag* pAdventureFlags);
     void func_ov001_020b76c0(CutsceneIndex csIndex);
     void func_ov001_020b7700();
     void func_ov001_020b7728();
 
-    static UnkStruct_027e09b8 *Create();
+    static UnkStruct_027e09b8* Create();
     static void Destroy();
 };
 
-extern UnkStruct_027e09b8 *data_027e09b8;
+extern UnkStruct_027e09b8* data_027e09b8;

@@ -24,7 +24,7 @@ static PTMF<ActorUnkSTTG> data_ov094_02177624[ActorUnkSTTGState_Max] = {
     &ActorUnkSTTG::func_ov094_0216aa78, // ActorUnkSTTGState_3
 };
 
-Actor *ActorProfileUnkSTTG::Create() {
+Actor* ActorProfileUnkSTTG::Create() {
     return new(HeapIndex_2) ActorUnkSTTG();
 }
 
@@ -87,7 +87,7 @@ bool ActorUnkSTTG::Init(unk32 param1) {
     return true;
 }
 
-bool UnkStruct_ov094_02177610::vfunc_08(const UnkStruct_ov031_020f3310 *param1, unk32 param2) {
+bool UnkStruct_ov094_02177610::vfunc_08(const UnkStruct_ov031_020f3310* param1, unk32 param2) {
 #pragma unused(param2)
     if (param1->mUnk_08.y > 0) {
         VecFx16_Copy2VecFx32(&param1->mUnk_08, mUnk_04);
@@ -194,14 +194,14 @@ void ActorUnkSTTG::vfunc_2C(unk32 param1) {
 unk32 ActorUnkSTTG::func_ov094_0216ab34(void) {}
 void ActorUnkSTTG::func_ov094_0216ada8(void) {}
 
-void ActorUnkSTTG::func_ov094_0216aec0(VecFx32 *vec, ActorUnkSTTG *actor) {
+void ActorUnkSTTG::func_ov094_0216aec0(VecFx32* vec, ActorUnkSTTG* actor) {
     VecFx32_Init(0, 0, FX32_ONE, vec);
     MTX_MultVec33(vec, &actor->mUnk_130, vec);
 }
 
 void ActorUnkSTTG::func_ov094_0216aee8(void) {}
 
-void ActorUnkSTTG::func_ov094_0216b150(VecFx32 *vec, ActorUnkSTTG *actor) {
+void ActorUnkSTTG::func_ov094_0216b150(VecFx32* vec, ActorUnkSTTG* actor) {
     VecFx32_Init(actor->mUnk_130._10, actor->mUnk_130._11, actor->mUnk_130._12, vec);
     func_01ff93c0(vec, actor->mUnk_17C);
     VEC_Add(vec, &actor->mPos, vec);

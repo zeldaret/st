@@ -7,30 +7,30 @@
 #include <nitro/os.h>
 #include <printf.h>
 
-extern const char *data_ov000_020aa244; // ".narc"
-extern const char *data_ov000_020aa24c; // ".bin"
-extern const char *data_ov000_020aa250[4];
+extern const char* data_ov000_020aa244; // ".narc"
+extern const char* data_ov000_020aa24c; // ".bin"
+extern const char* data_ov000_020aa250[4];
 
-static const char *data_ov024_020d8474[] = {
+static const char* data_ov024_020d8474[] = {
     "Train/loco",
     "Train/cann",
     "Train/pass",
     "Train/flat",
 };
 
-static const char *data_ov024_020d8484[] = {
+static const char* data_ov024_020d8484[] = {
     "lord", "wood", "iron", "bone", "euro", "fest", "cute", "gold",
 };
 
 DUMMY_BSS();
 
-void UnkStruct_027e0d00_20::func_ov024_020d4e9c(wchar_t *param1, unk32 param2, bool param3) {
-    const char *fileExt = param3 ? data_ov000_020aa24c : data_ov000_020aa244;
-    OS_SNPrintf((char *) param1, 0x40, "%s/anim%s", data_ov024_020d8474[param2], fileExt);
+void UnkStruct_027e0d00_20::func_ov024_020d4e9c(wchar_t* param1, unk32 param2, bool param3) {
+    const char* fileExt = param3 ? data_ov000_020aa24c : data_ov000_020aa244;
+    OS_SNPrintf((char*) param1, 0x40, "%s/anim%s", data_ov024_020d8474[param2], fileExt);
 }
 
-void UnkStruct_027e0d00_20::func_ov024_020d4edc(wchar_t *param1, wchar_t *param2, unk32 param3) {
-    OS_SNPrintf((char *) param1, 0x40, "%s:/anm%s", param2, data_ov000_020aa250[param3]);
+void UnkStruct_027e0d00_20::func_ov024_020d4edc(wchar_t* param1, wchar_t* param2, unk32 param3) {
+    OS_SNPrintf((char*) param1, 0x40, "%s:/anm%s", param2, data_ov000_020aa250[param3]);
 }
 
 UnkStruct_027e0d00_20::UnkStruct_027e0d00_20(unk32 param1, unk32 param2) :
@@ -41,11 +41,11 @@ UnkStruct_027e0d00_20::UnkStruct_027e0d00_20(unk32 param1, unk32 param2) :
     mUnk_B0(0),
     mUnk_B4(0) {}
 
-void UnkStruct_027e0d00_20::func_ov024_020d4fa0(void *param1, unk32 param2) {
+void UnkStruct_027e0d00_20::func_ov024_020d4fa0(void* param1, unk32 param2) {
     u8 unknown[0x90];
     ModelRender_Derived2 local_120(NNS_G3dGetMdl(this->mUnk_50), 0x0C, unknown);
-    VecFx32 *iVar2;
-    VecFx32 *iVar3;
+    VecFx32* iVar2;
+    VecFx32* iVar3;
     fx32 temp;
 
     iVar2         = local_120.func_ov000_0205a7a8(local_120.func_ov000_0205a778("rear_point"));
@@ -58,19 +58,19 @@ void UnkStruct_027e0d00_20::func_ov024_020d4fa0(void *param1, unk32 param2) {
     temp          = iVar3->z + iVar2->z;
     this->mUnk_B4 = temp / 2;
 
-    if (*(volatile unk32 *) &this->mUnk_94 != 0) {
+    if (*(volatile unk32*) &this->mUnk_94 != 0) {
         wchar_t local_160[32];
         UnkStruct_027e0d00_20::func_ov024_020d4e9c(local_160, this->mUnk_94, true);
         this->mUnk_A4.~UnkSystem3();
         this->mUnk_A4.mUnk_00 = local_160;
-        this->mUnk_A4.func_02015460((const char *) &this->mUnk_9C.mUnk_00, param1, param2);
+        this->mUnk_A4.func_02015460((const char*) &this->mUnk_9C.mUnk_00, param1, param2);
 
         for (int i = 0; i < ARRAY_LEN(data_ov000_020aa250); i++) {
-            UnkStruct_027e0d00_20::func_ov024_020d4edc(local_160, (wchar_t *) &this->mUnk_9C.mUnk_00, i);
+            UnkStruct_027e0d00_20::func_ov024_020d4edc(local_160, (wchar_t*) &this->mUnk_9C.mUnk_00, i);
 
-            MapObjectProfile_Derived2_20_Base_54 *ptr = &this->mUnk_54[i];
+            MapObjectProfile_Derived2_20_Base_54* ptr = &this->mUnk_54[i];
             ptr->vfunc_0C();
-            this->mUnk_54[i].mUnk_04 = (const char *) local_160;
+            this->mUnk_54[i].mUnk_04 = (const char*) local_160;
             ptr->vfunc_08(0x10);
         }
     }

@@ -7,7 +7,7 @@
 
 DECL_PROFILE(ActorProfileUnkFMAS);
 
-Actor *ActorProfileUnkFMAS::Create() {
+Actor* ActorProfileUnkFMAS::Create() {
     return new(HeapIndex_2) ActorUnkFMAS();
 }
 
@@ -20,7 +20,7 @@ ActorUnkFMAS::ActorUnkFMAS() {}
 
 DECL_PROFILE(ActorProfileUnkFMLS);
 
-Actor *ActorProfileUnkFMLS::Create() {
+Actor* ActorProfileUnkFMLS::Create() {
     return new(HeapIndex_2) ActorUnkFMLS();
 }
 

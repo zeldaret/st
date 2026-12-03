@@ -13,7 +13,7 @@ struct UnkStruct_ov000_02073080 {
     /* 1C */
 };
 
-UnkStruct_027e09b8 *UnkStruct_027e09b8::Create() {
+UnkStruct_027e09b8* UnkStruct_027e09b8::Create() {
     return new(HeapIndex_1) UnkStruct_027e09b8();
 }
 
@@ -47,7 +47,7 @@ UnkStruct_027e09b8::~UnkStruct_027e09b8() {
     }
 }
 
-void UnkStruct_027e09b8::ImportAdventureFlags(AdventureFlag *pAdventureFlags) {
+void UnkStruct_027e09b8::ImportAdventureFlags(AdventureFlag* pAdventureFlags) {
     MI_CpuCopy32(pAdventureFlags, this->mAdventureFlags, sizeof(this->mAdventureFlags));
 }
 

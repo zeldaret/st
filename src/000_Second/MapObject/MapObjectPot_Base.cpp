@@ -53,7 +53,7 @@ bool MapObjectPot_Base::SetState(MapObjState state, unk32 param2) {
 }
 
 // non-matching
-void MapObjectPot_Base::vfunc_24(MapObject *param1, VecFx32 param2) {}
+void MapObjectPot_Base::vfunc_24(MapObject* param1, VecFx32 param2) {}
 // non-matching
 void MapObjectPot_Base::vfunc_38() {}
 // non-matching
@@ -72,4 +72,4 @@ bool MapObjectPot_Base::vfunc_4C() {
 // non-matching
 void MapObjectPot_Base::func_ov000_0209da78(unk32 param1, unk32 param2) {}
 // non-matching
-void MapObjectPot_Base::vfunc_50(RefStruct *param1, MapObjectPot_Base *thisx) {}
+void MapObjectPot_Base::vfunc_50(RefStruct* param1, MapObjectPot_Base* thisx) {}

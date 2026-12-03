@@ -25,7 +25,7 @@
 #include <dsprot.h>
 #include <printf.h>
 
-extern void *data_ov084_02164690;
+extern void* data_ov084_02164690;
 
 struct UnkStruct7 {
     /* 00 */ u16 unk_00;
@@ -33,7 +33,7 @@ struct UnkStruct7 {
     /* 04 */
 };
 
-CourseManager *CourseManager::Create() {
+CourseManager* CourseManager::Create() {
     return new(HeapIndex_1) CourseManager();
 }
 
@@ -47,8 +47,8 @@ CourseManager::CourseManager() :
     mUnk_30(-1),
     mUnk_34(-1) {
 
-    UnkStruct_027e09bc *ptr = data_027e09bc;
-    UnkSystem8 *pList       = GetLinkListRef(this->mUnk_18);
+    UnkStruct_027e09bc* ptr = data_027e09bc;
+    UnkSystem8* pList       = GetLinkListRef(this->mUnk_18);
     ptr->mUnk_48.Prepend(pList);
 
     VecFx32_Init(0, 0, 0, &this->mUnk_24);
@@ -64,9 +64,9 @@ CourseManager::~CourseManager() {
     DELETE(this->mUnk_08);
 }
 
-void CourseManager::func_ov001_020b7830(const EntranceInfo *param1) {
-    CourseListEntry *pEntry;
-    UnkStruct_func_ov000_020702a8 *pUnk1;
+void CourseManager::func_ov001_020b7830(const EntranceInfo* param1) {
+    CourseListEntry* pEntry;
+    UnkStruct_func_ov000_020702a8* pUnk1;
 
     pEntry = data_027e09a0->GetCourseEntry(param1->sceneIndex);
     pUnk1  = data_027e09a0->func_ov000_020702a8(param1->sceneIndex);
@@ -74,9 +74,9 @@ void CourseManager::func_ov001_020b7830(const EntranceInfo *param1) {
     wchar_t sp80[16];
     sp80[0]                   = L'\0';
     sp80[ARRAY_LEN(sp80) - 1] = L'\0';
-    OS_SNPrintf((char *) sp80, sizeof(sp80), "Map/%s/course.bin", pEntry->name);
+    OS_SNPrintf((char*) sp80, sizeof(sp80), "Map/%s/course.bin", pEntry->name);
 
-    UnkStruct2 sp70((char *) sp80, 0x01);
+    UnkStruct2 sp70((char*) sp80, 0x01);
     sp70.func_020154ec("MCS");
 
     bool isCS = true;
@@ -85,10 +85,10 @@ void CourseManager::func_ov001_020b7830(const EntranceInfo *param1) {
     }
 
     UnkFileSystem3 sp60(isCS ? "MCS:objlist/npctype_1.zob" : "MCS:objlist/npctype.zob");
-    gpActorManager->func_ov001_020bb018((ZOBHeader *) sp60.vfunc_08(sizeof(ZOBHeader)));
+    gpActorManager->func_ov001_020bb018((ZOBHeader*) sp60.vfunc_08(sizeof(ZOBHeader)));
 
     UnkFileSystem3 sp50(isCS ? "MCS:objlist/motype_1.zob" : "MCS:objlist/motype.zob");
-    gpMapObjManager->func_ov001_020bacd8((ZOBHeader *) sp50.vfunc_08(sizeof(ZOBHeader)));
+    gpMapObjManager->func_ov001_020bacd8((ZOBHeader*) sp50.vfunc_08(sizeof(ZOBHeader)));
 
     UnkStruct7 sp4;
     Vec2s_Copy(&pUnk1->mUnk_10, &sp4.unk_02);
@@ -123,9 +123,9 @@ void CourseManager::func_ov001_020b7830(const EntranceInfo *param1) {
         sp30[0]                   = L'\0';
         sp30[ARRAY_LEN(sp30) - 1] = L'\0';
 
-        OS_SNPrintf((char *) sp30, sizeof(sp30), "Map/%s/course.bin", data_027e09a0->GetCourseEntry(pEntry->unk_21)->name);
+        OS_SNPrintf((char*) sp30, sizeof(sp30), "Map/%s/course.bin", data_027e09a0->GetCourseEntry(pEntry->unk_21)->name);
 
-        UnkStruct2 sp20((const char *) sp30, 0x01);
+        UnkStruct2 sp20((const char*) sp30, 0x01);
         sp20.func_020154ec("MCT");
         this->func_ov001_020b7b38(pEntry, pUnk1);
     } else {
@@ -172,9 +172,9 @@ void CourseManager::func_ov001_020b7a7c() {
     gpActorManager->func_ov001_020bb414();
 }
 
-void CourseManager::func_ov001_020b7b38(const CourseListEntry *pEntry, const UnkStruct_func_ov000_020702a8 *pUnk1) {
+void CourseManager::func_ov001_020b7b38(const CourseListEntry* pEntry, const UnkStruct_func_ov000_020702a8* pUnk1) {
     if (pEntry->saveCourseIndex < SaveCourseIndex_Max) {
-        SaveManager_00 *ptr = gSaveManager.mUnk_000;
+        SaveManager_00* ptr = gSaveManager.mUnk_000;
         this->mUnk_04->func_ov000_02081354(pEntry, pUnk1, &ptr->unk_030[pEntry->saveCourseIndex], false);
         SET_FLAG(ptr->unk_004.unk_00, pEntry->saveCourseIndex);
     } else {
@@ -186,8 +186,8 @@ void CourseManager::func_ov001_020b7b38(const CourseListEntry *pEntry, const Unk
     this->mUnk_34 = pEntry->unk_21;
 
     if (this->mUnk_34 != SceneIndex_None) {
-        CourseListEntry *pOtherEntry              = data_027e09a0->GetCourseEntry(this->mUnk_34);
-        UnkStruct_func_ov000_020702a8 *pOtherUnk1 = data_027e09a0->func_ov000_020702a8(this->mUnk_34);
+        CourseListEntry* pOtherEntry              = data_027e09a0->GetCourseEntry(this->mUnk_34);
+        UnkStruct_func_ov000_020702a8* pOtherUnk1 = data_027e09a0->func_ov000_020702a8(this->mUnk_34);
 
         if (pOtherEntry->saveCourseIndex < SaveCourseIndex_Max) {
             this->mUnk_08->func_ov000_02081354(pOtherEntry, pOtherUnk1,
@@ -200,7 +200,7 @@ void CourseManager::func_ov001_020b7b38(const CourseListEntry *pEntry, const Unk
     }
 }
 
-void CourseManager::func_ov001_020b7c08(const EntranceInfo *param1, const UnkStruct_WarpUnk1_A0 *param2) {
+void CourseManager::func_ov001_020b7c08(const EntranceInfo* param1, const UnkStruct_WarpUnk1_A0* param2) {
     EntranceInfo sceneChange(param1);
     Vec2s sp4;
 
@@ -251,7 +251,7 @@ void CourseManager::func_ov001_020b7c08(const EntranceInfo *param1, const UnkStr
     this->func_ov001_020b7e50();
 
     if (sceneChange.roomIndex != ROOM_INDEX_NONE) {
-        if (this->mUnk_30 == sceneChange.sceneIndex && DSProt_DetectNotEmulator((void *) func_ov084_0216122c) == 0) {
+        if (this->mUnk_30 == sceneChange.sceneIndex && DSProt_DetectNotEmulator((void*) func_ov084_0216122c) == 0) {
             func_ov084_021612ac();
         }
 
@@ -273,8 +273,8 @@ void CourseManager::func_ov001_020b7c08(const EntranceInfo *param1, const UnkStr
     }
 }
 
-void CourseManager::func_ov001_020b7d64(const EntranceInfo *param1) {
-    UnkStruct_027e0cd8_04_0C *iVar7;
+void CourseManager::func_ov001_020b7d64(const EntranceInfo* param1) {
+    UnkStruct_027e0cd8_04_0C* iVar7;
     u32 temp_r1;
     u16 uVar5;
     u16 uVar6;
@@ -328,9 +328,9 @@ void CourseManager::func_ov001_020b7e50() {
     DELETE(this->mpMapMgr);
 }
 
-void CourseManager::func_ov001_020b7e68(const EntranceInfo *param1, bool param2) {
+void CourseManager::func_ov001_020b7e68(const EntranceInfo* param1, bool param2) {
     if (this->mUnk_10 != NULL) {
-        this->mUnk_10->func_ov024_020d2520((EntranceInfo *) param1);
+        this->mUnk_10->func_ov024_020d2520((EntranceInfo*) param1);
     }
 
     data_ov000_020b504c.func_ov001_020be92c(this->mUnk_04->mUnk_0C);
@@ -353,21 +353,21 @@ void CourseManager::func_ov001_020b7e68(const EntranceInfo *param1, bool param2)
 
     if (data_027e09a4->IsSceneModeBattle()) {
         for (int i = 0; i < 4; i++) {
-            UnkStruct_027e0ce0 *ptr             = data_027e0ce0;
-            const UnkStruct_ov001_020c40f4 *arg = this->mpMapMgr->func_ov001_020b8a5c(i, 0x00);
+            UnkStruct_027e0ce0* ptr             = data_027e0ce0;
+            const UnkStruct_ov001_020c40f4* arg = this->mpMapMgr->func_ov001_020b8a5c(i, 0x00);
             ptr->func_ov001_020bc6d8(i, arg);
         }
     } else if (unk_10 == 2 || unk_10 == 4) {
-        UnkStruct_027e0ce0 *ptr             = data_027e0ce0;
-        const UnkStruct_ov001_020c40f4 *arg = this->mpMapMgr->func_ov001_020b8a5c(param1->spawnIndex, 0x00);
+        UnkStruct_027e0ce0* ptr             = data_027e0ce0;
+        const UnkStruct_ov001_020c40f4* arg = this->mpMapMgr->func_ov001_020b8a5c(param1->spawnIndex, 0x00);
         ptr->func_ov001_020bc6e8(arg);
     } else {
-        MapManagerBase *temp_pUnkC = this->mpMapMgr;
+        MapManagerBase* temp_pUnkC = this->mpMapMgr;
         u32 temp_unk118            = temp_pUnkC->mUnk_118;
         u8 temp_spawn              = param1->spawnIndex;
-        UnkStruct_027e0ce0 *ptr    = data_027e0ce0;
+        UnkStruct_027e0ce0* ptr    = data_027e0ce0;
 
-        const UnkStruct_ov001_020c40f4 *spC = temp_pUnkC->func_ov001_020b8a5c(param1->spawnIndex, 0);
+        const UnkStruct_ov001_020c40f4* spC = temp_pUnkC->func_ov001_020b8a5c(param1->spawnIndex, 0);
 
         ptr->func_ov001_020bc6fc(spC, temp_pUnkC->func_ov001_020b8a5c(temp_spawn, 1), temp_pUnkC->mUnk_11C, temp_unk118);
     }
@@ -385,7 +385,7 @@ void CourseManager::func_ov001_020b7e68(const EntranceInfo *param1, bool param2)
     gpActorManager->func_ov001_020bafdc();
 
     if (data_027e09a4->IsSceneModeAdventure()) {
-        SaveManager_00 *ptr = gSaveManager.mUnk_000;
+        SaveManager_00* ptr = gSaveManager.mUnk_000;
         u16 auStack_18[2];
         data_027e09a0->func_ov000_02070310(param1->sceneIndex, param1->roomIndex, &auStack_18);
 

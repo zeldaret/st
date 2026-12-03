@@ -27,9 +27,9 @@ void UnkStruct_ItemManager_20_04::func_ov031_020db350(ItemFlag itemFlag) {
     }
 }
 
-bool UnkStruct_ItemManager_20_04::func_ov031_020db374(VecFx32 *param1) {
+bool UnkStruct_ItemManager_20_04::func_ov031_020db374(VecFx32* param1) {
     if (!this->mRef.IsEmpty()) {
-        Actor *temp_r0 = gpActorManager->func_01fff3b4(this->mRef.Copy());
+        Actor* temp_r0 = gpActorManager->func_01fff3b4(this->mRef.Copy());
 
         if (temp_r0 != NULL && temp_r0->GetActorId() == ActorId_ItemBoomerang) {
             VecFx32_Copy(&temp_r0->mPos, param1);
@@ -45,7 +45,7 @@ bool UnkStruct_ItemManager_20_04::func_ov031_020db3e8() {
     return this->func_ov031_020db374(&sp0);
 }
 
-bool UnkStruct_ItemManager_20_04::func_ov031_020db400(const VecFx32 *pInitialPos, UnkAngleStruct initialAngle, RefStruct ref) {
+bool UnkStruct_ItemManager_20_04::func_ov031_020db400(const VecFx32* pInitialPos, UnkAngleStruct initialAngle, RefStruct ref) {
     ActorParams sp10;
     RefStruct spC;
 
@@ -61,7 +61,7 @@ bool UnkStruct_ItemManager_20_04::func_ov031_020db400(const VecFx32 *pInitialPos
     return this->mUnk_004;
 }
 
-unk32 UnkStruct_ItemManager_20_04::func_ov031_020db498(VecFx32 *param1) {
+unk32 UnkStruct_ItemManager_20_04::func_ov031_020db498(VecFx32* param1) {
     if (this->mUnk_004 && !data_027e0cdc->func_ov000_02082a28(0x0E) && this->func_ov031_020db374(param1)) {
         return 0x0E;
     }
@@ -75,13 +75,13 @@ void UnkStruct_ItemManager_20_04::func_ov031_020db4f0(bool param1, bool param2) 
     }
 }
 
-void UnkStruct_ItemManager_20_04::func_ov031_020db528(void *param1) {
+void UnkStruct_ItemManager_20_04::func_ov031_020db528(void* param1) {
     if (!data_0204a110.func_02019514()) {
         bool var_r4 = false;
         u32 var_r5  = 0x00;
 
         if (!this->mRef.Copy().IsEmpty()) {
-            ActorItemBoomerang *temp_r0 = (ActorItemBoomerang *) gpActorManager->func_01fff3b4(this->mRef);
+            ActorItemBoomerang* temp_r0 = (ActorItemBoomerang*) gpActorManager->func_01fff3b4(this->mRef);
 
             if (temp_r0 != NULL && temp_r0->GetActorId() == ActorId_ItemBoomerang) {
                 var_r5 = temp_r0->mUnk_128;

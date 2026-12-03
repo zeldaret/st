@@ -78,7 +78,7 @@ FILE __files[_STATIC_FILES] = {
 
 int __flush_all(void) {
     int result     = 0;
-    FILE *file     = &__files[0];
+    FILE* file     = &__files[0];
     int file_index = 1;
 
     do {

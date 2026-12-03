@@ -11,16 +11,16 @@
 class UnkStruct_ov031_02112ff4 : public UnkStruct_ov031_Items_00_Base {
 public:
     /* 00 (base) */
-    /* 04 */ Actor *mUnk_04;
+    /* 04 */ Actor* mUnk_04;
     /* 08 */
 
-    UnkStruct_ov031_02112ff4(Actor *pActor) :
+    UnkStruct_ov031_02112ff4(Actor* pActor) :
         mUnk_04(pActor) {}
 
     // data_ov031_02112ff4
-    /* 08 */ virtual bool vfunc_08(const UnkStruct_ov031_020f3310 *param1, unk32 param2);
-    /* 0C */ virtual bool vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4 *param2, const VecFx32 *param3,
-                                   const VecFx32 *param4) override;
+    /* 08 */ virtual bool vfunc_08(const UnkStruct_ov031_020f3310* param1, unk32 param2);
+    /* 0C */ virtual bool vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4* param2, const VecFx32* param3,
+                                   const VecFx32* param4) override;
 };
 
 enum ActorItemTornadoState_ {
@@ -37,7 +37,7 @@ public:
 
     /* 00 */ virtual void vfunc_00(unk32 param1, unk32 param2) override;
 
-    ActorItemTornado_17C(LinkStateBase *param1) :
+    ActorItemTornado_17C(LinkStateBase* param1) :
         UnkStruct_PlayerGet_74(param1) {}
 };
 
@@ -75,7 +75,7 @@ public:
     void func_ov031_020e5d18(unk32 param1);
     bool func_ov031_020e62c0();
     bool func_ov031_020e6314(u16 param1);
-    bool func_ov031_020e6340(const VecFx32 *param1, unk16 param2, unk16 param3);
+    bool func_ov031_020e6340(const VecFx32* param1, unk16 param2, unk16 param3);
     bool func_ov031_020e6398();
 };
 
@@ -85,7 +85,7 @@ public:
 
     ActorProfileItemTornado();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileItemTornado *GetProfile();
+    static ActorProfileItemTornado* GetProfile();
 };

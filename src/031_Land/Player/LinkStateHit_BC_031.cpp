@@ -12,7 +12,7 @@ LinkStateHit_BC::LinkStateHit_BC(unk32 param1) {
     this->mUnk_04.mUnk_00 = 0x00;
 }
 
-void LinkStateHit_BC::func_ov031_020e0284(UnkAngleStruct param1, unk32 param2, VecFx32 *param3) {
+void LinkStateHit_BC::func_ov031_020e0284(UnkAngleStruct param1, unk32 param2, VecFx32* param3) {
 
     data_027e0ce0->func_ov000_0208ba94(this->mUnk_00, param3);
 
@@ -42,7 +42,7 @@ void LinkStateHit_BC::func_ov031_020e0368(UnkAngleStruct param1, unk32 param2) {
     VecFx32 spC;
     volatile VecFx16 sp4;
     u16 var_r2;
-    UnkSystem7_UnkStruct_00 *temp_r2;
+    UnkSystem7_UnkStruct_00* temp_r2;
 
     if (param2 == -1) {
         return;
@@ -100,7 +100,7 @@ void LinkStateHit_BC::func_ov031_020e0368(UnkAngleStruct param1, unk32 param2) {
     }
 
     data_027e0cec->func_ov000_0209ff8c(&this->mUnk_04, var_r2, &sp18, 1);
-    s16 angle = *(volatile s16 *) &param1.angle_s;
+    s16 angle = *(volatile s16*) &param1.angle_s;
 
     if (this->mUnk_04.mUnk_00 != NULL) {
         this->mUnk_04.mUnk_00->mUnk_56 = angle;
@@ -115,7 +115,7 @@ void LinkStateHit_BC::func_ov031_020e0550(UnkAngleStruct param1, unk32 param2) {
     VecFx32 sp0;
     this->func_ov031_020e0284(param1, param2, &sp0);
 
-    UnkSystem7_UnkStruct_00 *temp_r0 = this->mUnk_04.mUnk_00;
+    UnkSystem7_UnkStruct_00* temp_r0 = this->mUnk_04.mUnk_00;
     if (temp_r0 != NULL) {
         temp_r0->mUnk_28.x = sp0.x + temp_r0->mUnk_20->mUnk_00->mUnk_04.x;
         temp_r0->mUnk_28.y = sp0.y + temp_r0->mUnk_20->mUnk_00->mUnk_04.y;

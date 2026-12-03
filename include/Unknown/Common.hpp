@@ -14,7 +14,7 @@
 #include <nns/text.h>
 
 class UnkDataStruct2;
-extern "C" void func_0201e8d4(void *param1, void *param2);
+extern "C" void func_0201e8d4(void* param1, void* param2);
 
 //! TODO: make this work with templates?
 #define UnkSubStruct1_Methods                                   \
@@ -99,13 +99,13 @@ extern "C" void func_0201e8d4(void *param1, void *param2);
         }                                                       \
     }                                                           \
                                                                 \
-    void UpdatePosition(Vec2s *pOutPos) {                       \
+    void UpdatePosition(Vec2s* pOutPos) {                       \
         Vec2s fetch;                                            \
         func_0201e8d4(&fetch, this);                            \
         Vec2s_Set(&fetch, pOutPos);                             \
     }                                                           \
                                                                 \
-    void Update(Vec2s *pOutPos) {                               \
+    void Update(Vec2s* pOutPos) {                               \
         this->UpdateLogic();                                    \
         this->UpdatePosition(pOutPos);                          \
     }
@@ -214,13 +214,13 @@ public:
 };
 
 struct UnkStruct_ov019_020d24c8_28_258_00 {
-    /* 00 */ void *mUnk_00;
+    /* 00 */ void* mUnk_00;
     /* 04 */ unk32 mUnk_04;
     /* 08 */
 
     UnkStruct_ov019_020d24c8_28_258_00() {}
 
-    UnkStruct_ov019_020d24c8_28_258_00(void *param1, unk32 param2) :
+    UnkStruct_ov019_020d24c8_28_258_00(void* param1, unk32 param2) :
         mUnk_00(param1),
         mUnk_04(param2) {}
 
@@ -229,7 +229,7 @@ struct UnkStruct_ov019_020d24c8_28_258_00 {
         this->mUnk_04 = 0;
     }
 
-    void func_ov000_0205fc20(unk32 param1, unk32 param2, void *param3, void *param4);
+    void func_ov000_0205fc20(unk32 param1, unk32 param2, void* param3, void* param4);
 };
 
 struct UnkStruct_ov019_020d24c8_28_258_00_Derived1 : public UnkStruct_ov019_020d24c8_28_258_00 {
@@ -474,7 +474,7 @@ public:
 class UnkSystem2_UnkSubSystem1_Base : public LinkList<UnkSystem2_UnkSubSystem1_Base> {
 public:
     /* 00 (vtable) */
-    /* 0C */ void *mUnk_0C;
+    /* 0C */ void* mUnk_0C;
     /* 10 */ unk32 mButtonID;
     /* 14 */ Vec2s mPos; // image position (among other things)
     /* 18 */ unk32 mUnk_18;
@@ -544,14 +544,14 @@ public:
 class UnkSystem2_UnkSubSystem1_Derived2 : public UnkSystem2_UnkSubSystem1_Base {
 public:
     /* 00 (vtable) */
-    /* 30 */ void *mUnk_30;                    // related to the background texture draw (idle)
+    /* 30 */ void* mUnk_30;                    // related to the background texture draw (idle)
     /* 34 */ UnkSystem2_UnkSubSystem7 mUnk_34; // related to the texture draw
     /* 38 */ unk16 mUnk_38;                    // related to the texture draw
     /* 3C */ Vec2us mUnk_3A; // overlaid elements position (text, icons etc...), relative to background position
     /* 40 */ unk16 mUnk_3E;
     /* 40 */ unk32 mUnk_40;
     /* 44 */ unk32 mUnk_44;
-    /* 48 */ void *mUnk_48; // related to the background texture draw (selected)
+    /* 48 */ void* mUnk_48; // related to the background texture draw (selected)
     /* 4C */ unk32 mUnk_4C;
     /* 50 */ unk16 mUnk_50; // related to the texture draw
     /* 50 */ unk16 mUnk_52;
@@ -596,9 +596,9 @@ public:
 class UnkSystem2_UnkSubSystem5_Base_10 {
 public:
     /* 000 (vtable) */
-    /* 014 */ void *mUnk_004;
+    /* 014 */ void* mUnk_004;
     /* 018 */ unk32 mUnk_008;
-    /* 01C */ void *mUnk_00C;
+    /* 01C */ void* mUnk_00C;
     /* 020 */ unk32 mUnk_010;
     /* 024 */ unk16 mUnk_014;
     /* 026 */ u16 mUnk_016;
@@ -630,7 +630,7 @@ public:
     /* 00 */ virtual ~UnkSystem2_UnkSubSystem5_Base_10();
     /* 08 */ virtual void vfunc_08();
     /* 0C */ virtual void vfunc_0C();
-    /* 10 */ virtual void vfunc_10(void *param1);
+    /* 10 */ virtual void vfunc_10(void* param1);
     /* 14 */ virtual void vfunc_14(unk32 param1); //! TODO: fix type (unk32 -> void*)
     /* 18 */ virtual void vfunc_18();
     /* 1C */ virtual void vfunc_1C();
@@ -647,15 +647,15 @@ public:
     /* 48 */ virtual void vfunc_48();
     /* 4C */
 
-    unk32 func_ov000_020691e0(void *param1);
-    void func_ov000_02068798(Vec2s *param1);
-    void func_ov000_02068798(void *, void *);
+    unk32 func_ov000_020691e0(void* param1);
+    void func_ov000_02068798(Vec2s* param1);
+    void func_ov000_02068798(void*, void*);
 };
 
 struct Font_UnkStruct1;
 struct UnkSystem2_UnkSubSystem11_Base_1C {
     /* 00 */ unk32 mUnk_00;
-    /* 04 */ Font_UnkStruct1 *mUnk_04;
+    /* 04 */ Font_UnkStruct1* mUnk_04;
     /* 08 */ unk32 mUnk_08;
     /* 0C */ unk32 mUnk_0C;
     /* 10 */
@@ -701,9 +701,9 @@ public:
 
     void func_ov000_02061f8c();
     void func_ov000_02062144();
-    void func_ov000_0206216c(Vec2s *param1, unk32 param2, unk32 param3);
+    void func_ov000_0206216c(Vec2s* param1, unk32 param2, unk32 param3);
     void func_ov000_02062228();
-    void func_ov000_02062838(void *param1);
+    void func_ov000_02062838(void* param1);
 };
 
 class UnkSystem2_UnkSubSystem11_Derived2 : public UnkSystem2_UnkSubSystem11_Derived1 {
@@ -717,17 +717,17 @@ public:
 
     // data_020443a8 (vtable)
 
-    void func_ov000_020626e4(void *param1, bool param2, unk32 *param3, void *param4);
-    void func_ov000_020626e4(void *param1, bool param2, unk32 *param3, unk32 param4, unk32 param5, unk32 param6, unk32 param7);
+    void func_ov000_020626e4(void* param1, bool param2, unk32* param3, void* param4);
+    void func_ov000_020626e4(void* param1, bool param2, unk32* param3, unk32 param4, unk32 param5, unk32 param6, unk32 param7);
 };
 
 class UnkSystem2_UnkSubSystem5_Base {
 public:
     /* 000 (vtable) */
-    /* 004 */ wchar_t *mpString; // in this context it points to the player's name
+    /* 004 */ wchar_t* mpString; // in this context it points to the player's name
     /* 008 */ unk16 mUnk_008;    // UnkSystem2_UnkSubSystem5()'s param1
     /* 00A */ unk16 mUnk_00A;    // UnkSystem2_UnkSubSystem5()'s param2
-    /* 00C */ void *mUnk_00C;
+    /* 00C */ void* mUnk_00C;
     /* 010 */ UnkSystem2_UnkSubSystem5_Base_10 mUnk_010;
     /* 140 */ unk16 mUnk_140;
     /* 142 */ unk16 mUnk_142;
@@ -739,7 +739,7 @@ public:
     /* 14E */ unk8 mUnk_14E; // 0x546
     /* 14F */ unk8 mUnk_14F; // 0x547
 
-    UnkSystem2_UnkSubSystem5_Base(UnkSystem2_UnkSubSystem11_Derived2 *param1, unk32 param2, unk32 param3); // func_0201f288
+    UnkSystem2_UnkSubSystem5_Base(UnkSystem2_UnkSubSystem11_Derived2* param1, unk32 param2, unk32 param3); // func_0201f288
     ~UnkSystem2_UnkSubSystem5_Base();
 
     /* 00 */ virtual void vfunc_00();
@@ -760,10 +760,10 @@ public:
 
     void func_0201f498();
     void func_0201f4b4(unk32 param1);
-    void func_0201f500(void *param1);
+    void func_0201f500(void* param1);
     void func_0201f730(unk32 param1);
     void func_0201f9c4();
-    void func_0201fb78(wchar_t *param1);
+    void func_0201fb78(wchar_t* param1);
     void func_0201fa70(unk32 param1);
 
     // data_0204439c vtable
@@ -773,27 +773,27 @@ public:
 
 class UnkSystem2_UnkSubSystem3 {
 public:
-    /* 00 */ UnkSystem2_UnkSubSystem1_Base *mUnk_00;
+    /* 00 */ UnkSystem2_UnkSubSystem1_Base* mUnk_00;
     /* 04 */ UnkSystem2_UnkSubSystem5 mUnk_04;
 
     UnkSystem2_UnkSubSystem3();
-    UnkSystem2_UnkSubSystem3(UnkSystem2_UnkSubSystem1_Base *param1, unk32 param2, unk32 param3, unk32 param4);
+    UnkSystem2_UnkSubSystem3(UnkSystem2_UnkSubSystem1_Base* param1, unk32 param2, unk32 param3, unk32 param4);
 
     void func_ov000_02062f30();
-    void func_ov000_02062f18(void *param1, unk32 param2, unk32 param3);
+    void func_ov000_02062f18(void* param1, unk32 param2, unk32 param3);
 };
 
 class UnkSystem2_UnkSubSystem8_Base {
 public:
     /* 00 (vtable) */
-    /* 04 */ UnkSystem2_UnkSubSystem1_Base *mUnk_04;
+    /* 04 */ UnkSystem2_UnkSubSystem1_Base* mUnk_04;
     /* 08 */ bool mUnk_08;
     /* 09 */ unk8 mUnk_09;
     /* 0A */ unk8 mUnk_0A;
     /* 0B */ unk8 mUnk_0B;
     /* 0C */
 
-    UnkSystem2_UnkSubSystem8_Base(UnkSystem2_UnkSubSystem1_Derived2 *param1);
+    UnkSystem2_UnkSubSystem8_Base(UnkSystem2_UnkSubSystem1_Derived2* param1);
 
     // data_ov000_020b1fac vtable
     /* 00 */ virtual void vfunc_00() = 0;
@@ -820,7 +820,7 @@ public:
     /* 0C */
 
     //! TODO: conflict with UnkStruct_ov019_020d24c8_28_304
-    void func_0201e874(unk32 buttonID, void *param2, void *param3, unk32 param4);
+    void func_0201e874(unk32 buttonID, void* param2, void* param3, unk32 param4);
 };
 
 class UnkSystem2_UnkSubSystem8 : public UnkSystem2_UnkSubSystem8_Base {
@@ -832,14 +832,14 @@ public:
     UnkSystem2_UnkSubSystem8() :
         UnkSystem2_UnkSubSystem8_Base(NULL) {}
 
-    UnkSystem2_UnkSubSystem8(UnkSystem2_UnkSubSystem1_Derived2 *param1) :
+    UnkSystem2_UnkSubSystem8(UnkSystem2_UnkSubSystem1_Derived2* param1) :
         UnkSystem2_UnkSubSystem8_Base(param1) {}
 
-    UnkSystem2_UnkSubSystem8(UnkSystem2_UnkSubSystem1_Derived1 *param1) :
-        UnkSystem2_UnkSubSystem8_Base((UnkSystem2_UnkSubSystem1_Derived2 *) param1) {}
+    UnkSystem2_UnkSubSystem8(UnkSystem2_UnkSubSystem1_Derived1* param1) :
+        UnkSystem2_UnkSubSystem8_Base((UnkSystem2_UnkSubSystem1_Derived2*) param1) {}
 
-    void func_ov000_02064080(void *param1, void *param2, unk32 param3, u16 param4);
-    void func_ov000_0206415c(void *param1, unk32 param2, unk32 param3, unk32 param4);
+    void func_ov000_02064080(void* param1, void* param2, unk32 param3, u16 param4);
+    void func_ov000_0206415c(void* param1, unk32 param2, unk32 param3, unk32 param4);
     void func_ov000_02063f64();
 
     // data_ov000_020b1f8c vtable
@@ -850,40 +850,40 @@ public:
 class UnkStruct2 {
 public:
     /* 00 */ unk32 mUnk_00;
-    /* 04 */ const char *mUnk_04;
+    /* 04 */ const char* mUnk_04;
     /* 08 */ PAD(0x08, 0x10);
     /* 10 */
 
-    UnkStruct2(const char *path, unk32 param2);
+    UnkStruct2(const char* path, unk32 param2);
     ~UnkStruct2();
-    void func_020154ec(const char *param1);
+    void func_020154ec(const char* param1);
 };
 
 struct UnkResult {
-    void *mUnk_00;
-    void *mUnk_04;
-    void *mUnk_08;
+    void* mUnk_00;
+    void* mUnk_04;
+    void* mUnk_08;
     UnkFileSystem3 mUnk_0C;
     UnkFileSystem3 mUnk_1C;
     UnkFileSystem3 mUnk_2C;
 
     UnkResult();
-    UnkResult(const char *path);
-    UnkResult(const char *path, const char *param2, const char *param3);
+    UnkResult(const char* path);
+    UnkResult(const char* path, const char* param2, const char* param3);
     ~UnkResult() {}
 
-    void func_02017520(const char *nscrPath, const char *ncgrPath, const char *nclrPath);
+    void func_02017520(const char* nscrPath, const char* ncgrPath, const char* nclrPath);
 };
 
 struct UnkStruct_StackTitleScreen {
     /* 00 */ unk32 pad[5];
     /* 14 */
 
-    UnkStruct_StackTitleScreen(const char *path, unk32 param1);
+    UnkStruct_StackTitleScreen(const char* path, unk32 param1);
     ~UnkStruct_StackTitleScreen();
 
-    void func_ov000_02059270(unk32 param1, char *param2, unk32 param3);
-    void func_ov000_02059288(unk32 param1, char *param2, unk32 param3);
+    void func_ov000_02059270(unk32 param1, char* param2, unk32 param3);
+    void func_ov000_02059288(unk32 param1, char* param2, unk32 param3);
 };
 
 class MapObject;
@@ -905,7 +905,7 @@ public:
         //! TODO: figure these out
         PlayerType mPlayerType;
         unk32 mUnk_04;
-        void *mUnk_04p;
+        void* mUnk_04p;
     };
     /* 08 */
 
@@ -947,7 +947,7 @@ public:
 };
 
 union UnkStackStruct2;
-extern "C" UnkStackStruct2 *func_ov000_02077590(unk32);
+extern "C" UnkStackStruct2* func_ov000_02077590(unk32);
 union UnkStackStruct2 {
     struct Inner {
         /* 00 */ unk16 mUnk_00;
@@ -965,7 +965,7 @@ union UnkStackStruct2 {
     u32 data[8];
 
     void Copy(unk32 param1) {
-        UnkStackStruct2 *r3 = func_ov000_02077590(param1);
+        UnkStackStruct2* r3 = func_ov000_02077590(param1);
         this->s.mUnk_00     = r3->s.mUnk_00;
         this->s.mUnk_02     = r3->s.mUnk_02;
         this->s.mUnk_04     = r3->s.mUnk_04;
@@ -973,12 +973,12 @@ union UnkStackStruct2 {
         this->s.mUnk_08     = r3->s.mUnk_08;
         this->s.mUnk_0C     = r3->s.mUnk_0C;
 
-        u16 unk_18      = *(volatile u16 *) &r3->s.mUnk_18; //! TODO: Timer?
+        u16 unk_18      = *(volatile u16*) &r3->s.mUnk_18; //! TODO: Timer?
         u16 unk_1A      = r3->s.mUnk_1A;
         this->s.mUnk_18 = unk_18;
         this->s.mUnk_1A = unk_1A;
 
-        u16 unk_1C      = *(volatile u16 *) &r3->s.mUnk_1C; //! TODO: Timer?
+        u16 unk_1C      = *(volatile u16*) &r3->s.mUnk_1C; //! TODO: Timer?
         u16 unk_1E      = r3->s.mUnk_1E;
         this->s.mUnk_1C = unk_1C;
         this->s.mUnk_1E = unk_1E;
@@ -990,7 +990,7 @@ struct UnkStackStruct1 {
     /* 01 */ unk8 mUnk_01;
     /* 02 */ unk8 mUnk_02;
     /* 03 */ unk8 mUnk_03;
-    /* 04 */ MapObject_UnkStruct1 *mUnk_04;
+    /* 04 */ MapObject_UnkStruct1* mUnk_04;
     /* 08 */ unk32 mUnk_08;
     /* 0C */ VecFx32 mUnk_0C;
     /* 18 */ UnkStackStruct2 mUnk_18;
@@ -1007,13 +1007,13 @@ struct UnkSystem7_UnkStruct_00_20_00 {
 };
 
 struct UnkSystem7_UnkStruct_00_20 {
-    /* 00 */ UnkSystem7_UnkStruct_00_20_00 *mUnk_00;
-    /* 04 */ VecFx32 *mUnk_04;
+    /* 00 */ UnkSystem7_UnkStruct_00_20_00* mUnk_00;
+    /* 04 */ VecFx32* mUnk_04;
 };
 
 struct UnkSystem7_UnkStruct_00 {
     /* 00 */ PAD(0x00, 0x20);
-    /* 20 */ UnkSystem7_UnkStruct_00_20 *mUnk_20;
+    /* 20 */ UnkSystem7_UnkStruct_00_20* mUnk_20;
     /* 24 */ unk32 mUnk_24;
     /* 28 */ VecFx32 mUnk_28;
     /* 34 */ PAD(0x34, 0x50);
@@ -1024,26 +1024,26 @@ struct UnkSystem7_UnkStruct_00 {
     /* A0 */ unk32 mUnk_A0;
     /* A4 */ unk16 mUnk_A4;
 
-    void func_ov000_02052c48(VecFx32 *param1, VecFx32 *param2);
+    void func_ov000_02052c48(VecFx32* param1, VecFx32* param2);
 };
 
 class UnkSystem7 {
 public:
-    /* 00 */ UnkSystem7_UnkStruct_00 *mUnk_00;
+    /* 00 */ UnkSystem7_UnkStruct_00* mUnk_00;
     /* 04 */
 
     WEAK UnkSystem7() {
         this->mUnk_00 = NULL;
     }
 
-    UnkSystem7(UnkSystem7_UnkStruct_00 *param1) {
+    UnkSystem7(UnkSystem7_UnkStruct_00* param1) {
         this->mUnk_00 = param1;
     }
 
     ~UnkSystem7();
 
     void func_ov000_020a0334();
-    void func_ov000_020a036c(VecFx32 *param1);
+    void func_ov000_020a036c(VecFx32* param1);
 };
 
 class UnkSystem7_Derived2 : public UnkSystem7 {
@@ -1053,7 +1053,7 @@ public:
     /* 08 */ unk32 mUnk_08;
     /* 0C */
 
-    UnkSystem7_Derived2(UnkSystem7_UnkStruct_00 *param1, unk32 param2, unk32 param3) :
+    UnkSystem7_Derived2(UnkSystem7_UnkStruct_00* param1, unk32 param2, unk32 param3) :
         UnkSystem7(param1),
         mUnk_04(param2),
         mUnk_08(param3) {}
@@ -1064,7 +1064,7 @@ public:
     /* 00 */ UnkSystem7 mUnk_00;
     /* 04 */
 
-    UnkStruct_PlayerGet_ec(UnkSystem7_UnkStruct_00 *param1) :
+    UnkStruct_PlayerGet_ec(UnkSystem7_UnkStruct_00* param1) :
         mUnk_00(param1) {}
 
     UnkStruct_PlayerGet_ec();
@@ -1083,8 +1083,8 @@ public:
 
     // data_ov024_020d7bd0
     /* 00 */ virtual ~UnkActorSystem2() override;
-    /* 08 */ virtual void vfunc_08(Input *pButtons, TouchControl *pTouchControl) override;
-    /* 10 */ virtual void vfunc_10(unk8 *param1) override;
+    /* 08 */ virtual void vfunc_08(Input* pButtons, TouchControl* pTouchControl) override;
+    /* 10 */ virtual void vfunc_10(unk8* param1) override;
 
     void func_ov024_020c4ec0();
     void func_ov024_020c4ed8();
@@ -1101,7 +1101,7 @@ public:
 };
 
 struct UnkDataStruct1 {
-    /* 00 */ void *mUnk_00;
+    /* 00 */ void* mUnk_00;
     /* 04 */ u8 mUnk_04;
     /* 05 */ unk8 mUnk_05;
     /* 06 */ u16 mUnk_06;
@@ -1113,7 +1113,7 @@ struct UnkDataStruct1 {
         this->mUnk_06 |= param1;
     }
 
-    UnkDataStruct1(void *param1, u16 param2) {
+    UnkDataStruct1(void* param1, u16 param2) {
         this->Init();
         this->mUnk_06 |= param2;
         this->mUnk_00 = param1;
@@ -1132,7 +1132,7 @@ struct UnkDataStruct1 {
 
 struct UnkDataStruct4_14_2;
 struct UnkDataStruct2 {
-    /* 00 */ UnkDataStruct4_14_2 *unk_00;
+    /* 00 */ UnkDataStruct4_14_2* unk_00;
     /* 04 */
 
     UnkDataStruct2(unk32 param1);
@@ -1153,7 +1153,7 @@ struct UnkDataStruct4_14 {
     /* 13 */ u8 mUnk_13;
     /* 14 */
 
-    s32 func_ov024_020d1c3c(unk32 *param1, unk32 param2) const;
+    s32 func_ov024_020d1c3c(unk32* param1, unk32 param2) const;
     void func_ov024_020d1c84();
     bool func_ov024_020d1cc8(unk32 param1, unk32 param2) const;
     bool func_ov024_020d1cf4(unk32 param1) const;
@@ -1187,10 +1187,10 @@ struct UnkDataStruct4_14 {
     static const u8 func_ov024_020d1a18(unk32 param1);
     static unk32 func_ov024_020d1a28(u8 param1);
     static u8 func_ov024_020d1a98(unk32 param1, unk32 param2);
-    static void func_ov024_020d1ab8(unk32 param1, unk32 *param2, unk32 *param3);
-    static s32 func_ov024_020d1b98(unk32 *param1, unk32 param2);
+    static void func_ov024_020d1ab8(unk32 param1, unk32* param2, unk32* param3);
+    static s32 func_ov024_020d1b98(unk32* param1, unk32 param2);
     static s32 func_ov024_020d1be0(s32 param1);
-    static void func_ov024_020d1e20(unk16 *param1, unk32 param2);
+    static void func_ov024_020d1e20(unk16* param1, unk32 param2);
     static u8 func_ov024_020d1eac(const unk32 param1);
 };
 
@@ -1207,10 +1207,10 @@ struct UnkDataStruct4 {
     /* 08 */ unk32 mUnk_08;
     /* 0C */ unk32 mUnk_0C;
     /* 10 */ unk32 mUnk_10;
-    /* 14 */ UnkDataStruct4_14_2 *mUnk_14[20];
-    /* 64 */ UnkDataStruct4_14_2 *mUnk_64;
+    /* 14 */ UnkDataStruct4_14_2* mUnk_14[20];
+    /* 64 */ UnkDataStruct4_14_2* mUnk_64;
     /* 68 */ VecFx32 mUnk_68[8];
-    /* C8 */ VecFx32 *mUnk_C8;
+    /* C8 */ VecFx32* mUnk_C8;
     /* CC */ u32 mSceneIndex;
     /* D0 */
 
@@ -1223,8 +1223,8 @@ struct UnkDataStruct4 {
 
     void func_ov024_020d2518();
     void func_ov024_020d251c();
-    void func_ov024_020d2520(EntranceInfo *param1);
-    void func_ov024_020d2538(u32 sceneIndex, u8 roomIndex, UnkDataStruct4_14_2 *param3);
+    void func_ov024_020d2520(EntranceInfo* param1);
+    void func_ov024_020d2538(u32 sceneIndex, u8 roomIndex, UnkDataStruct4_14_2* param3);
     void func_ov024_020d2564();
     void func_ov024_020d258c(u32 sceneIndex, u8 roomIndex);
     void func_ov024_020d26b0(unk32 param1);
@@ -1233,16 +1233,16 @@ struct UnkDataStruct4 {
     void func_ov024_020d280c();
     void func_ov024_020d29b0(unk32 param1, unk32 param2, unk32 param3, unk32 param4, unk32 param5);
     bool func_ov024_020d2a18(unk32 param1, unk32 param2, unk32 param3, unk32 param4, unk32 param5);
-    void func_ov024_020d2b08(unk32 param1, unk32 param2, VecFx32 *param3) const;
+    void func_ov024_020d2b08(unk32 param1, unk32 param2, VecFx32* param3) const;
     void func_ov024_020d2c54(UnkArrayDataType1 param1, unk32 param2);
     void func_ov024_020d2cfc(UnkArrayDataType1 param1, unk32 param2, unk32 param3);
     s32 func_ov024_020d3068() const;
-    bool func_ov024_020d308c(fx32 *param1, fx32 *param2, unk16 param3) const;
+    bool func_ov024_020d308c(fx32* param1, fx32* param2, unk16 param3) const;
     void func_ov024_020d3100();
     void func_ov024_020d3140();
 
-    static void func_ov024_020d2b40(Vec2s *param1, const UnkDataStruct4 *thisx);
-    static void func_ov024_020d2bcc(Vec2s *param1, const UnkDataStruct4 *thisx);
+    static void func_ov024_020d2b40(Vec2s* param1, const UnkDataStruct4* thisx);
+    static void func_ov024_020d2bcc(Vec2s* param1, const UnkDataStruct4* thisx);
 };
 
 struct UnkDataStruct3 {
@@ -1255,10 +1255,10 @@ struct UnkDataStruct3 {
 };
 
 struct InputInformations {
-    void *unk_00;
-    void *unk_04;
-    void *unk_08;
-    void *unk_0C;
+    void* unk_00;
+    void* unk_04;
+    void* unk_08;
+    void* unk_0C;
 };
 
 class MapObjectProfile_Derived5 : public MapObjectProfile_Derived2_20_Base {
@@ -1268,7 +1268,7 @@ public:
 
     MapObjectProfile_Derived5(s32 param1);
     MapObjectProfile_Derived5(u32 param1);
-    MapObjectProfile_Derived5(const char *directory, const char *archiveName, const char *param3, const char *param4,
+    MapObjectProfile_Derived5(const char* directory, const char* archiveName, const char* param3, const char* param4,
                               unk32 param5, unk32 param6) :
         MapObjectProfile_Derived2_20_Base(directory, archiveName, param3, param4, param5, param6) {}
 
@@ -1372,7 +1372,7 @@ struct UnkStackStruct_ov000_02084344 {
     /* 02 */ s16 mUnk_02;
     /* 04 */ unk32 mUnk_04;
 };
-extern "C" UnkStackStruct_ov000_02084344 *func_ov000_02084344(unk32);
+extern "C" UnkStackStruct_ov000_02084344* func_ov000_02084344(unk32);
 
 struct UnkStackStruct_ov017_020c1104 {
     /* 00 */ VecFx32 unk_00;
@@ -1382,8 +1382,8 @@ struct UnkStackStruct_ov017_020c1104 {
     /* 14 */ s16 unk_14[30];
     /* 50 */
 
-    void func_ov017_020c1104(const VecFx32 *param2, s32 param3, u16 param4);
-    void func_ov017_020c117c(const VecFx32 *param2, unk16 param3);
+    void func_ov017_020c1104(const VecFx32* param2, s32 param3, u16 param4);
+    void func_ov017_020c117c(const VecFx32* param2, unk16 param3);
     void func_ov017_020c12fc(u8 param2, unk16 param3);
     void func_ov017_020c13b4();
 };
@@ -1398,16 +1398,16 @@ struct UnkStruct_ov021_02106c5c {
 class UnkStruct_ov031_Items_00_Base;
 struct UnkStruct_ov031_020e5d18_00 {
     /* 00 */ RefStruct mUnk_00;
-    /* 04 */ const VecFx32 *mUnk_04;
-    /* 08 */ const VecFx32 *mUnk_08;
+    /* 04 */ const VecFx32* mUnk_04;
+    /* 08 */ const VecFx32* mUnk_08;
     /* 0C */ s16 mUnk_0C;
-    /* 10 */ VecFx32 *mUnk_10;
-    /* 14 */ UnkStruct_ov031_Items_00_Base *mUnk_14;
+    /* 10 */ VecFx32* mUnk_10;
+    /* 14 */ UnkStruct_ov031_Items_00_Base* mUnk_14;
     /* 18 */
 
     // itcm
-    void func_01ffe6c4(RefStruct ref, const VecFx32 *param2, const VecFx32 *param3, s16 param4, VecFx32 *param5,
-                       UnkStruct_ov031_Items_00_Base *param6);
+    void func_01ffe6c4(RefStruct ref, const VecFx32* param2, const VecFx32* param3, s16 param4, VecFx32* param5,
+                       UnkStruct_ov031_Items_00_Base* param6);
 };
 
 class ActorBomb_unk : public UnkSystem7 {
@@ -1421,7 +1421,7 @@ public:
 };
 
 struct UnkDataStruct5 {
-    const char *entries[64];
+    const char* entries[64];
     u32 numEntries;
 };
 
@@ -1445,9 +1445,9 @@ class PlayerLinkActor;
 class PlayerLinkActor_9C;
 class PlayerLinkActor_A0;
 struct PlayerLinkActor_A0_84 {
-    /* 00 */ UnkStruct_027e0ce0_40 *unk_00;
-    /* 04 */ PlayerLinkActor *mpLink;
-    /* 08 */ PlayerLinkActor_9C *unk_08;
-    /* 0C */ PlayerLinkActor_A0 *unk_0C;
+    /* 00 */ UnkStruct_027e0ce0_40* unk_00;
+    /* 04 */ PlayerLinkActor* mpLink;
+    /* 08 */ PlayerLinkActor_9C* unk_08;
+    /* 0C */ PlayerLinkActor_A0* unk_0C;
     /* 10 */
 };

@@ -40,7 +40,7 @@ public:
     MapObjectProfileUnkRLSG();
     ~MapObjectProfileUnkRLSG();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkRLSG *GetProfile();
+    static MapObjectProfileUnkRLSG* GetProfile();
 };

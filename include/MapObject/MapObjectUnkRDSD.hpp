@@ -33,7 +33,7 @@ public:
     MapObjectProfileUnkRDSD();
     ~MapObjectProfileUnkRDSD();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkRDSD *GetProfile();
+    static MapObjectProfileUnkRDSD* GetProfile();
 };

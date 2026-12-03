@@ -16,7 +16,7 @@ UnkStruct_027e0ce0_40_Base_78::~UnkStruct_027e0ce0_40_Base_78() {}
 THUMB_END
 
 //! TODO: make it work with inlines
-void UnkStruct_027e0ce0_40_Base_78::func_ov031_020dcd9c(const VecFx32 *param1, VecFx32 *param2) {
+void UnkStruct_027e0ce0_40_Base_78::func_ov031_020dcd9c(const VecFx32* param1, VecFx32* param2) {
     u16 var_r1;
     s32 temp_r1;
     u16 var_r2;
@@ -25,7 +25,7 @@ void UnkStruct_027e0ce0_40_Base_78::func_ov031_020dcd9c(const VecFx32 *param1, V
     bool var_ip_2;
     bool var_lr;
     u16 temp_r3;
-    Actor *temp_r0;
+    Actor* temp_r0;
 
     STACK_PAD(4);
 
@@ -91,7 +91,7 @@ void UnkStruct_027e0ce0_40_Base_78::func_ov031_020dcd9c(const VecFx32 *param1, V
 }
 
 //! TODO: make it work with inlines
-void UnkStruct_027e0ce0_40_Base_78::func_ov031_020dcea4(UnkAngleStruct *pAngle, UnkStruct_027e0ce0_40_Base_78 *thisx,
+void UnkStruct_027e0ce0_40_Base_78::func_ov031_020dcea4(UnkAngleStruct* pAngle, UnkStruct_027e0ce0_40_Base_78* thisx,
                                                         UnkAngleStruct angle) {
     bool var_r2;
     bool var_r2_2;
@@ -158,7 +158,7 @@ void UnkStruct_027e0ce0_40_Base_78::func_ov031_020dcea4(UnkAngleStruct *pAngle, 
 }
 
 //! TODO: make it work with inlines
-bool UnkStruct_027e0ce0_40_Base_78::func_ov031_020dcfb4(VecFx32 *param1) {
+bool UnkStruct_027e0ce0_40_Base_78::func_ov031_020dcfb4(VecFx32* param1) {
     u16 var_r1;
     s32 temp_r1;
     u16 var_r2;
@@ -167,7 +167,7 @@ bool UnkStruct_027e0ce0_40_Base_78::func_ov031_020dcfb4(VecFx32 *param1) {
     bool var_ip_2;
     bool var_lr;
     u16 temp_r3;
-    Actor *temp_r0;
+    Actor* temp_r0;
 
     STACK_PAD(4);
 
@@ -194,7 +194,7 @@ bool UnkStruct_027e0ce0_40_Base_78::func_ov031_020dcfb4(VecFx32 *param1) {
     }
 
     if (var_ip) {
-        VecFx32 *pVec = data_027e0ce0->func_01fff168(PlayerType_Zelda);
+        VecFx32* pVec = data_027e0ce0->func_01fff168(PlayerType_Zelda);
         param1->x     = pVec->x;
         param1->y     = pVec->y;
         param1->z     = pVec->z;

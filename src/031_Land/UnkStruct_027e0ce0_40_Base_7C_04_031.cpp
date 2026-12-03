@@ -38,10 +38,10 @@ UnkStruct_027e0ce0_40_Base_7C_04_Base::UnkStruct_027e0ce0_40_Base_7C_04_Base() :
     mUnk_04(data_027e0ce0->mUnk_1C->func_ov000_0208ed30(0x00, 0x01, data_ov031_02110724)),
     mUnk_64(this->mUnk_04.mpModel),
     mUnk_A4(0x03) {
-    UnkStruct_027e0ce0_1C *temp_r6 = data_027e0ce0->mUnk_1C;
+    UnkStruct_027e0ce0_1C* temp_r6 = data_027e0ce0->mUnk_1C;
 
     for (u32 var_r4 = 0; var_r4 < ARRAY_LEN(this->mUnk_A8); var_r4++) {
-        const char *ptr = data_ov031_02110734[0].unk_04;
+        const char* ptr = data_ov031_02110734[0].unk_04;
         this->mUnk_A8[var_r4] =
             temp_r6->func_ov000_0208ee94(0x00, 0x01, ptr + (var_r4 * sizeof(UnkStruct_ov031_02110738)), 0x00);
     }
@@ -54,7 +54,7 @@ UnkStruct_027e0ce0_40_Base_7C_04_Base::UnkStruct_027e0ce0_40_Base_7C_04_Base() :
 THUMB_END
 
 void UnkStruct_027e0ce0_40_Base_7C_04_Base::func_ov031_020dcad0(s32 index) {
-    const UnkStruct_ov031_02110738 *ptr = &data_ov031_02110734[1];
+    const UnkStruct_ov031_02110738* ptr = &data_ov031_02110734[1];
     this->mUnk_64.mUnk_00.func_ov000_020577a4(this->mUnk_A8[index], 0x00, ptr[index].unk_00);
     this->mUnk_A4 = index;
 }

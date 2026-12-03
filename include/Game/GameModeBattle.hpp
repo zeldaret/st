@@ -25,5 +25,5 @@ public:
     // overlay 1
     void func_ov001_020bfd84(unk32 param1);
 
-    static GameModeBase *Create();
+    static GameModeBase* Create();
 };

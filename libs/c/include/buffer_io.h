@@ -8,8 +8,8 @@
 extern "C" {
 #endif
 
-int __flush_buffer(FILE *file, size_t *length);
-void __prep_buffer(FILE *file);
+int __flush_buffer(FILE* file, size_t* length);
+void __prep_buffer(FILE* file);
 
 #ifdef __cplusplus
 }

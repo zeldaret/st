@@ -18,7 +18,7 @@ s8 UnkStruct_027e0ce0_34::func_ov024_020d3c54(unk32 param1) {
     return data_ov024_020d7570[param1];
 }
 
-void UnkStruct_027e0ce0_34::func_ov024_020d3c60(SaveFile_00000_0000_Data_D8 *param1) {
+void UnkStruct_027e0ce0_34::func_ov024_020d3c60(SaveFile_00000_0000_Data_D8* param1) {
     param1->spiritTrackFlags = this->mSpiritTrackFlags;
 
     for (s32 i = 0; i < ARRAY_LEN(param1->unk_60); i++) {
@@ -81,7 +81,7 @@ unk32 UnkStruct_027e0ce0_34::func_ov024_020d3d20() {
 }
 
 void UnkStruct_027e0ce0_34::func_ov024_020d3d80(unk32 param1) {
-    unk32 *puVar1;
+    unk32* puVar1;
 
     this->mUnk_24 = param1;
 
@@ -112,7 +112,7 @@ u32 UnkStruct_027e0ce0_34::func_ov024_020d3dc0(unk32 param1, unk32 param2) {
 
 bool UnkStruct_027e0ce0_34::func_ov024_020d3dcc() {
     //! TODO: fake match?
-    for (int i = 0; i < *(volatile unk32 *) &this->mUnk_2C; i++) {
+    for (int i = 0; i < *(volatile unk32*) &this->mUnk_2C; i++) {
         if (this->mUnk_00[i] == 3) {
             return true;
         }
@@ -152,7 +152,7 @@ void UnkStruct_027e0ce0_34::func_ov024_020d3e30(unk32 param1, unk32 param2) {
     this->func_ov024_020d3d80(this->func_ov024_020d3d20());
 }
 
-void *UnkStruct_027e0ce0_34::func_ov024_020d3e68(unk32 param1) {
+void* UnkStruct_027e0ce0_34::func_ov024_020d3e68(unk32 param1) {
     unk32 iVar1 = this->func_ov024_020d3e0c(param1);
     unk32 iVar2 = this->func_ov024_020d3dec(param1);
     return NNS_G3dGetMdl(data_027e0d00->mUnk_020[iVar2][iVar1]->mUnk_50);
@@ -238,7 +238,7 @@ void UnkStruct_027e0ce0_34::func_ov024_020d404c() {
     this->func_ov024_020d4098(temp1, temp2);
 }
 
-void UnkStruct_027e0ce0_34::func_ov024_020d4098(s32 *param1, s32 *param2) {
+void UnkStruct_027e0ce0_34::func_ov024_020d4098(s32* param1, s32* param2) {
     s32 value1;
     s32 value2;
     s32 var_r6 = 0;

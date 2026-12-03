@@ -39,7 +39,7 @@ public:
     MapObjectProfileUnkBREX();
     ~MapObjectProfileUnkBREX();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkBREX *GetProfile();
+    static MapObjectProfileUnkBREX* GetProfile();
 };

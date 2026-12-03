@@ -27,7 +27,7 @@ public:
 
     ActorProfileUnkNTTZ();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkNTTZ *GetProfile();
+    static ActorProfileUnkNTTZ* GetProfile();
 };
