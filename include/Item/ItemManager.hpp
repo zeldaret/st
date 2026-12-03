@@ -53,15 +53,19 @@ public:
 
 class UnkStruct_ItemManager_20_00_20 {
 public:
-    /* 00 */ unk32 mUnk_00;
+    /* 00 */ VecFx32 mUnk_00;
+    /* 0C */ u16 mUnk_0C;
+    /* 0E */ u8 mUnk_0E;
+    /* 0F */ u8 mUnk_0F;
+    /* 10 */
 
     // overlay 31
     void func_ov031_020e096c();
     unk32 func_ov031_020e098c(VecFx32* param1);
     void func_ov031_020e09ec(bool param1, bool param2);
-    void func_ov031_020e0ad4(VecFx32* param1);
-    void func_ov031_020e0b08(VecFx32* param1);
-    void func_ov031_020e0b38(RefStruct ref, unk32 param1);
+    void func_ov031_020e0ad4(const VecFx32* param1);
+    void func_ov031_020e0b08(const VecFx32* param1);
+    void func_ov031_020e0b38(RefStruct ref, bool param2);
 };
 
 class UnkStruct_ItemManager_20_00 {
@@ -71,15 +75,12 @@ public:
     /* 08 */ UnkStruct_ItemManager_20_00_08 mUnk_08;
     /* 1C */ u32 mUnk_1C;
     /* 20 */ UnkStruct_ItemManager_20_00_20 mUnk_20;
-    /* 24 */ PAD(0x24, 0x2C);
-    /* 2C */ unk16 mUnk_2C;
-    /* 2E */ unk16 mUnk_2E; // pad?
     /* 30 */
 
     UnkStruct_ItemManager_20_00() :
         mUnk_00(0),
-        mUnk_04(0),
-        mUnk_2C(0) {
+        mUnk_04(0) {
+        this->mUnk_20.mUnk_0C = 0x00;
         this->mUnk_20.func_ov031_020e096c();
         this->func_ov031_020dba40();
     }
