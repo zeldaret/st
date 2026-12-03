@@ -14,21 +14,116 @@ class ItemManager;
 class LinkStateBase;
 union UnkStruct_027e0478;
 
-class PlayerLinkActor_A0_10 {
+class PlayerLinkActor_A0_10_14_174 {
 public:
-    /* 00 (vtable) */
-    /* 04 */ RefStruct mUnk_04;
+    /* 00 */ unk32 mUnk_00;
+    /* 04 */ UnkSystem7 mUnk_04[4];
+    /* 14 */
 
-    /* 00 */ virtual ~PlayerLinkActor_A0_10();
+    PlayerLinkActor_A0_10_14_174();
 
-    // overlay 31
-    void func_ov031_020e076c();
-    bool func_ov031_020e07d0();
+    ~PlayerLinkActor_A0_10_14_174() {
+        this->func_ov095_02179cd0();
+    }
+
+    // overlay 95
+    void func_ov095_02179cd0();
+};
+
+class PlayerLinkActor_A0_10_14_18C_0C {
+public:
+    /* 00 */ UnkSystem7 mUnk_00[2];
+    /* 08 */
+
+    PlayerLinkActor_A0_10_14_18C_0C();
+};
+
+class PlayerLinkActor_A0_10_14_18C {
+public:
+    /* 00 */ PAD(0x00, 0x0C);
+    /* 0C */ PlayerLinkActor_A0_10_14_18C_0C mUnk_0C[3];
+
+    PlayerLinkActor_A0_10_14_18C(ModelRender* pModelRender);
+
+    ~PlayerLinkActor_A0_10_14_18C() {
+        this->func_ov095_02179ba8();
+    }
+
+    // overlay 95
+    void func_ov095_02179ba8();
+};
+
+class PlayerLinkActor_A0_10_14 : public UnkStruct_PlayerGet_74_base {
+public:
+    /* 000 (base) */
+    /* 014 */ ModelRender mUnk_14;
+    /* 074 */ UnkSystem5 mUnk_74;
+    /* 094 */ unk32 mUnk_94;
+    /* 098 */ PAD(0x98, 0xC4);
+    /* 0C4 */ UnkSystem5 mUnk_C4;
+    /* 0E4 */ unk32 mUnk_E4;
+    /* 0E8 */ PAD(0xE8, 0x104);
+    /* 104 */ UnkSystem5 mUnk_104;
+    /* 124 */ unk32 mUnk_124;
+    /* 128 */ PAD(0x128, 0x174);
+    /* 174 */ PlayerLinkActor_A0_10_14_174 mUnk_174;
+    /* 188 */ unk32 mUnk_188;
+    /* 18C */ PlayerLinkActor_A0_10_14_18C mUnk_18C;
+    /* 1B0 */ unk32 mUnk_1B0;
+    /* 1B4 */
+
+    PlayerLinkActor_A0_10_14();
+
+    // data_ov095_02181020
+    /* 00 */ virtual void vfunc_00(unk32 param1, unk32 param2) override;
+
+    // overlay 95
+    bool func_ov095_02180ac4();
+    void func_ov095_02180b00();
+    void func_ov095_02180b70();
+    void func_ov095_02180c34();
 };
 
 class PlayerLinkActor_A0_14_Base {
 public:
     ~PlayerLinkActor_A0_14_Base();
+};
+
+class PlayerLinkActor_A0_10 : public PlayerLinkActor_A0_14_Base {
+public:
+    /* 00 (vtable) */
+    /* 04 */ RefStruct mUnk_04;
+    /* 08 */ UnkSystem6_Derived2 mUnk_08;
+    /* 14 */ PlayerLinkActor_A0_10_14* mUnk_14;
+    /* 18 */
+
+    const bool UnkCheck1() const {
+        if (this->mUnk_14 != NULL) {
+            if (this->mUnk_14->mUnk_1B0 > 0 || this->mUnk_14->func_ov095_02180ac4()) {
+                return true;
+            }
+
+            return false;
+        }
+
+        return false;
+    }
+
+    PlayerLinkActor_A0_10();
+
+    // data_ov031_02112bdc
+    /* 00 */ virtual ~PlayerLinkActor_A0_10();
+    /* 08 */ virtual void vfunc_08();
+
+    // overlay 0
+    void func_ov000_0208c6d4(ModelRenderBase* param1, unk32 param2);
+
+    // overlay 31
+    void func_ov031_020e076c();
+    bool func_ov031_020e07d0();
+    bool func_ov031_020e0888();
+    void func_ov031_020e08a4();
+    void func_ov031_020e08f4();
 };
 
 class PlayerLinkActor_A0_14 : public PlayerLinkActor_A0_14_Base {
