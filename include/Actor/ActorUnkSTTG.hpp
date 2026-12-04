@@ -14,22 +14,11 @@
 
 class UnkStruct_ov094_02177670 : public ModelRender_ov000_020b1a1c {
 public:
-    ActorUnkSTTG_C4(Actor* param1);
-
-    UnkStruct_ov094_02177670(G3d_Model* pModel) :
-        ModelRender_ov000_020b1a1c(pModel) {};
-};
-
-class UnkStruct_ov094_02177610 : public UnkStruct_ov031_Items_00_Base {
-public:
     /* 00 (vtable) */
     /* 04 */ VecFx32* mUnk_04;
 
-    UnkStruct_ov094_02177610(VecFx32* param1) :
-        mUnk_04(param1) {}
-
-    // /* 00 */ virtual ~UnkStruct_ov094_02177610();
-    /* 08 */ virtual bool vfunc_08(const UnkStruct_ov031_020f3310* param1, unk32 param2);
+    UnkStruct_ov094_02177670(G3d_Model* pModel) :
+        ModelRender_ov000_020b1a1c(pModel) {};
 };
 
 class UnkStruct_ov094_02177600 : public Actor_9C {
@@ -41,12 +30,14 @@ public:
         Actor_9C() {};
 };
 
-enum ActorUnkSTTGState_ {
-    ActorUnkSTTGState_0,
-    ActorUnkSTTGState_1,
-    ActorUnkSTTGState_2,
-    ActorUnkSTTGState_3,
-    ActorUnkSTTGState_Max,
+struct UnkStruct_func_ov094_0216a5d4_0 {
+    /* 00 */ PAD(0x0, 0x4);
+    /* 04 */ VecFx32* vec;
+};
+
+struct UnkStruct_func_ov094_0216a5d4_1 {
+    /* 00 */ PAD(0x0, 0x8);
+    /* 08 */ VecFx16 vec;
 };
 
 class ActorUnkSTTG : public Actor {
@@ -84,6 +75,8 @@ public:
     /* 2C */ virtual void vfunc_2C(unk32 param1) override;
 
     void func_ov094_0216a4fc(void);
+    static unk32 func_ov094_0216a5d4(UnkStruct_func_ov094_0216a5d4_0* param1, UnkStruct_func_ov094_0216a5d4_1* param2);
+    void func_ov094_0216a74c(void);
     void func_ov094_0216a760(ActorState state);
     void func_ov094_0216a84c(void);
     void func_ov094_0216a870(void);
@@ -94,6 +87,7 @@ public:
     static void func_ov094_0216aec0(VecFx32* vec, ActorUnkSTTG* actor);
     void func_ov094_0216aee8(void);
     static void func_ov094_0216b150(VecFx32* vec, ActorUnkSTTG* actor);
+    void func_ov094_0216b1a4(void);
 };
 
 class ActorProfileUnkSTTG : public ActorProfile_Derived1 {

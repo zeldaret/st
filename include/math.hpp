@@ -67,10 +67,6 @@ struct VecFx32Cpp {
         return &this->vec;
     }
 
-    VecFx32* operator&() {
-        return &this->vec;
-    }
-
     void Set(fx32 X, fx32 Y, fx32 Z) {
         VecFx32_Init(X, Y, Z, &this->vec);
     }
