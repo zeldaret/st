@@ -1972,9 +1972,9 @@ data_ov031_02110724 kind:data(any) addr:0x02110724 local
 data_ov031_02110734 kind:data(any) addr:0x02110734 local
 data_ov031_02110770 kind:data(any) addr:0x02110770 local
 data_ov031_02110798 kind:data(any) addr:0x02110798 local
-data_ov031_02110874 kind:data(byte[0x12]) addr:0x02110874 local
-data_ov031_02110886 kind:data(byte[0x12]) addr:0x02110886 local
-data_ov031_02110898 kind:data(byte[0x12]) addr:0x02110898 local
+data_ov031_02110874 kind:data(byte[18]) addr:0x02110874 local
+data_ov031_02110886 kind:data(byte[18]) addr:0x02110886 local
+data_ov031_02110898 kind:data(byte[18]) addr:0x02110898 local
 data_ov031_021108ac kind:data(any) addr:0x021108ac local
 data_ov031_021108c0 kind:data(any) addr:0x021108c0 local
 data_ov031_021108d4 kind:data(any) addr:0x021108d4 ambiguous

@@ -971,7 +971,7 @@ data_ov058_0215716c kind:bss addr:0x0215716c ambiguous
 data_ov058_021571e4 kind:bss addr:0x021571e4
 data_ov058_021571e8 kind:bss addr:0x021571e8
 data_ov058_021571f4 kind:bss addr:0x021571f4
-data_ov058_02157110 kind:bss(size=1) addr:0x02157230
+data_ov058_02157110 kind:bss(size=0x1) addr:0x02157230
 _ZGVN15ProfileInstanceI20ActorProfileWhipBirdE8sProfileE kind:bss addr:0x02157234
 @9831 kind:bss addr:0x02157238
 _ZN15ProfileInstanceI20ActorProfileWhipBirdE8sProfileE kind:bss addr:0x02157244
