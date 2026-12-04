@@ -5,6 +5,9 @@
     .data       start:0x020b1940 end:0x020b4ea0 kind:data align:32
     .bss        start:0x020b4ea0 end:0x020b6500 kind:bss align:32
 
+src/000_Second/data_020aa88c.cpp:
+    .rodata     start:0x020aa86c end:0x020aaa74
+
 src/000_Second/Game/GameModeManagerBase_104_0C.cpp:
     complete
     .text       start:0x02061a6c end:0x02061ac4
@@ -26,6 +29,16 @@ src/000_Second/UnkSystem1_Derived1.cpp:
     complete
     .text       start:0x02067224 end:0x02067488
     .data       start:0x020b207c end:0x020b20b0
+
+src/000_Second/Player/PlayerLinkActor_A0_000.cpp:
+    .text       start:0x02091c8c end:0x02094404
+    .init       start:0x020b044c end:0x020b0740
+    .ctor       start:0x020b18d8 end:0x020b18dc
+    .data       start:0x020b2ccc end:0x020b2e40
+
+src/000_Second/Player/data_ov000_020b2e60.cpp:
+    complete
+    .data       start:0x020b2e40 end:0x020b2f38
 
 src/000_Second/Actor/Actor.cpp:
     complete
@@ -124,16 +137,3 @@ src/000_Second/Item/TreasureManager.cpp:
     .text       start:0x020a9a9c end:0x020aa204
     .rodata     start:0x020afd48 end:0x020afeb8
     .data       start:0x020b4e40 end:0x020b4ea0
-
-src/000_Second/data_020aa88c.cpp:
-    .rodata     start:0x020aa86c end:0x020aaa74
-
-src/000_Second/Player/PlayerLinkActor_A0_000.cpp:
-    .data       start:0x020b2ccc end:0x020b2e40
-    .init       start:0x020b044c end:0x020b0740
-    .text       start:0x02091c8c end:0x02094404
-    .ctor       start:0x020b18d8 end:0x020b18dc
-
-src/000_Second/Player/data_ov000_020b2e60.cpp:
-    complete
-    .data       start:0x020b2e40 end:0x020b2f38

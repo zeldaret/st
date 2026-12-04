@@ -5,6 +5,12 @@
     .data       start:0x020b1960 end:0x020b4ec0 kind:data align:32
     .bss        start:0x020b4ec0 end:0x020b6520 kind:bss align:32
 
+src/000_Second/data_020aa88c.cpp:
+    .rodata     start:0x020aa88c end:0x020aaa94
+
+src/000_Second/Player/data_ov000_020ad02c.cpp:
+    .rodata     start:0x020ad02c end:0x020adc5c
+
 src/000_Second/UnkStruct_ov000_020b1c10.cpp:
     .text       start:0x0205b324 end:0x0205b38c
     .data       start:0x020b1c08 end:0x020b1c14
@@ -30,6 +36,16 @@ src/000_Second/UnkSystem1_Derived1.cpp:
     complete
     .text       start:0x02067244 end:0x020674a8
     .data       start:0x020b209c end:0x020b20d0
+
+src/000_Second/Player/PlayerLinkActor_A0_000.cpp:
+    .text       start:0x02091cac end:0x02094424
+    .init       start:0x020b046c end:0x020b0760
+    .ctor       start:0x020b18f8 end:0x020b18fc
+    .data       start:0x020b2cec end:0x020b2e60
+
+src/000_Second/Player/data_ov000_020b2e60.cpp:
+    complete
+    .data       start:0x020b2e60 end:0x020b2f58
 
 src/000_Second/Actor/Actor.cpp:
     complete
@@ -93,9 +109,6 @@ src/000_Second/MapObject/MapObjectPot_Base.cpp:
     .text       start:0x0209d700 end:0x0209db74
     .data       start:0x020b35c8 end:0x020b3628
 
-src/000_Second/data_020aa88c.cpp:
-    .rodata     start:0x020aa88c end:0x020aaa94
-
 src/000_Second/MapObject/MapObjectSwitchStep.cpp:
     .text       start:0x0209dce0 end:0x0209e3f8
     .rodata     start:0x020af550 end:0x020af574
@@ -135,16 +148,3 @@ src/000_Second/Item/TreasureManager.cpp:
     .text       start:0x020a9abc end:0x020aa224
     .rodata     start:0x020afd68 end:0x020afed8
     .data       start:0x020b4e60 end:0x020b4ec0
-
-src/000_Second/Player/PlayerLinkActor_A0_000.cpp:
-    .data       start:0x020b2cec end:0x020b2e60
-    .init       start:0x020b046c end:0x020b0760
-    .ctor       start:0x020b18f8 end:0x020b18fc
-    .text       start:0x02091cac end:0x02094424
-
-src/000_Second/Player/data_ov000_020b2e60.cpp:
-    complete
-    .data       start:0x020b2e60 end:0x020b2f58
-
-src/000_Second/Player/data_ov000_020ad02c.cpp:
-    .rodata     start:0x020ad02c end:0x020adc5c
