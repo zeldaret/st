@@ -123,7 +123,7 @@ bool UnkStruct_ItemManager_20_00::func_ov031_020dbd98(RefStruct ref, VecFx32* pa
         this->mUnk_1C = 4;
     }
 
-    unk32 value = this->mUnk_08.func_ov031_020e1154(this->mUnk_00);
+    unk32 value = this->mUnk_08.func_ov031_020e1154(this->mUnk_00, param2, param3);
     VecFx32 vec;
 
     switch (value) {

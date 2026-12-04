@@ -607,6 +607,7 @@ config.libs = [
             Object("031_Land/Player/PlayerLinkActor_A0_10_031.cpp"),
             Object("031_Land/UnkStruct_ItemManager_20_00_20_031.cpp"),
             Object("031_Land/code_020e0c34_031.cpp"),
+            Object("031_Land/UnkStruct_ItemManager_20_00_08_031.cpp"),
             Object("031_Land/Actor/ActorCharacter.cpp"),
             Object("031_Land/Actor/ActorRupee.cpp"),
             Object("031_Land/Actor/ActorShotArrow.cpp"),

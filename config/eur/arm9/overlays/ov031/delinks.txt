@@ -158,13 +158,22 @@ src/031_Land/Player/LinkStateHit_BC_031.cpp:
     .rodata     start:0x02110874 end:0x021108AC
 
 src/031_Land/Player/PlayerLinkActor_A0_10_031.cpp:
+    complete
     .text       start:0x020e0624 end:0x020e096c
+    .data       start:0x02112bd4 end:0x02112be8
+    .rodata     start:0x021108ac end:0x021108d4
 
 src/031_Land/UnkStruct_ItemManager_20_00_20_031.cpp:
+    complete
     .text       start:0x020e096c end:0x020e0c34
 
 src/031_Land/code_020e0c34_031.cpp:
-    .text       start:0x020e0c34 end:0x020e14c4
+    complete
+    .text       start:0x020e0c34 end:0x020e0fa8
+
+src/031_Land/UnkStruct_ItemManager_20_00_08_031.cpp:
+    .text       start:0x020e0fa8 end:0x020e14c4
+    .rodata     start:0x021109e4 end:0x021109fc
 
 src/031_Land/Actor/ActorBomb.cpp:
     complete

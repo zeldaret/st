@@ -277,33 +277,33 @@ _ZN15LinkStateHit_BC19func_ov031_020e0284E14UnkAngleStructiP7VecFx32 kind:functi
 _ZN15LinkStateHit_BC19func_ov031_020e0368E14UnkAngleStructi kind:function(arm,size=0x1e8) addr:0x020e0368
 _ZN15LinkStateHit_BC19func_ov031_020e0550E14UnkAngleStructi kind:function(arm,size=0xac) addr:0x020e0550
 _ZN15LinkStateHit_BC19func_ov031_020e05fcEv kind:function(arm,size=0x28) addr:0x020e05fc
-func_ov031_020e0624 kind:function(thumb,size=0x4c) addr:0x020e0624
-func_ov031_020e0670 kind:function(thumb,size=0x68) addr:0x020e0670
-func_ov031_020e06d8 kind:function(thumb,size=0x70) addr:0x020e06d8
-func_ov031_020e0748 kind:function(arm,size=0x24) addr:0x020e0748
+_ZN21PlayerLinkActor_A0_10C1Ev kind:function(thumb,size=0x4c) addr:0x020e0624
+_ZN21PlayerLinkActor_A0_10D1Ev kind:function(thumb,size=0x68) addr:0x020e0670
+_ZN21PlayerLinkActor_A0_10D0Ev kind:function(thumb,size=0x70) addr:0x020e06d8
+_ZN31PlayerLinkActor_A0_10_14_18C_0CD1Ev kind:function(arm,size=0x24) addr:0x020e0748
 _ZN21PlayerLinkActor_A0_1019func_ov031_020e076cEv kind:function(thumb,size=0x64) addr:0x020e076c
 _ZN21PlayerLinkActor_A0_1019func_ov031_020e07d0Ev kind:function(arm,size=0xb8) addr:0x020e07d0
-func_ov031_020e0888 kind:function(arm,size=0x1c) addr:0x020e0888
-func_ov031_020e08a4 kind:function(arm,size=0x50) addr:0x020e08a4
-func_ov031_020e08f4 kind:function(arm,size=0x30) addr:0x020e08f4
-func_ov031_020e0924 kind:function(arm,size=0x48) addr:0x020e0924
+_ZN21PlayerLinkActor_A0_1019func_ov031_020e0888Ev kind:function(arm,size=0x1c) addr:0x020e0888
+_ZN21PlayerLinkActor_A0_1019func_ov031_020e08a4Ev kind:function(arm,size=0x50) addr:0x020e08a4
+_ZN21PlayerLinkActor_A0_1019func_ov031_020e08f4Ev kind:function(arm,size=0x30) addr:0x020e08f4
+_ZN21PlayerLinkActor_A0_108vfunc_08Ev kind:function(arm,size=0x48) addr:0x020e0924
 _ZN30UnkStruct_ItemManager_20_00_2019func_ov031_020e096cEv kind:function(arm,size=0x20) addr:0x020e096c
 _ZN30UnkStruct_ItemManager_20_00_2019func_ov031_020e098cEP7VecFx32 kind:function(arm,size=0x60) addr:0x020e098c
 _ZN30UnkStruct_ItemManager_20_00_2019func_ov031_020e09ecEbb kind:function(arm,size=0xe8) addr:0x020e09ec
-_ZN30UnkStruct_ItemManager_20_00_2019func_ov031_020e0ad4EP7VecFx32 kind:function(arm,size=0x34) addr:0x020e0ad4
-_ZN30UnkStruct_ItemManager_20_00_2019func_ov031_020e0b08EP7VecFx32 kind:function(arm,size=0x30) addr:0x020e0b08
-_ZN30UnkStruct_ItemManager_20_00_2019func_ov031_020e0b38E9RefStructi kind:function(arm,size=0xfc) addr:0x020e0b38
+_ZN30UnkStruct_ItemManager_20_00_2019func_ov031_020e0ad4EPK7VecFx32 kind:function(arm,size=0x34) addr:0x020e0ad4
+_ZN30UnkStruct_ItemManager_20_00_2019func_ov031_020e0b08EPK7VecFx32 kind:function(arm,size=0x30) addr:0x020e0b08
+_ZN30UnkStruct_ItemManager_20_00_2019func_ov031_020e0b38E9RefStructb kind:function(arm,size=0xfc) addr:0x020e0b38
 _ZN29UnkStruct_027e0ce0_40_Base_7419func_ov031_020e0c34Ev kind:function(arm,size=0x44) addr:0x020e0c34
-func_ov031_020e0c78 kind:function(arm,size=0x24) addr:0x020e0c78
-func_ov031_020e0c9c kind:function(arm,size=0x54) addr:0x020e0c9c
-func_ov031_020e0cf0 kind:function(arm,size=0xa8) addr:0x020e0cf0
-func_ov031_020e0d98 kind:function(arm,size=0x198) addr:0x020e0d98
-func_ov031_020e0f30 kind:function(arm,size=0x78) addr:0x020e0f30
+_ZN5Actor21IsWhipBirdOrPropellerEj kind:function(arm,size=0x24) addr:0x020e0c78
+_ZN5Actor19func_ov031_020e0c9cEjb kind:function(arm,size=0x54) addr:0x020e0c9c
+_ZN5Actor19func_ov031_020e0cf0E9RefStruct kind:function(arm,size=0xa8) addr:0x020e0cf0
+_Z19func_ov031_020e0d98i9RefStructPK7VecFx32PK6Sphere14UnkAngleStruct kind:function(arm,size=0x198) addr:0x020e0d98
+_ZN12ActorUnkITWP19func_ov031_020e0f30E9RefStruct kind:function(arm,size=0x78) addr:0x020e0f30
 _ZN30UnkStruct_ItemManager_20_00_0819func_ov031_020e0fa8Ev kind:function(arm,size=0x30) addr:0x020e0fa8
-func_ov031_020e0fd8 kind:function(arm,size=0x50) addr:0x020e0fd8
-func_ov031_020e1028 kind:function(arm,size=0x84) addr:0x020e1028
+_ZN30UnkStruct_ItemManager_20_00_0819func_ov031_020e0fd8Ej kind:function(arm,size=0x50) addr:0x020e0fd8
+_ZN30UnkStruct_ItemManager_20_00_0819func_ov031_020e1028Ev kind:function(arm,size=0x84) addr:0x020e1028
 _ZN30UnkStruct_ItemManager_20_00_0819func_ov031_020e10acE9RefStructii kind:function(arm,size=0xa8) addr:0x020e10ac
-_ZN30UnkStruct_ItemManager_20_00_0819func_ov031_020e1154E9RefStruct kind:function(arm,size=0x354) addr:0x020e1154
+_ZN30UnkStruct_ItemManager_20_00_0819func_ov031_020e1154E9RefStructPK7VecFx32PS1_ kind:function(arm,size=0x354) addr:0x020e1154
 _ZN30UnkStruct_ItemManager_20_00_0819func_ov031_020e14a8Ev kind:function(arm,size=0x1c) addr:0x020e14a8
 _ZN16ActorProfileBomb10GetProfileEv kind:function(arm,size=0xc) addr:0x020e14c4
 _ZN16ActorProfileBomb6CreateEv kind:function(arm,size=0x24) addr:0x020e14d0
@@ -1975,19 +1975,16 @@ data_ov031_02110798 kind:data(any) addr:0x02110798 local
 data_ov031_02110874 kind:data(byte[0x12]) addr:0x02110874 local
 data_ov031_02110886 kind:data(byte[0x12]) addr:0x02110886 local
 data_ov031_02110898 kind:data(byte[0x12]) addr:0x02110898 local
-data_ov031_021108ac kind:data(any) addr:0x021108ac
-data_ov031_021108c0 kind:data(any) addr:0x021108c0
+data_ov031_021108ac kind:data(any) addr:0x021108ac local
+data_ov031_021108c0 kind:data(any) addr:0x021108c0 local
 data_ov031_021108d4 kind:data(any) addr:0x021108d4 ambiguous
 data_ov031_021108d8 kind:data(any) addr:0x021108d8 ambiguous
 data_ov031_021108f8 kind:data(any) addr:0x021108f8 ambiguous
 data_ov031_0211093c kind:data(any) addr:0x0211093c ambiguous
 data_ov031_02110980 kind:data(any) addr:0x02110980 ambiguous
 data_ov031_021109c4 kind:data(any) addr:0x021109c4 ambiguous
-data_ov031_021109e4 kind:data(any) addr:0x021109e4
-data_ov031_021109ea kind:data(any) addr:0x021109ea
-data_ov031_021109ec kind:data(any) addr:0x021109ec
-data_ov031_021109ee kind:data(any) addr:0x021109ee
-data_ov031_021109f0 kind:data(any) addr:0x021109f0
+data_ov031_021109e4 kind:data(any) addr:0x021109e4 local
+data_ov031_021109ea kind:data(byte[16]) addr:0x021109ea local
 data_ov031_021109fc kind:data(any) addr:0x021109fc local
 data_ov031_02110a10 kind:data(byte[24]) addr:0x02110a10 local
 data_ov031_02110a28 kind:data(byte[24]) addr:0x02110a28 local
@@ -2230,7 +2227,7 @@ _ZTV30UnkStruct_ItemManager_20_04_08 kind:data(any) addr:0x02112b64
 _ZTV21PlayerLinkActor_A0_14 kind:data(any) addr:0x02112b70
 _ZTV16LinkStateGrabbed kind:data(any) addr:0x02112b84
 _ZTV12LinkStateHit kind:data(any) addr:0x02112bac
-_ZTV19data_ov031_02112bdc kind:data(any) addr:0x02112bd4
+_ZTV21PlayerLinkActor_A0_10 kind:data(any) addr:0x02112bd4
 data_ov031_02112be8 kind:data(any) addr:0x02112be8 local
 data_ov031_02112c00 kind:data(any) addr:0x02112c00 local
 data_ov031_02112c38 kind:data(any) addr:0x02112c38 local

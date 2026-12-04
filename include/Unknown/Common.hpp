@@ -1451,3 +1451,7 @@ struct PlayerLinkActor_A0_84 {
     /* 0C */ PlayerLinkActor_A0* unk_0C;
     /* 10 */
 };
+
+//! TODO: find where it belongs to
+struct Sphere;
+void func_ov031_020e0d98(unk32 param1, RefStruct ref, const VecFx32* param3, const Sphere* param4, UnkAngleStruct param5);

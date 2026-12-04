@@ -358,14 +358,11 @@ bool func_ov026_0210d664(SceneIndex sceneIndex, MapObjectId mapObjId);
 unk32 func_ov026_0212e54c();
 
 // overlay 31
-void func_ov031_020dcea4(void*, UnkStruct_027e0ce0_40_Base_78*, UnkAngleStruct);
-void func_ov031_020e0f30(RefStruct);
 unk16 func_ov031_020e3dd0(Actor* param0);
 void func_ov031_020f439c(void*, Vec3s*, unk32);
 void func_ov031_0210acd4(Vec2bCpp);
 unk32 func_ov031_0210af50(Vec2bCpp, unk32*);
 void func_ov031_0210b0e4(Vec2bCpp, unk32);
-void func_ov031_020e0d98(unk32 param1, RefStruct ref, VecFx32* param3, Sphere* param4, UnkAngleStruct param5);
 
 // overlay 34
 void func_ov034_02121de4(void*);

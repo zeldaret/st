@@ -349,6 +349,11 @@ public:
     static void func_ov017_020c26f8(unk32 param1, const VecFx32* param2, unk32 param3, bool param4);
     static void func_ov017_020c28b4(VecFx32* param1, UnkAngleStruct param2, unk32 param3);
 
+    // overlay 31
+    static bool IsWhipBirdOrPropeller(ActorId actorId);
+    static bool func_ov031_020e0c9c(ActorId actorId, bool param2);
+    static Actor* func_ov031_020e0cf0(RefStruct ref);
+
     // overlay 48
     unk32 func_ov048_02130790(unk32, VecFx32*, unk32);
     unk32 func_ov048_02130aa4(VecFx32*);
