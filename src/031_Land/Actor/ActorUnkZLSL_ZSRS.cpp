@@ -207,8 +207,6 @@ static inline G3d_Model* GetModel() {
     return NNS_G3dGetMdl(data_027e0ce0->mUnk_1C->mUnk_08[PlayerCharacter_Zelda][0]->mUnk_50);
 }
 
-extern Actor* data_027e0d3c;
-
 ActorUnkZLSL::ActorUnkZLSL() :
     ActorUnkZSRS(&this->mUnk_1620, GetModel(), GET_PROFILE(ActorProfileUnkZSRS)->vfunc_04(),
                  data_027e0ce0->mUnk_1C->mUnk_08[PlayerCharacter_Zelda][0]->func_ov000_02058a24()),
@@ -241,7 +239,7 @@ ActorUnkZLSL::ActorUnkZLSL() :
     mUnk_28F4(0, 0, 0),
     mUnk_2900(0),
     mUnk_2904(0) {
-    data_027e0d3c  = this;
+    gpActorUnkZLSL = this;
     this->mUnk_0B8 = data_ov031_02113b58;
     this->mUnk_2700.func_ov000_02099ddc(data_ov031_02113a08[0], 0x1000, 0x00);
 
@@ -256,7 +254,7 @@ ActorUnkZLSL::ActorUnkZLSL() :
 }
 
 ActorUnkZLSL::~ActorUnkZLSL() {
-    data_027e0d3c = NULL;
+    gpActorUnkZLSL = NULL;
 
     data_027e0cec->func_ov000_020a0110(&this->mUnk_2828.mUnk_00);
 

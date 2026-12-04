@@ -72,7 +72,7 @@ extern "C" {
 bool func_01ff916c(fx32*, unk32, unk32);
 void func_01ff91b8(unk16*, fx32, fx32);
 void func_01ff9218(fx32*, fx32, fx32);
-unk32 func_01ff9258(fx32, fx32);
+fx32 func_01ff9258(fx32, fx32);
 unk32 func_01ff930c(s16*, s16, unk32);
 void func_01ff9318(void*, unk32, unk32);
 unk32 func_01ff9364(u16*, UnkAngleStruct);
@@ -301,6 +301,7 @@ Random* func_ov000_020704c8();
 unk32 func_ov000_02090154(unk32);
 void func_ov000_0205ca34();
 void func_ov000_02088834(void*, void*, UnkAngleStruct);
+bool func_ov000_0205d478(int /* PlayerType */ playerType, u16 param2);
 
 // overlay 2
 AdventureModeManager_160_14* func_ov002_020b6520(void*, void*, int);
@@ -358,7 +359,6 @@ bool func_ov026_0210d664(SceneIndex sceneIndex, MapObjectId mapObjId);
 unk32 func_ov026_0212e54c();
 
 // overlay 31
-unk16 func_ov031_020e3dd0(Actor* param0);
 void func_ov031_020f439c(void*, Vec3s*, unk32);
 void func_ov031_0210acd4(Vec2bCpp);
 unk32 func_ov031_0210af50(Vec2bCpp, unk32*);

@@ -670,7 +670,6 @@ config.libs = [
             Object("031_Land/MapObject/MapObjectUnkTREW.cpp"),
             Object("031_Land/MapObject/MapObjectUnkTRWS.cpp"),
             Object("031_Land/MapObject/MapObjectPot.cpp"),
-            Object("031_Land/Actor/Actor_Derived1_031.cpp"),
             Object("031_Land/Actor/ActorUnkTLKTnCLLT_Base_031.cpp"),
             Object("031_Land/Actor/ActorItemWhip.cpp"),
             Object("031_Land/ActorUnkZSRS_120_Base_031.cpp"),

@@ -276,8 +276,6 @@ public:
         mUnk_08(0) {}
 };
 
-extern Actor* data_027e0d3c;
-
 class ActorUnkZLSL : public ActorUnkZSRS {
 public:
     /* 0000 (base) */
@@ -416,6 +414,8 @@ public:
     void func_ov031_020ee4c4(UnkAngleStruct angle);
     void func_ov031_020ee654();
 };
+
+extern ActorUnkZLSL* gpActorUnkZLSL;
 
 class ActorProfileUnkZSRS : public ActorProfile_Derived2 {
 public:

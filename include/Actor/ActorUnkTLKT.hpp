@@ -2,7 +2,6 @@
 
 #include "Actor/Actor.hpp"
 #include "Actor/ActorProfile.hpp"
-#include "MapObject/MapObjectDoorBase.hpp"
 #include "global.h"
 #include "types.h"
 
@@ -19,7 +18,8 @@ enum ActorUnkTLKTState_ {
 class ActorUnkTLKTnCLLT_Base : public Actor {
 public:
     /* 00 (base) */
-    /* 94 */ PAD(0x94, 0x9C);
+    /* 94 */ RefStruct mUnk_94;
+    /* 98 */ fx32 mUnk_98;
     /* 9C */
 
     ActorUnkTLKTnCLLT_Base();
@@ -33,8 +33,16 @@ public:
     /* 5C */ virtual void vfunc_5C();
     /* 60 */ virtual void vfunc_60(ActorState state);
 
+    // overlay 31
+    void func_ov031_020e3d10(Actor* param1);
+    u32 func_ov031_020e3dd0();
     Actor* func_ov031_020e3df8();
     void func_ov031_020e3e6c();
+    bool func_ov031_020e3f00(PlayerType playerType);
+    void func_ov031_020e4084();
+
+    static void func_ov031_020e3ca4(Actor* pActor);
+    static void func_ov031_020e3cc8(Actor* pActor, Actor_vfunc_30* param2);
 };
 
 class ActorUnkTLKT_9C_Base : public MapObject_UnkStruct1 {

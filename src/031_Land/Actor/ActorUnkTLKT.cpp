@@ -128,7 +128,7 @@ void ActorUnkTLKT::vfunc_60(ActorState state) {
 
             actorUnkSp40.mpActor = actor;
             actorUnkSp40.mUnk_2C = this;
-            actorUnkSp40.mUnk_30 = func_ov031_020e3dd0(this);
+            actorUnkSp40.mUnk_30 = this->func_ov031_020e3dd0();
             this->mPlayerType    = data_027e09b8->func_ov000_02073470(&actorUnkSp40, 0x0);
             break;
         }
