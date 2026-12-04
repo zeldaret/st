@@ -1,5 +1,5 @@
 #include "MapObject/MapObjectPot.hpp"
-#include "Actor/ActorUnkITWP.hpp"
+#include "Actor/ActorItemWhip.hpp"
 #include "CommonFuncs.hpp"
 
 #include "Actor/ActorId.hpp"
@@ -58,7 +58,7 @@ bool MapObjectPot::vfunc_1C(RefStruct param1, unk32 param2, VecFx32* param3) {
     switch (param2) {
         case 0xD:
             this->SetState(0x1, 0x0);
-            ActorUnkITWP::func_ov031_020e0f30(param1);
+            ActorItemWhip::func_ov031_020e0f30(param1);
             break;
         case 0x0:
         case 0x1:

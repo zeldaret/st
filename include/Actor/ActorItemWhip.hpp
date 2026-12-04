@@ -5,7 +5,6 @@
 #include "Actor/Actor.hpp"
 #include "Actor/ActorProfile.hpp"
 #include "global.h"
-#include "nitro/math.h"
 #include "nitro/types.h"
 #include "types.h"
 
@@ -19,7 +18,7 @@ public:
     /* 0C */ virtual void vfunc_0C(unk32 param1) override;
 };
 
-class ActorUnkITWP : public Actor {
+class ActorItemWhip : public Actor {
 public:
     /* 00 (base) */
     /* 094 */ PAD(0x094, 0x0E8);
@@ -28,12 +27,17 @@ public:
     /* 154 */ MtxFx33 mUnk_154;
     /* 178 */ PAD(0x178, 0x17F);
     /* 17F */ bool mUnk_17F;
+    /* 180 */ PAD(0x180, 0x2BC);
+    /* 2BC */
 
-    ActorUnkITWP();
-
-    /* 4C */ virtual ~ActorUnkITWP() override;
+    ActorItemWhip();
 
     // overlay 31
+    void func_ov031_020e64d8();
+    void func_ov031_020e6548();
+    void func_ov031_020e66ec();
+    void func_ov031_020e6700();
+
     static void func_ov031_020e0f30(RefStruct ref);
 
     // overlay 105
@@ -60,14 +64,13 @@ public:
     void func_ov105_0218a078(void);
 };
 
-class ActorProfileUnkITWP : public ActorProfile {
+class ActorProfileItemWhip : public ActorProfile {
 public:
     /* 00 (base) */
 
-    ActorProfileUnkITWP();
-    ~ActorProfileUnkITWP();
+    ActorProfileItemWhip();
 
     /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkITWP* GetProfile();
+    static ActorProfileItemWhip* GetProfile();
 };

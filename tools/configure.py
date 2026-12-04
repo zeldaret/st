@@ -671,7 +671,7 @@ config.libs = [
             Object("031_Land/MapObject/MapObjectUnkTRWS.cpp"),
             Object("031_Land/MapObject/MapObjectPot.cpp"),
             Object("031_Land/Actor/ActorUnkTLKTnCLLT_Base_031.cpp"),
-            Object("031_Land/Actor/ActorItemWhip.cpp"),
+            Object("031_Land/Actor/ActorItemWhip_031.cpp"),
             Object("031_Land/ActorUnkZSRS_120_Base_031.cpp"),
             Object("031_Land/ActorUnkZLSL_1690_031.cpp"),
             Object("031_Land/Actor/Actor_ov031_02113fd4_031.cpp"),
@@ -1603,7 +1603,7 @@ config.libs = [
     GameLib(
         "Overlay 105",
         [
-            Object("105_PlayerWhip/Actor/ActorUnkITWP.cpp"),
+            Object("105_PlayerWhip/Actor/ActorItemWhip_105.cpp"),
         ]
     ),
     GameLib(

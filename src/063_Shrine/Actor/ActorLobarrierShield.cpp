@@ -1,10 +1,10 @@
 #include "Actor/ActorLobarrierShield.hpp"
 #include "Actor/Actor.hpp"
 #include "Actor/ActorId.hpp"
+#include "Actor/ActorItemWhip.hpp"
 #include "Actor/ActorLobarrier.hpp"
 #include "Actor/ActorManager.hpp"
 #include "Actor/ActorShotArrow.hpp"
-#include "Actor/ActorUnkITWP.hpp"
 #include "CommonFuncs.hpp"
 #include "Physics/Sphere.hpp"
 #include "RefStruct.hpp"
@@ -200,7 +200,7 @@ void ActorLobarrierShield::func_ov063_0215afa4() {
 }
 
 void ActorLobarrierShield::func_ov063_0215afb8() {
-    ActorUnkITWP* otherActor = (ActorUnkITWP*) gpActorManager->func_01fff3b4(mUnk_1E4);
+    ActorItemWhip* otherActor = (ActorItemWhip*) gpActorManager->func_01fff3b4(mUnk_1E4);
     if (otherActor == NULL) {
         this->SetState(ActorLobarrierShieldState_Releasing);
         return;

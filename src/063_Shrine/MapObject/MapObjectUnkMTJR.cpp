@@ -1,5 +1,5 @@
 #include "MapObject/MapObjectUnkMTJR.hpp"
-#include "Actor/ActorUnkITWP.hpp"
+#include "Actor/ActorItemWhip.hpp"
 #include "CommonFuncs.hpp"
 #include "System/Random.hpp"
 #include "Unknown/UnkStruct_027e09a8.hpp"
@@ -74,7 +74,7 @@ bool MapObjectUnkMTJR::vfunc_1C(RefStruct param1, unk32 param2, VecFx32* param3)
     switch (param2) {
         case 13:
             this->func_ov063_02161254(1);
-            ActorUnkITWP::func_ov031_020e0f30(param1);
+            ActorItemWhip::func_ov031_020e0f30(param1);
             break;
         case 0:
         case 1:
