@@ -21,6 +21,17 @@ public:
         ModelRender_ov000_020b1a1c(pModel) {};
 };
 
+class UnkStruct_ov094_02177610 : public UnkStruct_ov031_Items_00_Base {
+public:
+    /* 00 (vtable) */
+    /* 04 */ VecFx32* mUnk_04;
+
+    UnkStruct_ov094_02177610(VecFx32* param1) :
+        mUnk_04(param1) {}
+
+    // /* 00 */ virtual ~UnkStruct_ov094_02177610();
+    /* 08 */ virtual bool vfunc_08(const UnkStruct_ov031_020f3310* param1, unk32 param2);
+};
 class UnkStruct_ov094_02177600 : public Actor_9C {
 public:
     /* 00 (vtable) */
@@ -39,6 +50,14 @@ struct UnkStruct_func_ov094_0216a5d4_1 {
     /* 00 */ PAD(0x0, 0x8);
     /* 08 */ VecFx16 vec;
 };
+
+typedef enum ActorUnkSTTGState_ {
+    ActorUnkSTTGState_0,
+    ActorUnkSTTGState_1,
+    ActorUnkSTTGState_2,
+    ActorUnkSTTGState_3,
+    ActorUnkSTTGState_Max
+} ActorUnkSTTGState;
 
 class ActorUnkSTTG : public Actor {
 public:
