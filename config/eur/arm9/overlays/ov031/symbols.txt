@@ -300,10 +300,10 @@ _ZN5Actor19func_ov031_020e0cf0E9RefStruct kind:function(arm,size=0xa8) addr:0x02
 _Z19func_ov031_020e0d98i9RefStructPK7VecFx32PK6Sphere14UnkAngleStruct kind:function(arm,size=0x198) addr:0x020e0d98
 _ZN12ActorUnkITWP19func_ov031_020e0f30E9RefStruct kind:function(arm,size=0x78) addr:0x020e0f30
 _ZN30UnkStruct_ItemManager_20_00_0819func_ov031_020e0fa8Ev kind:function(arm,size=0x30) addr:0x020e0fa8
-func_ov031_020e0fd8 kind:function(arm,size=0x50) addr:0x020e0fd8
-func_ov031_020e1028 kind:function(arm,size=0x84) addr:0x020e1028
+_ZN30UnkStruct_ItemManager_20_00_0819func_ov031_020e0fd8Ej kind:function(arm,size=0x50) addr:0x020e0fd8
+_ZN30UnkStruct_ItemManager_20_00_0819func_ov031_020e1028Ev kind:function(arm,size=0x84) addr:0x020e1028
 _ZN30UnkStruct_ItemManager_20_00_0819func_ov031_020e10acE9RefStructii kind:function(arm,size=0xa8) addr:0x020e10ac
-_ZN30UnkStruct_ItemManager_20_00_0819func_ov031_020e1154E9RefStruct kind:function(arm,size=0x354) addr:0x020e1154
+_ZN30UnkStruct_ItemManager_20_00_0819func_ov031_020e1154E9RefStructPK7VecFx32PS1_ kind:function(arm,size=0x354) addr:0x020e1154
 _ZN30UnkStruct_ItemManager_20_00_0819func_ov031_020e14a8Ev kind:function(arm,size=0x1c) addr:0x020e14a8
 _ZN16ActorProfileBomb10GetProfileEv kind:function(arm,size=0xc) addr:0x020e14c4
 _ZN16ActorProfileBomb6CreateEv kind:function(arm,size=0x24) addr:0x020e14d0
@@ -1983,11 +1983,8 @@ data_ov031_021108f8 kind:data(any) addr:0x021108f8 ambiguous
 data_ov031_0211093c kind:data(any) addr:0x0211093c ambiguous
 data_ov031_02110980 kind:data(any) addr:0x02110980 ambiguous
 data_ov031_021109c4 kind:data(any) addr:0x021109c4 ambiguous
-data_ov031_021109e4 kind:data(any) addr:0x021109e4
-data_ov031_021109ea kind:data(any) addr:0x021109ea
-data_ov031_021109ec kind:data(any) addr:0x021109ec
-data_ov031_021109ee kind:data(any) addr:0x021109ee
-data_ov031_021109f0 kind:data(any) addr:0x021109f0
+data_ov031_021109e4 kind:data(any) addr:0x021109e4 local
+data_ov031_021109ea kind:data(byte[16]) addr:0x021109ea local
 data_ov031_021109fc kind:data(any) addr:0x021109fc local
 data_ov031_02110a10 kind:data(byte[24]) addr:0x02110a10 local
 data_ov031_02110a28 kind:data(byte[24]) addr:0x02110a28 local

@@ -173,6 +173,7 @@ src/031_Land/code_020e0c34_031.cpp:
 
 src/031_Land/UnkStruct_ItemManager_20_00_08_031.cpp:
     .text       start:0x020e0fa8 end:0x020e14c4
+    .rodata     start:0x021109e4 end:0x021109fc
 
 src/031_Land/Actor/ActorBomb.cpp:
     complete

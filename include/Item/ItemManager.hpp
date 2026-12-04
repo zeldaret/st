@@ -4,11 +4,9 @@
 #include "Item/Item.hpp"
 #include "RefStruct.hpp"
 #include "Save/AdventureFlags.hpp"
-#include "System/SysNew.hpp"
-#include "Unknown/UnkStruct_027e09a4.hpp"
 #include "Unknown/UnkSystem1.hpp"
-#include "global.h"
 #include "math.hpp"
+#include "nitro/math.h"
 #include "types.h"
 
 class UnkStruct_027e0ce0_30_00;
@@ -32,11 +30,11 @@ class UnkStruct_ItemManager_20_00_08 {
 public:
     /* 00 */ unk32 mUnk_00;
     /* 04 */ unk32 mUnk_04;
-    /* 08 */ bool mUnk_08;
+    /* 08 */ s8 mUnk_08;
     /* 09 */ bool mUnk_09;
     /* 0A */ unk16 mUnk_0A;
-    /* 0C */ unk32 mUnk_0C;
-    /* 10 */ unk16 mUnk_10;
+    /* 0C */ u32 mUnk_0C;
+    /* 10 */ s16 mUnk_10;
     /* 12 */ unk16 mUnk_12;
     /* 14 */
 
@@ -46,8 +44,10 @@ public:
 
     // overlay 31
     void func_ov031_020e0fa8();
+    void func_ov031_020e0fd8(u32 param1);
+    fx32 func_ov031_020e1028();
     bool func_ov031_020e10ac(RefStruct param1, unk32 param2, unk32 param3);
-    unk32 func_ov031_020e1154(RefStruct param1);
+    unk32 func_ov031_020e1154(RefStruct param1, const VecFx32* param2, VecFx32* param3);
     void func_ov031_020e14a8();
 };
 
