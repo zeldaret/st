@@ -15,7 +15,7 @@
 class UnkStruct_ov094_02177670 : public ModelRender_ov000_020b1a1c {
 public:
     /* 00 (vtable) */
-    /* 04 */ VecFx32* mUnk_04;
+    /* 60 */
 
     UnkStruct_ov094_02177670(G3d_Model* pModel) :
         ModelRender_ov000_020b1a1c(pModel) {};
