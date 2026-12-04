@@ -56,7 +56,7 @@ void ActorUnkTLKT::func_ov031_020e4274() {
     data_027e09b8->func_ov000_020732fc(this->mPlayerType);
 }
 
-void ActorUnkTLKT::vfunc_64() {
+void ActorUnkTLKT::vfunc2_00() {
     switch (this->mState) {
         case ActorUnkTLKTState_1:
             this->vfunc_60(ActorUnkTLKTState_2);
@@ -69,7 +69,7 @@ void ActorUnkTLKT::vfunc_64() {
     }
 }
 
-void ActorUnkTLKT::vfunc_68() {
+void ActorUnkTLKT::vfunc2_08() {
     if (this->mState == ActorUnkTLKTState_2) {
         this->func_ov031_020e4514();
         if (this->mState == ActorUnkTLKTState_3) {

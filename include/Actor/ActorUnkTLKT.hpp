@@ -52,7 +52,7 @@ public:
 
     // data_ov031_02112eec
     /* 00 */ virtual void vfunc2_00() override;
-    /* 00 */ virtual void vfunc2_08() override;
+    /* 08 */ virtual void vfunc2_08() override;
 };
 
 class ActorUnkTLKT : public ActorUnkTLKTnCLLT_Base, public ActorUnkTLKT_9C {
@@ -67,8 +67,8 @@ public:
     /* 4C */ virtual ~ActorUnkTLKT() override;
     /* 58 */ virtual void vfunc_58() override;
     /* 60 */ virtual void vfunc_60(ActorState state) override;
-    /* 64 */ virtual void vfunc_64();
-    /* 68 */ virtual void vfunc_68();
+    /* 64 */ virtual void vfunc2_00();
+    /* 68 */ virtual void vfunc2_08();
 
     void func_ov031_020e4274();
     void func_ov031_020e4514();
