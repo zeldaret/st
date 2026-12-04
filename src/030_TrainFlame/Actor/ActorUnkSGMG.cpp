@@ -16,7 +16,7 @@ ActorUnkSGMG::ActorUnkSGMG() {}
 
 void ActorUnkSGMG::func_ov030_0214d8d0(void) {}
 void ActorUnkSGMG::func_ov030_0214d8e0(void) {}
-unk32 ActorUnkSGMG::func_ov030_0214dbb4(UnkStruct_027e0d28 *, VecFx32 *, unk16 *) {}
+unk32 ActorUnkSGMG::func_ov030_0214dbb4(UnkStruct_027e0d28*, VecFx32*, unk16*) {}
 void ActorUnkSGMG::func_ov030_0214dc30(void) {}
 void ActorUnkSGMG::func_ov030_0214dc80(void) {}
 void ActorUnkSGMG::func_ov030_0214dc90(void) {}
