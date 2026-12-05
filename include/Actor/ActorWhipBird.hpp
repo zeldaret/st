@@ -25,7 +25,7 @@ public:
 
     ActorWhipBird_214(ActorWhipBird* param1);
 
-    /* 00 */ virtual bool vfunc_00(RefStruct ref, unk32 param2) override;
+    /* 00 */ virtual bool vfunc_00(RefStruct ref, BOOL param2) override;
 };
 
 class ActorWhipBird_32C : public UnkStruct_ov031_Items_00 {

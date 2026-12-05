@@ -147,6 +147,47 @@ public:
     /* 0C */ virtual bool vfunc_0C(Actor* param1, VecFx32* vector) override;
 };
 
+class UnkStruct_ov031_Items_01_Derived3 : public UnkStruct_ov031_Items_01 {
+public:
+    /* 00 (base) */
+    /* 2C */ unk32 mUnk_2C;
+    /* 30 */ unk32 mUnk_30;
+    /* 34 */ unk32 mUnk_34;
+    /* 38 */ unk32 mUnk_38;
+    /* 3C */ unk32 mUnk_3C;
+    /* 40 */ unk32 mUnk_40;
+    /* 44 */
+
+    UnkStruct_ov031_Items_01_Derived3() :
+        mUnk_2C(0x00),
+        mUnk_30(0x00),
+        mUnk_34(0x00),
+        mUnk_38(0x00),
+        mUnk_3C(0x00),
+        mUnk_40(0x00) {}
+
+    // data_ov000_020b2800
+    /* 08 */ virtual void vfunc_08() override;
+    /* 0C */ virtual bool vfunc_0C(Actor* param1, VecFx32* vector) override;
+
+    // overlay 0
+    bool func_ov000_0207b8dc();
+};
+
+class UnkStruct_ov031_Items_01_Derived4 : public UnkStruct_ov031_Items_01_Derived3 {
+public:
+    /* 00 (base) */
+    /* 44 */ Actor* pActor;
+    /* 48 */
+
+    UnkStruct_ov031_Items_01_Derived4(Actor* pActor) :
+        pActor(pActor) {}
+
+    // data_ov031_02113090
+    /* 0C */ virtual bool vfunc_0C(Actor* param1, VecFx32* vector) override;
+    /* 10 */ virtual void vfunc_10(const Actor* actor) override;
+};
+
 class UnkStruct_ItemManager_20_04_32C;
 
 class UnkStruct_ov031_02112b24 : public UnkStruct_ov031_Items_00_Base {

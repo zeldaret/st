@@ -1,7 +1,7 @@
 #include "Actor/ActorWhipBird.hpp"
 
 #include "Actor/ActorManager.hpp"
-#include "Actor/Actor_ov031_02114438.hpp"
+#include "Actor/Actor_Derived3.hpp"
 #include "CommonFuncs.hpp"
 #include "Course/CourseManager.hpp"
 #include "System/Random.hpp"
@@ -783,8 +783,8 @@ void ActorWhipBird::func_ov058_0214cd94() {
         VEC_Add(&sp0C.vec, &this->mUnk_244.vec, &sp0C.vec);
     }
 
-    Actor_ov031_02114438* actor  = (Actor_ov031_02114438*) gpActorManager->func_01fff3b4(this->mUnk_30C);
-    Actor_ov031_02114438* actor2 = (Actor_ov031_02114438*) gpActorManager->func_01fff3b4(this->mUnk_310);
+    Actor_Derived3* actor  = (Actor_Derived3*) gpActorManager->func_01fff3b4(this->mUnk_30C);
+    Actor_Derived3* actor2 = (Actor_Derived3*) gpActorManager->func_01fff3b4(this->mUnk_310);
 
     if (actor != NULL) {
         SET_FLAG(actor->mFlags, ActorFlag_Visible);
@@ -794,7 +794,7 @@ void ActorWhipBird::func_ov058_0214cd94() {
         func_01ff9638(&sp00.vec, this->mAngle.angle_s);
 
         VEC_Add(&sp00.vec, &this->mPos, &sp00.vec);
-        sp00.CopyIn(&actor->mUnk_94);
+        sp00.CopyIn(&actor->mUnk_94[0].mVec);
     }
 
     if (actor2 == NULL) {
@@ -808,7 +808,7 @@ void ActorWhipBird::func_ov058_0214cd94() {
     func_01ff9638(&sp00.vec, this->mAngle.angle_s);
 
     VEC_Add(&sp00.vec, &this->mPos, &sp00.vec);
-    sp00.CopyIn(&actor2->mUnk_94);
+    sp00.CopyIn(&actor2->mUnk_94[0].mVec);
 }
 
 void ActorWhipBird::func_ov058_0214cfa4(unk32 param1) {

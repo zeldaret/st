@@ -375,12 +375,12 @@ public:
     /* 08 */ VecFx16 mUnk_08;
     /* 0E */ VecFx16 mUnk_0E;
     /* 14 */ unk32 mUnk_14;
-    /* 18 */ unk32 mUnk_18;
+    /* 18 */ bool mUnk_18;
     /* 1C */ unk32 mUnk_1C;
     /* 20 */ Actor* mUnk_20;
     /* 24 */
 
-    /* 00 */ virtual bool vfunc_00(RefStruct ref, unk32 param2);
+    /* 00 */ virtual bool vfunc_00(RefStruct ref, BOOL param2);
     /* 04 */ virtual bool vfunc_04();
     /* 08 */ virtual void vfunc_08();
     /* 0C */ virtual void vfunc_0C(VecFx32* param1);

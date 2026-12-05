@@ -1,5 +1,5 @@
 #include "MapObject/MapObjectBombFlower.hpp"
-#include "Actor/ActorUnkITWP.hpp"
+#include "Actor/ActorItemWhip.hpp"
 #include "CommonFuncs.hpp"
 #include "RefStruct.hpp"
 
@@ -56,7 +56,7 @@ bool MapObjectBombFlower::vfunc_1C(RefStruct param1, unk32 param2, VecFx32* para
     switch (param2) {
         case 0xD:
             if (this->mState == MapObjBombFlowerState_0) {
-                ActorUnkITWP::func_ov031_020e0f30(param1);
+                ActorItemWhip::func_ov031_020e0f30(param1);
                 this->SetState(MapObjBombFlowerState_1, 0x0);
             }
 

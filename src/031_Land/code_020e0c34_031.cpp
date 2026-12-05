@@ -1,6 +1,6 @@
 #include "Actor/Actor.hpp"
+#include "Actor/ActorItemWhip.hpp"
 #include "Actor/ActorManager.hpp"
-#include "Actor/ActorUnkITWP.hpp"
 #include "Course/CourseManager.hpp"
 #include "Unknown/UnkStruct_027e09a8.hpp"
 #include "Unknown/UnkStruct_027e0ce0.hpp"
@@ -99,12 +99,12 @@ void func_ov031_020e0d98(unk32 param1, RefStruct ref, const VecFx32* param3, con
     data_027e09a8->func_ov000_02071eac((VecFx32*) &param4->center);
 }
 
-void ActorUnkITWP::func_ov031_020e0f30(RefStruct ref) {
+void ActorItemWhip::func_ov031_020e0f30(RefStruct ref) {
     if (ref.common.type == 0x01) {
         Actor* pActor = gpActorManager->func_01fff3b4(ref);
 
-        if (pActor != NULL && pActor->GetActorId() == ActorId_ITWP) {
-            ((ActorUnkITWP*) pActor)->func_ov105_02189ef8();
+        if (pActor != NULL && pActor->GetActorId() == ActorId_ItemWhip) {
+            ((ActorItemWhip*) pActor)->func_ov105_02189ef8();
         }
     }
 }

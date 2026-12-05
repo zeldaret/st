@@ -62,7 +62,7 @@ public:
     /* 0C */ virtual void vfunc_0C();
     /* 10 */ virtual UnkSystem5* vfunc_10();
     /* 14 */ virtual void vfunc_14();
-    /* 18 */ virtual void vfunc_18();
+    /* 18 */ virtual unk32 vfunc_18(unk32 param1, const char* param2);
     /* 1C */ virtual void vfunc_1C(G3d_AnimTag param1, unk32 param2, unk32 param3, unk32 param4);
     /* 20 */ virtual void vfunc_20();
     /* 24 */ virtual void vfunc_24(unk32 param1);
@@ -141,6 +141,8 @@ public:
     /* 2C */
 
     UnkStruct_ov000_020b31f0(UnkSystem5* param1, UnkSystem5* param2, ModelRender* param3, UnkActorFileSystem2* param4);
+    UnkStruct_ov000_020b31f0(UnkSystem5* param1, UnkSystem5* param2, ModelRender* param3, UnkActorFileSystem2* param4,
+                             G3d_Model* pModel, unk32 param6);
 
     // data_ov000_020b31f0
     /* 00 */ virtual ~UnkStruct_ov000_020b31f0() override; // In thumb
@@ -148,7 +150,7 @@ public:
     /* 0C */ virtual void vfunc_0C() override;
     /* 10 */ virtual UnkSystem5* vfunc_10() override;
     /* 14 */ virtual void vfunc_14() override;
-    // TODO : I'm pretty sure that param2 and param3 (at least) are FX32, see ActorLokomo::func_ov058_02146d74
+    //! TODO: I'm pretty sure that param2 and param3 (at least) are FX32, see ActorLokomo::func_ov058_02146d74
     /* 1C */ virtual void vfunc_1C(G3d_AnimTag param1, unk32 param2, unk32 param3, unk32 param4) override;
     /* 20 */ virtual void vfunc_20() override;
     /* 28 */ virtual UnkStruct_PlayerGet_50* vfunc_28() override;
@@ -157,7 +159,7 @@ public:
     /* 34 */ virtual void vfunc_34() override;
     /* 38 */ virtual void vfunc_38(unk32 param1, unk32 param2) override;
     /* 3C */ virtual void vfunc_3C() override;
-    /* 40 */ virtual void vfunc_40();
+    /* 40 */ virtual bool vfunc_40(unk8 param1);
 };
 
 // --- Actor ZLSL ---
@@ -196,30 +198,29 @@ public:
 
 class ActorUnkZSRS_120_Base : public UnkStruct_ov000_020b31f0 {
 public:
+    /* 0000 (base) */
+    /* 002C */ char mUnk_2C[0x1400];
+    /* 142C */ char mUnk_142C[16];
+    /* 143C */ unk16 mUnk_143C;
+    /* 143E */ bool mUnk_143E;
+    /* 1440 */
+
     ActorUnkZSRS_120_Base(UnkSystem5* param1, UnkSystem5* param2, ModelRender* param3, UnkActorFileSystem2* ptr, G3d_Model*,
                           unk32 param4);
 
     /* 00 */ virtual ~ActorUnkZSRS_120_Base();
-    /* 08 */ virtual void vfunc_08(G3d_Model* param1);
-    /* 0C */ virtual void vfunc_0C();
-    /* 10 */ virtual UnkSystem5* vfunc_10();
-    /* 14 */ virtual void vfunc_14();
-    /* 18 */ virtual void vfunc_18();
-    /* 1C */ virtual void vfunc_1C(G3d_AnimTag param1, unk32 param2, unk32 param3, unk32 param4);
-    /* 20 */ virtual void vfunc_20();
-    /* 24 */ virtual void vfunc_24(unk32 param1);
-    /* 28 */ virtual UnkStruct_PlayerGet_50* vfunc_28();
-    /* 2C */ virtual void vfunc_2C();
-    /* 30 */ virtual s8 vfunc_30();
-    /* 34 */ virtual void vfunc_34();
+    /* 18 */ virtual unk32 vfunc_18(unk32 param1, const char* param2);
     /* 38 */ virtual void vfunc_38(unk32 param1, unk32 param2);
     /* 3C */ virtual void vfunc_3C();
+    /* 40 */ virtual bool vfunc_40(unk8 param1);
+
+    // overlay 31
+    static bool func_ov031_020ee8cc(unk32 param1);
 };
 
 class ActorUnkZSRS_120 : public ActorUnkZSRS_120_Base {
 public:
     /* 0000 (base) */
-    /* 002C */ PAD(0x002C, 0x1440);
     /* 1440 */ UnkSystem5_Derived3 mUnk_1440;
     /* 14A0 */ UnkSystem5_Derived3 mUnk_14A0;
     /* 1500 */
@@ -275,8 +276,6 @@ public:
         mUnk_04(-1),
         mUnk_08(0) {}
 };
-
-extern Actor* data_027e0d3c;
 
 class ActorUnkZLSL : public ActorUnkZSRS {
 public:
@@ -416,6 +415,8 @@ public:
     void func_ov031_020ee4c4(UnkAngleStruct angle);
     void func_ov031_020ee654();
 };
+
+extern ActorUnkZLSL* gpActorUnkZLSL;
 
 class ActorProfileUnkZSRS : public ActorProfile_Derived2 {
 public:

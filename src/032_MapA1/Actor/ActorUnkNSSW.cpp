@@ -1,7 +1,7 @@
 #include "Actor/ActorUnkNSSW.hpp"
 
+#include "Actor/ActorItemWhip.hpp"
 #include "Actor/ActorManager.hpp"
-#include "Actor/ActorUnkITWP.hpp"
 #include "Actor/ActorUnkRCHU.hpp"
 #include "CommonFuncs.hpp"
 #include "Course/CourseManager.hpp"
@@ -135,7 +135,7 @@ void ActorUnkNSSW::Update() {
             this->func_ov032_02120190();
 #if IS_JP
             {
-                ActorUnkITWP* actor = (ActorUnkITWP*) gpActorManager->func_01fff3b4(this->mUnk_134);
+                ActorItemWhip* actor = (ActorItemWhip*) gpActorManager->func_01fff3b4(this->mUnk_134);
                 if (actor != NULL) {
                     actor->mUnk_17F = this->mUnk_19C = true;
                 }
@@ -167,7 +167,7 @@ void ActorUnkNSSW::Update() {
 }
 
 void ActorUnkNSSW::func_ov032_02120118() {
-    ActorUnkITWP* actor = (ActorUnkITWP*) gpActorManager->func_01fff3b4(this->mUnk_134);
+    ActorItemWhip* actor = (ActorItemWhip*) gpActorManager->func_01fff3b4(this->mUnk_134);
     if (actor == NULL) {
         return;
     }
@@ -181,7 +181,7 @@ void ActorUnkNSSW::func_ov032_02120118() {
 }
 
 void ActorUnkNSSW::func_ov032_02120190() {
-    ActorUnkITWP* actor = (ActorUnkITWP*) gpActorManager->func_01fff3b4(this->mUnk_134);
+    ActorItemWhip* actor = (ActorItemWhip*) gpActorManager->func_01fff3b4(this->mUnk_134);
 
     if (actor == NULL) {
         this->func_ov032_02120894(0x6);
@@ -197,7 +197,7 @@ void ActorUnkNSSW::func_ov032_02120190() {
 
     MTX_MultVec33(&vec, &this->mUnk_150, &vec);
 
-    VEC_Add(&vec, &actor->mUnk_0E8, &vec);
+    VEC_Add(&vec, &actor->mUnk_94[7].mVec.vec, &vec);
 
     VecFx32_Copy(&vec, &this->mPos);
 

@@ -41,7 +41,7 @@ class ActorRupee_C4 : public Actor_C4 {
 public:
     ActorRupee_C4(Actor* param1);
 
-    /* 00 */ virtual bool vfunc_00(RefStruct ref, unk32 param2) override;
+    /* 00 */ virtual bool vfunc_00(RefStruct ref, BOOL param2) override;
     /* 04 */ virtual bool vfunc_04() override;
     /* 08 */ virtual void vfunc_08() override;
     /* 0C */ virtual void vfunc_0C(VecFx32* param1) override;
@@ -66,6 +66,18 @@ public:
     /* F6 */ unk8 mUnk_F6;
     /* F7 */ unk8 mUnk_F7;
     /* F8 */
+
+    bool UnkCheck1() {
+        return this->mState == ActorRupeeState_6 || this->mState == ActorRupeeState_7;
+    }
+
+    bool UnkCheck2() {
+        return this->UnkCheck1() || this->mState == ActorRupeeState_3;
+    }
+
+    bool UnkCheck3() {
+        return this->UnkCheck2() || this->mState == ActorRupeeState_8 || this->mState == ActorRupeeState_9;
+    }
 
     ActorRupee();
 
