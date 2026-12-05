@@ -197,7 +197,7 @@ void ActorUnkNSSW::func_ov032_02120190() {
 
     MTX_MultVec33(&vec, &this->mUnk_150, &vec);
 
-    VEC_Add(&vec, &actor->mUnk_0E8, &vec);
+    VEC_Add(&vec, &actor->mUnk_94[7].mVec.vec, &vec);
 
     VecFx32_Copy(&vec, &this->mPos);
 

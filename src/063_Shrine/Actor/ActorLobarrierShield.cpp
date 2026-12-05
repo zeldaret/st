@@ -208,7 +208,7 @@ void ActorLobarrierShield::func_ov063_0215afb8() {
 
     mUnk_1A4 = otherActor->mUnk_154;
 
-    VecFx32 vec = otherActor->mUnk_0E8;
+    VecFx32 vec = otherActor->mUnk_94[7].mVec.vec;
     mPos.x      = vec.x;
     mPos.y      = vec.y;
     mPos.z      = vec.z;
