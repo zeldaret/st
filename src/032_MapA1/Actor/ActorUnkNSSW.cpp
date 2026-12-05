@@ -15,6 +15,10 @@
 #include "nitro/fx.h"
 #include "nitro/fx/consts.h"
 
+#if IS_JP
+    #include "MapObject/MapObjectManager.hpp"
+#endif
+
 class UnkStruct_ov071_0215f92c : public UnkStruct_ov031_Items_00 {
 public:
     /* 00 (base) */
