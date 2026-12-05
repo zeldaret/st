@@ -197,8 +197,7 @@ void ActorUnkSWBM::func_ov031_020e6e84(ActorState state) {
 }
 
 void ActorUnkSWBM::Update() {
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+    this->UpdatePos();
 
     for (VecFx32* vec = &this->mUnk_0E4[ARRAY_LEN(this->mUnk_0E4) - 1]; vec > &this->mUnk_0E4[0]; --vec) {
         VecFx32_Copy(vec - 1, vec);
@@ -251,7 +250,7 @@ void ActorUnkSWBM::Update() {
             actorSpC.func_01ffe6c4(this->mRef, &this->mPos, &this->mPrevPos, this->mUnk_44, &this->mPos, &this->mUnk_094);
 
             unk32 val     = Actor::func_ov000_0207df88(&actorSpC, this->mUnk_30, 0x07) |
-                            Actor::func_ov000_0207e294(&actorSpC.mUnk_00, this->mUnk_30);
+                            Actor::func_ov000_0207e294(&actorSpC, this->mUnk_30);
             this->mUnk_46 = val;
 
             if (val == 0x0) {

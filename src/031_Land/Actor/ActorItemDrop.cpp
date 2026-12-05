@@ -240,8 +240,7 @@ void ActorItemDrop::func_ov031_020fa260() {
         this->func_ov031_020fa900();
     }
 
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+    this->UpdatePos();
 
     if (this->mState != ActorItemDropState_3) {
         this->func_ov000_02098b8c(0x0, 0x0);

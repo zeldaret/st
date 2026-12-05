@@ -213,8 +213,7 @@ void ActorTearLight::func_ov071_0215f92c() {
     if (GET_FLAG(this->mFlags, ActorFlag_5)) {
         this->func_ov071_0215f80c();
     }
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+    this->UpdatePos();
 
     if ((this->mUnk_44 || this->mVel.y >= 0) || this->mState == ActorUnkSZKUState_4) {
         UnkStruct_ov071_0215f92c sp4;

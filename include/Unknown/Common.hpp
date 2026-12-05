@@ -1405,6 +1405,10 @@ struct UnkStruct_ov031_020e5d18_00 {
     /* 14 */ UnkStruct_ov031_Items_00_Base* mUnk_14;
     /* 18 */
 
+    UnkStruct_ov031_020e5d18_00() {}
+    UnkStruct_ov031_020e5d18_00(u32 param1) :
+        mUnk_00(param1) {}
+
     // itcm
     void func_01ffe6c4(RefStruct ref, const VecFx32* param2, const VecFx32* param3, s16 param4, VecFx32* param5,
                        UnkStruct_ov031_Items_00_Base* param6);

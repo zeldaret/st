@@ -108,6 +108,7 @@ void func_01fff6d0(void*, VecFx32* param1, s32* param2, s32* param3);
 void func_01ff9984(VecFx32*, VecFx32*, unk32, unk32, unk32);
 bool func_01ffccc0(Sphere* param1, Sphere* param2);
 bool func_01ffd218(Capsule* param1, Sphere* param2);
+bool func_01ffd118(VecFx32*, VecFx32*);
 
 // main
 unk32 func_020013ac(void* param1);
@@ -288,7 +289,7 @@ void func_ov000_02099e58(UnkStruct_ov000_020b31a8* param1, G3d_AnimTag param2, u
 void func_ov000_02099f64(UnkStruct_ov000_020b31a8* param1, G3d_AnimTag param2, unk32 param3);
 bool func_ov000_020a0a90(size_t, unk32, size_t);
 void func_ov000_020a1330(u16, RefStruct, VecFx32, UnkAngleStruct, unk32, unk32);
-void func_ov000_020a14e4(unk8, VecFx32*);
+void func_ov000_020a14e4(RefStruct, VecFx32*);
 u8 func_ov000_020a9a50();
 void func_ov000_0205bedc(void* param1, void* param2, void* param3, void* param4, unk32 param5, int);
 void func_ov000_020623d8(void* param1, unk32 param2);

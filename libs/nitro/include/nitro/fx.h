@@ -182,6 +182,9 @@ u16 FX_AcosIdx(fx32 x);
 //! TODO: find what this is
 #define FX_UNK_ANGLE_CONV(a) ((fx32) ((((a) * FX64C_65536_360) + 0x80000000000) >> 32) >> 12)
 #define FX_MUL_U(v1, v2) ((fx32) ((((u64) v1 * (u64) v2) + FX32_HALF) >> FX32_SHIFT))
+#define FX_UNK_MUL(vecA, vecB)                                                                                                 \
+    (fx32)(((((fx64) (vecA)->x * (vecB)->x) + ((fx64) (vecA)->y * (vecB)->y) + ((fx64) (vecA)->z * (vecB)->z)) + FX32_HALF) >> \
+           FX32_SHIFT)
 
 #ifdef __cplusplus
 } // extern "C"

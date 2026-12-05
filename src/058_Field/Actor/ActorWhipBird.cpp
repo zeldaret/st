@@ -218,8 +218,7 @@ void ActorWhipBird::Update() {
 
     this->mUnk_274.CopyOut(&this->mUnk_268);
 
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-
+    this->UpdatePrevPos();
     VEC_Add(&this->mUnk_268.vec, &this->mVel, &this->mUnk_268.vec);
 
     VecFx32_Copy(&this->mUnk_268.vec, &this->mPos);
@@ -232,7 +231,7 @@ void ActorWhipBird::Update() {
     spC.mUnk_00.Reset();
     spC.func_01ffe6c4(this->mRef, &this->mUnk_268.vec, &this->mUnk_274.vec, this->mUnk_44, &this->mUnk_268.vec,
                       &this->mUnk_32C);
-    Actor::func_ov000_0207e294(&spC.mUnk_00, this->mUnk_30);
+    Actor::func_ov000_0207e294(&spC, this->mUnk_30);
 
     this->mUnk_100.vfunc_34();
     this->func_ov058_0214cacc();

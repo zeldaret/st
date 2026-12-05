@@ -103,7 +103,7 @@ void ActorUnkNFSP::func_ov031_020fb9b4() {
     if (actor == NULL) {
         return;
     }
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
+    this->UpdatePrevPos();
 
     VecFx32 vec = actor->mUnk_E8;
 
@@ -119,7 +119,7 @@ void ActorUnkNFSP::func_ov031_020fb9b4() {
 }
 
 void ActorUnkNFSP::func_ov031_020fba60() {
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
+    this->UpdatePrevPos();
     func_01ff993c(&this->mPos, &this->mUnk_5C.mInitialPos, 0x666);
 
 #if IS_JP

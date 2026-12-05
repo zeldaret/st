@@ -190,7 +190,7 @@ void ActorUnkNSSW::func_ov032_02120190() {
 
     VecFx16_Init(FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.0f), (VecFx16*) &this->mUnk_0E0.mUnk_08);
     VecFx16_Init(FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.0f), (VecFx16*) &this->mUnk_0E0.mUnk_0E);
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
+    this->UpdatePrevPos();
 
     VecFx32 vec;
     VecFx32_Init(FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(-1.0002f), &vec);
@@ -211,7 +211,7 @@ void ActorUnkNSSW::func_ov032_0212025c() {
     UnkStruct_ov071_0215f92c sp0C;
     sp14.func_01ffe6c4(this->mRef, &this->mPos, &this->mPrevPos, 0x04, &this->mPos, &sp0C);
 
-    this->mUnk_46 = Actor::func_ov000_0207e294(&sp14.mUnk_00, this->mUnk_30);
+    this->mUnk_46 = Actor::func_ov000_0207e294(&sp14, this->mUnk_30);
     if (this->mUnk_46 & 0x4) {
         this->func_ov032_02120894(0x5);
     }
@@ -222,7 +222,7 @@ void ActorUnkNSSW::func_ov032_021202d8() {
     this->mUnk_1A0       = data_ov000_020aecf8;
     this->mUnk_144.vec.y = newY;
 
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
+    this->UpdatePrevPos();
     VEC_Add(&this->mPos, &this->mUnk_144.vec, &this->mPos);
 
     VecFx32 vec = this->mPos;
@@ -328,7 +328,7 @@ void ActorUnkNSSW::func_ov032_021203fc() {
     func_ov000_0205f6e4(&sp68.center, &sp58.center);
     func_ov000_0205f298(&this->mUnk_174, &sp68.center, 0x333);
     func_ov000_0205f4fc(&this->mUnk_174, &this->mUnk_150);
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
+    this->UpdatePrevPos();
     VEC_Add(&this->mPos, &this->mUnk_144.vec, &this->mPos);
 
     sp40.mUnk_00.Reset();
@@ -492,7 +492,7 @@ void ActorUnkNSSW::func_ov032_02120894(unk32 param1) {
 
             spC.func_01ffe6c4(this->mRef, &this->mPos, vec2, this->mUnk_44, &this->mPos, NULL);
             Actor::func_ov000_0207df88(&spC, this->mUnk_30, 0x10);
-            Actor::func_ov000_0207e294(&spC.mUnk_00, this->mUnk_30);
+            Actor::func_ov000_0207e294(&spC, this->mUnk_30);
 #endif
             break;
         }

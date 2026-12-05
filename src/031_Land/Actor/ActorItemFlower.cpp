@@ -44,7 +44,7 @@ ActorItemFlower::ActorItemFlower() :
     mUnk_110(NNS_G3dGetMdl(data_ov000_020b5d34.GetProfileFromId(MapObjectId_ITFL)->vfunc_04()->mUnk_50), 0x1, 0x1) {}
 
 bool ActorItemFlower::Init(unk32 param1) {
-    this->Actor_ov031_02113fd4::Init(param1);
+    this->ActorItemDropper::Init(param1);
     this->vfunc_5C(ActorItemFlowerState_0);
     return true;
 }
@@ -68,35 +68,35 @@ void ActorItemFlower::vfunc_2C(unk32 param1) {
 }
 
 void ActorItemFlower::func_ov031_020f11a8() {
-    this->Actor_ov031_02113fd4::func_ov031_020f0094();
+    this->ActorItemDropper::func_ov031_020f0094();
 }
 
 void ActorItemFlower::func_ov031_020f11b4() {
-    this->Actor_ov031_02113fd4::func_ov031_020f0098();
+    this->ActorItemDropper::func_ov031_020f0098();
 }
 
 void ActorItemFlower::func_ov031_020f11c0() {
-    this->Actor_ov031_02113fd4::func_ov031_020f009c();
+    this->ActorItemDropper::func_ov031_020f009c();
 }
 
 void ActorItemFlower::func_ov031_020f11cc() {
-    this->Actor_ov031_02113fd4::func_ov031_020f00a0();
+    this->ActorItemDropper::func_ov031_020f00a0();
 }
 
 void ActorItemFlower::func_ov031_020f11d8() {
-    this->Actor_ov031_02113fd4::func_ov031_020f009c();
+    this->ActorItemDropper::func_ov031_020f009c();
 }
 
 void ActorItemFlower::func_ov031_020f11e4() {
-    this->Actor_ov031_02113fd4::func_ov031_020f00c4();
+    this->ActorItemDropper::func_ov031_020f00c4();
 }
 
 void ActorItemFlower::func_ov031_020f11f0() {
-    this->Actor_ov031_02113fd4::func_ov031_020f0198();
+    this->ActorItemDropper::func_ov031_020f0198();
 }
 
 void ActorItemFlower::func_ov031_020f11fc() {
-    this->Actor_ov031_02113fd4::func_ov031_020f01ac();
+    this->ActorItemDropper::func_ov031_020f01ac();
 }
 
 void ActorItemFlower::func_ov031_020f1208() {
@@ -118,9 +118,9 @@ void ActorItemFlower::func_ov031_020f1230() {
     data_027e0cec->func_ov000_0209feac(0x876, &vecSp08, 0x4, 0x0, 0x0);
     data_027e0cec->func_ov000_0209feac(0x821, &vecSp08, 0x4, 0x0, 0x0);
 
-    this->Actor_ov031_02113fd4::func_ov031_020f0450(0x0);
+    this->ActorItemDropper::func_ov031_020f0450(0x0);
 }
 
 void ActorItemFlower::func_ov031_020f1308() {
-    this->Actor_ov031_02113fd4::func_ov031_020f04a8();
+    this->ActorItemDropper::func_ov031_020f04a8();
 }

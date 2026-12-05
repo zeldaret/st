@@ -174,8 +174,7 @@ void ActorSpinut::Update() {
     this->Actor::func_ov000_02098838();
     this->func_ov032_0211b298();
 
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+    this->UpdatePos();
 
     this->Actor::func_ov000_02098b8c(0x1, &this->mUnk_268);
 
