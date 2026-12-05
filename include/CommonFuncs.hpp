@@ -61,6 +61,7 @@ struct UnkFileSystem1;
 struct UnkStruct_ov000_02058a84;
 struct ActorUnkRCFO_910;
 struct Random;
+struct UnkFileSystem4;
 
 union Vec2bCpp;
 union Vec3s;
@@ -200,6 +201,7 @@ void func_02001778(unk32 param1);
 void func_02003f98(unk32 param1, unk32 param2);
 void func_02005030(void* param1);
 void func_020158e8(unk32*, unk16*, unk16*, const VecFx32*, const VecFx32*);
+unk32 func_0200f428(void*, const char*);
 
 // overlay 0
 void func_ov000_02052238(void*, void*);
@@ -302,6 +304,7 @@ unk32 func_ov000_02090154(unk32);
 void func_ov000_0205ca34();
 void func_ov000_02088834(void*, void*, UnkAngleStruct);
 bool func_ov000_0205d478(int /* PlayerType */ playerType, u16 param2);
+unk32 func_ov000_0205ac70(UnkFileSystem4*, const char*);
 
 // overlay 2
 AdventureModeManager_160_14* func_ov002_020b6520(void*, void*, int);

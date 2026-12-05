@@ -135,11 +135,6 @@ static G3d_AnimTag data_ov031_02113b58[] = {
 };
 // clang-format on
 
-static unk32 data_ov031_02113d08 = 0;
-// data_ov031_02113d14
-// data_ov031_02113d3c
-static char data_ov031_02113d58[0x0B] = "Npc/ZLDA/";
-
 // --- Actor ZSRS ---
 
 DECL_PROFILE(ActorProfileUnkZSRS);

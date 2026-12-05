@@ -771,48 +771,9 @@ void ActorRupee::func_ov031_020e9d94() {
     this->func_ov000_020984d0();
 }
 
-// non-matching (and awful...)
 bool ActorRupee::func_ov031_020e9e5c() {
-    short sVar1;
-    bool bVar8;
-    bool bVar2;
-    bool bVar3;
-    bool bVar4;
-    bool bVar5;
-    bool bVar6;
-    bool bVar7;
-
-    sVar1 = this->mState;
-    bVar6 = true;
-    bVar5 = true;
-    bVar4 = true;
-    bVar3 = true;
-    bVar2 = true;
-    bVar7 = true;
-    bVar8 = true;
-    if ((sVar1 != ActorRupeeState_6 && sVar1 != ActorRupeeState_7)) {
-        bVar2 = false;
-    }
-    if ((!bVar2) && (sVar1 != ActorRupeeState_3)) {
-        bVar8 = false;
-    }
-    if ((!bVar8) && (sVar1 != ActorRupeeState_8)) {
-        bVar3 = false;
-    }
-    if ((!bVar3) && (sVar1 != ActorRupeeState_9)) {
-        bVar4 = false;
-    }
-    if ((!bVar4) && (sVar1 != ActorRupeeState_10)) {
-        bVar5 = false;
-    }
-    if ((!bVar5) && (sVar1 != ActorRupeeState_11)) {
-        bVar6 = false;
-    }
-    if (!(bVar6) && (sVar1 != ActorRupeeState_12)) {
-        bVar7 = false;
-    }
-
-    return bVar7;
+    return this->UnkCheck3() || this->mState == ActorRupeeState_10 || (s16) this->mState == ActorRupeeState_11 ||
+           this->mState == ActorRupeeState_12;
 }
 
 ActorRupee_C4::ActorRupee_C4(Actor* param1) :

@@ -710,20 +710,20 @@ _ZN17ActorUnkZLSL_27CC8vfunc_30Ev kind:function(arm,size=0x8) addr:0x020ee794
 _ZN26ModelRender_ov031_02113670D0Ev kind:function(arm,size=0x1c) addr:0x020ee79c
 _ZN17ActorUnkZLSL_2700D0Ev kind:function(arm,size=0x1c) addr:0x020ee7b8
 _ZN17ActorUnkZLSL_27CCD0Ev kind:function(arm,size=0x1c) addr:0x020ee7d4
-_ZN16ActorUnkZSRS_1208vfunc_3CEv kind:function(arm,size=0x24) addr:0x020ee7f0
-_ZN16ActorUnkZSRS_1208vfunc_38Eii kind:function(arm,size=0x2c) addr:0x020ee814
+_ZN21ActorUnkZSRS_120_Base8vfunc_3CEv kind:function(arm,size=0x24) addr:0x020ee7f0
+_ZN21ActorUnkZSRS_120_Base8vfunc_38Eii kind:function(arm,size=0x2c) addr:0x020ee814
 _ZN16ActorUnkZSRS_120D0Ev kind:function(arm,size=0x1c) addr:0x020ee840
 _ZN12ActorUnkZSRSD0Ev kind:function(arm,size=0x28) addr:0x020ee85c
 _ZN12ActorUnkZSRSD1Ev kind:function(arm,size=0x20) addr:0x020ee884
 _ZN19ActorProfileUnkZSRSD1Ev kind:function(arm,size=0x14) addr:0x020ee8a4
 _ZN19ActorProfileUnkZLSLD1Ev kind:function(arm,size=0x14) addr:0x020ee8b8
-func_ov031_020ee8cc kind:function(arm,size=0x28) addr:0x020ee8cc
+_ZN21ActorUnkZSRS_120_Base19func_ov031_020ee8ccEi kind:function(arm,size=0x28) addr:0x020ee8cc
 _ZN21ActorUnkZSRS_120_BaseC2EP10UnkSystem5S1_P11ModelRenderP19UnkActorFileSystem2P10G3d_Model_i kind:function(thumb,size=0x48) addr:0x020ee8f4
-func_ov031_020ee93c kind:function(thumb,size=0xc) addr:0x020ee93c
-func_ov031_020ee948 kind:function(thumb,size=0x12) addr:0x020ee948
+_ZN21ActorUnkZSRS_120_BaseD1Ev kind:function(thumb,size=0xc) addr:0x020ee93c
+_ZN21ActorUnkZSRS_120_BaseD0Ev kind:function(thumb,size=0x12) addr:0x020ee948
 _ZN21ActorUnkZSRS_120_BaseD2Ev kind:function(thumb,size=0xc) addr:0x020ee95c
-_ZN16ActorUnkZSRS_1208vfunc_18Ev kind:function(arm,size=0x17c) addr:0x020ee968
-_ZN16ActorUnkZSRS_1208vfunc_40Ev kind:function(arm,size=0x34) addr:0x020eeae4
+_ZN21ActorUnkZSRS_120_Base8vfunc_18EiPKc kind:function(arm,size=0x17c) addr:0x020ee968
+_ZN21ActorUnkZSRS_120_Base8vfunc_40Ec kind:function(arm,size=0x34) addr:0x020eeae4
 _ZN17ActorUnkZLSL_1690C1Ev kind:function(arm,size=0x40) addr:0x020eeb18
 _ZN17ActorUnkZLSL_169019func_ov031_020eeb58Ev kind:function(arm,size=0x150) addr:0x020eeb58
 _ZN17ActorUnkZLSL_169019func_ov031_020eeca8Ev kind:function(arm,size=0x40) addr:0x020eeca8
@@ -2296,10 +2296,9 @@ _ZTV12ActorUnkZLSL kind:data(any) addr:0x02113880
 _ZTV12ActorUnkZSRS kind:data(any) addr:0x02113944
 data_ov031_02113a08 kind:data(any) addr:0x02113a08
 data_ov031_02113b58 kind:data(any) addr:0x02113b58
-data_ov031_02113d08 kind:data(any) addr:0x02113d08
-_ZTV19data_ov031_02113d14 kind:data(any) addr:0x02113d0c
-data_ov031_02113d3c kind:data(any) addr:0x02113d3c ambiguous
-data_ov031_02113d58 kind:data(any) addr:0x02113d58
+data_ov031_02113d08 kind:data(byte[1]) addr:0x02113d08 local
+_ZTV21ActorUnkZSRS_120_Base kind:data(any) addr:0x02113d0c
+@9773 kind:data(byte[10]) addr:0x02113d58 local
 data_ov031_02113d64 kind:data(any) addr:0x02113d64 local
 data_ov031_02113d74 kind:data(any) addr:0x02113d74 local
 data_ov031_02113da4 kind:data(any) addr:0x02113da4 local
