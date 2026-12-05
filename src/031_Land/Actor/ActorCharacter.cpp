@@ -299,7 +299,7 @@ void ActorCharacter::Update() {
         }
     }
 
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
+    this->UpdatePrevPos();
 
     this->vfunc_60();
 

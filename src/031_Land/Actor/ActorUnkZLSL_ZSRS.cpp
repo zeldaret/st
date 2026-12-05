@@ -353,8 +353,7 @@ void ActorUnkZLSL::Update() {
 
     this->func_ov031_020ee4c4(angle);
 
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+    this->UpdatePos();
 
     if (this->mState != ActorUnkZLSLState_TakePhantomControl && this->mState != ActorUnkZLSLState_16) {
         this->func_ov031_020edc80();
@@ -1386,7 +1385,7 @@ void ActorUnkZLSL::func_ov031_020ecbe0() {
     func_020169d4(&this->mPos, this->func_ov000_0209853c(PlayerType_Link), &sp2, data_ov031_021135f4);
     this->mPos.y += FX_F32_TO_FX32(0.5f);
 
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
+    this->UpdatePrevPos();
 }
 
 void ActorUnkZLSL::func_ov031_020ecc68(bool param1) {
@@ -1783,7 +1782,7 @@ void ActorUnkZLSL::func_ov031_020edc80() {
     }
 
     var_r6 |= Actor::func_ov000_0207df88(&spC, this->mUnk_30, 0x10);
-    var_r6 |= Actor::func_ov000_0207e294(&spC.mUnk_00, this->mUnk_30);
+    var_r6 |= Actor::func_ov000_0207e294(&spC, this->mUnk_30);
     this->mUnk_46 = var_r6;
 }
 

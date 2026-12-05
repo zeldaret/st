@@ -121,8 +121,7 @@ void ActorFleeingSpinut::Update() {
     this->Actor::func_ov000_02098838();
     this->func_ov032_0211cb2c();
 
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+    this->UpdatePos();
 
     this->Actor::func_ov000_02098b8c(0x0, NULL);
 

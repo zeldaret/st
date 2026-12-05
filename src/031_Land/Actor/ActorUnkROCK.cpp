@@ -43,7 +43,8 @@ bool ActorUnkROCK::Init(unk32 param1) {
 }
 
 void ActorUnkROCK::Update() {
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
+    this->UpdatePrevPos();
+
     switch (this->mState) {
         case ActorUnkROCKState_1:
             data_027e0ce0->func_ov000_0208bacc(0x1, &this->mPos);

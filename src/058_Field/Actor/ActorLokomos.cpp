@@ -746,8 +746,7 @@ void ActorLokomo::Update() {
 
     this->Actor::func_ov000_02098838();
 
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+    this->UpdatePos();
 
     this->vfunc_A4();
     this->mUnk_5B0.vfunc_34();

@@ -239,6 +239,24 @@ public:
         return (u16) GET_DIRECTION(this->mUnk_5C.mInitialAngle);
     }
 
+    void UpdatePrevPos() {
+        VecFx32_Copy(&this->mPos, &this->mPrevPos);
+    }
+
+    void ApplyVelocity() {
+        VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+    }
+
+    void UpdatePos() {
+        this->UpdatePrevPos();
+        this->ApplyVelocity();
+    }
+
+    void UpdatePosAlt() {
+        this->ApplyVelocity();
+        this->UpdatePrevPos();
+    }
+
     // clang-format off
     /* x & 0x00000001 */ const bool IsAlive() { return GET_FLAG(this->mFlags, ActorFlag_Alive); }
     /* x & 0x00000002 */ const bool IsVisible() { return GET_FLAG(this->mFlags, ActorFlag_Visible); }
@@ -311,7 +329,7 @@ public:
     u32 func_ov000_02098ab4(u8 param1, unk32 param2, unk32 param3, VecFx32* param4);
 
     static unk32 func_ov000_0207df88(const UnkStruct_ov031_020e5d18_00* param1, const Sphere* param2, unk32 param3);
-    static unk32 func_ov000_0207e294(const RefStruct* pRef, Sphere* param1);
+    static unk32 func_ov000_0207e294(const UnkStruct_ov031_020e5d18_00* pRef, Sphere* param1);
     static void func_ov000_020973f4(RefStruct* pOutRef, UnkStruct_ov000_020b539c* param2, ActorId actorId, ActorParams* pParams,
                                     int param5);
 
@@ -412,7 +430,7 @@ public:
     /* 94 */ unk32 mUnk_94;
     /* 98 */ VecFx32 mUnk_98;
     /* A4 */ const VecFx32* mUnk_A4;
-    /* A8 */ const Actor_Derived2_A8* mUnk_A8;
+    /* A8 */ const Actor_Derived2_A8* mUnk_A8; //! TODO: Sphere?
     /* AC */ unk8 mUnk_AC;
     /* AD */ unk8 mUnk_AD;
     /* AE */

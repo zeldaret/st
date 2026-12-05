@@ -9,7 +9,6 @@
 #include "Unknown/UnkStruct_027e0d34.hpp"
 #include "Unknown/UnkStruct_ov000_020b4ec4.hpp"
 #include "nitro/g3.h"
-#include "nitro/gx.h"
 
 static const Sphere data_ov031_02113114(FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.0f),
                                         FX_F32_TO_FX32(0.35f));
@@ -157,7 +156,7 @@ void ActorUnkSWBM::func_ov031_020e6d80(unk32 param1) {
     }
 
     if (param1 >= 0x0) {
-        data_027e09a8->func_ov000_02071b30((u16) param1, &this->mPos, 0x0);
+        data_027e09a8->func_ov000_02071b30(param1, &this->mPos, 0x0);
     }
 
     if (!data_027e0d34->func_ov031_020d9714()) {
@@ -197,8 +196,7 @@ void ActorUnkSWBM::func_ov031_020e6e84(ActorState state) {
 }
 
 void ActorUnkSWBM::Update() {
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+    this->UpdatePos();
 
     for (VecFx32* vec = &this->mUnk_0E4[ARRAY_LEN(this->mUnk_0E4) - 1]; vec > &this->mUnk_0E4[0]; --vec) {
         VecFx32_Copy(vec - 1, vec);
@@ -251,7 +249,7 @@ void ActorUnkSWBM::Update() {
             actorSpC.func_01ffe6c4(this->mRef, &this->mPos, &this->mPrevPos, this->mUnk_44, &this->mPos, &this->mUnk_094);
 
             unk32 val     = Actor::func_ov000_0207df88(&actorSpC, this->mUnk_30, 0x07) |
-                            Actor::func_ov000_0207e294(&actorSpC.mUnk_00, this->mUnk_30);
+                            Actor::func_ov000_0207e294(&actorSpC, this->mUnk_30);
             this->mUnk_46 = val;
 
             if (val == 0x0) {

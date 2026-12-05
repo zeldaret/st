@@ -266,6 +266,7 @@ src/031_Land/ActorUnkZSRS_120_Base_031.cpp:
     .data       start:0x02113d08 end:0x02113d64
 
 src/031_Land/ActorUnkZLSL_1690_031.cpp:
+    complete
     .text       start:0x020eeb18 end:0x020eecf4
 
 src/031_Land/Actor/ActorHeart.cpp:
@@ -292,8 +293,10 @@ src/031_Land/Actor/ActorUnkSCCN.cpp:
     .data       start:0x02113eec end:0x02113f94
     .bss        start:0x0211698c end:0x021169d8
 
-src/031_Land/Actor/Actor_ov031_02113fd4_031.cpp:
+src/031_Land/Actor/ActorItemDropper_031.cpp:
+    complete
     .text       start:0x020efcd4 end:0x020f0c00
+    .data       start:0x02113f94 end:0x0211403c
 
 src/031_Land/Actor/ActorPot.cpp:
     complete
@@ -328,11 +331,14 @@ src/031_Land/Actor/ActorUnkATTG.cpp:
     .data       start:0x0211439c end:0x0211441c
     .bss        start:0x02116abc end:0x02116b08
 
-src/031_Land/Actor/code_020f409c_031.cpp:
-    .text       start:0x020f409c end:0x020f46c0
+src/031_Land/Actor/ActorItemWhipBase_031.cpp:
+    complete
+    .text       start:0x020f409c end:0x020f46ac
+    .rodata     start:0x02110b70 end:0x02110b90
+    .data       start:0x0211441c end:0x0211449c
 
 src/031_Land/Actor/code_020f46c0_031.cpp:
-    .text       start:0x020f46c0 end:0x020f6108
+    .text       start:0x020f46ac end:0x020f6108
 
 src/031_Land/Actor/ActorUnkNTTZ.cpp:
     complete

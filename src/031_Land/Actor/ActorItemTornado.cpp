@@ -140,8 +140,7 @@ void ActorItemTornado::SetState(ActorState state) {
 }
 
 void ActorItemTornado::func_ov031_020e5d18(unk32 param1) {
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+    this->UpdatePos();
 
     if (this->mUnk_1D2 != 0x0) {
         --this->mUnk_1D2;
@@ -254,7 +253,7 @@ void ActorItemTornado::func_ov031_020e5d18(unk32 param1) {
         var_sp0C.func_01ffe6c4(this->mRef, &this->mPos, &this->mPrevPos, this->mUnk_44, &this->mPos, &this->mUnk_174);
 
         unk32 temp_r5 = Actor::func_ov000_0207df88(&var_sp0C, this->mUnk_30, 4);
-        var_r0        = temp_r5 | Actor::func_ov000_0207e294(&var_sp0C.mUnk_00, this->mUnk_30);
+        var_r0        = temp_r5 | Actor::func_ov000_0207e294(&var_sp0C, this->mUnk_30);
         this->mUnk_46 = var_r0;
     }
 

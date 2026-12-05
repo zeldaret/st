@@ -108,6 +108,8 @@ void func_01fff6d0(void*, VecFx32* param1, s32* param2, s32* param3);
 void func_01ff9984(VecFx32*, VecFx32*, unk32, unk32, unk32);
 bool func_01ffccc0(Sphere* param1, Sphere* param2);
 bool func_01ffd218(Capsule* param1, Sphere* param2);
+bool func_01ffd118(VecFx32*, VecFx32*);
+unk32 func_01ffe8e0(void*, VecFx32*, unk32);
 
 // main
 unk32 func_020013ac(void* param1);
@@ -236,12 +238,12 @@ VecFx32* func_ov000_0205d524(unk32, unk32);
 void func_ov000_0205d65c(void*, VecFx32*, VecFx32*, UnkAngleStruct);
 void func_ov000_0205db44(void*, void*, unk32);
 void func_ov000_0205dbe4(u16);
-void func_ov000_0205f298(unk32*, VecFx32*, unk32);
-void func_ov000_0205f478(unk32*);
-void func_ov000_0205f4fc(unk32*, MtxFx33*);
+void func_ov000_0205f298(Sphere*, Sphere*, unk32);
+void func_ov000_0205f478(Sphere*);
+void func_ov000_0205f4fc(Sphere*, MtxFx33*);
 void func_ov000_0205f6e4(VecFx32*, VecFx32*);
 bool func_ov000_0205f7d4(VecFx32*, VecFx32*, VecFx32*);
-void func_ov000_0205f8e8(unk32*, MtxFx33*);
+void func_ov000_0205f8e8(Sphere*, MtxFx33*);
 void func_ov000_02062e44(Vec2s* param1, void* param2);
 void* func_ov000_02066294();
 unk32 func_ov000_02068504(int);
@@ -288,7 +290,7 @@ void func_ov000_02099e58(UnkStruct_ov000_020b31a8* param1, G3d_AnimTag param2, u
 void func_ov000_02099f64(UnkStruct_ov000_020b31a8* param1, G3d_AnimTag param2, unk32 param3);
 bool func_ov000_020a0a90(size_t, unk32, size_t);
 void func_ov000_020a1330(u16, RefStruct, VecFx32, UnkAngleStruct, unk32, unk32);
-void func_ov000_020a14e4(unk8, VecFx32*);
+void func_ov000_020a14e4(RefStruct, VecFx32*);
 u8 func_ov000_020a9a50();
 void func_ov000_0205bedc(void* param1, void* param2, void* param3, void* param4, unk32 param5, int);
 void func_ov000_020623d8(void* param1, unk32 param2);
@@ -362,7 +364,6 @@ bool func_ov026_0210d664(SceneIndex sceneIndex, MapObjectId mapObjId);
 unk32 func_ov026_0212e54c();
 
 // overlay 31
-void func_ov031_020f439c(void*, Vec3s*, unk32);
 void func_ov031_0210acd4(Vec2bCpp);
 unk32 func_ov031_0210af50(Vec2bCpp, unk32*);
 void func_ov031_0210b0e4(Vec2bCpp, unk32);

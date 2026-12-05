@@ -2,6 +2,7 @@
 #include "Actor/ActorHeart.hpp"
 #include "Actor/ActorItemBoomerang.hpp"
 #include "Actor/ActorItemDrop.hpp"
+#include "Actor/ActorItemWhip.hpp"
 #include "Actor/ActorManager.hpp"
 #include "Actor/ActorRupee.hpp"
 #include "Actor/ActorUnkKEYN.hpp"
@@ -74,7 +75,7 @@ void Actor::func_ov017_020bf024(Actor_vfunc_30* param1) {
 void Actor::func_ov017_020bf050(Actor_9C* param1, unk32 param2) {
     Sphere sp0;
     s16 temp_r2;
-    s32 var_r1;
+    u16 var_r1;
 
     this->vfunc_10(&sp0);
 
@@ -112,7 +113,7 @@ void Actor::func_ov017_020bf050(Actor_9C* param1, unk32 param2) {
 void Actor::func_ov017_020bf178(Actor_9C* param1, unk32 param2) {
     Sphere sp0;
     s32 temp_r2;
-    s32 var_r1;
+    u16 var_r1;
 
     this->vfunc_10(&sp0);
 
@@ -128,7 +129,11 @@ void Actor::func_ov017_020bf178(Actor_9C* param1, unk32 param2) {
 
     func_ov000_020980e0(&this->mPos);
 
-    var_r1 = this->mUnk_48 > 0 ? 0xE4 : 0xE5;
+    if (this->mUnk_48 > 0) {
+        var_r1 = 0xE4;
+    } else {
+        var_r1 = 0xE5;
+    }
 
     if (var_r1 != 0) {
         data_027e09a8->func_ov000_02071b30(var_r1, &sp0.center, 0);
@@ -500,12 +505,12 @@ void Actor::func_ov017_020bfb18(Actor_9C* param1) {
             sp14.center.x += FX_MUL(sin, radius);
             sp14.center.z += FX_MUL(cos, radius);
 
-            Vec3s sp0;
+            VecFx16 sp0;
             sp0.x = sp8.x;
             sp0.y = sp8.y;
             sp0.z = sp8.z;
 
-            func_ov031_020f439c(&sp14, &sp0, 0x8D78);
+            ActorItemWhipBase::func_ov031_020f439c(&sp14.center, &sp0, 0x8D78);
             break;
         }
         case 7: {
