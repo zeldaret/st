@@ -440,7 +440,7 @@ bool ActorItemDropper_F0::vfunc_08(const UnkStruct_ov031_020f3310* param1, unk32
     if (this->mpActor != NULL) {
         sp0 = this->mpActor->mVel;
 
-        if (FX_UNK_MUL(&param1->mUnk_08, &sp0) > 0) {
+        if (FX_DOT16x32(&param1->mUnk_08, &sp0) > 0) {
             return false;
         }
     }
