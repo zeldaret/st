@@ -332,10 +332,13 @@ src/031_Land/Actor/ActorUnkATTG.cpp:
     .bss        start:0x02116abc end:0x02116b08
 
 src/031_Land/Actor/ActorItemWhipBase_031.cpp:
-    .text       start:0x020f409c end:0x020f46c0
+    complete
+    .text       start:0x020f409c end:0x020f46ac
+    .rodata     start:0x02110b70 end:0x02110b90
+    .data       start:0x0211441c end:0x0211449c
 
 src/031_Land/Actor/code_020f46c0_031.cpp:
-    .text       start:0x020f46c0 end:0x020f6108
+    .text       start:0x020f46ac end:0x020f6108
 
 src/031_Land/Actor/ActorUnkNTTZ.cpp:
     complete

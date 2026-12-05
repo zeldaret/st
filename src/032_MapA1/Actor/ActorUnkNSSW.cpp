@@ -5,7 +5,6 @@
 #include "Actor/ActorUnkRCHU.hpp"
 #include "CommonFuncs.hpp"
 #include "Course/CourseManager.hpp"
-#include "MapObject/MapObjectManager.hpp"
 #include "System/SysNew.hpp"
 #include "Unknown/UnkStruct_027e09a8.hpp"
 #include "Unknown/UnkStruct_027e09b4.hpp"
@@ -14,6 +13,7 @@
 #include "Unknown/UnkStruct_ov000_020b4ec4.hpp"
 #include "Unknown/UnkStruct_ov000_020b5d34.hpp"
 #include "nitro/fx.h"
+#include "nitro/fx/consts.h"
 
 class UnkStruct_ov071_0215f92c : public UnkStruct_ov031_Items_00 {
 public:
@@ -54,10 +54,7 @@ ActorUnkNSSW::ActorUnkNSSW() :
 #endif
     mUnk_138(FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.0f)),
     mUnk_144(FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.0f)),
-    mUnk_174(0x0),
-    mUnk_178(0x0),
-    mUnk_17C(0x0),
-    mUnk_180(0x1000),
+    mUnk_174(0, 0, 0, FX32_ONE),
     mUnk_184(NULL),
     mUnk_188(NULL),
     mUnk_18C(0x0),
@@ -326,7 +323,7 @@ void ActorUnkNSSW::func_ov032_021203fc() {
     }
 
     func_ov000_0205f6e4(&sp68.center, &sp58.center);
-    func_ov000_0205f298(&this->mUnk_174, &sp68.center, 0x333);
+    func_ov000_0205f298(&this->mUnk_174, &sp68, 0x333);
     func_ov000_0205f4fc(&this->mUnk_174, &this->mUnk_150);
     this->UpdatePrevPos();
     VEC_Add(&this->mPos, &this->mUnk_144.vec, &this->mPos);

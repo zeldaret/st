@@ -9,7 +9,6 @@
 #include "Unknown/UnkStruct_027e0d34.hpp"
 #include "Unknown/UnkStruct_ov000_020b4ec4.hpp"
 #include "nitro/g3.h"
-#include "nitro/gx.h"
 
 static const Sphere data_ov031_02113114(FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.0f),
                                         FX_F32_TO_FX32(0.35f));
@@ -157,7 +156,7 @@ void ActorUnkSWBM::func_ov031_020e6d80(unk32 param1) {
     }
 
     if (param1 >= 0x0) {
-        data_027e09a8->func_ov000_02071b30((u16) param1, &this->mPos, 0x0);
+        data_027e09a8->func_ov000_02071b30(param1, &this->mPos, 0x0);
     }
 
     if (!data_027e0d34->func_ov031_020d9714()) {

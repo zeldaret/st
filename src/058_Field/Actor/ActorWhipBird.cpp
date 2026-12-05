@@ -105,10 +105,7 @@ ActorWhipBird::ActorWhipBird() :
     mUnk_294(false),
     mUnk_295(false),
     mUnk_296(false),
-    mUnk_298(0x1),
-    mUnk_29C(0x1),
-    mUnk_2A0(0x1),
-    mUnk_2A4(0x1),
+    mUnk_298(1, 1, 1, 1),
     mUnk_2CC(this),
     mUnk_30C(0),
     mUnk_310(0),
@@ -828,7 +825,7 @@ void ActorWhipBird::func_ov058_0214cfa4(unk32 param1) {
     }
 
     func_ov000_0205f6e4(&vec34.center, &vec00.center);
-    func_ov000_0205f298(&this->mUnk_298, &vec34.center, param1);
+    func_ov000_0205f298(&this->mUnk_298, &vec34, param1);
     func_ov000_0205f478(&this->mUnk_298);
     func_ov000_0205f4fc(&this->mUnk_298, &this->mUnk_2A8);
 }

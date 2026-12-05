@@ -81,10 +81,7 @@ public:
     /* 294 */ bool mUnk_294;
     /* 295 */ bool mUnk_295;
     /* 296 */ bool mUnk_296;
-    /* 298 */ unk32 mUnk_298;
-    /* 29C */ unk32 mUnk_29C;
-    /* 2A0 */ unk32 mUnk_2A0;
-    /* 2A4 */ unk32 mUnk_2A4;
+    /* 298 */ Sphere mUnk_298;
     /* 2A8 */ MtxFx33 mUnk_2A8;
     /* 2CC */ ActorWhipBird_2CC mUnk_2CC;
     /* 2F4 */ Actor_Derived1_EC mUnk_2F4;

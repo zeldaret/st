@@ -67,10 +67,9 @@ bool ActorItemBoomerang::Init(unk32 param1) {
 void ActorItemBoomerang::SetState(ActorState state) {
     this->mState = state;
     this->mTimer.Reset();
-    ;
 }
 
-void ActorItemBoomerang::func_ov031_020e49b0(unk32 param1) {
+void ActorItemBoomerang::func_ov031_020e49b0(u16 param1) {
     data_027e09a8->func_ov000_02071b30(param1, &this->mPos, 0);
     data_027e09a8->func_ov000_02071eac(&this->mPos);
     this->func_ov031_020e5220();

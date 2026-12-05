@@ -139,6 +139,7 @@ void MTX_PerspectiveW(fx32 arg0, fx32 arg1, fx32 arg2, fx32 arg3, fx32 arg4, fx3
 void MTX_OrthoW(fx32 top, fx32 bottom, fx32 left, fx32 right, fx32 near, fx32 far, fx32 arg6, MtxFx44* mtx);
 
 fx32 VEC_DotProduct(const VecFx32* a, const VecFx32* b);
+void VEC_CrossProduct(VecFx32* param1, VecFx32* param2, VecFx32* param3);
 
 //! TODO: find a better name
 static inline fx32 VEC_Dot16x32(const VecFx16* a, const VecFx32* b) {
