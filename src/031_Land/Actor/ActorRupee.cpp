@@ -351,8 +351,7 @@ void ActorRupee::func_ov031_020e9438() {
 
 void ActorRupee::func_ov031_020e9450() {
     this->func_ov017_020bf9c8(gpActorManager->func_01fff3b4(this->mUnk_BC));
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+    this->UpdatePos();
 
     if (!GET_FLAG(this->mFlags, ActorFlag_5)) {
         return;

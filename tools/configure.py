@@ -90,6 +90,14 @@ config.ldflags = [
     (f"-force_active {','.join(force_symbols)}" if len(force_symbols) > 0 else "")
 ]
 
+config.precompiled_headers = [
+    {
+        "source": "st.pch",
+        "mw_version": "dsi/1.2p1",
+        "cflags": [*config.cflags_base, "-str reuse"],
+    },
+]
+
 
 type NinjaBuild = Callable[[ProjectConfig, str, ninja_syntax.Writer], None]
 
@@ -674,8 +682,8 @@ config.libs = [
             Object("031_Land/Actor/ActorItemWhip_031.cpp"),
             Object("031_Land/ActorUnkZSRS_120_Base_031.cpp"),
             Object("031_Land/ActorUnkZLSL_1690_031.cpp"),
-            Object("031_Land/Actor/Actor_ov031_02113fd4_031.cpp"),
-            Object("031_Land/Actor/code_020f409c_031.cpp"),
+            Object("031_Land/Actor/ActorItemDropper_031.cpp"),
+            Object("031_Land/Actor/ActorItemWhipBase_031.cpp"),
             Object("031_Land/Actor/code_020f46c0_031.cpp"),
             Object("031_Land/Actor/Actor_C4_031.cpp"),
             Object("031_Land/code_020f638c_031.cpp"),

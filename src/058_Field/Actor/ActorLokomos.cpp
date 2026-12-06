@@ -7,6 +7,8 @@
 #include "Unknown/UnkStruct_027e09b4.hpp"
 #include "Unknown/UnkStruct_027e09b8.hpp"
 #include "Unknown/UnkStruct_027e09bc.hpp"
+#include "Unknown/UnkStruct_027e0ce0.hpp"
+#include "Unknown/UnkStruct_027e0cec.hpp"
 #include "Unknown/UnkStruct_ov059_021641c8.hpp"
 #include "Unknown/UnkStruct_ov063_021641c8.hpp"
 
@@ -746,8 +748,7 @@ void ActorLokomo::Update() {
 
     this->Actor::func_ov000_02098838();
 
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+    this->UpdatePos();
 
     this->vfunc_A4();
     this->mUnk_5B0.vfunc_34();

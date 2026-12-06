@@ -67,10 +67,9 @@ bool ActorItemBoomerang::Init(unk32 param1) {
 void ActorItemBoomerang::SetState(ActorState state) {
     this->mState = state;
     this->mTimer.Reset();
-    ;
 }
 
-void ActorItemBoomerang::func_ov031_020e49b0(unk32 param1) {
+void ActorItemBoomerang::func_ov031_020e49b0(u16 param1) {
     data_027e09a8->func_ov000_02071b30(param1, &this->mPos, 0);
     data_027e09a8->func_ov000_02071eac(&this->mPos);
     this->func_ov031_020e5220();
@@ -104,9 +103,7 @@ void ActorItemBoomerang::Update() {
 
     STACK_PAD(0x04);
 
-    VecFx32* temp_r0 = &this->mPos;
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VEC_Add(temp_r0, &this->mVel, temp_r0);
+    this->UpdatePos();
 
     if ((func_ov000_0205aeac() && this->mUnk_128 == 0x1) || this->mUnk_128 == 0x2) {
         VecFx32_Copy(&this->mPos, &this->mUnk_140.mUnk_00.vec);
@@ -137,7 +134,7 @@ void ActorItemBoomerang::Update() {
             flags |= Actor::func_ov000_0207df88(&sp54, &this->mUnk_CC.mUnk_30, 0xC);
 
             sp54.func_01ffe6c4(this->mRef, &this->mPos, &this->mPrevPos, 0x1F, NULL, &this->mUnk_11C);
-            flags |= Actor::func_ov000_0207e294(&sp54.mUnk_00, &this->mUnk_10C);
+            flags |= Actor::func_ov000_0207e294(&sp54, &this->mUnk_10C);
 
             if (flags != 0 || var1) {
                 this->func_ov031_020e49b0(0x8D70);

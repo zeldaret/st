@@ -1,6 +1,5 @@
 #include "Actor/ActorCharacter.hpp"
 
-#include "Actor/ActorUnkZLSL_ZSRS.hpp"
 #include "CommonFuncs.hpp"
 #include "Course/CourseManager.hpp"
 #include "Unknown/UnkStruct_027e09a8.hpp"
@@ -299,7 +298,7 @@ void ActorCharacter::Update() {
         }
     }
 
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
+    this->UpdatePrevPos();
 
     this->vfunc_60();
 

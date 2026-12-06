@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Actor/Actor.hpp"
+#include "nitro/types.h"
 
 //! TODO: improve
 class Actor_Derived3_94 {
@@ -31,9 +32,7 @@ public:
     /* 124 */ unk32 mUnk_124;
     /* 128 */ unk32 mUnk_128;
     /* 12C */ unk32 mUnk_12C;
-    /* 130 */ unk32 mUnk_130;
-    /* 134 */ unk32 mUnk_134;
-    /* 138 */ unk32 mUnk_138;
+    /* 130 */ VecFx32 mUnk_130;
     /* 13C */ unk32 mUnk_13C;
     /* 140 */ unk32 mUnk_140;
     /* 144 */ unk32 mUnk_144;
@@ -41,7 +40,7 @@ public:
     /* 14C */ unk32 mUnk_14C;
     /* 150 */ unk32 mUnk_150;
     /* 154 */ MtxFx33 mUnk_154;
-    /* 178 */ unk32 mUnk_178;
+    /* 178 */ UnkStruct_ov031_Items_00* mUnk_178;
     /* 17C */ unk16 mUnk_17C;
     /* 17E */ bool mUnk_17E;
     /* 17F */ bool mUnk_17F;

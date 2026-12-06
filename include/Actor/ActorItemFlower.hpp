@@ -1,8 +1,8 @@
 #pragma once
 
 #include "Actor/Actor.hpp"
+#include "Actor/ActorItemDropper.hpp"
 #include "Actor/ActorProfile.hpp"
-#include "ActorPot.hpp"
 #include "global.h"
 #include "types.h"
 
@@ -31,7 +31,7 @@ enum ActorItemFlowerState_ {
     ActorItemFlowerState_Max,
 };
 
-class ActorItemFlower : public Actor_ov031_02113fd4 {
+class ActorItemFlower : public ActorItemDropper {
 public:
     /* 000 (base) */
     /* 110 */ ModelRender_ov031_0211578c mUnk_110;

@@ -171,8 +171,7 @@ void ActorRollingStone::Update() {
     }
 
     this->func_ov000_02098838();
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+    this->UpdatePos();
 
     this->func_ov031_020f97cc();
 }
@@ -610,8 +609,7 @@ void ActorRollingStone::func_ov031_020f9494() {
     u8 sp00 = this->mUnk_15A;
     this->mUnk_15C.func_ov024_020d6680(&this->mPos, &sp00);
 
-    VEC_Add(&this->mPos, &this->mVel, &this->mPos);
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
+    this->UpdatePosAlt();
 }
 
 void ActorRollingStone::func_ov031_020f9554() {
@@ -660,7 +658,7 @@ void ActorRollingStone::func_ov031_020f9554() {
     cyl.height = 0x1000;
     data_027e09c0->func_ov000_0207de98(this->mRef, &cyl, this->mUnk_38);
 
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
+    this->UpdatePrevPos();
     this->mUnk_15C.func_ov024_020d69d8(&this->mPos, &this->mAngle.angle_s, &this->mVel, 0x1AE, 0xE39, 0x1AE);
     VEC_Add(&this->mPos, &this->mVel, &this->mPos);
     this->func_ov031_020f98e4();

@@ -32,6 +32,8 @@ public:
 
     // overlay 31
     void func_ov031_020f5a7c();
+    void func_ov031_020f5b7c(Actor_Derived3_94* param1);
+    void func_ov031_020f5b94();
 };
 
 class ActorItemWhipBase_1C8 : public UnkStruct_ov031_Items_00 {
@@ -52,10 +54,7 @@ public:
     /* 18C */ ActorItemWhipBase_18C mUnk_18C;
     /* 1C8 */ ActorItemWhipBase_1C8 mUnk_1C8;
     /* 1CC */ unk32 mUnk_1CC;
-    /* 1D0 */ unk32 mUnk_1D0; //! TODO: Sphere?
-    /* 1D4 */ unk32 mUnk_1D4;
-    /* 1D8 */ unk32 mUnk_1D8;
-    /* 1DC */ unk32 mUnk_1DC;
+    /* 1D0 */ Sphere mUnk_1D0;
     /* 1E0 */
 
     ActorItemWhipBase();
@@ -64,6 +63,16 @@ public:
     /* 18 */ virtual bool Init(unk32 param1) override;
     /* 20 */ virtual void Update() override;
     /* 2C */ virtual void vfunc_2C(unk32 param1) override;
+
+    // overlay 31
+    void func_ov031_020f419c();
+    void func_ov031_020f41e0();
+    void func_ov031_020f4284();
+    void func_ov031_020f4320();
+    void func_ov031_020f4538(Sphere* param1);
+
+    static void func_ov031_020f439c(VecFx32* param1, VecFx16* param2, u32 param3);
+    static void func_ov031_020f442c(const VecFx32* param1);
 };
 
 class ActorItemWhip_248 : public UnkStruct_ov031_Items_00_Base {

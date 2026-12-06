@@ -4,6 +4,7 @@
 #include "Game/GameModeManager.hpp"
 #include "LinkList.hpp"
 #include "RefStruct.hpp"
+#include "Render/ModelRender.hpp"
 #include "Unknown/UnkFileSystem.hpp"
 #include "global.h"
 #include "math.hpp"
@@ -1405,6 +1406,10 @@ struct UnkStruct_ov031_020e5d18_00 {
     /* 14 */ UnkStruct_ov031_Items_00_Base* mUnk_14;
     /* 18 */
 
+    UnkStruct_ov031_020e5d18_00() {}
+    UnkStruct_ov031_020e5d18_00(u32 param1) :
+        mUnk_00(param1) {}
+
     // itcm
     void func_01ffe6c4(RefStruct ref, const VecFx32* param2, const VecFx32* param3, s16 param4, VecFx32* param5,
                        UnkStruct_ov031_Items_00_Base* param6);
@@ -1455,3 +1460,13 @@ struct PlayerLinkActor_A0_84 {
 //! TODO: find where it belongs to
 struct Sphere;
 void func_ov031_020e0d98(unk32 param1, RefStruct ref, const VecFx32* param3, const Sphere* param4, UnkAngleStruct param5);
+
+class ActorUnkZLSL_2700_1C {
+public:
+    /* 1C */ UnkSystem5 mUnk_00;
+    /* 20 */ unk32 mUnk_20;
+    /* 24 */
+
+    ActorUnkZLSL_2700_1C() :
+        mUnk_00(&mUnk_20, NULL) {}
+};

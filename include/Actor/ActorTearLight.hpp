@@ -4,8 +4,9 @@
 
 #include "Actor/Actor.hpp"
 #include "Actor/ActorProfile.hpp"
-#include "ActorUnkZLSL_ZSRS.hpp"
 #include "Item/Item.hpp"
+#include "Unknown/UnkStruct_ov000_020b31a8.hpp"
+#include "Unknown/UnkStruct_ov031_Items.hpp"
 #include "global.h"
 #include "nitro/fx.h"
 #include "types.h"

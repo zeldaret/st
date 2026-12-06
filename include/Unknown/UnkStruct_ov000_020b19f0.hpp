@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Actor/ActorUnkZLSL_ZSRS.hpp"
+#include "Render/ModelRender_ov000_020b4d64.hpp"
 
 class UnkStruct_ov000_020b19f0 : public ModelRender_ov000_020b4d64 {
 public:

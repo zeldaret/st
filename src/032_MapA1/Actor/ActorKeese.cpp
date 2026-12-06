@@ -13,6 +13,7 @@
 #include "System/SysNew.hpp"
 #include "Unknown/UnkStruct_027e09a8.hpp"
 #include "Unknown/UnkStruct_027e09b4.hpp"
+#include "Unknown/UnkStruct_027e0ce0.hpp"
 #include "Unknown/UnkStruct_027e0cec.hpp"
 #include "Unknown/UnkStruct_027e0d38.hpp"
 #include "flags.h"
@@ -577,8 +578,7 @@ void ActorKeese::func_ov032_0211ee5c() {
 
     this->func_ov000_02098838();
 
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+    this->UpdatePos();
 
     if (this->func_ov032_0211f9c4()) {
         this->SetState(ActorKeeseState_8);
@@ -666,8 +666,7 @@ void ActorKeese::func_ov032_0211f310() {
 
     this->Actor::func_ov000_02098838();
 
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+    this->UpdatePos();
 }
 
 void ActorKeese::func_ov032_0211f3ac() {
@@ -699,8 +698,7 @@ void ActorKeese::func_ov032_0211f404() {
 
     this->Actor::func_ov000_02098838();
 
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+    this->UpdatePos();
 }
 
 void ActorKeese::func_ov032_0211f4a4() {
@@ -722,8 +720,7 @@ void ActorKeese::func_ov032_0211f50c() {
 
     this->Actor::func_ov000_02098838();
 
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+    this->UpdatePos();
 }
 
 void ActorKeese::func_ov032_0211f560() {
@@ -745,8 +742,7 @@ void ActorKeese::func_ov032_0211f58c() {
 
     this->Actor::func_ov000_02098838();
 
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+    this->UpdatePos();
 }
 
 void ActorKeese::func_ov032_0211f604() {

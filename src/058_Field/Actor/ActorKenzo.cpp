@@ -1,12 +1,11 @@
 #include "Actor/ActorKenzo.hpp"
 
-#include "Actor/ActorUnkZLSL_ZSRS.hpp"
 #include "CommonFuncs.hpp"
+#include "MainGame/PassengerManager.hpp"
 #include "System/Random.hpp"
 #include "System/SysNew.hpp"
 #include "Unknown/UnkStruct_027e09a8.hpp"
 #include "Unknown/UnkStruct_027e09b8.hpp"
-#include "mem.h"
 
 struct UnkStruct_ov058_0215330 {
     /* 00 */ unk32 mUnk_00[0x4];
@@ -168,8 +167,7 @@ void ActorKenzo::Update() {
 
     this->Actor::func_ov000_02098838();
 
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+    this->UpdatePos();
 
     this->vfunc_A4();
     this->mUnk_094.mUnk_0C->vfunc_34();

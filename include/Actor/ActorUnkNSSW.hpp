@@ -65,10 +65,7 @@ public:
     /* 138 - 144 */ VecFx32Cpp mUnk_138;
     /* 144 - 150 */ VecFx32Cpp mUnk_144;
     /* 150 - 15C */ MtxFx33 mUnk_150;
-    /* 174 - 180 */ unk32 mUnk_174;
-    /* 178 - 184 */ unk32 mUnk_178;
-    /* 17C - 188 */ unk32 mUnk_17C;
-    /* 180 - 18C */ unk32 mUnk_180;
+    /* 174 - 180 */ Sphere mUnk_174;
     /* 184 - 190 */ MapObjectUnkSWSW* mUnk_184;
     /* 188 - 194 */ MapObjectUnkSWSW* mUnk_188;
     /* 18C - 198 */ unk16 mUnk_18C;
