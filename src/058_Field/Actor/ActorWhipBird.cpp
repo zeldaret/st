@@ -10,6 +10,7 @@
 #include "Unknown/UnkStruct_027e09a8.hpp"
 #include "Unknown/UnkStruct_027e09b8.hpp"
 #include "Unknown/UnkStruct_027e09bc.hpp"
+#include "Unknown/UnkStruct_027e0ce0.hpp"
 
 extern MtxFx43 data_027e0964;
 extern VecFx32 data_027e0ca8[][2];

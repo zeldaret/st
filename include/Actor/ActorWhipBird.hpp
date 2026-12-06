@@ -4,6 +4,7 @@
 #include "Actor/ActorProfile.hpp"
 #include "ActorLokomos.hpp"
 #include "Actor_Derived1.hpp"
+#include "Unknown/UnkStruct_0204a060.hpp"
 #include "global.h"
 #include "types.h"
 

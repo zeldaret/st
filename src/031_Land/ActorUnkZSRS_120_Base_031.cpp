@@ -1,4 +1,5 @@
-#include "Actor/ActorUnkZLSL_ZSRS.hpp"
+#include "CommonFuncs.hpp"
+#include "Unknown/ActorUnkZSRS_120.hpp"
 #include "global.h"
 #include "nitro/types.h"
 #include "types.h"

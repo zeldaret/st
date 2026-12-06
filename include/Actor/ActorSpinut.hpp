@@ -2,7 +2,9 @@
 
 #include "Actor/Actor.hpp"
 #include "Actor/ActorProfile.hpp"
-#include "ActorUnkZLSL_ZSRS.hpp"
+#include "Actor/Actor_Derived1.hpp"
+#include "Unknown/UnkStruct_ov000_020b31f0.hpp"
+#include "Unknown/UnkStruct_ov031_Items.hpp"
 #include "global.h"
 #include "math.hpp"
 
