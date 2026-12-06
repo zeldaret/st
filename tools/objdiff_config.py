@@ -40,6 +40,9 @@ class ConfigVersion:
         self.objdiff_json["watch_patterns"].append("*delinks.txt")
         self.objdiff_json["watch_patterns"].append("*relocs.txt")
         self.objdiff_json["watch_patterns"].append("libs/cpp/include/*")
+        self.objdiff_json["watch_patterns"].append("build/**/include/*")
+        self.objdiff_json["watch_patterns"].append("*.pch")
+        self.objdiff_json["watch_patterns"].append("*.pch++")
 
         for i, unit_dict in enumerate(objdiff_json["units"]):
             if "name" in unit_dict:

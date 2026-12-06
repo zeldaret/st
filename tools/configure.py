@@ -90,6 +90,14 @@ config.ldflags = [
     (f"-force_active {','.join(force_symbols)}" if len(force_symbols) > 0 else "")
 ]
 
+config.precompiled_headers = [
+    {
+        "source": "st.pch",
+        "mw_version": "dsi/1.2p1",
+        "cflags": [*config.cflags_base, "-str reuse"],
+    },
+]
+
 
 type NinjaBuild = Callable[[ProjectConfig, str, ninja_syntax.Writer], None]
 

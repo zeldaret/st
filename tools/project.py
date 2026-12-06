@@ -6,7 +6,7 @@ import subprocess
 import ninja_syntax
 
 from pathlib import Path
-from typing import Iterable, Any, Dict, List, Optional, Set, Tuple
+from typing import Iterable, Any, Dict, List, Optional, Set, Tuple, Union, cast
 from get_platform import get_platform
 
 
@@ -39,7 +39,7 @@ COMPILER_MAP = {
 }
 
 Library = Dict[str, Any]
-
+PrecompiledHeader = Dict[str, Any]
 
 def traverse_files(dirs: list[Path]) -> Generator[Path]:
     for dir in dirs:
@@ -200,6 +200,11 @@ class ProjectConfig:
         self.includes = [f"-i {include}" for include in includes]
         """C/C++ includes"""
 
+        self.precompiled_headers: Optional[List[PrecompiledHeader]] = (
+            None
+        )
+        """List of precompiled headers"""
+
         self.auto_add_sources: bool = False
         """Adds rules for files missing from the libs list (with the base cflags as the default)"""
 
@@ -211,6 +216,11 @@ class ProjectConfig:
 
         self.extra_clang_flags: List[str] = []
         """Extra flags for clangd"""
+
+        self.custom_build_steps: Optional[Dict[str, List[Dict[str, Any]]]] = (
+            None
+        )
+        """Custom build steps, types are ["pre-compile", "post-compile", "post-link", "post-build"]"""
 
     def get_game_config(self, version: str):
         """Root directory for dsd configs"""
@@ -403,6 +413,13 @@ class ProjectConfig:
             return False
         except Exception:
             raise
+
+    def get_pch_out_path(self, pch: str, version: str) -> Path:
+        # Use absolute path as a workaround to allow this target to be matched with absolute paths in depfiles.
+        #
+        # Without this any object which includes the PCH would depend on the .mch filesystem entry but not the
+        # corresponding Ninja task, so the MCH would not be implicitly rebuilt when the PCH is modified.
+        return Path(os.path.abspath(self.get_game_build(version) / "include" / pch))
 
 
 def add_download_tool_builds(cfg: ProjectConfig, n: ninja_syntax.Writer, args: Any):
@@ -612,6 +629,26 @@ def add_mwcc_builds(cfg: ProjectConfig, version: str, objects: Dict[str, Object]
         n.newline()
 
 
+def add_mwccpch_build(cfg: ProjectConfig, version: str, n: ninja_syntax.Writer, header_file: Path, cc_flags: list[str], mw_version: str, mwcc_implicit: list[str]):
+    src_obj_path = cfg.get_pch_out_path(header_file.name, version)
+
+    n.build(
+        inputs=str(header_file),
+        implicit=mwcc_implicit,
+        rule="mwcc_pch",
+        outputs=str(src_obj_path),
+        variables={
+            "game_version": version.upper(),
+            "mw_version": mw_version,
+            "cc_flags": " ".join(cc_flags),
+            "basedir": str(src_obj_path.parent),
+            "basefile": str(src_obj_path.with_suffix("")),
+            "basefilestem": src_obj_path.stem,
+        },
+    )
+    n.newline()
+
+
 def add_mwcc_build(cfg: ProjectConfig, version: str, n: ninja_syntax.Writer, source_file: Path, object: Object, mwcc_implicit: list[str]):
     src_obj_path = cfg.get_game_build(version) / source_file
 
@@ -620,6 +657,9 @@ def add_mwcc_build(cfg: ProjectConfig, version: str, n: ninja_syntax.Writer, sou
         cc_flags.append("-lang=c++")
     elif "-lang=c" not in cc_flags and is_c(source_file):
         cc_flags.append("-lang=c")
+
+    if cfg.precompiled_headers is not None:
+        cc_flags.append(f"-Ibuild/{version}/include")
 
     n.build(
         inputs=str(source_file),
@@ -633,6 +673,7 @@ def add_mwcc_build(cfg: ProjectConfig, version: str, n: ninja_syntax.Writer, sou
             "basedir": str(src_obj_path.parent),
             "basefile": str(src_obj_path.with_suffix("")),
         },
+        order_only=f"pre-compile-{version}",
     )
     n.newline()
 
@@ -654,6 +695,7 @@ def add_mwas_build(cfg: ProjectConfig, version: str, n: ninja_syntax.Writer, sou
             "basedir": str(src_obj_path.parent),
             "basefile": str(src_obj_path.with_suffix("")),
         },
+        order_only=f"pre-compile-{version}",
     )
     n.newline()
 
@@ -1172,20 +1214,36 @@ def process_project(cfg: ProjectConfig, args: Any):
 
         # -MMD excludes all includes instead of just system includes for some reason, so use -MD instead.
         includes = " ".join(include for include in cfg.includes)
+
         mwcc_cmd = f'{cfg.wine_path} {cfg.sjiswrap_path} "{cfg.mwcc_root}/$mw_version/mwccarm.exe" $cc_flags {includes} -DVERSION=$game_version -MD -c $in -o $basedir'
+
+        mwcc_pch_cmd = f'{mwcc_cmd} -precompile $basefilestem.mch'
+
         mwas_cmd = f'{cfg.wine_path} {cfg.sjiswrap_path} "{cfg.mwcc_root}/$mw_version/mwasmarm.exe" $as_flags {includes} -DVERSION=$game_version -MD -c $in -o $basedir'
+
         mwcc_implicit = [str(cfg.cc_path), str(cfg.sjiswrap_path)]
+
         if cfg.platform and cfg.platform.system != "windows":
             transform_dep = "tools/transform_dep.py"
             transform_dep_cmd = f" && $python {transform_dep} $basefile.d $basefile.d"
             mwcc_cmd += transform_dep_cmd
+            mwcc_pch_cmd += transform_dep_cmd
             mwas_cmd += transform_dep_cmd
             mwcc_implicit.append(transform_dep)
+
             if cfg.wine_path == cfg.default_wibo_path:
                 mwcc_implicit.append(cfg.wine_path)
+
         n.rule(
             name="mwcc",
             command=mwcc_cmd,
+            depfile="$basefile.d",
+        )
+        n.newline()
+
+        n.rule(
+            name="mwcc_pch",
+            command=mwcc_pch_cmd,
             depfile="$basefile.d",
         )
         n.newline()
@@ -1315,7 +1373,31 @@ def process_project(cfg: ProjectConfig, args: Any):
                 "format": list(),
             }
 
+            def add_pch_build(cfg: ProjectConfig, version: str, n: ninja_syntax.Writer):
+                if cfg.precompiled_headers is not None:
+                    n.build(
+                        rule="phony",
+                        outputs=f"pre-compile-{version}",
+                        implicit=[
+                            str(cfg.get_pch_out_path(pch["source"], version)) for pch in cfg.precompiled_headers
+                        ],
+                    )
+
+                    for pch in cfg.precompiled_headers:
+                        cc_flags: list[str] = pch["cflags"]
+
+                        # TODO: fix this for pch files
+                        # if "-lang=c++" not in cc_flags and is_cpp(header_file):
+                        #     cc_flags.append("-lang=c++")
+                        # elif "-lang=c" not in cc_flags and is_c(header_file):
+                        #     cc_flags.append("-lang=c")
+
+                        fname = Path("include") / pch["source"]
+                        add_mwccpch_build(cfg, version, n, fname, cc_flags, pch["mw_version"], mwcc_implicit)
+
             for version in cfg.game_versions:
+                add_pch_build(cfg, version, n)
+
                 add_extract_build(cfg, version, n, args)
 
                 add_delink_and_lcf_builds(cfg, version, n)
