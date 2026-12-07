@@ -791,7 +791,7 @@ void ActorWhipBird::func_ov058_0214cd94() {
         func_01ff9638(&sp00.vec, this->mAngle.angle_s);
 
         VEC_Add(&sp00.vec, &this->mPos, &sp00.vec);
-        sp00.CopyIn(&actor->mUnk_94[0].mVec);
+        sp00.CopyIn(&actor->mUnk_94.mUnk_00[0].mVec);
     }
 
     if (actor2 == NULL) {
@@ -805,7 +805,7 @@ void ActorWhipBird::func_ov058_0214cd94() {
     func_01ff9638(&sp00.vec, this->mAngle.angle_s);
 
     VEC_Add(&sp00.vec, &this->mPos, &sp00.vec);
-    sp00.CopyIn(&actor2->mUnk_94[0].mVec);
+    sp00.CopyIn(&actor2->mUnk_94.mUnk_00[0].mVec);
 }
 
 void ActorWhipBird::func_ov058_0214cfa4(unk32 param1) {

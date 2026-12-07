@@ -1,37 +1,37 @@
 #pragma once
 
 #include "Actor/Actor.hpp"
-#include "nitro/types.h"
 
-//! TODO: improve
-class Actor_Derived3_94 {
+class Actor_Derived3_94_Entry {
 public:
-    /* 00 */ VecFx32Cpp mVec;
+    /* 00 */ VecFx32 mVec;
     /* 0C */
 
+    Actor_Derived3_94_Entry();
+};
+
+class Actor_Derived3_94 {
+public:
+    /* 00 */ Actor_Derived3_94_Entry mUnk_00[8];
+    /* 60 */ unk32 mUnk_60; // f4
+    /* 64 */ unk32 mUnk_64; // f8
+    /* 68 */ unk32 mUnk_68; // fc
+    /* 6C */
+
     Actor_Derived3_94() :
-        mVec(0, 0, 0) {}
+        mUnk_60(0x200),
+        mUnk_64(0x1000),
+        mUnk_68(0x19A) {}
 };
 
 class Actor_Derived3 : public Actor {
 public:
     /* 000 (base) */
-    /* 094 */ Actor_Derived3_94 mUnk_94[8];
-    /* 0F4 */ unk32 mUnk_F4;
-    /* 0F8 */ unk32 mUnk_F8;
-    /* 0FC */ unk32 mUnk_FC;
-    /* 100 */ unk32 mUnk_100;
-    /* 104 */ unk32 mUnk_104;
-    /* 108 */ unk32 mUnk_108;
-    /* 10C */ unk32 mUnk_10C;
-    /* 110 */ unk32 mUnk_110;
-    /* 114 */ unk32 mUnk_114;
-    /* 118 */ unk32 mUnk_118;
-    /* 11C */ unk32 mUnk_11C;
-    /* 120 */ unk32 mUnk_120;
-    /* 124 */ unk32 mUnk_124;
-    /* 128 */ unk32 mUnk_128;
-    /* 12C */ unk32 mUnk_12C;
+    /* 094 */ Actor_Derived3_94 mUnk_94;
+    /* 100 */ VecFx32 mUnk_100;
+    /* 10C */ VecFx32 mUnk_10C;
+    /* 118 */ VecFx32 mUnk_118;
+    /* 124 */ VecFx32 mUnk_124;
     /* 130 */ VecFx32 mUnk_130;
     /* 13C */ unk32 mUnk_13C;
     /* 140 */ unk32 mUnk_140;
@@ -57,5 +57,14 @@ public:
     /* 5C */
 
     // overlay 31
+    void func_ov031_020f4820(const VecFx32* param1);
+    void func_ov031_020f488c();
+    void func_ov031_020f48c8();
+    void func_ov031_020f48e4(unk32 param1);
+    void func_ov031_020f4908(unk32 param1);
+    void func_ov031_020f4944(bool param1);
+
+    void func_ov031_020f5608();
     void func_ov031_020f57e4(VecFx32* param1, unk32 param2);
+    void func_ov031_020f58f0();
 };

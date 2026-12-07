@@ -32,7 +32,7 @@ public:
 
     // overlay 31
     void func_ov031_020f5a7c();
-    void func_ov031_020f5b7c(Actor_Derived3_94* param1);
+    void func_ov031_020f5b7c(Actor_Derived3_94_Entry* param1);
     void func_ov031_020f5b94();
 };
 

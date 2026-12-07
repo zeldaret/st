@@ -110,6 +110,7 @@ bool func_01ffccc0(Sphere* param1, Sphere* param2);
 bool func_01ffd218(Capsule* param1, Sphere* param2);
 bool func_01ffd118(VecFx32*, VecFx32*);
 unk32 func_01ffe8e0(void*, VecFx32*, unk32);
+fx16 func_01ff947c(VecFx32*, VecFx32*);
 
 // main
 unk32 func_020013ac(void* param1);
