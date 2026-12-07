@@ -39,6 +39,7 @@ src/094_Land2/Actor/ActorUnkSTTG.cpp:
     .text       start:0x0216a294 end:0x0216b354
     .init       start:0x02176958 end:0x021769a8
     .ctor       start:0x02177054 end:0x02177058
+    .data       start:0x021777d8 end:0x021778d0
     .bss        start:0x02178b88 end:0x02178c74
 
 src/094_Land2/Actor/ActorUnkPCTG.cpp:

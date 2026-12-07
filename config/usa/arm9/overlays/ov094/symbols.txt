@@ -642,7 +642,7 @@ data_ov094_02177604 kind:data(any) addr:0x02177604
 _ZTV19ActorProfileUnkSTTG kind:data(any) addr:0x02177624
 _ZTV24UnkStruct_ov094_02177670 kind:data(any) addr:0x02177648
 _ZTV12ActorUnkSTTG kind:data(any) addr:0x02177674
-data_ov094_021776d8 kind:data(any) addr:0x021776d8
+data_ov094_021776d8 kind:data(any) addr:0x021776d0
 data_ov094_021776e4 kind:data(any) addr:0x021776e4
 data_ov094_021776ec kind:data(any) addr:0x021776ec
 data_ov094_02177714 kind:data(any) addr:0x02177714

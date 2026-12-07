@@ -637,7 +637,7 @@ data_ov094_02177588 kind:data(any) addr:0x02177588
 data_ov094_021775a8 kind:data(any) addr:0x021775a8
 data_ov094_021776c4 kind:data(any) addr:0x021776c4
 data_ov094_021776ec kind:data(any) addr:0x021776ec ambiguous
-data_ov094_021777e0 kind:data(any) addr:0x021777e0
+data_ov094_021777e0 kind:data(any) addr:0x021777d8
 data_ov094_021777f0 kind:data(any) addr:0x021777f0
 data_ov094_02177804 kind:data(any) addr:0x02177804
 _ZTV19ActorProfileUnkSTTG kind:data(any) addr:0x02177824
