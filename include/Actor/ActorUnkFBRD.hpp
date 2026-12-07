@@ -90,7 +90,7 @@ public:
 
     void SetState(ActorState state);
     void func_ov058_02149354();
-    unk32 func_ov058_0214938c();
+    bool func_ov058_0214938c();
     bool func_ov058_021494c0();
     static void func_ov058_0214951c(VecFx32 *vec);
     void func_ov058_02149574(MtxFx33 *param1);

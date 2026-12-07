@@ -967,6 +967,7 @@ public:
 
     // itcm
     VecFx32 *func_01fff148(PlayerType playerType);
+    VecFx32 *func_01fff168(PlayerType playerType);
     bool func_01fff1a4();
     bool func_01fff1e0();
 

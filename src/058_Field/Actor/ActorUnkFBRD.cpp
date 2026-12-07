@@ -1,5 +1,6 @@
 #include "Actor/ActorUnkFBRD.hpp"
 
+#include "Actor/ActorManager.hpp"
 #include "Course/CourseManager.hpp"
 #include "System/Random.hpp"
 #include "System/SysNew.hpp"
@@ -22,7 +23,7 @@ extern UnkStruct_ov058_02156fb0 data_ov058_02156fb0;
 static ActorUnkFBRD *data_ov058_02156fd0[7] = {};
 
 const static VecFx32Cpp data_ov058_0215513c(0xA66, 0, 0);
-static ActorUnkZLSL_AnimationTag data_ov058_02155148[2] = {
+static G3d_AnimTag data_ov058_02155148[2] = {
     {.index = 0, .name = "fly"},
     {.index = 1, .name = "wait"},
 };
@@ -167,11 +168,35 @@ void ActorUnkFBRD::func_ov058_02149354() {
     CALL_PTMF(data_ov058_021551c8[this->mState][1]);
 }
 
-// non-matching
-unk32 ActorUnkFBRD::func_ov058_0214938c() {}
+bool ActorUnkFBRD::func_ov058_0214938c() {
+    this->mUnk_3C = &this->mUnk_1CC;
+    this->Actor::func_ov000_020989e0();
+
+    if (this->mUnk_1CC.mUnk_08 & 0x3FFFF) {
+        RefStruct ref = this->mUnk_1CC.mUnk_0C;
+
+        if (ref.common.unk_00 == 0x102) {
+            this->mUnk_1CC.mUnk_238.CopyOut(this->Actor::func_ov000_0209853c(PlayerType_Link));
+            return true;
+        }
+
+        if (ref.common.type != 0) {
+            Actor *actor = gpActorManager->func_01fff3b4(ref);
+            if (actor != NULL) {
+                this->mUnk_1CC.mUnk_238.CopyOut(&actor->mPos);
+                return true;
+            }
+        } else if ((s32) ref.common.unk_00 == 0x100 || ref.common.unk_00 == 0x101) {
+            VecFx32 *vec = data_027e0ce0->func_01fff168(PlayerType_Link);
+            return !(vec->x == data_027e07d4.x && vec->y == data_027e07d4.y && vec->z == data_027e07d4.z);
+        }
+    }
+
+    return false;
+}
 
 bool ActorUnkFBRD::func_ov058_021494c0() {
-    if (this->func_ov058_0214938c() == 0x1) {
+    if (this->func_ov058_0214938c() == true) {
         return true;
     }
 
@@ -205,7 +230,7 @@ void ActorUnkFBRD::func_ov058_021495fc() {
 
     data_027e09c0->func_ov000_0207dc88(&stack, this->mUnk_38);
 
-    Cylinder sp0C(FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.4f));
+    Sphere sp0C(FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.4f));
     Actor::func_ov000_0207e294(&stack.mUnk_00, &sp0C);
 }
 
@@ -223,14 +248,9 @@ void ActorUnkFBRD::Update() {
     this->func_ov058_02149354();
 }
 
-// non-matching
 void ActorUnkFBRD::func_ov058_021496e4() {
     this->mUnk_100.vfunc_1C(data_ov058_02155148[1], 0x1000, 0x19A, 0x0);
-    fx32 val    = this->mUnk_100.vfunc_28()->mUnk_10 - FX_F32_TO_FX32(1.0f);
-    fx32 random = gRandom.Next32(0);
-    if (val != 0) {
-        random = (fx32) (((u64) random * (u64) val) >> 32);
-    }
+    fx32 random                        = gRandom.Next32(this->mUnk_100.vfunc_28()->mUnk_10 - FX_F32_TO_FX32(1.0f));
     this->mUnk_100.vfunc_28()->mUnk_08 = random & ~0xFFF;
 
     this->mUnk_248 = gRandom.Next32(91) + 0x3C;
@@ -242,16 +262,45 @@ void ActorUnkFBRD::func_ov058_021496e4() {
 
     VecFx32Cpp sp18 = this->mPos;
     sp18.vec.y += FX_F32_TO_FX32(1.0f);
-    this->mPos.y = gpCourseManager->mpMapMgr->vfunc_28(&sp18.vec, 0x1, 0x0) + 0x30A;
+    this->mPos.y = gpCourseManager->mpMapMgr->vfunc_28(&sp18.vec, 0x1, 0x0) + FX_F32_TO_FX32(0.19f);
 }
 
 // non-matching
 void ActorUnkFBRD::func_ov058_021498b4() {
     if (this->mUnk_248 > 0x0) {
-        this->mUnk_248 -= 0x1;
+        --this->mUnk_248;
     }
 
     if (this->mUnk_248 == 0x0) {
+        this->mUnk_254 += 0x160B;
+        if ((u16) this->mUnk_254 >= 0x8000) {
+            if (func_01ff9258(this->mPos.x - this->mUnk_1CC.mUnk_22C.vec.x, this->mPos.z - this->mUnk_1CC.mUnk_22C.vec.z) <
+                0xB33) {
+                u16 unkvalue   = (u16) gRandom.Next32(0x20B6);
+                this->mUnk_252 = this->mAngle.angle_s + (s16) 0xFFFFEFA5 + unkvalue;
+            } else {
+                this->mUnk_252 = func_02016958(&this->mPos, &this->mUnk_1CC.mUnk_22C.vec);
+            }
+
+            this->mUnk_254 = 0x0;
+            --this->mUnk_24C;
+        }
+
+        func_01ff930c(&this->mAngle.angle_s, this->mUnk_252.angle_s, 0xE39);
+
+        this->mPos.x = ROUND_FX32(SIN(this->mAngle.angle_u) * 0xCD);
+        this->mPos.z = ROUND_FX32(COS(this->mAngle.angle_u) * 0xCD);
+
+        VecFx32Cpp sp14 = this->mPos;
+        sp14.vec.y += FX_F32_TO_FX32(1.0f);
+
+        fx32 val     = ROUND_FX32(SIN(this->mUnk_254) * 0x666);
+        this->mPos.y = gpCourseManager->mpMapMgr->vfunc_28(&sp14.vec, 0x2, 0x0) + val + 0x30A;
+
+        if (this->mUnk_24C <= 0x0) {
+            this->mUnk_248 = gRandom.Next32(0x5B) + 0x3C;
+            this->mUnk_24C = gRandom.Next32(3) + 1;
+        }
     }
 
     this->func_ov058_021495fc();
@@ -262,6 +311,12 @@ void ActorUnkFBRD::func_ov058_021498b4() {
         this->mUnk_1CC.mUnk_238.CopyOut(&this->mPrevPos);
         this->SetState(ActorUnkFBRDState_1);
     }
+
+    Cylinder sp0;
+    VecFx32_Copy(&this->mPos, &sp0.center);
+    sp0.radius = 0x59A;
+    sp0.height = 0x800;
+    data_027e09c0->func_ov000_0207de98(this->mRef, &sp0, this->mUnk_38);
 }
 
 void ActorUnkFBRD::func_ov058_02149bcc() {
@@ -279,7 +334,58 @@ void ActorUnkFBRD::func_ov058_02149d84() {
 }
 
 // non-matching
-void ActorUnkFBRD::func_ov058_02149d98() {}
+void ActorUnkFBRD::func_ov058_02149d98() {
+    this->func_ov058_021495fc();
+
+    switch (this->mUnk_244) {
+        case 0x0: {
+            s16 sp1A;
+            func_ov000_020986b4(&sp1A, this, 0x0);
+            unk32 value = func_01ff930c(&this->mAngle.angle_s, sp1A, 0xE39);
+            this->mUnk_254 += 0x160B;
+
+            if ((u16) this->mUnk_254 >= 0x8000) {
+                if (value != 0x0) {
+                    this->mUnk_244 = 0x1;
+                    this->mUnk_100.vfunc_1C(data_ov058_02155148[0], 0x1000, 0x19A, 0x0);
+                }
+                this->mUnk_254 = 0x0;
+            }
+            break;
+        }
+
+        case 0x01: {
+            fx32 oldVelY = this->mVel.y;
+            this->Actor::func_ov000_02098838();
+            if (oldVelY > 0x0 && this->mVel.y <= 0x0) {
+                unk32 val = func_01ff9258(this->mVel.x, this->mVel.y);
+                FX_Div(
+                    func_01ff9258(this->mUnk_1CC.mUnk_238.vec.x - this->mPos.x, this->mUnk_1CC.mUnk_238.vec.z - this->mPos.z),
+                    val);
+            }
+
+            VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+            break;
+        }
+
+        case 0x02:
+            break;
+
+        case 0x03:
+            this->Actor::func_ov000_02098838();
+            VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+            break;
+
+        default:
+            break;
+    }
+
+    Cylinder sp0;
+    VecFx32_Copy(&this->mPos, &sp0.center);
+    sp0.radius = 0x59A;
+    sp0.height = 0x800;
+    data_027e09c0->func_ov000_0207de98(this->mRef, &sp0, this->mUnk_38);
+}
 
 void ActorUnkFBRD::func_ov058_0214a36c() {
     UNSET_FLAG(this->mFlags, ActorFlag_Visible);
