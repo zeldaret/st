@@ -5,6 +5,7 @@
 #include "System/Random.hpp"
 #include "System/SysNew.hpp"
 #include "Unknown/UnkStruct_027e09a8.hpp"
+#include "Unknown/UnkStruct_027e09c0.hpp"
 #include "Unknown/UnkStruct_027e0ce0.hpp"
 #include "Unknown/UnkStruct_027e0d34.hpp"
 
@@ -231,7 +232,7 @@ void ActorUnkFBRD::func_ov058_021495fc() {
     data_027e09c0->func_ov000_0207dc88(&stack, this->mUnk_38);
 
     Sphere sp0C(FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.4f));
-    Actor::func_ov000_0207e294(&stack.mUnk_00, &sp0C);
+    Actor::func_ov000_0207e294(&stack, &sp0C);
 }
 
 void ActorUnkFBRD::vfunc_24() {
