@@ -633,7 +633,7 @@ data_ov094_021772cc kind:data(any) addr:0x021772ac
 data_ov094_0217731c kind:data(any) addr:0x021772fc
 data_ov094_02177360 kind:data(any) addr:0x02177340
 data_ov094_021773a8 kind:data(any) addr:0x02177388
-data_ov094_021773a8 kind:data(any) addr:0x021773a8
+data_ov094_021773a8_usa kind:data(any) addr:0x021773a8
 data_ov094_021774c4 kind:data(any) addr:0x021774c4
 data_ov094_0217754c kind:data(any) addr:0x0217754c ambiguous
 _ZTV24UnkStruct_ov094_02177600 kind:data(any) addr:0x021775d8
