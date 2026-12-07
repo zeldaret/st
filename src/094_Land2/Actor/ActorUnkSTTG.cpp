@@ -112,7 +112,7 @@ void ActorUnkSTTG::Setup(void) {
     stackVar2.func_01ffe6c4(mRef, &mPos, &mPos, 3, &vec, &stackVar1);
 
     Sphere sphere(0, 0x19A, 0, 0x333);
-    if ((this->func_ov000_0207e294(&stackVar2.mUnk_00, &sphere) & 3) == 0) {
+    if ((this->func_ov000_0207e294(&stackVar2, &sphere) & 3) == 0) {
         UNSET_FLAG(mFlags, 0);
         return;
     }
