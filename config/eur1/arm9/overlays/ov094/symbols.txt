@@ -640,10 +640,10 @@ data_ov094_021776ec kind:data(any) addr:0x021776ec ambiguous
 data_ov094_021777e0 kind:data(any) addr:0x021777e0
 data_ov094_021777f0 kind:data(any) addr:0x021777f0
 data_ov094_02177804 kind:data(any) addr:0x02177804
-data_ov094_0217782c kind:data(any) addr:0x0217782c
-data_ov094_02177850 kind:data(any) addr:0x02177850
-data_ov094_0217787c kind:data(any) addr:0x0217787c
-data_ov094_021778d8 kind:data(any) addr:0x021778d8
+_ZTV19ActorProfileUnkSTTG kind:data(any) addr:0x02177824
+_ZTV24UnkStruct_ov094_02177670 kind:data(any) addr:0x02177848
+_ZTV12ActorUnkSTTG kind:data(any) addr:0x02177874
+data_ov094_021778d8 kind:data(any) addr:0x021778d0
 data_ov094_021778e4 kind:data(any) addr:0x021778e4
 data_ov094_021778ec kind:data(any) addr:0x021778ec
 data_ov094_02177914 kind:data(any) addr:0x02177914
