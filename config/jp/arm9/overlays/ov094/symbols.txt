@@ -153,7 +153,7 @@ _ZN12ActorUnkSTTG4InitEi kind:function(arm,size=0xd8) addr:0x0216c774
 _ZN24UnkStruct_ov094_021776108vfunc_08EPK24UnkStruct_ov031_020f3310i kind:function(arm,size=0x2c) addr:0x0216c84c
 _ZN12ActorUnkSTTG5SetupEv kind:function(arm,size=0x14c) addr:0x0216c878
 _ZN24UnkStruct_ov094_02177610D1Ev kind:function(arm,size=0x14) addr:0x0216c9c4
-_ZN12ActorUnkSTTG19func_ov094_0216a760Es kind:function(arm,size=0x8) addr:0x0216c9d8
+_ZN12ActorUnkSTTG19func_ov094_0216a760E18ActorUnkSTTGState_ kind:function(arm,size=0x8) addr:0x0216c9d8
 _ZN12ActorUnkSTTG8vfunc_24Ev kind:function(arm,size=0x20) addr:0x0216c9e0
 _ZN12ActorUnkSTTG6UpdateEv kind:function(arm,size=0xc4) addr:0x0216ca00
 _ZN12ActorUnkSTTG19func_ov094_0216a84cEv kind:function(arm,size=0x24) addr:0x0216cac4
@@ -523,7 +523,7 @@ data_ov094_02178200 kind:data(any) addr:0x02178200
 data_ov094_02178204 kind:data(any) addr:0x02178204
 data_ov094_02178218 kind:data(any) addr:0x02178218
 data_ov094_02178228 kind:data(any) addr:0x02178228
-data_ov094_02178238 kind:data(any) addr:0x02178238
+data_ov094_02175f78 kind:data(any) addr:0x02178238
 data_ov094_02175f84 kind:data(any) addr:0x02178244
 data_ov094_02178274 kind:data(any) addr:0x02178274
 data_ov094_0217827c kind:data(any) addr:0x0217827c

@@ -102,7 +102,7 @@ public:
     void func_ov094_0216a4fc(void);
     static unk32 func_ov094_0216a5d4(UnkStruct_func_ov094_0216a5d4_0* param1, UnkStruct_func_ov094_0216a5d4_1* param2);
     void func_ov094_0216a74c(void);
-    void func_ov094_0216a760(ActorState state);
+    void func_ov094_0216a760(ActorUnkSTTGState state);
     void func_ov094_0216a84c(void);
     void func_ov094_0216a870(void);
     void func_ov094_0216a928(void);

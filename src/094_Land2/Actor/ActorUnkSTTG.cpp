@@ -19,15 +19,6 @@
 #include "profile.hpp"
 #include "types.h"
 
-DECL_PROFILE(ActorProfileUnkSTTG);
-
-static PTMF<ActorUnkSTTG> data_ov094_02177624[ActorUnkSTTGState_Max] = {
-    &ActorUnkSTTG::func_ov094_0216a84c, // ActorUnkSTTGState_0
-    &ActorUnkSTTG::func_ov094_0216a870, // ActorUnkSTTGState_1
-    &ActorUnkSTTG::func_ov094_0216a928, // ActorUnkSTTGState_2
-    &ActorUnkSTTG::func_ov094_0216aa78, // ActorUnkSTTGState_3
-};
-
 void UnkStruct_ov094_02177670::vfunc_1C(G3d_RenderState* param1) {
     unk32 var;
     if (GET_FLAG2(param1->flag, 3)) {
@@ -81,6 +72,15 @@ unk32 UnkStruct_ov094_02177600::vfunc_04(RefStruct param1, unk32 param2, unk32 p
     return 1;
 }
 
+DECL_PROFILE(ActorProfileUnkSTTG);
+
+static PTMF<ActorUnkSTTG> data_ov094_02177624[ActorUnkSTTGState_Max] = {
+    &ActorUnkSTTG::func_ov094_0216a84c, // ActorUnkSTTGState_0
+    &ActorUnkSTTG::func_ov094_0216a870, // ActorUnkSTTGState_1
+    &ActorUnkSTTG::func_ov094_0216a928, // ActorUnkSTTGState_2
+    &ActorUnkSTTG::func_ov094_0216aa78, // ActorUnkSTTGState_3
+};
+
 Actor* ActorProfileUnkSTTG::Create() {
     return new(HeapIndex_2) ActorUnkSTTG();
 }
@@ -114,8 +114,8 @@ ActorUnkSTTG::ActorUnkSTTG() :
     mUnk_FA  = 0;
     mUnk_100 = 0;
     mUnk_108 = 0;
-    mUnk_FC  = 0x800;
-    mUnk_104 = 0x1000;
+    mUnk_FC  = FX32_HALF;
+    mUnk_104 = FX32_ONE;
 }
 
 extern const unk32 data_ov094_02175f78[3];     // = {A, 1E, FFFFFFE2}
@@ -138,10 +138,11 @@ bool ActorUnkSTTG::Init(unk32 param1) {
     UNSET_FLAG(mFlags, 1);
 
     this->func_ov000_0209862c(0);
-    this->func_ov094_0216a760(0);
+    this->func_ov094_0216a760(ActorUnkSTTGState_0);
     return true;
 }
 
+// non-matching
 bool UnkStruct_ov094_02177610::vfunc_08(const UnkStruct_ov031_020f3310* param1, unk32 param2) {
 #pragma unused(param2)
     if (param1->mUnk_08.y > 0) {
@@ -166,17 +167,17 @@ void ActorUnkSTTG::Setup(void) {
     VecFx32 vec       = mPos;
     stackVar2.func_01ffe6c4(mRef, &mPos, &mPos, 3, &vec, &stackVar1);
 
-    Sphere sphere(0, 0x19A, 0, 0x333);
+    Sphere sphere(0, FX_F32_TO_FX32(0.1), 0, FX_F32_TO_FX32(0.2f));
     if ((this->func_ov000_0207e294(&stackVar2, &sphere) & 3) == 0) {
         UNSET_FLAG(mFlags, 0);
         return;
     }
 
     this->func_ov094_0216ada8();
-    this->func_ov094_0216a760(1);
+    this->func_ov094_0216a760(ActorUnkSTTGState_1);
 }
 
-void ActorUnkSTTG::func_ov094_0216a760(ActorState state) {
+void ActorUnkSTTG::func_ov094_0216a760(ActorUnkSTTGState state) {
     mState = state;
 }
 
@@ -187,6 +188,7 @@ void ActorUnkSTTG::vfunc_24(void) {
     this->Update();
 }
 
+// non-matching
 void ActorUnkSTTG::Update(void) {
     CALL_PTMF(data_ov094_02177624[mState]);
 
@@ -199,7 +201,7 @@ void ActorUnkSTTG::Update(void) {
 
 void ActorUnkSTTG::func_ov094_0216a84c(void) {
     if (this->func_ov094_0216ab34()) {
-        this->func_ov094_0216a760(1);
+        this->func_ov094_0216a760(ActorUnkSTTGState_1);
     }
 }
 
@@ -219,7 +221,7 @@ void ActorUnkSTTG::func_ov094_0216a870(void) {
 
         data_027e09a8->func_ov000_02071b30(0x9C79, &mPos, 0);
 
-        this->func_ov094_0216a760(2);
+        this->func_ov094_0216a760(ActorUnkSTTGState_2);
     }
 }
 
@@ -228,12 +230,12 @@ void ActorUnkSTTG::func_ov094_0216a928(void) {
     VecFx32 vec1, vec2;
     func_01ff916c(&mUnk_17C, mUnk_180, 0x400);
 
-    VecFx32_Init(0, mUnk_17C + 0x99A, 0, &mUnk_154.center);
+    VecFx32_Init(0, mUnk_17C + FX_F32_TO_FX32(0.6f), 0, &mUnk_154.center);
 
     MTX_MultVec33(&mUnk_154.center, &mUnk_130, &mUnk_154.center);
 
     if (this->func_ov094_0216aee8()) {
-        this->func_ov094_0216a760(3);
+        this->func_ov094_0216a760(ActorUnkSTTGState_3);
         Sphere sphere(mPos.x + mUnk_154.center.x, mPos.y + mUnk_154.center.y, mPos.z + mUnk_154.center.z, mUnk_154.radius);
         data_027e09a8->func_ov000_02071b30(0x9C7A, &sphere.center, 0);
         return;
@@ -241,7 +243,7 @@ void ActorUnkSTTG::func_ov094_0216a928(void) {
 
     if (mUnk_184 != 0) {
         if (data_027e0d28->mUnk_B4 - mUnk_184 >= 0) {
-            this->func_ov094_0216a760(3);
+            this->func_ov094_0216a760(ActorUnkSTTGState_3);
         }
         return;
     }
@@ -258,7 +260,7 @@ void ActorUnkSTTG::func_ov094_0216a928(void) {
 void ActorUnkSTTG::func_ov094_0216aa78(void) {
     func_01ff916c(&mUnk_17C, -FX_F32_TO_FX32(1.1f), 0x400);
 
-    VecFx32_Init(0, mUnk_17C + 0x99A, 0, &mUnk_154.center);
+    VecFx32_Init(0, mUnk_17C + FX_F32_TO_FX32(0.6f), 0, &mUnk_154.center);
     MTX_MultVec33(&mUnk_154.center, &mUnk_130, &mUnk_154.center);
 
     this->func_ov094_0216aee8();
@@ -276,7 +278,7 @@ void ActorUnkSTTG::vfunc_2C(unk32 param1) {
     mUnk_94.vfunc_10(&vec1, &mUnk_130, &vec2);
 }
 
-// non-matching (regalloc, some conditional mov-s, ldr order)
+// non-matching (regalloc, some conditional mov, ldr order)
 bool ActorUnkSTTG::func_ov094_0216ab34(void) {
     if (mUnk_108 >= 10) {
         return true;
@@ -323,7 +325,7 @@ bool ActorUnkSTTG::func_ov094_0216ab34(void) {
 
     VecFx32 vec;
     vec.y     = 0;
-    vec.z     = mUnk_5C.mParams[2] * 0x4CD + 0xB33;
+    vec.z     = mUnk_5C.mParams[2] * FX_F32_TO_FX32(0.3f) + FX_F32_TO_FX32(0.7f);
     u16 uvar5 = mAngle.angle_u;
     if (mUnk_5C.mInitialAngle != 0) {
         vec.z = -vec.z;
@@ -346,8 +348,8 @@ bool ActorUnkSTTG::func_ov094_0216ab34(void) {
             angle = uvar5 + DEG_TO_ANG(90);
         }
 
-        vec.x = (vec.z * SIN(angle) + FX32_HALF) >> FX32_SHIFT;
-        vec.z = (vec.z * COS(angle) + FX32_HALF) >> FX32_SHIFT;
+        vec.x = FX_MUL2(vec.z, SIN(angle));
+        vec.z = FX_MUL2(vec.z, COS(angle));
     }
 
     VecFx32_Init(vec.x + mUnk_170.vec.x, vec.y + mUnk_170.vec.y, vec.z + mUnk_170.vec.z, &mPos);

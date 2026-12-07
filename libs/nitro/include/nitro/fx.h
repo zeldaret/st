@@ -151,7 +151,7 @@ inline fx32 FX_MulInline(fx32 v1, fx32 v2) {
     return (fx32) ((((fx64) v1 * (fx64) v2) + FX32_HALF) >> FX32_SHIFT);
 }
 
-// INFO: suggestion of another FX_MUL inline, used to match UnkStruct_ov094_02177600::vfunc_04 (the other inline doesn't match)
+// INFO: suggestion of another FX_MUL inline, used to match some functions in ActorUnkSTTG (the other inline doesn't match)
 inline fx32 FX_MulInline2(fx32 v1, fx32 v2) {
     return ((v1 * v2) + FX32_HALF) >> FX32_SHIFT;
 }
