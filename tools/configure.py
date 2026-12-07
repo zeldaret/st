@@ -90,6 +90,14 @@ config.ldflags = [
     (f"-force_active {','.join(force_symbols)}" if len(force_symbols) > 0 else "")
 ]
 
+config.precompiled_headers = [
+    {
+        "source": "st.pch",
+        "mw_version": "dsi/1.2p1",
+        "cflags": [*config.cflags_base, "-str reuse"],
+    },
+]
+
 
 type NinjaBuild = Callable[[ProjectConfig, str, ninja_syntax.Writer], None]
 
@@ -607,6 +615,7 @@ config.libs = [
             Object("031_Land/Player/PlayerLinkActor_A0_10_031.cpp"),
             Object("031_Land/UnkStruct_ItemManager_20_00_20_031.cpp"),
             Object("031_Land/code_020e0c34_031.cpp"),
+            Object("031_Land/UnkStruct_ItemManager_20_00_08_031.cpp"),
             Object("031_Land/Actor/ActorCharacter.cpp"),
             Object("031_Land/Actor/ActorRupee.cpp"),
             Object("031_Land/Actor/ActorShotArrow.cpp"),
@@ -669,6 +678,25 @@ config.libs = [
             Object("031_Land/MapObject/MapObjectUnkTREW.cpp"),
             Object("031_Land/MapObject/MapObjectUnkTRWS.cpp"),
             Object("031_Land/MapObject/MapObjectPot.cpp"),
+            Object("031_Land/Actor/ActorUnkTLKTnCLLT_Base_031.cpp"),
+            Object("031_Land/Actor/ActorItemWhip_031.cpp"),
+            Object("031_Land/ActorUnkZSRS_120_Base_031.cpp"),
+            Object("031_Land/ActorUnkZLSL_1690_031.cpp"),
+            Object("031_Land/Actor/ActorItemDropper_031.cpp"),
+            Object("031_Land/Actor/ActorItemWhipBase_031.cpp"),
+            Object("031_Land/Actor/code_020f46c0_031.cpp"),
+            Object("031_Land/Actor/Actor_C4_031.cpp"),
+            Object("031_Land/code_020f638c_031.cpp"),
+            Object("031_Land/Actor/code_020f7474_031.cpp"),
+            Object("031_Land/code_020f7794_031.cpp"),
+            Object("031_Land/code_020f7840_031.cpp"),
+            Object("031_Land/code_020f7bdc_031.cpp"),
+            Object("031_Land/Game/AdventureModeManager_168_031.cpp"),
+            Object("031_Land/Game/AdventureModeManager_188_031.cpp"),
+            Object("031_Land/Game/AdventureModeManager_194_031.cpp"),
+            Object("031_Land/UICounter_Items_031.cpp"),
+            Object("031_Land/code_0210f930_031.cpp"),
+            Object("031_Land/Game/AdventureModeManager_1B0_031.cpp"),
         ]
     ),
     GameLib(
@@ -1583,7 +1611,7 @@ config.libs = [
     GameLib(
         "Overlay 105",
         [
-            Object("105_PlayerWhip/Actor/ActorUnkITWP.cpp"),
+            Object("105_PlayerWhip/Actor/ActorItemWhip_105.cpp"),
         ]
     ),
     GameLib(

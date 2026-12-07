@@ -259,8 +259,7 @@ void ActorShotArrow::func_ov031_020f1b04() {
     this->func_ov031_020f28ac();
     this->func_ov000_02098838();
 
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+    this->UpdatePos();
 
     this->mUnk_16C = VEC_Mag(&this->mVel);
 
@@ -273,7 +272,7 @@ void ActorShotArrow::func_ov031_020f1b04() {
         spC.mUnk_00.Reset();
         spC.func_01ffe6c4(this->mRef, &this->mPos, &this->mPrevPos, this->mUnk_44, &this->mPos, NULL);
 
-        if (Actor::func_ov000_0207e294(&spC.mUnk_00, this->mUnk_30)) {
+        if (Actor::func_ov000_0207e294(&spC, this->mUnk_30)) {
             this->Kill();
         }
 
@@ -319,8 +318,7 @@ void ActorShotArrow::func_ov031_020f1c7c() {
     this->func_ov031_020f2280();
     this->func_ov000_02098838();
 
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+    this->UpdatePos();
 
     if (func_ov000_0205aeac() && (this->mUnk_5C.mParams[1] == 0x3 || this->mUnk_5C.mParams[1] == 0x4) != false) {
         gpCourseManager->mpMapMgr->func_ov000_02080a78(&this->mUnk_1DC.mUnk_00.vec);
@@ -358,8 +356,7 @@ void ActorShotArrow::func_ov031_020f1e3c() {
     this->func_ov031_020f2280();
     this->func_ov000_02098838();
 
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+    this->UpdatePos();
 
     if (!func_ov000_0205aeac()) {
         return;
@@ -403,8 +400,7 @@ void ActorShotArrow::func_ov031_020f2010() {
     this->func_ov031_020f2280();
     this->func_ov000_02098838();
 
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+    this->UpdatePos();
 }
 
 void ActorShotArrow::func_ov031_020f206c() {
@@ -428,8 +424,7 @@ void ActorShotArrow::func_ov031_020f20bc() {
 
     this->func_ov000_02098838();
 
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+    this->UpdatePos();
 }
 
 void ActorShotArrow::func_ov031_020f2134() {
@@ -444,8 +439,7 @@ void ActorShotArrow::func_ov031_020f2160() {
 
     this->func_ov000_02098838();
 
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+    this->UpdatePos();
 
     this->mUnk_16C = VEC_Mag(&this->mVel);
     this->func_ov031_020f2f9c();
@@ -470,8 +464,7 @@ void ActorShotArrow::func_ov031_020f2214() {
 
     this->func_ov000_02098838();
 
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+    this->UpdatePos();
 }
 
 unk32 ActorShotArrow::func_ov031_020f2270() {
@@ -533,7 +526,7 @@ void ActorShotArrow::vfunc_2C(unk32 param1) {
         func_01ffad5c(&sp84, &spB4, &spB4);
         MI_Copy36B(&spB4, &sp60);
 
-        VecFx32_Copy(&this->mPos, &this->mPrevPos);
+        this->UpdatePrevPos();
 
         VecFx32 temp;
         temp.x = spB4._30;
@@ -824,13 +817,13 @@ void ActorShotArrow::func_ov031_020f2ef0() {
 
     s32 temp_r5 = 0;
     temp_r5 |= Actor::func_ov000_0207df88(&spC, this->mUnk_30, 0x03);
-    temp_r5 |= Actor::func_ov000_0207e294(&spC.mUnk_00, this->mUnk_30);
+    temp_r5 |= Actor::func_ov000_0207e294(&spC, this->mUnk_30);
 
     this->mUnk_46 = temp_r5;
 }
 
 void ActorShotArrow::func_ov031_020f2f5c(VecFx32* param1) {
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
+    this->UpdatePrevPos();
     VEC_Add(&this->mPos, param1, &this->mPos);
     VEC_Subtract(&this->mPos, &this->mVel, &this->mPos);
 }

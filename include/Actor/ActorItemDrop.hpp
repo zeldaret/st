@@ -37,7 +37,7 @@ public:
     // func_ov031_020fa9f8
     ActorItemDrop_C4(Actor* param1);
 
-    virtual bool vfunc_00(RefStruct ref, unk32 param2) override;
+    virtual bool vfunc_00(RefStruct ref, BOOL param2) override;
     virtual bool vfunc_04() override;
     virtual void vfunc_08() override;
     virtual void vfunc_0C(VecFx32* param1) override;

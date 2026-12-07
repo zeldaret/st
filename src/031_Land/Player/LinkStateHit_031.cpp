@@ -947,7 +947,7 @@ void LinkStateHit::vfunc_10(LinkState state, unk32 param2) {
                                                 this->func_ov031_020de80c(sp4C.mUnk_08);
                                             } else if (var_r4 != 0 && (!(sp4C.mUnk_18 & 0x04) || (sp4C.mUnk_18 & 0x20) ||
                                                                        !this->func_ov031_020de838(&spB4, &spC0, &sp4C))) {
-                                                if (Actor::func_ov000_0207e294(&sp80.mUnk_00, &sp98) == 0) {
+                                                if (Actor::func_ov000_0207e294(&sp80, &sp98) == 0) {
                                                     sp4C.func_ov031_020da5ec();
                                                 }
 
@@ -965,7 +965,7 @@ void LinkStateHit::vfunc_10(LinkState state, unk32 param2) {
                                                                        &sp4C);
                                                     sp98.radius = 0x4CD;
 
-                                                    if (Actor::func_ov000_0207e294(&sp80.mUnk_00, &sp98) != 0) {
+                                                    if (Actor::func_ov000_0207e294(&sp80, &sp98) != 0) {
                                                         this->func_ov031_020de80c(0x8C99);
                                                     }
                                                 }

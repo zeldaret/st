@@ -523,6 +523,7 @@ union Vec2sb {
     }
 };
 
+//! TODO: remove in favor of `VecFx16Cpp`
 union Vec3s {
     struct {
         /* 0 */ s16 x;

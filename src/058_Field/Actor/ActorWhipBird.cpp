@@ -1,7 +1,7 @@
 #include "Actor/ActorWhipBird.hpp"
 
 #include "Actor/ActorManager.hpp"
-#include "Actor/Actor_ov031_02114438.hpp"
+#include "Actor/Actor_Derived3.hpp"
 #include "CommonFuncs.hpp"
 #include "Course/CourseManager.hpp"
 #include "System/Random.hpp"
@@ -10,6 +10,7 @@
 #include "Unknown/UnkStruct_027e09a8.hpp"
 #include "Unknown/UnkStruct_027e09b8.hpp"
 #include "Unknown/UnkStruct_027e09bc.hpp"
+#include "Unknown/UnkStruct_027e0ce0.hpp"
 
 extern MtxFx43 data_027e0964;
 extern VecFx32 data_027e0ca8[][2];
@@ -105,10 +106,7 @@ ActorWhipBird::ActorWhipBird() :
     mUnk_294(false),
     mUnk_295(false),
     mUnk_296(false),
-    mUnk_298(0x1),
-    mUnk_29C(0x1),
-    mUnk_2A0(0x1),
-    mUnk_2A4(0x1),
+    mUnk_298(1, 1, 1, 1),
     mUnk_2CC(this),
     mUnk_30C(0),
     mUnk_310(0),
@@ -218,8 +216,7 @@ void ActorWhipBird::Update() {
 
     this->mUnk_274.CopyOut(&this->mUnk_268);
 
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-
+    this->UpdatePrevPos();
     VEC_Add(&this->mUnk_268.vec, &this->mVel, &this->mUnk_268.vec);
 
     VecFx32_Copy(&this->mUnk_268.vec, &this->mPos);
@@ -232,7 +229,7 @@ void ActorWhipBird::Update() {
     spC.mUnk_00.Reset();
     spC.func_01ffe6c4(this->mRef, &this->mUnk_268.vec, &this->mUnk_274.vec, this->mUnk_44, &this->mUnk_268.vec,
                       &this->mUnk_32C);
-    Actor::func_ov000_0207e294(&spC.mUnk_00, this->mUnk_30);
+    Actor::func_ov000_0207e294(&spC, this->mUnk_30);
 
     this->mUnk_100.vfunc_34();
     this->func_ov058_0214cacc();
@@ -783,8 +780,8 @@ void ActorWhipBird::func_ov058_0214cd94() {
         VEC_Add(&sp0C.vec, &this->mUnk_244.vec, &sp0C.vec);
     }
 
-    Actor_ov031_02114438* actor  = (Actor_ov031_02114438*) gpActorManager->func_01fff3b4(this->mUnk_30C);
-    Actor_ov031_02114438* actor2 = (Actor_ov031_02114438*) gpActorManager->func_01fff3b4(this->mUnk_310);
+    Actor_Derived3* actor  = (Actor_Derived3*) gpActorManager->func_01fff3b4(this->mUnk_30C);
+    Actor_Derived3* actor2 = (Actor_Derived3*) gpActorManager->func_01fff3b4(this->mUnk_310);
 
     if (actor != NULL) {
         SET_FLAG(actor->mFlags, ActorFlag_Visible);
@@ -794,7 +791,7 @@ void ActorWhipBird::func_ov058_0214cd94() {
         func_01ff9638(&sp00.vec, this->mAngle.angle_s);
 
         VEC_Add(&sp00.vec, &this->mPos, &sp00.vec);
-        sp00.CopyIn(&actor->mUnk_94);
+        sp00.CopyIn(&actor->mUnk_94[0].mVec);
     }
 
     if (actor2 == NULL) {
@@ -808,7 +805,7 @@ void ActorWhipBird::func_ov058_0214cd94() {
     func_01ff9638(&sp00.vec, this->mAngle.angle_s);
 
     VEC_Add(&sp00.vec, &this->mPos, &sp00.vec);
-    sp00.CopyIn(&actor2->mUnk_94);
+    sp00.CopyIn(&actor2->mUnk_94[0].mVec);
 }
 
 void ActorWhipBird::func_ov058_0214cfa4(unk32 param1) {
@@ -829,7 +826,7 @@ void ActorWhipBird::func_ov058_0214cfa4(unk32 param1) {
     }
 
     func_ov000_0205f6e4(&vec34.center, &vec00.center);
-    func_ov000_0205f298(&this->mUnk_298, &vec34.center, param1);
+    func_ov000_0205f298(&this->mUnk_298, &vec34, param1);
     func_ov000_0205f478(&this->mUnk_298);
     func_ov000_0205f4fc(&this->mUnk_298, &this->mUnk_2A8);
 }

@@ -167,8 +167,7 @@ skip:
         this->func_ov031_020ef208();
     }
 
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+    this->UpdatePos();
 
     if (this->mState != ActorHeartState_GrabbedByBoomerang) {
         this->func_ov000_02098910(NULL, 0x10);

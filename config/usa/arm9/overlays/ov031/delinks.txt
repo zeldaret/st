@@ -27,7 +27,7 @@ src/031_Land/Actor/ActorBlast.cpp:
 
 src/031_Land/Actor/ActorUnkTLKT.cpp:
     complete
-    .text       start:0x020e40b8 end:0x020e4564
+    .text       start:0x020e40b8 end:0x020e4584
     .init       start:0x02111078 end:0x021110c8
     .ctor       start:0x02112784 end:0x02112788
     .data       start:0x02112e2c end:0x02112edc

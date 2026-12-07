@@ -1,6 +1,8 @@
-#include "global.h"
-
-THUMB_BEGIN
+#if __MWERKS__
+    #include "st.mch"
+#else
+    #include "st.pch"
+#endif
 
 #include "Actor/Actor.hpp"
 #include "Actor/ActorId.hpp"
@@ -135,10 +137,7 @@ static G3d_AnimTag data_ov031_02113b58[] = {
 };
 // clang-format on
 
-static unk32 data_ov031_02113d08 = 0;
-// data_ov031_02113d14
-// data_ov031_02113d3c
-static char data_ov031_02113d58[0x0B] = "Npc/ZLDA/";
+THUMB_BEGIN
 
 // --- Actor ZSRS ---
 
@@ -207,8 +206,6 @@ static inline G3d_Model* GetModel() {
     return NNS_G3dGetMdl(data_027e0ce0->mUnk_1C->mUnk_08[PlayerCharacter_Zelda][0]->mUnk_50);
 }
 
-extern Actor* data_027e0d3c;
-
 ActorUnkZLSL::ActorUnkZLSL() :
     ActorUnkZSRS(&this->mUnk_1620, GetModel(), GET_PROFILE(ActorProfileUnkZSRS)->vfunc_04(),
                  data_027e0ce0->mUnk_1C->mUnk_08[PlayerCharacter_Zelda][0]->func_ov000_02058a24()),
@@ -241,7 +238,7 @@ ActorUnkZLSL::ActorUnkZLSL() :
     mUnk_28F4(0, 0, 0),
     mUnk_2900(0),
     mUnk_2904(0) {
-    data_027e0d3c  = this;
+    gpActorUnkZLSL = this;
     this->mUnk_0B8 = data_ov031_02113b58;
     this->mUnk_2700.func_ov000_02099ddc(data_ov031_02113a08[0], 0x1000, 0x00);
 
@@ -256,9 +253,9 @@ ActorUnkZLSL::ActorUnkZLSL() :
 }
 
 ActorUnkZLSL::~ActorUnkZLSL() {
-    data_027e0d3c = NULL;
+    gpActorUnkZLSL = NULL;
 
-    data_027e0cec->func_ov000_020a0110(&this->mUnk_2828.mUnk_00);
+    data_027e0cec->func_ov000_020a0110(&this->mUnk_2828);
 
     for (int i = 0; i < 4; i++) {
         data_027e0cec->func_ov000_020a0110(&this->mUnk_2834[i]);
@@ -360,8 +357,7 @@ void ActorUnkZLSL::Update() {
 
     this->func_ov031_020ee4c4(angle);
 
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+    this->UpdatePos();
 
     if (this->mState != ActorUnkZLSLState_TakePhantomControl && this->mState != ActorUnkZLSLState_16) {
         this->func_ov031_020edc80();
@@ -824,7 +820,7 @@ void ActorUnkZLSL::func_ov031_020eb61c() {
                 this->mUnk_28A4.vec.z = FX_F32_TO_FX32(0.0f);
                 actor->func_ov071_0215414c();
                 this->mUnk_286E++;
-                data_027e0cec->func_ov000_020a0110(&this->mUnk_2828.mUnk_00);
+                data_027e0cec->func_ov000_020a0110(&this->mUnk_2828);
             }
             VecFx32_Copy(&this->mPos, &vec);
             vec.y += FX32_HALF;
@@ -962,7 +958,7 @@ void ActorUnkZLSL::func_ov031_020eba8c() {
             this->mUnk_286E++;
 
             data_027e09a8->func_ov000_02071bd4(0x8D5B, &this->mPos, 0x0);
-            data_027e0cec->func_ov000_020a0110(&this->mUnk_2828.mUnk_00);
+            data_027e0cec->func_ov000_020a0110(&this->mUnk_2828);
             break;
         case 0x6:
             if (!actor->mUnk_16C.vfunc_10()->mUnk_04.func_01ff8fa8()) {
@@ -1040,7 +1036,7 @@ void ActorUnkZLSL::func_ov031_020ec0d4() {
     this->vfunc_98(0x0);
 
     this->mUnk_4A[0] = false;
-    data_027e0cec->func_ov000_020a0110(&this->mUnk_2828.mUnk_00);
+    data_027e0cec->func_ov000_020a0110(&this->mUnk_2828);
 }
 
 void ActorUnkZLSL::func_ov031_020ec12c() {
@@ -1248,7 +1244,7 @@ void ActorUnkZLSL::func_ov031_020ec6d8(bool param1) {
     }
 
     if (param1 != true) {
-        data_027e0cec->func_ov000_020a0110(&this->mUnk_2828.mUnk_00);
+        data_027e0cec->func_ov000_020a0110(&this->mUnk_2828);
     }
 
     this->mUnk_2874 = param1;
@@ -1393,7 +1389,7 @@ void ActorUnkZLSL::func_ov031_020ecbe0() {
     func_020169d4(&this->mPos, this->func_ov000_0209853c(PlayerType_Link), &sp2, data_ov031_021135f4);
     this->mPos.y += FX_F32_TO_FX32(0.5f);
 
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
+    this->UpdatePrevPos();
 }
 
 void ActorUnkZLSL::func_ov031_020ecc68(bool param1) {
@@ -1790,7 +1786,7 @@ void ActorUnkZLSL::func_ov031_020edc80() {
     }
 
     var_r6 |= Actor::func_ov000_0207df88(&spC, this->mUnk_30, 0x10);
-    var_r6 |= Actor::func_ov000_0207e294(&spC.mUnk_00, this->mUnk_30);
+    var_r6 |= Actor::func_ov000_0207e294(&spC, this->mUnk_30);
     this->mUnk_46 = var_r6;
 }
 
@@ -2030,7 +2026,7 @@ void ActorUnkZLSL::func_ov031_020ee654() {
             break;
         case 1:
             this->mUnk_27CC.vfunc_34();
-            data_027e0cec->func_ov000_020a0140(&this->mUnk_2828.mUnk_00, &this->mPos);
+            data_027e0cec->func_ov000_020a0140(&this->mUnk_2828, &this->mPos);
             break;
         default:
             break;
@@ -2073,14 +2069,4 @@ void ActorUnkZLSL_27CC::vfunc_38(unk32 param1, unk32 param2) {
 
 s8 ActorUnkZLSL_27CC::vfunc_30() {
     return this->mUnk_18;
-}
-
-void ActorUnkZSRS_120::vfunc_3C() {
-    this->mUnk_08->func_ov000_02057c98(this->mUnk_04);
-    this->mUnk_08->func_ov000_02057c98(this->mUnk_1C);
-}
-
-void ActorUnkZSRS_120::vfunc_38(unk32 param1, unk32 param2) {
-    this->mUnk_04->func_ov000_020578a4(param1, param2);
-    this->mUnk_1C->func_ov000_020578a4(param1, param2);
 }

@@ -186,7 +186,7 @@ bool UnkStruct_ov031_02112b40::func_ov031_020daaec(const UnkStruct_ov031_020e5d1
     var_r6        = true;
     this->mUnk_1A = true;
 
-    if (Actor::func_ov000_0207e294(&param1->mUnk_00, pSphere) == 0) {
+    if (Actor::func_ov000_0207e294(param1, pSphere) == 0) {
         var_r6 = false;
     }
 

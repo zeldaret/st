@@ -1,4 +1,5 @@
 #include "Actor/Actor_Derived1.hpp"
+#include "Actor/ActorUnkTLKT.hpp"
 #include "Course/CourseManager.hpp"
 #include "Unknown/UnkStruct_027e09b8.hpp"
 #include "flags.h"
@@ -64,7 +65,7 @@ bool Actor_Derived1::Init(unk32 param1) {
 void Actor_Derived1::vfunc_54(unk32 param1) {}
 
 void Actor_Derived1::Setup() {
-    this->func_ov031_020e3ca4();
+    ActorUnkTLKTnCLLT_Base::func_ov031_020e3ca4(this);
 }
 
 bool Actor_Derived1::func_ov000_020a8db0() {

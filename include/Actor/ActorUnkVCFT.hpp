@@ -3,6 +3,7 @@
 #include "Actor/Actor.hpp"
 #include "Actor/ActorCharacter.hpp"
 #include "Actor/ActorProfile.hpp"
+#include "Render/ModelRender_ov000_020b4d64.hpp"
 #include "Unknown/Common.hpp"
 #include "global.h"
 #include "types.h"

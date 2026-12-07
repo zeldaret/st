@@ -1,4 +1,5 @@
 #include "MapObject/MapObjectUnkSWHT.hpp"
+#include "Actor/ActorItemWhip.hpp"
 #include "CommonFuncs.hpp"
 
 #include "Actor/Actor.hpp"
@@ -216,7 +217,7 @@ bool MapObjectUnkSWHT::vfunc_1C(RefStruct param1, unk32 param2, VecFx32* param3)
             return true;
         case 0xD:
             if (this->func_ov031_021020ec()) {
-                func_ov031_020e0f30(param1);
+                ActorItemWhip::func_ov031_020e0f30(param1);
             }
             return false;
         case 0xC:

@@ -1,8 +1,8 @@
 #pragma once
 
-#include "Actor/ActorUnkZLSL_ZSRS.hpp"
 #include "Actor_Derived1.hpp"
-#include "Unknown/UnkStruct_027e09c0.hpp"
+#include "Unknown/UnkStruct_ov000_020b31f0.hpp"
+#include "Unknown/UnkStruct_ov031_Items.hpp"
 
 class ActorCharacter;
 

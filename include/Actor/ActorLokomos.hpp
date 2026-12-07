@@ -6,7 +6,7 @@
 #include "ActorSpinut.hpp"
 #include "ActorUnkKOKO.hpp"
 #include "ActorUnkTLKT.hpp"
-#include "ActorUnkZLSL_ZSRS.hpp"
+#include "Render/ModelRender_ov000_020b4d64.hpp"
 #include "global.h"
 #include "types.h"
 

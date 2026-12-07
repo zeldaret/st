@@ -344,8 +344,7 @@ bool ActorBomb::func_ov031_020e1d74() {
 void ActorBomb::func_ov031_020e1da0() {
     this->func_ov031_020e1d18();
 
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+    this->UpdatePos();
 
     this->func_ov031_020e2a9c();
 
@@ -423,8 +422,7 @@ void ActorBomb::func_ov031_020e1f88() {
 
     this->func_ov031_020e1d18();
 
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+    this->UpdatePos();
 
     this->func_ov031_020e2a9c();
     this->func_ov031_020e2c2c();
@@ -436,8 +434,7 @@ void ActorBomb::func_ov031_020e1fe0() {}
 void ActorBomb::func_ov031_020e1fe4() {
     this->func_ov031_020e1d18();
 
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+    this->UpdatePos();
 
     this->func_ov031_020e2a9c();
     this->func_ov031_020e2c2c();
@@ -464,8 +461,7 @@ void ActorBomb::func_ov031_020e2064() {
     this->func_ov031_020e238c();
     this->func_ov031_020e1d18();
 
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+    this->UpdatePos();
 
     this->func_ov031_020e2a9c();
 }
@@ -497,8 +493,7 @@ void ActorBomb::func_ov031_020e2134() {
     this->mVel.y = FX_F32_TO_FX32(-0.0102f);
     this->mVel.z = newZ;
 
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+    this->UpdatePos();
 
     ActorBomb_ov031_020e2134 sp00 = ActorBomb_ov031_020e2134();
     this->func_ov031_020e295c(&sp00);
@@ -716,7 +711,7 @@ fx32 ActorBomb::func_ov031_020e2820(UnkStruct_ov031_Items_00* param1) {
             }
 
             sp60.func_01ffe6c4(this->mRef, &sp24, &sp30, this->mUnk_44, &this->mPos, param1);
-            var_r11 = Actor::func_ov000_0207e294(&sp60.mUnk_00, this->mUnk_30);
+            var_r11 = Actor::func_ov000_0207e294(&sp60, this->mUnk_30);
 
             if (var_r11 != 0) {
                 break;

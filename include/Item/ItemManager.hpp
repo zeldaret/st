@@ -4,11 +4,9 @@
 #include "Item/Item.hpp"
 #include "RefStruct.hpp"
 #include "Save/AdventureFlags.hpp"
-#include "System/SysNew.hpp"
-#include "Unknown/UnkStruct_027e09a4.hpp"
 #include "Unknown/UnkSystem1.hpp"
-#include "global.h"
 #include "math.hpp"
+#include "nitro/math.h"
 #include "types.h"
 
 class UnkStruct_027e0ce0_30_00;
@@ -32,11 +30,11 @@ class UnkStruct_ItemManager_20_00_08 {
 public:
     /* 00 */ unk32 mUnk_00;
     /* 04 */ unk32 mUnk_04;
-    /* 08 */ bool mUnk_08;
+    /* 08 */ s8 mUnk_08;
     /* 09 */ bool mUnk_09;
     /* 0A */ unk16 mUnk_0A;
-    /* 0C */ unk32 mUnk_0C;
-    /* 10 */ unk16 mUnk_10;
+    /* 0C */ u32 mUnk_0C;
+    /* 10 */ s16 mUnk_10;
     /* 12 */ unk16 mUnk_12;
     /* 14 */
 
@@ -46,22 +44,28 @@ public:
 
     // overlay 31
     void func_ov031_020e0fa8();
+    void func_ov031_020e0fd8(u32 param1);
+    fx32 func_ov031_020e1028();
     bool func_ov031_020e10ac(RefStruct param1, unk32 param2, unk32 param3);
-    unk32 func_ov031_020e1154(RefStruct param1);
+    unk32 func_ov031_020e1154(RefStruct param1, const VecFx32* param2, VecFx32* param3);
     void func_ov031_020e14a8();
 };
 
 class UnkStruct_ItemManager_20_00_20 {
 public:
-    /* 00 */ unk32 mUnk_00;
+    /* 00 */ VecFx32 mUnk_00;
+    /* 0C */ u16 mUnk_0C;
+    /* 0E */ u8 mUnk_0E;
+    /* 0F */ u8 mUnk_0F;
+    /* 10 */
 
     // overlay 31
     void func_ov031_020e096c();
     unk32 func_ov031_020e098c(VecFx32* param1);
     void func_ov031_020e09ec(bool param1, bool param2);
-    void func_ov031_020e0ad4(VecFx32* param1);
-    void func_ov031_020e0b08(VecFx32* param1);
-    void func_ov031_020e0b38(RefStruct ref, unk32 param1);
+    void func_ov031_020e0ad4(const VecFx32* param1);
+    void func_ov031_020e0b08(const VecFx32* param1);
+    void func_ov031_020e0b38(RefStruct ref, bool param2);
 };
 
 class UnkStruct_ItemManager_20_00 {
@@ -71,15 +75,12 @@ public:
     /* 08 */ UnkStruct_ItemManager_20_00_08 mUnk_08;
     /* 1C */ u32 mUnk_1C;
     /* 20 */ UnkStruct_ItemManager_20_00_20 mUnk_20;
-    /* 24 */ PAD(0x24, 0x2C);
-    /* 2C */ unk16 mUnk_2C;
-    /* 2E */ unk16 mUnk_2E; // pad?
     /* 30 */
 
     UnkStruct_ItemManager_20_00() :
         mUnk_00(0),
-        mUnk_04(0),
-        mUnk_2C(0) {
+        mUnk_04(0) {
+        this->mUnk_20.mUnk_0C = 0x00;
         this->mUnk_20.func_ov031_020e096c();
         this->func_ov031_020dba40();
     }
@@ -458,6 +459,19 @@ public:
         }
 
         this->mBombAmount = this->GetBombBagCapacity();
+    }
+
+    const bool CheckFlag(ItemFlag flag) {
+        bool ret = true;
+
+        u32 idx = flag >> 5;
+        u32 bit = flag & 0x1F;
+
+        if (!(this->mFlags[idx] & (1 << bit))) {
+            ret = false;
+        }
+
+        return ret;
     }
 
     Inventory();

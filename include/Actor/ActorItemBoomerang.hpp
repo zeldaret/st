@@ -77,7 +77,7 @@ public:
     /* 4C */ virtual ~ActorItemBoomerang() override;
 
     void SetState(ActorState state);
-    void func_ov031_020e49b0(unk32 param1);
+    void func_ov031_020e49b0(u16 param1);
     void func_ov031_020e5034(unk32 param1);
     void func_ov031_020e5220();
     void func_ov031_020e52a0();

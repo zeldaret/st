@@ -1,8 +1,10 @@
 //! TODO: This file was generated automatically and might contain errors
 
 #include "Actor/ActorUnkRB1T.hpp"
+#include "Actor/Actor_Derived1.hpp"
 #include "Save/SaveManager.hpp"
 #include "System/SysNew.hpp"
+#include "Unknown/ActorUnkZSRS_120.hpp"
 
 extern UnkActorDataStruct1 data_ov026_02137edc;
 

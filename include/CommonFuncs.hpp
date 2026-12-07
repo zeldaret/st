@@ -61,6 +61,7 @@ struct UnkFileSystem1;
 struct UnkStruct_ov000_02058a84;
 struct ActorUnkRCFO_910;
 struct Random;
+struct UnkFileSystem4;
 
 union Vec2bCpp;
 union Vec3s;
@@ -72,7 +73,7 @@ extern "C" {
 bool func_01ff916c(fx32*, unk32, unk32);
 void func_01ff91b8(unk16*, fx32, fx32);
 void func_01ff9218(fx32*, fx32, fx32);
-unk32 func_01ff9258(fx32, fx32);
+fx32 func_01ff9258(fx32, fx32);
 unk32 func_01ff930c(s16*, s16, unk32);
 void func_01ff9318(void*, unk32, unk32);
 unk32 func_01ff9364(u16*, UnkAngleStruct);
@@ -107,6 +108,8 @@ void func_01fff6d0(void*, VecFx32* param1, s32* param2, s32* param3);
 void func_01ff9984(VecFx32*, VecFx32*, unk32, unk32, unk32);
 bool func_01ffccc0(Sphere* param1, Sphere* param2);
 bool func_01ffd218(Capsule* param1, Sphere* param2);
+bool func_01ffd118(VecFx32*, VecFx32*);
+unk32 func_01ffe8e0(void*, VecFx32*, unk32);
 
 // main
 unk32 func_020013ac(void* param1);
@@ -200,6 +203,7 @@ void func_02001778(unk32 param1);
 void func_02003f98(unk32 param1, unk32 param2);
 void func_02005030(void* param1);
 void func_020158e8(unk32*, unk16*, unk16*, const VecFx32*, const VecFx32*);
+unk32 func_0200f428(void*, const char*);
 
 // overlay 0
 void func_ov000_02052238(void*, void*);
@@ -234,12 +238,12 @@ VecFx32* func_ov000_0205d524(unk32, unk32);
 void func_ov000_0205d65c(void*, VecFx32*, VecFx32*, UnkAngleStruct);
 void func_ov000_0205db44(void*, void*, unk32);
 void func_ov000_0205dbe4(u16);
-void func_ov000_0205f298(unk32*, VecFx32*, unk32);
-void func_ov000_0205f478(unk32*);
-void func_ov000_0205f4fc(unk32*, MtxFx33*);
+void func_ov000_0205f298(Sphere*, Sphere*, unk32);
+void func_ov000_0205f478(Sphere*);
+void func_ov000_0205f4fc(Sphere*, MtxFx33*);
 void func_ov000_0205f6e4(VecFx32*, VecFx32*);
 bool func_ov000_0205f7d4(VecFx32*, VecFx32*, VecFx32*);
-void func_ov000_0205f8e8(unk32*, MtxFx33*);
+void func_ov000_0205f8e8(Sphere*, MtxFx33*);
 void func_ov000_02062e44(Vec2s* param1, void* param2);
 void* func_ov000_02066294();
 unk32 func_ov000_02068504(int);
@@ -286,7 +290,7 @@ void func_ov000_02099e58(UnkStruct_ov000_020b31a8* param1, G3d_AnimTag param2, u
 void func_ov000_02099f64(UnkStruct_ov000_020b31a8* param1, G3d_AnimTag param2, unk32 param3);
 bool func_ov000_020a0a90(size_t, unk32, size_t);
 void func_ov000_020a1330(u16, RefStruct, VecFx32, UnkAngleStruct, unk32, unk32);
-void func_ov000_020a14e4(unk8, VecFx32*);
+void func_ov000_020a14e4(RefStruct, VecFx32*);
 u8 func_ov000_020a9a50();
 void func_ov000_0205bedc(void* param1, void* param2, void* param3, void* param4, unk32 param5, int);
 void func_ov000_020623d8(void* param1, unk32 param2);
@@ -301,6 +305,8 @@ Random* func_ov000_020704c8();
 unk32 func_ov000_02090154(unk32);
 void func_ov000_0205ca34();
 void func_ov000_02088834(void*, void*, UnkAngleStruct);
+bool func_ov000_0205d478(int /* PlayerType */ playerType, u16 param2);
+unk32 func_ov000_0205ac70(UnkFileSystem4*, const char*);
 
 // overlay 2
 AdventureModeManager_160_14* func_ov002_020b6520(void*, void*, int);
@@ -358,14 +364,9 @@ bool func_ov026_0210d664(SceneIndex sceneIndex, MapObjectId mapObjId);
 unk32 func_ov026_0212e54c();
 
 // overlay 31
-void func_ov031_020dcea4(void*, UnkStruct_027e0ce0_40_Base_78*, UnkAngleStruct);
-void func_ov031_020e0f30(RefStruct);
-unk16 func_ov031_020e3dd0(Actor* param0);
-void func_ov031_020f439c(void*, Vec3s*, unk32);
 void func_ov031_0210acd4(Vec2bCpp);
 unk32 func_ov031_0210af50(Vec2bCpp, unk32*);
 void func_ov031_0210b0e4(Vec2bCpp, unk32);
-void func_ov031_020e0d98(unk32 param1, RefStruct ref, VecFx32* param3, Sphere* param4, UnkAngleStruct param5);
 
 // overlay 34
 void func_ov034_02121de4(void*);
