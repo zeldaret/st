@@ -628,20 +628,20 @@ data_ov094_021771f8 kind:data(any) addr:0x021771f8 ambiguous
 data_ov094_02177208 kind:data(any) addr:0x02177208 ambiguous
 data_ov094_02177228 kind:data(any) addr:0x02177228
 data_ov094_02177248 kind:data(any) addr:0x02177248
-data_ov094_0217726c kind:data(any) addr:0x0217726c
-data_ov094_021772ac kind:data(any) addr:0x021772ac
-data_ov094_021772fc kind:data(any) addr:0x021772fc
-data_ov094_02177340 kind:data(any) addr:0x02177340
-data_ov094_02177388 kind:data(any) addr:0x02177388
+data_ov094_0217728c kind:data(any) addr:0x0217726c
+data_ov094_021772cc kind:data(any) addr:0x021772ac
+data_ov094_0217731c kind:data(any) addr:0x021772fc
+data_ov094_02177360 kind:data(any) addr:0x02177340
+data_ov094_021773a8 kind:data(any) addr:0x02177388
 data_ov094_021773a8 kind:data(any) addr:0x021773a8
 data_ov094_021774c4 kind:data(any) addr:0x021774c4
 data_ov094_0217754c kind:data(any) addr:0x0217754c ambiguous
-data_ov094_021775e0 kind:data(any) addr:0x021775e0
-data_ov094_021775f0 kind:data(any) addr:0x021775f0
+_ZTV24UnkStruct_ov094_02177600 kind:data(any) addr:0x021775d8
+_ZTV24UnkStruct_ov094_02177610 kind:data(any) addr:0x021775e8
 data_ov094_02177604 kind:data(any) addr:0x02177604
-data_ov094_0217762c kind:data(any) addr:0x0217762c
-data_ov094_02177650 kind:data(any) addr:0x02177650
-data_ov094_0217767c kind:data(any) addr:0x0217767c
+_ZTV19ActorProfileUnkSTTG kind:data(any) addr:0x02177624
+_ZTV24UnkStruct_ov094_02177670 kind:data(any) addr:0x02177648
+_ZTV12ActorUnkSTTG kind:data(any) addr:0x02177674
 data_ov094_021776d8 kind:data(any) addr:0x021776d8
 data_ov094_021776e4 kind:data(any) addr:0x021776e4
 data_ov094_021776ec kind:data(any) addr:0x021776ec
