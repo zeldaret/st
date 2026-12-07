@@ -777,7 +777,7 @@ from:0x0216c1c4 kind:load to:0x02175fbc module:overlay(94)
 from:0x0216c308 kind:arm_call to:0x01ff93c0 module:itcm
 from:0x0216c33c kind:load to:0x02049be4 module:main
 from:0x0216c354 kind:arm_call to:0x02059108 module:overlay(0)
-from:0x0216c368 kind:load to:0x021776f8 module:overlay(94)
+from:0x0216c368 kind:load to:0x021776f0 module:overlay(94) add:0x8
 from:0x0216c394 kind:load to:0x01ffc5a0 module:itcm
 from:0x0216c3a0 kind:arm_call to:0x0209790c module:overlay(0)
 from:0x0216c440 kind:arm_call to:0x01fff3b4 module:itcm

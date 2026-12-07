@@ -1,5 +1,8 @@
 #include "Actor/ActorUnkSTTG.hpp"
 #include "Actor/Actor.hpp"
+#include "Actor/ActorId.hpp"
+#include "Actor/ActorManager.hpp"
+#include "Actor/ActorUnkMNCB.hpp"
 #include "Actor/ActorUnkSGMG.hpp"
 #include "CommonFuncs.hpp"
 #include "Course/CourseManager.hpp"
@@ -24,6 +27,59 @@ static PTMF<ActorUnkSTTG> data_ov094_02177624[ActorUnkSTTGState_Max] = {
     &ActorUnkSTTG::func_ov094_0216aa78, // ActorUnkSTTGState_3
 };
 
+void UnkStruct_ov094_02177670::vfunc_1C(G3d_RenderState* param1) {
+    unk32 var;
+    if (GET_FLAG2(param1->flag, 3)) {
+        var = param1->currentMaterialId;
+    } else {
+        var = -1;
+    }
+
+    if (var == 1) {
+        if (mUnk_60->mUnk_192) {
+            param1->matAnim->polygon_attr &= ~0x1F0000;
+        }
+    }
+}
+
+unk32 UnkStruct_ov094_02177600::vfunc_04(RefStruct param1, unk32 param2, unk32 param3, unk32* param4) {
+    if (param2 != 6) {
+        return 0;
+    }
+
+    if (param1.common.type == 0) {
+        return 0;
+    }
+
+    ActorUnkMNCB* actor = (ActorUnkMNCB*) gpActorManager->func_01fff3b4(param1);
+    if (actor == NULL || actor->GetActorId() != ActorId_MNCB) {
+        return 0;
+    }
+
+    VecFx32 vec1;
+    VecFx32_Copy(&actor->mPos, &vec1);
+
+    Sphere sphere(mUnk_20->mPos.x + mUnk_20->mUnk_154.center.x, mUnk_20->mPos.y + mUnk_20->mUnk_154.center.y,
+                  mUnk_20->mPos.z + mUnk_20->mUnk_154.center.z, mUnk_20->mUnk_154.radius);
+
+    VecFx32 vec2;
+    ActorUnkSTTG::func_ov094_0216aec0(&vec2, mUnk_20);
+    VEC_Subtract(&vec1, &sphere.center, &vec1);
+
+    fx32 dot = VEC_DotProduct(&vec1, &vec2);
+    if ((dot > FX_F32_TO_FX32(0.31f)) || (dot < -FX_F32_TO_FX32(0.31f))) {
+        return 0;
+    }
+
+    unk32 cosqrt = FX_Sqrt(FX_MUL2(vec1.x, vec1.x) + FX_MUL2(vec1.y, vec1.y) + FX_MUL2(vec1.z, vec1.z) - FX_MUL2(dot, dot));
+    if (cosqrt > FX_F32_TO_FX32(0.55f)) {
+        return 0;
+    }
+
+    Actor_9C::vfunc_04(param1, param2, param3, param4);
+    return 1;
+}
+
 Actor* ActorProfileUnkSTTG::Create() {
     return new(HeapIndex_2) ActorUnkSTTG();
 }
@@ -38,10 +94,8 @@ ActorProfileUnkSTTG::ActorProfileUnkSTTG() :
 extern VecFx32 data_027e07d4;
 
 ActorUnkSTTG::ActorUnkSTTG() :
-    mUnk_94(NULL),
-    mUnk_F4(NULL),
-    mUnk_10C(),
-    mUnk_12C(this),
+    mUnk_94(NULL, NULL),
+    mUnk_10C(this),
     mUnk_154(&data_027e07d4, 0),
     mUnk_164(data_027e07d4),
     mUnk_170(data_027e07d4),
@@ -75,8 +129,8 @@ bool ActorUnkSTTG::Init(unk32 param1) {
     mUnk_94.vfunc_08(
         G3d_GetUnkPtr(GET_PROFILE(ActorProfileUnkSTTG)->vfunc_04()->mUnk_50, &data_ov094_02175f84[mUnk_5C.mParams[0] * 16]));
     mUnk_94.func_ov000_02057c38(4, 2);
+    mUnk_94.mUnk_60 = this;
 
-    mUnk_F4  = this;
     mUnk_48  = 0;
     mUnk_180 = mUnk_5C.mParams[1] << 10;
     mUnk_17C = -FX_F32_TO_FX32(1.1f);

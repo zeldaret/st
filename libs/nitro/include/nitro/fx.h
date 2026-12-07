@@ -151,8 +151,14 @@ inline fx32 FX_MulInline(fx32 v1, fx32 v2) {
     return (fx32) ((((fx64) v1 * (fx64) v2) + FX32_HALF) >> FX32_SHIFT);
 }
 
+// INFO: suggestion of another FX_MUL inline, used to match UnkStruct_ov094_02177600::vfunc_04 (the other inline doesn't match)
+inline fx32 FX_MulInline2(fx32 v1, fx32 v2) {
+    return ((v1 * v2) + FX32_HALF) >> FX32_SHIFT;
+}
+
 // a non-inline version exists and is named `FX_Mul` (according to Ghost Trick PC)
 #define FX_MUL FX_MulInline
+#define FX_MUL2 FX_MulInline2
 
 inline fx32 FX_Mul32x64cInline(fx32 v32, fx64c v64c) {
     return (fx32) (((s64) v32 * v64c + 0x80000000) >> FX64C_SHIFT);
