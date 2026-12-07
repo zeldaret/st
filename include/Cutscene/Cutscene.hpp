@@ -56,7 +56,7 @@ enum CutsceneIndex_ {
 };
 
 struct CutsceneParamsEntry {
-    /* 00 */ const char *mUnk_00;
+    /* 00 */ const char* mUnk_00;
     /* 04 */ u8 mSceneIndex;
     /* 05 */ u8 mRoomIndex;
     /* 06 */ u8 mSpawnIndex;
@@ -75,7 +75,7 @@ struct CutsceneParamsEntry {
     /* 1C */
 };
 
-CutsceneParamsEntry *Cutscene_GetParamEntry(s32 csIndex);
+CutsceneParamsEntry* Cutscene_GetParamEntry(s32 csIndex);
 s32 func_ov000_020a7840(unk32 param1, unk32 param2);
 bool Cutscene_IsAdventureFlagSet(s32 csIndex);
 

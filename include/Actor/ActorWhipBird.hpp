@@ -4,6 +4,7 @@
 #include "Actor/ActorProfile.hpp"
 #include "ActorLokomos.hpp"
 #include "Actor_Derived1.hpp"
+#include "Unknown/UnkStruct_0204a060.hpp"
 #include "global.h"
 #include "types.h"
 
@@ -23,33 +24,33 @@ public:
     /* 00 (base) */
     /* 24 */
 
-    ActorWhipBird_214(ActorWhipBird *param1);
+    ActorWhipBird_214(ActorWhipBird* param1);
 
-    /* 00 */ virtual bool vfunc_00(RefStruct ref, unk32 param2) override;
+    /* 00 */ virtual bool vfunc_00(RefStruct ref, BOOL param2) override;
 };
 
 class ActorWhipBird_32C : public UnkStruct_ov031_Items_00 {
 public:
     /* 00 (base) */
     /* 04 */ PAD(0x04, 0x08);
-    /* 08 */ ActorWhipBird *mUnk_08;
+    /* 08 */ ActorWhipBird* mUnk_08;
     /* 0C */ Timer mUnk_0C;
     /* 10 */
 
-    ActorWhipBird_32C(ActorWhipBird *param1) :
+    ActorWhipBird_32C(ActorWhipBird* param1) :
         mUnk_08(param1),
         mUnk_0C(0, 0) {}
 
-    /* 08 */ virtual bool vfunc_08(const UnkStruct_ov031_020f3310 *param1, unk32 param2) override;
+    /* 08 */ virtual bool vfunc_08(const UnkStruct_ov031_020f3310* param1, unk32 param2) override;
 };
 
 class ActorWhipBird_2CC : public UnkStruct_0204a060_Base {
 public:
     /* 00 (base) */
-    /* 24 */ ActorWhipBird *mUnk_24;
+    /* 24 */ ActorWhipBird* mUnk_24;
     /* 28 */
 
-    ActorWhipBird_2CC(ActorWhipBird *actor) :
+    ActorWhipBird_2CC(ActorWhipBird* actor) :
         mUnk_24(actor) {}
 
     /* 0C */ virtual void vfunc_0C() override;
@@ -81,10 +82,7 @@ public:
     /* 294 */ bool mUnk_294;
     /* 295 */ bool mUnk_295;
     /* 296 */ bool mUnk_296;
-    /* 298 */ unk32 mUnk_298;
-    /* 29C */ unk32 mUnk_29C;
-    /* 2A0 */ unk32 mUnk_2A0;
-    /* 2A4 */ unk32 mUnk_2A4;
+    /* 298 */ Sphere mUnk_298;
     /* 2A8 */ MtxFx33 mUnk_2A8;
     /* 2CC */ ActorWhipBird_2CC mUnk_2CC;
     /* 2F4 */ Actor_Derived1_EC mUnk_2F4;
@@ -108,7 +106,7 @@ public:
     void func_ov058_0214b620();
     void func_ov058_0214b820();
     void func_ov058_0214b8dc();
-    void func_ov058_0214bbcc(VecFx32 *param1, fx32 newVelZ);
+    void func_ov058_0214bbcc(VecFx32* param1, fx32 newVelZ);
     void func_ov058_0214bd98();
     void func_ov058_0214bfa4();
     void func_ov058_0214c078();
@@ -127,7 +125,7 @@ public:
     void func_ov058_0214ccd0();
     void func_ov058_0214cd94();
     void func_ov058_0214cfa4(unk32 param1);
-    static void func_ov058_0214d078(Actor *param1, G3d_RenderState *param2);
+    static void func_ov058_0214d078(Actor* param1, G3d_RenderState* param2);
     UnkStackStruct2::Inner func_ov058_0214d250(unk16 param3);
     bool func_ov058_0214d2c4(unk32 param1);
 };
@@ -138,7 +136,7 @@ public:
 
     ActorProfileWhipBird();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileWhipBird *GetProfile();
+    static ActorProfileWhipBird* GetProfile();
 };

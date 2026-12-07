@@ -38,7 +38,7 @@ public:
     MapObjectProfileUnkMTGT();
     ~MapObjectProfileUnkMTGT();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkMTGT *GetProfile();
+    static MapObjectProfileUnkMTGT* GetProfile();
 };

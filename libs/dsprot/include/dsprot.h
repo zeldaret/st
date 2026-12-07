@@ -41,7 +41,7 @@ extern "C" {
  * @return 1 if the environment is determined to be a flashcart, 0 otherwise
  */
 //=================================================================================================
-extern u32 DSProt_DetectFlashcart(void *callback);
+extern u32 DSProt_DetectFlashcart(void* callback);
 
 //=================================================================================================
 /**
@@ -53,7 +53,7 @@ extern u32 DSProt_DetectFlashcart(void *callback);
  * @return 1 if the environment is determined to NOT be a flashcart, 0 otherwise
  */
 //=================================================================================================
-extern u32 DSProt_DetectNotFlashcart(void *callback);
+extern u32 DSProt_DetectNotFlashcart(void* callback);
 
 //=================================================================================================
 /**
@@ -65,7 +65,7 @@ extern u32 DSProt_DetectNotFlashcart(void *callback);
  * @return 1 if the environment is determined to be an emulator, 0 otherwise
  */
 //=================================================================================================
-extern u32 DSProt_DetectEmulator(void *callback);
+extern u32 DSProt_DetectEmulator(void* callback);
 
 //=================================================================================================
 /**
@@ -77,7 +77,7 @@ extern u32 DSProt_DetectEmulator(void *callback);
  * @return 1 if the environment is determined to NOT be an emulator, 0 otherwise
  */
 //=================================================================================================
-extern u32 DSProt_DetectNotEmulator(void *callback);
+extern u32 DSProt_DetectNotEmulator(void* callback);
 
 //=================================================================================================
 /**
@@ -88,7 +88,7 @@ extern u32 DSProt_DetectNotEmulator(void *callback);
  * @return 0
  */
 //=================================================================================================
-extern u32 DSProt_DetectDummy(void *callback);
+extern u32 DSProt_DetectDummy(void* callback);
 
 //=================================================================================================
 /**
@@ -99,7 +99,7 @@ extern u32 DSProt_DetectDummy(void *callback);
  * @return 1
  */
 //=================================================================================================
-extern u32 DSProt_DetectNotDummy(void *callback);
+extern u32 DSProt_DetectNotDummy(void* callback);
 
     #ifdef __cplusplus
 }

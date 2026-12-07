@@ -33,7 +33,7 @@ void UnkStruct_ItemManager_20::func_ov031_020db8cc() {
     this->mUnk_08->func_ov031_020db5b4();
 }
 
-bool UnkStruct_ItemManager_20::func_ov031_020db8f8(UnkStruct_027e0ce0_30_00 *param1) {
+bool UnkStruct_ItemManager_20::func_ov031_020db8f8(UnkStruct_027e0ce0_30_00* param1) {
     unk32 value = this->mUnk_08->func_ov031_020db6a4(&param1->mUnk_00[PlayerType_Link]);
 
     if (value == 0x00) {

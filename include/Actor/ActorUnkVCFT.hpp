@@ -3,6 +3,7 @@
 #include "Actor/Actor.hpp"
 #include "Actor/ActorCharacter.hpp"
 #include "Actor/ActorProfile.hpp"
+#include "Render/ModelRender_ov000_020b4d64.hpp"
 #include "Unknown/Common.hpp"
 #include "global.h"
 #include "types.h"
@@ -22,7 +23,7 @@ public:
     /* 3C */ ActorUnkVCFT_2BC_3C mUnk_3C;
     /* 6C */
 
-    ActorUnkVCFT_2BC(ModelRender_ov000_020b4d64 *param1, UnkActorFileSystem2 *param2) :
+    ActorUnkVCFT_2BC(ModelRender_ov000_020b4d64* param1, UnkActorFileSystem2* param2) :
         UnkStruct_ov000_020b31a8(&this->mUnk_1C, param1, param2),
         mUnk_1C(&this->mUnk_3C, NULL) {
         if (param2 != NULL) {
@@ -40,10 +41,10 @@ class ActorUnkVCFT_328_Base {
 public:
     /* 00 (vtable) */
     /* 04 */ unk8 mUnk_04[0x2C];
-    /* 30 */ UnkDataStruct5 *mUnk_30;
+    /* 30 */ UnkDataStruct5* mUnk_30;
     /* 34 */
 
-    ActorUnkVCFT_328_Base(UnkDataStruct5 *param2);
+    ActorUnkVCFT_328_Base(UnkDataStruct5* param2);
 
     /* 00 */ virtual ~ActorUnkVCFT_328_Base();
     /* 08 */ virtual bool vfunc_08();
@@ -59,7 +60,7 @@ public:
 class ActorUnkVCFT_328 : public ActorUnkVCFT_328_Base {
 public:
     /* 00 (base) */
-    /* 34 */ ActorUnkVCFT *mUnk_34;
+    /* 34 */ ActorUnkVCFT* mUnk_34;
     /* 38 */ u32 mUnk_38;
     /* 3C */ unk32 mUnk_3C;
     /* 40 */ bool mUnk_40;
@@ -77,14 +78,14 @@ public:
         this->UnknownAction1(true, true, param2);
     }
 
-    ActorUnkVCFT_328(ActorUnkVCFT *pActor);
+    ActorUnkVCFT_328(ActorUnkVCFT* pActor);
 
     // data_ov066_0215ffb0
     /* 00 */ virtual ~ActorUnkVCFT_328() override;
     /* 08 */ virtual bool vfunc_08() override;
 
     void func_ov066_02158eb4(void);
-    void func_ov066_0215ac68(UnkDataStruct5 *param1);
+    void func_ov066_0215ac68(UnkDataStruct5* param1);
 
     unk32 func_ov089_02165a34();
 };
@@ -153,7 +154,7 @@ public:
 
     ActorProfileUnkVCFT();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkVCFT *GetProfile();
+    static ActorProfileUnkVCFT* GetProfile();
 };

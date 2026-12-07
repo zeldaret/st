@@ -20,15 +20,15 @@ class ActorItemBoomerang_11C : public UnkStruct_ov031_Items_00 {
 public:
     /* 00 (vtable) */
     /* 04 */ PAD(0x04, 0x08);
-    /* 08 */ ActorItemBoomerang *mUnk_08;
+    /* 08 */ ActorItemBoomerang* mUnk_08;
     /* 0C */
 
-    ActorItemBoomerang_11C(ActorItemBoomerang *param1);
+    ActorItemBoomerang_11C(ActorItemBoomerang* param1);
 
     /* 00 */ virtual ~ActorItemBoomerang_11C() override;
-    /* 08 */ virtual bool vfunc_08(const UnkStruct_ov031_020f3310 *param1, unk32 param2) override;
-    /* 0C */ virtual bool vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4 *param2, const VecFx32 *param3,
-                                   const VecFx32 *param4) override;
+    /* 08 */ virtual bool vfunc_08(const UnkStruct_ov031_020f3310* param1, unk32 param2) override;
+    /* 0C */ virtual bool vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4* param2, const VecFx32* param3,
+                                   const VecFx32* param4) override;
 };
 
 class ActorItemBoomerang_A0 : public UnkStruct_ov031_Items_01 {
@@ -36,7 +36,7 @@ public:
     /* 00 (vtable) */
     /* 04 */
 
-    /* 10 */ virtual void vfunc_10(const Actor *actor) override;
+    /* 10 */ virtual void vfunc_10(const Actor* actor) override;
 };
 
 class ActorItemBoomerang_CC : public UnkStruct_ov031_Items_01 {
@@ -49,8 +49,8 @@ public:
     ActorItemBoomerang_CC() :
         mUnk_2C(0x0) {}
 
-    /* 0C */ virtual bool vfunc_0C(Actor *actor, VecFx32 *param2) override;
-    /* 10 */ virtual void vfunc_10(const Actor *actor) override;
+    /* 0C */ virtual bool vfunc_0C(Actor* actor, VecFx32* param2) override;
+    /* 10 */ virtual void vfunc_10(const Actor* actor) override;
 };
 
 class ActorItemBoomerang : public Actor {
@@ -77,7 +77,7 @@ public:
     /* 4C */ virtual ~ActorItemBoomerang() override;
 
     void SetState(ActorState state);
-    void func_ov031_020e49b0(unk32 param1);
+    void func_ov031_020e49b0(u16 param1);
     void func_ov031_020e5034(unk32 param1);
     void func_ov031_020e5220();
     void func_ov031_020e52a0();
@@ -90,7 +90,7 @@ public:
     ActorProfileItemBoomerang();
     ~ActorProfileItemBoomerang();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileItemBoomerang *GetProfile();
+    static ActorProfileItemBoomerang* GetProfile();
 };

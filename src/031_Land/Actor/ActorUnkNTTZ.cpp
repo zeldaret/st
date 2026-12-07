@@ -6,7 +6,7 @@
 
 DECL_PROFILE(ActorProfileUnkNTTZ);
 
-Actor *ActorProfileUnkNTTZ::Create() {
+Actor* ActorProfileUnkNTTZ::Create() {
     return new(HeapIndex_2) ActorUnkNTTZ();
 }
 
@@ -31,7 +31,7 @@ void ActorUnkNTTZ::func_ov031_020f61a0() {
         return;
     }
 
-    ActorUnkTGTZ *actorTGTZ = (ActorUnkTGTZ *) gpActorManager->func_01fff3b4(this->mUnk_5C.mUnk_28);
+    ActorUnkTGTZ* actorTGTZ = (ActorUnkTGTZ*) gpActorManager->func_01fff3b4(this->mUnk_5C.mUnk_28);
     if (actorTGTZ == NULL || actorTGTZ->GetActorId() != ActorId_TGTZ) {
         return;
     }
@@ -44,7 +44,7 @@ void ActorUnkNTTZ::func_ov031_020f61f0() {
         return;
     }
 
-    ActorUnkTGTZ *actorTGTZ = (ActorUnkTGTZ *) gpActorManager->func_01fff3b4(this->mUnk_5C.mUnk_28);
+    ActorUnkTGTZ* actorTGTZ = (ActorUnkTGTZ*) gpActorManager->func_01fff3b4(this->mUnk_5C.mUnk_28);
     if (actorTGTZ == NULL || actorTGTZ->GetActorId() != ActorId_TGTZ) {
         return;
     }

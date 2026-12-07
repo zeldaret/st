@@ -10,7 +10,7 @@
 
 #include <nitro/mi.h>
 
-MapObjectManager *MapObjectManager::Create() {
+MapObjectManager* MapObjectManager::Create() {
     return new(HeapIndex_1) MapObjectManager();
 }
 
@@ -34,10 +34,10 @@ MapObjectManager::~MapObjectManager() {
 }
 
 void MapObjectManager::func_ov001_020bac9c() {
-    MapObject **ppMapObjTable = this->mMapObjTable;
+    MapObject** ppMapObjTable = this->mMapObjTable;
 
     while (ppMapObjTable != this->mUnk_08) {
-        MapObject *pMapObj = *ppMapObjTable;
+        MapObject* pMapObj = *ppMapObjTable;
 
         if (pMapObj != NULL) {
             // alive and uninitialized?
@@ -51,7 +51,7 @@ void MapObjectManager::func_ov001_020bac9c() {
     }
 }
 
-void MapObjectManager::func_ov001_020bacd8(ZOBHeader *pHeader) {
+void MapObjectManager::func_ov001_020bacd8(ZOBHeader* pHeader) {
     u16 unk_0A = pHeader->unk_0A;
     u16 unk_08 = pHeader->unk_08;
 
@@ -80,8 +80,8 @@ void MapObjectManager::func_ov001_020bacd8(ZOBHeader *pHeader) {
         delete this->mMapObjTable;
     }
 
-    this->mMapObjTable    = (MapObject **) ::operator new(allocCount * 4, HeapIndex_1);
-    this->mMapObjTableEnd = (MapObject **) ((uintptr_t) this->mMapObjTable + allocCount * 4);
+    this->mMapObjTable    = (MapObject**) ::operator new(allocCount * 4, HeapIndex_1);
+    this->mMapObjTableEnd = (MapObject**) ((uintptr_t) this->mMapObjTable + allocCount * 4);
 
     MI_CpuFill32(0, this->mMapObjTable, (this->mMapObjTableEnd - this->mMapObjTable) * 4);
     this->mUnk_08 = this->mMapObjTable;
@@ -113,10 +113,10 @@ void MapObjectManager::func_ov001_020bada0() {
 
 void MapObjectManager::func_ov001_020badb4() {
     int i                     = 0;
-    MapObject **ppMapObjTable = this->mMapObjTable;
+    MapObject** ppMapObjTable = this->mMapObjTable;
 
     while (ppMapObjTable < this->mUnk_08) {
-        MapObject *pMapObj = *ppMapObjTable;
+        MapObject* pMapObj = *ppMapObjTable;
 
         if (pMapObj != NULL) {
             this->func_ov000_0209c444(i);
@@ -130,8 +130,8 @@ void MapObjectManager::func_ov001_020badb4() {
 }
 
 void MapObjectManager::func_ov001_020bade0() {
-    MapObjectProfile **ptr1 = data_ov000_020b5d34.func_ov000_0209c6a0();
-    MapObjectProfile **ptr2 = data_ov000_020b5d34.func_ov000_0209c6ac();
+    MapObjectProfile** ptr1 = data_ov000_020b5d34.func_ov000_0209c6a0();
+    MapObjectProfile** ptr2 = data_ov000_020b5d34.func_ov000_0209c6ac();
 
     while (ptr1 != ptr2) {
 
@@ -152,15 +152,15 @@ void MapObjectManager::func_ov001_020bade0() {
     }
 }
 
-void MapObjectManager::func_ov001_020bae40(ZeldaObjectList *pObjList) {
+void MapObjectManager::func_ov001_020bae40(ZeldaObjectList* pObjList) {
     for (s32 i = 0; i < pObjList->header.nEntries; i++) {
         MapObjectProfile::func_ov000_0209c8ec(data_ov000_020b5d34.GetProfileFromId(pObjList->aIdList[i]));
     }
 }
 
 void MapObjectManager::func_ov001_020bae6c() {
-    MapObjectProfile **ptr1 = data_ov000_020b5d34.func_ov000_0209c6a0();
-    MapObjectProfile **ptr2 = data_ov000_020b5d34.func_ov000_0209c6ac();
+    MapObjectProfile** ptr1 = data_ov000_020b5d34.func_ov000_0209c6a0();
+    MapObjectProfile** ptr2 = data_ov000_020b5d34.func_ov000_0209c6ac();
 
     while (ptr1 != ptr2) {
         if (*ptr1 != NULL) {
@@ -172,8 +172,8 @@ void MapObjectManager::func_ov001_020bae6c() {
     }
 }
 
-void MapObjectManager::func_ov001_020baea0(u16 *param1) {
-    this->mUnk_14 = (s16 *) ::operator new(param1[0] * param1[1] * sizeof(s16), HeapIndex_1);
+void MapObjectManager::func_ov001_020baea0(u16* param1) {
+    this->mUnk_14 = (s16*) ::operator new(param1[0] * param1[1] * sizeof(s16), HeapIndex_1);
     MI_CpuFill16(0xFFFF, this->mUnk_14, param1[0] * param1[1] * 2);
 
     u16 param1_1 = param1[1];
@@ -182,8 +182,8 @@ void MapObjectManager::func_ov001_020baea0(u16 *param1) {
         delete this->mUnk_0C;
     }
 
-    this->mUnk_0C = (s16 **) ::operator new(param1_1 * 4, HeapIndex_1);
-    this->mUnk_10 = (s16 **) ((uintptr_t) this->mUnk_0C + param1_1 * 4);
+    this->mUnk_0C = (s16**) ::operator new(param1_1 * 4, HeapIndex_1);
+    this->mUnk_10 = (s16**) ((uintptr_t) this->mUnk_0C + param1_1 * 4);
 
     for (u32 i = 0; i < this->mUnk_10 - this->mUnk_0C; i++) {
         this->mUnk_0C[i] = &this->mUnk_14[param1[0] * i];

@@ -14,20 +14,20 @@ public:
     ActorUnkRCFO_094();
     ~ActorUnkRCFO_094();
 
-    void func_ov033_02119048(unk32 *param1);
+    void func_ov033_02119048(unk32* param1);
     void func_ov033_021190dc();
     void func_ov033_021190f4();
 };
 
 class ActorUnkRCFO_910 {
 public:
-    /* 00 */ unk32 *mUnk_00;
-    /* 04 */ unk32 *mUnk_04;
+    /* 00 */ unk32* mUnk_00;
+    /* 04 */ unk32* mUnk_04;
     /* 08 */
 
-    ActorUnkRCFO_910(Vec2s *param1, unk32 param2); // func_ov000_0205b1cc
+    ActorUnkRCFO_910(Vec2s* param1, unk32 param2); // func_ov000_0205b1cc
 
-    void func_ov000_0205b1d8(Vec2s *param1);
+    void func_ov000_0205b1d8(Vec2s* param1);
     void func_ov000_0205b224(unk32 param1, unk32 param2);
 };
 
@@ -44,12 +44,12 @@ public:
 class ActorUnkRCFO_DFC : public ActorUnkRCFO_DFC_Base {
 public:
     /* 00 (base) */
-    /* 10 */ ActorUnkRCFO_910 *mUnk_10;
+    /* 10 */ ActorUnkRCFO_910* mUnk_10;
     /* 14 */ bool mUnk_14;
     /* 15 */ bool mUnk_15;
     /* 16 */
 
-    ActorUnkRCFO_DFC(ActorUnkRCFO_910 *param1);
+    ActorUnkRCFO_DFC(ActorUnkRCFO_910* param1);
 
     virtual void vfunc_00();
 };
@@ -62,9 +62,9 @@ public:
     /* 910 */ ActorUnkRCFO_910 mUnk_910;
     /* 914 */ PAD(0x918, 0x91C);
     /* 91C */ Vec2s mUnk_91C[0xC8];
-    /* C3C */ MapObjectUnkRCFL *mUnk_C3C[0x64];
-    /* DDC */ MapObjectUnkRCFL **mUnk_DCC;
-    /* DD0 */ MapObjectUnkRCFL *mUnk_DD0;
+    /* C3C */ MapObjectUnkRCFL* mUnk_C3C[0x64];
+    /* DDC */ MapObjectUnkRCFL** mUnk_DCC;
+    /* DD0 */ MapObjectUnkRCFL* mUnk_DD0;
     /* DD4 */ unk32 mUnk_DD4;
     /* DD8 */ Timer mUnk_DD8;
     /* DDC */ VecFx32Cpp mUnk_DDC;
@@ -96,7 +96,7 @@ public:
     ActorProfileUnkRCFO();
     ~ActorProfileUnkRCFO();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkRCFO *GetProfile();
+    static ActorProfileUnkRCFO* GetProfile();
 };

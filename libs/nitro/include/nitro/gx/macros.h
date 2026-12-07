@@ -476,17 +476,16 @@ extern "C" {
 #define REG_GXS_DB_DISPCNT_EXOBJ_CH_SHIFT 0x0014
 #define REG_GXS_DB_DISPCNT_EXOBJ_CH_SIZE 0x00000002
 #define REG_GXS_DB_DISPCNT_EXOBJ_CH_MASK 0x00300000
-#define REG_GXS_DB_DISPCNT_FIELD(o, bg, oh, exobj, mode, ow, w1, w0, display, blank, objmap, bgmode, objmap_ch, objmap_bm, \
-                                 exobj_ch)                                                                                 \
-    (u32)((((u32) o) << REG_GXS_DB_DISPCNT_O_SHIFT) | (((u32) bg) << REG_GXS_DB_DISPCNT_BG_SHIFT) |                        \
-          (((u32) oh) << REG_GXS_DB_DISPCNT_OH_SHIFT) | (((u32) exobj) << REG_GXS_DB_DISPCNT_EXOBJ_SHIFT) |                \
-          (((u32) mode) << REG_GXS_DB_DISPCNT_MODE_SHIFT) | (((u32) ow) << REG_GXS_DB_DISPCNT_OW_SHIFT) |                  \
-          (((u32) w1) << REG_GXS_DB_DISPCNT_W1_SHIFT) | (((u32) w0) << REG_GXS_DB_DISPCNT_W0_SHIFT) |                      \
-          (((u32) display) << REG_GXS_DB_DISPCNT_DISPLAY_SHIFT) | (((u32) blank) << REG_GXS_DB_DISPCNT_BLANK_SHIFT) |      \
-          (((u32) objmap) << REG_GXS_DB_DISPCNT_OBJMAP_SHIFT) | (((u32) bgmode) << REG_GXS_DB_DISPCNT_BGMODE_SHIFT) |      \
-          (((u32) objmap_ch) << REG_GXS_DB_DISPCNT_OBJMAP_CH_SHIFT) |                                                      \
-          (((u32) objmap_bm) << REG_GXS_DB_DISPCNT_OBJMAP_BM_SHIFT) |                                                      \
-          (((u32) exobj_ch) << REG_GXS_DB_DISPCNT_EXOBJ_CH_SHIFT))
+#define REG_GXS_DB_DISPCNT_FIELD(o, bg, oh, exobj, mode, ow, w1, w0, display, blank, objmap, bgmode, objmap_ch, objmap_bm,     \
+                                 exobj_ch)                                                                                     \
+    (u32)((((u32) o) << REG_GXS_DB_DISPCNT_O_SHIFT) | (((u32) bg) << REG_GXS_DB_DISPCNT_BG_SHIFT) |                            \
+          (((u32) oh) << REG_GXS_DB_DISPCNT_OH_SHIFT) | (((u32) exobj) << REG_GXS_DB_DISPCNT_EXOBJ_SHIFT) |                    \
+          (((u32) mode) << REG_GXS_DB_DISPCNT_MODE_SHIFT) | (((u32) ow) << REG_GXS_DB_DISPCNT_OW_SHIFT) |                      \
+          (((u32) w1) << REG_GXS_DB_DISPCNT_W1_SHIFT) | (((u32) w0) << REG_GXS_DB_DISPCNT_W0_SHIFT) |                          \
+          (((u32) display) << REG_GXS_DB_DISPCNT_DISPLAY_SHIFT) | (((u32) blank) << REG_GXS_DB_DISPCNT_BLANK_SHIFT) |          \
+          (((u32) objmap) << REG_GXS_DB_DISPCNT_OBJMAP_SHIFT) | (((u32) bgmode) << REG_GXS_DB_DISPCNT_BGMODE_SHIFT) |          \
+          (((u32) objmap_ch) << REG_GXS_DB_DISPCNT_OBJMAP_CH_SHIFT) |                                                          \
+          (((u32) objmap_bm) << REG_GXS_DB_DISPCNT_OBJMAP_BM_SHIFT) | (((u32) exobj_ch) << REG_GXS_DB_DISPCNT_EXOBJ_CH_SHIFT))
 
 #define REG_GXS_DB_MASTER_BRIGHT_E_MOD_SHIFT 0x000E
 #define REG_GXS_DB_MASTER_BRIGHT_E_MOD_SIZE 0x00000002
@@ -494,9 +493,8 @@ extern "C" {
 #define REG_GXS_DB_MASTER_BRIGHT_E_VALUE_SHIFT 0x0000
 #define REG_GXS_DB_MASTER_BRIGHT_E_VALUE_SIZE 0x00000005
 #define REG_GXS_DB_MASTER_BRIGHT_E_VALUE_MASK 0x0000001F
-#define REG_GXS_DB_MASTER_BRIGHT_FIELD(e_mod, e_value)                 \
-    (u16)((((u32) e_mod) << REG_GXS_DB_MASTER_BRIGHT_E_MOD_SHIFT) |    \
-          (((u32) e_value) << REG_GXS_DB_MASTER_BRIGHT_E_VALUE_SHIFT))
+#define REG_GXS_DB_MASTER_BRIGHT_FIELD(e_mod, e_value) \
+    (u16)((((u32) e_mod) << REG_GXS_DB_MASTER_BRIGHT_E_MOD_SHIFT) | (((u32) e_value) << REG_GXS_DB_MASTER_BRIGHT_E_VALUE_SHIFT))
 
 //! TODO: fix global cast type
 #define REG_G2_BG2PA_S_SHIFT 0x000F
@@ -1177,13 +1175,12 @@ extern "C" {
 #define REG_G3_TEXIMAGE_PARAM_TEX_ADDR_SHIFT 0x0000
 #define REG_G3_TEXIMAGE_PARAM_TEX_ADDR_SIZE 0x00000010
 #define REG_G3_TEXIMAGE_PARAM_TEX_ADDR_MASK 0x0000FFFF
-#define REG_G3_TEXIMAGE_PARAM_FIELD(tgen, tr, texfmt, tsize, vsize, ft, fs, rt, rs, texaddr)                                  \
-    (u32)((((u16) (tgen)) << REG_G3_TEXIMAGE_PARAM_TGEN_SHIFT) | (((u16) (tr)) << REG_G3_TEXIMAGE_PARAM_TR_SHIFT) |           \
-          (((u16) (texfmt)) << REG_G3_TEXIMAGE_PARAM_TEXFMT_SHIFT) |                                                          \
-          (((u16) (tsize)) << REG_G3_TEXIMAGE_PARAM_T_SIZE_SHIFT) | (((u16) (vsize)) << REG_G3_TEXIMAGE_PARAM_V_SIZE_SHIFT) | \
-          (((u16) (ft)) << REG_G3_TEXIMAGE_PARAM_FT_SHIFT) | (((u16) (fs)) << REG_G3_TEXIMAGE_PARAM_FS_SHIFT) |               \
-          (((u16) (rt)) << REG_G3_TEXIMAGE_PARAM_RT_SHIFT) | (((u16) (rs)) << REG_G3_TEXIMAGE_PARAM_RS_SHIFT) |               \
-          (((u16) (texaddr)) << REG_G3_TEXIMAGE_PARAM_TEX_ADDR_SHIFT))
+#define REG_G3_TEXIMAGE_PARAM_FIELD(tgen, tr, texfmt, tsize, vsize, ft, fs, rt, rs, texaddr)                                   \
+    (u32)((((u16) (tgen)) << REG_G3_TEXIMAGE_PARAM_TGEN_SHIFT) | (((u16) (tr)) << REG_G3_TEXIMAGE_PARAM_TR_SHIFT) |            \
+          (((u16) (texfmt)) << REG_G3_TEXIMAGE_PARAM_TEXFMT_SHIFT) | (((u16) (tsize)) << REG_G3_TEXIMAGE_PARAM_T_SIZE_SHIFT) | \
+          (((u16) (vsize)) << REG_G3_TEXIMAGE_PARAM_V_SIZE_SHIFT) | (((u16) (ft)) << REG_G3_TEXIMAGE_PARAM_FT_SHIFT) |         \
+          (((u16) (fs)) << REG_G3_TEXIMAGE_PARAM_FS_SHIFT) | (((u16) (rt)) << REG_G3_TEXIMAGE_PARAM_RT_SHIFT) |                \
+          (((u16) (rs)) << REG_G3_TEXIMAGE_PARAM_RS_SHIFT) | (((u16) (texaddr)) << REG_G3_TEXIMAGE_PARAM_TEX_ADDR_SHIFT))
 
 #define REG_G3_TEXPLTT_BASE_PLTT_BASE_SHIFT 0x0000
 #define REG_G3_TEXPLTT_BASE_PLTT_BASE_SIZE 0x0000000D

@@ -41,7 +41,7 @@ public:
 
     ActorProfileUnkSWOB();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkSWOB *GetProfile();
+    static ActorProfileUnkSWOB* GetProfile();
 };

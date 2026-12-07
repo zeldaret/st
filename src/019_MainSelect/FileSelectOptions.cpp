@@ -89,18 +89,18 @@ static PTMF<FileSelectOptions> data_ov019_020d2188[FSOptionsState_Max] = {
     &FileSelectOptions::func_ov019_020cdcb8, // FSOptionsState_SaveSettings
 };
 
-GameModeManagerBase_104 *FileSelectOptionsManager::Create(void *param1, s32 saveSlotIndex) {
+GameModeManagerBase_104* FileSelectOptionsManager::Create(void* param1, s32 saveSlotIndex) {
     return new(HeapIndex_1) FileSelectOptionsManager(param1, saveSlotIndex);
 }
 
 //! TODO: move to class
-FileSelectOptionsManager::FileSelectOptionsManager(void *param1, s32 saveSlotIndex) {
-    this->mUnk_24   = (GameModeManagerBase_104 *) param1;
+FileSelectOptionsManager::FileSelectOptionsManager(void* param1, s32 saveSlotIndex) {
+    this->mUnk_24   = (GameModeManagerBase_104*) param1;
     this->mUnk_1C   = 0;
     this->mUnk_20   = 0;
     this->mpMicTest = new(HeapIndex_1) FileSelectMicTest();
 
-    FileSelectOptions *var_r5 = new(HeapIndex_1) FileSelectOptions(saveSlotIndex);
+    FileSelectOptions* var_r5 = new(HeapIndex_1) FileSelectOptions(saveSlotIndex);
     this->mpOptions           = var_r5;
     this->mUnk_24->Append(var_r5);
     var_r5->vfunc_18();
@@ -111,7 +111,7 @@ FileSelectOptionsManager::~FileSelectOptionsManager() {
     DELETE(this->mpOptions);
 }
 
-void FileSelectOptionsManager::vfunc_08(Input *pButtons, TouchControl *pTouchControl) {
+void FileSelectOptionsManager::vfunc_08(Input* pButtons, TouchControl* pTouchControl) {
     if (this->mUnk_20 == 0) {
         return;
     }
@@ -120,7 +120,7 @@ void FileSelectOptionsManager::vfunc_08(Input *pButtons, TouchControl *pTouchCon
 
     switch (this->mUnk_1C) {
         case 0: {
-            FileSelectOptions *pFVar4 = this->mpOptions;
+            FileSelectOptions* pFVar4 = this->mpOptions;
             this->mUnk_24->Append(pFVar4);
             pFVar4->vfunc_18();
             this->mpOptions->func_ov019_020cde9c();
@@ -128,7 +128,7 @@ void FileSelectOptionsManager::vfunc_08(Input *pButtons, TouchControl *pTouchCon
             break;
         }
         case 1: {
-            FileSelectMicTest *pFVar5 = this->mpMicTest;
+            FileSelectMicTest* pFVar5 = this->mpMicTest;
             this->mUnk_24->Append(pFVar5);
             pFVar5->vfunc_18();
             this->mpMicTest->func_ov019_020cefe4();
@@ -199,11 +199,11 @@ void FileSelectOptions::func_ov019_020ccd40() {
     CALL_PTMF(data_ov019_020d21c0[this->mState]);
 }
 
-void FileSelectOptions::vfunc_08(Input *pButtons, TouchControl *pTouchControl) {
+void FileSelectOptions::vfunc_08(Input* pButtons, TouchControl* pTouchControl) {
     CALL_PTMF(data_ov019_020d2188[this->mState]);
 }
 
-void FileSelectOptions::vfunc_10(unk8 *param1) {
+void FileSelectOptions::vfunc_10(unk8* param1) {
     this->mUnk_0024.func_ov019_020ce4dc();
     this->mUnk_1108.func_ov000_02062f30();
     this->mUnk_1794.func_ov000_02062f30();
@@ -450,14 +450,14 @@ void FileSelectOptions::func_ov019_020cd614() {
     }
     this->mUnk_1064.mUnk_08 = 0;
 
-    func_ov000_02062e44((Vec2s *) &local_34, &this->mUnk_1388);
+    func_ov000_02062e44((Vec2s*) &local_34, &this->mUnk_1388);
     this->mUnk_1420.func_ov000_0206415c(&local_34, 0, 0xC, 0);
 
-    func_ov000_02062e44((Vec2s *) &local_40, &this->mUnk_16AC);
+    func_ov000_02062e44((Vec2s*) &local_40, &this->mUnk_16AC);
     local_34 = local_40;
     this->mUnk_1744.func_ov000_0206415c(&local_34, 0, 0xC, 0);
 
-    func_ov000_02062e44((Vec2s *) &local_44, &this->mUnk_19D0);
+    func_ov000_02062e44((Vec2s*) &local_44, &this->mUnk_19D0);
     local_34 = local_44;
     this->mUnk_1A68.func_ov000_0206415c(&local_34, 0, 0xC, 0);
 }
@@ -477,7 +477,7 @@ void FileSelectOptions::func_ov019_020cd788() {
 void FileSelectOptions::func_ov019_020cd7f8() {
     switch (data_0204a110.func_01ff9b50()) {
         case BTN_ID_RETURN:
-            SaveFile_00000_2600_Data *pSaveSub17 = gSaveManager.GetSaveSlot(this->mUnk_0024.mSaveSlotIndex)->Get2600Ptr();
+            SaveFile_00000_2600_Data* pSaveSub17 = gSaveManager.GetSaveSlot(this->mUnk_0024.mSaveSlotIndex)->Get2600Ptr();
             data_0204a110.mUnk_000               = pSaveSub17->unk_02;
             data_ov000_020b504c.mUnk_030         = pSaveSub17->unk_00;
             data_ov000_020b50c0.func_ov000_0206a6a4(pSaveSub17->unk_01);
@@ -557,11 +557,11 @@ void FileSelectOptions::func_ov019_020cdcb8() {
             data_ov000_020b5214.func_ov000_0206db44(0x1F);
         }
     } else {
-        UnkStruct_ov000_020b504c_0C_Base *ptr = data_ov000_020b504c.func_ov000_02067bc4(0);
+        UnkStruct_ov000_020b504c_0C_Base* ptr = data_ov000_020b504c.func_ov000_02067bc4(0);
 
         if (!ptr->vfunc_08() ? true : false) {
             if (data_ov000_020b504c.func_ov000_020682c0(0) == 0) {
-                SaveFile_00000_2600_Data *pSaveSub17 = gSaveManager.GetSaveSlot(this->mUnk_0024.mSaveSlotIndex)->Get2600Ptr();
+                SaveFile_00000_2600_Data* pSaveSub17 = gSaveManager.GetSaveSlot(this->mUnk_0024.mSaveSlotIndex)->Get2600Ptr();
                 pSaveSub17->unk_00                   = this->mUnk_0024.mUnk_FC0;
                 pSaveSub17->unk_01                   = this->mUnk_0024.mUnk_FC1;
                 pSaveSub17->unk_02                   = this->mUnk_0024.mUnk_FC2;
@@ -591,7 +591,7 @@ void FileSelectOptions::func_ov019_020cde9c() {
     this->func_ov019_020cde8c(FSOptionsState_OptionsFromMicTest);
 }
 
-UnkStruct_ov019_020d24c8_2C_24::UnkStruct_ov019_020d24c8_2C_24(GameModeManagerBase_104_0C *param1, s32 saveSlotIndex) :
+UnkStruct_ov019_020d24c8_2C_24::UnkStruct_ov019_020d24c8_2C_24(GameModeManagerBase_104_0C* param1, s32 saveSlotIndex) :
     mSaveSlotIndex(saveSlotIndex),
     mUnk_004(0, 0),
     mUnk_008(0, 0),
@@ -612,14 +612,14 @@ UnkStruct_ov019_020d24c8_2C_24::UnkStruct_ov019_020d24c8_2C_24(GameModeManagerBa
     mUnk_FB8(NULL),
     mUnk_FBC(NULL) {
 
-    SaveSlot *pSlot                      = gSaveManager.GetSaveSlot(this->mSaveSlotIndex);
-    SaveFile_00000_2600_Data *pSaveSub17 = pSlot->Get2600Ptr();
+    SaveSlot* pSlot                      = gSaveManager.GetSaveSlot(this->mSaveSlotIndex);
+    SaveFile_00000_2600_Data* pSaveSub17 = pSlot->Get2600Ptr();
     this->mUnk_FC0                       = pSaveSub17->unk_00;
     this->mUnk_FC1                       = pSaveSub17->unk_01;
     this->mUnk_FC2                       = pSaveSub17->unk_02;
 
-    u8 *src = (u8 *) pSaveSub17->unk_03;
-    u8 *dst = (u8 *) &this->mUnk_FC3[0];
+    u8* src = (u8*) pSaveSub17->unk_03;
+    u8* dst = (u8*) &this->mUnk_FC3[0];
     for (u32 i = ARRAY_LEN(this->mUnk_FC3); i != 0; i--) {
         u8 b1                     = *src++;
         u8 b2                     = *src++;
@@ -756,7 +756,7 @@ struct stack_struct {
 // non-matching
 void UnkStruct_ov019_020d24c8_2C_24::func_ov019_020ce4dc() {
     for (int i = 0; i < ARRAY_LEN(this->mUnk_FB0->mUnk_00); i++) {
-        UnkSystem2_UnkSubSystem5 *ptr = this->mUnk_FB0->mUnk_00[i];
+        UnkSystem2_UnkSubSystem5* ptr = this->mUnk_FB0->mUnk_00[i];
         Vec2s local_2c;
 
         local_2c.x = this->mUnk_004.x;
@@ -775,7 +775,7 @@ void UnkStruct_ov019_020d24c8_2C_24::func_ov019_020ce4dc() {
     }
 
     for (int i = 0; i < ARRAY_LEN(this->mUnk_FB8->mUnk_00); i++) {
-        UnkSystem2_UnkSubSystem1_Derived1 *ptr = this->mUnk_FB8->mUnk_00[i];
+        UnkSystem2_UnkSubSystem1_Derived1* ptr = this->mUnk_FB8->mUnk_00[i];
 
         Vec2s sVar1_2;
         sVar1_2.x = this->mUnk_008.mPos.x;

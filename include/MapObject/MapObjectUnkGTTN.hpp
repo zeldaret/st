@@ -33,7 +33,7 @@ public:
     MapObjectProfileUnkGTTN();
     ~MapObjectProfileUnkGTTN();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkGTTN *GetProfile();
+    static MapObjectProfileUnkGTTN* GetProfile();
 };

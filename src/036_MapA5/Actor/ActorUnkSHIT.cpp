@@ -10,7 +10,7 @@
 
 DECL_PROFILE(ActorProfileUnkSHIT);
 
-Actor *ActorProfileUnkSHIT::Create() {
+Actor* ActorProfileUnkSHIT::Create() {
     return new(HeapIndex_2) ActorUnkSHIT();
 }
 
@@ -173,7 +173,7 @@ void ActorUnkSHIT::func_ov036_0211d28c(void) {}
 void ActorUnkSHIT::func_ov036_0211d2a8(void) {}
 
 bool ActorUnkSHIT::func_ov036_0211d2dc(void) {
-    ItemManager *pIVar4 = data_027e0ce0->mUnk_2C;
+    ItemManager* pIVar4 = data_027e0ce0->mUnk_2C;
 
     switch (this->mItemId) {
         case ItemId_NormalShield:
@@ -283,7 +283,7 @@ bool ActorUnkSHIT::func_ov036_0211d2dc(void) {
 }
 
 void ActorUnkSHIT::func_ov036_0211d570(unk32 param1) {
-    ItemManager *pIVar4 = data_027e0ce0->mUnk_2C;
+    ItemManager* pIVar4 = data_027e0ce0->mUnk_2C;
 
     switch (this->mItemId) {
         case ItemId_NormalShield:

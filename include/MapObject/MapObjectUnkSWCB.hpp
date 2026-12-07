@@ -43,7 +43,7 @@ public:
     MapObjectProfileUnkSWCB();
     ~MapObjectProfileUnkSWCB();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkSWCB *GetProfile();
+    static MapObjectProfileUnkSWCB* GetProfile();
 };

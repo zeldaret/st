@@ -1,12 +1,11 @@
 #include "Actor/ActorKenzo.hpp"
 
-#include "Actor/ActorUnkZLSL_ZSRS.hpp"
 #include "CommonFuncs.hpp"
+#include "MainGame/PassengerManager.hpp"
 #include "System/Random.hpp"
 #include "System/SysNew.hpp"
 #include "Unknown/UnkStruct_027e09a8.hpp"
 #include "Unknown/UnkStruct_027e09b8.hpp"
-#include "mem.h"
 
 struct UnkStruct_ov058_0215330 {
     /* 00 */ unk32 mUnk_00[0x4];
@@ -54,7 +53,7 @@ static PTMF<ActorKenzo> data_ov058_02154ee0[ActorKenzoState_Max] = {
 
 DECL_PROFILE(ActorProfileKenzo);
 
-Actor *ActorProfileKenzo::Create() {
+Actor* ActorProfileKenzo::Create() {
     return new(HeapIndex_2) ActorKenzo();
 }
 
@@ -168,8 +167,7 @@ void ActorKenzo::Update() {
 
     this->Actor::func_ov000_02098838();
 
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+    this->UpdatePos();
 
     this->vfunc_A4();
     this->mUnk_094.mUnk_0C->vfunc_34();
@@ -179,8 +177,8 @@ void ActorKenzo::Update() {
 bool ActorKenzo::vfunc_5C(unk32 param1, unk32 param2) {
     bool retValue = this->Actor_Derived1::vfunc_5C(param1, param2);
 
-    if (retValue && (this->mUnk_5C.mParams[2] == 0x1 ||
-                     (this->mUnk_5C.mParams[2] == 0x0 && this->Actor_Derived1::func_ov000_020a8dd0()))) {
+    if (retValue &&
+        (this->mUnk_5C.mParams[2] == 0x1 || (this->mUnk_5C.mParams[2] == 0x0 && this->Actor_Derived1::func_ov000_020a8dd0()))) {
         UNSET_FLAG(this->mFlags, ActorFlag_Alive);
     }
 
@@ -270,7 +268,7 @@ void ActorKenzo::vfunc_124() {
 }
 
 // non-matching first parameter is not a Vec2p
-void ActorKenzo::vfunc_128(Vec2p *param1, unk32 param2) {
+void ActorKenzo::vfunc_128(Vec2p* param1, unk32 param2) {
     if (param1 == NULL) {
         return;
     }
@@ -283,7 +281,7 @@ void ActorKenzo::vfunc_128(Vec2p *param1, unk32 param2) {
     }
 }
 
-void ActorKenzo::func_ov058_021487c8(unk32 param1, VecFx32 *param2) {
+void ActorKenzo::func_ov058_021487c8(unk32 param1, VecFx32* param2) {
     data_027e09a8->func_ov000_02071b30(param1, param2, 0x0);
 }
 
@@ -293,14 +291,14 @@ unk32 ActorKenzo::vfunc_7C(unk32 param1) {
 }
 
 bool ActorKenzo::vfunc_9C() {
-    PassengerManager *instance = gpPassengerManager;
+    PassengerManager* instance = gpPassengerManager;
     instance->TryBoardTrain(this->GetActorId(), SceneIndex_f_bridge2, 0xFF);
     return true;
 }
 
 unk32 ActorKenzo::vfunc_A0() {
     if (this->func_ov058_0214885c()) {
-        PassengerManager *instance = gpPassengerManager;
+        PassengerManager* instance = gpPassengerManager;
 
         this->mUnk_354 = this->func_ov058_021488d8();
 
@@ -311,7 +309,7 @@ unk32 ActorKenzo::vfunc_A0() {
 }
 
 bool ActorKenzo::func_ov058_0214885c() {
-    PassengerManager *instance = gpPassengerManager;
+    PassengerManager* instance = gpPassengerManager;
 
     if (instance->CanCompleteTrip()) {
         instance = instance->GetInstance();
@@ -349,7 +347,7 @@ s16 ActorKenzo::vfunc_80(unk32 param1, unk32 param2, unk32 param3) {
         }
 
     } else {
-        PassengerManager *instance = gpPassengerManager;
+        PassengerManager* instance = gpPassengerManager;
 
         if (instance->CanCompleteTrip()) {
             return 0x1;
@@ -418,14 +416,14 @@ void ActorKenzo::vfunc_2C(unk32 param1) {
     this->mUnk_2BC.func_ov000_02058038(&this->mUnk_320);
 }
 
-void ActorKenzo::func_ov058_02148b04(Actor *param1, G3d_RenderState *param2) {
-    ActorKenzo *thiz = (ActorKenzo *) param1;
+void ActorKenzo::func_ov058_02148b04(Actor* param1, G3d_RenderState* param2) {
+    ActorKenzo* thiz = (ActorKenzo*) param1;
 
     if (thiz->mUnk_31C < 0) {
         return;
     }
 
-    G3d_RenderObject *renderObj = param2->renderObj;
+    G3d_RenderObject* renderObj = param2->renderObj;
 
     s32 val = G3d_GetCurBoneMtxId(param2);
     if (val != thiz->mUnk_31C) {

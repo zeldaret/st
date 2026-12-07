@@ -24,20 +24,20 @@ public:
     /* 21 */ unk8 mUnk_21;
     /* 22 */ unk8 mUnk_22;
     /* 23 */ unk8 mUnk_23;
-    /* 24 */ GameModeManagerBase_104 *mUnk_24;
-    /* 28 */ FileSelectMicTest *mpMicTest;
-    /* 2C */ FileSelectOptions *mpOptions;
+    /* 24 */ GameModeManagerBase_104* mUnk_24;
+    /* 28 */ FileSelectMicTest* mpMicTest;
+    /* 2C */ FileSelectOptions* mpOptions;
     /* 30 */
 
-    FileSelectOptionsManager(void *param1, unk32 param2);
+    FileSelectOptionsManager(void* param1, unk32 param2);
     void func_ov019_020cc85c(unk32 param1);
     unk32 func_ov019_020cc874();
 
     // data_ov019_020d2224 vtable
     /* 00 */ virtual ~FileSelectOptionsManager() override;
-    /* 08 */ virtual void vfunc_08(Input *pButtons, TouchControl *pTouchControl) override;
+    /* 08 */ virtual void vfunc_08(Input* pButtons, TouchControl* pTouchControl) override;
 
-    static GameModeManagerBase_104 *Create(void *param1, s32 saveSlotIndex);
+    static GameModeManagerBase_104* Create(void* param1, s32 saveSlotIndex);
 };
 
-extern FileSelectOptionsManager *gpFSOptionsManager;
+extern FileSelectOptionsManager* gpFSOptionsManager;

@@ -28,7 +28,7 @@ static inline const s32 ClampValue(s32 value, const s32 min, const s32 max) {
     return value;
 }
 
-static inline void ClampValue16(s16 *value, const s32 min, const s32 max) {
+static inline void ClampValue16(s16* value, const s32 min, const s32 max) {
     if (*value > max) {
         *value = max;
     } else if (*value < min) {
@@ -60,6 +60,10 @@ struct VecFx32Cpp {
         this->vec = vec;
     }
 
+    VecFx32* operator&() {
+        return &this->vec;
+    }
+
     void Set(fx32 X, fx32 Y, fx32 Z) {
         VecFx32_Init(X, Y, Z, &this->vec);
     }
@@ -68,19 +72,19 @@ struct VecFx32Cpp {
         VecFx32_Reset(&this->vec);
     }
 
-    void CopyIn(VecFx32Cpp *vec) {
+    void CopyIn(VecFx32Cpp* vec) {
         VecFx32_Copy(&this->vec, &vec->vec);
     }
 
-    void CopyIn(VecFx32 *vec) {
+    void CopyIn(VecFx32* vec) {
         VecFx32_Copy(&this->vec, vec);
     }
 
-    void CopyOut(VecFx32 *vec) {
+    void CopyOut(VecFx32* vec) {
         VecFx32_Copy(vec, &this->vec);
     }
 
-    void CopyOut(VecFx32Cpp *vec) {
+    void CopyOut(VecFx32Cpp* vec) {
         VecFx32_Copy(&vec->vec, &this->vec);
     }
 
@@ -100,7 +104,7 @@ struct VecFx16Cpp {
         vec.z = Z;
     }
 
-    void CopyIn(VecFx16 *vec) {
+    void CopyIn(VecFx16* vec) {
         VecFx16_Copy(&this->vec, vec);
     }
 };
@@ -118,7 +122,7 @@ union Vec2p {
 #define Vec2p_Sub(a, b, dst) Vec2_Sub(Vec2p, a, b, dst)
 #define Vec2p_Set(a, dst) Vec2_Set(Vec2p, a, dst)
 #define Vec2p_Clear(dst) Vec2_Clear(fx32, dst)
-static inline void Vec2p_Copy(const Vec2p *src, Vec2p *dst) {
+static inline void Vec2p_Copy(const Vec2p* src, Vec2p* dst) {
 #if __MWERKS__
     dst->coords = src->coords;
 #else
@@ -180,14 +184,14 @@ union Vec2s {
     };
     s16 coords[2];
 
-    void operator=(const Vec2s &from) {
+    void operator=(const Vec2s& from) {
         this->x = from.x;
         this->y = from.y;
     }
 
     Vec2s() {}
 
-    Vec2s(Vec2s *from) {
+    Vec2s(Vec2s* from) {
 #if __MWERKS__
         this->coords = from->coords;
 #else
@@ -206,7 +210,7 @@ union Vec2s {
 #define Vec2s_CopySub(a, b, dst) Vec2_CopySub(Vec2s, a, b, dst)
 #define Vec2s_Set(a, dst) Vec2_Set(a, dst)
 
-static inline void Vec2s_Clear(Vec2s *dst) {
+static inline void Vec2s_Clear(Vec2s* dst) {
     Vec2s empty;
     empty.x = 0;
     empty.y = 0;
@@ -219,7 +223,7 @@ static inline void Vec2s_Clear(Vec2s *dst) {
 #endif
 }
 
-static inline void Vec2s_Add(const Vec2s *a, const Vec2s *b, Vec2s *dst) {
+static inline void Vec2s_Add(const Vec2s* a, const Vec2s* b, Vec2s* dst) {
     s16 x = a->x + b->x;
     s16 y = a->y + b->y;
 
@@ -228,7 +232,7 @@ static inline void Vec2s_Add(const Vec2s *a, const Vec2s *b, Vec2s *dst) {
 }
 
 //! TODO: probably fake
-static inline void Vec2s_Add2(const Vec2s *a, Vec2s *dst) {
+static inline void Vec2s_Add2(const Vec2s* a, Vec2s* dst) {
     s16 x1, y1, x2, y2;
 
     x1 = a->x;
@@ -243,7 +247,7 @@ static inline void Vec2s_Add2(const Vec2s *a, Vec2s *dst) {
     dst->y += y1;
 }
 
-static inline void Vec2s_Sub(const Vec2s *a, const Vec2s *b, Vec2s *dst) {
+static inline void Vec2s_Sub(const Vec2s* a, const Vec2s* b, Vec2s* dst) {
     s16 x = a->x - b->x;
     s16 y = a->y - b->y;
 
@@ -252,7 +256,7 @@ static inline void Vec2s_Sub(const Vec2s *a, const Vec2s *b, Vec2s *dst) {
 }
 
 //! TODO: Vec2s_OffsetAdd and Vec2s_OffsetAdd2 are probably fake?
-static inline void Vec2s_OffsetAdd(Vec2s *a, Vec2s *b, Vec2s *c, Vec2s *dst) {
+static inline void Vec2s_OffsetAdd(Vec2s* a, Vec2s* b, Vec2s* c, Vec2s* dst) {
     s16 y;
     s16 x;
 
@@ -266,7 +270,7 @@ static inline void Vec2s_OffsetAdd(Vec2s *a, Vec2s *b, Vec2s *c, Vec2s *dst) {
     dst->y = y;
 }
 
-static inline void Vec2s_OffsetAdd2(Vec2s *a, Vec2s *b, Vec2s *c, Vec2s *dst) {
+static inline void Vec2s_OffsetAdd2(Vec2s* a, Vec2s* b, Vec2s* c, Vec2s* dst) {
     s16 y;
     s16 x;
 
@@ -280,7 +284,7 @@ static inline void Vec2s_OffsetAdd2(Vec2s *a, Vec2s *b, Vec2s *c, Vec2s *dst) {
     dst->y = y;
 }
 
-static inline void Vec2s_Copy(const Vec2s *a, Vec2s *dst) {
+static inline void Vec2s_Copy(const Vec2s* a, Vec2s* dst) {
 #if __MWERKS__
     dst->coords = a->coords;
 #else
@@ -297,7 +301,7 @@ union Vec2us {
     };
     u16 coords[2];
 
-    void operator=(const Vec2us &from) {
+    void operator=(const Vec2us& from) {
         this->x = from.x;
         this->y = from.y;
     }
@@ -307,7 +311,7 @@ union Vec2us {
         x = X;
         y = Y;
     }
-    Vec2us(Vec2us *pFrom) {
+    Vec2us(Vec2us* pFrom) {
         x = pFrom->x;
         y = pFrom->y;
     }
@@ -317,7 +321,7 @@ union Vec2us {
 #define Vec2us_CopySub(a, b, dst) Vec2_CopySub(Vec2us, a, b, dst)
 #define Vec2us_Set(a, dst) Vec2_Set(a, dst)
 
-static inline void Vec2us_Clear(Vec2us *dst) {
+static inline void Vec2us_Clear(Vec2us* dst) {
     Vec2us empty;
     empty.x = 0;
     empty.y = 0;
@@ -330,7 +334,7 @@ static inline void Vec2us_Clear(Vec2us *dst) {
 #endif
 }
 
-static inline void Vec2us_Add(const Vec2us *a, const Vec2us *b, Vec2us *dst) {
+static inline void Vec2us_Add(const Vec2us* a, const Vec2us* b, Vec2us* dst) {
     u16 x = a->x + b->x;
     u16 y = a->y + b->y;
 
@@ -338,7 +342,7 @@ static inline void Vec2us_Add(const Vec2us *a, const Vec2us *b, Vec2us *dst) {
     dst->y = y;
 }
 
-static inline void Vec2us_Sub(const Vec2us *a, const Vec2us *b, Vec2us *dst) {
+static inline void Vec2us_Sub(const Vec2us* a, const Vec2us* b, Vec2us* dst) {
     u16 x = a->x - b->x;
     u16 y = a->y - b->y;
 
@@ -346,7 +350,7 @@ static inline void Vec2us_Sub(const Vec2us *a, const Vec2us *b, Vec2us *dst) {
     dst->y = y;
 }
 
-static inline void Vec2us_Copy(const Vec2us *a, Vec2us *dst) {
+static inline void Vec2us_Copy(const Vec2us* a, Vec2us* dst) {
 #if __MWERKS__
     dst->coords = a->coords;
 #else
@@ -364,7 +368,7 @@ union Vec2bCpp {
     u8 coords[2];
     u16 data[1];
 
-    void operator=(const Vec2bCpp &from) {
+    void operator=(const Vec2bCpp& from) {
         this->x = from.x;
         this->y = from.y;
     }
@@ -380,7 +384,7 @@ union Vec2bCpp {
 #define Vec2b_CopySub(a, b, dst) Vec2_CopySub(Vec2bCpp, a, b, dst)
 #define Vec2b_Set(a, dst) Vec2_Set(a, dst)
 
-static inline void Vec2b_Clear(Vec2bCpp *dst) {
+static inline void Vec2b_Clear(Vec2bCpp* dst) {
     Vec2bCpp empty;
     empty.x = 0;
     empty.y = 0;
@@ -393,7 +397,7 @@ static inline void Vec2b_Clear(Vec2bCpp *dst) {
 #endif
 }
 
-static inline void Vec2b_Add(const Vec2bCpp *a, const Vec2bCpp *b, Vec2bCpp *dst) {
+static inline void Vec2b_Add(const Vec2bCpp* a, const Vec2bCpp* b, Vec2bCpp* dst) {
     u8 x = a->x + b->x;
     u8 y = a->y + b->y;
 
@@ -401,7 +405,7 @@ static inline void Vec2b_Add(const Vec2bCpp *a, const Vec2bCpp *b, Vec2bCpp *dst
     dst->y = y;
 }
 
-static inline void Vec2b_Sub(const Vec2bCpp *a, const Vec2bCpp *b, Vec2bCpp *dst) {
+static inline void Vec2b_Sub(const Vec2bCpp* a, const Vec2bCpp* b, Vec2bCpp* dst) {
     u8 x = a->x - b->x;
     u8 y = a->y - b->y;
 
@@ -409,7 +413,7 @@ static inline void Vec2b_Sub(const Vec2bCpp *a, const Vec2bCpp *b, Vec2bCpp *dst
     dst->y = y;
 }
 
-static inline void Vec2b_Copy(const Vec2bCpp *a, Vec2bCpp *dst) {
+static inline void Vec2b_Copy(const Vec2bCpp* a, Vec2bCpp* dst) {
 #if __MWERKS__
     dst->coords = a->coords;
 #else
@@ -426,7 +430,7 @@ union Vec2pCpp {
     };
     fx32 coords[2];
 
-    void operator=(const Vec2pCpp &from) {
+    void operator=(const Vec2pCpp& from) {
         this->x = from.x;
         this->y = from.y;
     }
@@ -442,7 +446,7 @@ union Vec2pCpp {
 #define Vec2pCpp_CopySub(a, b, dst) Vec2_CopySub(Vec2pCpp, a, b, dst)
 #define Vec2pCpp_Set(a, dst) Vec2_Set(a, dst)
 
-static inline void Vec2pCpp_Clear(Vec2pCpp *dst) {
+static inline void Vec2pCpp_Clear(Vec2pCpp* dst) {
     Vec2pCpp empty;
     empty.x = 0;
     empty.y = 0;
@@ -455,7 +459,7 @@ static inline void Vec2pCpp_Clear(Vec2pCpp *dst) {
 #endif
 }
 
-static inline void Vec2pCpp_Add(const Vec2pCpp *a, const Vec2pCpp *b, Vec2pCpp *dst) {
+static inline void Vec2pCpp_Add(const Vec2pCpp* a, const Vec2pCpp* b, Vec2pCpp* dst) {
     fx32 x = a->x + b->x;
     fx32 y = a->y + b->y;
 
@@ -463,7 +467,7 @@ static inline void Vec2pCpp_Add(const Vec2pCpp *a, const Vec2pCpp *b, Vec2pCpp *
     dst->y = y;
 }
 
-static inline void Vec2pCpp_Sub(const Vec2pCpp *a, const Vec2pCpp *b, Vec2pCpp *dst) {
+static inline void Vec2pCpp_Sub(const Vec2pCpp* a, const Vec2pCpp* b, Vec2pCpp* dst) {
     fx32 x = a->x - b->x;
     fx32 y = a->y - b->y;
 
@@ -471,7 +475,7 @@ static inline void Vec2pCpp_Sub(const Vec2pCpp *a, const Vec2pCpp *b, Vec2pCpp *
     dst->y = y;
 }
 
-static inline void Vec2pCpp_Copy(const Vec2pCpp *a, Vec2pCpp *dst) {
+static inline void Vec2pCpp_Copy(const Vec2pCpp* a, Vec2pCpp* dst) {
 #if __MWERKS__
     dst->coords = a->coords;
 #else
@@ -481,7 +485,7 @@ static inline void Vec2pCpp_Copy(const Vec2pCpp *a, Vec2pCpp *dst) {
 }
 
 //! TODO: remove
-extern "C" inline Vec2s *Vec2s_New(s16 x, s16 y) {
+extern "C" inline Vec2s* Vec2s_New(s16 x, s16 y) {
     Vec2s vec;
     vec.x = x;
     vec.y = y;
@@ -489,7 +493,7 @@ extern "C" inline Vec2s *Vec2s_New(s16 x, s16 y) {
 }
 
 //! TODO: remove
-extern "C" inline Vec2s *Vec2s_GetCopy(Vec2s *src) {
+extern "C" inline Vec2s* Vec2s_GetCopy(Vec2s* src) {
     Vec2s vec;
     vec.x = src->x;
     vec.y = src->y;
@@ -504,7 +508,7 @@ union Vec2sb {
     };
     s8 coords[2];
 
-    void operator=(const Vec2sb &from) {
+    void operator=(const Vec2sb& from) {
         this->x = from.x;
         this->y = from.y;
     }
@@ -516,6 +520,7 @@ union Vec2sb {
     }
 };
 
+//! TODO: remove in favor of `VecFx16Cpp`
 union Vec3s {
     struct {
         /* 0 */ s16 x;
@@ -525,7 +530,7 @@ union Vec3s {
     };
     s16 coords[3];
 
-    void operator=(const Vec3s &from) {
+    void operator=(const Vec3s& from) {
         this->x = from.x;
         this->y = from.y;
         this->z = from.z;
@@ -533,7 +538,7 @@ union Vec3s {
 
     Vec3s() {}
 
-    Vec3s(Vec3s *from) {
+    Vec3s(Vec3s* from) {
 #if __MWERKS__
         this->coords = from->coords;
 #else

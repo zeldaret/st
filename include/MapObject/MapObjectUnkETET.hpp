@@ -34,7 +34,7 @@ public:
     MapObjectProfileUnkETET();
     ~MapObjectProfileUnkETET();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkETET *GetProfile();
+    static MapObjectProfileUnkETET* GetProfile();
 };

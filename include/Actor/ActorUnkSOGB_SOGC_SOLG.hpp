@@ -11,9 +11,9 @@
 
 class ActorUnkSOGB_C4 : public Actor_C4 {
 public:
-    ActorUnkSOGB_C4(Actor *param1);
+    ActorUnkSOGB_C4(Actor* param1);
 
-    /* 00 */ virtual bool vfunc_00(RefStruct ref, unk32 param2) override;
+    /* 00 */ virtual bool vfunc_00(RefStruct ref, BOOL param2) override;
     /* 04 */ virtual bool vfunc_04() override;
     /* 08 */ virtual void vfunc_08() override;
     /* 0C */ virtual void vfunc_0C(unk32 param1) override;
@@ -36,18 +36,18 @@ public:
     ActorProfileUnkSOGB();
     ~ActorProfileUnkSOGB();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkSOGB *GetProfile();
+    static ActorProfileUnkSOGB* GetProfile();
 };
 
 // --- Actor SOGC ---
 
 class ActorUnkSOGC_C4 : public Actor_C4 {
 public:
-    ActorUnkSOGC_C4(Actor *param1);
+    ActorUnkSOGC_C4(Actor* param1);
 
-    /* 00 */ virtual bool vfunc_00(RefStruct ref, unk32 param2) override;
+    /* 00 */ virtual bool vfunc_00(RefStruct ref, BOOL param2) override;
     /* 04 */ virtual bool vfunc_04() override;
     /* 08 */ virtual void vfunc_08() override;
     /* 0C */ virtual void vfunc_0C(unk32 param1) override;
@@ -70,18 +70,18 @@ public:
     ActorProfileUnkSOGC();
     ~ActorProfileUnkSOGC();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkSOGC *GetProfile();
+    static ActorProfileUnkSOGC* GetProfile();
 };
 
 // --- Actor SOLG ---
 
 class ActorUnkSOLG_C4 : public Actor_C4 {
 public:
-    ActorUnkSOLG_C4(Actor *param1);
+    ActorUnkSOLG_C4(Actor* param1);
 
-    /* 00 */ virtual bool vfunc_00(RefStruct ref, unk32 param2) override;
+    /* 00 */ virtual bool vfunc_00(RefStruct ref, BOOL param2) override;
     /* 04 */ virtual bool vfunc_04() override;
     /* 08 */ virtual void vfunc_08() override;
     /* 0C */ virtual void vfunc_0C(unk32 param1) override;
@@ -104,7 +104,7 @@ public:
     ActorProfileUnkSOLG();
     ~ActorProfileUnkSOLG();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkSOLG *GetProfile();
+    static ActorProfileUnkSOLG* GetProfile();
 };

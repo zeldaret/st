@@ -79,7 +79,7 @@ void AdventureModeManager_15C_20_00::func_ov024_020ca658() {
     }
 }
 
-void AdventureModeManager_15C_20_00::vfunc_08(Input *pButtons, TouchControl *pTouchControl) {
+void AdventureModeManager_15C_20_00::vfunc_08(Input* pButtons, TouchControl* pTouchControl) {
     switch (this->mUnk_01C) {
         case 1:
         case 2:

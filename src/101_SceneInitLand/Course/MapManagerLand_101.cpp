@@ -15,7 +15,7 @@ struct UnkStruct_ov070_0214dc74 {
 };
 extern UnkStruct_ov070_0214dc74 data_ov070_0214dc74[18];
 
-MapManagerLand::MapManagerLand(CourseManager *pCourseMgr) :
+MapManagerLand::MapManagerLand(CourseManager* pCourseMgr) :
     MapManagerBase(pCourseMgr) {
     this->mUnk_1D0 = 0x00;
     this->mUnk_1D4 = 0x00;
@@ -56,12 +56,12 @@ void MapManagerLand::vfunc_38() {
     this->MapManagerBase::vfunc_38();
 
     EntranceInfo local_28;
-    MI_CpuCopy32((void *) this->func_ov001_020b8c80(0x3F), &local_28, sizeof(EntranceInfo));
+    MI_CpuCopy32((void*) this->func_ov001_020b8c80(0x3F), &local_28, sizeof(EntranceInfo));
     local_28.sceneIndex = data_027e09a4->mUnk_2C.mSceneIndex;
     this->func_ov001_020b8c30(local_28);
 
     EntranceInfo auStack_3c;
-    MI_CpuCopy32((void *) this->func_ov001_020b8c80(0x3D), &auStack_3c, sizeof(EntranceInfo));
+    MI_CpuCopy32((void*) this->func_ov001_020b8c80(0x3D), &auStack_3c, sizeof(EntranceInfo));
     this->func_ov001_020b8c30(auStack_3c);
 
     this->func_ov031_020d8738();
@@ -119,7 +119,7 @@ void UnkStruct_027e0cd8_0C_1D0::func_ov101_021837a0() {
         var_r6        = true;
         bool var_r4_2 = true;
 
-        UnkStruct_027e09a4 *ptr = data_027e09a4;
+        UnkStruct_027e09a4* ptr = data_027e09a4;
         if (ptr->GetCurrentCourseEntry()->unk_10 != 0x01 && ptr->GetCurrentCourseEntry()->unk_10 != 0x03) {
             var_r4_2 = false;
         }
@@ -129,7 +129,7 @@ void UnkStruct_027e0cd8_0C_1D0::func_ov101_021837a0() {
             stack.sceneIndex = data_027e09a4->CurrentSceneIndex();
 
             for (stack.i = 0; stack.i < ARRAY_LEN(data_ov070_0214dc74); stack.i++) {
-                UnkStruct_ov070_0214dc74 *pEntry = func_ov070_02143fe4(stack.i);
+                UnkStruct_ov070_0214dc74* pEntry = func_ov070_02143fe4(stack.i);
 
                 if (stack.sceneIndex == pEntry->sceneIndex) {
                     spC    = true;

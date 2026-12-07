@@ -28,7 +28,7 @@ void UnkStruct_ItemManager_20_04_08::func_ov031_020dc480() {
     this->mUnk_32C.Reset();
 }
 
-void UnkStruct_ItemManager_20_04_08::func_ov031_020dc4b8(const VecFx32 *param1) {
+void UnkStruct_ItemManager_20_04_08::func_ov031_020dc4b8(const VecFx32* param1) {
     if (this->mUnk_310.GetCount() >= 64) {
         return;
     }
@@ -68,8 +68,8 @@ void UnkStruct_ItemManager_20_04_08::func_ov031_020dc4b8(const VecFx32 *param1) 
     }
 }
 
-bool UnkStruct_ItemManager_20_04_08::func_ov031_020dc700(const VecFx32 *param1, fx32 param2, VecFx32 *param3,
-                                                         RefStruct *param4) {
+bool UnkStruct_ItemManager_20_04_08::func_ov031_020dc700(const VecFx32* param1, fx32 param2, VecFx32* param3,
+                                                         RefStruct* param4) {
     STACK_PAD(4);
 
     VecFx32_Copy(param1, param3);
@@ -109,8 +109,8 @@ bool UnkStruct_ItemManager_20_04_08::func_ov031_020dc700(const VecFx32 *param1, 
     return true;
 }
 
-void UnkStruct_ItemManager_20_04_08::func_ov031_020dc8a0(void *param1, bool param2, u32 param3) {
-    void *var_r1;
+void UnkStruct_ItemManager_20_04_08::func_ov031_020dc8a0(void* param1, bool param2, u32 param3) {
+    void* var_r1;
 
     this->mUnk_320 = param1;
     this->mUnk_327 = param2;

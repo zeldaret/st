@@ -2,7 +2,7 @@
 #include "math.hpp"
 
 // non-matching
-UnkStruct_ov000_020b1c10::UnkStruct_ov000_020b1c10(Vec2s *param1, unk32 param2) :
+UnkStruct_ov000_020b1c10::UnkStruct_ov000_020b1c10(Vec2s* param1, unk32 param2) :
     mUnk_0C(0),
     mUnk_10(param1, param2) {
     mUnk_1C = 0x1000;

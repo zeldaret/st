@@ -11,7 +11,7 @@ static G3d_AnimTag data_ov063_02163388 = {0, "RMSW", 0x00};
 
 DECL_PROFILE(ActorProfileUnkRMSW);
 
-Actor *ActorProfileUnkRMSW::Create() {
+Actor* ActorProfileUnkRMSW::Create() {
     return new(HeapIndex_2) ActorUnkRMSW();
 }
 
@@ -35,10 +35,10 @@ void ActorUnkRMSW::vfunc_24(void) {
     this->Update();
 }
 
-G3d_Model *ActorUnkRMSW::vfunc_54(void) {
+G3d_Model* ActorUnkRMSW::vfunc_54(void) {
     return GetModelFromProfile3(&GET_PROFILE(ActorProfileUnkRMSW)->mUnk_3C, data_ov063_021625a8);
 }
 
-G3d_Model *ActorUnkRMSW::vfunc_58(void) {
+G3d_Model* ActorUnkRMSW::vfunc_58(void) {
     return GetModelFromProfile3(&GET_PROFILE(ActorProfileUnkRMSW)->mUnk_3C, data_ov063_02162598);
 }

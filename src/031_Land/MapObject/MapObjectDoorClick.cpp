@@ -17,7 +17,7 @@ const UnkStruct_ov031_021150b0 data_ov031_02115328(0x1E66);
 
 DECL_PROFILE(MapObjectProfileDoorClick);
 
-MapObject *MapObjectProfileDoorClick::Create() {
+MapObject* MapObjectProfileDoorClick::Create() {
     return new(HeapIndex_ITCM) MapObjectDoorClick();
 }
 
@@ -73,7 +73,7 @@ bool MapObjectDoorClick::Init(void) {
     }
     this->mUnk_A8.mUnk_07 = uVar2;
 
-    func_01ffcfcc((fx32 *) local_40, &local_1c, &local_28);
+    func_01ffcfcc((fx32*) local_40, &local_1c, &local_28);
 
     this->mUnk_A8.mUnk_0C.x = local_40[0].x;
     this->mUnk_A8.mUnk_0C.y = local_40[0].y;
@@ -192,7 +192,7 @@ void MapObjectDoorClick::vfunc_08(void) {
     }
 }
 
-void MapObjectDoorClick::vfunc_18(s8 *param1) {
+void MapObjectDoorClick::vfunc_18(s8* param1) {
     this->func_ov031_020fcb78(param1);
 }
 
@@ -245,7 +245,7 @@ void MapObjectDoorClick::vfunc_5C(MapObjState state, unk32 param2) {
     u32 temp_r8;
     UnkStackStruct1 sp8;
     s16 sp4;
-    s16 *sp4Ptr;
+    s16* sp4Ptr;
 
     this->mState = state;
 
@@ -282,7 +282,7 @@ void MapObjectDoorClick::vfunc_5C(MapObjState state, unk32 param2) {
     }
 }
 
-MapObject_10 *MapObjectDoorClick::vfunc2_14(void) {
+MapObject_10* MapObjectDoorClick::vfunc2_14(void) {
     return &this->mUnk_A8;
 }
 

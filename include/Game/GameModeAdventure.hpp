@@ -22,5 +22,5 @@ public:
     /* 20 */ virtual void vfunc_20() override;
 
     // overlay 1
-    static GameModeBase *Create();
+    static GameModeBase* Create();
 };

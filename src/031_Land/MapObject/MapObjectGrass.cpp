@@ -7,7 +7,7 @@
 
 DECL_PROFILE(MapObjectProfileGrass);
 
-MapObject *MapObjectProfileGrass::Create() {
+MapObject* MapObjectProfileGrass::Create() {
     return new(HeapIndex_ITCM) MapObjectGrass();
 }
 
@@ -105,7 +105,7 @@ bool MapObjectGrass::vfunc_38(MapObjState state, unk32 param2) {
 // non-matching
 bool MapObjectGrass::func_ov031_021016b4() {}
 
-void MapObjectGrass::vfunc_3C(VecFx32 *param1) {
+void MapObjectGrass::vfunc_3C(VecFx32* param1) {
     data_027e0cec->func_ov000_0209feac(0x923, param1, 0x4, 0x0, 0x0);
 }
 
@@ -118,7 +118,7 @@ bool MapObjectGrass::func_ov031_02101778() {
     return false;
 }
 
-bool MapObjectGrass::vfunc_1C(RefStruct param1, unk32 param2, VecFx32 *param3) {
+bool MapObjectGrass::vfunc_1C(RefStruct param1, unk32 param2, VecFx32* param3) {
     if (this->mUnk_64 != -0x1) {
         return false;
     }
@@ -170,6 +170,6 @@ void MapObjectGrass::func_ov031_02101968(unk32 param1) {
 }
 
 // non-matching
-void MapObjectGrass::func_ov031_02101978(unk32 param1, VecFx32 *param2) {
+void MapObjectGrass::func_ov031_02101978(unk32 param1, VecFx32* param2) {
     VecFx32_Copy(param2, &this->mUnk_40[param1]);
 }

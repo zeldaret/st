@@ -30,7 +30,7 @@ static PTMF<ActorPot> data_ov031_02114060[ActorPotState_Max] = {
 
 DECL_PROFILE(ActorProfilePot);
 
-Actor *ActorProfilePot::Create() {
+Actor* ActorProfilePot::Create() {
     return new(HeapIndex_2) ActorPot();
 }
 
@@ -43,7 +43,7 @@ ActorPot::ActorPot() :
     mUnk_110(NNS_G3dGetMdl(data_ov000_020b5d34.GetProfileFromId(MapObjectId_Pot)->vfunc_04()->mUnk_50), 0x01) {}
 
 bool ActorPot::Init(unk32 param1) {
-    Actor_ov031_02113fd4::Init(param1);
+    ActorItemDropper::Init(param1);
 
     this->vfunc_5C(ActorPotState_0);
 

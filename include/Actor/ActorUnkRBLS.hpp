@@ -12,7 +12,7 @@ public:
     /* 00 (base) */
     /* 40 */
 
-    UnkStruct_ov063_02163784(ModelRender *param1, UnkActorFileSystem2 *param2) :
+    UnkStruct_ov063_02163784(ModelRender* param1, UnkActorFileSystem2* param2) :
         UnkStruct_ov063_021632e4(param1, param2) {}
 };
 
@@ -41,7 +41,7 @@ public:
 
     ActorProfileUnkRBLS();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkRBLS *GetProfile();
+    static ActorProfileUnkRBLS* GetProfile();
 };

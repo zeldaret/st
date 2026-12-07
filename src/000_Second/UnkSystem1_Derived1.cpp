@@ -1,7 +1,7 @@
 #include "Unknown/UnkStruct_ov000_020b504c.hpp"
 #include "Unknown/UnkSystem1.hpp"
 
-UnkSystem1_ov000_Derived1::UnkSystem1_ov000_Derived1(unk32 param1, UnkTextStruct1 *param2) :
+UnkSystem1_ov000_Derived1::UnkSystem1_ov000_Derived1(unk32 param1, UnkTextStruct1* param2) :
     UnkSystem1_ov000_Base(-1) {
     this->mUnk_0C = param2;
     this->mUnk_10 = param1;
@@ -42,7 +42,7 @@ unk32 UnkSystem1_ov000_Derived1::vfunc_0C() {
     return 0;
 }
 
-unk32 UnkSystem1_ov000_Derived1::vfunc_10(u16 *param1) {
+unk32 UnkSystem1_ov000_Derived1::vfunc_10(u16* param1) {
     switch (param1[1]) {
         case 1:
         case 2:

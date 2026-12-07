@@ -4,8 +4,9 @@
 
 #include "Actor/Actor.hpp"
 #include "Actor/ActorProfile.hpp"
-#include "ActorUnkZLSL_ZSRS.hpp"
 #include "Item/Item.hpp"
+#include "Unknown/UnkStruct_ov000_020b31a8.hpp"
+#include "Unknown/UnkStruct_ov031_Items.hpp"
 #include "global.h"
 #include "nitro/fx.h"
 #include "types.h"
@@ -34,13 +35,13 @@ public:
     /* 00 (base) */
     /* 24 */
 
-    ActorTearLight_194(ActorTearLight *param1);
+    ActorTearLight_194(ActorTearLight* param1);
 
     // data_ov071_02164c00
-    /* 00 */ virtual bool vfunc_00(RefStruct ref, unk32 param2) override;
+    /* 00 */ virtual bool vfunc_00(RefStruct ref, BOOL param2) override;
     /* 04 */ virtual bool vfunc_04() override;
     /* 08 */ virtual void vfunc_08() override;
-    /* 0C */ virtual void vfunc_0C(VecFx32 *param1) override;
+    /* 0C */ virtual void vfunc_0C(VecFx32* param1) override;
 };
 
 class ActorTearLight_104_Base : public UnkStruct_ov000_020b31a8 {
@@ -48,7 +49,7 @@ public:
     /* 00 (base) */
     /* 1C */
 
-    ActorTearLight_104_Base(UnkSystem5 *param1, ModelRender *param2, UnkActorFileSystem2 *param3) :
+    ActorTearLight_104_Base(UnkSystem5* param1, ModelRender* param2, UnkActorFileSystem2* param3) :
         UnkStruct_ov000_020b31a8(param1, param2, param3) {}
 
     // data_ov071_021641e0
@@ -63,7 +64,7 @@ public:
     /* 00 (base) */
     /* 1C */
 
-    ActorTearLight_104(UnkSystem5 *param1, ModelRender *param2, UnkActorFileSystem2 *param3) :
+    ActorTearLight_104(UnkSystem5* param1, ModelRender* param2, UnkActorFileSystem2* param3) :
         ActorTearLight_104_Base(param1, param2, param3) {}
 
     // data_ov071_02164c3c
@@ -112,7 +113,7 @@ public:
     /* 20 */ virtual void Update() override;
     /* 24 */ virtual void vfunc_24() override;
     /* 2C */ virtual void vfunc_2C(unk32 param1) override;
-    /* 30 */ virtual void vfunc_30(Actor_vfunc_30 *param1) override;
+    /* 30 */ virtual void vfunc_30(Actor_vfunc_30* param1) override;
 
     void func_ov071_0215f7f4(ActorState state);
     void func_ov071_0215f80c();
@@ -139,7 +140,7 @@ public:
 
     ActorProfileTearLight();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileTearLight *GetProfile();
+    static ActorProfileTearLight* GetProfile();
 };

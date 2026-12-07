@@ -11,9 +11,9 @@
 
 DECL_PROFILE(ActorProfileUnkRCFO);
 
-char *data_ov033_02121190[] = {"-", "☆", "tri", "sitaboko", "umbrella"};
+char* data_ov033_02121190[] = {"-", "☆", "tri", "sitaboko", "umbrella"};
 
-Actor *ActorProfileUnkRCFO::Create() {
+Actor* ActorProfileUnkRCFO::Create() {
     return new(HeapIndex_2) ActorUnkRCFO();
 }
 
@@ -58,8 +58,8 @@ bool ActorUnkRCFO::Init(unk32 param1) {
 void ActorUnkRCFO::Setup() {
     this->mUnk_DCC = this->mUnk_C3C;
 
-    for (MapObject **mapObjectPtr = gpMapObjManager->mMapObjTable; mapObjectPtr != gpMapObjManager->mUnk_08; ++mapObjectPtr) {
-        MapObjectUnkRCFL *mapObject = (MapObjectUnkRCFL *) *mapObjectPtr;
+    for (MapObject** mapObjectPtr = gpMapObjManager->mMapObjTable; mapObjectPtr != gpMapObjManager->mUnk_08; ++mapObjectPtr) {
+        MapObjectUnkRCFL* mapObject = (MapObjectUnkRCFL*) *mapObjectPtr;
 
         if (mapObject == NULL || mapObject->GetMapObjectId() != MapObjectId_RCFL) {
             continue;
@@ -97,10 +97,10 @@ void ActorUnkRCFO::Setup() {
 
 void ActorUnkRCFO::Update() {
     bool foundOneRCFL               = false;
-    MapObjectUnkRCFL *lastValidRCFL = NULL;
+    MapObjectUnkRCFL* lastValidRCFL = NULL;
 
-    for (MapObjectUnkRCFL **mapObjectPtr = this->mUnk_C3C; mapObjectPtr != this->mUnk_DCC; ++mapObjectPtr) {
-        MapObjectUnkRCFL *mapObject = *mapObjectPtr;
+    for (MapObjectUnkRCFL** mapObjectPtr = this->mUnk_C3C; mapObjectPtr != this->mUnk_DCC; ++mapObjectPtr) {
+        MapObjectUnkRCFL* mapObject = *mapObjectPtr;
         if (mapObject->mUnk_40 == 0x1) {
             foundOneRCFL  = true;
             lastValidRCFL = mapObject;
@@ -151,8 +151,8 @@ void ActorUnkRCFO::Update() {
         case 0x2: {
             if (data_027e09b8->func_ov000_020732ec(this->mUnk_DF8) == 0x0) {
 
-                for (MapObjectUnkRCFL **mapObjectPtr = this->mUnk_C3C; mapObjectPtr != this->mUnk_DCC; ++mapObjectPtr) {
-                    MapObjectUnkRCFL *mapObject = *mapObjectPtr;
+                for (MapObjectUnkRCFL** mapObjectPtr = this->mUnk_C3C; mapObjectPtr != this->mUnk_DCC; ++mapObjectPtr) {
+                    MapObjectUnkRCFL* mapObject = *mapObjectPtr;
                     mapObject->func_ov033_0211bcdc();
                 }
 
@@ -162,8 +162,8 @@ void ActorUnkRCFO::Update() {
             }
 
             if (this->mUnk_DD8.GetValue() == 0x1E) {
-                for (MapObjectUnkRCFL **mapObjectPtr = this->mUnk_C3C; mapObjectPtr != this->mUnk_DCC; ++mapObjectPtr) {
-                    MapObjectUnkRCFL *mapObject = *mapObjectPtr;
+                for (MapObjectUnkRCFL** mapObjectPtr = this->mUnk_C3C; mapObjectPtr != this->mUnk_DCC; ++mapObjectPtr) {
+                    MapObjectUnkRCFL* mapObject = *mapObjectPtr;
                     if (!(mapObject->mUnk_40 != 0x2 && mapObject->mUnk_40 != 0x1)) {
                         mapObject->func_ov033_0211bcc4();
                     }
@@ -246,8 +246,8 @@ void ActorUnkRCFO::func_ov033_02119840(unk32 param1, unk32 param2) {
 }
 
 void ActorUnkRCFO::func_ov033_021199f4() {
-    for (MapObject **mapObjectPtr = gpMapObjManager->mMapObjTable; mapObjectPtr != gpMapObjManager->mUnk_08; ++mapObjectPtr) {
-        MapObjectUnkRCFL *mapObject = (MapObjectUnkRCFL *) *mapObjectPtr;
+    for (MapObject** mapObjectPtr = gpMapObjManager->mMapObjTable; mapObjectPtr != gpMapObjManager->mUnk_08; ++mapObjectPtr) {
+        MapObjectUnkRCFL* mapObject = (MapObjectUnkRCFL*) *mapObjectPtr;
 
         if (mapObject == NULL || mapObject->GetMapObjectId() != MapObjectId_RCFL) {
             continue;
@@ -259,7 +259,7 @@ void ActorUnkRCFO::func_ov033_021199f4() {
 
 // non-matching
 void ActorUnkRCFO::func_ov033_02119a58() {
-    VecFx32 *vec = data_027e0ce0->func_01fff148(PlayerType_Zelda);
+    VecFx32* vec = data_027e0ce0->func_01fff148(PlayerType_Zelda);
 
     Vec2s sp;
     sp.x = (FX_Div(vec->x - this->mUnk_DDC.vec.x, this->mUnk_DE8.vec.x - this->mUnk_DDC.vec.x) << 8) >> 0xC;
@@ -278,14 +278,14 @@ void ActorUnkRCFO::func_ov033_02119a58() {
         sp.y = 0xBF;
     }
 
-    unk32 *val  = this->mUnk_910.mUnk_00;
+    unk32* val  = this->mUnk_910.mUnk_00;
     unk32 delta = (uintptr_t) this->mUnk_910.mUnk_04 - (uintptr_t) val;
     if ((u32) (delta / 4) == 0x0) {
         this->mUnk_910.func_ov000_0205b1d8(&sp);
         return;
     }
 
-    Vec2s *newVal = (Vec2s *) (val + delta * 2);
+    Vec2s* newVal = (Vec2s*) (val + delta * 2);
     bool cond     = false;
 
     // strange vec2s access
@@ -310,7 +310,7 @@ bool ActorUnkRCFO::func_ov033_02119bc4() {
     this->mUnk_094.func_ov033_021190f4();
 }
 
-ActorUnkRCFO_DFC::ActorUnkRCFO_DFC(ActorUnkRCFO_910 *param1) :
+ActorUnkRCFO_DFC::ActorUnkRCFO_DFC(ActorUnkRCFO_910* param1) :
     mUnk_10(param1),
     mUnk_14(true),
     mUnk_15(false) {}

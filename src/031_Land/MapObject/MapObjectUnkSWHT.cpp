@@ -1,4 +1,5 @@
 #include "MapObject/MapObjectUnkSWHT.hpp"
+#include "Actor/ActorItemWhip.hpp"
 #include "CommonFuncs.hpp"
 
 #include "Actor/Actor.hpp"
@@ -18,7 +19,7 @@ DECL_PROFILE(MapObjectProfileUnkSWHT);
 static MapObject_10 data_ov031_02117a9c                 = MapObject_10();
 static MapObjectProfile_Derived2_20 data_ov031_021179e8 = MapObjectProfile_Derived2_20();
 
-MapObject *MapObjectProfileUnkSWHT::Create() {
+MapObject* MapObjectProfileUnkSWHT::Create() {
     return new(HeapIndex_ITCM) MapObjectUnkSWHT();
 }
 
@@ -44,7 +45,7 @@ MapObjectUnkSWHT::MapObjectUnkSWHT() :
     this->mUnk_0B4.mpModel = this->mUnk_054.mpModel;
 
     unk32 param2                     = data_ov031_021179e8.func_ov000_02058a24();
-    UnkStruct_ov000_02058a84 *param1 = data_ov031_021179e8.func_ov000_02058a84(0x3, &data_ov031_02110ce0);
+    UnkStruct_ov000_02058a84* param1 = data_ov031_021179e8.func_ov000_02058a84(0x3, &data_ov031_02110ce0);
 
     this->mUnk_0B4.func_ov000_020577a4(param1, param2, true);
 
@@ -199,9 +200,9 @@ void MapObjectUnkSWHT::vfunc_14(unk32 param1) {
     this->mUnk_054.vfunc_18(&this->mPos);
 }
 
-bool MapObjectUnkSWHT::vfunc_1C(RefStruct param1, unk32 param2, VecFx32 *param3) {
+bool MapObjectUnkSWHT::vfunc_1C(RefStruct param1, unk32 param2, VecFx32* param3) {
     if (param1.common.type != 0x0) {
-        Actor *actor = gpActorManager->func_01fff3b4(param1);
+        Actor* actor = gpActorManager->func_01fff3b4(param1);
         if (actor != NULL) {
             if (actor->GetActorId() == ActorId_SRST) {
                 return false;
@@ -216,7 +217,7 @@ bool MapObjectUnkSWHT::vfunc_1C(RefStruct param1, unk32 param2, VecFx32 *param3)
             return true;
         case 0xD:
             if (this->func_ov031_021020ec()) {
-                func_ov031_020e0f30(param1);
+                ActorItemWhip::func_ov031_020e0f30(param1);
             }
             return false;
         case 0xC:
@@ -224,7 +225,7 @@ bool MapObjectUnkSWHT::vfunc_1C(RefStruct param1, unk32 param2, VecFx32 *param3)
             return false;
         case 0xA:
             if (param1.common.type != 0x0) {
-                Actor *actor = gpActorManager->func_01fff3b4(param1);
+                Actor* actor = gpActorManager->func_01fff3b4(param1);
                 if (actor != NULL) {
                     if (actor->GetActorId() == ActorId_KEYB) {
                         return true;

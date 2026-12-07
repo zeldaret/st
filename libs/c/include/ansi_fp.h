@@ -25,8 +25,8 @@ typedef struct decform {
     short digits;
 } decform;
 
-void __num2dec(const decform *f, double x, decimal *d);
-double __dec2num(const decimal *d);
+void __num2dec(const decform* f, double x, decimal* d);
+double __dec2num(const decimal* d);
 
 #ifdef __cplusplus
 }

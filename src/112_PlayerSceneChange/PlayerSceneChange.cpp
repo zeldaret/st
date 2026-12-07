@@ -14,8 +14,8 @@
 #define SIN2(table, n) ((table)[2 * ((n) >> 4)])
 #define COS2(table, n) ((table)[2 * ((n) >> 4) + 1])
 
-PlayerSceneChange::PlayerSceneChange(PlayerLinkActor_A0_84 *param1) :
-    UnkStruct_ov000_0208f820(param1),
+PlayerSceneChange::PlayerSceneChange(PlayerLinkActor_A0_84* param1) :
+    LinkStateBase(param1),
     mUnk_54(false) {
     this->mEntryTransitionType = this->mUnk_2C->mEntryTransitionType;
     this->mUnk_6C              = -1;
@@ -39,20 +39,20 @@ PlayerSceneChange::PlayerSceneChange(PlayerLinkActor_A0_84 *param1) :
 #endif
 
     this->mUnk_90.Reset();
-    *((u32 *) this->mUnk_94) = 0;
-    this->mUnk_98            = -1;
-    this->mUnk_9C.x          = 0;
-    this->mUnk_9C.y          = 0;
-    this->mUnk_9C.z          = 0;
-    this->mUnk_A8            = 0x8000;
-    this->mUnk_AA            = 0x8000;
-    this->mUnk_AC            = false;
-    this->mUnk_AD            = false;
-    this->mUnk_AE            = 0x8000;
+    *((u32*) this->mUnk_94) = 0;
+    this->mUnk_98           = -1;
+    this->mUnk_9C.x         = 0;
+    this->mUnk_9C.y         = 0;
+    this->mUnk_9C.z         = 0;
+    this->mUnk_A8           = 0x8000;
+    this->mUnk_AA           = 0x8000;
+    this->mUnk_AC           = false;
+    this->mUnk_AD           = false;
+    this->mUnk_AE           = 0x8000;
 }
 
 PlayerSceneChange::~PlayerSceneChange() {
-    PlayerLinkActor *pUnk_28 = this->mpLink;
+    PlayerLinkActor* pUnk_28 = this->mpLink;
     pUnk_28->mUnk_38.mUnk_00.mUnk_08 &= 0xFFFD;
 
     if (pUnk_28->mUnk_38.mUnk_00.mUnk_08 == 0) {
@@ -64,7 +64,7 @@ PlayerSceneChange::~PlayerSceneChange() {
 
 s16 PlayerSceneChange::func_ov112_02184bbc(s16 param1) {
     if (this->mUnk_90.common.type == ActorRefType_1) {
-        Actor *pActor = gpActorManager->func_01fff3b4(this->mUnk_90);
+        Actor* pActor = gpActorManager->func_01fff3b4(this->mUnk_90);
 
         if (pActor != NULL) {
             return pActor->mAngle.angle_s;
@@ -83,17 +83,16 @@ extern fx16 data_0203f964[];
 extern fx16 data_0203feb0[];
 
 // https://decomp.me/scratch/c7PhN
-void PlayerSceneChange::vfunc_0C(UnkStruct_PlayerGet_vfunc_0C_param1 *param1) {
-    const fx16 *pSinCosTable = FX_SinCosTable_;
+void PlayerSceneChange::vfunc_0C(const UnkStruct_PlayerGet_vfunc_0C_param1* param1) {
+    const fx16* pSinCosTable = FX_SinCosTable_;
     Vec2bCpp stack4;
     s16 stack3;
     Vec2bCpp stack2;
     UnkStackStruct1 stack;
 
-    switch (param1->mUnk_04) {
-        case 0x3C: {
-            int iVar19 =
-                gpCourseManager->mpMapMgr->func_ov000_02080658((this->mUnk_2C->mUnk_148 >> 16) & 0x3F, &this->mUnk_54);
+    switch (param1->state) {
+        case LinkState_60: {
+            int iVar19 = gpCourseManager->mpMapMgr->func_ov000_02080658((this->mUnk_2C->mUnk_148 >> 16) & 0x3F, &this->mUnk_54);
             if (iVar19 != 0 && this->mpLink->mUnk_094 != NULL && this->mpLink->mUnk_094->func_ov096_02179c14()) {
                 this->mUnk_54.unk_10 = 1;
             }
@@ -127,7 +126,7 @@ void PlayerSceneChange::vfunc_0C(UnkStruct_PlayerGet_vfunc_0C_param1 *param1) {
                     break;
             }
 
-            VecFx32 *temp_r8 = this->mUnk_34;
+            VecFx32* temp_r8 = this->mUnk_34;
             this->mUnk_70.x  = temp_r8->x;
             this->mUnk_70.y  = temp_r8->y;
             this->mUnk_70.z  = temp_r8->z;
@@ -156,16 +155,16 @@ void PlayerSceneChange::vfunc_0C(UnkStruct_PlayerGet_vfunc_0C_param1 *param1) {
                 default:
                     if (this->mUnk_2C->mUnk_150.moRef.unk_00_u16 == 0x1000) {
                         Vec2bCpp pos            = this->mUnk_2C->mUnk_150.moRef.GetUnk02();
-                        MapObjectUnkDRTY *pDRTY = (MapObjectUnkDRTY *) gpMapObjManager->func_01fff498(pos);
+                        MapObjectUnkDRTY* pDRTY = (MapObjectUnkDRTY*) gpMapObjManager->func_01fff498(pos);
 
                         if (pDRTY != NULL) {
-                            pDRTY->func_ov000_0209d6ac((VecFx32 *) &this->mUnk_70);
+                            pDRTY->func_ov000_0209d6ac((VecFx32*) &this->mUnk_70);
 
                             if (this->mEntryTransitionType == EntryTransitionType_25) {
                                 pDRTY->func_ov034_02121d84();
                                 this->mUnk_8C = pDRTY->mRef.Get32();
                             } else if (pDRTY->GetMapObjectId() == MapObjectId_DRTY) {
-                                *(u32 *) this->mUnk_94 = pDRTY->mRef.Get32();
+                                *(u32*) this->mUnk_94 = pDRTY->mRef.Get32();
 
                                 switch (pDRTY->mUnk_CC) {
                                     case 1:
@@ -182,8 +181,8 @@ void PlayerSceneChange::vfunc_0C(UnkStruct_PlayerGet_vfunc_0C_param1 *param1) {
                         }
                     } else {
                         if (this->mUnk_2C->mUnk_150.common.type == ActorRefType_1) {
-                            Actor_Derived1 *temp_r0_6 =
-                                (Actor_Derived1 *) gpActorManager->func_01fff3b4(this->mUnk_2C->mUnk_150);
+                            Actor_Derived1* temp_r0_6 =
+                                (Actor_Derived1*) gpActorManager->func_01fff3b4(this->mUnk_2C->mUnk_150);
 
                             if (temp_r0_6 != NULL) {
                                 this->mUnk_70.x = temp_r0_6->mPos.x;
@@ -201,7 +200,7 @@ void PlayerSceneChange::vfunc_0C(UnkStruct_PlayerGet_vfunc_0C_param1 *param1) {
                     break;
             }
 
-            func_ov000_0205d65c(&stack3, this->mUnk_34, (VecFx32 *) &this->mUnk_70, this->mUnk_40->angle_u);
+            func_ov000_0205d65c(&stack3, this->mUnk_34, (VecFx32*) &this->mUnk_70, this->mUnk_40->angle_u);
             this->mUnk_40->angle_u = stack3;
 
             switch (this->mEntryTransitionType) {
@@ -221,7 +220,7 @@ void PlayerSceneChange::vfunc_0C(UnkStruct_PlayerGet_vfunc_0C_param1 *param1) {
 
                     VecFx32 sp78;
                     unk16 temp_r8_2 = this->mUnk_A8 - 0x8000;
-                    VEC_Subtract(this->mUnk_34, (VecFx32 *) &this->mUnk_70, &sp78);
+                    VEC_Subtract(this->mUnk_34, (VecFx32*) &this->mUnk_70, &sp78);
                     func_01ff9638(&sp78, -temp_r8_2);
                     this->mUnk_9C.x = -sp78.x;
                     this->mUnk_9C.y = 0;
@@ -270,19 +269,19 @@ void PlayerSceneChange::vfunc_0C(UnkStruct_PlayerGet_vfunc_0C_param1 *param1) {
             }
 
             if (this->mpLink->mpZelda != NULL) {
-                this->mpLink->mpZelda->func_ov093_0216f76c((VecFx32 *) &this->mUnk_70, this->mEntryTransitionType);
+                this->mpLink->mpZelda->func_ov093_0216f76c((VecFx32*) &this->mUnk_70, this->mEntryTransitionType);
             }
 
             break;
         }
-        case 0x3D: {
-            VecFx32 *pVec = this->mUnk_38;
+        case LinkState_61: {
+            VecFx32* pVec = this->mUnk_38;
             pVec->x       = 0;
             pVec->y       = 0;
             pVec->z       = 0;
             break;
         }
-        case 0x3E: {
+        case LinkState_62: {
             if (this->mUnk_44 != NULL) {
                 this->mpLink->func_ov000_0208d12c();
             }
@@ -296,15 +295,15 @@ void PlayerSceneChange::vfunc_0C(UnkStruct_PlayerGet_vfunc_0C_param1 *param1) {
             stack4.y = this->mUnk_8C >> 16;
             stack4.x = 0;
 
-            MapObject *target = gpMapObjManager->func_01fff498(stack4);
+            MapObject* target = gpMapObjManager->func_01fff498(stack4);
             if (target != NULL && target->GetMapObjectId() == MapObjectId_WPHL) {
                 func_ov034_02121de4(target);
             }
 
             break;
         }
-        case 0x3F:
-            if (param1->mUnk_00 != 0x3C) {
+        case LinkState_63:
+            if (param1->prevState != LinkState_60) {
                 this->mEntryTransitionType = data_027e09a4->GetEntryTransitionType();
             }
 
@@ -330,7 +329,7 @@ void PlayerSceneChange::vfunc_0C(UnkStruct_PlayerGet_vfunc_0C_param1 *param1) {
 
             if ((this->mUnk_24->mUnk_104 & 0x10) || this->mpLink->mUnk_54->GetTearsAmount() == MAX_TEARS_OF_LIGHT) {
                 UnkStruct_ov000_020b3000 local_9c(ActorId_RPMT);
-                Actor **ppAVar12 = gpActorManager->func_01fff350(&local_9c, gpActorManager->mActorTable);
+                Actor** ppAVar12 = gpActorManager->func_01fff350(&local_9c, gpActorManager->mActorTable);
 
                 if (ppAVar12 == gpActorManager->mUnk_08) {
                     func_ov000_02072fd0(&stack);
@@ -344,7 +343,7 @@ void PlayerSceneChange::vfunc_0C(UnkStruct_PlayerGet_vfunc_0C_param1 *param1) {
 
             this->mUnk_6C = -1;
 
-            VecFx32 *pVec   = this->mUnk_34;
+            VecFx32* pVec   = this->mUnk_34;
             this->mUnk_70.x = pVec->x;
             this->mUnk_70.y = pVec->y;
             this->mUnk_70.z = pVec->z;
@@ -418,7 +417,7 @@ void PlayerSceneChange::vfunc_0C(UnkStruct_PlayerGet_vfunc_0C_param1 *param1) {
                 case EntryTransitionType_30:
                 case EntryTransitionType_31:
                 default:
-                    MapManagerBase *ptr = gpCourseManager->mpMapMgr;
+                    MapManagerBase* ptr = gpCourseManager->mpMapMgr;
 
                     switch (this->mEntryTransitionType) {
                         case EntryTransitionType_15:
@@ -456,19 +455,21 @@ void PlayerSceneChange::vfunc_0C(UnkStruct_PlayerGet_vfunc_0C_param1 *param1) {
             }
 
             break;
+        default:
+            break;
     }
 }
 
 // https://decomp.me/scratch/gX5Rb
-void PlayerSceneChange::vfunc_10(unk32 param1, unk32 param2) {
-    switch (param1) {
-        case 0x3C:
+void PlayerSceneChange::vfunc_10(LinkState state, unk32 param2) {
+    switch (state) {
+        case LinkState_60:
             if (this->mEntryTransitionType == EntryTransitionType_25) {
-                if (this->func_ov000_020914b0(0x3C, (VecFx32 *) &this->mUnk_70, this->mUnk_7C)) {
-                    this->mUnk_30->func_ov000_020921e4(0x3D);
+                if (this->func_ov000_020914b0(0x3C, (VecFx32*) &this->mUnk_70, this->mUnk_7C)) {
+                    this->mUnk_30->func_ov000_020921e4(LinkState_61);
                 }
 
-                VecFx32 *temp_r1 = this->mUnk_34;
+                VecFx32* temp_r1 = this->mUnk_34;
                 this->mUnk_80.x  = temp_r1->x;
                 this->mUnk_80.y  = temp_r1->y;
                 this->mUnk_80.z  = temp_r1->z;
@@ -491,7 +492,7 @@ void PlayerSceneChange::vfunc_10(unk32 param1, unk32 param2) {
                         break;
                 }
 
-                if (this->func_ov000_020914b0(0x3C, (VecFx32 *) &this->mUnk_70, this->mUnk_7C)) {
+                if (this->func_ov000_020914b0(0x3C, (VecFx32*) &this->mUnk_70, this->mUnk_7C)) {
                     s16 var_r1_2 = this->mUnk_40->angle_u;
                     bool var_r3  = true;
 
@@ -585,7 +586,7 @@ void PlayerSceneChange::vfunc_10(unk32 param1, unk32 param2) {
                         if (!this->mUnk_AC) {
                             func_01ff930c(&this->mUnk_40->angle_s, this->mUnk_AA, 0x200);
 
-                            VecFx32 *temp_r2_4 = this->mUnk_34;
+                            VecFx32* temp_r2_4 = this->mUnk_34;
                             this->mUnk_70.x    = temp_r2_4->x;
                             this->mUnk_70.y    = temp_r2_4->y;
                             this->mUnk_70.z    = temp_r2_4->z;
@@ -629,9 +630,9 @@ void PlayerSceneChange::vfunc_10(unk32 param1, unk32 param2) {
                     break;
             }
             break;
-        case 0x3D: {
+        case LinkState_61: {
             func_01ff930c(&this->mUnk_40->angle_s, 0, 0xE39);
-            VecFx32 *temp_r2_8 = this->mUnk_34;
+            VecFx32* temp_r2_8 = this->mUnk_34;
 
             this->mUnk_80.x = temp_r2_8->x;
             this->mUnk_80.y = temp_r2_8->y;
@@ -641,10 +642,10 @@ void PlayerSceneChange::vfunc_10(unk32 param1, unk32 param2) {
                 return;
             }
 
-            this->mUnk_30->func_ov000_020921e4(0x3E);
+            this->mUnk_30->func_ov000_020921e4(LinkState_62);
             break;
         }
-        case 0x3E:
+        case LinkState_62:
             if (this->mUnk_6C > 0) {
                 this->mUnk_6C--;
 
@@ -660,7 +661,7 @@ void PlayerSceneChange::vfunc_10(unk32 param1, unk32 param2) {
             }
 
             break;
-        case 0x3F: {
+        case LinkState_63: {
             switch (this->mEntryTransitionType) {
                 case EntryTransitionType_8:
                 case EntryTransitionType_9:
@@ -677,16 +678,16 @@ void PlayerSceneChange::vfunc_10(unk32 param1, unk32 param2) {
                     break;
             }
 
-            bool temp_r5_2 = this->func_ov000_020914b0(0x3F, (VecFx32 *) &this->mUnk_70, this->mUnk_7C);
+            bool temp_r5_2 = this->func_ov000_020914b0(0x3F, (VecFx32*) &this->mUnk_70, this->mUnk_7C);
 
             switch (this->mEntryTransitionType) {
                 case EntryTransitionType_15:
                 case EntryTransitionType_17:
                 case EntryTransitionType_19:
                 case EntryTransitionType_36: {
-                    MapManagerBase *temp_r0_13 = gpCourseManager->mpMapMgr;
+                    MapManagerBase* temp_r0_13 = gpCourseManager->mpMapMgr;
                     fx32 temp_r0_14            = temp_r0_13->vfunc_28(this->mUnk_34, 0, 0);
-                    VecFx32 *temp_r2_9         = this->mUnk_34;
+                    VecFx32* temp_r2_9         = this->mUnk_34;
 
                     if (temp_r2_9->y < temp_r0_14) {
                         temp_r2_9->y = temp_r0_14;
@@ -699,10 +700,10 @@ void PlayerSceneChange::vfunc_10(unk32 param1, unk32 param2) {
             }
 
             if (this->mUnk_AD) {
-                UnkStruct_027e0ce0_40 *temp_r1_6 = this->mUnk_24;
+                UnkStruct_027e0ce0_40* temp_r1_6 = this->mUnk_24;
                 temp_r1_6->mUnk_104 &= 0xFFFB;
                 temp_r1_6->mUnk_094.mUnk_6A = 3;
-                this->mUnk_30->func_ov000_020921e4(1);
+                this->mUnk_30->func_ov000_020921e4(LinkState_Walk);
             } else if (temp_r5_2) {
                 if (!this->func_ov000_02091e68(param2) && data_02049b18.mUnk_06.mTouchControl.mState.touch) {
                     func_ov000_0205ca74(this->mUnk_98);
@@ -714,7 +715,7 @@ void PlayerSceneChange::vfunc_10(unk32 param1, unk32 param2) {
                     this->mUnk_AD = true;
                     return;
                 } else {
-                    this->mUnk_30->func_ov000_020921e4(0);
+                    this->mUnk_30->func_ov000_020921e4(LinkState_Idle);
                 }
             }
 
@@ -725,13 +726,13 @@ void PlayerSceneChange::vfunc_10(unk32 param1, unk32 param2) {
     }
 }
 
-bool PlayerSceneChange::vfunc_1C(VecFx32 *param1) {
+bool PlayerSceneChange::vfunc_1C(VecFx32* param1) {
     if (!data_027e0cdc->func_ov000_02082a28(1)) {
-        switch (this->mUnk_30->mUnk_68) {
-            case 0x3C:
-            case 0x3D:
-            case 0x3E:
-            case 0x3F: {
+        switch (this->mUnk_30->mState) {
+            case LinkState_60:
+            case LinkState_61:
+            case LinkState_62:
+            case LinkState_63: {
                 VecFx32 unk_80;
 
                 unk_80.x = this->mUnk_80.x;
@@ -748,5 +749,5 @@ bool PlayerSceneChange::vfunc_1C(VecFx32 *param1) {
         }
     }
 
-    return this->UnkStruct_ov000_0208f820::vfunc_1C(param1);
+    return this->LinkStateBase::vfunc_1C(param1);
 }

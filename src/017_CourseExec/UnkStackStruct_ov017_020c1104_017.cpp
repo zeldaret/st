@@ -9,7 +9,7 @@
 #include <nitro/reg.h>
 #include <nitro/types.h>
 
-void UnkStackStruct_ov017_020c1104::func_ov017_020c1104(const VecFx32 *param2, s32 param3, u16 param4) {
+void UnkStackStruct_ov017_020c1104::func_ov017_020c1104(const VecFx32* param2, s32 param3, u16 param4) {
     s16 var_r1;
 
     this->unk_10   = param4;
@@ -26,18 +26,18 @@ void UnkStackStruct_ov017_020c1104::func_ov017_020c1104(const VecFx32 *param2, s
         var_r1       = 0x1000;
     }
 
-    for (s16 *var_r4 = this->unk_14; var_r4 != &this->unk_14[(u16) (1 << this->unk_10)]; var_r4++) {
+    for (s16* var_r4 = this->unk_14; var_r4 != &this->unk_14[(u16) (1 << this->unk_10)]; var_r4++) {
         *var_r4 = var_r1;
     }
 }
 
 // https://decomp.me/scratch/5P44c
-void UnkStackStruct_ov017_020c1104::func_ov017_020c117c(const VecFx32 *param2, unk16 param3) {
+void UnkStackStruct_ov017_020c1104::func_ov017_020c117c(const VecFx32* param2, unk16 param3) {
     VecFx32 sp0;
     VEC_Subtract(param2, &this->unk_00, &sp0);
 
     s16 temp_r0   = FX_Atan2Idx(sp0.x, sp0.z);
-    s16 temp_r0_2 = 0x10000 >> *(volatile u16 *) &this->unk_10;
+    s16 temp_r0_2 = 0x10000 >> *(volatile u16*) &this->unk_10;
 
     u16 value1  = temp_r0 - temp_r0_2 / 2;
     s32 temp_r3 = (value1 << this->unk_10);
@@ -46,16 +46,16 @@ void UnkStackStruct_ov017_020c1104::func_ov017_020c117c(const VecFx32 *param2, u
     fx32 temp_r0_3 = func_01ff9258(sp0.x, sp0.z);
 
     for (s32 var_r7 = -(this->unk_10 - 3); var_r7 <= (this->unk_10 - 2); var_r7++) {
-        u16 *new_var = &this->unk_10;
+        u16* new_var = &this->unk_10;
 
         s16 temp_r0_4  = 0x10000 >> *new_var;
         s32 value2     = var_r7 + (temp_r5 >> 16);
         fx32 temp_r2_3 = FX_MUL(temp_r0_3, COS((s16) (temp_r0 - ((s16) (value2 * temp_r0_4 + temp_r0_4 / 2)))));
 
         s16 temp_r0_5 = FX_Div(param3 + temp_r2_3, this->unk_0C);
-        u32 temp_r2_4 = ~(0xFF << *(volatile u16 *) &this->unk_10) & ((u16) (1 << *new_var) + (temp_r5 >> 16) + var_r7);
+        u32 temp_r2_4 = ~(0xFF << *(volatile u16*) &this->unk_10) & ((u16) (1 << *new_var) + (temp_r5 >> 16) + var_r7);
 
-        s16 *ptr = &this->unk_14[temp_r2_4];
+        s16* ptr = &this->unk_14[temp_r2_4];
         *ptr     = temp_r0_5 < *ptr ? temp_r0_5 : *ptr;
     }
 }

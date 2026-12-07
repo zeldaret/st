@@ -32,7 +32,7 @@ public:
     MapObjectProfileUnkTATZ();
     ~MapObjectProfileUnkTATZ();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkTATZ *GetProfile();
+    static MapObjectProfileUnkTATZ* GetProfile();
 };

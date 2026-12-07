@@ -27,7 +27,7 @@ static G3d_AnimTag data_ov032_021223cc = {.index = 1, .name = "discover", .unkno
 
 DECL_PROFILE(ActorProfileFleeingSpinut);
 
-Actor *ActorProfileFleeingSpinut::Create() {
+Actor* ActorProfileFleeingSpinut::Create() {
     return new(HeapIndex_2) ActorFleeingSpinut();
 }
 
@@ -43,9 +43,9 @@ ActorFleeingSpinut::ActorFleeingSpinut() :
     mUnk_1BE(0x0),
     mUnk_224(true) {
     SET_FLAG(this->mFlags, ActorFlag_6);
-    *(s16 *) &this->mUnk_44 |= 0x40;
+    *(s16*) &this->mUnk_44 |= 0x40;
 
-    this->mUnk_38          = (Actor_38 *) &this->mUnk_1E0;
+    this->mUnk_38          = (Actor_38*) &this->mUnk_1E0;
     this->mUnk_38->mUnk_08 = 0x01;
 
     this->mUnk_21C = 0x0;
@@ -121,8 +121,7 @@ void ActorFleeingSpinut::Update() {
     this->Actor::func_ov000_02098838();
     this->func_ov032_0211cb2c();
 
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+    this->UpdatePos();
 
     this->Actor::func_ov000_02098b8c(0x0, NULL);
 
@@ -184,7 +183,7 @@ void ActorFleeingSpinut::Update() {
     data_027e09c0->func_ov000_0207de98(this->mRef, &sp04, this->mUnk_38);
 }
 
-void ActorFleeingSpinut::vfunc_30(Actor_vfunc_30 *param1) {
+void ActorFleeingSpinut::vfunc_30(Actor_vfunc_30* param1) {
     if (!this->func_ov032_0211be04()) {
         return;
     }
@@ -305,7 +304,7 @@ void ActorFleeingSpinut::func_ov032_0211c07c() {
 }
 
 void ActorFleeingSpinut::func_ov032_0211c108() {
-    UnkStruct_PlayerGet_50 *pGet50 = this->mUnk_110.vfunc_28();
+    UnkStruct_PlayerGet_50* pGet50 = this->mUnk_110.vfunc_28();
     fx32 pGet50Unk8                = pGet50->mUnk_08;
     fx32 pGet50Unk10               = pGet50->mUnk_10;
 
@@ -319,7 +318,7 @@ void ActorFleeingSpinut::func_ov032_0211c108() {
     unk32 temp_r5_2 = FX_Div(pGet50Unk10 - pGet50Unk8, FX_F32_TO_FX32(1.0f)) >> 0xC;
 
     unk16 sp8;
-    unk16 *psp8 = (unk16 *) &sp8;
+    unk16* psp8 = (unk16*) &sp8;
     func_ov000_020986b4(psp8, this, var);
 
     unk16 value = *psp8;
@@ -501,12 +500,12 @@ bool ActorFleeingSpinut::func_ov032_0211c938() {
         return true;
     }
 
-    MapManagerBase *temp_r8 = gpCourseManager->mpMapMgr;
+    MapManagerBase* temp_r8 = gpCourseManager->mpMapMgr;
     bool var_r8 = temp_r8->func_ov000_020802ec(this->mUnk_5C.mParams[0], data_027e0ce0->func_01fff148(PlayerType_Link));
 
     if (data_027e0ce0->func_01fff1a4()) {
         //! @bug or fake match? probably meant to be `var_r8 = var_r8 || temp_r6->func_ov000_020802ec(...)`?
-        MapManagerBase *temp_r6 = gpCourseManager->mpMapMgr;
+        MapManagerBase* temp_r6 = gpCourseManager->mpMapMgr;
         var_r8 =
             var_r8 | temp_r6->func_ov000_020802ec(this->mUnk_5C.mParams[0], data_027e0ce0->func_01fff148(PlayerType_Zelda));
     }
@@ -574,15 +573,15 @@ ActorFleeingSpinut_1EC::ActorFleeingSpinut_1EC() :
     this->mUnk_28    = 0x0;
 }
 
-void ActorFleeingSpinut_1EC::func_ov032_0211cc48(const VecFx32 *param1) {
+void ActorFleeingSpinut_1EC::func_ov032_0211cc48(const VecFx32* param1) {
     this->mUnk_04 = this->func_ov032_0211cd20(param1);
 
     unk32 var_r5                             = INT_MAX;
     u32 temp_r0_2                            = this->mUnk_04->vfunc_1C();
-    UnkStruct_027e0960_TableEntry_04 *var_r7 = NULL;
+    UnkStruct_027e0960_TableEntry_04* var_r7 = NULL;
 
     for (int var_r8 = 0; var_r8 < temp_r0_2; var_r8++) {
-        UnkStruct_027e0960_TableEntry_04 *temp_r0_4 = this->mUnk_04->vfunc_18(var_r8);
+        UnkStruct_027e0960_TableEntry_04* temp_r0_4 = this->mUnk_04->vfunc_18(var_r8);
 
         if (!temp_r0_4->func_02017930(this->mUnk_04)) {
             VecFx32 sp0;
@@ -602,12 +601,12 @@ void ActorFleeingSpinut_1EC::func_ov032_0211cc48(const VecFx32 *param1) {
     }
 }
 
-UnkStruct_027e0960_TableEntry_04 *ActorFleeingSpinut_1EC::func_ov032_0211cd20(const VecFx32 *param1) {
-    UnkStruct_027e0960_TableEntry *tEntry = data_027e0960->func_ov000_0205a3fc(*param1, this->mUnk_00);
+UnkStruct_027e0960_TableEntry_04* ActorFleeingSpinut_1EC::func_ov032_0211cd20(const VecFx32* param1) {
+    UnkStruct_027e0960_TableEntry* tEntry = data_027e0960->func_ov000_0205a3fc(*param1, this->mUnk_00);
     return tEntry->mTable.GetPtr(tEntry->func_ov000_02059da4(param1));
 }
 
-u16 *ActorFleeingSpinut_1EC::func_ov032_0211cd60(VecFx32 *param1, s16 *param2, VecFx32 *param3, unk32 param4, s16 param5,
+u16* ActorFleeingSpinut_1EC::func_ov032_0211cd60(VecFx32* param1, s16* param2, VecFx32* param3, unk32 param4, s16 param5,
                                                  unk32 param6) {
     VecFx32 sp1C;
     VecFx32 sp10;
@@ -676,7 +675,7 @@ void ActorFleeingSpinut_1EC::func_ov032_0211cf74() {
 }
 
 void ActorFleeingSpinut_1EC::func_ov032_0211cfac(PlayerType playerType) {
-    UnkStruct_027e0960_TableEntry_04 *entry04 = this->func_ov032_0211cd20(data_027e0ce0->func_01fff148(playerType));
+    UnkStruct_027e0960_TableEntry_04* entry04 = this->func_ov032_0211cd20(data_027e0ce0->func_01fff148(playerType));
 
     VecFx32 sp00;
     entry04->vfunc_0C(&sp00);
@@ -696,7 +695,7 @@ void ActorFleeingSpinut_1EC::func_ov032_0211d028() {
     this->mUnk_0C[1] = NULL;
 }
 
-bool ActorFleeingSpinut_1EC::func_ov032_0211d040(VecFx32 *param1) {
+bool ActorFleeingSpinut_1EC::func_ov032_0211d040(VecFx32* param1) {
     return (this->func_ov032_0211d568(param1, this->mUnk_04, NULL) > 0) ||
            (this->func_ov032_0211d568(param1, this->mUnk_08, NULL) > 0);
 }
@@ -705,12 +704,12 @@ bool ActorFleeingSpinut_1EC::func_ov032_0211d040(VecFx32 *param1) {
     (temp_r5->UnknownInline1(param1, a) > b || !this->func_ov032_0211d2e4(this->mUnk_04, a) || \
      this->func_ov032_0211d2e4(this->mUnk_08, a))
 
-void ActorFleeingSpinut_1EC::func_ov032_0211d08c(VecFx32 *param1) {
+void ActorFleeingSpinut_1EC::func_ov032_0211d08c(VecFx32* param1) {
     VecFx32 sp18;
     VecFx32 spC;
     VecFx32 sp0;
 
-    UnkStruct_027e0ce0 *temp_r5 = data_027e0ce0;
+    UnkStruct_027e0ce0* temp_r5 = data_027e0ce0;
 
     if (this->func_ov032_0211d568(param1, this->mUnk_08, this->mUnk_04) > 0) {
         if (UNK_CHECK1(PlayerType_Link, 0x3CCD) && (!temp_r5->func_01fff1a4() || UNK_CHECK1(PlayerType_Zelda, 0x3CCD)) &&
@@ -753,7 +752,7 @@ void ActorFleeingSpinut_1EC::func_ov032_0211d08c(VecFx32 *param1) {
     this->func_ov032_0211d910();
 }
 
-bool ActorFleeingSpinut_1EC::func_ov032_0211d2e4(UnkStruct_027e0960_TableEntry_04_Base *param1, unk32 param2) {
+bool ActorFleeingSpinut_1EC::func_ov032_0211d2e4(UnkStruct_027e0960_TableEntry_04_Base* param1, unk32 param2) {
     if (param1 == NULL || this->mUnk_0C[param2] == NULL) {
         return false;
     }
@@ -765,7 +764,7 @@ bool ActorFleeingSpinut_1EC::func_ov032_0211d2e4(UnkStruct_027e0960_TableEntry_0
     u32 temp_r0 = param1->vfunc_1C();
 
     for (u32 var_r7 = 0; var_r7 < temp_r0; var_r7++) {
-        UnkStruct_027e0960_TableEntry_04_Base *temp_r0 = param1->vfunc_18(var_r7);
+        UnkStruct_027e0960_TableEntry_04_Base* temp_r0 = param1->vfunc_18(var_r7);
 
         if (this->mUnk_0C[param2] != NULL && temp_r0->func_02017930(this->mUnk_0C[param2])) {
             return true;
@@ -775,18 +774,18 @@ bool ActorFleeingSpinut_1EC::func_ov032_0211d2e4(UnkStruct_027e0960_TableEntry_0
     return false;
 }
 
-UnkStruct_027e0960_TableEntry_04 *ActorFleeingSpinut_1EC::func_ov032_0211d384(VecFx32 *param1) {
+UnkStruct_027e0960_TableEntry_04* ActorFleeingSpinut_1EC::func_ov032_0211d384(VecFx32* param1) {
     if (this->func_ov032_0211d920(param1)) {
         return NULL;
     }
 
-    UnkStruct_027e0960_TableEntry_04 *spC[5];
+    UnkStruct_027e0960_TableEntry_04* spC[5];
     u32 sp8 = this->mUnk_04->vfunc_1C();
     bool sp4;
-    UnkStruct_027e0960_TableEntry_04 *temp_r0_3;
+    UnkStruct_027e0960_TableEntry_04* temp_r0_3;
     u32 var_r5;
     u32 var_r6;
-    UnkStruct_027e0960_TableEntry_04 *var_r11;
+    UnkStruct_027e0960_TableEntry_04* var_r11;
 
     sp4     = false;
     var_r5  = 0;
@@ -815,8 +814,8 @@ UnkStruct_027e0960_TableEntry_04 *ActorFleeingSpinut_1EC::func_ov032_0211d384(Ve
     return var_r5 != 0 ? spC[gRandom.Next32(var_r5)] : sp4 ? this->mUnk_08 : var_r11;
 }
 
-unk32 ActorFleeingSpinut_1EC::func_ov032_0211d568(VecFx32 *param1, UnkStruct_027e0960_TableEntry_04_Base *param2,
-                                                  UnkStruct_027e0960_TableEntry_04_Base *param3) {
+unk32 ActorFleeingSpinut_1EC::func_ov032_0211d568(VecFx32* param1, UnkStruct_027e0960_TableEntry_04_Base* param2,
+                                                  UnkStruct_027e0960_TableEntry_04_Base* param3) {
     if (this->func_ov032_0211d674(param1, param2) == 0) {
         return 0x0;
     }
@@ -830,7 +829,7 @@ unk32 ActorFleeingSpinut_1EC::func_ov032_0211d568(VecFx32 *param1, UnkStruct_027
     VecFx32 sp00;
     param2->vfunc_0C(&sp00);
 
-    UnkStruct_027e0960_TableEntry_04_Base *temp;
+    UnkStruct_027e0960_TableEntry_04_Base* temp;
     for (u32 i = 0; i < val; ++i) {
         temp = param2->vfunc_18(i);
 
@@ -848,7 +847,7 @@ unk32 ActorFleeingSpinut_1EC::func_ov032_0211d568(VecFx32 *param1, UnkStruct_027
     return ret;
 }
 
-bool ActorFleeingSpinut_1EC::func_ov032_0211d674(VecFx32 *param1, UnkStruct_027e0960_TableEntry_04_Base *param2) {
+bool ActorFleeingSpinut_1EC::func_ov032_0211d674(VecFx32* param1, UnkStruct_027e0960_TableEntry_04_Base* param2) {
     if (this->func_ov032_0211d6d8(param1, param2, PlayerType_Link) &&
         (!data_027e0ce0->func_01fff1a4() || this->func_ov032_0211d6d8(param1, param2, PlayerType_Zelda))) {
         return true;
@@ -856,15 +855,15 @@ bool ActorFleeingSpinut_1EC::func_ov032_0211d674(VecFx32 *param1, UnkStruct_027e
     return false;
 }
 
-bool ActorFleeingSpinut_1EC::func_ov032_0211d6d8(VecFx32 *param1, UnkStruct_027e0960_TableEntry_04_Base *param2,
+bool ActorFleeingSpinut_1EC::func_ov032_0211d6d8(VecFx32* param1, UnkStruct_027e0960_TableEntry_04_Base* param2,
                                                  PlayerType playerType) {
     VecFx32 sp18;
     VecFx32 spC;
     VecFx32 sp0;
     bool var_r4;
     bool var_r5;
-    VecFx32 *temp_r4;
-    void *temp_r1;
+    VecFx32* temp_r4;
+    void* temp_r1;
 
     temp_r4 = data_027e0ce0->func_01fff148(playerType);
     param2->vfunc_0C(&sp18);
@@ -878,7 +877,7 @@ bool ActorFleeingSpinut_1EC::func_ov032_0211d6d8(VecFx32 *param1, UnkStruct_027e
         if (this->mUnk_0C[playerType] != 0) {
             if (!param2->func_02017930(this->mUnk_0C[playerType])) {
                 if (this->mUnk_0C[playerType]->func_02017930(this->func_ov032_0211cd20(param1)) != 0 &&
-                    *(void *volatile *) &this->mUnk_14[playerType] != NULL) {
+                    *(void* volatile*) &this->mUnk_14[playerType] != NULL) {
                     if (param2->func_02017930(this->mUnk_14[playerType])) {
                         //! TODO: try to remove this by using an inline
                         goto block_8;
@@ -898,7 +897,7 @@ bool ActorFleeingSpinut_1EC::func_ov032_0211d6d8(VecFx32 *param1, UnkStruct_027e
     return !var_r4;
 }
 
-void ActorFleeingSpinut_1EC::func_ov032_0211d7e8(VecFx32 *param1) {
+void ActorFleeingSpinut_1EC::func_ov032_0211d7e8(VecFx32* param1) {
     this->func_ov032_0211d830(this->func_ov032_0211d384(param1));
     this->func_ov032_0211d80c();
 }
@@ -910,7 +909,7 @@ void ActorFleeingSpinut_1EC::func_ov032_0211d80c() {
     }
 }
 
-void ActorFleeingSpinut_1EC::func_ov032_0211d830(UnkStruct_027e0960_TableEntry_04 *param1) {
+void ActorFleeingSpinut_1EC::func_ov032_0211d830(UnkStruct_027e0960_TableEntry_04* param1) {
     this->mUnk_08 = this->mUnk_04;
     if (this->mUnk_04 != NULL) {
         this->mUnk_04->vfunc_0C(&this->mUnk_1C.vec);
@@ -918,7 +917,7 @@ void ActorFleeingSpinut_1EC::func_ov032_0211d830(UnkStruct_027e0960_TableEntry_0
     this->mUnk_04 = param1;
 }
 
-bool ActorFleeingSpinut_1EC::func_ov032_0211d864(VecFx32 *param1) {
+bool ActorFleeingSpinut_1EC::func_ov032_0211d864(VecFx32* param1) {
     if (this->mUnk_2C == 0x0) {
         return false;
     }
@@ -935,19 +934,19 @@ bool ActorFleeingSpinut_1EC::func_ov032_0211d864(VecFx32 *param1) {
 }
 
 void ActorFleeingSpinut_1EC::func_ov032_0211d910() {
-    UnkStruct_027e0960_TableEntry_04 *oldUnk04 = this->mUnk_04;
+    UnkStruct_027e0960_TableEntry_04* oldUnk04 = this->mUnk_04;
     this->mUnk_04                              = this->mUnk_08;
     this->mUnk_08                              = oldUnk04;
 }
 
-bool ActorFleeingSpinut_1EC::func_ov032_0211d920(VecFx32 *param1) {
-    VecFx32 *temp_r0;
-    UnkStruct_027e0ce0 *temp_r5;
+bool ActorFleeingSpinut_1EC::func_ov032_0211d920(VecFx32* param1) {
+    VecFx32* temp_r0;
+    UnkStruct_027e0ce0* temp_r5;
     bool var_r6;
     bool var_r7;
     bool var_r8;
 
-    temp_r5 = *(UnkStruct_027e0ce0 **) &data_027e0ce0;
+    temp_r5 = *(UnkStruct_027e0ce0**) &data_027e0ce0;
 
     if (!temp_r5->func_01fff1a4()) {
         return false;
@@ -977,7 +976,7 @@ bool ActorFleeingSpinut_1EC::func_ov032_0211d920(VecFx32 *param1) {
     return var_r6;
 }
 
-bool ActorFleeingSpinut_1EC::func_ov032_0211da0c(PlayerType playerType, VecFx32 *param2) {
+bool ActorFleeingSpinut_1EC::func_ov032_0211da0c(PlayerType playerType, VecFx32* param2) {
     VecFx32 sp18;
     VecFx32 spC;
     VecFx32 sp0;
@@ -987,7 +986,7 @@ bool ActorFleeingSpinut_1EC::func_ov032_0211da0c(PlayerType playerType, VecFx32 
     bool var_r6_2;
     bool var_r6_3;
 
-    VecFx32 *temp_r4 = data_027e0ce0->func_01fff148(playerType);
+    VecFx32* temp_r4 = data_027e0ce0->func_01fff148(playerType);
     this->mUnk_04->vfunc_0C(&sp18);
 
     VEC_Subtract(&sp18, param2, &sp0);

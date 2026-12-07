@@ -4,7 +4,7 @@
 
 THUMB_BEGIN
 
-AdventureModeManager_178_Base::AdventureModeManager_178_Base(GameModeManagerBase_104 *param1) :
+AdventureModeManager_178_Base::AdventureModeManager_178_Base(GameModeManagerBase_104* param1) :
     AdventureModeManager_174_Base(param1) {}
 
 void AdventureModeManager_178_Base::vfunc2_08(unk32 param1) {

@@ -1,4 +1,5 @@
 #include "MapObject/MapObjectBombFlower.hpp"
+#include "Actor/ActorItemWhip.hpp"
 #include "CommonFuncs.hpp"
 #include "RefStruct.hpp"
 
@@ -16,7 +17,7 @@ struct UnkStruct_ov031_02102728 {
 
 DECL_PROFILE(MapObjectProfileBombFlower);
 
-MapObject *MapObjectProfileBombFlower::Create() {
+MapObject* MapObjectProfileBombFlower::Create() {
     return new(HeapIndex_ITCM) MapObjectBombFlower();
 }
 
@@ -50,15 +51,15 @@ MapObjectBombFlower::MapObjectBombFlower() :
     SET_FLAG(this->mFlags, MapObjFlag_6);
 }
 
-bool MapObjectBombFlower::vfunc_1C(RefStruct param1, unk32 param2, VecFx32 *param3) {
+bool MapObjectBombFlower::vfunc_1C(RefStruct param1, unk32 param2, VecFx32* param3) {
     this->mUnk_BC = false;
     switch (param2) {
         case 0xD:
-            if (this->mState != MapObjBombFlowerState_0) {
-                break;
+            if (this->mState == MapObjBombFlowerState_0) {
+                ActorItemWhip::func_ov031_020e0f30(param1);
+                this->SetState(MapObjBombFlowerState_1, 0x0);
             }
-            func_ov031_020e0f30(param1);
-            this->SetState(MapObjBombFlowerState_1, 0x0);
+
             break;
         case 0x0:
         case 0x3:
@@ -104,7 +105,7 @@ void MapObjectBombFlower::func_ov031_02102728(unk32 param1) {
     params.mUnk_28 = 0;
     params.func_ov000_020975f8();
 
-    params.mUnk_28 = *(RefStruct *) &this->mRef; //! TODO: ref conflicts
+    params.mUnk_28 = *(RefStruct*) &this->mRef; //! TODO: ref conflicts
     VecFx32_Copy(&this->mPos, &params.mInitialPos);
 
     params.mParams[0] = 0x0;
@@ -223,7 +224,7 @@ void MapObjectBombFlower::vfunc_38() {
     RefStruct ref;
     Actor::func_ov000_020973f4(&ref, &data_ov000_020b539c_eur, this->mUnk_40, &params, 0x0);
 
-    ActorBomb *bomb = (ActorBomb *) gpActorManager->func_01fff3b4(ref);
+    ActorBomb* bomb = (ActorBomb*) gpActorManager->func_01fff3b4(ref);
     if (bomb == NULL) {
         return;
     }
@@ -239,7 +240,7 @@ unk32 MapObjectBombFlower::vfunc_28(PlayerType playerType, unk32 param2, unk32 p
 
 // non-matching
 // https://decomp.me/scratch/WRLuY
-void MapObjectBombFlower::vfunc_50(RefStruct *param1, MapObjectPot_Base *thisx) {
+void MapObjectBombFlower::vfunc_50(RefStruct* param1, MapObjectPot_Base* thisx) {
     ActorParams params;
     params.mUnk_28 = 0;
 

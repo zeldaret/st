@@ -14,7 +14,7 @@ void PlayerLinkActor_A0_38::func_ov017_020be0a8(unk32 param1) {
     }
 }
 
-void PlayerLinkActor_A0_38::func_ov017_020be0e0(s32 param1, VecFx32 *param2, bool param3, bool param4) {
+void PlayerLinkActor_A0_38::func_ov017_020be0e0(s32 param1, VecFx32* param2, bool param3, bool param4) {
     if (param3 || this->mUnk_32 > 0) {
         bool var_r6 = false;
 
@@ -62,14 +62,14 @@ void PlayerLinkActor_A0_38::func_ov017_020be0e0(s32 param1, VecFx32 *param2, boo
                 this->mUnk_36 = param3;
 
                 {
-                    UnkStruct_027e0954 *ptr         = data_027e0954;
-                    PlayerLinkActor_A0_38_04 *pList = GetLinkListRef(this->mUnk_04);
+                    UnkStruct_027e0954* ptr         = data_027e0954;
+                    PlayerLinkActor_A0_38_04* pList = GetLinkListRef(this->mUnk_04);
                     ptr->mUnk_00[1].mUnk_04.Prepend(pList);
                 }
 
                 {
-                    UnkStruct_027e0954 *ptr         = data_027e0954;
-                    PlayerLinkActor_A0_38_18 *pList = GetLinkListRef(this->mUnk_18);
+                    UnkStruct_027e0954* ptr         = data_027e0954;
+                    PlayerLinkActor_A0_38_18* pList = GetLinkListRef(this->mUnk_18);
                     ptr->mUnk_00[0].mUnk_04.Prepend(pList);
                 }
 

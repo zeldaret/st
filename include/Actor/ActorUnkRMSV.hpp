@@ -3,8 +3,8 @@
 #include "Actor/Actor.hpp"
 #include "Actor/ActorProfile.hpp"
 #include "Actor/ActorUnkRMSBase.hpp"
-#include "Actor/ActorUnkZLSL_ZSRS.hpp"
 #include "Render/ModelRender.hpp"
+#include "Unknown/UnkStruct_ov000_020b31a8.hpp"
 #include "global.h"
 #include "nns/g3d/g3d.h"
 #include "types.h"
@@ -13,10 +13,10 @@ class UnkStruct_ov063_021632e4 : public UnkStruct_ov000_020b31a8 {
 public:
     /* 00 (base) */
     /* 1C */ UnkSystem5 mUnk_1C;
-    /* 3C */ void *mUnk_3C;
+    /* 3C */ void* mUnk_3C;
     /* 40 */
 
-    UnkStruct_ov063_021632e4(ModelRender *param1, UnkActorFileSystem2 *param2) :
+    UnkStruct_ov063_021632e4(ModelRender* param1, UnkActorFileSystem2* param2) :
         UnkStruct_ov000_020b31a8(&mUnk_1C, param1, param2),
         mUnk_1C(&mUnk_3C, NULL) {
         if (param2 != 0) {
@@ -51,8 +51,8 @@ public:
     /* 18 */ virtual bool Init(unk32 param1) override;
     /* 20 */ virtual void Update(void) override;
     /* 24 */ virtual void vfunc_24(void) override;
-    /* 54 */ virtual G3d_Model *vfunc_54(void) override;
-    /* 58 */ virtual G3d_Model *vfunc_58(void) override;
+    /* 54 */ virtual G3d_Model* vfunc_54(void) override;
+    /* 58 */ virtual G3d_Model* vfunc_58(void) override;
 
     void func_ov063_0215bd44(void);
     void func_ov063_0215bdec(void);
@@ -66,7 +66,7 @@ public:
 
     ActorProfileUnkRMSV();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkRMSV *GetProfile();
+    static ActorProfileUnkRMSV* GetProfile();
 };

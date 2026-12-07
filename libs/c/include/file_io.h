@@ -7,8 +7,8 @@
 extern "C" {
 #endif
 
-int fclose(FILE *file);
-int fflush(FILE *file);
+int fclose(FILE* file);
+int fflush(FILE* file);
 
 #ifdef __cplusplus
 }

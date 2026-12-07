@@ -1,8 +1,8 @@
 #pragma once
 
 #include "Actor/Actor.hpp"
+#include "Actor/ActorItemDropper.hpp"
 #include "Actor/ActorProfile.hpp"
-#include "ActorPot.hpp"
 #include "global.h"
 #include "types.h"
 
@@ -18,7 +18,7 @@ enum ActorUnkNSTNState_ {
     ActorUnkNSTNState_Max
 };
 
-class ActorUnkNSTN : public Actor_ov031_02113fd4 {
+class ActorUnkNSTN : public ActorItemDropper {
 public:
     /* 000 (base) */
     /* 110 */ ModelRender_ov000_020b198c mUnk_110;
@@ -54,7 +54,7 @@ public:
     ActorProfileUnkNSTN();
     ~ActorProfileUnkNSTN();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkNSTN *GetProfile();
+    static ActorProfileUnkNSTN* GetProfile();
 };

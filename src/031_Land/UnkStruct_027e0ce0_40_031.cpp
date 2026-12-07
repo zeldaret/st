@@ -5,7 +5,7 @@
 #include "nitro/math.h"
 #include "nitro/types.h"
 
-void UnkStruct_027e0ce0_40::func_ov031_020dbe5c(PlayerType playerType, VecFx32 *param2) {
+void UnkStruct_027e0ce0_40::func_ov031_020dbe5c(PlayerType playerType, VecFx32* param2) {
     if (playerType == PlayerType_Link) {
         this->mPlayer.func_ov000_0208d940(param2);
     } else {
@@ -13,7 +13,7 @@ void UnkStruct_027e0ce0_40::func_ov031_020dbe5c(PlayerType playerType, VecFx32 *
     }
 }
 
-VecFx32 *UnkStruct_027e0ce0_40::func_ov031_020dbe88(PlayerType playerType) {
+VecFx32* UnkStruct_027e0ce0_40::func_ov031_020dbe88(PlayerType playerType) {
     return &this->mPlayerActors[playerType]->mUnk_90->mUnk_034.mUnk_04;
 }
 
@@ -37,7 +37,7 @@ bool UnkStruct_027e0ce0_40::func_ov031_020dbee4(PlayerType playerType) {
     }
 }
 
-void UnkStruct_027e0ce0_40::func_ov031_020dbf08(unk32 *param1, UnkStruct_027e0ce0_40 *thisx, PlayerType playerType) {
+void UnkStruct_027e0ce0_40::func_ov031_020dbf08(unk32* param1, UnkStruct_027e0ce0_40* thisx, PlayerType playerType) {
     if (playerType == PlayerType_Link) {
         PlayerActorBase::func_ov000_0208dc58(param1, &thisx->mPlayer);
     } else {
@@ -69,7 +69,7 @@ void UnkStruct_027e0ce0_40::func_ov031_020dbf7c(PlayerType playerType) {
     }
 }
 
-void UnkStruct_027e0ce0_40::func_ov031_020dbfa0(PlayerType playerType, VecFx32 *param2) {
+void UnkStruct_027e0ce0_40::func_ov031_020dbfa0(PlayerType playerType, VecFx32* param2) {
     STACK_PAD(4);
 
     bool var_r1 = false;
@@ -100,7 +100,7 @@ end:
     this->mPlayerActors[playerType]->func_ov000_0208c8f8(param2);
 }
 
-void UnkStruct_027e0ce0_40::func_ov031_020dc058(PlayerType playerType, VecFx32 *param2, UnkAngleStruct param3) {
+void UnkStruct_027e0ce0_40::func_ov031_020dc058(PlayerType playerType, VecFx32* param2, UnkAngleStruct param3) {
     STACK_PAD(4);
 
     bool var_r1 = false;
@@ -131,8 +131,8 @@ end:
     this->mPlayerActors[playerType]->func_ov000_0208c99c(param2, param3);
 }
 
-bool UnkStruct_027e0ce0_40::func_ov031_020dc12c(PlayerType playerType, unk32 param2, unk32 param3, Sphere *param4,
-                                                void *param5, unk32 param6) {
+bool UnkStruct_027e0ce0_40::func_ov031_020dc12c(PlayerType playerType, unk32 param2, unk32 param3, Sphere* param4,
+                                                const VecFx32* param5, unk32 param6) {
     if (playerType == PlayerType_Link) {
         return this->mPlayer.func_ov000_0208dd70(param2, param3, param4, param5, param6);
     }
@@ -152,7 +152,7 @@ bool UnkStruct_027e0ce0_40::func_ov031_020dc1bc(PlayerType playerType, unk32 par
     }
 }
 
-bool UnkStruct_027e0ce0_40::func_ov031_020dc1f0(PlayerType playerType, unk32 param2, unk32 param3, VecFx32 *param4) {
+bool UnkStruct_027e0ce0_40::func_ov031_020dc1f0(PlayerType playerType, unk32 param2, unk32 param3, VecFx32* param4) {
     if (playerType == PlayerType_Link) {
         return this->mPlayer.func_ov000_0208e568(param2, param3, param4);
     } else {
@@ -188,7 +188,7 @@ bool UnkStruct_027e0ce0_40::func_ov031_020dc288(PlayerType playerType, bool para
     return true;
 }
 
-bool UnkStruct_027e0ce0_40::func_ov031_020dc2a0(PlayerType playerType, VecFx32 *param2, BOOL param3, BOOL param4) {
+bool UnkStruct_027e0ce0_40::func_ov031_020dc2a0(PlayerType playerType, VecFx32* param2, BOOL param3, BOOL param4) {
     if (playerType == PlayerType_Link) {
         return this->mPlayer.func_ov000_0208e548(param2, param3, param4);
     } else {
@@ -199,7 +199,7 @@ bool UnkStruct_027e0ce0_40::func_ov031_020dc2a0(PlayerType playerType, VecFx32 *
 
 THUMB_END
 
-void UnkStruct_027e0ce0_40::func_ov031_020dc2d4(PlayerType playerType, const VecFx32 *param2) {
+void UnkStruct_027e0ce0_40::func_ov031_020dc2d4(PlayerType playerType, const VecFx32* param2) {
     VecFx32_Copy(param2, &this->mPlayerActors[playerType]->mUnk_90->mUnk_0A4);
 }
 
@@ -214,13 +214,13 @@ void UnkStruct_027e0ce0_40::func_ov031_020dc2fc(PlayerType playerType, unk32 par
         }
     }
 
-    PlayerActorBase *pPlayer = this->mPlayerActors[playerType];
+    PlayerActorBase* pPlayer = this->mPlayerActors[playerType];
     UnkAngleStruct angle     = pPlayer->mAngle.angle_s;
     pPlayer->mUnk_70->func_ov000_02082c58(param2, angle, param3, param4);
 }
 
 void UnkStruct_027e0ce0_40::func_ov031_020dc384(PlayerType playerType, bool param2) {
-    PlayerActorBase *pPlayer = this->mPlayerActors[playerType];
+    PlayerActorBase* pPlayer = this->mPlayerActors[playerType];
 
     if (pPlayer != NULL) {
         if (param2) {

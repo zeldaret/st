@@ -8,7 +8,7 @@
 
 DECL_PROFILE(MapObjectProfileUnkWDST);
 
-MapObject *MapObjectProfileUnkWDST::Create() {
+MapObject* MapObjectProfileUnkWDST::Create() {
     return new(HeapIndex_2) MapObjectUnkWDST();
 }
 

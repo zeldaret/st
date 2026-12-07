@@ -53,7 +53,7 @@ static PTMF<ActorRollingStone> data_ov031_02114aec[ActorRollingStoneState_Max] =
 
 DECL_PROFILE(ActorProfileRollingStone);
 
-Actor *ActorProfileRollingStone::Create() {
+Actor* ActorProfileRollingStone::Create() {
     return new(HeapIndex_2) ActorRollingStone();
 }
 
@@ -62,8 +62,8 @@ ActorProfileRollingStone::ActorProfileRollingStone() :
     this->mUnk_04.Init(FX_F32_TO_FX32(0.8f));
 }
 
-bool ActorRollingStone_104::vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4 *param2, const VecFx32 *param3,
-                                     const VecFx32 *param4) {
+bool ActorRollingStone_104::vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4* param2, const VecFx32* param3,
+                                     const VecFx32* param4) {
 #pragma unused(param2, param3, param4)
 
     bool var_r2 = true;
@@ -77,7 +77,7 @@ bool ActorRollingStone_104::vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4 *pa
 
 bool ActorRollingStone_104::vfunc_10(RefStruct param1, unk32 param2) {
     if (param1.common.type != 0x0) {
-        Actor *actor = gpActorManager->func_01fff3b4(param1);
+        Actor* actor = gpActorManager->func_01fff3b4(param1);
         if (actor != NULL) {
             switch (actor->GetActorId()) {
                 case ActorId_CASE:
@@ -93,10 +93,10 @@ bool ActorRollingStone_104::vfunc_10(RefStruct param1, unk32 param2) {
     return this->UnkStruct_027e0ce0_38_Base::vfunc_10(param1, param2);
 }
 
-void ActorRollingStone_D4::vfunc_10(const Actor *actor) {
-    if (((Actor *) actor)->GetActorId() == ActorId_RollingStone) {
+void ActorRollingStone_D4::vfunc_10(const Actor* actor) {
+    if (((Actor*) actor)->GetActorId() == ActorId_RollingStone) {
         this->mUnk_2C->SetState(ActorRollingStoneState_6);
-        ((ActorRollingStone *) actor)->SetState(ActorRollingStoneState_6);
+        ((ActorRollingStone*) actor)->SetState(ActorRollingStoneState_6);
     }
 }
 
@@ -119,7 +119,7 @@ ActorRollingStone::ActorRollingStone() :
 
     this->mUnk_44 = 0x9F;
 
-    this->mUnk_38          = (Actor_38 *) &this->mUnk_A0;
+    this->mUnk_38          = (Actor_38*) &this->mUnk_A0;
     this->mUnk_38->mUnk_08 = 0x3;
 }
 
@@ -171,8 +171,7 @@ void ActorRollingStone::Update() {
     }
 
     this->func_ov000_02098838();
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+    this->UpdatePos();
 
     this->func_ov031_020f97cc();
 }
@@ -373,7 +372,7 @@ void ActorRollingStone::func_ov031_020f8de8() {
 }
 
 void ActorRollingStone::func_ov031_020f8ed4() {
-    for (UnkSystem7 *ptr = this->mUnk_130; ptr != &this->mUnk_130[ARRAY_LEN(this->mUnk_130)]; ++ptr) {
+    for (UnkSystem7* ptr = this->mUnk_130; ptr != &this->mUnk_130[ARRAY_LEN(this->mUnk_130)]; ++ptr) {
         ptr->func_ov000_020a0334();
     }
     this->func_ov031_020f8880();
@@ -501,7 +500,7 @@ void ActorRollingStone::func_ov031_020f9250() {
     this->vfunc_40();
 
     this->mUnk_2C = 0x0;
-    for (UnkSystem7 *ptr = this->mUnk_130; ptr != &this->mUnk_130[ARRAY_LEN(this->mUnk_130)]; ++ptr) {
+    for (UnkSystem7* ptr = this->mUnk_130; ptr != &this->mUnk_130[ARRAY_LEN(this->mUnk_130)]; ++ptr) {
         ptr->func_ov000_020a0334();
     }
 
@@ -610,8 +609,7 @@ void ActorRollingStone::func_ov031_020f9494() {
     u8 sp00 = this->mUnk_15A;
     this->mUnk_15C.func_ov024_020d6680(&this->mPos, &sp00);
 
-    VEC_Add(&this->mPos, &this->mVel, &this->mPos);
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
+    this->UpdatePosAlt();
 }
 
 void ActorRollingStone::func_ov031_020f9554() {
@@ -660,7 +658,7 @@ void ActorRollingStone::func_ov031_020f9554() {
     cyl.height = 0x1000;
     data_027e09c0->func_ov000_0207de98(this->mRef, &cyl, this->mUnk_38);
 
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
+    this->UpdatePrevPos();
     this->mUnk_15C.func_ov024_020d69d8(&this->mPos, &this->mAngle.angle_s, &this->mVel, 0x1AE, 0xE39, 0x1AE);
     VEC_Add(&this->mPos, &this->mVel, &this->mPos);
     this->func_ov031_020f98e4();
@@ -755,13 +753,13 @@ void ActorRollingStone::func_ov031_020f98e4() {
 void ActorRollingStone::func_ov031_020f9af4() {}
 
 void ActorRollingStone::func_ov031_020f9af8() {
-    UnkSystem7 *ptr;
+    UnkSystem7* ptr;
     fx32 x = this->mPos.x;
     fx32 y = this->mPos.y + FX_F32_TO_FX32(0.4f);
     fx32 z = this->mPos.z;
 
     for (ptr = this->mUnk_130; ptr != &this->mUnk_130[ARRAY_LEN(this->mUnk_130)]; ptr++) {
-        UnkSystem7_UnkStruct_00 *data = ptr->mUnk_00;
+        UnkSystem7_UnkStruct_00* data = ptr->mUnk_00;
 
         if (data != NULL) {
             data->mUnk_28.x = x + data->mUnk_20->mUnk_00->mUnk_04.x;
@@ -779,7 +777,7 @@ bool ActorRollingStone::func_ov031_020f9ba4() {
     VecFx32 sp0;
 
     if (!data_027e0ce0->func_01fff1a4()) {
-        VecFx32 *pVec = data_027e0ce0->func_01fff148(PlayerType_Link);
+        VecFx32* pVec = data_027e0ce0->func_01fff148(PlayerType_Link);
 
         VecFx32 temp;
         temp.x = this->mPos.x - pVec->x;
@@ -793,8 +791,8 @@ bool ActorRollingStone::func_ov031_020f9ba4() {
         return VEC_Mag(&sp18) > FX_F32_TO_FX32(8.0f);
     }
 
-    VecFx32 *pVec1 = data_027e0ce0->func_01fff148(PlayerType_Link);
-    VecFx32 *pVec2 = data_027e0ce0->func_01fff148(PlayerType_Zelda);
+    VecFx32* pVec1 = data_027e0ce0->func_01fff148(PlayerType_Link);
+    VecFx32* pVec2 = data_027e0ce0->func_01fff148(PlayerType_Zelda);
 
     fx32 new_var;
 

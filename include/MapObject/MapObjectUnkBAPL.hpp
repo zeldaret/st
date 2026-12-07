@@ -52,7 +52,7 @@ public:
     MapObjectProfileUnkBAPL();
     ~MapObjectProfileUnkBAPL();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkBAPL *GetProfile();
+    static MapObjectProfileUnkBAPL* GetProfile();
 };

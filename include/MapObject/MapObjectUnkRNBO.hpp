@@ -27,7 +27,7 @@ public:
     MapObjectProfileUnkRNBO();
     ~MapObjectProfileUnkRNBO();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkRNBO *GetProfile();
+    static MapObjectProfileUnkRNBO* GetProfile();
 };

@@ -47,7 +47,7 @@ public:
 
     #define DECL_INSTANCE_CTOR(type, gpInstance)        \
         template <typename T> Instance<T>::Instance() { \
-            gpInstance = (type *) this;                 \
+            gpInstance = (type*) this;                  \
         }                                               \
         template class Instance<type>
 

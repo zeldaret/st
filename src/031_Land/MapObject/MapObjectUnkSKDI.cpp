@@ -11,7 +11,7 @@
 
 DECL_PROFILE(MapObjectProfileUnkSKDI);
 
-MapObject *MapObjectProfileUnkSKDI::Create() {
+MapObject* MapObjectProfileUnkSKDI::Create() {
     return new(HeapIndex_ITCM) MapObjectUnkSKDI();
 }
 
@@ -163,13 +163,13 @@ void MapObjectUnkSKDI::func_ov031_0210643c(unk32 param1) {
             if (this->func_ov000_0209d3b4(0x0, FX_F32_TO_FX32(2.0f)) != 0x0) {
                 VecFx32 vec;
                 VecFx32_Init(this->mPos.x, this->mPos.y + FX_F32_TO_FX32(1.25f), this->mPos.z, &vec);
-                UnkStruct_027e0cec *data = data_027e0cec;
-                for (ActorBomb_unk *ptr = this->mUnk_04C; ptr != this->mUnk_04C + ARRAY_LEN(this->mUnk_04C); ++ptr) {
+                UnkStruct_027e0cec* data = data_027e0cec;
+                for (ActorBomb_unk* ptr = this->mUnk_04C; ptr != this->mUnk_04C + ARRAY_LEN(this->mUnk_04C); ++ptr) {
                     data->func_ov000_020a0140(ptr, &vec);
                 }
             } else {
-                UnkStruct_027e0cec *data = data_027e0cec;
-                for (ActorBomb_unk *ptr = this->mUnk_04C; ptr != this->mUnk_04C + ARRAY_LEN(this->mUnk_04C); ++ptr) {
+                UnkStruct_027e0cec* data = data_027e0cec;
+                for (ActorBomb_unk* ptr = this->mUnk_04C; ptr != this->mUnk_04C + ARRAY_LEN(this->mUnk_04C); ++ptr) {
                     data->func_ov000_020a0110(ptr);
                 }
             }
@@ -263,8 +263,8 @@ void MapObjectUnkSKDI::func_ov031_02106678(MapObjState state, unk32 param2) {
                 }
                 this->func_ov000_0209d2c4(0x0, true);
             }
-            UnkStruct_027e0cec *data = data_027e0cec;
-            for (ActorBomb_unk *ptr = this->mUnk_04C; ptr != this->mUnk_04C + ARRAY_LEN(this->mUnk_04C); ++ptr) {
+            UnkStruct_027e0cec* data = data_027e0cec;
+            for (ActorBomb_unk* ptr = this->mUnk_04C; ptr != this->mUnk_04C + ARRAY_LEN(this->mUnk_04C); ++ptr) {
                 data->func_ov000_020a0140(ptr, &sp48);
             }
             unk32 dc = this->mUnk_0D4.mUnk_08;
@@ -286,8 +286,8 @@ void MapObjectUnkSKDI::func_ov031_02106678(MapObjState state, unk32 param2) {
 
             if (param2 == 0) {
                 this->func_ov000_0209d2c4(0x0, false);
-                UnkStruct_027e0cec *data = data_027e0cec;
-                for (ActorBomb_unk *ptr = this->mUnk_04C; ptr != this->mUnk_04C + ARRAY_LEN(this->mUnk_04C); ++ptr) {
+                UnkStruct_027e0cec* data = data_027e0cec;
+                for (ActorBomb_unk* ptr = this->mUnk_04C; ptr != this->mUnk_04C + ARRAY_LEN(this->mUnk_04C); ++ptr) {
                     data->func_ov000_020a0110(ptr);
                 }
                 if (this->mUnk_0FC == 0) {
@@ -323,17 +323,20 @@ public:
     /* 12C */
 };
 
-bool MapObjectUnkSKDI::vfunc_1C(RefStruct param1, unk32 param2, VecFx32 *param3) {
+bool MapObjectUnkSKDI::vfunc_1C(RefStruct param1, unk32 param2, VecFx32* param3) {
     bool var_r1 = false;
+
     if (param1.acRef.type_index == 0x102) {
         if (param1.acRef.unk_id == 1 || param1.acRef.unk_id == 3) {
             var_r1 = true;
         }
     }
+
     if (var_r1 != 0 && param1.acRef.unk_id == 1) {
-        if (data_027e0ce0->mEquippedItem != ActorId_PMTB) {
+        if (data_027e0ce0->mPhantomId != ActorId_PMTB) {
             return false;
         }
+
         this->func_ov031_02106678(MapObjUnkSKDIState_0, 0x0);
         return true;
     }
@@ -360,8 +363,8 @@ bool MapObjectUnkSKDI::vfunc_1C(RefStruct param1, unk32 param2, VecFx32 *param3)
                 var_r1 = false;
             }
             if (this->mState == MapObjUnkSKDIState_2 && var_r1) {
-                ActorUnk_MapObjectUnkSKDI_vfunc_1C *actor =
-                    (ActorUnk_MapObjectUnkSKDI_vfunc_1C *) gpActorManager->func_01fff3b4(param1);
+                ActorUnk_MapObjectUnkSKDI_vfunc_1C* actor =
+                    (ActorUnk_MapObjectUnkSKDI_vfunc_1C*) gpActorManager->func_01fff3b4(param1);
                 if (actor != NULL) {
                     switch (actor->mUnk_128) {
                         case 0x1:

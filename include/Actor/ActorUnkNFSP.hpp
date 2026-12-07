@@ -12,12 +12,12 @@ class ActorUnkNFSP;
 
 class ActorUnkNFSP_C0 : public Actor_C4 {
 public:
-    ActorUnkNFSP_C0(ActorUnkNFSP *param1);
+    ActorUnkNFSP_C0(ActorUnkNFSP* param1);
 
-    /* 00 */ virtual bool vfunc_00(RefStruct ref, unk32 param2) override;
+    /* 00 */ virtual bool vfunc_00(RefStruct ref, BOOL param2) override;
     /* 04 */ virtual bool vfunc_04() override;
     /* 08 */ virtual void vfunc_08() override;
-    /* 0C */ virtual void vfunc_0C(VecFx32 *param1) override;
+    /* 0C */ virtual void vfunc_0C(VecFx32* param1) override;
 };
 
 class ActorUnkNFSP : public Actor {
@@ -25,7 +25,7 @@ public:
     /* 00 (base) */
     /* 94 */ unk32 mUnk_94;
     /* 98 */ Timer mUnk_98;
-    /* 9C */ MapObjectUnkSWFS *mUnk_9C;
+    /* 9C */ MapObjectUnkSWFS* mUnk_9C;
     /* A0 */ Actor_9C mUnk_A0;
     /* C0 */ ActorUnkNFSP_C0 mUnk_C0;
     /* E4 */ RefStruct mUnk_E4;
@@ -39,7 +39,7 @@ public:
     /* 54 */ virtual void vfunc_54(unk32 param1);
 
     void func_ov031_020fb988();
-    Actor *func_ov031_020fb994();
+    Actor* func_ov031_020fb994();
     void func_ov031_020fb9b4();
     void func_ov031_020fba60();
     void func_ov031_020fbb8c();
@@ -53,7 +53,7 @@ public:
 
     ActorProfileUnkNFSP();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkNFSP *GetProfile();
+    static ActorProfileUnkNFSP* GetProfile();
 };

@@ -5,16 +5,17 @@
 #include "Actor/Actor.hpp"
 #include "Actor/ActorProfile.hpp"
 #include "Actor/Actor_Derived1.hpp"
-#include "ActorUnkZLSL_ZSRS.hpp"
 #include "global.h"
 #include "nns/g3d/sbc.h"
 #include "types.h"
 
+class ActorUnkZSRS_120;
+
 class ActorUnkRB1T_C4 : public Actor_C4 {
 public:
-    ActorUnkRB1T_C4(Actor *param1);
+    ActorUnkRB1T_C4(Actor* param1);
 
-    /* 00 */ virtual bool vfunc_00(RefStruct ref, unk32 param2) override;
+    /* 00 */ virtual bool vfunc_00(RefStruct ref, BOOL param2) override;
     /* 04 */ virtual bool vfunc_04() override;
     /* 08 */ virtual void vfunc_08() override;
     /* 0C */ virtual void vfunc_0C(unk32 param1) override;
@@ -23,7 +24,7 @@ public:
 class ActorUnkRB1T : public Actor_Derived1 {
 public:
     /* 000 (base) */
-    /* 120 */ ActorUnkZSRS_120 *mUnk_120;
+    /* 120 */ ActorUnkZSRS_120* mUnk_120;
     /* 124 */ PAD(0x124, 0x20C);
     /* 20C */ ModelRender mUnk_20C; // actually a derived class of a derived class
     /* 26C */ PAD(0x26C, 0x280);
@@ -100,7 +101,7 @@ public:
     void func_ov026_02120744(void);
     void func_ov026_021207e0(void);
     void func_ov026_02120874(void);
-    static void func_ov026_021208a0(Actor *param1, G3d_RenderState *param2);
+    static void func_ov026_021208a0(Actor* param1, G3d_RenderState* param2);
     void func_ov026_02120954(void);
     void func_ov026_02120974(void);
     void func_ov026_021209d8(void);
@@ -114,7 +115,7 @@ public:
     ActorProfileUnkRB1T();
     ~ActorProfileUnkRB1T();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkRB1T *GetProfile();
+    static ActorProfileUnkRB1T* GetProfile();
 };

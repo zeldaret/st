@@ -92,7 +92,7 @@ void MapObjectDoorBase::func_ov031_020fbf10(bool param1, bool param2) {
         this->func_ov000_0209d2f0(5, 1, &local_18);
     }
 
-    MapObject_10 *pMapObject_10;
+    MapObject_10* pMapObject_10;
     if (!this->IsOrientedVertically()) {
         if (param1) {
             pMapObject_10 = &data_ov031_02117210.mUnk_00[1];
@@ -487,7 +487,7 @@ bool MapObjectDoorBase::vfunc_6C() {
 }
 
 struct stack_struct {
-    /* 00 */ void *mUnk_00;
+    /* 00 */ void* mUnk_00;
     /* 04 */ unk8 mUnk_04;
     /* 05 */ unk8 mUnk_05;
     /* 06 */ u16 mUnk_06;
@@ -496,7 +496,7 @@ struct stack_struct {
 
 extern fx16 data_0203f964[];
 
-void MapObjectDoorBase::func_ov031_020fcb78(s8 *param1) {
+void MapObjectDoorBase::func_ov031_020fcb78(s8* param1) {
     Vec2s sp10;
     stack_struct sp8;
     RefStruct sp4;
@@ -515,7 +515,7 @@ void MapObjectDoorBase::func_ov031_020fcb78(s8 *param1) {
     bool uVar4 = (this->mUnk_84 % 0x1A) >= 0x0D ? true : false;
 
     //! TODO: fake match?
-    sp4 = *(RefStruct *) &this->mRef; //! TODO: ref conflicts
+    sp4 = *(RefStruct*) &this->mRef; //! TODO: ref conflicts
 
     if (data_027e0998->vfunc_00(&this->mPos, &sp10, &sp4) && uVar4 != 0) {
         MtxFx22 m;
@@ -595,7 +595,7 @@ void MapObjectDoorBase::vfunc_44() {}
 
 void MapObjectDoorBase::vfunc_4C() {}
 
-void MapObjectDoorBase::vfunc_84(unk32 param1, VecFx32 *param2, UnkAngleStruct *param3) {
+void MapObjectDoorBase::vfunc_84(unk32 param1, VecFx32* param2, UnkAngleStruct* param3) {
     VecFx32 local_20;
     *param3 = this->mAngle.angle_s;
 
@@ -623,10 +623,10 @@ void MapObjectDoorBase::func_ov031_020fcf0c(unk32 param1) {
 }
 
 bool MapObjectDoorBase::func_ov031_020fcf30() {
-    unk16 *plocal_10;
+    unk16* plocal_10;
     unk16 local_10;
 
-    plocal_10 = (unk16 *) &local_10;
+    plocal_10 = (unk16*) &local_10;
 
     MapObject::func_ov000_0209d22c(plocal_10, this, PlayerType_Link);
 
@@ -644,9 +644,9 @@ void MapObjectDoorBase::vfunc2_08() {
     s32 temp_r0;
     s32 temp_r1;
     s32 temp_r2;
-    u16 *temp_r2_2;
-    u16 *temp_r3;
-    u16 *temp_r3_2;
+    u16* temp_r2_2;
+    u16* temp_r3;
+    u16* temp_r3_2;
 
     if (this->mState != MapObjDoorBaseState_1 || !this->mUnk_8C ||
         (u16) (this->mAngle.angle_s + 0x2000) / DEG_TO_ANG(90) != 2) {

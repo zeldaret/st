@@ -30,7 +30,7 @@ public:
     MapObjectProfileUnkTBSS();
     ~MapObjectProfileUnkTBSS();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkTBSS *GetProfile();
+    static MapObjectProfileUnkTBSS* GetProfile();
 };

@@ -39,7 +39,7 @@ typedef u16 WMErrCode;
 typedef u16 WMStateCode;
 
 typedef struct WMParentParam {
-    /* 00 */ void *userGameInfo;
+    /* 00 */ void* userGameInfo;
     /* 04 */ u16 userGameInfoLength;
     /* 08 */ u32 ggid;
     /* 0c */ u16 tgid;
@@ -57,7 +57,7 @@ typedef struct WMParentParam {
 } WMParentParam;
 
 typedef struct WMScanParam {
-    /* 00 */ void *scanBuf;
+    /* 00 */ void* scanBuf;
     /* 04 */ u16 channel;
     /* 06 */ u16 maxChannelTime;
     /* 08 */ u8 bssid[WM_SIZE_BSSID];
@@ -104,7 +104,7 @@ typedef struct WMPortRecvCallback {
     /* 02 */ WMErrCode errcode;
     /* 04 */ WMStateCode state;
     /* 08 */ u8 unk_08[0x0c - 0x08];
-    /* 0c */ void *data;
+    /* 0c */ void* data;
     /* 10 */ u16 length;
     /* 14 */
 } WMPortRecvCallback;
@@ -148,7 +148,7 @@ typedef struct WMPortSendCallback {
     /* 0e */ u8 unk_0e[0x10 - 0x0e];
     /* 10 */ u16 sentBitmap;
     /* 12 */ u8 unk_12[0x14 - 0x12];
-    /* 14 */ void *data;
+    /* 14 */ void* data;
     /* 18 */ u16 length;
 } WMPortSendCallback;
 
@@ -165,14 +165,14 @@ typedef struct WMStatus {
     u8 unk[0x7cc];
 } WMStatus;
 
-WMErrCode WM_Initialize(void *buf, void (*callback)(void *arg), u32 param3);
+WMErrCode WM_Initialize(void* buf, void (*callback)(void* arg), u32 param3);
 
-WMErrCode WM_SetPortCallback(u16 port, void (*callback)(void *arg), void *param3);
-void WM_SetEntry(void (*callback)(void *arg), u32 param2);
-WMErrCode WM_SetParentParameter(void (*callback)(void *arg), WMParentParam *parentParam);
-WMErrCode _WM_SetMPDataToPort(void (*callback)(void *arg), u32 param2, u16 *data, u32 length, u32 recvBitmap, u16 port,
+WMErrCode WM_SetPortCallback(u16 port, void (*callback)(void* arg), void* param3);
+void WM_SetEntry(void (*callback)(void* arg), u32 param2);
+WMErrCode WM_SetParentParameter(void (*callback)(void* arg), WMParentParam* parentParam);
+WMErrCode _WM_SetMPDataToPort(void (*callback)(void* arg), u32 param2, u16* data, u32 length, u32 recvBitmap, u16 port,
                               u32 param7);
-inline WMErrCode WM_SetMPDataToPort(void (*callback)(void *arg), u16 *data, u32 length, u32 recvBitmap, u16 port, u32 param6) {
+inline WMErrCode WM_SetMPDataToPort(void (*callback)(void* arg), u16* data, u32 length, u32 recvBitmap, u16 port, u32 param6) {
     return _WM_SetMPDataToPort(callback, 0, data, length, recvBitmap, port, param6);
 }
 
@@ -184,29 +184,29 @@ u32 WM_GetAllowedChannel(void);
 u32 WM_GetLinkLevel(void);
 u16 WM_GetNextTgid(void);
 
-WMErrCode WM_StartParent(void (*callback)(void *arg));
-WMErrCode _WM_StartConnect(void (*callback)(void *arg), WMBssDesc *bssDesc, void *param3, u32 param4, u32 param5);
-inline WMErrCode WM_StartConnect(void (*callback)(void *arg), WMBssDesc *bssDesc, void *param3) {
+WMErrCode WM_StartParent(void (*callback)(void* arg));
+WMErrCode _WM_StartConnect(void (*callback)(void* arg), WMBssDesc* bssDesc, void* param3, u32 param4, u32 param5);
+inline WMErrCode WM_StartConnect(void (*callback)(void* arg), WMBssDesc* bssDesc, void* param3) {
     return _WM_StartConnect(callback, bssDesc, param3, 1, 0);
 }
-void WM_Disconnect(void (*callback)(void *arg), u16 aid);
-WMErrCode WM_Reset(void (*callback)(void *arg));
-WMErrCode WM_End(void (*callback)(void *arg));
+void WM_Disconnect(void (*callback)(void* arg), u16 aid);
+WMErrCode WM_Reset(void (*callback)(void* arg));
+WMErrCode WM_End(void (*callback)(void* arg));
 
-WMErrCode WM_StartMP(void (*callback)(void *arg), u16 *recvBuf, u32 recvBufSize, u16 *sendBuf, u32 sendBufSize,
+WMErrCode WM_StartMP(void (*callback)(void* arg), u16* recvBuf, u32 recvBufSize, u16* sendBuf, u32 sendBufSize,
                      u32 commsPerFrame);
-void WM_EndMP(void (*callback)(void *arg));
+void WM_EndMP(void (*callback)(void* arg));
 
-WMErrCode WM_StartScan(void (*callback)(void *arg), WMScanParam *scanParam);
-WMErrCode WM_EndScan(void (*callback)(void *arg));
+WMErrCode WM_StartScan(void (*callback)(void* arg), WMScanParam* scanParam);
+WMErrCode WM_EndScan(void (*callback)(void* arg));
 
-WMErrCode WM_MeasureChannel(void (*callback)(void *arg), u32 param2, u32 param3, u16 channel, u32 param5);
+WMErrCode WM_MeasureChannel(void (*callback)(void* arg), u32 param2, u32 param3, u16 channel, u32 param5);
 
-void WM_ReadStatus(WMStatus *status);
+void WM_ReadStatus(WMStatus* status);
 
-void WM_func_0007(void *dst, const void *src, u32 size);
+void WM_func_0007(void* dst, const void* src, u32 size);
 u32 WM_func_0008(void);
-s32 WM_func_0009(const void *a, const void *b, u32 size);
+s32 WM_func_0009(const void* a, const void* b, u32 size);
 
 #ifdef __cplusplus
 } // extern "C"

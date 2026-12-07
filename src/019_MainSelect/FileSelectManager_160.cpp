@@ -5,7 +5,7 @@
 
 #include <nitro/gx.h>
 
-FileSelectManager_160::FileSelectManager_160(GameModeManagerBase_104 *param1, FileSelectMain *param2) {
+FileSelectManager_160::FileSelectManager_160(GameModeManagerBase_104* param1, FileSelectMain* param2) {
     this->mUnk_10 = param2;
     this->mUnk_14 = NULL;
     this->mUnk_18 = param1;
@@ -86,7 +86,7 @@ void FileSelectManager_160::vfunc_58(unk32 param1, unk32 param2) {
     data_0204a088->func_ov000_02061248();
     data_0204a110.func_02019538(0x25, 1);
 
-    FileSelectMain *temp_r4 = this->mUnk_10;
+    FileSelectMain* temp_r4 = this->mUnk_10;
     this->mUnk_18->Append(temp_r4);
     temp_r4->vfunc_18();
 

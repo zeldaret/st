@@ -9,22 +9,21 @@
 #include "Unknown/UnkStruct_027e0d34.hpp"
 #include "Unknown/UnkStruct_ov000_020b4ec4.hpp"
 #include "nitro/g3.h"
-#include "nitro/gx.h"
 
 static const Sphere data_ov031_02113114(FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.0f),
                                         FX_F32_TO_FX32(0.35f));
 
-bool ActorUnkSWBM_94::vfunc_08(const UnkStruct_ov031_020f3310 *param1, unk32 param2) {
+bool ActorUnkSWBM_94::vfunc_08(const UnkStruct_ov031_020f3310* param1, unk32 param2) {
 #pragma unused(param2)
     return (((u32) param1->mUnk_04->mUnk_24[param1->mUnk_00->mUnk_06] >> 0x16) & 0x1) != 0x1;
 }
 
-bool ActorUnkSWBM_94::vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4 *param2, const VecFx32 *param3, const VecFx32 *param4) {
+bool ActorUnkSWBM_94::vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4* param2, const VecFx32* param3, const VecFx32* param4) {
 #pragma unused(ref, param3, param4)
     return ((param2->mUnk_08 >> 0x16) & 0x1) != 0x1;
 }
 
-bool ActorUnkSWBM_98::vfunc_0C(Actor *param1, VecFx32 *vector) {
+bool ActorUnkSWBM_98::vfunc_0C(Actor* param1, VecFx32* vector) {
     bool retValue = this->UnkStruct_ov031_Items_01::vfunc_0C(param1, vector);
     if (!retValue) {
         return retValue;
@@ -38,10 +37,10 @@ bool ActorUnkSWBM_98::vfunc_0C(Actor *param1, VecFx32 *vector) {
     return retValue;
 }
 
-void ActorUnkSWBM_98::vfunc_10(const Actor *actor) {
+void ActorUnkSWBM_98::vfunc_10(const Actor* actor) {
     switch (GET_FLAG(actor->mFlags, ActorFlag_17) ? 1 : 0) {
         case false: {
-            ActorUnkSWBM *actorSWBM = this->mUnk_2C;
+            ActorUnkSWBM* actorSWBM = this->mUnk_2C;
             if (actorSWBM->mState != ActorUnkSWBMState_0) {
                 break;
             }
@@ -57,7 +56,7 @@ void ActorUnkSWBM_98::vfunc_10(const Actor *actor) {
 // non-matching
 void ActorUnkSWBM_C8::vfunc_00(unk32 param1, unk32 param2) {
 #pragma unused(param1, param2)
-    ActorUnkSWBM *actor = this->mUnk_14;
+    ActorUnkSWBM* actor = this->mUnk_14;
     unk32 var_r6;
     s16 var_r7;
     s16 var_r8;
@@ -66,7 +65,7 @@ void ActorUnkSWBM_C8::vfunc_00(unk32 param1, unk32 param2) {
     NNS_G3dGeFlushBuffer();
     G3_MaterialColorDiffAmb(0xFFFF, 0x1084);
 
-    VecFx32 *textureParam = &data_027e095c->mUnk_000[8];
+    VecFx32* textureParam = &data_027e095c->mUnk_000[8];
     G3_TexImageParam(GX_TEXFMT_NONE, GX_TEXGEN_NONE, GX_TEXSIZE_S8, GX_TEXSIZE_T8, GX_TEXREPEAT_NONE, GX_TEXFLIP_NONE,
                      GX_TEXPLTTCOLOR0_USE, textureParam->z);
     G3_TexPlttBase(G3_TEXPLTTBASE_ADDR(textureParam->y), G3_TEXPLTTBASE_FMT(textureParam->z));
@@ -93,7 +92,7 @@ void ActorUnkSWBM_C8::vfunc_00(unk32 param1, unk32 param2) {
 
 DECL_PROFILE(ActorProfileUnkSWBM);
 
-Actor *ActorProfileUnkSWBM::Create() {
+Actor* ActorProfileUnkSWBM::Create() {
     return new(HeapIndex_2) ActorUnkSWBM();
 }
 
@@ -109,7 +108,7 @@ ActorUnkSWBM::ActorUnkSWBM() :
     mUnk_0E0(0xE),
     mUnk_108(0x0),
     mUnk_10A(0x0) {
-    MI_CpuFill32(0x0, this->mUnk_0E4, ARRAY_LEN(this->mUnk_0E4) * sizeof *this->mUnk_0E4);
+    MI_CpuFill32(0, this->mUnk_0E4, sizeof(this->mUnk_0E4));
     this->mState = ActorUnkSWBMState_0;
     this->mTimer.Reset();
 }
@@ -118,7 +117,7 @@ bool ActorUnkSWBM::Init(unk32 param1) {
 #pragma unused(param1)
 
     this->mUnk_44          = 0x1F;
-    this->mUnk_34          = (Sphere *) &data_ov031_02113114;
+    this->mUnk_34          = (Sphere*) &data_ov031_02113114;
     this->mUnk_098.mUnk_04 = this->mRef;
 
     fx32 posX = this->mPos.x;
@@ -157,7 +156,7 @@ void ActorUnkSWBM::func_ov031_020e6d80(unk32 param1) {
     }
 
     if (param1 >= 0x0) {
-        data_027e09a8->func_ov000_02071b30((u16) param1, &this->mPos, 0x0);
+        data_027e09a8->func_ov000_02071b30(param1, &this->mPos, 0x0);
     }
 
     if (!data_027e0d34->func_ov031_020d9714()) {
@@ -197,10 +196,9 @@ void ActorUnkSWBM::func_ov031_020e6e84(ActorState state) {
 }
 
 void ActorUnkSWBM::Update() {
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+    this->UpdatePos();
 
-    for (VecFx32 *vec = &this->mUnk_0E4[ARRAY_LEN(this->mUnk_0E4) - 1]; vec > &this->mUnk_0E4[0]; --vec) {
+    for (VecFx32* vec = &this->mUnk_0E4[ARRAY_LEN(this->mUnk_0E4) - 1]; vec > &this->mUnk_0E4[0]; --vec) {
         VecFx32_Copy(vec - 1, vec);
     }
 
@@ -250,8 +248,8 @@ void ActorUnkSWBM::Update() {
             actorSpC.mUnk_00.Reset();
             actorSpC.func_01ffe6c4(this->mRef, &this->mPos, &this->mPrevPos, this->mUnk_44, &this->mPos, &this->mUnk_094);
 
-            unk32 val = Actor::func_ov000_0207df88(&actorSpC, this->mUnk_30, 0x07) |
-                        Actor::func_ov000_0207e294(&actorSpC.mUnk_00, this->mUnk_30);
+            unk32 val     = Actor::func_ov000_0207df88(&actorSpC, this->mUnk_30, 0x07) |
+                            Actor::func_ov000_0207e294(&actorSpC, this->mUnk_30);
             this->mUnk_46 = val;
 
             if (val == 0x0) {
@@ -278,14 +276,12 @@ void ActorUnkSWBM::vfunc_24() {
     this->Update();
 }
 
-void ActorUnkSWBM::func_ov031_020e718c(const VecFx32 *param0, MtxFx33 *param1, s32 param2, s16 param3, s16 param4,
-                                       s16 param5) {
+void ActorUnkSWBM::func_ov031_020e718c(const VecFx32* param0, MtxFx33* param1, s32 param2, s16 param3, s16 param4, s16 param5) {
     if (param2 <= 0) {
         return;
     }
 
-    G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_BACK, data_ov000_020b4ec4.func_01ffc768(0x4), param2,
-                   0);
+    G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_BACK, data_ov000_020b4ec4.func_01ffc768(0x4), param2, 0);
     G3_PushMtx();
     G3_Translate(param0->x, param0->y, param0->z);
 

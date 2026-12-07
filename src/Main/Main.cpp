@@ -11,9 +11,9 @@ void func_02011da0(void);
 void CallStaticInitializers(void);
 
 void init_cp15(void);
-void *func_0200093c(unk32, u32 *, unk32);
+void* func_0200093c(unk32, u32*, unk32);
 void func_020009fc(void);
-void func_02000950(unk32 *);
+void func_02000950(unk32*);
 void func_01ffbd70(void);
 
 void main();
@@ -23,20 +23,20 @@ struct UnkStruct_027e0000 {
     unk8 mUnk_00[0x3FFC];
     UnkStruct_027e0000_Callback mUnk_3FFC;
 };
-extern UnkStruct_027e0000 *data_027e0000;
+extern UnkStruct_027e0000* data_027e0000;
 
-extern unk32 *data_0204cde0;
-extern unk32 *data_0204cdf8;
-extern unk32 *data_02044dc0;
-extern unk32 *data_02044dc0;
+extern unk32* data_0204cde0;
+extern unk32* data_0204cdf8;
+extern unk32* data_02044dc0;
+extern unk32* data_02044dc0;
 
 struct RomBuildInfo {
-    /* 00 */ unk32 *mUnk_00;
-    /* 04 */ unk32 *mUnk_04;
-    /* 08 */ unk32 *mUnk_08;
-    /* 0C */ unk32 *mUnk_0C;
-    /* 10 */ unk32 *mUnk_10;
-    /* 14 */ unk32 *mUnk_14;
+    /* 00 */ unk32* mUnk_00;
+    /* 04 */ unk32* mUnk_04;
+    /* 08 */ unk32* mUnk_08;
+    /* 0C */ unk32* mUnk_0C;
+    /* 10 */ unk32* mUnk_10;
+    /* 14 */ unk32* mUnk_14;
     /* 18 */ unk32 mUnk_18;
     /* 1C */ unk32 mUnk_1C;
     /* 20 */ unk32 mUnk_20;
@@ -47,10 +47,10 @@ extern RomBuildInfo BuildInfo;
 
 // non-matching
 extern "C" void Entry(void) {
-    unk32 *puVar1;
-    unk32 *puVar2;
+    unk32* puVar1;
+    unk32* puVar2;
     u32 uVar3;
-    unk32 *puVar4;
+    unk32* puVar4;
 
     REG_IME = 0x04000000;
 
@@ -58,9 +58,9 @@ extern "C" void Entry(void) {
     } while (GX_GetVCount() != 0x0);
 
     init_cp15();
-    func_0200093c(0, (u32 *) data_027e0000, 0x4000);
-    func_0200093c(0, (u32 *) HW_PLTT, 0x400);
-    func_0200093c(0x200, (u32 *) HW_OAM, 0x400);
+    func_0200093c(0, (u32*) data_027e0000, 0x4000);
+    func_0200093c(0, (u32*) HW_PLTT, 0x400);
+    func_0200093c(0x200, (u32*) HW_OAM, 0x400);
     func_02000950(BuildInfo.mUnk_14);
     func_020009fc();
     puVar4 = BuildInfo.mUnk_10;
@@ -90,8 +90,8 @@ extern "C" void Entry(void) {
 }
 
 // non-matching
-void *func_0200093c(unk32 param1, uint *param2, unk32 param3) {
-    u32 *p = param2 + param3;
+void* func_0200093c(unk32 param1, uint* param2, unk32 param3) {
+    u32* p = param2 + param3;
 
     while (param2 < p) {
         *p++ = param1;
@@ -109,7 +109,7 @@ RomBuildInfo BuildInfo = {
     .mUnk_04 = data_0204cdf8,
     .mUnk_08 = data_02044dc0,
     .mUnk_0C = data_02044dc0,
-    .mUnk_10 = (unk32 *) 0x02051AE0,
+    .mUnk_10 = (unk32*) 0x02051AE0,
     .mUnk_14 = NULL,
     .mUnk_18 = 0x04027539,
     .mUnk_1C = 0x04027539,

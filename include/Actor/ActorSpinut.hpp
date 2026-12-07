@@ -2,7 +2,9 @@
 
 #include "Actor/Actor.hpp"
 #include "Actor/ActorProfile.hpp"
-#include "ActorUnkZLSL_ZSRS.hpp"
+#include "Actor/Actor_Derived1.hpp"
+#include "Unknown/UnkStruct_ov000_020b31f0.hpp"
+#include "Unknown/UnkStruct_ov031_Items.hpp"
 #include "global.h"
 #include "math.hpp"
 
@@ -11,12 +13,12 @@ public:
     /* 00 (base) */
     /* 60 */
 
-    ModelRender_ov000_020b1a1c(G3d_Model *pModel);
+    ModelRender_ov000_020b1a1c(G3d_Model* pModel);
 
     // data_ov000_020b1a1c
     /* 0C */ virtual void vfunc_0C() override;
 
-    void func_ov000_02058038(MtxFx43 *param1);
+    void func_ov000_02058038(MtxFx43* param1);
 };
 
 enum ActorSpinutState_ {
@@ -46,7 +48,7 @@ public:
 
     // data_ov032_021221bc
     /* 00 */ virtual ~ActorSpinut_268();
-    /* 08 */ virtual bool vfunc_08(const UnkStruct_ov031_020f3310 *param1, unk32 param2) override;
+    /* 08 */ virtual bool vfunc_08(const UnkStruct_ov031_020f3310* param1, unk32 param2) override;
 };
 
 class ActorSpinut_110 : public UnkStruct_ov000_020b31f0 {
@@ -59,7 +61,7 @@ public:
     /* 8C */ unk32 mUnk_8C;
     /* 90 */
 
-    ActorSpinut_110(ModelRender *param3, UnkActorFileSystem2 *param4) :
+    ActorSpinut_110(ModelRender* param3, UnkActorFileSystem2* param4) :
         UnkStruct_ov000_020b31f0(&this->mUnk_2C, &this->mUnk_6C, param3, param4),
         mUnk_2C(&this->mUnk_4C, NULL),
         mUnk_6C(&this->mUnk_8C, NULL) {
@@ -81,7 +83,7 @@ public:
     /* 3C */ unk32 mUnk_3C;
     /* 40 */
 
-    ActorSpinut_1BC(ModelRender *param2, UnkActorFileSystem2 *param3) :
+    ActorSpinut_1BC(ModelRender* param2, UnkActorFileSystem2* param3) :
         UnkStruct_ov000_020b31a8(&this->mUnk_1C, param2, param3),
         mUnk_1C(&this->mUnk_3C, NULL) {
         if (param3 != NULL) {
@@ -161,7 +163,7 @@ public:
     void func_ov032_0211b190(s32 param1, s32 param2);
     void func_ov032_0211b1e0();
     void func_ov032_0211b298();
-    static void func_ov032_0211b37c(Actor *thisx, Actor_vfunc_30 *param1);
+    static void func_ov032_0211b37c(Actor* thisx, Actor_vfunc_30* param1);
     void func_ov032_0211b3b0();
 };
 
@@ -171,7 +173,7 @@ public:
 
     ActorProfileSpinut();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileSpinut *GetProfile();
+    static ActorProfileSpinut* GetProfile();
 };

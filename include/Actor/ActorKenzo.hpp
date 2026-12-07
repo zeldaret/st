@@ -4,7 +4,7 @@
 #include "Actor/ActorLokomos.hpp"
 #include "Actor/ActorProfile.hpp"
 #include "ActorSpinut.hpp"
-#include "ActorUnkZLSL_ZSRS.hpp"
+#include "Render/ModelRender_ov000_020b4d64.hpp"
 #include "global.h"
 #include "types.h"
 
@@ -58,13 +58,13 @@ public:
     /* 11C */ virtual void vfunc_11C();
     /* 120 */ virtual void vfunc_120();
     /* 124 */ virtual void vfunc_124();
-    /* 128 */ virtual void vfunc_128(Vec2p *param1, unk32 param2);
+    /* 128 */ virtual void vfunc_128(Vec2p* param1, unk32 param2);
 
     bool func_ov058_02148710();
-    void func_ov058_021487c8(unk32 param1, VecFx32 *param2);
+    void func_ov058_021487c8(unk32 param1, VecFx32* param2);
     bool func_ov058_0214885c();
     s16 func_ov058_021488d8();
-    static void func_ov058_02148b04(Actor *param1, G3d_RenderState *param2);
+    static void func_ov058_02148b04(Actor* param1, G3d_RenderState* param2);
 };
 
 class ActorProfileKenzo : public ActorProfile_Derived1 {
@@ -73,7 +73,7 @@ public:
 
     ActorProfileKenzo();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileKenzo *GetProfile();
+    static ActorProfileKenzo* GetProfile();
 };

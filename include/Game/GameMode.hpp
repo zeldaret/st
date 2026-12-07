@@ -23,4 +23,4 @@ public:
     /* 28 */
 };
 
-typedef GameModeBase *(*GameModeCreateCallback)(void);
+typedef GameModeBase* (*GameModeCreateCallback)(void);

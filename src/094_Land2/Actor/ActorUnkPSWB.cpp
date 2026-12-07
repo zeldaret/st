@@ -52,7 +52,7 @@ PTMF<ActorUnkPSWB> data_ov094_02177064[ActorUnkPSWBState_Max] = {
     &ActorUnkPSWB::func_ov094_0216723c, // ActorUnkPSWBState_4
 };
 
-Actor *ActorProfileUnkPSWB::Create() {
+Actor* ActorProfileUnkPSWB::Create() {
     return new(HeapIndex_2) ActorUnkPSWB();
 }
 
@@ -110,7 +110,7 @@ bool ActorUnkPSWB_194::vfunc_08(RefStruct ref, unk32 param2, unk32 param3) {
         }
         mUnk_10->func_ov094_02167bf0();
     } else if (ref.common.type != 0) {
-        ActorBomb *actorBomb = (ActorBomb *) gpActorManager->func_01fff3b4(ref);
+        ActorBomb* actorBomb = (ActorBomb*) gpActorManager->func_01fff3b4(ref);
         if (actorBomb != NULL) {
             ActorId actorId = actorBomb->GetActorId();
             if (actorId == ActorId_Bomb) {
@@ -376,7 +376,7 @@ void ActorUnkPSWB::func_ov094_02166e60(void) {
         this->func_ov094_021668e0(ActorUnkPSWBState_0);
     }
 
-    if ((((u16 *) itemVar.unk_0x4)[0] & 1) != 0) {
+    if ((((u16*) itemVar.unk_0x4)[0] & 1) != 0) {
         this->func_ov000_020984f0();
         return; // dumb but required
     } else {
@@ -419,7 +419,7 @@ void ActorUnkPSWB::func_ov094_02167024(void) {
             VecFx32 vec = mPos;
             vec.y += FX32_ONE;
 
-            MapManagerBase *tmpVar = gpCourseManager->mpMapMgr;
+            MapManagerBase* tmpVar = gpCourseManager->mpMapMgr;
             func_01ffedac(&vec2b, &vec);
 
             fx32 tmpRet = tmpVar->func_01ffedf4(&vec2b);
@@ -489,7 +489,7 @@ void ActorUnkPSWB::func_ov094_0216723c(void) {
                 data_027e09a8->func_ov000_02071b30(0x991F, &mPos, 0);
 
                 unk32 var1;
-                unk16 *pvar1 = (unk16 *) &var1;
+                unk16* pvar1 = (unk16*) &var1;
                 func_01fff17c(pvar1, data_027e0ce0, 0);
 
                 u16 var1Val  = (s16) (*pvar1 + -DEG_TO_ANG(180));
@@ -553,9 +553,9 @@ unk32 ActorUnkPSWB::func_ov094_02167518(void) {
     return ret;
 }
 
-void ActorUnkPSWB::func_ov094_021675ac(VecFx32 *vec) {
+void ActorUnkPSWB::func_ov094_021675ac(VecFx32* vec) {
     unk32 var;
-    unk16 *pvar = (unk16 *) &var;
+    unk16* pvar = (unk16*) &var;
     func_01fff17c(pvar, data_027e0ce0, mUnk_98);
     mUnk_160 = GET_DIRECTION(*pvar);
     this->func_ov048_02130790(mUnk_160, vec, 0x1000);
@@ -565,7 +565,7 @@ void ActorUnkPSWB::func_ov094_021675ac(VecFx32 *vec) {
 
 unk32 ActorUnkPSWB::func_ov094_02167614(void) {
     if (GET_FLAG2(mUnk_180, 1)) {
-        VecFx32 *vec = data_027e0ce0->func_01fff148(PlayerType_Link);
+        VecFx32* vec = data_027e0ce0->func_01fff148(PlayerType_Link);
         if (func_01ff9258(mPos.x - vec->x, mPos.z - vec->z) > FX_F32_TO_FX32(0.54f)) {
             UNSET_FLAG2(mUnk_180, 1);
         }
@@ -577,7 +577,7 @@ void ActorUnkPSWB::func_ov094_02167688(void) {
     Vec2bCpp vec2b;
     func_01ffedac(&vec2b, &mPos);
 
-    MapObject *mapObject = gpMapObjManager->func_01fff498(vec2b);
+    MapObject* mapObject = gpMapObjManager->func_01fff498(vec2b);
     if (mapObject != NULL && mapObject->GetMapObjectId() == MapObjectId_SwitchStep) {
         mapObject->vfunc_20(mRef);
     }
@@ -655,7 +655,7 @@ void ActorUnkPSWB::vfunc_2C(unk32 param1) {
     mUnk_E0.vfunc_10(&vec1, &m1, &mPos);
 
     if (GET_FLAG2(mUnk_180, 1)) {
-        Actor *actor = func_02016fbc(ActorId_OCTW, &mPos, 0);
+        Actor* actor = func_02016fbc(ActorId_OCTW, &mPos, 0);
         if (actor != NULL && actor->mState != ActorUnkPSWBState_3) {
             data_027e09bc->mUnk_04[1][param1]->func_ov000_020786dc(&actor->mPos, 1);
         }
@@ -678,9 +678,9 @@ bool ActorUnkPSWB::func_ov094_02167ab8(unk32 param1) {
 
     u32 var[2];
     u32 ref   = mRef.data;
-    u32 *pvar = &var[1];
+    u32* pvar = &var[1];
 
-    func_ov000_0208bb84((u16 *) pvar, data_027e0ce0, param1);
+    func_ov000_0208bb84((u16*) pvar, data_027e0ce0, param1);
 
     return *pvar == ref;
 }
@@ -783,7 +783,7 @@ void ActorUnkPSWB::func_ov094_02167dbc(void) {
     RefStruct ref;
     Actor::func_ov000_020973f4(&ref, &data_ov000_020b539c_eur, ActorId_EFRP, &params, 0);
 
-    UnkStruck_func_ov094_02167dbc *actor = (UnkStruck_func_ov094_02167dbc *) gpActorManager->func_01fff3b4(ref);
+    UnkStruck_func_ov094_02167dbc* actor = (UnkStruck_func_ov094_02167dbc*) gpActorManager->func_01fff3b4(ref);
     if (actor != NULL) {
         actor->mUnk_1AC = 0x666;
     }
@@ -872,7 +872,7 @@ void ActorUnkPSWB::func_ov094_02167e58(void) {
     }
 }
 
-bool ActorUnkPSWB::vfunc_58(VecFx32 *param1) {
+bool ActorUnkPSWB::vfunc_58(VecFx32* param1) {
     if (UnkStruct_ov048_02137600::vfunc_58(param1)) {
         u32 var1;
         bool ret = true;
@@ -881,7 +881,7 @@ bool ActorUnkPSWB::vfunc_58(VecFx32 *param1) {
             u32 var2; // some kind of ref?
             func_01fff05c(&var2, gpCourseManager->mpMapMgr, param1);
             bool cond  = true;
-            u32 tmpCpy = *(volatile u32 *) &var2;
+            u32 tmpCpy = *(volatile u32*) &var2;
             if ((var2 & 0x1F) != 8 && (tmpCpy >> 5 & 3) != 2) {
                 cond = false;
             }
@@ -896,7 +896,7 @@ bool ActorUnkPSWB::vfunc_58(VecFx32 *param1) {
 }
 
 // non-matching (regalloc in the FX_Muls)
-void ActorUnkPSWB::func_ov094_0216825c(VecFx32 *param1, unk32 param2) {
+void ActorUnkPSWB::func_ov094_0216825c(VecFx32* param1, unk32 param2) {
     if (VEC_DotProduct(param1, &mVel) > 0) {
         return;
     }
@@ -916,14 +916,14 @@ void ActorUnkPSWB::func_ov094_0216825c(VecFx32 *param1, unk32 param2) {
     func_01ff93c0(&mVel, param2);
 }
 
-UnkStruct_ov094_02176fb8::UnkStruct_ov094_02176fb8(ActorUnkPSWB *param1) :
+UnkStruct_ov094_02176fb8::UnkStruct_ov094_02176fb8(ActorUnkPSWB* param1) :
     mUnk_0C(param1) {}
 
 UnkStruct_ov094_02176fb8::~UnkStruct_ov094_02176fb8() {
     mUnk_0C = NULL;
 }
 
-bool UnkStruct_ov094_02176fb8::vfunc_08(const UnkStruct_ov031_020f3310 *param1, unk32 param2) {
+bool UnkStruct_ov094_02176fb8::vfunc_08(const UnkStruct_ov031_020f3310* param1, unk32 param2) {
 #pragma unused(param2)
     VecFx32 vec;
     VecFx16_Copy2VecFx32(&param1->mUnk_08, &vec);

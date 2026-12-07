@@ -19,7 +19,7 @@ public:
     /* A0 */ PAD(0xA0, 0xCC);
     /* CC */
 
-    ActorUnkKOKO_Unknown1(ModelRender *param1, UnkActorFileSystem2 *param2) :
+    ActorUnkKOKO_Unknown1(ModelRender* param1, UnkActorFileSystem2* param2) :
         UnkStruct_ov000_020b31f0(&this->mUnk_2C, &this->mUnk_7C, param1, param2),
         mUnk_2C(&this->mUnk_4C, NULL),
         mUnk_7C(&this->mUnk_9C, NULL) {
@@ -36,9 +36,9 @@ public:
 
 class ActorUnkKOKO_C4 : public Actor_C4 {
 public:
-    ActorUnkKOKO_C4(Actor *param1);
+    ActorUnkKOKO_C4(Actor* param1);
 
-    /* 00 */ virtual bool vfunc_00(RefStruct ref, unk32 param2) override;
+    /* 00 */ virtual bool vfunc_00(RefStruct ref, BOOL param2) override;
     /* 04 */ virtual bool vfunc_04() override;
     /* 08 */ virtual void vfunc_08() override;
     /* 0C */ virtual void vfunc_0C(unk32 param1) override;
@@ -123,7 +123,7 @@ public:
     ActorProfileUnkKOKO();
     ~ActorProfileUnkKOKO();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkKOKO *GetProfile();
+    static ActorProfileUnkKOKO* GetProfile();
 };

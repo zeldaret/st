@@ -7,7 +7,7 @@
 
 DECL_PROFILE(ActorProfileUnkSCCN);
 
-Actor *ActorProfileUnkSCCN::Create() {
+Actor* ActorProfileUnkSCCN::Create() {
     return new(HeapIndex_2) ActorUnkSCCN();
 }
 
@@ -23,8 +23,8 @@ bool ActorUnkSCCN::Init(unk32 param1) {
         return false;
     }
 
-    MapManagerBase *data_0C                = gpCourseManager->mpMapMgr;
-    UnkStruct_027e0cd8_0C_Base_148_00 *ptr = data_0C->func_ov000_02080620(this->mUnk_5C.mParams[1]);
+    MapManagerBase* data_0C                = gpCourseManager->mpMapMgr;
+    UnkStruct_027e0cd8_0C_Base_148_00* ptr = data_0C->func_ov000_02080620(this->mUnk_5C.mParams[1]);
 
     if (ptr == NULL) {
         return false;
@@ -33,7 +33,7 @@ bool ActorUnkSCCN::Init(unk32 param1) {
     if (!ptr->vfunc_04()) {
         VecFx32x2 spC;
 
-        VecFx32x2 *pVec = &ptr->mUnk_14;
+        VecFx32x2* pVec = &ptr->mUnk_14;
         spC.unk_00      = pVec->unk_00;
         spC.unk_0C      = pVec->unk_0C;
 
@@ -41,7 +41,7 @@ bool ActorUnkSCCN::Init(unk32 param1) {
         this->mPos.y = data_0C->vfunc_28(&this->mPos, 0x01, 0x00);
 
         VecFx32 sp0;
-        VecFx32 *psp0 = (VecFx32 *) &sp0;
+        VecFx32* psp0 = (VecFx32*) &sp0;
         VecFx32_Reset(psp0);
         sp0.x = -this->mPos.x;
         sp0.z = -this->mPos.z;

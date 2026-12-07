@@ -11,12 +11,12 @@ public:
     ~UnkStruct_027e09b0();
 
     // overlay 0
-    unk16 *func_ov000_02072cb4(unk32 param1);
+    unk16* func_ov000_02072cb4(unk32 param1);
     void func_ov000_02072cc4(unk32 param1, unk32 param2);
 
     // overlay 1
-    static UnkStruct_027e09b0 *Create();
+    static UnkStruct_027e09b0* Create();
     static void Destroy();
 };
 
-extern UnkStruct_027e09b0 *data_027e09b0;
+extern UnkStruct_027e09b0* data_027e09b0;

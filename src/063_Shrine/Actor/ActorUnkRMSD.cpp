@@ -11,7 +11,7 @@ static G3d_AnimTag data_ov063_021634b0 = {0, "RMSD", 0x00};
 
 DECL_PROFILE(ActorProfileUnkRMSD);
 
-Actor *ActorProfileUnkRMSD::Create() {
+Actor* ActorProfileUnkRMSD::Create() {
     return new(HeapIndex_2) ActorUnkRMSD();
 }
 
@@ -34,10 +34,10 @@ void ActorUnkRMSD::vfunc_24(void) {
     this->Update();
 }
 
-G3d_Model *ActorUnkRMSD::vfunc_54(void) {
+G3d_Model* ActorUnkRMSD::vfunc_54(void) {
     return GetModelFromProfile3(&GET_PROFILE(ActorProfileUnkRMSD)->mUnk_3C, data_ov063_021625e8);
 }
 
-G3d_Model *ActorUnkRMSD::vfunc_58(void) {
+G3d_Model* ActorUnkRMSD::vfunc_58(void) {
     return GetModelFromProfile3(&GET_PROFILE(ActorProfileUnkRMSD)->mUnk_3C, data_ov063_021625d8);
 }

@@ -18,7 +18,7 @@ static const u32 data_ov000_020af574[] = {
 
 DECL_PROFILE(MapObjectProfileMiniBlocks);
 
-MapObject *MapObjectProfileMiniBlocks::Create() {
+MapObject* MapObjectProfileMiniBlocks::Create() {
     return new(HeapIndex_ITCM) MapObjectMiniBlocks();
 }
 
@@ -35,7 +35,7 @@ MapObjectMiniBlocks::MapObjectMiniBlocks() {
 bool MapObjectMiniBlocks::Init(void) {
     GET_PROFILE(MapObjectProfileMiniBlocks)
         ->func_ov000_0209ccd8(this->mUnk_20.mParams[1], data_ov000_020af574[this->mUnk_20.mParams[1]]);
-    MapManagerBase *pUnkStruct_027e0cd8_0C = gpCourseManager->mpMapMgr;
+    MapManagerBase* pUnkStruct_027e0cd8_0C = gpCourseManager->mpMapMgr;
     u8 uVar6;
 
     if (this->mUnk_20.mParams[1] != MiniBlocksVariant_BLKF) {
@@ -75,7 +75,7 @@ bool MapObjectMiniBlocks::Init(void) {
             break;
     }
 
-    BMDSectionModel *pSectionModel = GET_PROFILE(MapObjectProfileMiniBlocks)->vfunc_1C(this->mUnk_20.mParams[1])->mUnk_50;
+    BMDSectionModel* pSectionModel = GET_PROFILE(MapObjectProfileMiniBlocks)->vfunc_1C(this->mUnk_20.mParams[1])->mUnk_50;
     this->mUnk_40.vfunc_08(NNS_G3dGetMdlByIdx(pSectionModel, uVar6));
 
     unk32 var_r0_2;

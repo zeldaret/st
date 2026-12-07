@@ -1,4 +1,5 @@
 #include "MapObject/MapObjectUnkMTJR.hpp"
+#include "Actor/ActorItemWhip.hpp"
 #include "CommonFuncs.hpp"
 #include "System/Random.hpp"
 #include "Unknown/UnkStruct_027e09a8.hpp"
@@ -12,7 +13,7 @@
 
 DECL_PROFILE(MapObjectProfileUnkMTJR);
 
-MapObject *MapObjectProfileUnkMTJR::Create() {
+MapObject* MapObjectProfileUnkMTJR::Create() {
     return new(HeapIndex_ITCM) MapObjectUnkMTJR();
 }
 
@@ -69,11 +70,11 @@ void MapObjectUnkMTJR::vfunc_0C() {
     this->vfunc_08();
 }
 
-bool MapObjectUnkMTJR::vfunc_1C(RefStruct param1, unk32 param2, VecFx32 *param3) {
+bool MapObjectUnkMTJR::vfunc_1C(RefStruct param1, unk32 param2, VecFx32* param3) {
     switch (param2) {
         case 13:
             this->func_ov063_02161254(1);
-            func_ov031_020e0f30(param1);
+            ActorItemWhip::func_ov031_020e0f30(param1);
             break;
         case 0:
         case 1:

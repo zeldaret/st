@@ -3,7 +3,7 @@
 #include "Unknown/UnkStruct_027e09bc.hpp"
 #include "Unknown/UnkStruct_ov020_020e8544.hpp"
 
-UnkStruct_027e09bc *UnkStruct_027e09bc::Create() {
+UnkStruct_027e09bc* UnkStruct_027e09bc::Create() {
     return new(HeapIndex_1) UnkStruct_027e09bc();
 }
 

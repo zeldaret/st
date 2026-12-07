@@ -23,8 +23,8 @@ public:
     /* 20 */ virtual void vfunc_20() override;
 
     // overlay 1
-    static GameModeBase *Create();
+    static GameModeBase* Create();
 };
 
-extern void func_ov018_020c4b08(unk16 *param1);
+extern void func_ov018_020c4b08(unk16* param1);
 extern void func_ov018_020c4e8c(void);

@@ -37,4 +37,4 @@ public:
     UnkStruct_ov020_020e8544_Derived2();
 };
 
-extern UnkStruct_ov020_020e8544_Base *data_ov020_020e8544;
+extern UnkStruct_ov020_020e8544_Base* data_ov020_020e8544;

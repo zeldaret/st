@@ -2,7 +2,7 @@
 
 #include "Actor/Actor.hpp"
 #include "Actor/ActorProfile.hpp"
-#include "ActorUnkZLSL_ZSRS.hpp"
+#include "Unknown/ActorUnkZLSL_27CC.hpp"
 #include "global.h"
 #include "types.h"
 
@@ -31,7 +31,7 @@ public:
 
     ActorProfileUnkEFSB();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkEFSB *GetProfile();
+    static ActorProfileUnkEFSB* GetProfile();
 };

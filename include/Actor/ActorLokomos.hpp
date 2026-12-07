@@ -6,7 +6,7 @@
 #include "ActorSpinut.hpp"
 #include "ActorUnkKOKO.hpp"
 #include "ActorUnkTLKT.hpp"
-#include "ActorUnkZLSL_ZSRS.hpp"
+#include "Render/ModelRender_ov000_020b4d64.hpp"
 #include "global.h"
 #include "types.h"
 
@@ -18,9 +18,9 @@ public:
 
     ActorProfileUnkSYDL();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkSYDL *GetProfile();
+    static ActorProfileUnkSYDL* GetProfile();
 };
 
 // --- Actor SYOS ---
@@ -31,9 +31,9 @@ public:
 
     ActorProfileUnkSYOS();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkSYOS *GetProfile();
+    static ActorProfileUnkSYOS* GetProfile();
 };
 
 // --- Actor SYSS ---
@@ -44,9 +44,9 @@ public:
 
     ActorProfileUnkSYSS();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkSYSS *GetProfile();
+    static ActorProfileUnkSYSS* GetProfile();
 };
 
 // --- Actor SYIL ---
@@ -57,9 +57,9 @@ public:
 
     ActorProfileUnkSYIL();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkSYIL *GetProfile();
+    static ActorProfileUnkSYIL* GetProfile();
 };
 
 // --- Actor SYWS ---
@@ -70,9 +70,9 @@ public:
 
     ActorProfileUnkSYWS();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkSYWS *GetProfile();
+    static ActorProfileUnkSYWS* GetProfile();
 };
 
 // --- Actor SYIS ---
@@ -83,9 +83,9 @@ public:
 
     ActorProfileUnkSYIS();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkSYIS *GetProfile();
+    static ActorProfileUnkSYIS* GetProfile();
 };
 
 // --- Actor SYDS ---
@@ -96,9 +96,9 @@ public:
 
     ActorProfileUnkSYDS();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkSYDS *GetProfile();
+    static ActorProfileUnkSYDS* GetProfile();
 };
 
 // --- Actor SYOL ---
@@ -109,9 +109,9 @@ public:
 
     ActorProfileUnkSYOL();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkSYOL *GetProfile();
+    static ActorProfileUnkSYOL* GetProfile();
 };
 
 // --- Actor SYSL ---
@@ -122,9 +122,9 @@ public:
 
     ActorProfileUnkSYSL();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkSYSL *GetProfile();
+    static ActorProfileUnkSYSL* GetProfile();
 };
 
 // --- Actor SYWL ---
@@ -135,9 +135,9 @@ public:
 
     ActorProfileUnkSYWL();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkSYWL *GetProfile();
+    static ActorProfileUnkSYWL* GetProfile();
 };
 
 // --- Actor SYFO ---
@@ -148,9 +148,9 @@ public:
 
     ActorProfileUnkSYFO();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkSYFO *GetProfile();
+    static ActorProfileUnkSYFO* GetProfile();
 };
 
 // --- Actor SYSN ---
@@ -161,9 +161,9 @@ public:
 
     ActorProfileUnkSYSN();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkSYSN *GetProfile();
+    static ActorProfileUnkSYSN* GetProfile();
 };
 
 // --- Actor SYWA ---
@@ -174,9 +174,9 @@ public:
 
     ActorProfileUnkSYWA();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkSYWA *GetProfile();
+    static ActorProfileUnkSYWA* GetProfile();
 };
 
 // --- Actor SYFI ---
@@ -187,9 +187,9 @@ public:
 
     ActorProfileUnkSYFI();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkSYFI *GetProfile();
+    static ActorProfileUnkSYFI* GetProfile();
 };
 
 // --- Actor SYDE ---
@@ -200,9 +200,9 @@ public:
 
     ActorProfileUnkSYDE();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkSYDE *GetProfile();
+    static ActorProfileUnkSYDE* GetProfile();
 };
 
 // --- GENERAL ---
@@ -253,7 +253,7 @@ public:
     /* B0 */ PAD(0xB0, 0xEC);
     /* EC */
 
-    ActorKenzo_Base_160(ModelRender *param1, UnkActorFileSystem2 *param2) :
+    ActorKenzo_Base_160(ModelRender* param1, UnkActorFileSystem2* param2) :
         UnkStruct_ov000_020b31f0(&mUnk_2C, &mUnk_8C, param1, param2),
         mUnk_2C(&mUnk_4C, NULL),
         mUnk_8C(&mUnk_AC, NULL) {
@@ -275,7 +275,7 @@ public:
     /* 160 */ ActorKenzo_Base_160 mUnk_160;
     /* 24C */
 
-    ActorKenzo_Base(ModelRender *param1, UnkActorFileSystem2 *param2) :
+    ActorKenzo_Base(ModelRender* param1, UnkActorFileSystem2* param2) :
         ActorCharacter(param1, &mUnk_160),
         mUnk_160(param1, param2) {}
 
@@ -290,7 +290,7 @@ public:
     /* 60 */ PAD(0x60, 0x6C);
     /* 6C */
 
-    ActorLokomo_2BC(G3d_Model *param1); // func_ov000_0209a780
+    ActorLokomo_2BC(G3d_Model* param1); // func_ov000_0209a780
 
     // data_ov000_020b3268
 };
@@ -300,7 +300,7 @@ public:
     /* 00 (base) */
     /* 2C */
 
-    ActorLokomo_5B0(UnkSystem5 *param1, UnkSystem5 *param2, ModelRender *param3, UnkActorFileSystem2 *param4, unk32 param5);
+    ActorLokomo_5B0(UnkSystem5* param1, UnkSystem5* param2, ModelRender* param3, UnkActorFileSystem2* param4, unk32 param5);
 };
 
 class ActorLokomo : public ActorKenzo_Base {
@@ -435,7 +435,7 @@ public:
     /* 130 */ virtual void vfunc_130();
     /* 134 */ virtual void vfunc_134(unk32 param1);
 
-    UnkActorFileSystem2 *func_ov058_02143438(unk32 param1);
+    UnkActorFileSystem2* func_ov058_02143438(unk32 param1);
     void func_ov058_021446b8();
     void func_ov058_02144ba0();
     void func_ov058_02145120();
@@ -446,7 +446,7 @@ public:
     void func_ov058_02145e94(bool param1);
     void func_ov058_02145ef0();
     void func_ov058_02146070();
-    void func_ov058_02146848(VecFx32 *param1, UnkAngleStruct param2);
+    void func_ov058_02146848(VecFx32* param1, UnkAngleStruct param2);
     void func_ov058_021468d8(unk32 param1, unk32 param2, unk16 param3);
     void func_ov058_02146984(unk32 param1, unk32 param2);
     void func_ov058_02146c6c();
@@ -457,12 +457,12 @@ public:
     void func_ov058_021470d8();
     void func_ov058_02147148();
     void func_ov058_021471f4(unk32 param1);
-    static void func_ov058_02147760(Actor *param0, G3d_RenderState_ *param1);
-    static void func_ov058_02147860(Actor *param0, G3d_RenderState_ *param1);
+    static void func_ov058_02147760(Actor* param0, G3d_RenderState_* param1);
+    static void func_ov058_02147860(Actor* param0, G3d_RenderState_* param1);
     bool func_ov058_02147aec();
     void func_ov058_02147b6c();
     void func_ov058_02147b98();
-    void func_ov058_02147bc4(VecFx32 *vec, UnkAngleStruct param1);
+    void func_ov058_02147bc4(VecFx32* vec, UnkAngleStruct param1);
     void func_ov058_02147bf4();
     void func_ov058_02147c30();
     void func_ov058_02147c6c();

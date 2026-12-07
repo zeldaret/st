@@ -6,12 +6,12 @@
 #include "Unknown/UnkStruct_027e0ce0.hpp"
 #include "Unknown/UnkStruct_027e0d34.hpp"
 
-PlayerLinkActor::PlayerLinkActor(unk32 param1, ItemManager *pItemMgr, UnkStruct_027e0ce0_40 *param3,
-                                 UnkStruct_027e0ce0_40_150 *param4) :
+PlayerLinkActor::PlayerLinkActor(unk32 param1, ItemManager* pItemMgr, UnkStruct_027e0ce0_40* param3,
+                                 UnkStruct_027e0ce0_40_150* param4) :
     PlayerActorBase(PlayerCharacter_Link, param1, pItemMgr, param3),
     mUnk_094(param4),
     mpZelda(NULL),
-    mUnk_09C(new(HeapIndex_1) PlayerLinkActor_9C(param3, *(u32 *) &this->mUnk_50, this->mCharacter)),
+    mUnk_09C(new(HeapIndex_1) PlayerLinkActor_9C(param3, *(u32*) &this->mUnk_50, this->mCharacter)),
     mUnk_0A0(new(HeapIndex_1) PlayerLinkActor_A0(pItemMgr, param3, this, this->mUnk_09C)),
     mUnk_0A4(this, this->mUnk_0A0),
     mUnk_0B0(-1),
@@ -27,8 +27,8 @@ PlayerLinkActor::PlayerLinkActor(unk32 param1, ItemManager *pItemMgr, UnkStruct_
     this->mUnk_90 = this->mUnk_09C;
 
     //! TODO: dark magic
-    PlayerLinkActor *new_var   = this;
-    PlayerLinkActor **new_var3 = &new_var;
+    PlayerLinkActor* new_var   = this;
+    PlayerLinkActor** new_var3 = &new_var;
     if ((*new_var3)->mUnk_4C == -1) {
         UnkStruct_027e0d34::Create(*new_var3, this->mUnk_0A0, this->mUnk_58);
         this->func_ov031_020dccf0();
@@ -47,7 +47,7 @@ PlayerLinkActor::~PlayerLinkActor() {
     delete this->mUnk_09C;
 }
 
-void PlayerLinkActor::func_ov001_020bcb60(PlayerActorBase *pZelda) {
+void PlayerLinkActor::func_ov001_020bcb60(PlayerActorBase* pZelda) {
     this->mpZelda          = pZelda;
     this->mUnk_09C->pZelda = pZelda;
 }
@@ -72,11 +72,11 @@ void PlayerLinkActor::func_ov001_020bcba8() {
     }
 }
 
-void PlayerLinkActor::func_ov001_020bcbd0(VecFx32 *pVec) {
+void PlayerLinkActor::func_ov001_020bcbd0(VecFx32* pVec) {
     this->func_ov000_0208c8f8(pVec);
     this->mUnk_90->mUnk_034.func_ov000_0208efd0(pVec);
 
-    PlayerActorBase_70 *unk_70 = this->mUnk_70;
+    PlayerActorBase_70* unk_70 = this->mUnk_70;
     unk_70->func_ov001_020bbe18(0, this->mAngle, this->mUnk_0A0->func_ov000_02093718(), this->mUnk_0A0->func_ov000_0209378c());
 
     bool uVar1 = false;

@@ -15,7 +15,7 @@
 class UnkStruct_func_ov063_0215a678 {
 public:
     /* 00 */ PAD(0x00, 0x04);
-    /* 04 */ ModelRender *mUnk_04; //! INFO: Placeholder that matches
+    /* 04 */ ModelRender* mUnk_04; //! INFO: Placeholder that matches
     /* 08 */ unk32 mUnk_08;
     /* 0C */ PAD(0x0C, 0x25);
     /* 25 */ u8 mUnk_25;
@@ -30,22 +30,22 @@ public:
     /* 00 (base) */
     /* 24 */
 
-    ActorLobarrierShield_150(Actor *param1);
+    ActorLobarrierShield_150(Actor* param1);
 
-    /* 00 */ virtual bool vfunc_00(RefStruct ref, unk32 param2) override;
+    /* 00 */ virtual bool vfunc_00(RefStruct ref, BOOL param2) override;
     /* 04 */ virtual bool vfunc_04() override;
-    /* 0C */ virtual void vfunc_0C(VecFx32 *param1) override;
+    /* 0C */ virtual void vfunc_0C(VecFx32* param1) override;
 };
 
 class ActorLobarrierShield_174 : public UnkStruct_ov031_Items_01 {
 public:
     /* 00 (base) */
-    /* 2C */ Actor *mUnk_2C;
+    /* 2C */ Actor* mUnk_2C;
     /* 30 */
 
-    ActorLobarrierShield_174(Actor *param1);
+    ActorLobarrierShield_174(Actor* param1);
 
-    /* 10 */ virtual void vfunc_10(const Actor *actor) override;
+    /* 10 */ virtual void vfunc_10(const Actor* actor) override;
 };
 class UnkStruct_ov063_021631a0 : public UnkStruct_ov000_020b3268 {
 public:
@@ -54,7 +54,7 @@ public:
     /* 6C */ unk32 mUnk_6C;
     /* 70 */
 
-    UnkStruct_ov063_021631a0(G3d_Model *pModel);
+    UnkStruct_ov063_021631a0(G3d_Model* pModel);
 };
 enum ActorLobarrierShieldState_ {
     ActorLobarrierShieldState_Held          = 0, // by a Lobarrier
@@ -76,7 +76,7 @@ public:
     /* 120 */ unk16 mUnk_120;
     /* 122 */ PAD(0x122, 0x124);
     /* 124 */ ActorShotArrow_140 mUnk_124;
-    /* 14C */ ActorLobarrier *lobarrier;
+    /* 14C */ ActorLobarrier* lobarrier;
     /* 150 */ ActorLobarrierShield_150 mUnk_150;
     /* 174 */ ActorLobarrierShield_174 mUnk_174;
     /* 1A4 */ MtxFx33 mUnk_1A4;
@@ -96,7 +96,7 @@ public:
 
     ActorLobarrierShield();
 
-    /* 10 */ virtual void vfunc_10(Sphere *param1) const override;
+    /* 10 */ virtual void vfunc_10(Sphere* param1) const override;
     /* 18 */ virtual bool Init(unk32 param1) override;
     /* 20 */ virtual void Update() override;
     /* 24 */ virtual void vfunc_24() override;
@@ -109,7 +109,7 @@ public:
     void func_ov063_0215ac68();
     void func_ov063_0215ac8c();
     void func_ov063_0215acc8();
-    static void func_ov063_0215acec(RefStruct *ref1, RefStruct ref2); // copy ?
+    static void func_ov063_0215acec(RefStruct* ref1, RefStruct ref2); // copy ?
     void func_ov063_0215ae6c();
     void func_ov063_0215ae80();
     void SetState(ActorState state);
@@ -125,12 +125,12 @@ public:
     void func_ov063_0215b244();
     void func_ov063_0215b2b0();
     void func_ov063_0215b2c4();
-    void func_ov063_0215b6c8(VecFx32 *param1, UnkAngleStruct angle);
+    void func_ov063_0215b6c8(VecFx32* param1, UnkAngleStruct angle);
     void func_ov063_0215b724();
     void func_ov063_0215b814(RefStruct ref);
     void func_ov063_0215b854();
-    void func_ov063_0215b8e8(const VecFx32 *param1);
-    static void func_ov063_0215b99c(ActorLobarrierShield *param1, UnkStruct_func_ov063_0215a678 *param2);
+    void func_ov063_0215b8e8(const VecFx32* param1);
+    static void func_ov063_0215b99c(ActorLobarrierShield* param1, UnkStruct_func_ov063_0215a678* param2);
     void func_ov063_0215ba64();
 };
 
@@ -140,7 +140,7 @@ public:
 
     ActorProfileLobarrierShield();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileLobarrierShield *GetProfile();
+    static ActorProfileLobarrierShield* GetProfile();
 };

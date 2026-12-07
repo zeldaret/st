@@ -17,17 +17,17 @@ extern int __float_nan[];
 extern int __float_huge[];
 extern int __double_huge[];
 
-#define NAN (*(float *) __float_nan)
-#define INFINITY (*(float *) __float_huge)
-#define HUGE_VAL (*(double *) __double_huge)
+#define NAN (*(float*) __float_nan)
+#define INFINITY (*(float*) __float_huge)
+#define HUGE_VAL (*(double*) __double_huge)
 
 // f64 bit-twiddling macros
 #ifdef __BIG_ENDIAN__
-    #define __HI(x) (((int *) &x)[0])
-    #define __LO(x) (((int *) &x)[1])
+    #define __HI(x) (((int*) &x)[0])
+    #define __LO(x) (((int*) &x)[1])
 #else
-    #define __HI(x) (((int *) &x)[1])
-    #define __LO(x) (((int *) &x)[0])
+    #define __HI(x) (((int*) &x)[1])
+    #define __LO(x) (((int*) &x)[0])
 #endif
 
 #define FP_NAN 1
@@ -39,7 +39,7 @@ extern int __double_huge[];
 int __fpclassifyd(double x);
 int __signbitd(double x);
 double fabs(double x);
-double nan(const char *x);
+double nan(const char* x);
 double sqrt(double __x);
 
 #define fpclassify(x) ((sizeof(x) == sizeof(float)) ? __fpclassifyf((float) (x)) : __fpclassifyd((double) (x)))

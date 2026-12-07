@@ -1,8 +1,8 @@
 #pragma once
 
 #include "Actor/Actor.hpp"
+#include "Actor/ActorItemDropper.hpp"
 #include "Actor/ActorProfile.hpp"
-#include "ActorPot.hpp"
 #include "global.h"
 #include "types.h"
 
@@ -11,10 +11,10 @@ public:
     /* 00 (base) */
     /* 60 */
 
-    ModelRender_ov031_0211578c(const G3d_Model *model, unk32 param1, unk32 param2);
+    ModelRender_ov031_0211578c(const G3d_Model* model, unk32 param1, unk32 param2);
 
     // data_ov031_0211578c
-    /* 1C */ virtual void vfunc_1C(G3d_RenderState *param1) override;
+    /* 1C */ virtual void vfunc_1C(G3d_RenderState* param1) override;
 
     void func_ov031_02102c00();
 };
@@ -31,7 +31,7 @@ enum ActorItemFlowerState_ {
     ActorItemFlowerState_Max,
 };
 
-class ActorItemFlower : public Actor_ov031_02113fd4 {
+class ActorItemFlower : public ActorItemDropper {
 public:
     /* 000 (base) */
     /* 110 */ ModelRender_ov031_0211578c mUnk_110;
@@ -66,7 +66,7 @@ public:
 
     ActorProfileItemFlower();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileItemFlower *GetProfile();
+    static ActorProfileItemFlower* GetProfile();
 };

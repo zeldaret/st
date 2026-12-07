@@ -7,8 +7,8 @@ import re
 import sys
 from pathlib import Path
 
-if len(sys.argv) == 1:
-    print("usage: sincostable_relocs_fixer.py <eur|eur1|usa|jp|>")
+if len(sys.argv) < 4:
+    print("usage: relocs_fixer.py <eur|eur1|usa|jp|> symbol next_addr")
     sys.exit(1)
 
 VERSION: str = sys.argv[1]
@@ -28,15 +28,22 @@ def fix_relocs(base_addr: int, fake_addr: int):
         reloc_file.write_text(relocs.replace(f"to:0x{fake_addr:08x}", f"to:0x{base_addr:08x} add:0x{offset:x}"))
 
 
-def main():
-    sym_file = CONFIG_DIR / "symbols.txt"
-    symbols = sym_file.read_text()
-    assert "FX_SinCosTable_ kind:data" in symbols, "`FX_SinCosTable_` not found"
+def get_symbols_txt_path():
+    if sys.argv[2].startswith("data_ov"):
+        return f"overlays/{sys.argv[2].split('_')[1]}/symbols.txt"
 
-    sym_addr_match = re.search(r"FX_SinCosTable_\skind:data\((any|byte[(16384|0x4000)])\)\saddr:0x([a-fA-F0-9]*)", symbols, re.DOTALL)
+    return "symbols.txt"
+
+
+def main():
+    sym_file = CONFIG_DIR / get_symbols_txt_path()
+    symbols = sym_file.read_text()
+    assert f"{sys.argv[2]} kind:data" in symbols, f"`{sys.argv[2]}` not found"
+
+    sym_addr_match = re.search(fr"{sys.argv[2]}\skind:data\((any|byte[(16384|0x4000)])\)\saddr:0x([a-fA-F0-9]*)", symbols, re.DOTALL)
     assert sym_addr_match is not None, "symbol address not found"
     sym_addr = int(sym_addr_match.group(2), 16)
-    sym_addr_next = sym_addr + (8192 * 2) # fx16[8192] = 0x4000 bytes
+    sym_addr_next = int(sys.argv[3], 16)
 
     assert f"addr:0x{sym_addr_next:08x}" in symbols, "next symbol not found"
     sym_list_match = re.search(fr"addr:0x{sym_addr:08x}(.*)addr:0x{sym_addr_next:08x}", symbols, re.DOTALL)

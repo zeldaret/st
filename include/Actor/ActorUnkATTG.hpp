@@ -34,7 +34,7 @@ public:
 
     ActorProfileUnkATTG();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkATTG *GetProfile();
+    static ActorProfileUnkATTG* GetProfile();
 };

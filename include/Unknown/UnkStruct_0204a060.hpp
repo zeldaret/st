@@ -74,7 +74,7 @@ public:
 
     void func_020183c0(void);
     bool func_020183d4(bool param1, GameModeCreateCallback createFunc, unk32 param3);
-    static GameModeFileSelect *func_02018424(void);
+    static GameModeFileSelect* func_02018424(void);
 
     // data_02044048 vtable
     /* 00 */ virtual ~UnkStruct_0204a060() override;

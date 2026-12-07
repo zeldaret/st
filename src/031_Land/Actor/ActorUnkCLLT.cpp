@@ -3,7 +3,7 @@
 
 DECL_PROFILE(ActorProfileUnkCLLT);
 
-Actor *ActorProfileUnkCLLT::Create() {
+Actor* ActorProfileUnkCLLT::Create() {
     return new(HeapIndex_2) ActorUnkCLLT();
 }
 
@@ -11,7 +11,7 @@ ActorProfileUnkCLLT::ActorProfileUnkCLLT() :
     ActorProfile(ActorId_CLLT) {}
 
 ActorUnkCLLT::ActorUnkCLLT() :
-    mUnk_9C(*(unk32 *) this) {}
+    mUnk_9C(*(unk32*) this) {}
 
 void ActorUnkCLLT::vfunc_58() {
     if (!data_ov000_020b504c.func_ov000_0206807c(this->mUnk_5C.mUnk_20, &this->mUnk_9C)) {
@@ -30,11 +30,11 @@ void ActorUnkCLLT::vfunc_5C() {
 
 void ActorUnkCLLT::vfunc_60(ActorState state) {
     if (state == ActorUnkCLLTState_1) {
-        Actor *actor = this->func_ov031_020e3df8();
+        Actor* actor = this->func_ov031_020e3df8();
 
         if (actor != NULL) {
             u32 actorRef = actor->mRef.Get32();
-            u32 thisRef  = *(vu32 *) &this->mRef;
+            u32 thisRef  = *(vu32*) &this->mRef;
 
             this->mUnk_9C.mUnk_2C.data = actorRef;
             this->mUnk_9C.mUnk_30.data = thisRef;

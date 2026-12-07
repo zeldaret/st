@@ -1,10 +1,10 @@
 #include "Actor/ActorLobarrierShield.hpp"
 #include "Actor/Actor.hpp"
 #include "Actor/ActorId.hpp"
+#include "Actor/ActorItemWhip.hpp"
 #include "Actor/ActorLobarrier.hpp"
 #include "Actor/ActorManager.hpp"
 #include "Actor/ActorShotArrow.hpp"
-#include "Actor/ActorUnkITWP.hpp"
 #include "CommonFuncs.hpp"
 #include "Physics/Sphere.hpp"
 #include "RefStruct.hpp"
@@ -62,7 +62,7 @@ static PTMF<ActorLobarrierShield> data_ov063_02163110[ActorLobarrierShieldState_
 
 DECL_PROFILE(ActorProfileLobarrierShield);
 
-Actor *ActorProfileLobarrierShield::Create() {
+Actor* ActorProfileLobarrierShield::Create() {
     return new(HeapIndex_2) ActorLobarrierShield();
 }
 
@@ -72,18 +72,18 @@ ActorProfileLobarrierShield::ActorProfileLobarrierShield() :
     mUnk_04.radius = FX32_HALF;
 }
 
-UnkStruct_ov063_021631a0::UnkStruct_ov063_021631a0(G3d_Model *pModel) :
+UnkStruct_ov063_021631a0::UnkStruct_ov063_021631a0(G3d_Model* pModel) :
     UnkStruct_ov000_020b3268(pModel),
     mUnk_6C(this->ModelRender::func_ov000_02057f18(data_ov063_02162568)) {}
 
-ActorLobarrierShield_150::ActorLobarrierShield_150(Actor *param1) :
+ActorLobarrierShield_150::ActorLobarrierShield_150(Actor* param1) :
     Actor_C4(param1, 1) {
     mUnk_20 = param1;
     mUnk_04 = 1;
 }
 
 bool ActorLobarrierShield_150::vfunc_00(RefStruct ref, unk32 param2) {
-    ActorLobarrierShield *actor = (ActorLobarrierShield *) mUnk_20;
+    ActorLobarrierShield* actor = (ActorLobarrierShield*) mUnk_20;
     if (actor->mUnk_1F4 == 0) {
         bool cond = true;
         if ((u32) actor->mState != ActorLobarrierShieldState_LyingOnGround &&
@@ -103,26 +103,26 @@ bool ActorLobarrierShield_150::vfunc_00(RefStruct ref, unk32 param2) {
 }
 
 bool ActorLobarrierShield_150::vfunc_04() {
-    ((ActorLobarrierShield *) mUnk_20)->func_ov063_0215b854();
+    ((ActorLobarrierShield*) mUnk_20)->func_ov063_0215b854();
     return Actor_C4::vfunc_04();
 }
 
-void ActorLobarrierShield_150::vfunc_0C(VecFx32 *param1) {
-    ((ActorLobarrierShield *) mUnk_20)->func_ov063_0215b8e8(param1);
+void ActorLobarrierShield_150::vfunc_0C(VecFx32* param1) {
+    ((ActorLobarrierShield*) mUnk_20)->func_ov063_0215b8e8(param1);
     Actor_C4::vfunc_0C(param1);
 }
 
-ActorLobarrierShield_174::ActorLobarrierShield_174(Actor *param1) {
+ActorLobarrierShield_174::ActorLobarrierShield_174(Actor* param1) {
     mUnk_04 = 0;
     mUnk_2C = param1;
 }
 
-void ActorLobarrierShield_174::vfunc_10(const Actor *actor) {
-    ((ActorLobarrierShield *) mUnk_2C)->func_ov063_0215b724();
+void ActorLobarrierShield_174::vfunc_10(const Actor* actor) {
+    ((ActorLobarrierShield*) mUnk_2C)->func_ov063_0215b724();
     this->UnkStruct_ov031_Items_01::vfunc_10(actor);
 }
 
-void ActorLobarrierShield::func_ov063_0215acec(RefStruct *ref1, RefStruct ref2) {
+void ActorLobarrierShield::func_ov063_0215acec(RefStruct* ref1, RefStruct ref2) {
     ActorParams params;
 
     params.mUnk_28 = 0;
@@ -148,14 +148,14 @@ ActorLobarrierShield::ActorLobarrierShield() :
     mUnk_124.mUnk_04 = 0;
     SET_FLAG2(mUnk_124.mUnk_04, ActorFlag_13);
     mUnk_124.mUnk_24 = true;
-    mUnk_38          = (Actor_38 *) &mUnk_1E8;
+    mUnk_38          = (Actor_38*) &mUnk_1E8;
     mUnk_38->mUnk_08 = 4;
     mUnk_A8          = &data_ov063_02162558;
 }
 
 bool ActorLobarrierShield::Init(unk32 param1) {
 #pragma unused(param1)
-    this->lobarrier = (ActorLobarrier *) gpActorManager->func_01fff3b4(mUnk_5C.mUnk_28);
+    this->lobarrier = (ActorLobarrier*) gpActorManager->func_01fff3b4(mUnk_5C.mUnk_28);
 
     mUnk_0B0.func_ov000_02057c38(6, 2);
     mUnk_0B0.func_ov000_0209a7b8(this, (UnkSystem4_UnkCallback) ActorLobarrierShield::func_ov063_0215b99c);
@@ -200,7 +200,7 @@ void ActorLobarrierShield::func_ov063_0215afa4() {
 }
 
 void ActorLobarrierShield::func_ov063_0215afb8() {
-    ActorUnkITWP *otherActor = (ActorUnkITWP *) gpActorManager->func_01fff3b4(mUnk_1E4);
+    ActorItemWhip* otherActor = (ActorItemWhip*) gpActorManager->func_01fff3b4(mUnk_1E4);
     if (otherActor == NULL) {
         this->SetState(ActorLobarrierShieldState_Releasing);
         return;
@@ -208,7 +208,7 @@ void ActorLobarrierShield::func_ov063_0215afb8() {
 
     mUnk_1A4 = otherActor->mUnk_154;
 
-    VecFx32 vec = otherActor->mUnk_0E8;
+    VecFx32 vec = otherActor->mUnk_94[7].mVec.vec;
     mPos.x      = vec.x;
     mPos.y      = vec.y;
     mPos.z      = vec.z;
@@ -221,7 +221,7 @@ void ActorLobarrierShield::func_ov063_0215b054() {
     mVel.x = mUnk_1D8.vec.x;
     mVel.y = FX_F32_TO_FX32(0.0f);
     mVel.z = mUnk_1D8.vec.z;
-    UNSET_FLAG2(*(s16 *) &mUnk_44, ActorFlag_5);
+    UNSET_FLAG2(*(s16*) &mUnk_44, ActorFlag_5);
     this->mTimer.Reset();
 }
 
@@ -321,7 +321,7 @@ void ActorLobarrierShield::Update() {
         this->mUnk_150.mUnk_0E.y = var_r6;
         this->mUnk_150.mUnk_0E.z = var_r5;
 
-        VecFx32 *var_r0 = data_027e0ce0->func_01fff148(PlayerType_Link);
+        VecFx32* var_r0 = data_027e0ce0->func_01fff148(PlayerType_Link);
 
         // probably a disabled debug print that still ends up messing the codegen
         (void) ((f32) this->lobarrier->mUnk_25C.z);
@@ -344,7 +344,7 @@ void ActorLobarrierShield::Update() {
         this->mUnk_150.mUnk_0E.y = var_r6;
         this->mUnk_150.mUnk_0E.z = var_r5;
 
-        VecFx32 *var_r0 = data_027e0ce0->func_01fff148(PlayerType_Link);
+        VecFx32* var_r0 = data_027e0ce0->func_01fff148(PlayerType_Link);
 
         // same as above
         (void) ((f32) this->mUnk_1CC.vec.z);
@@ -366,7 +366,7 @@ void ActorLobarrierShield::Update() {
                 data_027e0d38->func_ov031_020d9c44(data_ov000_020aed00[0]);
                 break;
             case 11: {
-                Actor *pActor = gpActorManager->func_01fff3b4(this->mUnk_124.mUnk_0C);
+                Actor* pActor = gpActorManager->func_01fff3b4(this->mUnk_124.mUnk_0C);
 
                 if (pActor->GetActorId() == ActorId_RollingStone) {
                     this->func_ov063_0215b724();
@@ -414,7 +414,7 @@ void ActorLobarrierShield::vfunc_2C(unk32 param1) {
     }
 }
 
-void ActorLobarrierShield::func_ov063_0215b6c8(VecFx32 *param1, UnkAngleStruct angle) {
+void ActorLobarrierShield::func_ov063_0215b6c8(VecFx32* param1, UnkAngleStruct angle) {
     VecFx32 vec = *param1;
 
     this->mPos.x = vec.x;
@@ -436,7 +436,7 @@ void ActorLobarrierShield::func_ov063_0215b724() {
     data_027e09a8->func_ov000_02071b30(0x9865, &mPos, 0);
 }
 
-void ActorLobarrierShield::vfunc_10(Sphere *param1) const {
+void ActorLobarrierShield::vfunc_10(Sphere* param1) const {
     if (this->lobarrier != NULL) {
         this->lobarrier->vfunc_10(param1);
         return;
@@ -457,7 +457,7 @@ void ActorLobarrierShield::func_ov063_0215b814(RefStruct ref) {
 
 void ActorLobarrierShield::func_ov063_0215b854(void) {
     if (this->lobarrier != NULL) {
-        ActorLobarrier *actorCans = this->lobarrier;
+        ActorLobarrier* actorCans = this->lobarrier;
 
         VecFx32 vec = actorCans->mPos;
 
@@ -483,7 +483,7 @@ void ActorLobarrierShield::func_ov063_0215b854(void) {
     this->SetState(ActorLobarrierShieldState_Grabbed);
 }
 
-void ActorLobarrierShield::func_ov063_0215b8e8(const VecFx32 *param1) {
+void ActorLobarrierShield::func_ov063_0215b8e8(const VecFx32* param1) {
     if (this->lobarrier != NULL) {
         this->lobarrier->func_ov063_0215a428();
 
@@ -503,7 +503,7 @@ void ActorLobarrierShield::func_ov063_0215b8e8(const VecFx32 *param1) {
         mUnk_150.mUnk_04 = 0;
 #endif
 
-        mUnk_1D8.vec.x = *(vs32 *) &param1->x;
+        mUnk_1D8.vec.x = *(vs32*) &param1->x;
         mUnk_1D8.vec.y = param1->y;
         mUnk_1D8.vec.z = param1->z;
 
@@ -511,7 +511,7 @@ void ActorLobarrierShield::func_ov063_0215b8e8(const VecFx32 *param1) {
     }
 }
 
-void ActorLobarrierShield::func_ov063_0215b99c(ActorLobarrierShield *param1, UnkStruct_func_ov063_0215a678 *param2) {
+void ActorLobarrierShield::func_ov063_0215b99c(ActorLobarrierShield* param1, UnkStruct_func_ov063_0215a678* param2) {
     unk32 var1;
     if ((param2->mUnk_08 & 0x10) != 0) {
         var1 = param2->mUnk_AE;
@@ -519,7 +519,7 @@ void ActorLobarrierShield::func_ov063_0215b99c(ActorLobarrierShield *param1, Unk
         var1 = -1;
     }
 
-    u8 *var2 = ((u8 *) param2->mUnk_04);
+    u8* var2 = ((u8*) param2->mUnk_04);
 
     // Can probably use a ternary instead of var1
     if (var1 != param1->mUnk_0B0.mUnk_6C) {

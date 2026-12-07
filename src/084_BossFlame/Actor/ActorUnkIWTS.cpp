@@ -5,7 +5,7 @@
 
 DECL_PROFILE(ActorProfileUnkIWTS);
 
-Actor *ActorProfileUnkIWTS::Create() {
+Actor* ActorProfileUnkIWTS::Create() {
     return new(HeapIndex_2) ActorUnkIWTS();
 }
 
@@ -49,7 +49,7 @@ void ActorUnkIWTS::func_ov084_02152cd8(void) {}
 void ActorUnkIWTS::func_ov084_02152cec(void) {}
 void ActorUnkIWTS::func_ov084_02152d10(void) {}
 void ActorUnkIWTS::func_ov084_02153018(void) {}
-bool ActorUnkIWTS::func_ov084_02153064(RefStruct *, MtxFx43 **) {}
+bool ActorUnkIWTS::func_ov084_02153064(RefStruct*, MtxFx43**) {}
 void ActorUnkIWTS::func_ov084_021530d4(void) {}
 void ActorUnkIWTS::func_ov084_0215315c(void) {}
 void ActorUnkIWTS::func_ov084_02153194(void) {}

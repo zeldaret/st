@@ -8,15 +8,15 @@
 
 #include <nitro/math.h>
 
-UnkStruct_027e0ce0_40::UnkStruct_027e0ce0_40(bool param1, UnkStruct_027e0ce0_20 *param2, ItemFlag *pEquippedItem,
-                                             ItemManager *pItemMgr) :
+UnkStruct_027e0ce0_40::UnkStruct_027e0ce0_40(bool param1, UnkStruct_027e0ce0_20* param2, ActorId* pPhantomId,
+                                             ItemManager* pItemMgr) :
     UnkStruct_027e0ce0_40_Base(-1, param2, pItemMgr),
     mUnk_14C(gOverlayManager.IsPlayerSub() ? new(HeapIndex_1) UnkStruct_027e0ce0_40_14C() : NULL),
     mUnk_150(data_027e09a4->IsCastleOrTown() ? new(HeapIndex_1) UnkStruct_027e0ce0_40_150() : NULL),
     mPlayer(-1, pItemMgr, this, this->mUnk_150),
-    mpZelda(gOverlayManager.IsPlayerSub() ? new(HeapIndex_1) PlayerZeldaActor(pItemMgr, this, this->mUnk_150, pEquippedItem)
+    mpZelda(gOverlayManager.IsPlayerSub() ? new(HeapIndex_1) PlayerZeldaActor(pItemMgr, this, this->mUnk_150, pPhantomId)
                                           : NULL),
-    mEquippedItem(*pEquippedItem),
+    mPhantomId(*pPhantomId),
     mIsSceneTowerInsideStairs(data_027e09a4->IsTowerInsideStairs()),
     mIsSceneTowerOutsideStairs(data_027e09a4->IsTowerOutsideStairs()),
     mIsSceneBossByrne(data_027e09a4->IsBossByrne()),
@@ -64,9 +64,9 @@ void UnkStruct_027e0ce0_40::func_ov101_02183004() {
     this->mPlayer.func_ov001_020bcba8();
 }
 
-void UnkStruct_027e0ce0_40::func_ov101_02183024(const UnkStruct_ov001_020c40f4 *param1, const UnkStruct_ov001_020c40f4 *param2,
-                                                unk32 param3, unk32 param4, ItemManager *pItemMgr,
-                                                UnkStruct_027e0ce0_30 *param6, bool param7, bool param8) {
+void UnkStruct_027e0ce0_40::func_ov101_02183024(const UnkStruct_ov001_020c40f4* param1, const UnkStruct_ov001_020c40f4* param2,
+                                                unk32 param3, unk32 param4, ItemManager* pItemMgr,
+                                                UnkStruct_027e0ce0_30* param6, bool param7, bool param8) {
     bool var_r7 = false;
 
     if (this->mpZelda != NULL) {
@@ -79,7 +79,7 @@ void UnkStruct_027e0ce0_40::func_ov101_02183024(const UnkStruct_ov001_020c40f4 *
                 if (this->mIsSceneTowerInsideStairs || this->mIsSceneTowerOutsideStairs || this->mIsSceneBossByrne) {
                     var_r7 = true;
 
-                    if (this->mEquippedItem == ItemFlag_Nothing) {
+                    if (this->mPhantomId == ActorId_None) {
                         var_r7 = false;
                     }
 

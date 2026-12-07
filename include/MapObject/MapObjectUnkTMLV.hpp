@@ -30,7 +30,7 @@ public:
     MapObjectProfileUnkTMLV();
     ~MapObjectProfileUnkTMLV();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkTMLV *GetProfile();
+    static MapObjectProfileUnkTMLV* GetProfile();
 };

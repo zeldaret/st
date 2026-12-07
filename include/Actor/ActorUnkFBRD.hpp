@@ -29,15 +29,15 @@ public:
 class ActorUnkFBRD_1F8 : public UnkStruct_ov031_Items_00_Base {
 public:
     /* 00 (base) */
-    /* 04 */ ActorUnkFBRD *mUnk_04;
+    /* 04 */ ActorUnkFBRD* mUnk_04;
     /* 08 */ bool mUnk_08;
     /* 09 */ bool mUnk_09;
     /* 10 */
     /* 1C */
 
-    ActorUnkFBRD_1F8(ActorUnkFBRD *actor);
+    ActorUnkFBRD_1F8(ActorUnkFBRD* actor);
 
-    /* 08 */ virtual bool vfunc_08(const UnkStruct_ov031_020f3310 *param1, unk32 param2) override;
+    /* 08 */ virtual bool vfunc_08(const UnkStruct_ov031_020f3310* param1, unk32 param2) override;
     /* 10 */ virtual bool vfunc_10(RefStruct param1, unk32 param2) override;
 };
 
@@ -47,12 +47,12 @@ public:
     /* 20 */
     /* 1EC */ Actor_Derived1_94 mUnk_1EC;
     /* 1F8 */ ActorUnkFBRD_1F8 mUnk_1F8;
-    /* 254 */ ActorUnkFBRD_204 *mUnk_204;
+    /* 254 */ ActorUnkFBRD_204* mUnk_204;
     /* 208 */ unk8 mUnk_208[0x24];
     /* 22C */ VecFx32Cpp mUnk_22C;
     /* 238 */ VecFx32Cpp mUnk_238;
 
-    ActorUnkFBRD_1CC(ActorUnkFBRD *actor) :
+    ActorUnkFBRD_1CC(ActorUnkFBRD* actor) :
         mUnk_1F8(actor),
         mUnk_204(NULL),
         mUnk_22C(data_027e07d4),
@@ -60,7 +60,7 @@ public:
         this->mUnk_04 = 0x13119;
     }
 
-    /* 04 */ virtual unk32 vfunc_04(RefStruct param1, unk32 param2, unk32 param3, unk32 *param4) override;
+    /* 04 */ virtual unk32 vfunc_04(RefStruct param1, unk32 param2, unk32 param3, unk32* param4) override;
 };
 
 class ActorUnkFBRD : public Actor {
@@ -92,8 +92,8 @@ public:
     void func_ov058_02149354();
     bool func_ov058_0214938c();
     bool func_ov058_021494c0();
-    static void func_ov058_0214951c(VecFx32 *vec);
-    void func_ov058_02149574(MtxFx33 *param1);
+    static void func_ov058_0214951c(VecFx32* vec);
+    void func_ov058_02149574(MtxFx33* param1);
     void func_ov058_021495fc();
     void func_ov058_021496e4();
     void func_ov058_021498b4();
@@ -115,7 +115,7 @@ public:
 
     ActorProfileUnkFBRD();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkFBRD *GetProfile();
+    static ActorProfileUnkFBRD* GetProfile();
 };

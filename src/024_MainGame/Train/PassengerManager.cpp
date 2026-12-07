@@ -126,11 +126,11 @@ AdventureFlag PassengerManager::GetFailFlag(ActorId actorId) {
     return AdventureFlag_Nothing;
 }
 
-PassengerManager *PassengerManager::Create() {
+PassengerManager* PassengerManager::Create() {
     return new(HeapIndex_1) PassengerManager();
 }
 
-void PassengerManager::func_ov024_020d41bc(const UnkStruct_Param1 *param1) {
+void PassengerManager::func_ov024_020d41bc(const UnkStruct_Param1* param1) {
     this->mPassenger.mActorId    = param1->actorId;
     this->mPassenger.mUnk_04     = param1->mUnk_04;
     this->mPassenger.mSceneIndex = (s16) param1->sceneIndex;
@@ -140,7 +140,7 @@ void PassengerManager::func_ov024_020d41bc(const UnkStruct_Param1 *param1) {
     this->func_ov024_020d4228();
 }
 
-void PassengerManager::func_ov024_020d41f4(UnkStruct_Param1 *param1) {
+void PassengerManager::func_ov024_020d41f4(UnkStruct_Param1* param1) {
     param1->actorId    = this->mPassenger2.mActorId;
     param1->mUnk_04    = this->mPassenger2.mUnk_04;
     param1->sceneIndex = this->mPassenger2.mSceneIndex;
@@ -284,8 +284,8 @@ ActorId PassengerManager::GetActorId() {
     return this->mPassenger.mActorId;
 }
 
-PassengerManager *PassengerManager::GetInstance() {
-    PassengerManager *pPassengerManager = this;
+PassengerManager* PassengerManager::GetInstance() {
+    PassengerManager* pPassengerManager = this;
 
     if (!this->CanCompleteTrip() && !this->IsCaughtByPirates()) {
         pPassengerManager = NULL;

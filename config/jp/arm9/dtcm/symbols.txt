@@ -128,7 +128,7 @@ data_027e0d2c kind:bss addr:0x027e0d2c
 data_027e0d30 kind:bss addr:0x027e0d30
 data_027e0d34 kind:bss addr:0x027e0d34
 data_027e0d38 kind:bss addr:0x027e0d38
-data_027e0d3c kind:bss addr:0x027e0d3c
+gpActorUnkZLSL kind:bss addr:0x027e0d3c
 data_027e0d40 kind:bss addr:0x027e0d40
 data_027e0d44 kind:bss addr:0x027e0d44
 data_027e0d48 kind:bss addr:0x027e0d48

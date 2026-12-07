@@ -32,7 +32,7 @@ void UnkStruct_ov031_02112b40::func_ov031_020da5ec() {
     this->mUnk_1A   = false;
 }
 
-bool UnkStruct_ov031_02112b40::vfunc_08(const UnkStruct_ov031_020f3310 *param1, unk32 param2) {
+bool UnkStruct_ov031_02112b40::vfunc_08(const UnkStruct_ov031_020f3310* param1, unk32 param2) {
 #pragma unused(param2)
 
     if (((param1->mUnk_04->mUnk_24[param1->mUnk_00->mUnk_06] >> 0x16) & 0x01) == 0x01) {
@@ -56,8 +56,8 @@ bool UnkStruct_ov031_02112b40::vfunc_08(const UnkStruct_ov031_020f3310 *param1, 
     return true;
 }
 
-bool UnkStruct_ov031_02112b40::vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4 *param2, const VecFx32 *param3,
-                                        const VecFx32 *param4) {
+bool UnkStruct_ov031_02112b40::vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4* param2, const VecFx32* param3,
+                                        const VecFx32* param4) {
     RefStruct sp18[2];
     MapObjRef sp14[2];
     MapObjRef sp8;
@@ -78,7 +78,7 @@ bool UnkStruct_ov031_02112b40::vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4 
         if (sp18[0].common.unk_00 == 0x1000) {
             sp14[1]            = sp18[0].moRef;
             sp2                = sp14[1].GetUnk02();
-            MapObject *pMapObj = gpMapObjManager->func_01fff498(sp2);
+            MapObject* pMapObj = gpMapObjManager->func_01fff498(sp2);
 
             if (pMapObj != NULL) {
                 switch (pMapObj->GetMapObjectId()) {
@@ -113,7 +113,7 @@ bool UnkStruct_ov031_02112b40::vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4 
                 }
             }
         } else if (sp18[0].common.type == 1) {
-            Actor *pActor = gpActorManager->func_01fff3b4(ref);
+            Actor* pActor = gpActorManager->func_01fff3b4(ref);
 
             if (pActor != NULL) {
                 switch (pActor->GetActorId()) {
@@ -146,7 +146,7 @@ bool UnkStruct_ov031_02112b40::vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4 
                 //! TODO: fake match, stack is annoying
                 sp14[-2]           = ref.Copy().moRef;
                 sp0                = sp14[-2].GetUnk02();
-                MapObject *temp_r5 = gpMapObjManager->func_01fff498(sp0);
+                MapObject* temp_r5 = gpMapObjManager->func_01fff498(sp0);
 
                 switch (temp_r5->GetMapObjectId()) {
                     case MapObjectId_BLCC:
@@ -176,17 +176,17 @@ bool UnkStruct_ov031_02112b40::vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4 
     return false;
 }
 
-bool UnkStruct_ov031_02112b40::func_ov031_020daaec(const UnkStruct_ov031_020e5d18_00 *param1, Sphere *pSphere) {
+bool UnkStruct_ov031_02112b40::func_ov031_020daaec(const UnkStruct_ov031_020e5d18_00* param1, Sphere* pSphere) {
     VecFx32 sp24;
     UnkStruct_ov031_020e5d18_00 spC;
     bool var_r0;
-    const VecFx32 *temp_r5;
+    const VecFx32* temp_r5;
     bool var_r6;
 
     var_r6        = true;
     this->mUnk_1A = true;
 
-    if (Actor::func_ov000_0207e294(&param1->mUnk_00, pSphere) == 0) {
+    if (Actor::func_ov000_0207e294(param1, pSphere) == 0) {
         var_r6 = false;
     }
 

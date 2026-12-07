@@ -16,7 +16,7 @@ extern const unk32 data_ov000_020afd14;
 extern unk32 data_ov000_020afd18;
 
 // https://decomp.me/scratch/jtWsb
-void UnkStruct_027e0ce0_30_00::func_ov017_020bbf7c(ItemManager *pItemMgr) {
+void UnkStruct_027e0ce0_30_00::func_ov017_020bbf7c(ItemManager* pItemMgr) {
     VecFx32 sp4C;
     UnkStackStruct2 sp2C;
     VecFx32 sp20;
@@ -40,9 +40,9 @@ void UnkStruct_027e0ce0_30_00::func_ov017_020bbf7c(ItemManager *pItemMgr) {
         if (this->mUnk_28 == 0) {
             if (data_027e09b8->func_ov000_020732dc(2) == 0 && data_0204a088->mUnk_04 == 1) {
                 if (data_0204a088->mUnk_08 == 2 || data_0204a088->mUnk_08 == 6) {
-                    UnkStruct_027e09bc_0C *temp_r8 = data_027e09bc->mUnk_04[1][0];
+                    UnkStruct_027e09bc_0C* temp_r8 = data_027e09bc->mUnk_04[1][0];
 
-                    UnkStackStruct2 *temp_r0_2 = func_ov000_02077590(0x1B);
+                    UnkStackStruct2* temp_r0_2 = func_ov000_02077590(0x1B);
                     sp2C                       = *temp_r0_2;
 
                     sp2C.s.mUnk_06 = temp_r8->func_ov000_02078698();
@@ -178,7 +178,7 @@ void UnkStruct_027e0ce0_30_00::func_ov017_020bbf7c(ItemManager *pItemMgr) {
         this->mUnk_18 = pItemMgr->func_ov000_020a8a74(this);
 
         if (this->mUnk_18 != 0) {
-            PlayerLinkActor *temp_r10_2 = (PlayerLinkActor *) this->mPlayerActors[PlayerType_Link];
+            PlayerLinkActor* temp_r10_2 = (PlayerLinkActor*) this->mPlayerActors[PlayerType_Link];
 
             if (var_r9 != 0) {
                 this->mUnk_00[PlayerType_Link].y = this->mPlayerActors[PlayerType_Zelda]->mPos.vec.y + 0x191F;
@@ -189,7 +189,7 @@ void UnkStruct_027e0ce0_30_00::func_ov017_020bbf7c(ItemManager *pItemMgr) {
             if (this->mUnk_18 == 0x0D) {
                 VecFx32_SubXZ(&this->mUnk_00[PlayerType_Link], &temp_r10_2->mPos.vec, &sp8);
 
-                PlayerLinkActor_9C *ptr = this->mPlayerActors[PlayerType_Link]->mUnk_90;
+                PlayerLinkActor_9C* ptr = this->mPlayerActors[PlayerType_Link]->mUnk_90;
                 s16 value1              = FX_Atan2Idx(sp8.x, sp8.z);
                 temp_r8_5               = func_ov000_0208832c(value1, ptr->func_ov000_02084944());
 
@@ -207,7 +207,7 @@ void UnkStruct_027e0ce0_30_00::func_ov017_020bbf7c(ItemManager *pItemMgr) {
                 }
             }
 
-            UnkStruct_027e09bc_0C *temp_r7 = data_027e09bc->mUnk_04[1][0];
+            UnkStruct_027e09bc_0C* temp_r7 = data_027e09bc->mUnk_04[1][0];
 
             if (this->mUnk_18 != this->mUnk_1C) {
                 temp_r7->func_ov000_02078534(&temp_r7->mUnk_040, 4);
@@ -220,7 +220,7 @@ void UnkStruct_027e0ce0_30_00::func_ov017_020bbf7c(ItemManager *pItemMgr) {
 
                     var_r7 = 0;
                 } else {
-                    UnkStackStruct_ov000_02084344 *temp_r0_10 = func_ov000_02084344(this->mUnk_18);
+                    UnkStackStruct_ov000_02084344* temp_r0_10 = func_ov000_02084344(this->mUnk_18);
                     temp_r7->func_ov000_02078aa4(this, temp_r0_10->mUnk_00, temp_r0_10->mUnk_02, temp_r0_10->mUnk_04);
 
                     var_r7 = 1;
@@ -243,7 +243,7 @@ void UnkStruct_027e0ce0_30_00::func_ov017_020bbf7c(ItemManager *pItemMgr) {
     }
 }
 
-void UnkStruct_027e0ce0_30::func_ov017_020bc5fc(ItemManager *pItemMgr) {
+void UnkStruct_027e0ce0_30::func_ov017_020bc5fc(ItemManager* pItemMgr) {
     if (this->mUnk_00 != NULL) {
         this->mUnk_00->func_ov017_020bbf7c(pItemMgr);
         return;

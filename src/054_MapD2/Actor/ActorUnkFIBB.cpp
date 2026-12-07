@@ -5,7 +5,7 @@
 
 DECL_PROFILE(ActorProfileUnkFIBB);
 
-Actor *ActorProfileUnkFIBB::Create() {
+Actor* ActorProfileUnkFIBB::Create() {
     return new(HeapIndex_2) ActorUnkFIBB();
 }
 

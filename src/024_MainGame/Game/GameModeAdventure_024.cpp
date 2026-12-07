@@ -26,10 +26,10 @@ void GameModeAdventure::vfunc_08() {
     data_ov000_020b504c.func_ov001_020be510();
     data_ov000_020b50c0.func_ov001_020bd854();
 
-    GameSaveSlot *pSaveFile = data_ov000_020b4eec.func_ov001_020be12c();
+    GameSaveSlot* pSaveFile = data_ov000_020b4eec.func_ov001_020be12c();
 
 #if IS_JP || IS_EUR1
-    SaveInfoData *pSaveInfoData = &pSaveFile->mInfoData;
+    SaveInfoData* pSaveInfoData = &pSaveFile->mInfoData;
 
     if (pSaveInfoData->sceneIndex == SceneIndex_f_ajito2) {
         pSaveInfoData->sceneIndex = SceneIndex_f_ajito;
@@ -72,8 +72,8 @@ void GameModeAdventure::vfunc_1C() {
 }
 
 void GameModeAdventure::vfunc_20() {
-    UnkStruct_027e09a4 *temp = data_027e09a4;
-    unk8 *ptr                = &data_0204a110.mUnk_DF2;
+    UnkStruct_027e09a4* temp = data_027e09a4;
+    unk8* ptr                = &data_0204a110.mUnk_DF2;
 
     if (data_0204a088->mUnk_120 & 1) {
         temp->func_ov017_020bb994(ptr);

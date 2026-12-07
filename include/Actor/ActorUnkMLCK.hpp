@@ -12,10 +12,10 @@ class ActorUnkMLCK;
 class ActorUnkMLCK_D8 : public ActorUnkTLKT_9C_Base {
 public:
     /* 00 (vtable) */
-    /* 08 */ ActorUnkMLCK *mUnk_08;
+    /* 08 */ ActorUnkMLCK* mUnk_08;
     /* 0C */
 
-    ActorUnkMLCK_D8(ActorUnkMLCK *actor) {
+    ActorUnkMLCK_D8(ActorUnkMLCK* actor) {
         this->mUnk_04b = true;
         this->mUnk_05  = true;
         this->mUnk_08  = actor;
@@ -46,7 +46,7 @@ struct ActorUnkMLCK_C4_00 {
 
 class ActorUnkMLCK_C4 {
 public:
-    /* 00 */ ActorUnkMLCK_C4_00 *mUnk_00;
+    /* 00 */ ActorUnkMLCK_C4_00* mUnk_00;
     /* 04 */ unk32 mUnk_04;
     /* 08 */ unk32 mUnk_08;
     /* 0C */ unk16 mUnk_0C;
@@ -74,8 +74,8 @@ public:
 class ActorUnkMLCK : public Actor, public FileSelectManager_UnkDrawBase {
 public:
     /* 00 (base) */
-    /* A0 */ ActorUnkMLCK_A0 *mUnk_A0[5];
-    /* B4 */ ActorUnkMLCK_A0 **mUnk_B4;
+    /* A0 */ ActorUnkMLCK_A0* mUnk_A0[5];
+    /* B4 */ ActorUnkMLCK_A0** mUnk_B4;
     /* B8 */ unk32 mUnk_B8;
     /* BC */ unk32 mUnk_BC;
     /* C0 */ Timer mUnk_C0;
@@ -114,7 +114,7 @@ public:
     void func_ov031_020faf24();
     void func_ov031_020fb104();
     void func_ov031_020fb11c();
-    void func_ov031_020fb1e8(ActorUnkMLCK_A0 *param1);
+    void func_ov031_020fb1e8(ActorUnkMLCK_A0* param1);
     bool func_ov031_020fb204(unk32 param1);
 };
 
@@ -124,7 +124,7 @@ public:
 
     ActorProfileUnkMLCK();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkMLCK *GetProfile();
+    static ActorProfileUnkMLCK* GetProfile();
 };

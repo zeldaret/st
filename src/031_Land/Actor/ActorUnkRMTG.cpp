@@ -8,7 +8,7 @@ extern const char data_ov031_02110ad0;
 
 DECL_PROFILE(ActorProfileUnkRMTG);
 
-Actor *ActorProfileUnkRMTG::Create() {
+Actor* ActorProfileUnkRMTG::Create() {
     return new(HeapIndex_2) ActorUnkRMTG();
 }
 
@@ -22,7 +22,7 @@ bool ActorUnkRMTG::Init(unk32 param1) {
     this->mPos.x -= FX_F32_TO_FX32(0.5f);
     this->mPos.z -= FX_F32_TO_FX32(0.5f);
 
-    MapManagerBase *data = gpCourseManager->mpMapMgr;
+    MapManagerBase* data = gpCourseManager->mpMapMgr;
 
     Vec2bCpp sp0;
     func_01ffedac(&sp0, &this->mPos);
@@ -38,7 +38,7 @@ bool ActorUnkRMTG::Init(unk32 param1) {
 }
 
 void ActorUnkRMTG::Setup() {
-    UnkStruct_027e09bc_0C *data = data_027e09bc->mUnk_04[1][0];
+    UnkStruct_027e09bc_0C* data = data_027e09bc->mUnk_04[1][0];
     data->func_ov000_0207834c(&this->mPos, func_ov000_02077590(0x7), 0x0);
 }
 

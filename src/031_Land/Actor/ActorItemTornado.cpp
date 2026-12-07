@@ -20,13 +20,13 @@ static const char data_ov031_02110a88[16] = "ef_tsumuji";
 
 static const Sphere data_ov031_02112fdc(0, FX_F32_TO_FX32(0.85f), 0, FX_F32_TO_FX32(0.8f));
 
-bool UnkStruct_ov031_02112ff4::vfunc_08(const UnkStruct_ov031_020f3310 *param1, unk32 param2) {
+bool UnkStruct_ov031_02112ff4::vfunc_08(const UnkStruct_ov031_020f3310* param1, unk32 param2) {
 #pragma unused(param2)
     return ((param1->mUnk_04->mUnk_24[param1->mUnk_00->mUnk_06] >> 0x1A) & 0x01) != 0x01;
 }
 
-bool UnkStruct_ov031_02112ff4::vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4 *param2, const VecFx32 *param3,
-                                        const VecFx32 *param4) {
+bool UnkStruct_ov031_02112ff4::vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4* param2, const VecFx32* param3,
+                                        const VecFx32* param4) {
 #pragma unused(param3, param4)
 
     if (((param2->mUnk_08 >> 0x1A) & 0x01) == 0x01) {
@@ -37,11 +37,11 @@ bool UnkStruct_ov031_02112ff4::vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4 
         MapObjRef sp4 = ref.moRef;
         Vec2bCpp sp0  = sp4.GetUnk02();
 
-        MapObject *temp_r5 = gpMapObjManager->func_01fff498(sp0);
+        MapObject* temp_r5 = gpMapObjManager->func_01fff498(sp0);
 
         switch (temp_r5->GetMapObjectId()) {
             case MapObjectId_SWWN:
-                ((ActorItemTornado *) this->mUnk_04)->func_ov031_020e6340(&temp_r5->mPos, 0x32, 0x04);
+                ((ActorItemTornado*) this->mUnk_04)->func_ov031_020e6340(&temp_r5->mPos, 0x32, 0x04);
                 break;
             case MapObjectId_STNE:
             case MapObjectId_Pot:
@@ -57,13 +57,13 @@ bool UnkStruct_ov031_02112ff4::vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4 
 
 void ActorItemTornado_17C::vfunc_00(unk32 param1, unk32 param2) {
 #pragma unused(param1, param2)
-    ActorItemTornado *pActor = (ActorItemTornado *) this->mUnk_14; //! TODO: conflicting types
+    ActorItemTornado* pActor = (ActorItemTornado*) this->mUnk_14; //! TODO: conflicting types
     pActor->mUnk_94.func_01ffc5a0(pActor->mUnk_1DC, pActor->mAngle, &this->mUnk_04);
 }
 
 DECL_PROFILE(ActorProfileItemTornado);
 
-Actor *ActorProfileItemTornado::Create() {
+Actor* ActorProfileItemTornado::Create() {
     return new(HeapIndex_2) ActorItemTornado();
 }
 
@@ -78,7 +78,7 @@ ActorItemTornado::ActorItemTornado() :
     mUnk_F4(data_027e0ce0->mUnk_1C->func_ov000_0208ee94(0x00, 0x01, data_ov031_02110a88, 0x00), this->mUnk_94.mpModel),
     mUnk_134(data_027e0ce0->mUnk_1C->func_ov000_0208ee94(0x00, 0x01, data_ov031_02110a88, 0x02), this->mUnk_94.mpModel),
     mUnk_174(this),
-    mUnk_17C((UnkStruct_ov000_0208f820 *) this), //! TODO: conflicting type
+    mUnk_17C((LinkStateBase*) this), //! TODO: conflicting type
     mUnk_1C0(0, 0, 0),
     mUnk_1CC(0x00),
     mUnk_1CE(false),
@@ -103,7 +103,7 @@ bool ActorItemTornado::Init(unk32 param1) {
 
     this->mUnk_44 = 0x1F;
 
-    this->mUnk_34          = (Sphere *) &data_ov031_02112fdc;
+    this->mUnk_34          = (Sphere*) &data_ov031_02112fdc;
     this->mUnk_194.mUnk_04 = this->mRef;
 
     this->mUnk_194.mUnk_0C.Init(this->mPos.x, this->mPos.y + FX_F32_TO_FX32(0.85f), this->mPos.z, FX_F32_TO_FX32(0.8f));
@@ -124,7 +124,7 @@ void ActorItemTornado::SetState(ActorState state) {
         case ActorItemTornadoState_Ending:
             data_027e09a8->func_ov000_02071b30(0x8D6D, &this->mPos, 0x0);
 
-            for (UnkSystem7 *ptr = this->mUnk_1E0; ptr != &this->mUnk_1E0[ARRAY_LEN(this->mUnk_1E0)]; ++ptr) {
+            for (UnkSystem7* ptr = this->mUnk_1E0; ptr != &this->mUnk_1E0[ARRAY_LEN(this->mUnk_1E0)]; ++ptr) {
                 ptr->func_ov000_020a0334();
             }
 
@@ -140,8 +140,7 @@ void ActorItemTornado::SetState(ActorState state) {
 }
 
 void ActorItemTornado::func_ov031_020e5d18(unk32 param1) {
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+    this->UpdatePos();
 
     if (this->mUnk_1D2 != 0x0) {
         --this->mUnk_1D2;
@@ -171,8 +170,8 @@ void ActorItemTornado::func_ov031_020e5d18(unk32 param1) {
         case ActorItemTornadoState_Moving:
             data_027e09a8->func_ov000_02071d34(&this->mRef, 0x8D6C, &this->mPos, 0x0);
 
-            for (UnkSystem7 *ptr = this->mUnk_1E0; ptr != &this->mUnk_1E0[ARRAY_LEN(this->mUnk_1E0)]; ++ptr) {
-                UnkSystem7_UnkStruct_00 *data = ptr->mUnk_00;
+            for (UnkSystem7* ptr = this->mUnk_1E0; ptr != &this->mUnk_1E0[ARRAY_LEN(this->mUnk_1E0)]; ++ptr) {
+                UnkSystem7_UnkStruct_00* data = ptr->mUnk_00;
 
                 if (data != NULL) {
                     data->mUnk_28.x = this->mPos.x + data->mUnk_20->mUnk_00->mUnk_04.x;
@@ -254,7 +253,7 @@ void ActorItemTornado::func_ov031_020e5d18(unk32 param1) {
         var_sp0C.func_01ffe6c4(this->mRef, &this->mPos, &this->mPrevPos, this->mUnk_44, &this->mPos, &this->mUnk_174);
 
         unk32 temp_r5 = Actor::func_ov000_0207df88(&var_sp0C, this->mUnk_30, 4);
-        var_r0        = temp_r5 | Actor::func_ov000_0207e294(&var_sp0C.mUnk_00, this->mUnk_30);
+        var_r0        = temp_r5 | Actor::func_ov000_0207e294(&var_sp0C, this->mUnk_30);
         this->mUnk_46 = var_r0;
     }
 
@@ -298,7 +297,7 @@ void ActorItemTornado::vfunc_2C(unk32 param1) {
     }
 
     u32 var_r7;
-    G3d_Model *var_r8 = this->mUnk_94.mpModel;
+    G3d_Model* var_r8 = this->mUnk_94.mpModel;
     func_0200ef9c(var_r8, var_r1);
 
     for (var_r7 = 0x0; var_r7 < this->mUnk_1D1; ++var_r7) {
@@ -334,7 +333,7 @@ bool ActorItemTornado::func_ov031_020e6314(u16 param1) {
     return true;
 }
 
-bool ActorItemTornado::func_ov031_020e6340(const VecFx32 *param1, unk16 param2, unk16 param3) {
+bool ActorItemTornado::func_ov031_020e6340(const VecFx32* param1, unk16 param2, unk16 param3) {
     if (this->mState == ActorItemTornadoState_Ending) {
         return false;
     }

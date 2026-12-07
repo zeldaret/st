@@ -1,8 +1,8 @@
 #pragma once
 
-#include "Actor/ActorUnkZLSL_ZSRS.hpp"
 #include "Actor_Derived1.hpp"
-#include "Unknown/UnkStruct_027e09c0.hpp"
+#include "Unknown/UnkStruct_ov000_020b31f0.hpp"
+#include "Unknown/UnkStruct_ov031_Items.hpp"
 
 class ActorCharacter;
 
@@ -23,17 +23,17 @@ class ActorCharacter_12C : public UnkStruct_ov031_Items_00 {
 public:
     /* 00 (base) */
     /* 04 */ PAD(0x04, 0x08);
-    /* 08 */ ActorCharacter *mUnk_08;
+    /* 08 */ ActorCharacter* mUnk_08;
     /* 0C */ VecFx16Cpp mUnk_0C;
     /* 12 */
 
-    ActorCharacter_12C(ActorCharacter *param1);
+    ActorCharacter_12C(ActorCharacter* param1);
 
     /* 00 */ virtual ~ActorCharacter_12C() override;
 
-    /* 08 */ virtual bool vfunc_08(const UnkStruct_ov031_020f3310 *param1, unk32 param2) override;
-    /* 0C */ virtual bool vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4 *param2, const VecFx32 *param3,
-                                   const VecFx32 *param4) override;
+    /* 08 */ virtual bool vfunc_08(const UnkStruct_ov031_020f3310* param1, unk32 param2) override;
+    /* 0C */ virtual bool vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4* param2, const VecFx32* param3,
+                                   const VecFx32* param4) override;
 };
 
 class ActorCharacter : public Actor_Derived1 {
@@ -48,10 +48,10 @@ public:
     /* 140 */ unk32 mUnk_140;
     /* 14C */ Cylinder mUnk_144;
     /* 158 */ u8 mUnk_158;
-    /* 15C */ unk32 *mUnk_15C;
+    /* 15C */ unk32* mUnk_15C;
     /* 160 */
 
-    ActorCharacter(ModelRender *param1, UnkStruct_ov000_020b31f0 *param2);
+    ActorCharacter(ModelRender* param1, UnkStruct_ov000_020b31f0* param2);
 
     // _ZTV19data_ov031_021132a8
     /* 020 */ virtual void Update() override;
@@ -90,7 +90,7 @@ class ActorCharacter_Derived1_160 : public UnkStruct_ov000_020b31f0 {
 public:
     /* 00 */
 
-    ActorCharacter_Derived1_160(UnkSystem5 *param1, UnkSystem5 *param2, ModelRender *param3, UnkActorFileSystem2 *param4) :
+    ActorCharacter_Derived1_160(UnkSystem5* param1, UnkSystem5* param2, ModelRender* param3, UnkActorFileSystem2* param4) :
         UnkStruct_ov000_020b31f0(param1, param2, param3, param4) {}
 };
 
@@ -110,7 +110,7 @@ public:
     /* 20C */ ActorCharacter_Derived1_1AC mUnk_20C;
     /* 24C */
 
-    ActorCharacter_Derived1(ModelRender *pMdlRdr, UnkActorFileSystem2 *param2) :
+    ActorCharacter_Derived1(ModelRender* pMdlRdr, UnkActorFileSystem2* param2) :
         ActorCharacter(pMdlRdr, &this->mUnk_160),
         mUnk_160(&this->mUnk_18C, &this->mUnk_1EC, pMdlRdr, param2),
         mUnk_18C(&this->mUnk_1AC, NULL),

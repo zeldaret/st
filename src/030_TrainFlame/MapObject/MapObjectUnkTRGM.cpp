@@ -5,7 +5,7 @@
 
 DECL_PROFILE(MapObjectProfileUnkTRGM);
 
-MapObject *MapObjectProfileUnkTRGM::Create() {
+MapObject* MapObjectProfileUnkTRGM::Create() {
     return new(HeapIndex_2) MapObjectUnkTRGM();
 }
 

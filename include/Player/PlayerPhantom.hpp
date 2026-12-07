@@ -13,5 +13,5 @@ public:
     /* 09C */ PAD(0x9C, 0x154);
     /* 154 */
 
-    PlayerPhantomActor(unk32 param1, unk32 param2, UnkStruct_027e0ce0_40 *param3, bool *param4);
+    PlayerPhantomActor(unk32 param1, unk32 param2, UnkStruct_027e0ce0_40* param3, bool* param4);
 };

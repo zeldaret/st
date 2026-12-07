@@ -25,7 +25,7 @@ enum EffectPathIndex_ {
     EffectPathIndex_BossLast2  = 11,
 };
 
-static const char *data_ov001_020c2f28[] = {
+static const char* data_ov001_020c2f28[] = {
     "Effect/dungeon.spa",     // EffectPathIndex_Dungeon1
     "Effect/field.spa",       // EffectPathIndex_Field
     "Effect/dungeon.spa",     // EffectPathIndex_Dungeon2
@@ -40,7 +40,7 @@ static const char *data_ov001_020c2f28[] = {
     "Effect/boss_last2.spa",  // EffectPathIndex_BossLast2
 };
 
-UnkStruct_027e0cec *UnkStruct_027e0cec::Create() {
+UnkStruct_027e0cec* UnkStruct_027e0cec::Create() {
     data_0204999c.func_ov001_020ba620();
     return new(HeapIndex_5) UnkStruct_027e0cec();
 }
@@ -59,11 +59,11 @@ UnkStruct_027e0cec::UnkStruct_027e0cec() :
 
     this->mUnk_20 = 0x00;
 
-    UnkFileSystem2 *pUnkFs2;
+    UnkFileSystem2* pUnkFs2;
     if (data_027e09a4->IsSceneModeBattle()) {
         UnkFileSystem2 local_2c(NULL, 0x00);
         pUnkFs2          = &local_2c;
-        const char *path = "Effect/multiboot.spa";
+        const char* path = "Effect/multiboot.spa";
         pUnkFs2->vfunc_0C();
         pUnkFs2->mUnk_04 = path;
         this->mUnk_18[0] = new(HeapIndex_5) UnkStruct_027e0cec_18(pUnkFs2, true, 0);
@@ -72,7 +72,7 @@ UnkStruct_027e0cec::UnkStruct_027e0cec() :
         {
             UnkFileSystem2 local_44(NULL, 0x00);
             pUnkFs2          = &local_44;
-            const char *path = "Effect/train.spa";
+            const char* path = "Effect/train.spa";
             pUnkFs2->vfunc_0C();
             pUnkFs2->mUnk_04 = path;
             this->mUnk_18[0] = new(HeapIndex_5) UnkStruct_027e0cec_18(pUnkFs2, true, 0);
@@ -81,45 +81,45 @@ UnkStruct_027e0cec::UnkStruct_027e0cec() :
         if (gOverlayManager.IsTrainDark()) {
             UnkFileSystem2 local_5c(NULL, 0x00);
             pUnkFs2          = &local_5c;
-            const char *path = "Effect/train_dark.spa";
+            const char* path = "Effect/train_dark.spa";
             pUnkFs2->vfunc_0C();
             pUnkFs2->mUnk_04 = path;
             this->mUnk_18[1] = new(HeapIndex_5) UnkStruct_027e0cec_18(pUnkFs2, true, 1);
         }
     } else if (data_027e09a4->IsCutscene()) {
         this->mUnk_20      = 0x01;
-        const char *unk_00 = Cutscene_GetParamEntry(data_027e09a4->CurrentCSIndex())->mUnk_00;
+        const char* unk_00 = Cutscene_GetParamEntry(data_027e09a4->CurrentCSIndex())->mUnk_00;
 
         wchar_t aStack_9c[32];
         aStack_9c[ARRAY_LEN(aStack_9c) - 1] = L'\0';
-        strncpy((char *) aStack_9c, "Effect/demo_", sizeof(aStack_9c) - 1);
+        strncpy((char*) aStack_9c, "Effect/demo_", sizeof(aStack_9c) - 1);
 
-        size_t len1 = strlen((char *) aStack_9c);
-        strncpy((char *) aStack_9c + len1, unk_00, sizeof(aStack_9c) - 1 - len1);
+        size_t len1 = strlen((char*) aStack_9c);
+        strncpy((char*) aStack_9c + len1, unk_00, sizeof(aStack_9c) - 1 - len1);
 
-        const char *ext = ".spa";
-        size_t len2     = strlen((char *) aStack_9c);
-        strncpy((char *) aStack_9c + len2, ext, sizeof(aStack_9c) - 1 - len2);
+        const char* ext = ".spa";
+        size_t len2     = strlen((char*) aStack_9c);
+        strncpy((char*) aStack_9c + len2, ext, sizeof(aStack_9c) - 1 - len2);
 
         UnkFileSystem2 local_b4(NULL, 0x00);
         pUnkFs2 = &local_b4;
         pUnkFs2->vfunc_0C();
-        pUnkFs2->mUnk_04 = (char *) aStack_9c;
+        pUnkFs2->mUnk_04 = (char*) aStack_9c;
 
-        const char *local_b0 = (char *) aStack_9c;
+        const char* local_b0 = (char*) aStack_9c;
 
         if (func_02012fa8(local_b0)) {
             this->mUnk_18[0] = new(HeapIndex_5) UnkStruct_027e0cec_18(pUnkFs2, true, 0);
         }
     } else {
-        const char *iVar4;
+        const char* iVar4;
 
         for (int i = 0; i < ARRAY_LEN(this->mUnk_18); i++) {
             switch (i) {
                 case 0: {
                     UnkFileSystem2 local_cc(NULL, 0x00);
                     pUnkFs2          = &local_cc;
-                    const char *path = "Effect/land.spa";
+                    const char* path = "Effect/land.spa";
                     pUnkFs2->vfunc_0C();
                     pUnkFs2->mUnk_04 = path;
                     this->mUnk_18[i] = new(HeapIndex_5) UnkStruct_027e0cec_18(pUnkFs2, true, i);
@@ -145,7 +145,7 @@ UnkStruct_027e0cec::UnkStruct_027e0cec() :
     data_0204999c.func_ov001_020ba640();
 }
 
-const char *UnkStruct_027e0cec::func_ov001_020bef98() {
+const char* UnkStruct_027e0cec::func_ov001_020bef98() {
     SceneIndex sceneIndex = data_027e09a4->CurrentSceneIndex();
     if (sceneIndex == SceneIndex_b_last22) {
         return data_ov001_020c2f28[EffectPathIndex_BossLast2];
@@ -195,7 +195,7 @@ void UnkStruct_027e0cec::func_ov001_020bf028() {
 
 ARM_BEGIN
 
-UnkStruct_027e0cec_00::UnkStruct_027e0cec_00(UnkStruct_027e0cec *param1) :
+UnkStruct_027e0cec_00::UnkStruct_027e0cec_00(UnkStruct_027e0cec* param1) :
     mUnk_10(param1),
     mUnk_14(0) {}
 

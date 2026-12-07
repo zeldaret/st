@@ -25,7 +25,7 @@ public:
 
 DECL_PROFILE(ActorProfileUnkNFSP);
 
-Actor *ActorProfileUnkNFSP::Create() {
+Actor* ActorProfileUnkNFSP::Create() {
     return new(HeapIndex_2) ActorUnkNFSP();
 }
 
@@ -44,7 +44,7 @@ ActorUnkNFSP::ActorUnkNFSP() :
 }
 
 bool ActorUnkNFSP::Init(unk32 param1) {
-    this->mUnk_9C = (MapObjectUnkSWFS *) param1;
+    this->mUnk_9C = (MapObjectUnkSWFS*) param1;
 
     this->mUnk_C0.mUnk_08.x = 0x0;
     this->mUnk_C0.mUnk_08.y = 0x0;
@@ -88,8 +88,8 @@ void ActorUnkNFSP::func_ov031_020fb988() {
     this->func_ov031_020fbb8c();
 }
 
-Actor *ActorUnkNFSP::func_ov031_020fb994() {
-    Actor *pActor = gpActorManager->func_01fff3b4(this->mUnk_E4);
+Actor* ActorUnkNFSP::func_ov031_020fb994() {
+    Actor* pActor = gpActorManager->func_01fff3b4(this->mUnk_E4);
 
     if (pActor != NULL) {
         return pActor;
@@ -99,11 +99,11 @@ Actor *ActorUnkNFSP::func_ov031_020fb994() {
 }
 
 void ActorUnkNFSP::func_ov031_020fb9b4() {
-    ActorUnkNFSP_ov031_020fb9b4 *actor = (ActorUnkNFSP_ov031_020fb9b4 *) gpActorManager->func_01fff3b4(this->mUnk_E4);
+    ActorUnkNFSP_ov031_020fb9b4* actor = (ActorUnkNFSP_ov031_020fb9b4*) gpActorManager->func_01fff3b4(this->mUnk_E4);
     if (actor == NULL) {
         return;
     }
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
+    this->UpdatePrevPos();
 
     VecFx32 vec = actor->mUnk_E8;
 
@@ -119,7 +119,7 @@ void ActorUnkNFSP::func_ov031_020fb9b4() {
 }
 
 void ActorUnkNFSP::func_ov031_020fba60() {
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
+    this->UpdatePrevPos();
     func_01ff993c(&this->mPos, &this->mUnk_5C.mInitialPos, 0x666);
 
 #if IS_JP
@@ -154,7 +154,7 @@ void ActorUnkNFSP::vfunc_54(unk32 param1) {
             this->mUnk_40 = &this->mUnk_C0;
             break;
         case 0x3: {
-            ActorUnkNFSP_vfunc_54 *actor = (ActorUnkNFSP_vfunc_54 *) gpActorManager->func_01fff3b4(this->mUnk_E4);
+            ActorUnkNFSP_vfunc_54* actor = (ActorUnkNFSP_vfunc_54*) gpActorManager->func_01fff3b4(this->mUnk_E4);
             if (actor != NULL) {
                 actor->mUnk_2B0 = 0x0;
             }
@@ -191,7 +191,7 @@ void ActorUnkNFSP::func_ov031_020fbbe0() {
     this->mUnk_9C->func_ov031_0210d710();
 }
 
-ActorUnkNFSP_C0::ActorUnkNFSP_C0(ActorUnkNFSP *actor) :
+ActorUnkNFSP_C0::ActorUnkNFSP_C0(ActorUnkNFSP* actor) :
     Actor_C4(actor) {
     this->mUnk_20 = actor;
     this->mUnk_04 = 0x1;
@@ -221,7 +221,7 @@ void ActorUnkNFSP_C0::vfunc_08() {
     this->Actor_C4::vfunc_08();
 }
 
-void ActorUnkNFSP_C0::vfunc_0C(VecFx32 *param1) {
+void ActorUnkNFSP_C0::vfunc_0C(VecFx32* param1) {
     this->mUnk_04 = 0x1;
     this->GetActorPtr<ActorUnkNFSP>()->vfunc_54(0x3);
     this->Actor_C4::vfunc_0C(param1);

@@ -32,7 +32,7 @@ public:
     MapObjectProfileUnkMTFS();
     ~MapObjectProfileUnkMTFS();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkMTFS *GetProfile();
+    static MapObjectProfileUnkMTFS* GetProfile();
 };

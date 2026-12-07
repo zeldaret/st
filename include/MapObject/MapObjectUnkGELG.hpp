@@ -33,7 +33,7 @@ public:
     MapObjectProfileUnkGELG();
     ~MapObjectProfileUnkGELG();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkGELG *GetProfile();
+    static MapObjectProfileUnkGELG* GetProfile();
 };

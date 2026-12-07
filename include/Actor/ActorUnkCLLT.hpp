@@ -3,6 +3,7 @@
 #include "Actor/Actor.hpp"
 #include "Actor/ActorProfile.hpp"
 #include "ActorUnkTLKT.hpp"
+#include "Unknown/UnkSystem1.hpp"
 #include "global.h"
 
 enum ActorUnkCLLTState_ {
@@ -34,7 +35,7 @@ public:
 
     ActorProfileUnkCLLT();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkCLLT *GetProfile();
+    static ActorProfileUnkCLLT* GetProfile();
 };

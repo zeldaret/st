@@ -39,7 +39,7 @@ extern char data_ov031_02110b5c[0x14]; // = "ef_arrowB";
 extern char data_ov031_02110b08[0x34]; // = "ef_arrowB";
 
 extern MtxFx43 data_027e0964;
-extern ActorUnkIWTS *data_027e0d80;
+extern ActorUnkIWTS* data_027e0d80;
 extern bool data_ov073_02163fe0;
 
 struct UnkStruct_ov073_02163ff4 {
@@ -49,11 +49,11 @@ struct UnkStruct_ov073_02163ff4 {
 };
 extern UnkStruct_ov073_02163ff4 data_ov073_02163ff4;
 
-extern ActorUnkMRD2 *data_ov075_02163518;
+extern ActorUnkMRD2* data_ov075_02163518;
 
 DECL_PROFILE(ActorProfileShotArrow);
 
-Actor *ActorProfileShotArrow::Create() {
+Actor* ActorProfileShotArrow::Create() {
     return new(HeapIndex_2) ActorShotArrow();
 }
 
@@ -62,7 +62,7 @@ ActorProfileShotArrow::ActorProfileShotArrow() :
     this->mUnk_04.Init(FX_F32_TO_FX32(0.2f));
 }
 
-MapObjectProfile_Derived2_20_Base *func_ov031_020f1404() {
+MapObjectProfile_Derived2_20_Base* func_ov031_020f1404() {
     return data_027e0ce0->mUnk_1C->mUnk_08[PlayerCharacter_Link][1];
 }
 
@@ -259,8 +259,7 @@ void ActorShotArrow::func_ov031_020f1b04() {
     this->func_ov031_020f28ac();
     this->func_ov000_02098838();
 
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+    this->UpdatePos();
 
     this->mUnk_16C = VEC_Mag(&this->mVel);
 
@@ -273,7 +272,7 @@ void ActorShotArrow::func_ov031_020f1b04() {
         spC.mUnk_00.Reset();
         spC.func_01ffe6c4(this->mRef, &this->mPos, &this->mPrevPos, this->mUnk_44, &this->mPos, NULL);
 
-        if (Actor::func_ov000_0207e294(&spC.mUnk_00, this->mUnk_30)) {
+        if (Actor::func_ov000_0207e294(&spC, this->mUnk_30)) {
             this->Kill();
         }
 
@@ -319,8 +318,7 @@ void ActorShotArrow::func_ov031_020f1c7c() {
     this->func_ov031_020f2280();
     this->func_ov000_02098838();
 
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+    this->UpdatePos();
 
     if (func_ov000_0205aeac() && (this->mUnk_5C.mParams[1] == 0x3 || this->mUnk_5C.mParams[1] == 0x4) != false) {
         gpCourseManager->mpMapMgr->func_ov000_02080a78(&this->mUnk_1DC.mUnk_00.vec);
@@ -350,17 +348,15 @@ void ActorShotArrow::func_ov031_020f1e3c() {
         this->mTimer.Set(0, this->mUnk_258);
     }
 
-    Actor *targetActor = this->mUnk_1C8.mUnk_00;
-    if (targetActor == NULL || !GET_FLAG(targetActor->mFlags, ActorFlag_Alive) ||
-        GET_FLAG(targetActor->mFlags, ActorFlag_18)) {
+    Actor* targetActor = this->mUnk_1C8.mUnk_00;
+    if (targetActor == NULL || !GET_FLAG(targetActor->mFlags, ActorFlag_Alive) || GET_FLAG(targetActor->mFlags, ActorFlag_18)) {
         this->func_ov031_020f2c08(0x400);
     }
 
     this->func_ov031_020f2280();
     this->func_ov000_02098838();
 
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+    this->UpdatePos();
 
     if (!func_ov000_0205aeac()) {
         return;
@@ -404,8 +400,7 @@ void ActorShotArrow::func_ov031_020f2010() {
     this->func_ov031_020f2280();
     this->func_ov000_02098838();
 
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+    this->UpdatePos();
 }
 
 void ActorShotArrow::func_ov031_020f206c() {
@@ -429,8 +424,7 @@ void ActorShotArrow::func_ov031_020f20bc() {
 
     this->func_ov000_02098838();
 
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+    this->UpdatePos();
 }
 
 void ActorShotArrow::func_ov031_020f2134() {
@@ -445,8 +439,7 @@ void ActorShotArrow::func_ov031_020f2160() {
 
     this->func_ov000_02098838();
 
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+    this->UpdatePos();
 
     this->mUnk_16C = VEC_Mag(&this->mVel);
     this->func_ov031_020f2f9c();
@@ -471,8 +464,7 @@ void ActorShotArrow::func_ov031_020f2214() {
 
     this->func_ov000_02098838();
 
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+    this->UpdatePos();
 }
 
 unk32 ActorShotArrow::func_ov031_020f2270() {
@@ -487,7 +479,7 @@ void ActorShotArrow::func_ov031_020f229c() {
     this->mUnk_168 = FX_MUL(this->mUnk_168 + this->mUnk_16C, FX_F32_TO_FX32(0.8f));
 }
 
-void ActorShotArrow::func_ov031_020f22d4(MtxFx33 *param1, VecFx32 *param2) {
+void ActorShotArrow::func_ov031_020f22d4(MtxFx33* param1, VecFx32* param2) {
     func_0200eab0(this->mUnk_A0.mpModel, 0x0, this->mUnk_25E);
     this->mUnk_A0.vfunc_14(param1, param2);
 }
@@ -534,7 +526,7 @@ void ActorShotArrow::vfunc_2C(unk32 param1) {
         func_01ffad5c(&sp84, &spB4, &spB4);
         MI_Copy36B(&spB4, &sp60);
 
-        VecFx32_Copy(&this->mPos, &this->mPrevPos);
+        this->UpdatePrevPos();
 
         VecFx32 temp;
         temp.x = spB4._30;
@@ -581,7 +573,7 @@ void ActorShotArrow::vfunc_2C(unk32 param1) {
     data_027e09b4->func_ov017_020c08c4(&this->mPos, 0x7B, 0x666, (s32) (u8) var_r4, (s32) (s16) this->mAngle.angle_s, 1);
 }
 
-void ActorShotArrow::func_ov031_020f2654(MtxFx33 *param1) {
+void ActorShotArrow::func_ov031_020f2654(MtxFx33* param1) {
     VecFx32 sp0;
 
     fx32 scaleZ = FX_MUL(this->mUnk_168, FX_F32_TO_FX32(1.0f));
@@ -668,7 +660,7 @@ void ActorShotArrow::func_ov031_020f28ac() {
                 this->func_ov031_020f2cac(&sp1C, true);
                 break;
             case 4: {
-                Actor *var_r0_2 = gpActorManager->func_01fff3b4(this->mUnk_140.mUnk_0C);
+                Actor* var_r0_2 = gpActorManager->func_01fff3b4(this->mUnk_140.mUnk_0C);
 
                 if (var_r0_2 != NULL) {
                     VEC_Subtract(&this->mPos, &var_r0_2->mPos, &sp1C);
@@ -701,7 +693,7 @@ void ActorShotArrow::func_ov031_020f28ac() {
                 break;
             case 3:
                 if (this->mUnk_140.mUnk_0C.common.type != 0) {
-                    Actor *var_r0_2 = gpActorManager->func_01fff3b4(this->mUnk_140.mUnk_0C);
+                    Actor* var_r0_2 = gpActorManager->func_01fff3b4(this->mUnk_140.mUnk_0C);
 
                     if (var_r0_2 != NULL) {
                         VEC_Subtract(&var_r0_2->mPos, &var_r0_2->mPrevPos, &sp1C);
@@ -764,7 +756,7 @@ void ActorShotArrow::func_ov031_020f2c08(unk16 param1) {
     this->func_ov031_020f2cac(&sp0, false);
 }
 
-void ActorShotArrow::func_ov031_020f2cac(const VecFx32 *param1, bool param2) {
+void ActorShotArrow::func_ov031_020f2cac(const VecFx32* param1, bool param2) {
     VecFx32 sp1C;
     VecFx32 sp10;
     VecFx16 sp8;
@@ -785,7 +777,7 @@ void ActorShotArrow::func_ov031_020f2cac(const VecFx32 *param1, bool param2) {
             this->mVel.y = param1->y;
             this->mVel.z = param1->z;
         } else {
-            func_01ff94cc(&this->mVel, (VecFx32 *) param1, &sp1C);
+            func_01ff94cc(&this->mVel, (VecFx32*) param1, &sp1C);
         }
     } else {
         this->mVel.x = -this->mVel.x;
@@ -817,7 +809,7 @@ void ActorShotArrow::func_ov031_020f2cac(const VecFx32 *param1, bool param2) {
 }
 
 void ActorShotArrow::func_ov031_020f2ef0() {
-    ActorShotArrow_178 *unk_178;
+    ActorShotArrow_178* unk_178;
 
     UnkStruct_ov031_020e5d18_00 spC;
     spC.mUnk_00.Reset();
@@ -825,13 +817,13 @@ void ActorShotArrow::func_ov031_020f2ef0() {
 
     s32 temp_r5 = 0;
     temp_r5 |= Actor::func_ov000_0207df88(&spC, this->mUnk_30, 0x03);
-    temp_r5 |= Actor::func_ov000_0207e294(&spC.mUnk_00, this->mUnk_30);
+    temp_r5 |= Actor::func_ov000_0207e294(&spC, this->mUnk_30);
 
     this->mUnk_46 = temp_r5;
 }
 
-void ActorShotArrow::func_ov031_020f2f5c(VecFx32 *param1) {
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
+void ActorShotArrow::func_ov031_020f2f5c(VecFx32* param1) {
+    this->UpdatePrevPos();
     VEC_Add(&this->mPos, param1, &this->mPos);
     VEC_Subtract(&this->mPos, &this->mVel, &this->mPos);
 }
@@ -865,7 +857,7 @@ void ActorShotArrow::func_ov031_020f3000() {
     VecFx32_Copy(&vec, &this->mUnk_1DC.mUnk_00.vec);
 }
 
-void ActorShotArrow::func_ov031_020f311c(MtxFx43 *param1) {
+void ActorShotArrow::func_ov031_020f311c(MtxFx43* param1) {
     MtxFx43 m1;
     MtxFx43 m2;
 
@@ -878,7 +870,7 @@ void ActorShotArrow::func_ov031_020f311c(MtxFx43 *param1) {
 
         func_01ffad5c(&m1, &m2, &m1);
 
-        VecFx32_Copy(&this->mPos, (VecFx32 *) &m1._30);
+        VecFx32_Copy(&this->mPos, (VecFx32*) &m1._30);
         func_01ffad5c(this->mUnk_224, &data_027e0964, &m2);
 
         func_01ffa9e8(&m2, &m2);
@@ -924,7 +916,7 @@ bool ActorShotArrow::func_ov031_020f3258(u16 param1) {
     return false;
 }
 
-ActorShotArrow_178::ActorShotArrow_178(ActorShotArrow *param1) {
+ActorShotArrow_178::ActorShotArrow_178(ActorShotArrow* param1) {
     this->mUnk_08   = param1;
     this->mUnk_0C.x = FX_F32_TO_FX32(0.0f);
     this->mUnk_0C.y = FX_F32_TO_FX32(0.0f);
@@ -940,7 +932,7 @@ void ActorShotArrow_178::func_ov031_020f3304() {
     this->mUnk_18 = FX_F32_TO_FX32(0.0f);
 }
 
-bool ActorShotArrow_178::vfunc_08(const UnkStruct_ov031_020f3310 *param1, unk32 param2) {
+bool ActorShotArrow_178::vfunc_08(const UnkStruct_ov031_020f3310* param1, unk32 param2) {
 #pragma unused(param2)
 
     u32 temp_r3 = param1->mUnk_04->mUnk_24[param1->mUnk_00->mUnk_06];
@@ -968,8 +960,8 @@ bool ActorShotArrow_178::vfunc_08(const UnkStruct_ov031_020f3310 *param1, unk32 
     return true;
 }
 
-bool ActorShotArrow_178::vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4 *param2, const VecFx32 *param3,
-                                  const VecFx32 *param4) {
+bool ActorShotArrow_178::vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4* param2, const VecFx32* param3,
+                                  const VecFx32* param4) {
     VecFx32 sp3C;
     VecFx32 jp_sp48;
     VecFx32 jp_sp3C;
@@ -983,7 +975,7 @@ bool ActorShotArrow_178::vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4 *param
     Vec2bCpp sp0;
     bool var_r1;
     bool var_r5;
-    MapObject *pMapObj;
+    MapObject* pMapObj;
     bool var_r7;
 
     var_r5 = true;
@@ -1052,7 +1044,7 @@ bool ActorShotArrow_178::vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4 *param
     if (var_r1 && var_r7) {
         sp8                = ref.moRef;
         sp2                = sp8.GetUnk02();
-        MapObject *pMapObj = gpMapObjManager->func_01fff498(sp2);
+        MapObject* pMapObj = gpMapObjManager->func_01fff498(sp2);
 
         if (pMapObj != NULL) {
             switch (pMapObj->GetMapObjectId()) {
@@ -1071,7 +1063,7 @@ bool ActorShotArrow_178::vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4 *param
         if (var_r7) {
             sp4                = ref.moRef;
             sp0                = sp4.GetUnk02();
-            MapObject *pMapObj = gpMapObjManager->func_01fff498(sp0);
+            MapObject* pMapObj = gpMapObjManager->func_01fff498(sp0);
 
             if (pMapObj != NULL) {
                 if (pMapObj->GetMapObjectId() == MapObjectId_TREE && pMapObj->mUnk_20.mParams[2] == 0x02) {
@@ -1150,12 +1142,12 @@ bool ActorShotArrow_178::vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4 *param
     return true;
 }
 
-ActorShotArrow_194::ActorShotArrow_194(ActorShotArrow *param1) {
+ActorShotArrow_194::ActorShotArrow_194(ActorShotArrow* param1) {
     this->mUnk_2C = param1;
     this->mUnk_30 = 0;
 }
 
-void ActorShotArrow_194::func_ov031_020f374c(Actor *actor) {
+void ActorShotArrow_194::func_ov031_020f374c(Actor* actor) {
     VecFx32 sp28;
     VecFx32 sp1C;
     Sphere spC;
@@ -1189,17 +1181,17 @@ void ActorShotArrow_194::func_ov031_020f374c(Actor *actor) {
     this->mUnk_2C->mUnk_1C8.mUnk_00 = actor;
 }
 
-void ActorShotArrow_194::vfunc_10(const Actor *actor) {
+void ActorShotArrow_194::vfunc_10(const Actor* actor) {
     VecFx32 sp1C;
     VecFx32 sp10;
-    MtxFx43 *spC;
+    MtxFx43* spC;
     unk32 sp8;
     RefStruct sp4;
 
     STACK_PAD(4);
 
     u32 actorRef = actor->mRef.Get32();
-    u32 thisRef  = *(vu32 *) &this->mUnk_04;
+    u32 thisRef  = *(vu32*) &this->mUnk_04;
 
     if (!(actorRef != thisRef && actor->mUnk_34 != NULL)) {
         return;
@@ -1209,15 +1201,15 @@ void ActorShotArrow_194::vfunc_10(const Actor *actor) {
         return;
     }
 
-    if (((Actor *) actor)->GetActorId() == ActorId_ShotArrow) {
+    if (((Actor*) actor)->GetActorId() == ActorId_ShotArrow) {
         return;
     }
 
     s16 result = FX_Atan2Idx(this->mUnk_2C->mVel.x, this->mUnk_2C->mVel.z);
 
-    switch (((Actor *) actor)->GetActorId()) {
+    switch (((Actor*) actor)->GetActorId()) {
         case ActorId_WIDR:
-            this->func_ov031_020f374c(((Actor *) actor));
+            this->func_ov031_020f374c(((Actor*) actor));
             this->mUnk_2C->func_ov031_020f2bec();
 
             if (actor != NULL) {
@@ -1229,7 +1221,7 @@ void ActorShotArrow_194::vfunc_10(const Actor *actor) {
 
             break;
         case ActorId_IWTS:
-            this->func_ov031_020f374c((Actor *) actor);
+            this->func_ov031_020f374c((Actor*) actor);
             spC = NULL;
 
             if (data_027e0d80->func_ov084_02153064(&this->mUnk_2C->mRef, &spC)) {
@@ -1239,10 +1231,10 @@ void ActorShotArrow_194::vfunc_10(const Actor *actor) {
 
             break;
         case ActorId_MRD2: {
-            ActorUnkMRD2 *ptr = data_ov075_02163518;
+            ActorUnkMRD2* ptr = data_ov075_02163518;
 
             if (ptr->mUnk_910 == 1) {
-                this->func_ov031_020f374c((Actor *) actor);
+                this->func_ov031_020f374c((Actor*) actor);
                 sp8 = 0;
 
                 if (ptr->func_ov075_0215bbf0(&this->mUnk_2C->mRef, &sp8)) {
@@ -1261,10 +1253,10 @@ void ActorShotArrow_194::vfunc_10(const Actor *actor) {
             sp4 = actor->mUnk_5C.mUnk_28;
 
             if (sp4.acRef.type_index != 0 && sp4.common.type != ActorRefType_0) {
-                ActorUnkGYAM *lockedActor = (ActorUnkGYAM *) gpActorManager->func_01fff3b4(sp4);
+                ActorUnkGYAM* lockedActor = (ActorUnkGYAM*) gpActorManager->func_01fff3b4(sp4);
 
                 if (lockedActor != NULL && lockedActor->GetActorId() == ActorId_GYAM) {
-                    this->func_ov031_020f374c((Actor *) actor);
+                    this->func_ov031_020f374c((Actor*) actor);
                     this->mUnk_2C->func_ov031_020f311c(&lockedActor->mUnk_220);
                     SET_FLAG(this->mUnk_2C->mFlags, ActorFlag_Visible);
                     this->mUnk_2C->mUnk_258 = 0x0;
@@ -1274,7 +1266,7 @@ void ActorShotArrow_194::vfunc_10(const Actor *actor) {
             // fallthrough
         default:
             if (!this->IsParam1_3Or4()) {
-                this->func_ov031_020f374c((Actor *) actor);
+                this->func_ov031_020f374c((Actor*) actor);
                 this->mUnk_2C->func_ov031_020f2bbc();
                 if (actor) {
                     VEC_Subtract(&this->mUnk_2C->mPos, &actor->mPos, &sp10);
@@ -1292,14 +1284,14 @@ void ActorShotArrow_194::vfunc_10(const Actor *actor) {
     }
 }
 
-bool ActorShotArrow_194::vfunc_0C(Actor *actor, VecFx32 *vector) {
+bool ActorShotArrow_194::vfunc_0C(Actor* actor, VecFx32* vector) {
     VecFx32 sp14;
     Sphere sp4;
 
     STACK_PAD(4);
 
     u32 actorRef = actor->mRef.Get32();
-    u32 thisRef  = *(vu32 *) &this->mUnk_04;
+    u32 thisRef  = *(vu32*) &this->mUnk_04;
 
     if (!(actorRef != thisRef && actor->mUnk_34 != NULL) ||
         !(this->mUnk_2C->mState == ActorShotArrowState_0 || this->mUnk_2C->mState == ActorShotArrowState_5)) {

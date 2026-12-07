@@ -26,7 +26,7 @@ public:
 
     UnkStruct_ov000_020b4f84_00();
     ~UnkStruct_ov000_020b4f84_00();
-    void func_ov000_02066610(const char *fontPath, unk32 param2, unk32 param3);
+    void func_ov000_02066610(const char* fontPath, unk32 param2, unk32 param3);
 };
 
 // FontManager?

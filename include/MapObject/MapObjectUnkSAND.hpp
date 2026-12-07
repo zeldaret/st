@@ -22,8 +22,8 @@ public:
     /* 04 */ unk16 mUnk_04;
     /* 06 */
 
-    void func_ov102_021835c4(VecFx32 *param1);
-    void func_ov102_021837a8(Vec2bCpp param1, VecFx32 *param2);
+    void func_ov102_021835c4(VecFx32* param1);
+    void func_ov102_021837a8(Vec2bCpp param1, VecFx32* param2);
 };
 
 class MapObjectUnkSAND : public MapObject {
@@ -55,8 +55,8 @@ public:
     void func_ov031_0210b32c(void);
     void func_ov031_0210b34c(void);
 
-    static bool func_ov031_0210ae00(Vec2bCpp param1, void *param2);
-    static void func_ov031_0210b17c(MapObjectUnkSAND_40 *param1, unk32 param2);
+    static bool func_ov031_0210ae00(Vec2bCpp param1, void* param2);
+    static void func_ov031_0210b17c(MapObjectUnkSAND_40* param1, unk32 param2);
 };
 
 class MapObjectProfileUnkSAND : public MapObjectProfile_Derived6 {
@@ -66,8 +66,8 @@ public:
     MapObjectProfileUnkSAND();
     ~MapObjectProfileUnkSAND();
 
-    /* 00 */ virtual MapObject *Create();
+    /* 00 */ virtual MapObject* Create();
     /* 10 */ virtual void vfunc_10() override;
 
-    static MapObjectProfileUnkSAND *GetProfile();
+    static MapObjectProfileUnkSAND* GetProfile();
 };

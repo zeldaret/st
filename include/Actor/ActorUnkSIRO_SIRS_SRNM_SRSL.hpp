@@ -11,9 +11,9 @@
 
 class ActorUnkSIRO_C4 : public Actor_C4 {
 public:
-    ActorUnkSIRO_C4(Actor *param1);
+    ActorUnkSIRO_C4(Actor* param1);
 
-    /* 00 */ virtual bool vfunc_00(RefStruct ref, unk32 param2) override;
+    /* 00 */ virtual bool vfunc_00(RefStruct ref, BOOL param2) override;
     /* 04 */ virtual bool vfunc_04() override;
     /* 08 */ virtual void vfunc_08() override;
     /* 0C */ virtual void vfunc_0C(unk32 param1) override;
@@ -36,18 +36,18 @@ public:
     ActorProfileUnkSIRO();
     ~ActorProfileUnkSIRO();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkSIRO *GetProfile();
+    static ActorProfileUnkSIRO* GetProfile();
 };
 
 // --- Actor SIRS ---
 
 class ActorUnkSIRS_C4 : public Actor_C4 {
 public:
-    ActorUnkSIRS_C4(Actor *param1);
+    ActorUnkSIRS_C4(Actor* param1);
 
-    /* 00 */ virtual bool vfunc_00(RefStruct ref, unk32 param2) override;
+    /* 00 */ virtual bool vfunc_00(RefStruct ref, BOOL param2) override;
     /* 04 */ virtual bool vfunc_04() override;
     /* 08 */ virtual void vfunc_08() override;
     /* 0C */ virtual void vfunc_0C(unk32 param1) override;
@@ -70,18 +70,18 @@ public:
     ActorProfileUnkSIRS();
     ~ActorProfileUnkSIRS();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkSIRS *GetProfile();
+    static ActorProfileUnkSIRS* GetProfile();
 };
 
 // --- Actor SRNM ---
 
 class ActorUnkSRNM_C4 : public Actor_C4 {
 public:
-    ActorUnkSRNM_C4(Actor *param1);
+    ActorUnkSRNM_C4(Actor* param1);
 
-    /* 00 */ virtual bool vfunc_00(RefStruct ref, unk32 param2) override;
+    /* 00 */ virtual bool vfunc_00(RefStruct ref, BOOL param2) override;
     /* 04 */ virtual bool vfunc_04() override;
     /* 08 */ virtual void vfunc_08() override;
     /* 0C */ virtual void vfunc_0C(unk32 param1) override;
@@ -104,18 +104,18 @@ public:
     ActorProfileUnkSRNM();
     ~ActorProfileUnkSRNM();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkSRNM *GetProfile();
+    static ActorProfileUnkSRNM* GetProfile();
 };
 
 // --- Actor SRSL ---
 
 class ActorUnkSRSL_C4 : public Actor_C4 {
 public:
-    ActorUnkSRSL_C4(Actor *param1);
+    ActorUnkSRSL_C4(Actor* param1);
 
-    /* 00 */ virtual bool vfunc_00(RefStruct ref, unk32 param2) override;
+    /* 00 */ virtual bool vfunc_00(RefStruct ref, BOOL param2) override;
     /* 04 */ virtual bool vfunc_04() override;
     /* 08 */ virtual void vfunc_08() override;
     /* 0C */ virtual void vfunc_0C(unk32 param1) override;
@@ -138,7 +138,7 @@ public:
     ActorProfileUnkSRSL();
     ~ActorProfileUnkSRSL();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkSRSL *GetProfile();
+    static ActorProfileUnkSRSL* GetProfile();
 };

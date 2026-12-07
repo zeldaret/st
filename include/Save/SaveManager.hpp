@@ -13,7 +13,7 @@
 #include <nitro/mi.h>
 
 #define SAVE_DATA_SIZE (sizeof(SaveSlot) + sizeof(u8) * NUM_UNK_BLOCKS * SIZE_UNK_BLOCK)
-#define SAVE_FILE_OFFSET(slot) FILE_BUFFER_OFFSETOF(slot *SAVE_DATA_SIZE)
+#define SAVE_FILE_OFFSET(slot) FILE_BUFFER_OFFSETOF(slot* SAVE_DATA_SIZE)
 
 enum {
     SaveDataIndex_SaveInfo,
@@ -49,7 +49,7 @@ public:
 
 class SaveManager {
 public:
-    /* 000 */ SaveManager_00 *mUnk_000; // related to mUnk_184, allocated from func_ov001_020ba670
+    /* 000 */ SaveManager_00* mUnk_000; // related to mUnk_184, allocated from func_ov001_020ba670
     /* 004 */ unk32 mUnk_004;
     /* 008 */ PAD(0x08, 0x204);
     /* 204 */ u16 mCardId;
@@ -60,10 +60,10 @@ public:
     /* 20C */ CARDResult mResultCode;
     /* 210 */ unk32 mUnk_210;
     /* 214 */ unk32 mUnk_214;
-    /* 218 */ SaveFile *mpSaveFile;
+    /* 218 */ SaveFile* mpSaveFile;
     /* 21C */ SaveFile_00000_0000_Data_D9C mUnk_21C;
     /* 23C */ PTMF<SaveFile>::PTMFCallback mUnk_23C;
-    /* 244 */ SaveManager_244 *mUnk_244;
+    /* 244 */ SaveManager_244* mUnk_244;
     /* 248 */
 
     const size_t GetOffset() const {
@@ -78,24 +78,24 @@ public:
         return this->mUnk_210 == 0;
     }
 
-    SaveSlot *GetSaveSlot(int saveSlotIndex) {
+    SaveSlot* GetSaveSlot(int saveSlotIndex) {
         return &this->mpSaveFile->mSlots[saveSlotIndex];
     }
 
-    SaveSlot *GetSaveSlots() {
+    SaveSlot* GetSaveSlots() {
         return this->mpSaveFile->mSlots;
     }
 
-    SaveManager_00 *GetUnk000() {
+    SaveManager_00* GetUnk000() {
         return this->mUnk_000;
     }
 
     SaveManager();
 
     // overlay 0
-    void func_ov000_020a0b2c(UnkCallback param1, GameSaveSlot *param2);
+    void func_ov000_020a0b2c(UnkCallback param1, GameSaveSlot* param2);
     void func_ov000_020a0b58();
-    bool func_ov000_020a0b70(void *param1, unk32 param2);
+    bool func_ov000_020a0b70(void* param1, unk32 param2);
 
     // overlay 1
     void func_ov001_020ba670();
@@ -103,9 +103,9 @@ public:
     void func_ov001_020ba7c8(u16 saveSlotIndex);
 
     // overlay 17
-    void func_ov017_020c2c08(GameSaveSlot *param1);
-    bool func_ov017_020c2f88(GameSaveSlot *param1);
-    bool func_ov017_020c3040(GameSaveSlot *param1, unk32 param2);
+    void func_ov017_020c2c08(GameSaveSlot* param1);
+    bool func_ov017_020c2f88(GameSaveSlot* param1);
+    bool func_ov017_020c3040(GameSaveSlot* param1, unk32 param2);
 
     static void func_ov017_020c2b68(u16 param1);
     static void func_ov017_020c2fc4(u16 param1);

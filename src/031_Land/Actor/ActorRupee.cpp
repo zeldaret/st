@@ -45,7 +45,7 @@ extern Sphere data_ov031_02113478;
 
 DECL_PROFILE(ActorProfileRupee);
 
-Actor *ActorProfileRupee::Create() {
+Actor* ActorProfileRupee::Create() {
     return new(HeapIndex_2) ActorRupee();
 }
 
@@ -57,7 +57,7 @@ ActorProfileRupee::ActorProfileRupee() :
     this->mUnk_04.radius   = 0x556;
 }
 
-void ActorRupee::func_ov031_020e8d2c(RefStruct *pOutRef, const VecFx32 *pPos, u32 params, u32 unk_2C, RefStruct ref) {
+void ActorRupee::func_ov031_020e8d2c(RefStruct* pOutRef, const VecFx32* pPos, u32 params, u32 unk_2C, RefStruct ref) {
     ActorParams actorParams;
 
     actorParams.mUnk_28.Reset();
@@ -201,7 +201,7 @@ void ActorRupee::func_ov031_020e9068() {
             this->SetState(ActorRupeeState_5);
             break;
         default: {
-            ItemManager *pItemManager = data_027e0ce0->mUnk_2C;
+            ItemManager* pItemManager = data_027e0ce0->mUnk_2C;
             pItemManager->GetInventory()->GiveRupees(func_02017158(), false, true);
             var_r4 = true;
             break;
@@ -351,8 +351,7 @@ void ActorRupee::func_ov031_020e9438() {
 
 void ActorRupee::func_ov031_020e9450() {
     this->func_ov017_020bf9c8(gpActorManager->func_01fff3b4(this->mUnk_BC));
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+    this->UpdatePos();
 
     if (!GET_FLAG(this->mFlags, ActorFlag_5)) {
         return;
@@ -421,7 +420,7 @@ void ActorRupee::func_ov031_020e95b0() {
 
 // non-matching
 void ActorRupee::func_ov031_020e95c0() {
-    Actor *pActor;
+    Actor* pActor;
 
     pActor = gpActorManager->func_01fff3b4(this->mUnk_C0);
     if (pActor == NULL) {
@@ -486,9 +485,9 @@ void ActorRupee::func_ov031_020e970c() {
 void ActorRupee::func_ov031_020e9740() {
     Vec2bCpp sp0;
     unk32 sp4;
-    unk32 *psp4;
+    unk32* psp4;
     s32 temp_r2;
-    MapManagerBase *temp_r0;
+    MapManagerBase* temp_r0;
 
     func_01ffedac(&sp0, &this->mPos);
     sp4 = 0;
@@ -599,7 +598,7 @@ void ActorRupee::Update() {
             uVar3 = uStack_18;
 
             if ((this->mUnk_9C.mUnk_08 & 0x3FFFF) != 0) {
-                sVar1 = *(short *) &this->mUnk_9C.mUnk_1C;
+                sVar1 = *(short*) &this->mUnk_9C.mUnk_1C;
 
                 switch (this->mUnk_9C.mUnk_1C) {
                     case 0x08:
@@ -771,51 +770,12 @@ void ActorRupee::func_ov031_020e9d94() {
     this->func_ov000_020984d0();
 }
 
-// non-matching (and awful...)
 bool ActorRupee::func_ov031_020e9e5c() {
-    short sVar1;
-    bool bVar8;
-    bool bVar2;
-    bool bVar3;
-    bool bVar4;
-    bool bVar5;
-    bool bVar6;
-    bool bVar7;
-
-    sVar1 = this->mState;
-    bVar6 = true;
-    bVar5 = true;
-    bVar4 = true;
-    bVar3 = true;
-    bVar2 = true;
-    bVar7 = true;
-    bVar8 = true;
-    if ((sVar1 != ActorRupeeState_6 && sVar1 != ActorRupeeState_7)) {
-        bVar2 = false;
-    }
-    if ((!bVar2) && (sVar1 != ActorRupeeState_3)) {
-        bVar8 = false;
-    }
-    if ((!bVar8) && (sVar1 != ActorRupeeState_8)) {
-        bVar3 = false;
-    }
-    if ((!bVar3) && (sVar1 != ActorRupeeState_9)) {
-        bVar4 = false;
-    }
-    if ((!bVar4) && (sVar1 != ActorRupeeState_10)) {
-        bVar5 = false;
-    }
-    if ((!bVar5) && (sVar1 != ActorRupeeState_11)) {
-        bVar6 = false;
-    }
-    if (!(bVar6) && (sVar1 != ActorRupeeState_12)) {
-        bVar7 = false;
-    }
-
-    return bVar7;
+    return this->UnkCheck3() || this->mState == ActorRupeeState_10 || (s16) this->mState == ActorRupeeState_11 ||
+           this->mState == ActorRupeeState_12;
 }
 
-ActorRupee_C4::ActorRupee_C4(Actor *param1) :
+ActorRupee_C4::ActorRupee_C4(Actor* param1) :
     Actor_C4(param1) {
     this->mUnk_20 = param1;
     this->mUnk_04 = 1;
@@ -823,7 +783,7 @@ ActorRupee_C4::ActorRupee_C4(Actor *param1) :
 
 bool ActorRupee_C4::vfunc_00(RefStruct ref, unk32 param2) {
     if (param2 != 0) {
-        ActorRupee *pRupee = this->GetActorPtr<ActorRupee>();
+        ActorRupee* pRupee = this->GetActorPtr<ActorRupee>();
         pRupee->mUnk_C0    = ref.Get32();
         pRupee->SetState(ActorRupeeState_7);
     }
@@ -836,7 +796,7 @@ bool ActorRupee_C4::vfunc_04() {
     return this->Actor_C4::vfunc_04();
 }
 
-void ActorRupee_C4::vfunc_0C(VecFx32 *param1) {
+void ActorRupee_C4::vfunc_0C(VecFx32* param1) {
     this->GetActorPtr<ActorRupee>()->SetState(ActorRupeeState_1);
     this->Actor_C4::vfunc_0C(param1);
 }

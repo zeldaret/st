@@ -1,6 +1,8 @@
-#include "global.h"
-
-THUMB_BEGIN
+#if __MWERKS__
+    #include "st.mch"
+#else
+    #include "st.pch"
+#endif
 
 #include "Actor/Actor.hpp"
 #include "Actor/ActorId.hpp"
@@ -135,16 +137,13 @@ static G3d_AnimTag data_ov031_02113b58[] = {
 };
 // clang-format on
 
-static unk32 data_ov031_02113d08 = 0;
-// data_ov031_02113d14
-// data_ov031_02113d3c
-static char data_ov031_02113d58[0x0B] = "Npc/ZLDA/";
+THUMB_BEGIN
 
 // --- Actor ZSRS ---
 
 DECL_PROFILE(ActorProfileUnkZSRS);
 
-Actor *ActorProfileUnkZSRS::Create() {
+Actor* ActorProfileUnkZSRS::Create() {
     return NULL;
 }
 
@@ -155,7 +154,7 @@ ActorProfileUnkZSRS::ActorProfileUnkZSRS() :
 
 DECL_PROFILE(ActorProfileUnkZLSL);
 
-Actor *ActorProfileUnkZLSL::Create() {
+Actor* ActorProfileUnkZLSL::Create() {
     return new(HeapIndex_2) ActorUnkZLSL();
 }
 
@@ -170,7 +169,7 @@ ActorProfileUnkZLSL::ActorProfileUnkZLSL() :
     this->mUnk_18          = 0x0;
 }
 
-bool UnkStruct_ov031_0211361c::vfunc_00(Actor *pActor) {
+bool UnkStruct_ov031_0211361c::vfunc_00(Actor* pActor) {
     if (pActor != NULL && pActor->GetActorId() == ActorId_RAT0 && pActor->mState == ActorUnkRAT0State_0 &&
         pActor->mUnk_5C.mParams[1] == 0x1) {
         return true;
@@ -179,7 +178,7 @@ bool UnkStruct_ov031_0211361c::vfunc_00(Actor *pActor) {
     return false;
 }
 
-ModelRender_ov031_02113670::ModelRender_ov031_02113670(G3d_Model *pModel) :
+ModelRender_ov031_02113670::ModelRender_ov031_02113670(G3d_Model* pModel) :
     ModelRender_ov000_020b4d64(pModel) {}
 
 void ModelRender_ov031_02113670::vfunc_0C() {
@@ -199,15 +198,13 @@ void ActorUnkZLSL::func_ov031_020ea100() {
     Actor::func_ov000_020973f4(&ref, &data_ov000_020b539c_eur, ActorId_ZLSL, &params, 0x00);
 }
 
-static inline G3d_Model *GetModelFromProfile() {
+static inline G3d_Model* GetModelFromProfile() {
     return NNS_G3dGetMdl(GET_PROFILE(ActorProfileUnkZSRS)->vfunc_04()->mUnk_50);
 }
 
-static inline G3d_Model *GetModel() {
+static inline G3d_Model* GetModel() {
     return NNS_G3dGetMdl(data_027e0ce0->mUnk_1C->mUnk_08[PlayerCharacter_Zelda][0]->mUnk_50);
 }
-
-extern Actor *data_027e0d3c;
 
 ActorUnkZLSL::ActorUnkZLSL() :
     ActorUnkZSRS(&this->mUnk_1620, GetModel(), GET_PROFILE(ActorProfileUnkZSRS)->vfunc_04(),
@@ -241,7 +238,7 @@ ActorUnkZLSL::ActorUnkZLSL() :
     mUnk_28F4(0, 0, 0),
     mUnk_2900(0),
     mUnk_2904(0) {
-    data_027e0d3c  = this;
+    gpActorUnkZLSL = this;
     this->mUnk_0B8 = data_ov031_02113b58;
     this->mUnk_2700.func_ov000_02099ddc(data_ov031_02113a08[0], 0x1000, 0x00);
 
@@ -251,14 +248,14 @@ ActorUnkZLSL::ActorUnkZLSL() :
 
     this->mUnk_1690.func_ov031_020eeb58();
     this->mUnk_26F4.mUnk_08 = 0x001;
-    this->mUnk_38           = (Actor_38 *) &this->mUnk_26F4;
+    this->mUnk_38           = (Actor_38*) &this->mUnk_26F4;
     this->mUnk_2894.Init(0);
 }
 
 ActorUnkZLSL::~ActorUnkZLSL() {
-    data_027e0d3c = NULL;
+    gpActorUnkZLSL = NULL;
 
-    data_027e0cec->func_ov000_020a0110(&this->mUnk_2828.mUnk_00);
+    data_027e0cec->func_ov000_020a0110(&this->mUnk_2828);
 
     for (int i = 0; i < 4; i++) {
         data_027e0cec->func_ov000_020a0110(&this->mUnk_2834[i]);
@@ -360,8 +357,7 @@ void ActorUnkZLSL::Update() {
 
     this->func_ov031_020ee4c4(angle);
 
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+    this->UpdatePos();
 
     if (this->mState != ActorUnkZLSLState_TakePhantomControl && this->mState != ActorUnkZLSLState_16) {
         this->func_ov031_020edc80();
@@ -434,7 +430,7 @@ void ActorUnkZLSL::func_ov031_020eab40(unk32 param1) {
     VecFx32 vec;
     VecFx32_Copy(this->func_ov000_0209853c(PlayerType_Link), &vec);
 
-    VecFx32 *pVec = this->func_ov000_0209853c(PlayerType_Link);
+    VecFx32* pVec = this->func_ov000_0209853c(PlayerType_Link);
 
     VecFx32 oVec;
     VEC_Subtract(&this->mPos, pVec, &oVec);
@@ -459,7 +455,7 @@ void ActorUnkZLSL::func_ov031_020eab40(unk32 param1) {
         func_01ff93c0(&this->mVel, FX_F32_TO_FX32(0.1001f));
     }
 
-    VecFx32 *pVec2 = this->func_ov000_0209853c(PlayerType_Link);
+    VecFx32* pVec2 = this->func_ov000_0209853c(PlayerType_Link);
     func_01ff930c(&this->mAngle.angle_s, func_02016958(&this->mPos, pVec2), 0x71C);
 }
 
@@ -512,7 +508,7 @@ void ActorUnkZLSL::func_ov031_020ead7c() {
     unk16 sp6;
     unk16 sp4;
 
-    ActorUnkRPMT *actor = (ActorUnkRPMT *) func_02016fbc(ActorId_RPMT, &this->mPos, 0x0);
+    ActorUnkRPMT* actor = (ActorUnkRPMT*) func_02016fbc(ActorId_RPMT, &this->mPos, 0x0);
 
     if (actor != NULL && actor->mState == ActorUnkRPMTState_1) {
         this->mUnk_0B0 |= 0x8;
@@ -537,12 +533,12 @@ void ActorUnkZLSL::func_ov031_020ead7c() {
 
     this->mUnk_28E4 = this->func_ov031_020ee2c8();
 
-    UnkStruct_027e0ce0 *ptr = data_027e0ce0;
+    UnkStruct_027e0ce0* ptr = data_027e0ce0;
     func_01fff17c(&spA, data_027e0ce0, 0);
 
     if (this->mUnk_0B0 & 0x08) {
-        unk16 *psp8 = (unk16 *) &sp8;
-        func_01fff17c((unk16 *) psp8, data_027e0ce0, 1);
+        unk16* psp8 = (unk16*) &sp8;
+        func_01fff17c((unk16*) psp8, data_027e0ce0, 1);
         spA = *psp8;
     }
 
@@ -551,14 +547,14 @@ void ActorUnkZLSL::func_ov031_020ead7c() {
     }
 
     sp6 = spA + this->mUnk_28E4;
-    func_020169d4(&sp18, &sp24, &sp6, (void *) &data_ov031_02110acc);
+    func_020169d4(&sp18, &sp24, &sp6, (void*) &data_ov031_02110acc);
 
     if (func_02016c68(&sp24, &sp18, this->mRef, 4, 0) || func_02016cf0(&sp24, &sp18, this->mRef, 8, 0)) {
         this->mUnk_28E4 = -this->mUnk_28E4;
     }
 
     sp4 = spA + this->mUnk_28E4;
-    func_020169d4(&this->mUnk_2878.vec, &sp24, &sp4, (void *) &data_ov031_02110acc);
+    func_020169d4(&this->mUnk_2878.vec, &sp24, &sp4, (void*) &data_ov031_02110acc);
 
     this->func_ov031_020ec6d8(true);
     VecFx32_Reset(&this->mUnk_28A4.vec);
@@ -587,7 +583,7 @@ void ActorUnkZLSL::func_ov031_020eafe0() {
     func_01fff17c(&sp8, data_027e0ce0, 0x00);
 
     spA = sp8 + this->mUnk_28E4;
-    func_020169d4(&spC, this->func_ov000_0209853c(PlayerType_Link), &spA, (void *) &data_ov031_02110acc);
+    func_020169d4(&spC, this->func_ov000_0209853c(PlayerType_Link), &spA, (void*) &data_ov031_02110acc);
 
     if (func_02016c68(this->func_ov000_0209853c(PlayerType_Link), &spC, this->mRef, 4, 0) ||
         func_02016cf0(this->func_ov000_0209853c(PlayerType_Link), &spC, this->mRef, 8, 0)) {
@@ -596,7 +592,7 @@ void ActorUnkZLSL::func_ov031_020eafe0() {
 
     func_01fff17c(&sp4, data_027e0ce0, 0);
     sp6 = sp4 + this->mUnk_28E4;
-    func_020169d4(&this->mUnk_2878.vec, this->func_ov000_0209853c(PlayerType_Link), &sp6, (void *) &data_ov031_02110acc);
+    func_020169d4(&this->mUnk_2878.vec, this->func_ov000_0209853c(PlayerType_Link), &sp6, (void*) &data_ov031_02110acc);
 
     this->func_ov031_020ec6d8(true);
     VecFx32_Init(FX_F32_TO_FX32(0.5f), FX_F32_TO_FX32(0.5f), FX_F32_TO_FX32(0.5f), &this->mUnk_28A4.vec);
@@ -627,7 +623,7 @@ void ActorUnkZLSL::func_ov031_020eb188() {
 }
 
 void ActorUnkZLSL::func_ov031_020eb218() {
-    if (*(volatile u16 *) &this->mUnk_2900 & 0x10 && !this->mUnk_2874) {
+    if (*(volatile u16*) &this->mUnk_2900 & 0x10 && !this->mUnk_2874) {
         this->mUnk_2900 &= ~0x10;
         data_027e09a8->func_ov000_02071c90(0x139, &this->mPos, 0x0);
     }
@@ -637,7 +633,7 @@ void ActorUnkZLSL::func_ov031_020eb218() {
     }
 }
 
-bool ActorUnkZLSL::func_ov031_020eb2b0(VecFx32 *param1, unk32 param2) {
+bool ActorUnkZLSL::func_ov031_020eb2b0(VecFx32* param1, unk32 param2) {
     VecFx32 sp1C;
     VecFx32 sp10;
     VecFx32 sp4;
@@ -751,7 +747,7 @@ public:
     /* 04 */ virtual void vfunc_04();
     /* 08 */ virtual void vfunc_08();
     /* 0C */ virtual void vfunc_0C();
-    /* 10 */ virtual ActorUnkZLSL_020eb61ec_16C_vfunc_10 *vfunc_10();
+    /* 10 */ virtual ActorUnkZLSL_020eb61ec_16C_vfunc_10* vfunc_10();
 };
 
 // related to ov071 ?
@@ -763,7 +759,7 @@ public:
 };
 
 void ActorUnkZLSL::func_ov031_020eb61c() {
-    ActorUnkZLSL_020eb61ec *actor = (ActorUnkZLSL_020eb61ec *) gpActorManager->func_01fff3b4(this->mUnk_28DC);
+    ActorUnkZLSL_020eb61ec* actor = (ActorUnkZLSL_020eb61ec*) gpActorManager->func_01fff3b4(this->mUnk_28DC);
 
     VecFx32 vec;
     switch (this->mUnk_286E) {
@@ -824,7 +820,7 @@ void ActorUnkZLSL::func_ov031_020eb61c() {
                 this->mUnk_28A4.vec.z = FX_F32_TO_FX32(0.0f);
                 actor->func_ov071_0215414c();
                 this->mUnk_286E++;
-                data_027e0cec->func_ov000_020a0110(&this->mUnk_2828.mUnk_00);
+                data_027e0cec->func_ov000_020a0110(&this->mUnk_2828);
             }
             VecFx32_Copy(&this->mPos, &vec);
             vec.y += FX32_HALF;
@@ -864,7 +860,7 @@ void ActorUnkZLSL::func_ov031_020eba58() {
 }
 
 void ActorUnkZLSL::func_ov031_020eba8c() {
-    ActorUnkZLSL_020eb61ec *actor = (ActorUnkZLSL_020eb61ec *) gpActorManager->func_01fff3b4(this->mUnk_28DC);
+    ActorUnkZLSL_020eb61ec* actor = (ActorUnkZLSL_020eb61ec*) gpActorManager->func_01fff3b4(this->mUnk_28DC);
 
     VecFx32 vec;
     switch (this->mUnk_286E) {
@@ -920,7 +916,7 @@ void ActorUnkZLSL::func_ov031_020eba8c() {
             this->func_ov031_020ed4e4(0x5, 0x93F);
             break;
         case 0x4: {
-            VecFx32 *pVec = this->func_ov000_0209853c(PlayerType_Link);
+            VecFx32* pVec = this->func_ov000_0209853c(PlayerType_Link);
             if (func_01ff9258(this->mPos.x - pVec->x, this->mPos.z - pVec->z) > 0x3000) {
                 this->func_ov031_020eb2b0(&actor->mPos, 0x666);
             } else {
@@ -962,7 +958,7 @@ void ActorUnkZLSL::func_ov031_020eba8c() {
             this->mUnk_286E++;
 
             data_027e09a8->func_ov000_02071bd4(0x8D5B, &this->mPos, 0x0);
-            data_027e0cec->func_ov000_020a0110(&this->mUnk_2828.mUnk_00);
+            data_027e0cec->func_ov000_020a0110(&this->mUnk_2828);
             break;
         case 0x6:
             if (!actor->mUnk_16C.vfunc_10()->mUnk_04.func_01ff8fa8()) {
@@ -1040,7 +1036,7 @@ void ActorUnkZLSL::func_ov031_020ec0d4() {
     this->vfunc_98(0x0);
 
     this->mUnk_4A[0] = false;
-    data_027e0cec->func_ov000_020a0110(&this->mUnk_2828.mUnk_00);
+    data_027e0cec->func_ov000_020a0110(&this->mUnk_2828);
 }
 
 void ActorUnkZLSL::func_ov031_020ec12c() {
@@ -1176,7 +1172,7 @@ bool ActorUnkZLSL::func_ov031_020ec49c() {
 }
 
 unk32 ActorUnkZLSL::func_ov031_020ec54c() {
-    ActorUnkFTRN *val = (ActorUnkFTRN *) func_02016fbc(ActorId_FieldTrain, &this->mPos, 0x0);
+    ActorUnkFTRN* val = (ActorUnkFTRN*) func_02016fbc(ActorId_FieldTrain, &this->mPos, 0x0);
 
     bool var = false;
     switch (this->mUnk_2872) {
@@ -1214,7 +1210,7 @@ void ActorUnkZLSL::vfunc_B0() {
 
     unk32 var = this->mUnk_2904;
     if (var == 0x0) {
-        ActorUnkZSTG *actor = (ActorUnkZSTG *) func_02016fbc(ActorId_ZSTG, &this->mPos, 0x0);
+        ActorUnkZSTG* actor = (ActorUnkZSTG*) func_02016fbc(ActorId_ZSTG, &this->mPos, 0x0);
         if (actor != NULL) {
             var = actor->mUnk_5C.mUnk_20;
             if (actor->mUnk_5C.mParams[1] == 0x1) {
@@ -1222,7 +1218,7 @@ void ActorUnkZLSL::vfunc_B0() {
             }
         }
     } else {
-        ActorUnkZSTG *actor = (ActorUnkZSTG *) func_02016fbc(ActorId_ZSTG, &this->mPos, 0x0);
+        ActorUnkZSTG* actor = (ActorUnkZSTG*) func_02016fbc(ActorId_ZSTG, &this->mPos, 0x0);
         if (actor != NULL) {
             if (actor->mUnk_5C.mParams[1] == 0x1) {
                 stack.mUnk_32 = 0x0;
@@ -1248,7 +1244,7 @@ void ActorUnkZLSL::func_ov031_020ec6d8(bool param1) {
     }
 
     if (param1 != true) {
-        data_027e0cec->func_ov000_020a0110(&this->mUnk_2828.mUnk_00);
+        data_027e0cec->func_ov000_020a0110(&this->mUnk_2828);
     }
 
     this->mUnk_2874 = param1;
@@ -1386,24 +1382,24 @@ void ActorUnkZLSL::func_ov031_020ecbe0() {
     unk16 sp2;
     unk16 sp0;
 
-    unk16 *psp0 = (unk16 *) &sp0;
+    unk16* psp0 = (unk16*) &sp0;
     func_01fff17c(psp0, data_027e0ce0, 0x0);
 
     sp2 = *psp0 + FX_F32_TO_FX32(2.6668f);
     func_020169d4(&this->mPos, this->func_ov000_0209853c(PlayerType_Link), &sp2, data_ov031_021135f4);
     this->mPos.y += FX_F32_TO_FX32(0.5f);
 
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
+    this->UpdatePrevPos();
 }
 
 void ActorUnkZLSL::func_ov031_020ecc68(bool param1) {
-    Actor *temp_r7 = gpActorManager->func_01fff3b4(this->mUnk_28DC);
+    Actor* temp_r7 = gpActorManager->func_01fff3b4(this->mUnk_28DC);
     UnkStackStruct1 sp34;
     VecFx32 sp28;
     UnkStackStruct2 sp8;
 
     if (param1) {
-        VecFx32 *temp_r0 = this->func_ov000_0209853c(PlayerType_Zelda);
+        VecFx32* temp_r0 = this->func_ov000_0209853c(PlayerType_Zelda);
 
         if (func_01ff9258(temp_r7->mPos.x - temp_r0->x, temp_r7->mPos.z - temp_r0->z) > 0x3000) {
             this->func_ov031_020ed0b0();
@@ -1437,7 +1433,7 @@ void ActorUnkZLSL::func_ov031_020ecc68(bool param1) {
     VecFx32_Copy(&this->mUnk_28F4.vec, &this->mUnk_28E8.vec);
     VEC_Add(&this->mUnk_28E8.vec, &sp28, &this->mUnk_28E8.vec);
 
-    ActorPhantomBase *pPhantom = (ActorPhantomBase *) gpActorManager->func_01fff3b4(this->mUnk_28DC);
+    ActorPhantomBase* pPhantom = (ActorPhantomBase*) gpActorManager->func_01fff3b4(this->mUnk_28DC);
     if (pPhantom != NULL) {
         pPhantom->mUnk_530 = this->mUnk_28C8;
     }
@@ -1461,8 +1457,8 @@ void ActorUnkZLSL::func_ov031_020ecea8(UnkAngleStruct param1, unk32 param2, unk3
     unk16 sp2;
     unk16 sp0;
     s16 temp_r5;
-    VecFx32 *temp_r0_2;
-    VecFx32 *temp_r0_3;
+    VecFx32* temp_r0_2;
+    VecFx32* temp_r0_3;
 
     sp58 = *this->func_ov000_0209853c(playerType);
     this->func_ov031_020edd14(&sp4C);
@@ -1482,11 +1478,11 @@ void ActorUnkZLSL::func_ov031_020ecea8(UnkAngleStruct param1, unk32 param2, unk3
 
     s16 angle = FX_Atan2Idx(sp1C.x, sp1C.z);
     sp2       = param1.angle_s + angle;
-    func_020169d4(&sp34, &sp40, &sp2, (char *) &param2);
+    func_020169d4(&sp34, &sp40, &sp2, (char*) &param2);
 
     angle = FX_Atan2Idx(sp1C.x, sp1C.z);
     sp0   = angle - param1.angle_s;
-    func_020169d4(&sp28, &sp40, &sp0, (char *) &param2);
+    func_020169d4(&sp28, &sp40, &sp0, (char*) &param2);
 
     if (sp34.z < sp28.z) {
         VecFx32_Copy(&sp28, &sp34);
@@ -1548,7 +1544,7 @@ void ActorUnkZLSL::func_ov031_020ed0b0() {
     this->mUnk_28BC.vec.y += FX_F32_TO_FX32(1.0f);
 
     this->func_ov031_020edd14(&spC);
-    func_020169d4(&this->mUnk_28E8.vec, &sp24, (unk16 *) &data_ov031_02110ac0, (void *) &data_ov031_02110ac4);
+    func_020169d4(&this->mUnk_28E8.vec, &sp24, (unk16*) &data_ov031_02110ac0, (void*) &data_ov031_02110ac4);
     this->mUnk_28E8.vec.y += 0x4800;
 
     VecFx32_Copy(&sp24, &this->mUnk_28F4.vec);
@@ -1609,14 +1605,14 @@ bool ActorUnkZLSL::func_ov031_020ed55c(unk32 param1) {
         this->mUnk_2904 = param1;
         this->SetState(ActorUnkZLSLState_TakeHumanShapeTrainStation);
 
-        unk16 *psp8 = (unk16 *) &sp8;
+        unk16* psp8 = (unk16*) &sp8;
         func_01fff17c(psp8, data_027e0ce0, 0);
         spA = *psp8 + 0xE39;
 
         func_020169d4(&this->mUnk_28B0.vec, this->func_ov000_0209853c(PlayerType_Link), &spA, data_ov031_021135f0);
 
         if (func_02016c68(&this->mPos, &this->mUnk_28B0.vec, this->mRef, 4, 0)) {
-            unk16 *psp4 = (unk16 *) &sp4;
+            unk16* psp4 = (unk16*) &sp4;
             func_01fff17c(psp4, data_027e0ce0, 0);
             sp6 = *psp4 + 0xFFFF8E39;
 
@@ -1638,15 +1634,15 @@ bool ActorUnkZLSL::func_ov031_020ed55c(unk32 param1) {
 bool ActorUnkZLSL::func_ov031_020ed6cc(unk32 param1) {
     unk16 sp2;
     unk16 sp0;
-    unk16 *psp2;
-    unk16 *psp0;
+    unk16* psp2;
+    unk16* psp0;
     s32 temp_r4;
 
     this->func_ov031_020eab40(param1);
 
     switch (this->mUnk_2870) {
         case 0:
-            psp2 = (unk16 *) &sp2;
+            psp2 = (unk16*) &sp2;
             func_ov000_020986b4(psp2, this, 0);
             this->mAngle = *psp2;
 
@@ -1666,7 +1662,7 @@ bool ActorUnkZLSL::func_ov031_020ed6cc(unk32 param1) {
             }
             break;
         case 1:
-            psp0 = (unk16 *) &sp0;
+            psp0 = (unk16*) &sp0;
             func_ov000_020986b4(psp0, this, 0);
             this->mAngle = *psp0;
 
@@ -1691,7 +1687,7 @@ bool ActorUnkZLSL::func_ov031_020ed8ac(fx32 param1) {
     VecFx32 sp10;
     unk16 spE;
     unk16 spC;
-    unk16 *pspC;
+    unk16* pspC;
     unk16 spA;
     unk16 sp8;
     unk16 sp6;
@@ -1707,14 +1703,14 @@ bool ActorUnkZLSL::func_ov031_020ed8ac(fx32 param1) {
     sp1C.y = sp10.y + param1;
     sp1C.z = sp10.z;
 
-    pspC = (unk16 *) &spC;
+    pspC = (unk16*) &spC;
     func_ov000_020986b4(pspC, this, 0);
     this->mAngle = *pspC;
 
     if (VecFx32_IsCleared(&this->mUnk_28BC.vec)) {
         func_01fff17c(&sp8, data_027e0ce0, 0);
         spA = sp8 + this->mUnk_28E4;
-        func_020169d4(&sp28, &sp1C, &spA, (void *) &data_ov031_02110acc);
+        func_020169d4(&sp28, &sp1C, &spA, (void*) &data_ov031_02110acc);
     } else {
         sp28.x = this->mUnk_28BC.vec.x;
         sp28.y = this->mUnk_28BC.vec.y;
@@ -1790,11 +1786,11 @@ void ActorUnkZLSL::func_ov031_020edc80() {
     }
 
     var_r6 |= Actor::func_ov000_0207df88(&spC, this->mUnk_30, 0x10);
-    var_r6 |= Actor::func_ov000_0207e294(&spC.mUnk_00, this->mUnk_30);
+    var_r6 |= Actor::func_ov000_0207e294(&spC, this->mUnk_30);
     this->mUnk_46 = var_r6;
 }
 
-void ActorUnkZLSL::func_ov031_020edd14(VecFx32 *param1) {
+void ActorUnkZLSL::func_ov031_020edd14(VecFx32* param1) {
     VecFx32_Copy(&gpActorManager->func_01fff3b4(this->mUnk_28DC)->mPos, param1);
 }
 
@@ -1803,7 +1799,7 @@ void ActorUnkZLSL::func_ov031_020edd54(RefStruct ref) {
         return;
     }
 
-    ActorPhantomBase *pPhantom = (ActorPhantomBase *) gpActorManager->func_01fff3b4(ref);
+    ActorPhantomBase* pPhantom = (ActorPhantomBase*) gpActorManager->func_01fff3b4(ref);
 
     bool var_r2 = false;
     if (!(pPhantom->mState != 0x0E || pPhantom->mUnk_316 != 0x01)) {
@@ -1825,12 +1821,12 @@ void ActorUnkZLSL::func_ov031_020ede30(RefStruct ref) {
     unk32 var_r6 = 0;
     u8 var_r7    = 0;
 
-    Actor *temp_r0 = gpActorManager->func_01fff3b4(ref);
+    Actor* temp_r0 = gpActorManager->func_01fff3b4(ref);
 
     if (temp_r0 != NULL) {
-        VecFx32 *pPos = &temp_r0->mPos;
+        VecFx32* pPos = &temp_r0->mPos;
 
-        if (func_01ff9258((*(VecFx32 **) &pPos)->x - this->mPos.x, pPos->z - this->mPos.z) > 0x4800) {
+        if (func_01ff9258((*(VecFx32**) &pPos)->x - this->mPos.x, pPos->z - this->mPos.z) > 0x4800) {
             this->func_ov031_020edf98(ref);
             return;
         }
@@ -1851,7 +1847,7 @@ void ActorUnkZLSL::func_ov031_020ede30(RefStruct ref) {
                 return;
             }
 
-            VecFx32 *pPos   = &gpActorManager->func_01fff3b4(this->mUnk_28CC[var_r8].ref)->mPos;
+            VecFx32* pPos   = &gpActorManager->func_01fff3b4(this->mUnk_28CC[var_r8].ref)->mPos;
             unk32 temp_r0_5 = func_01ff9258(pPos->x - this->mPos.x, pPos->z - this->mPos.z);
 
             if (temp_r0_5 > var_r6) {
@@ -1873,7 +1869,7 @@ void ActorUnkZLSL::func_ov031_020edf98(RefStruct ref) {
     }
 }
 
-void ActorUnkZLSL::GetOffsetPos(VecFx32 *pPos) const {
+void ActorUnkZLSL::GetOffsetPos(VecFx32* pPos) const {
     VecFx32_Copy(&this->mUnk_2878.vec, pPos);
     pPos->y += this->mYOffset;
 }
@@ -1928,15 +1924,15 @@ void ActorUnkZLSL::vfunc_A4() {
     func_01ff9318(&this->mUnk_0DA, this->mUnk_0CE, this->mUnk_0D0);
 }
 
-void ActorUnkZLSL::func_ov031_020ee1f4(Actor *param1, G3d_RenderState *param2) {
-    ActorUnkZLSL *thisx             = (ActorUnkZLSL *) param1;
-    G3d_RenderObject *pRenderObject = param2->renderObj;
+void ActorUnkZLSL::func_ov031_020ee1f4(Actor* param1, G3d_RenderState* param2) {
+    ActorUnkZLSL* thisx             = (ActorUnkZLSL*) param1;
+    G3d_RenderObject* pRenderObject = param2->renderObj;
     s32 var_r2                      = G3d_GetCurBoneMtxId(param2);
 
     if (var_r2 == 0x0A && pRenderObject->mUnk_25 == 2) {
         MtxFx33 sp24;
         MtxFx33 sp0;
-        G3d_RenderState_B4 *temp_r6 = param2->mUnk_B4;
+        G3d_RenderState_B4* temp_r6 = param2->mUnk_B4;
 
         temp_r6->mUnk_00 &= ~0x02;
         MTX_RotZ33_(&sp24, SIN(thisx->mUnk_28E0), COS(thisx->mUnk_28E0));
@@ -1958,12 +1954,12 @@ unk16 ActorUnkZLSL::func_ov031_020ee2c8() {
 
     func_01fff17c(&sp4, data_027e0ce0, 0);
     sp6 = sp4 + 0x2AAB;
-    func_020169d4(&sp14, this->func_ov000_0209853c(PlayerType_Link), &sp6, (void *) &data_ov031_02110acc);
+    func_020169d4(&sp14, this->func_ov000_0209853c(PlayerType_Link), &sp6, (void*) &data_ov031_02110acc);
 
     func_01fff17c(&sp0, data_027e0ce0, 0);
     var_r6 = 0xD555;
     sp2    = sp0 + var_r6;
-    func_020169d4(&sp20, this->func_ov000_0209853c(PlayerType_Link), &sp2, (void *) &data_ov031_02110acc);
+    func_020169d4(&sp20, this->func_ov000_0209853c(PlayerType_Link), &sp2, (void*) &data_ov031_02110acc);
 
     sp8.x = data_027e0208.mUnk_240.x;
     sp8.y = data_027e0208.mUnk_240.y;
@@ -2030,7 +2026,7 @@ void ActorUnkZLSL::func_ov031_020ee654() {
             break;
         case 1:
             this->mUnk_27CC.vfunc_34();
-            data_027e0cec->func_ov000_020a0140(&this->mUnk_2828.mUnk_00, &this->mPos);
+            data_027e0cec->func_ov000_020a0140(&this->mUnk_2828, &this->mPos);
             break;
         default:
             break;
@@ -2042,7 +2038,7 @@ s16 ActorUnkZLSL::vfunc_80(unk32 param1, unk32 param2, unk32 param3) {
 
     switch (value) {
         case 0x201: {
-            ActorUnkRPMT *actor = (ActorUnkRPMT *) func_02016fbc(ActorId_RPMT, &this->mPos, 0x0);
+            ActorUnkRPMT* actor = (ActorUnkRPMT*) func_02016fbc(ActorId_RPMT, &this->mPos, 0x0);
 
             if (actor != NULL) {
                 return actor->mUnk_A4;
@@ -2059,7 +2055,7 @@ s16 ActorUnkZLSL::vfunc_80(unk32 param1, unk32 param2, unk32 param3) {
 
 bool ActorUnkZLSL::func_ov031_020ee724() {
     UnkStruct_ov031_0211361c stack;
-    Actor **actor = gpActorManager->func_01fff350(&stack, gpActorManager->mActorTable);
+    Actor** actor = gpActorManager->func_01fff350(&stack, gpActorManager->mActorTable);
     return *actor != NULL;
 }
 
@@ -2073,14 +2069,4 @@ void ActorUnkZLSL_27CC::vfunc_38(unk32 param1, unk32 param2) {
 
 s8 ActorUnkZLSL_27CC::vfunc_30() {
     return this->mUnk_18;
-}
-
-void ActorUnkZSRS_120::vfunc_3C() {
-    this->mUnk_08->func_ov000_02057c98(this->mUnk_04);
-    this->mUnk_08->func_ov000_02057c98(this->mUnk_1C);
-}
-
-void ActorUnkZSRS_120::vfunc_38(unk32 param1, unk32 param2) {
-    this->mUnk_04->func_ov000_020578a4(param1, param2);
-    this->mUnk_1C->func_ov000_020578a4(param1, param2);
 }

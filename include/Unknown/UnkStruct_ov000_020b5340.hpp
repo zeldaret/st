@@ -6,7 +6,7 @@
 
 class UnkStruct_ov000_020b5340 {
 public:
-    /* 00 */ UnkStruct_ov000_020b5300 *mUnk_00;
+    /* 00 */ UnkStruct_ov000_020b5300* mUnk_00;
     /* 04 */ unk8 mUnk_04;
     /* 05 */ unk8 mUnk_05;
     /* 06 */ unk8 mUnk_06;

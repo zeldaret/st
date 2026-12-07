@@ -15,7 +15,7 @@
 bool PlayerLinkActor::func_ov017_020bd6b8() {
     bool ret = false;
 
-    if (!(this->mUnk_38.mUnk_00.mUnk_08 != 0 || this->mUnk_0A0->mUnk_68 == 0x32)) {
+    if (!(this->mUnk_38.mUnk_00.mUnk_08 != 0 || this->mUnk_0A0->mState == LinkState_50)) {
         ret = true;
     }
 
@@ -84,24 +84,25 @@ void PlayerLinkActor::func_ov017_020bd788(bool param1) {
         unk32 var_r4 = -1;
 
 #if IS_JP
-        bool cond = this->mUnk_0A0->mUnk_68 == 0x49;
+        bool cond = this->mUnk_0A0->mState == LinkState_73;
 #else
         bool cond = false;
 #endif
 
-        if (cond || this->mUnk_0A0->func_ov000_02091f08(0x0B) || this->mUnk_0A0->func_ov000_02091f08(0x0F)) {
+        if (cond || this->mUnk_0A0->func_ov000_02091f08(LinkStateType_PlayerGet) ||
+            this->mUnk_0A0->func_ov000_02091f08(LinkStateType_15)) {
             VecFx32_Reset(&this->mVel.vec);
         } else {
             if (this->mUnk_09C->mUnk_090 >= 0 && !this->mUnk_0A0->func_ov000_020936c4()) {
                 var_r4 = 3;
 
-                if (this->mUnk_0A0->mUnk_68 != 0x16) {
-                    this->mUnk_0A0->func_ov000_020921e4(0x16);
+                if (this->mUnk_0A0->mState != LinkState_22) {
+                    this->mUnk_0A0->func_ov000_020921e4(LinkState_22);
                 }
             } else if (this->mUnk_0A0->mUnk_74 >= 0) {
                 var_r4 = 0;
             } else {
-                PlayerLinkActor_A0 *ptr = this->mUnk_0A0;
+                PlayerLinkActor_A0* ptr = this->mUnk_0A0;
 
                 if (this->mUnk_58->Unk78HasValue()) {
                     var_r4 = 2;
@@ -113,7 +114,7 @@ void PlayerLinkActor::func_ov017_020bd788(bool param1) {
             if (var_r4 == -1) {
                 var_r4 = 0;
 
-                if (this->mUnk_0A0->mUnk_68 != 0x70) {
+                if (this->mUnk_0A0->mState != LinkState_112) {
                     this->mVel.vec.x = 0;
                     this->mVel.vec.z = 0;
                 }
@@ -133,15 +134,15 @@ void PlayerLinkActor::func_ov017_020bd788(bool param1) {
         }
 
         PlayerCharacter temp_r6     = this->mCharacter;
-        PlayerActorBase_70 *temp_r7 = this->mUnk_70;
+        PlayerActorBase_70* temp_r7 = this->mUnk_70;
         temp_r7->func_ov000_020830a4(this->func_ov017_020bd6e0(1), temp_r6, 1, 1, this->func_ov000_0208dc98());
 
         if (var_r4 != -1) {
             if (!this->mUnk_09C->func_ov017_020bc640(var_r4, true, this->mUnk_0A0->func_ov000_0209360c(),
                                                      this->mUnk_0A0->func_ov000_02093650(), this->func_ov017_020bd6b8(),
                                                      &this->mAccel.vec, &this->mPos.vec, &this->mVel.vec)) {
-                if (var_r4 != 1 && this->mUnk_0A0->mUnk_68 != 0x16) {
-                    this->mUnk_0A0->func_ov000_020921e4(0x16);
+                if (var_r4 != 1 && this->mUnk_0A0->mState != LinkState_22) {
+                    this->mUnk_0A0->func_ov000_020921e4(LinkState_22);
                 }
             }
         }
@@ -149,7 +150,7 @@ void PlayerLinkActor::func_ov017_020bd788(bool param1) {
         this->mUnk_0A4.mUnk_08 = 0;
         this->func_ov017_020bd758();
 
-        PlayerActorBase_70 *temp_r5_3 = this->mUnk_70;
+        PlayerActorBase_70* temp_r5_3 = this->mUnk_70;
         temp_r5_3->func_ov000_020830d4(this->mAngle, this->mUnk_0A0->func_ov000_02093718(),
                                        this->mUnk_0A0->func_ov000_0209378c(), this->mUnk_0A0->mUnk_28);
 
@@ -170,8 +171,8 @@ void PlayerLinkActor::func_ov017_020bd788(bool param1) {
     if (this->mUnk_09C->mUnk_090 >= 0 && !this->mUnk_0A0->func_ov000_020936c4()) {
         var_r5_2 = 3;
 
-        if (this->mUnk_0A0->mUnk_68 != 0x16) {
-            this->mUnk_0A0->func_ov000_020921e4(0x16);
+        if (this->mUnk_0A0->mState != LinkState_22) {
+            this->mUnk_0A0->func_ov000_020921e4(LinkState_22);
         }
     }
 
@@ -185,7 +186,7 @@ void PlayerLinkActor::func_ov017_020bd788(bool param1) {
     }
 
     PlayerCharacter temp_r6_4     = this->mCharacter;
-    PlayerActorBase_70 *temp_r7_2 = this->mUnk_70;
+    PlayerActorBase_70* temp_r7_2 = this->mUnk_70;
     temp_r7_2->func_ov000_020830a4(this->func_ov017_020bd6e0(0), temp_r6_4, 1, 1, this->func_ov000_0208dc98());
 
     if (this->mUnk_58->Unk78HasValue()) {
@@ -197,8 +198,8 @@ void PlayerLinkActor::func_ov017_020bd788(bool param1) {
     if (!this->mUnk_09C->func_ov017_020bc640(var_r5_2, param1, this->mUnk_0A0->func_ov000_0209360c(),
                                              this->mUnk_0A0->func_ov000_02093650(), this->func_ov017_020bd6b8(),
                                              &this->mAccel.vec, &this->mPos.vec, &this->mVel.vec)) {
-        if (var_r5_2 != 1 && this->mUnk_0A0->mUnk_68 != 0x16) {
-            this->mUnk_0A0->func_ov000_020921e4(0x16);
+        if (var_r5_2 != 1 && this->mUnk_0A0->mState != LinkState_22) {
+            this->mUnk_0A0->func_ov000_020921e4(LinkState_22);
         }
     } else if (var_r5_2 == 0) {
         bool var_r1;
@@ -216,7 +217,7 @@ void PlayerLinkActor::func_ov017_020bd788(bool param1) {
 
     this->func_ov017_020bd758();
 
-    PlayerActorBase_70 *temp_r5_4 = this->mUnk_70;
+    PlayerActorBase_70* temp_r5_4 = this->mUnk_70;
     temp_r5_4->func_ov000_020830d4(this->mAngle, this->mUnk_0A0->func_ov000_02093718(), this->mUnk_0A0->func_ov000_0209378c(),
                                    this->mUnk_0A0->mUnk_28);
 
@@ -230,9 +231,9 @@ void PlayerLinkActor::func_ov017_020bdcf4(unk32 param1, unk32 param2) {
     if (this->mUnk_78.mUnk_08[0] != 0 || this->mUnk_78.mUnk_08[1] != 0) {
         this->func_ov000_0208d7f0(this->func_ov000_0208d754());
     } else {
-        UnkStruct_027e0cec *ptr = data_027e0cec;
+        UnkStruct_027e0cec* ptr = data_027e0cec;
 
-        for (PlayerLinkActor_1B0 *var_r9 = this->mUnk_1B0; var_r9 != &this->mUnk_1B0[ARRAY_LEN(this->mUnk_1B0)]; var_r9++) {
+        for (PlayerLinkActor_1B0* var_r9 = this->mUnk_1B0; var_r9 != &this->mUnk_1B0[ARRAY_LEN(this->mUnk_1B0)]; var_r9++) {
             ptr->func_ov000_020a0110(var_r9);
         }
     }
@@ -240,13 +241,13 @@ void PlayerLinkActor::func_ov017_020bdcf4(unk32 param1, unk32 param2) {
     this->mUnk_0A0->func_ov000_02092ea8(param1, param2);
 }
 
-void PlayerLinkActor::func_ov017_020bdd84(void *param1, unk32 param2) {
+void PlayerLinkActor::func_ov017_020bdd84(void* param1, unk32 param2) {
     VecFx32 sp10;
     s32 spC;
     s8 sp8;
     bool var_r2;
     bool temp_r1_2;
-    MtxFx43 *temp_r4;
+    MtxFx43* temp_r4;
     bool var_r5;
 
     //! TODO: figure out param1's type (most likely data_0204a110.mUnk_DF8)
@@ -268,10 +269,10 @@ void PlayerLinkActor::func_ov017_020bdd84(void *param1, unk32 param2) {
         if (param1 == NULL && !data_0204a110.func_02019514()) {
             if (this->mUnk_134 != NULL) {
                 this->func_ov000_0208cc20(&sp10);
-                PlayerLinkActor_134 *temp_r1 = this->mUnk_134;
+                PlayerLinkActor_134* temp_r1 = this->mUnk_134;
 
                 if (temp_r1->mUnk_04 > 0) {
-                    UnkSystem7_UnkStruct_00 *temp_r0 = temp_r1->mUnk_00.mUnk_00.mUnk_00;
+                    UnkSystem7_UnkStruct_00* temp_r0 = temp_r1->mUnk_00.mUnk_00.mUnk_00;
 
                     if (temp_r0 != NULL) {
                         temp_r0->mUnk_28.x = sp10.x + temp_r0->mUnk_20->mUnk_00->mUnk_04.x;
@@ -302,7 +303,7 @@ void PlayerLinkActor::func_ov017_020bdd84(void *param1, unk32 param2) {
     this->mUnk_0A0->func_ov000_02092ecc(param1, var_r2);
 }
 
-void PlayerLinkActor::func_ov017_020bdf48(s8 *param1, unk32 param2, void *param3, UnkStruct_ov019_020d24c8_28_258_00 *param4) {
+void PlayerLinkActor::func_ov017_020bdf48(s8* param1, unk32 param2, void* param3, UnkStruct_ov019_020d24c8_28_258_00* param4) {
     Vec2s sp8;
     ActorGrabParams sp4;
 
@@ -310,7 +311,7 @@ void PlayerLinkActor::func_ov017_020bdf48(s8 *param1, unk32 param2, void *param3
         return;
     }
 
-    if (!this->mUnk_0A0->func_ov000_02091f08(0x0D) && param1[1] == 1) {
+    if (!this->mUnk_0A0->func_ov000_02091f08(LinkStateType_13) && param1[1] == 1) {
         sp4 = this->mUnk_50;
 
         if (!data_027e0998->vfunc_00(&this->mPos.vec, &sp8, &sp4.mUnk_00)) {

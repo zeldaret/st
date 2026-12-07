@@ -48,7 +48,7 @@ UnkStruct_ov000_020b4eec::UnkStruct_ov000_020b4eec() {
 
 UnkStruct_ov000_020b4f84::UnkStruct_ov000_020b4f84() {
     // fake match?
-    int *arg0     = 0;
+    int* arg0     = 0;
     this->mUnk_C0 = (int) arg0 + 1;
 
     this->func_ov000_0206667c(FontIndex_DSZ2_msg, 0);
@@ -132,15 +132,15 @@ SaveManager::SaveManager() {
                     stack[0].mUnk_00 = 0x0C1D2E3F;
                     stack[0].mUnk_1C = 0xF4E5D6C7;
                     stack[0].mUnk_04 = 0x1A;
-                    MI_CpuFill16(0, (u16 *) stack[0].mUnk_06, 0x16);
+                    MI_CpuFill16(0, (u16*) stack[0].mUnk_06, 0x16);
 
                     stack[1].mUnk_00 = 0x0C1D2E3F;
                     stack[1].mUnk_1C = 0xF4E5D6C7;
                     stack[1].mUnk_04 = 0x1A;
-                    MI_CpuFill16(0, (u16 *) stack[1].mUnk_06, 0x16);
+                    MI_CpuFill16(0, (u16*) stack[1].mUnk_06, 0x16);
 
                     uVar8 = 2;
-                    CARD_WriteAndVerifyFlashAsync((u32) stack, (void *) 0xF4E00, 0x40, NULL, NULL);
+                    CARD_WriteAndVerifyFlashAsync((u32) stack, (void*) 0xF4E00, 0x40, NULL, NULL);
                 }
             }
         }
@@ -186,7 +186,7 @@ UnkStruct_0204e640::UnkStruct_0204e640() {
 }
 
 UnkStruct_0204af1c::UnkStruct_0204af1c() {
-    MI_CpuFill16(0, (u16 *) this->mUnk_2920, sizeof(this->mUnk_2920));
+    MI_CpuFill16(0, (u16*) this->mUnk_2920, sizeof(this->mUnk_2920));
 
     for (u32 i = 0; i < ARRAY_LEN(this->mUnk_0000); i++) {
         this->mUnk_0000[i].func_0201af10(i);
@@ -198,10 +198,10 @@ UnkStruct_0204af1c::UnkStruct_0204af1c() {
 UnkStruct_0204e5f8::UnkStruct_0204e5f8() :
     mUnk_18(0) {
     //! TODO: fake match
-    *(u32 *) &this->mUnk_00.mUnk_10 = 0;
-    this->mUnk_14                   = 0;
-    this->mUnk_38                   = 1;
-    this->mUnk_39                   = 1;
+    *(u32*) &this->mUnk_00.mUnk_10 = 0;
+    this->mUnk_14                  = 0;
+    this->mUnk_38                  = 1;
+    this->mUnk_39                  = 1;
 
     G2_SetWnd0InsidePlane(0x00, 0x00);
     G2_SetWndOutsidePlane(0x00, 0x00);
@@ -222,7 +222,7 @@ UnkStruct_0204a110_Sub3::UnkStruct_0204a110_Sub3() {
 UnkStruct_0204a110_Sub2::UnkStruct_0204a110_Sub2() {
     u32 i;
     int j;
-    UnkStruct_0204a110_Sub2_158 *pUnk158;
+    UnkStruct_0204a110_Sub2_158* pUnk158;
 
     for (i = 0; i < 2; i++) {
         this->mUnk_000[i] = 0;
@@ -301,7 +301,7 @@ UnkStruct_ov000_020b50c0::UnkStruct_ov000_020b50c0() {
     NNS_SndArcInit(this, "SoundData/final_sound_data.sdat", data_0204999c.mUnk_24[0], 0);
 }
 
-UnkStruct_ov018_020c5ac0 *UnkStruct_ov000_020b50c0::func_ov018_020c5718() {
+UnkStruct_ov018_020c5ac0* UnkStruct_ov000_020b50c0::func_ov018_020c5718() {
     unk32 uVar1 = data_0204999c.mUnk_24[0];
 
     data_ov000_020b51b8.func_ov018_020c5940();
@@ -349,7 +349,7 @@ UnkStruct_ov000_020b5300::UnkStruct_ov000_020b5300() {
 #endif
 }
 
-void UnkStruct_ov000_020b5300::func_ov018_020c583c(void *param1) {
+void UnkStruct_ov000_020b5300::func_ov018_020c583c(void* param1) {
     this->mUnk_1C = param1;
     this->mUnk_00 = 0;
     this->mUnk_04 = param1;
@@ -448,7 +448,7 @@ UnkStruct_ov018_020c5ac0::UnkStruct_ov018_020c5ac0() {
     this->mUnk_02 = 0;
 }
 
-UnkStruct_ov018_020c5ac0 *UnkStruct_ov018_020c5ac0::Create() {
+UnkStruct_ov018_020c5ac0* UnkStruct_ov018_020c5ac0::Create() {
     return new(HeapIndex_1) UnkStruct_ov018_020c5ac0();
 }
 

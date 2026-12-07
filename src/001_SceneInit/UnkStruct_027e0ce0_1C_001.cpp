@@ -36,7 +36,7 @@ void UnkStruct_027e0ce0_1C::func_ov001_020bccec() {
 
     for (unsigned long var_r5 = 0; var_r5 < PlayerCharacter_Max; var_r5++) {
         for (unsigned long var_r4 = 0; var_r4 < ARRAY_LEN(this->mUnk_08[var_r5]); var_r4++) {
-            const UnkStruct_ov000_020ab4dc *ptr = &data_ov000_020ab4dc[var_r5];
+            const UnkStruct_ov000_020ab4dc* ptr = &data_ov000_020ab4dc[var_r5];
 
             if (func_ov000_0208e874(&ptr->mUnk_86[var_r4], var_r5, var_r4, 1)) {
                 this->mUnk_08[var_r5][var_r4] = new(HeapIndex_1) UnkStruct_027e0ce0_1C_08(var_r5, var_r4, 0);
@@ -120,23 +120,23 @@ void UnkStruct_027e0ce0_1C::func_ov001_020bccec() {
             }
 
             if (canLoadAnimation) {
-                const UnkStruct_ov000_020ab4dc *ptr = &data_ov000_020ab4dc[var_r5];
-                strncpy((char *) path, ptr->mpDirectory, sizeof(path) - 1);
+                const UnkStruct_ov000_020ab4dc* ptr = &data_ov000_020ab4dc[var_r5];
+                strncpy((char*) path, ptr->mpDirectory, sizeof(path) - 1);
 
-                const char *anm = "/anm/";
-                int len         = strlen((char *) path);
-                strncpy((char *) path + len, anm, sizeof(path) - 1 - len);
+                const char* anm = "/anm/";
+                int len         = strlen((char*) path);
+                strncpy((char*) path + len, anm, sizeof(path) - 1 - len);
 
-                const char *string = func_ov000_0208e830(value);
-                len                = strlen((char *) path);
-                strncpy((char *) path + len, string, sizeof(path) - 1 - len);
+                const char* string = func_ov000_0208e830(value);
+                len                = strlen((char*) path);
+                strncpy((char*) path + len, string, sizeof(path) - 1 - len);
 
-                const char *ext = ".nsbca";
-                len             = strlen((char *) path);
-                strncpy((char *) path + len, ext, sizeof(path) - 1 - len);
+                const char* ext = ".nsbca";
+                len             = strlen((char*) path);
+                strncpy((char*) path + len, ext, sizeof(path) - 1 - len);
 
-                UnkFileSystem5 **target       = &this->mUnk_5C[var_r5][var_r7];
-                this->mUnk_5C[var_r5][var_r7] = new(HeapIndex_1) UnkFileSystem5((char *) path, 0xA1, HeapIndex_1, 0);
+                UnkFileSystem5** target       = &this->mUnk_5C[var_r5][var_r7];
+                this->mUnk_5C[var_r5][var_r7] = new(HeapIndex_1) UnkFileSystem5((char*) path, 0xA1, HeapIndex_1, 0);
                 this->mUnk_5C[var_r5][var_r7]->vfunc_08(0x10);
             }
         }
@@ -164,7 +164,7 @@ void UnkStruct_027e0ce0_1C::func_ov001_020bccec() {
         }
 
         if (canCreateC8) {
-            const UnkStruct_ov000_020ab4dc *ptr;
+            const UnkStruct_ov000_020ab4dc* ptr;
             ptr                   = &data_ov000_020ab4dc[var_r5];
             this->mUnk_C8[var_r5] = new(HeapIndex_1) UnkStruct_027e0ce0_1C_C8(var_r5, ptr->mUnk_98);
         }
@@ -218,22 +218,22 @@ void UnkStruct_027e0ce0_1C::func_ov001_020bd0a4(bool param1) {
         wchar_t path[32];
         path[sizeof(path) / 2 - 1] = L'\0';
 
-        strncpy((char *) path, data_ov000_020ab4dc[0].mpDirectory, sizeof(path) - 1);
+        strncpy((char*) path, data_ov000_020ab4dc[0].mpDirectory, sizeof(path) - 1);
 
-        const char *anm = "/anm/";
-        int len         = strlen((char *) path);
-        strncpy((char *) path + len, anm, sizeof(path) - 1 - len);
+        const char* anm = "/anm/";
+        int len         = strlen((char*) path);
+        strncpy((char*) path + len, anm, sizeof(path) - 1 - len);
 
-        const char *string = func_ov000_0208e830(8);
-        len                = strlen((char *) path);
-        strncpy((char *) path + len, string, sizeof(path) - 1 - len);
+        const char* string = func_ov000_0208e830(8);
+        len                = strlen((char*) path);
+        strncpy((char*) path + len, string, sizeof(path) - 1 - len);
 
-        const char *ext = ".nsbca";
-        len             = strlen((char *) path);
-        strncpy((char *) path + len, ext, sizeof(path) - 1 - len);
+        const char* ext = ".nsbca";
+        len             = strlen((char*) path);
+        strncpy((char*) path + len, ext, sizeof(path) - 1 - len);
 
-        UnkFileSystem5 **target = &this->mUnk_5C[PlayerCharacter_Link][1];
-        (*target)               = new(HeapIndex_1) UnkFileSystem5((char *) path, 0xA1, HeapIndex_1, 0);
+        UnkFileSystem5** target = &this->mUnk_5C[PlayerCharacter_Link][1];
+        (*target)               = new(HeapIndex_1) UnkFileSystem5((char*) path, 0xA1, HeapIndex_1, 0);
         (*target)->vfunc_08(0x10);
     }
 }
@@ -243,14 +243,14 @@ void UnkStruct_027e0ce0_1C::func_ov001_020bd1ec() {
         return;
     }
 
-    UnkFileSystem5 **target = &this->mUnk_5C[PlayerCharacter_Link][1];
+    UnkFileSystem5** target = &this->mUnk_5C[PlayerCharacter_Link][1];
     if (*target != NULL) {
         DELETE(*target);
     }
 
     for (unsigned long i = 0; i < PlayerCharacter_Max; i++) {
         for (unsigned long j = 0; j < ARRAY_LEN(this->mUnk_08[i]); j++) {
-            if (*(const u16 *) &this->mUnk_00[i].mUnk_00 & (1 << j)) {
+            if (*(const u16*) &this->mUnk_00[i].mUnk_00 & (1 << j)) {
                 this->mUnk_00[i].mUnk_00 &= ~(1 << j);
 
                 DELETE(this->mUnk_08[i][j]);
@@ -276,7 +276,7 @@ void PlayerLinkActor_A0::func_ov001_020bd2e0() {
     STACK_PAD(0x04);
 
     if (this->mUnk_10 != NULL) {
-        this->mUnk_10->mUnk_00 = 0;
+        this->mUnk_10->mUnk_04.Reset();
     }
 
     if (this->mUnk_18 != NULL) {
@@ -301,8 +301,8 @@ void PlayerLinkActor_A0::func_ov001_020bd2e0() {
 }
 
 void PlayerLinkActor_A0::func_ov001_020bd358() {
-    if (this->func_ov000_02091f08(0x15)) {
-        this->func_ov000_020921e4(0x00);
+    if (this->func_ov000_02091f08(LinkStateType_ActorPush)) {
+        this->func_ov000_020921e4(LinkState_Idle);
     }
 
     if (this->mUnk_28 != NULL) {
@@ -327,8 +327,8 @@ void PlayerLinkActor_A0::func_ov001_020bd388(bool param1, bool param2) {
     if (data_027e09a4->func_ov000_0207059c() && data_ov024_020d8660->mUnk_1C == 1) {
         this->mUnk_04->func_ov000_02088268();
 
-        if (this->mUnk_68 != 0x67) {
-            this->func_ov000_020921e4(0x67);
+        if (this->mState != LinkState_103) {
+            this->func_ov000_020921e4(LinkState_103);
         }
 
         return;
@@ -337,21 +337,21 @@ void PlayerLinkActor_A0::func_ov001_020bd388(bool param1, bool param2) {
     if (data_027e09a4->func_ov000_0207059c() && data_ov024_020d8660->mUnk_1C == 4) {
         this->mUnk_04->func_ov000_02088268();
 
-        if (this->mUnk_68 != 0x76) {
-            this->func_ov000_020921e4(0x76);
+        if (this->mState != LinkState_ItemBowAim) {
+            this->func_ov000_020921e4(LinkState_ItemBowAim);
         }
 
         return;
     }
 
     bool var_r1;
-    if (this->mUnk_68 != 0x3F) {
+    if (this->mState != LinkState_63) {
         unk32 temp_r0 = data_027e09a4->GetEntryTransitionType();
 
         if (data_ov000_020aa88c[temp_r0].mIsNotImmobile) {
             if (temp_r0 == EntryTransitionType_51) {
                 UnkStruct_ov000_020b3000 local_18(ActorId_Beedle);
-                Actor **pBeedle = gpActorManager->func_01fff350(&local_18, gpActorManager->mActorTable);
+                Actor** pBeedle = gpActorManager->func_01fff350(&local_18, gpActorManager->mActorTable);
 
                 if (0) {
                 var_r1_true:
@@ -378,9 +378,9 @@ void PlayerLinkActor_A0::func_ov001_020bd388(bool param1, bool param2) {
     }
 
     if (var_r1) {
-        this->func_ov000_020921e4(0x3F);
-    } else if (this->mUnk_68 != 0) {
-        this->func_ov000_020921e4(0x00);
+        this->func_ov000_020921e4(LinkState_63);
+    } else if (this->mState != LinkState_Idle) {
+        this->func_ov000_020921e4(LinkState_Idle);
     }
 }
 

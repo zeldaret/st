@@ -46,7 +46,7 @@ static ActorTearLight_UnkStruct data_ov071_02164d08       = {.fct = &ActorTearLi
 
 DECL_PROFILE(ActorProfileTearLight);
 
-Actor *ActorProfileTearLight::Create() {
+Actor* ActorProfileTearLight::Create() {
     return new(HeapIndex_2) ActorTearLight();
 }
 
@@ -62,7 +62,7 @@ ActorTearLight::ActorTearLight() :
     mUnk_0A4(NNS_G3dGetMdl(GET_PROFILE(ActorProfileTearLight)->mUnk_3C.mUnk_50)),
     mUnk_104(&this->mUnk_120, &this->mUnk_0A4, GET_PROFILE(ActorProfileTearLight)->vfunc_04()),
     mUnk_120(&this->mUnk_140, NULL),
-    mUnk_160(*(ActorTearLight_UnkStruct *) &data_020431b8),
+    mUnk_160(*(ActorTearLight_UnkStruct*) &data_020431b8),
     mUnk_188(0x0),
     mUnk_18C(true),
     mUnk_18D(false),
@@ -157,7 +157,7 @@ void ActorTearLight::vfunc_2C(unk32 param1) {
     data_027e09b4->func_ov017_020c08c4(&vecC, 0x333, 0x333, 0x1F, 0x0, 0x1);
 }
 
-void ActorTearLight::vfunc_30(Actor_vfunc_30 *param1) {
+void ActorTearLight::vfunc_30(Actor_vfunc_30* param1) {
     this->func_ov017_020bef88(param1, &data_ov071_02165150, 0x1);
 }
 
@@ -175,8 +175,8 @@ void ActorTearLight::func_ov071_0215f824() {
     switch (this->mState) {
         case ActorUnkSZKUState_3:
         case ActorUnkSZKUState_8: {
-            UnkStruct_027e0cec *data = data_027e0cec;
-            for (ActorTearLight_204 *playerGet = this->mUnk_204; playerGet != this->mUnk_204 + ARRAY_LEN(this->mUnk_204);
+            UnkStruct_027e0cec* data = data_027e0cec;
+            for (ActorTearLight_204* playerGet = this->mUnk_204; playerGet != this->mUnk_204 + ARRAY_LEN(this->mUnk_204);
                  ++playerGet) {
                 data->func_ov000_020a0110(&playerGet->mUnk_00);
             }
@@ -186,15 +186,15 @@ void ActorTearLight::func_ov071_0215f824() {
             if (this->func_ov017_020beeec(0x4000)) {
                 VecFx32 vec = this->mPos;
                 vec.y += FX_F32_TO_FX32(0.5f);
-                UnkStruct_027e0cec *data = data_027e0cec;
-                for (ActorTearLight_204 *playerGet = this->mUnk_204; playerGet != this->mUnk_204 + ARRAY_LEN(this->mUnk_204);
+                UnkStruct_027e0cec* data = data_027e0cec;
+                for (ActorTearLight_204* playerGet = this->mUnk_204; playerGet != this->mUnk_204 + ARRAY_LEN(this->mUnk_204);
                      ++playerGet) {
                     data->func_ov000_020a0140(&playerGet->mUnk_00, &vec);
                 }
                 break;
             }
-            UnkStruct_027e0cec *data = data_027e0cec;
-            for (ActorTearLight_204 *playerGet = this->mUnk_204; playerGet != this->mUnk_204 + ARRAY_LEN(this->mUnk_204);
+            UnkStruct_027e0cec* data = data_027e0cec;
+            for (ActorTearLight_204* playerGet = this->mUnk_204; playerGet != this->mUnk_204 + ARRAY_LEN(this->mUnk_204);
                  ++playerGet) {
                 data->func_ov000_020a0110(&playerGet->mUnk_00);
             }
@@ -213,8 +213,7 @@ void ActorTearLight::func_ov071_0215f92c() {
     if (GET_FLAG(this->mFlags, ActorFlag_5)) {
         this->func_ov071_0215f80c();
     }
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+    this->UpdatePos();
 
     if ((this->mUnk_44 || this->mVel.y >= 0) || this->mState == ActorUnkSZKUState_4) {
         UnkStruct_ov071_0215f92c sp4;
@@ -224,7 +223,7 @@ void ActorTearLight::func_ov071_0215f92c() {
         } else if (this->mUnk_46 & 1) {
             Vec2bCpp sp0;
 
-            MapManagerBase *temp_r7 = gpCourseManager->mpMapMgr;
+            MapManagerBase* temp_r7 = gpCourseManager->mpMapMgr;
             func_01ffedac(&sp0, &this->mPos);
             if (!temp_r7->func_ov000_02082008(&sp0)) {
                 this->func_ov071_0215fc54();
@@ -280,9 +279,8 @@ void ActorTearLight::func_ov071_0215f92c() {
 }
 
 void ActorTearLight::func_ov071_0215fc0c() {
-    UnkStruct_027e0cec *data = data_027e0cec;
-    for (ActorTearLight_204 *playerGet = this->mUnk_204; playerGet != this->mUnk_204 + ARRAY_LEN(this->mUnk_204);
-         ++playerGet) {
+    UnkStruct_027e0cec* data = data_027e0cec;
+    for (ActorTearLight_204* playerGet = this->mUnk_204; playerGet != this->mUnk_204 + ARRAY_LEN(this->mUnk_204); ++playerGet) {
         data->func_ov000_020a0110(&playerGet->mUnk_00);
     }
     this->func_ov071_0215fd80();
@@ -419,7 +417,7 @@ void ActorTearLight::func_ov071_0215ff3c() {
 void ActorTearLight::func_ov071_0215ffb8() {}
 
 void ActorTearLight::func_ov071_0215ffbc() {
-    UnkActor_ov071_0215ffbc *actor = (UnkActor_ov071_0215ffbc *) gpActorManager->func_01fff3b4(this->mUnk_190);
+    UnkActor_ov071_0215ffbc* actor = (UnkActor_ov071_0215ffbc*) gpActorManager->func_01fff3b4(this->mUnk_190);
     if (actor == NULL) {
         this->func_ov071_0215fca4();
         return;
@@ -427,7 +425,7 @@ void ActorTearLight::func_ov071_0215ffbc() {
     VEC_Subtract(&actor->mUnk_E8, &this->mPos, &this->mVel);
 }
 
-ActorTearLight_194::ActorTearLight_194(ActorTearLight *param1) :
+ActorTearLight_194::ActorTearLight_194(ActorTearLight* param1) :
     Actor_C4(param1) {
     this->mUnk_20 = param1;
     this->mUnk_04 = 0x1;
@@ -435,7 +433,7 @@ ActorTearLight_194::ActorTearLight_194(ActorTearLight *param1) :
 
 bool ActorTearLight_194::vfunc_00(RefStruct ref, unk32 param2) {
     if (param2 != 0x0) {
-        ActorTearLight *actor = this->GetActorPtr<ActorTearLight>();
+        ActorTearLight* actor = this->GetActorPtr<ActorTearLight>();
         actor->mUnk_190       = ref;
         actor->func_ov071_0215fe54();
     }
@@ -447,7 +445,7 @@ bool ActorTearLight_194::vfunc_04() {
     return this->Actor_C4::vfunc_04();
 }
 
-void ActorTearLight_194::vfunc_0C(VecFx32 *param1) {
+void ActorTearLight_194::vfunc_0C(VecFx32* param1) {
     this->GetActorPtr<ActorTearLight>()->func_ov071_0215fca4();
     return this->Actor_C4::vfunc_0C(param1);
 }

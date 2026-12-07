@@ -24,7 +24,7 @@ extern MapObject_10 data_ov063_021649e8;
 
 DECL_PROFILE(MapObjectProfileUnkSWCR);
 
-MapObject *MapObjectProfileUnkSWCR::Create() {
+MapObject* MapObjectProfileUnkSWCR::Create() {
     return new(HeapIndex_ITCM) MapObjectUnkSWCR();
 }
 
@@ -40,19 +40,19 @@ MapObjectProfileUnkSWCR::MapObjectProfileUnkSWCR() :
 }
 
 // non-matching (regalloc)
-MapObjectUnkSWCR_160::MapObjectUnkSWCR_160(MapObject *param1) :
+MapObjectUnkSWCR_160::MapObjectUnkSWCR_160(MapObject* param1) :
     mUnk_04(param1) {}
 
 void MapObjectUnkSWCR_160::vfunc_00(void) {
-    ((MapObjectUnkSWCR *) mUnk_04)->func_ov063_0216153c();
+    ((MapObjectUnkSWCR*) mUnk_04)->func_ov063_0216153c();
 }
 
 bool MapObjectUnkSWCR_160::vfunc_04(void) {
-    return ((MapObjectUnkSWCR *) mUnk_04)->func_ov063_021615c4();
+    return ((MapObjectUnkSWCR*) mUnk_04)->func_ov063_021615c4();
 }
 
 void MapObjectUnkSWCR_160::vfunc_08(void) {
-    ((MapObjectUnkSWCR *) mUnk_04)->func_ov063_02161638();
+    ((MapObjectUnkSWCR*) mUnk_04)->func_ov063_02161638();
 }
 
 void MapObjectUnkSWCR::func_ov063_0216153c(void) {
@@ -106,7 +106,7 @@ MapObjectUnkSWCR::MapObjectUnkSWCR() :
     mUnk_179(0) {}
 
 bool MapObjectUnkSWCR::Init(void) {
-    ActorProfile *profile = data_ov000_020b539c_eur.GetProfileFromId(ActorId_EFSB);
+    ActorProfile* profile = data_ov000_020b539c_eur.GetProfileFromId(ActorId_EFSB);
     if (profile != NULL) {
         profile->vfunc_08();
     }
@@ -143,7 +143,7 @@ bool MapObjectUnkSWCR::Init(void) {
 }
 
 void MapObjectUnkSWCR::Setup(void) {
-    UnkStruct_027e0cd8_0C_1D0 *ret = gpCourseManager->func_ov000_02082164();
+    UnkStruct_027e0cd8_0C_1D0* ret = gpCourseManager->func_ov000_02082164();
 
     if (ret != NULL) {
         ret->func_ov031_020d9314(0x03, &this->mUnk_160);

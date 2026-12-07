@@ -27,7 +27,7 @@ public:
     MapObjectProfileUnkFSFR();
     ~MapObjectProfileUnkFSFR();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkFSFR *GetProfile();
+    static MapObjectProfileUnkFSFR* GetProfile();
 };

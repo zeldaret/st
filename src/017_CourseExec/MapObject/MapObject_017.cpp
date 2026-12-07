@@ -8,4 +8,4 @@ void MapObject::vfunc_10() {}
 
 void MapObject::vfunc_14(unk32 param1) {}
 
-void MapObject::vfunc_18(s8 *param1) {}
+void MapObject::vfunc_18(s8* param1) {}

@@ -1,7 +1,7 @@
 #include "Actor/ActorWhipBird.hpp"
 
 #include "Actor/ActorManager.hpp"
-#include "Actor/Actor_ov031_02114438.hpp"
+#include "Actor/Actor_Derived3.hpp"
 #include "CommonFuncs.hpp"
 #include "Course/CourseManager.hpp"
 #include "System/Random.hpp"
@@ -10,6 +10,7 @@
 #include "Unknown/UnkStruct_027e09a8.hpp"
 #include "Unknown/UnkStruct_027e09b8.hpp"
 #include "Unknown/UnkStruct_027e09bc.hpp"
+#include "Unknown/UnkStruct_027e0ce0.hpp"
 
 extern MtxFx43 data_027e0964;
 extern VecFx32 data_027e0ca8[][2];
@@ -46,7 +47,7 @@ public:
 DECL_PROFILE(ActorProfileWhipBird);
 static UnkStruct_UnkWPBD_bss data_ov058_02157110;
 
-Actor *ActorProfileWhipBird::Create() {
+Actor* ActorProfileWhipBird::Create() {
     return new(HeapIndex_2) ActorWhipBird();
 }
 
@@ -55,7 +56,7 @@ ActorProfileWhipBird::ActorProfileWhipBird() :
     this->mUnk_04.Init(FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(-0.5002f), FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.5f));
 }
 
-bool ActorWhipBird_32C::vfunc_08(const UnkStruct_ov031_020f3310 *param1, unk32 param2) {
+bool ActorWhipBird_32C::vfunc_08(const UnkStruct_ov031_020f3310* param1, unk32 param2) {
     unk32 var = param1->mUnk_04->mUnk_24[param1->mUnk_00->mUnk_06] & 0x1F;
     if (var == 0x2 || var == 0x0) {
         return false;
@@ -71,7 +72,7 @@ bool ActorWhipBird_32C::vfunc_08(const UnkStruct_ov031_020f3310 *param1, unk32 p
     return ret;
 }
 
-ActorWhipBird_214::ActorWhipBird_214(ActorWhipBird *param1) :
+ActorWhipBird_214::ActorWhipBird_214(ActorWhipBird* param1) :
     Actor_C4(param1) {
     this->mUnk_20 = param1;
     this->mUnk_04 = 0x2;
@@ -105,10 +106,7 @@ ActorWhipBird::ActorWhipBird() :
     mUnk_294(false),
     mUnk_295(false),
     mUnk_296(false),
-    mUnk_298(0x1),
-    mUnk_29C(0x1),
-    mUnk_2A0(0x1),
-    mUnk_2A4(0x1),
+    mUnk_298(1, 1, 1, 1),
     mUnk_2CC(this),
     mUnk_30C(0),
     mUnk_310(0),
@@ -165,7 +163,7 @@ bool ActorWhipBird::Init(unk32 param1) {
 
 void ActorWhipBird::Setup() {
     if (this->func_ov058_0214cab8()) {
-        ActorLokomo *carben = (ActorLokomo *) func_02016fbc(ActorId_Carben, &this->mPos, 0x0);
+        ActorLokomo* carben = (ActorLokomo*) func_02016fbc(ActorId_Carben, &this->mPos, 0x0);
         if (carben != NULL) {
             carben->func_ov058_02147d20();
         }
@@ -218,8 +216,7 @@ void ActorWhipBird::Update() {
 
     this->mUnk_274.CopyOut(&this->mUnk_268);
 
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-
+    this->UpdatePrevPos();
     VEC_Add(&this->mUnk_268.vec, &this->mVel, &this->mUnk_268.vec);
 
     VecFx32_Copy(&this->mUnk_268.vec, &this->mPos);
@@ -232,7 +229,7 @@ void ActorWhipBird::Update() {
     spC.mUnk_00.Reset();
     spC.func_01ffe6c4(this->mRef, &this->mUnk_268.vec, &this->mUnk_274.vec, this->mUnk_44, &this->mUnk_268.vec,
                       &this->mUnk_32C);
-    Actor::func_ov000_0207e294(&spC.mUnk_00, this->mUnk_30);
+    Actor::func_ov000_0207e294(&spC, this->mUnk_30);
 
     this->mUnk_100.vfunc_34();
     this->func_ov058_0214cacc();
@@ -278,7 +275,7 @@ void ActorWhipBird::vfunc_2C(unk32 param1) {
     this->mUnk_295 = true;
     if (!data_ov058_02157110.mUnk_00 && !this->mUnk_294) {
         if (data_027e0ce0->func_ov000_0208bf34(0x2)) {
-            VecFx32 *vec = this->func_ov000_0209853c(PlayerType_Link);
+            VecFx32* vec = this->func_ov000_0209853c(PlayerType_Link);
             if (func_01ff9258(vec->x - this->mUnk_268.vec.x, vec->z - this->mUnk_268.vec.z) < 0x5000) {
                 data_027e09bc->mUnk_04[0][param1]->mUnk_0C->func_ov000_020786dc(&this->mUnk_268.vec);
             }
@@ -333,7 +330,7 @@ void ActorWhipBird::func_ov058_0214b820() {
     }
 
     unk16 timer =
-        ((UnkStruct_027e0960_TableEntry_04_Base_Derived1 **) this->mUnk_2F4.mUnk_00->mTable.GetPtr(this->mUnk_2F4.mUnk_05)
+        ((UnkStruct_027e0960_TableEntry_04_Base_Derived1**) this->mUnk_2F4.mUnk_00->mTable.GetPtr(this->mUnk_2F4.mUnk_05)
              ->mUnk_14)[0]
             ->mUnk_14;
     if (timer >= 0) {
@@ -396,7 +393,7 @@ void ActorWhipBird::func_ov058_0214b8dc() {
     this->SetState(ActorWhipBirdState_0);
 }
 
-void ActorWhipBird::func_ov058_0214bbcc(VecFx32 *param1, fx32 newVelZ) {
+void ActorWhipBird::func_ov058_0214bbcc(VecFx32* param1, fx32 newVelZ) {
     bool expiredTimer = this->mUnk_32C.mUnk_0C.HasExpired();
 
     if (this->mUnk_290.HasExpired()) {
@@ -445,7 +442,7 @@ void ActorWhipBird::func_ov058_0214bd98() {
     this->mUnk_238.Set(FX_F32_TO_FX32(-1.0002f), FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.0f));
 
     this->func_ov058_0214cfa4(0x1000);
-    unk16 angle = func_02016958((VecFx32 *) &data_ov058_0215530c.vec, &vec.vec);
+    unk16 angle = func_02016958((VecFx32*) &data_ov058_0215530c.vec, &vec.vec);
     sp6C.Set(FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(4.0f), FX_F32_TO_FX32(0.0f));
     func_01ff9638(&sp6C.vec, angle);
 
@@ -463,7 +460,7 @@ void ActorWhipBird::func_ov058_0214bd98() {
 
     data_ov058_02155300.y = data_027e09b8->func_ov000_02073388(&stack, 0x0);
     this->mTimer.Set(0, 150);
-    ActorLokomo *lokomo = (ActorLokomo *) func_02016fbc(ActorId_Carben, &this->mPos, 0x0);
+    ActorLokomo* lokomo = (ActorLokomo*) func_02016fbc(ActorId_Carben, &this->mPos, 0x0);
     lokomo->func_ov058_02147d20();
 }
 
@@ -561,7 +558,7 @@ void ActorWhipBird::func_ov058_0214c394() {
         }
     }
 
-    VecFx32 *vec = this->func_ov000_0209853c(PlayerType_Link);
+    VecFx32* vec = this->func_ov000_0209853c(PlayerType_Link);
     sp28.vec.y   = vec->y + FX_F32_TO_FX32(3.5f);
     this->func_ov058_0214bbcc(&sp28.vec, this->mUnk_280);
 
@@ -591,7 +588,7 @@ void ActorWhipBird::func_ov058_0214c394() {
 }
 
 void ActorWhipBird::func_ov058_0214c6d8() {
-    VecFx32 *vec = this->Actor::func_ov000_0209853c(PlayerType_Link);
+    VecFx32* vec = this->Actor::func_ov000_0209853c(PlayerType_Link);
 
     if (func_01ff9258(vec->x - this->mPos.x, vec->z - this->mPos.z) >= 0x7000) {
         VecFx32Cpp sp0C;
@@ -622,7 +619,7 @@ void ActorWhipBird::func_ov058_0214c6d8() {
 // non-matching
 void ActorWhipBird::func_ov058_0214c824() {
     this->Actor::func_ov000_02098a88(0x1, 0x1);
-    ActorLokomo *lokomo = (ActorLokomo *) func_02016fbc(ActorId_Carben, &this->mPos, 0x0);
+    ActorLokomo* lokomo = (ActorLokomo*) func_02016fbc(ActorId_Carben, &this->mPos, 0x0);
     VecFx32Cpp vec      = lokomo->mUnk_5C.mInitialPos;
 
     VecFx32_Init(vec.vec.x, vec.vec.y, vec.vec.z, &lokomo->mPos);
@@ -632,8 +629,8 @@ void ActorWhipBird::func_ov058_0214c824() {
     VecFx32_Init(0, 0, 0, &this->mVel);
     UNSET_FLAG(this->mFlags, ActorFlag_Visible);
 
-    Actor *actor1 = gpActorManager->func_01fff3b4(this->mUnk_30C);
-    Actor *actor2 = gpActorManager->func_01fff3b4(this->mUnk_310);
+    Actor* actor1 = gpActorManager->func_01fff3b4(this->mUnk_30C);
+    Actor* actor2 = gpActorManager->func_01fff3b4(this->mUnk_310);
 
     if (actor1 != NULL) {
         actor1->func_ov000_020984d0();
@@ -726,7 +723,7 @@ void ActorWhipBird::func_ov058_0214cbe8() {
 }
 
 bool ActorWhipBird::func_ov058_0214cc80() {
-    MapManagerBase *data = gpCourseManager->mpMapMgr;
+    MapManagerBase* data = gpCourseManager->mpMapMgr;
     if (this->mUnk_5C.mParams[1] != 0x0) {
         if (!data->func_ov000_020802ec(this->mUnk_5C.mParams[1], this->Actor::func_ov000_0209853c(PlayerType_Link))) {
             return true;
@@ -737,7 +734,7 @@ bool ActorWhipBird::func_ov058_0214cc80() {
 }
 
 void ActorWhipBird::func_ov058_0214ccd0() {
-    ActorLokomo *lokomo = (ActorLokomo *) func_02016fbc(ActorId_Carben, &this->mPos, 0x0);
+    ActorLokomo* lokomo = (ActorLokomo*) func_02016fbc(ActorId_Carben, &this->mPos, 0x0);
     if (lokomo == NULL) {
         return;
     }
@@ -759,7 +756,7 @@ void ActorWhipBird::func_ov058_0214ccd0() {
 
 // non-matching
 void ActorWhipBird::func_ov058_0214cd94() {
-    ActorLokomo *lokomo = (ActorLokomo *) func_02016fbc(ActorId_Carben, &this->mPos, 0x0);
+    ActorLokomo* lokomo = (ActorLokomo*) func_02016fbc(ActorId_Carben, &this->mPos, 0x0);
     if (lokomo == NULL) {
         return;
     }
@@ -783,8 +780,8 @@ void ActorWhipBird::func_ov058_0214cd94() {
         VEC_Add(&sp0C.vec, &this->mUnk_244.vec, &sp0C.vec);
     }
 
-    Actor_ov031_02114438 *actor  = (Actor_ov031_02114438 *) gpActorManager->func_01fff3b4(this->mUnk_30C);
-    Actor_ov031_02114438 *actor2 = (Actor_ov031_02114438 *) gpActorManager->func_01fff3b4(this->mUnk_310);
+    Actor_Derived3* actor  = (Actor_Derived3*) gpActorManager->func_01fff3b4(this->mUnk_30C);
+    Actor_Derived3* actor2 = (Actor_Derived3*) gpActorManager->func_01fff3b4(this->mUnk_310);
 
     if (actor != NULL) {
         SET_FLAG(actor->mFlags, ActorFlag_Visible);
@@ -794,7 +791,7 @@ void ActorWhipBird::func_ov058_0214cd94() {
         func_01ff9638(&sp00.vec, this->mAngle.angle_s);
 
         VEC_Add(&sp00.vec, &this->mPos, &sp00.vec);
-        sp00.CopyIn(&actor->mUnk_94);
+        sp00.CopyIn(&actor->mUnk_94[0].mVec);
     }
 
     if (actor2 == NULL) {
@@ -808,7 +805,7 @@ void ActorWhipBird::func_ov058_0214cd94() {
     func_01ff9638(&sp00.vec, this->mAngle.angle_s);
 
     VEC_Add(&sp00.vec, &this->mPos, &sp00.vec);
-    sp00.CopyIn(&actor2->mUnk_94);
+    sp00.CopyIn(&actor2->mUnk_94[0].mVec);
 }
 
 void ActorWhipBird::func_ov058_0214cfa4(unk32 param1) {
@@ -829,20 +826,20 @@ void ActorWhipBird::func_ov058_0214cfa4(unk32 param1) {
     }
 
     func_ov000_0205f6e4(&vec34.center, &vec00.center);
-    func_ov000_0205f298(&this->mUnk_298, &vec34.center, param1);
+    func_ov000_0205f298(&this->mUnk_298, &vec34, param1);
     func_ov000_0205f478(&this->mUnk_298);
     func_ov000_0205f4fc(&this->mUnk_298, &this->mUnk_2A8);
 }
 
-void ActorWhipBird::func_ov058_0214d078(Actor *param1, G3d_RenderState *param2) {
-    ActorWhipBird *thiz = (ActorWhipBird *) param1;
+void ActorWhipBird::func_ov058_0214d078(Actor* param1, G3d_RenderState* param2) {
+    ActorWhipBird* thiz = (ActorWhipBird*) param1;
     MtxFx33 sp6C;
     MtxFx43 sp3C;
     MtxFx33 sp18;
     VecFx32Cpp sp0C;
     VecFx32Cpp sp00;
 
-    G3d_RenderObject *renderObj = param2->renderObj;
+    G3d_RenderObject* renderObj = param2->renderObj;
 
     s32 val = G3d_GetCurBoneMtxId(param2);
     if (val != 0x1) {
@@ -852,7 +849,7 @@ void ActorWhipBird::func_ov058_0214d078(Actor *param1, G3d_RenderState *param2) 
     if (renderObj->mUnk_25 == 0x2) {
         param2->callbackSegment[6]        = 0x3;
         renderObj->mUnk_25                = 0x3;
-        G3d_RenderState_B4 *renderStateB4 = param2->mUnk_B4;
+        G3d_RenderState_B4* renderStateB4 = param2->mUnk_B4;
 
         renderStateB4->mUnk_00 &= ~0x2;
 
@@ -874,7 +871,7 @@ void ActorWhipBird::func_ov058_0214d078(Actor *param1, G3d_RenderState *param2) 
     G3d_GetCurrentMtx(&sp3C, NULL);
     func_01ffad5c(&sp3C, &data_027e0964, &sp3C);
 
-    sp0C.CopyOut((VecFx32 *) &sp3C.values[9]);
+    sp0C.CopyOut((VecFx32*) &sp3C.values[9]);
     thiz->mUnk_250.CopyOut(&sp0C);
 
     MI_Copy36B(&sp3C, &sp18);

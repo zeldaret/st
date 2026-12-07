@@ -5,9 +5,9 @@
 
 #include <nitro/mi.h>
 
-MiscAdvManager *gpMiscAdvManager = NULL;
+MiscAdvManager* gpMiscAdvManager = NULL;
 
-MiscAdvManager *MiscAdvManager::Create() {
+MiscAdvManager* MiscAdvManager::Create() {
     return new(HeapIndex_1) MiscAdvManager();
 }
 
@@ -19,7 +19,7 @@ MiscAdvManager::MiscAdvManager() {
 
 MiscAdvManager::~MiscAdvManager() {}
 
-void MiscAdvManager::func_ov024_020d6310(MiscAdvManager *pSrc) {
+void MiscAdvManager::func_ov024_020d6310(MiscAdvManager* pSrc) {
     Date local_10;
 
     MI_CpuCopyFast(pSrc, this, sizeof(MiscAdvManager));
@@ -104,15 +104,15 @@ unk32 MiscAdvManager::GetStamp(unk32 index) {
     return this->mObtainedStamps[index];
 }
 
-u16 *MiscAdvManager::GetStampDate(unk32 index) {
-    return (u16 *) &this->mStampDates[index];
+u16* MiscAdvManager::GetStampDate(unk32 index) {
+    return (u16*) &this->mStampDates[index];
 }
 
-Vec2bCpp *MiscAdvManager::GetStampPos(unk32 index) {
-    return (Vec2bCpp *) &this->mStampPositions[index];
+Vec2bCpp* MiscAdvManager::GetStampPos(unk32 index) {
+    return (Vec2bCpp*) &this->mStampPositions[index];
 }
 
-void MiscAdvManager::func_ov024_020d64b4(s8 param1, unk32 param2, const u16 *param3) {
+void MiscAdvManager::func_ov024_020d64b4(s8 param1, unk32 param2, const u16* param3) {
     if (param2 < 0) {
         return;
     }

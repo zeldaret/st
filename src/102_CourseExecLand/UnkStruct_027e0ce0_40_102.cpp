@@ -11,7 +11,7 @@
 #include "Unknown/UnkStruct_ov000_020b51b8.hpp"
 #include "Unknown/UnkStruct_ov000_020b5214.hpp"
 
-void PlayerActorBase_74::func_ov102_02182c20(unk32 param1, MtxFx43 *param2) {
+void PlayerActorBase_74::func_ov102_02182c20(unk32 param1, MtxFx43* param2) {
     this->mUnk_04[param1].x = this->mUnk_1C[param1].x;
     this->mUnk_04[param1].y = this->mUnk_1C[param1].y;
     this->mUnk_04[param1].z = this->mUnk_1C[param1].z;
@@ -21,7 +21,7 @@ void PlayerActorBase_74::func_ov102_02182c20(unk32 param1, MtxFx43 *param2) {
     func_01ffaf74(&sp0, param2, &this->mUnk_1C[param1]);
 }
 
-bool PlayerActorBase_74::UnknownInline1(u32 index, VecFx32 *pVec) {
+bool PlayerActorBase_74::UnknownInline1(u32 index, VecFx32* pVec) {
     s32 temp_r0_3;
     s32 temp_r2_4;
     s32 temp_r3_3;
@@ -62,8 +62,8 @@ bool PlayerActorBase_74::UnknownInline1(u32 index, VecFx32 *pVec) {
     return false;
 }
 
-void PlayerActorBase_74::func_ov102_02182c84(bool param1, unk32 param2, UnkAngleStruct param3, MtxFx43 *param4,
-                                             MtxFx43 *param5) {
+void PlayerActorBase_74::func_ov102_02182c84(bool param1, unk32 param2, UnkAngleStruct param3, MtxFx43* param4,
+                                             MtxFx43* param5) {
     func_ov102_02182c20(0, param4);
     func_ov102_02182c20(1, param5);
 
@@ -83,7 +83,7 @@ void PlayerActorBase_74::func_ov102_02182c84(bool param1, unk32 param2, UnkAngle
     }
 }
 
-void UnkStruct_027e0ce0_40_108::func_ov102_02182e54(unk32 param1, VecFx32 *param2, unk32 param3) {
+void UnkStruct_027e0ce0_40_108::func_ov102_02182e54(unk32 param1, VecFx32* param2, unk32 param3) {
     Vec2s sp6;
 
     if (!data_027e09bc->mUnk_04[0][param1]->func_01ffd43c(&sp6, param2, 1)) {
@@ -110,11 +110,11 @@ void UnkStruct_027e0ce0_40_108::func_ov102_02182e54(unk32 param1, VecFx32 *param
     }
 
     UnkStruct_027e0ce0_40_108_10 sp0;
-    UnkStruct_027e0ce0_40_108_10 *ptr = &sp0;
+    UnkStruct_027e0ce0_40_108_10* ptr = &sp0;
     ptr->mUnk_00                      = sp6;
     ptr->mUnk_04                      = param3;
 
-    UnkStruct_027e0ce0_40_108_10 *temp_r3 = this->mUnk_40;
+    UnkStruct_027e0ce0_40_108_10* temp_r3 = this->mUnk_40;
     if (temp_r3 != NULL) {
         temp_r3->mUnk_00 = ptr->mUnk_00;
         temp_r3->mUnk_04 = ptr->mUnk_04;
@@ -131,7 +131,7 @@ void UnkStruct_ItemManager_20::func_ov102_02182fa8(bool param1, bool param2) {
     this->mUnk_14.func_ov031_020db7f4();
 }
 
-void UnkStruct_ItemManager_20::func_ov102_02182ffc(void *param1) {
+void UnkStruct_ItemManager_20::func_ov102_02182ffc(void* param1) {
     if (!data_027e09b8->func_01ffd420()) {
         this->mUnk_04->func_ov031_020db528(param1);
     }
@@ -139,10 +139,10 @@ void UnkStruct_ItemManager_20::func_ov102_02182ffc(void *param1) {
     this->mUnk_0C->func_ov031_020dba3c(param1);
 }
 
-void UnkStruct_027e0ce0_40::func_ov102_0218303c(bool param1, ItemManager *pItemMgr) {
+void UnkStruct_027e0ce0_40::func_ov102_0218303c(bool param1, ItemManager* pItemMgr) {
     bool temp_r2;
     bool var_r1;
-    UnkStruct_027e0ce0_40_150 *temp_r1;
+    UnkStruct_027e0ce0_40_150* temp_r1;
 
     temp_r2 = this->func_ov017_020bcde8(param1);
 
@@ -161,12 +161,12 @@ void UnkStruct_027e0ce0_40::func_ov102_0218303c(bool param1, ItemManager *pItemM
     if (this->mpZelda != NULL) {
         this->mpZelda->func_ov093_0216d5b8(param1);
 
-        PlayerZeldaActor *ptr = this->mpZelda;
-        if (ptr->mUnk_0CC) {
+        PlayerZeldaActor* ptr = this->mpZelda;
+        if (ptr->mUnk_CC.mUnk_00) {
             this->func_ov093_02168220();
-            this->mPlayer.func_ov093_0216ce24(&ptr->mUnk_0D0);
-            this->mpZelda->func_ov093_0216f71c(&ptr->mUnk_0DC);
-            ptr->mUnk_0CC = false;
+            this->mPlayer.func_ov093_0216ce24(&ptr->mUnk_CC.mPosLink);
+            this->mpZelda->func_ov093_0216f71c(&ptr->mUnk_CC.mPosZelda);
+            ptr->mUnk_CC.mUnk_00 = false;
         }
     }
 
@@ -199,7 +199,7 @@ void UnkStruct_027e0ce0_40::func_ov102_02183180(unk32 param1, bool param2) {
     }
 }
 
-void UnkStruct_027e0ce0_40::func_ov102_021831b4(void *param1) {
+void UnkStruct_027e0ce0_40::func_ov102_021831b4(void* param1) {
     this->mUnk_07C.func_ov017_020be434();
     this->mPlayer.func_ov017_020bdd84(param1, 0);
 
@@ -208,9 +208,9 @@ void UnkStruct_027e0ce0_40::func_ov102_021831b4(void *param1) {
     }
 }
 
-void UnkStruct_027e0ce0_40::func_ov102_021831f0(void *param1) {
+void UnkStruct_027e0ce0_40::func_ov102_021831f0(void* param1) {
     //! TODO: determine param1's type
-    this->mPlayer.func_ov017_020bdf48((s8 *) param1, 1, 0, 0);
+    this->mPlayer.func_ov017_020bdf48((s8*) param1, 1, 0, 0);
 
     if (this->mpZelda != NULL) {
         this->mpZelda->func_ov093_0216e1a4(param1);
@@ -222,7 +222,7 @@ void UnkStruct_027e0ce0_40::func_ov102_021831f0(void *param1) {
 }
 
 // https://decomp.me/scratch/d1Vky
-void UnkStruct_027e0ce0_40_Base_74::func_ov102_0218323c(UnkStruct_027e0ce0_40_Base_14 *param1, BOOL param2) {
+void UnkStruct_027e0ce0_40_Base_74::func_ov102_0218323c(UnkStruct_027e0ce0_40_Base_14* param1, BOOL param2) {
     s16 temp_r11;
     s16 var_r3;
     s32 temp_r10;
@@ -239,7 +239,7 @@ void UnkStruct_027e0ce0_40_Base_74::func_ov102_0218323c(UnkStruct_027e0ce0_40_Ba
     s32 temp_r8_2;
     s16 temp_r8;
     u32 var_r9;
-    Vec2s *ptr;
+    Vec2s* ptr;
     s16 y;
     s16 x;
 
@@ -326,13 +326,13 @@ do_set:
     this->mUnk_58 = var_r7;
 }
 
-static inline bool UnknownInline2(PlayerLinkActor_A0_1C *param2, VecFx32 *param4, UnkAngleStruct *param5) {
+static inline bool UnknownInline2(PlayerLinkActor_A0_1C* param2, VecFx32* param4, UnkAngleStruct* param5) {
     if (param2->mUnk_0C != 0) {
-        Actor *temp_r0_2 = gpActorManager->func_01fff3b4(param2->mUnk_0C);
+        Actor* temp_r0_2 = gpActorManager->func_01fff3b4(param2->mUnk_0C);
 
         if (temp_r0_2 != NULL && temp_r0_2->GetActorId() == ActorId_IWTS) {
             s16 sp0;
-            func_ov000_0205d65c(&sp0, param4, &((ActorUnkIWTS *) temp_r0_2)->mUnk_22F8, *param5);
+            func_ov000_0205d65c(&sp0, param4, &((ActorUnkIWTS*) temp_r0_2)->mUnk_22F8, *param5);
             param5->angle_u = sp0;
             return true;
         }
@@ -341,11 +341,11 @@ static inline bool UnknownInline2(PlayerLinkActor_A0_1C *param2, VecFx32 *param4
     return false;
 }
 
-void func_ov102_02183414(s16 *param1, PlayerLinkActor_A0_1C *param2, bool param3, VecFx32 *param4, UnkAngleStruct param5,
+void func_ov102_02183414(s16* param1, PlayerLinkActor_A0_1C* param2, bool param3, VecFx32* param4, UnkAngleStruct param5,
                          s32 param6) {
     s16 sp6;
     s16 sp4;
-    s16 sp2;
+    UnkAngleStruct sp2;
     bool var_r5 = false;
 
     if (param3) {
@@ -353,7 +353,7 @@ void func_ov102_02183414(s16 *param1, PlayerLinkActor_A0_1C *param2, bool param3
 
         if (param2->mUnk_00->Unk78HasValue()) {
             if (!UnknownInline2(param2, param4, &param5)) {
-                UnkStruct_027e0ce0_40 *ptr = param2->mUnk_00;
+                UnkStruct_027e0ce0_40* ptr = param2->mUnk_00;
                 var_r5                     = true;
 
                 //! TODO: UnkCheck1() don't work
@@ -372,8 +372,8 @@ void func_ov102_02183414(s16 *param1, PlayerLinkActor_A0_1C *param2, bool param3
                         param5.angle_u = sp4;
                     }
                 } else {
-                    func_ov031_020dcea4(&sp2, param2->mUnk_00->GetUnk78(), param5);
-                    param5.angle_u = sp2 + 0x4000;
+                    UnkStruct_027e0ce0_40_Base_78::func_ov031_020dcea4(&sp2, param2->mUnk_00->GetUnk78(), param5);
+                    param5.angle_u = sp2.angle_s + 0x4000;
                 }
             }
         }

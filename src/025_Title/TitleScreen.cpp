@@ -44,16 +44,16 @@ TitleScreen::TitleScreen() :
     this->mUnk_1A = 1;
 
     wchar_t acStack_54[32];
-    char *pcVar1                          = data_02049be0.func_02014ff4();
+    char* pcVar1                          = data_02049be0.func_02014ff4();
     acStack_54[ARRAY_LEN(acStack_54) - 1] = '\0';
-    strncpy((char *) acStack_54, pcVar1, sizeof(acStack_54) - 1);
+    strncpy((char*) acStack_54, pcVar1, sizeof(acStack_54) - 1);
 
-    char *path = "/Screen/tex2d.bin";
-    size_t len = strlen((char *) acStack_54);
-    strncpy((char *) acStack_54 + len, path, sizeof(acStack_54) - len - 1);
+    char* path = "/Screen/tex2d.bin";
+    size_t len = strlen((char*) acStack_54);
+    strncpy((char*) acStack_54 + len, path, sizeof(acStack_54) - len - 1);
 
     {
-        UnkStruct_StackTitleScreen auStack_68((char *) acStack_54, 1);
+        UnkStruct_StackTitleScreen auStack_68((char*) acStack_54, 1);
         auStack_68.func_ov000_02059270(0x3E, "title", 0x32500000);
     }
 
@@ -155,7 +155,7 @@ void TitleScreen::func_ov025_020c4ea0(TitleScreenState state) {
     }
 }
 
-void TitleScreen::vfunc_08(Input *pButtons, TouchControl *pTouchControl) {
+void TitleScreen::vfunc_08(Input* pButtons, TouchControl* pTouchControl) {
     if (this->mShowUI) {
         this->mUnk_024.func_ov000_020609c4();
         this->mUnk_09C.func_ov000_020609c4();
@@ -170,10 +170,10 @@ void TitleScreen::vfunc_08(Input *pButtons, TouchControl *pTouchControl) {
     data_0204a110.mUnk_D9C.func_0201c504(1, 10, 0x10, 8);
 }
 
-void TitleScreen::func_ov025_020c5200(Input *pButtons, TouchControl *pTouchControl) {}
+void TitleScreen::func_ov025_020c5200(Input* pButtons, TouchControl* pTouchControl) {}
 
 // https://decomp.me/scratch/6nDGM
-void TitleScreen::func_ov025_020c5204(Input *pButtons, TouchControl *pTouchControl) {
+void TitleScreen::func_ov025_020c5204(Input* pButtons, TouchControl* pTouchControl) {
     if (pTouchControl->mFlags & 1) {
         this->mUnk_021 = 1U;
     }
@@ -187,7 +187,7 @@ test:
     func_ov025_020c4e54();
 }
 
-void TitleScreen::func_ov025_020c5240(Input *pButtons, TouchControl *pTouchControl) {
+void TitleScreen::func_ov025_020c5240(Input* pButtons, TouchControl* pTouchControl) {
     this->mUnk_218.UpdateLogic();
     this->mUnk_204.mUnk_10 = this->mUnk_218.func_0201f04c();
 
@@ -210,7 +210,7 @@ void TitleScreen::func_ov025_020c5240(Input *pButtons, TouchControl *pTouchContr
     this->func_ov025_020c4ea0(TitleScreenState_IdleBeforeFileSelect);
 }
 
-void TitleScreen::func_ov025_020c53d0(Input *pButtons, TouchControl *pTouchControl) {
+void TitleScreen::func_ov025_020c53d0(Input* pButtons, TouchControl* pTouchControl) {
     this->mUnk_344++;
 
     if (this->mUnk_344 == 15) {
@@ -249,14 +249,14 @@ void TitleScreen::func_ov025_020c53d0(Input *pButtons, TouchControl *pTouchContr
     }
 }
 
-void TitleScreen::func_ov025_020c55a4(Input *pButtons, TouchControl *pTouchControl) {
+void TitleScreen::func_ov025_020c55a4(Input* pButtons, TouchControl* pTouchControl) {
     if (CHECK_TOUCH_FLAGS(pTouchControl, TouchFlag_UntouchedNow) || CHECK_BUTTON_COMBO(pButtons->press, PAD_BUTTON_START)) {
         data_ov000_020b5214.func_ov000_0206db44(0x0B);
         this->func_ov025_020c4ea0(TitleScreenState_ToFileSelect);
     }
 }
 
-void TitleScreen::func_ov025_020c55e4(Input *pButtons, TouchControl *pTouchControl) {
+void TitleScreen::func_ov025_020c55e4(Input* pButtons, TouchControl* pTouchControl) {
     if (!this->mUnk_024.func_ov000_02060af8()) {
         return;
     }
@@ -276,7 +276,7 @@ void TitleScreen::func_ov025_020c55e4(Input *pButtons, TouchControl *pTouchContr
     data_0204a060.func_020183d4(true, (GameModeCreateCallback) UnkStruct_0204a060::func_02018424, 1);
 }
 
-void TitleScreen::vfunc_14(unk8 *param1) {
+void TitleScreen::vfunc_14(unk8* param1) {
     if (param1[1] == 0) {
         this->func_ov025_020c592c();
         data_0204a110.mUnk_D9C.func_0201c494(3);
@@ -288,7 +288,7 @@ void TitleScreen::vfunc_14(unk8 *param1) {
     }
 }
 
-void TitleScreen::vfunc_10(unk8 *param1) {
+void TitleScreen::vfunc_10(unk8* param1) {
     if (this->mShowUI) {
         if (param1[0] == 0 && this->mUnk_09C.mUnk_6E) {
             UnkStruct_ov019_020d24c8_28_258 uStack_3c(0x58, 0x00);
@@ -337,8 +337,8 @@ void TitleScreen::vfunc_10(unk8 *param1) {
 
 void TitleScreen::vfunc_0C(unk32 param1) {
     if (param1 == 1 && this->mShowUI) {
-        UnkStruct_027e0954 *ptr = data_027e0954;
-        TitleScreen_Sub2 *pList = GetLinkListRef(this->mUnk_204);
+        UnkStruct_027e0954* ptr = data_027e0954;
+        TitleScreen_Sub2* pList = GetLinkListRef(this->mUnk_204);
         ptr->mUnk_00[1].mUnk_04.Prepend(pList);
     }
 }

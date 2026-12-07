@@ -18,6 +18,7 @@ parser.add_argument("--no-extract", action="store_true", help="Skip extract step
 parser.add_argument("--dsd", type=Path, required=False, help="Path to pre-installed dsd CLI")
 parser.add_argument("--version", "-v", help='Game version', required=False)
 parser.add_argument("--noclangd", "-c", help='Do not create clangd config', required=False, action="store_true")
+parser.add_argument("--no-auto-delink", "-a", help='Do not automatically delink', required=False, action="store_true")
 args = parser.parse_args()
 
 config = ProjectConfig("st", args.compiler, "dsi/1.2p1", args.wine, args.dsd, Path(__file__).resolve())
@@ -87,6 +88,14 @@ config.ldflags = [
 
     # forced active
     (f"-force_active {','.join(force_symbols)}" if len(force_symbols) > 0 else "")
+]
+
+config.precompiled_headers = [
+    {
+        "source": "st.pch",
+        "mw_version": "dsi/1.2p1",
+        "cflags": [*config.cflags_base, "-str reuse"],
+    },
 ]
 
 
@@ -257,6 +266,7 @@ config.libs = [
             Object("000_Second/data_020aa88c.cpp"),
             Object("000_Second/Player/PlayerLinkActor_A0_000.cpp"),
             Object("000_Second/Player/data_ov000_020b2e60.cpp"),
+            Object("000_Second/Player/data_ov000_020ad02c.cpp"),
         ]
     ),
     GameLib(
@@ -583,7 +593,7 @@ config.libs = [
             Object("031_Land/UnkStruct_ItemManager_20_04_32C_031.cpp"),
             Object("031_Land/code_020d9c64_031.cpp"),
             Object("031_Land/UnkStruct_ov031_02112b40_031.cpp"),
-            Object("031_Land/UnkStruct_ov000_02090850_031.cpp"),
+            Object("031_Land/Player/LinkStateDamage_031.cpp"),
             Object("031_Land/code_020db0fc_031.cpp"),
             Object("031_Land/UnkStruct_ItemManager_20_10_031.cpp"),
             Object("031_Land/UnkStruct_ItemManager_20_04_031.cpp"),
@@ -598,13 +608,14 @@ config.libs = [
             Object("031_Land/Player/PlayerActors_031.cpp"),
             Object("031_Land/UnkStruct_027e0ce0_40_Base_78_031.cpp"),
             Object("031_Land/Player/PlayerLinkActor_A0_14_031.cpp"),
-            Object("031_Land/code_020dd384_031.cpp"),
+            Object("031_Land/Player/LinkStateGrabbed_031.cpp"),
             Object("031_Land/Player/PlayerLinkActor_A0_031.cpp"),
-            Object("031_Land/code_020de224_031.cpp"),
-            Object("031_Land/code_020e0284_031.cpp"),
+            Object("031_Land/Player/LinkStateHit_031.cpp"),
+            Object("031_Land/Player/LinkStateHit_BC_031.cpp"),
             Object("031_Land/Player/PlayerLinkActor_A0_10_031.cpp"),
             Object("031_Land/UnkStruct_ItemManager_20_00_20_031.cpp"),
             Object("031_Land/code_020e0c34_031.cpp"),
+            Object("031_Land/UnkStruct_ItemManager_20_00_08_031.cpp"),
             Object("031_Land/Actor/ActorCharacter.cpp"),
             Object("031_Land/Actor/ActorRupee.cpp"),
             Object("031_Land/Actor/ActorShotArrow.cpp"),
@@ -667,6 +678,25 @@ config.libs = [
             Object("031_Land/MapObject/MapObjectUnkTREW.cpp"),
             Object("031_Land/MapObject/MapObjectUnkTRWS.cpp"),
             Object("031_Land/MapObject/MapObjectPot.cpp"),
+            Object("031_Land/Actor/ActorUnkTLKTnCLLT_Base_031.cpp"),
+            Object("031_Land/Actor/ActorItemWhip_031.cpp"),
+            Object("031_Land/ActorUnkZSRS_120_Base_031.cpp"),
+            Object("031_Land/ActorUnkZLSL_1690_031.cpp"),
+            Object("031_Land/Actor/ActorItemDropper_031.cpp"),
+            Object("031_Land/Actor/ActorItemWhipBase_031.cpp"),
+            Object("031_Land/Actor/code_020f46c0_031.cpp"),
+            Object("031_Land/Actor/Actor_C4_031.cpp"),
+            Object("031_Land/code_020f638c_031.cpp"),
+            Object("031_Land/Actor/code_020f7474_031.cpp"),
+            Object("031_Land/code_020f7794_031.cpp"),
+            Object("031_Land/code_020f7840_031.cpp"),
+            Object("031_Land/code_020f7bdc_031.cpp"),
+            Object("031_Land/Game/AdventureModeManager_168_031.cpp"),
+            Object("031_Land/Game/AdventureModeManager_188_031.cpp"),
+            Object("031_Land/Game/AdventureModeManager_194_031.cpp"),
+            Object("031_Land/UICounter_Items_031.cpp"),
+            Object("031_Land/code_0210f930_031.cpp"),
+            Object("031_Land/Game/AdventureModeManager_1B0_031.cpp"),
         ]
     ),
     GameLib(
@@ -1581,7 +1611,7 @@ config.libs = [
     GameLib(
         "Overlay 105",
         [
-            Object("105_PlayerWhip/Actor/ActorUnkITWP.cpp"),
+            Object("105_PlayerWhip/Actor/ActorItemWhip_105.cpp"),
         ]
     ),
     GameLib(
@@ -1712,7 +1742,7 @@ def main():
         config.relocs_files[version] = config.get_config_files(version, "relocs.txt")
         config.symbols_files[version] = config.get_config_files(version, "symbols.txt")
 
-        if config.check_can_run_dsd():
+        if config.check_can_run_dsd(args):
             out = subprocess.run([
                 str(config.dsd_path),
                 "--force-color",

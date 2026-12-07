@@ -18,12 +18,12 @@ enum ActorHeartState_ {
 
 class ActorHeart_C4 : public Actor_C4 {
 public:
-    ActorHeart_C4(Actor *param1);
+    ActorHeart_C4(Actor* param1);
 
-    /* 00 */ virtual bool vfunc_00(RefStruct ref, unk32 param2) override;
+    /* 00 */ virtual bool vfunc_00(RefStruct ref, BOOL param2) override;
     /* 04 */ virtual bool vfunc_04() override;
     /* 08 */ virtual void vfunc_08() override;
-    /* 0C */ virtual void vfunc_0C(VecFx32 *param1) override;
+    /* 0C */ virtual void vfunc_0C(VecFx32* param1) override;
 };
 
 class ActorHeart : public Actor {
@@ -56,7 +56,7 @@ public:
     void func_ov031_020ef570();
     void func_ov031_020ef698();
 
-    static void func_ov031_020eed64(RefStruct *pOutRef, const VecFx32 *pPos, u32 params, RefStruct ref);
+    static void func_ov031_020eed64(RefStruct* pOutRef, const VecFx32* pPos, u32 params, RefStruct ref);
 
     // data_ov031_02113d74
     void func_ov031_020ef2f8();
@@ -82,7 +82,7 @@ public:
     ActorProfileHeart();
     ~ActorProfileHeart() {}
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileHeart *GetProfile();
+    static ActorProfileHeart* GetProfile();
 };

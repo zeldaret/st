@@ -19,7 +19,7 @@ UnkStruct_027e0cf8_08_00::UnkStruct_027e0cf8_08_00(u8 bgType) :
         this->mUnk_08 = true;
     }
 
-    Vec2s *local_58[4][4] = {
+    Vec2s* local_58[4][4] = {
         {NULL, this->mUnk_024, this->mUnk_040, this->mUnk_05C},
         {this->mUnk_0B0, NULL, this->mUnk_078, this->mUnk_094},
         {this->mUnk_0E8, this->mUnk_104, NULL, this->mUnk_0CC},

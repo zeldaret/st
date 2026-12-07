@@ -3,7 +3,7 @@
 
 THUMB_BEGIN
 
-void UnkStruct_027e0d30::Create(UnkStruct_ItemManager_20_08 *param1) {
+void UnkStruct_027e0d30::Create(UnkStruct_ItemManager_20_08* param1) {
     new(HeapIndex_1) UnkStruct_027e0d30(param1);
 }
 
@@ -13,7 +13,7 @@ u16 UnkStruct_027e0d30::func_ov031_020d9674() {
     return this->mUnk_00->func_ov031_020db5e8();
 }
 
-void UnkStruct_027e0d30::func_ov031_020d9684(u16 param1, VecFx32 *param2) {
+void UnkStruct_027e0d30::func_ov031_020d9684(u16 param1, VecFx32* param2) {
     this->mUnk_00->func_ov031_020db614(param1, param2);
 }
 

@@ -29,7 +29,7 @@ public:
     MapObjectProfileUnkSTIR();
     ~MapObjectProfileUnkSTIR();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkSTIR *GetProfile();
+    static MapObjectProfileUnkSTIR* GetProfile();
 };

@@ -526,7 +526,7 @@ from:0x02189298 kind:arm_call to:0x02187624 module:overlay(105)
 from:0x021892a8 kind:arm_call to:0x020e6858 module:overlay(31)
 from:0x02189314 kind:arm_call to:0x01fff3b4 module:itcm
 from:0x02189358 kind:arm_call to:0x02189df0 module:overlay(105)
-from:0x0218936c kind:arm_call to:0x020f419c module:overlays(26,31)
+from:0x0218936c kind:arm_call to:0x020f419c module:overlay(31)
 from:0x02189388 kind:arm_call to:0x020f58d8 module:overlay(31)
 from:0x021893b8 kind:arm_call to:0x020f58d8 module:overlay(31)
 from:0x021893f8 kind:arm_call to:0x01fff3b4 module:itcm

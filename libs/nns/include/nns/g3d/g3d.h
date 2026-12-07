@@ -8,7 +8,7 @@ extern "C" {
 #endif
 
 struct G3d_RenderState_;
-typedef void (*G3d_CallbackFunction)(struct G3d_RenderState_ *);
+typedef void (*G3d_CallbackFunction)(struct G3d_RenderState_*);
 
 typedef struct G3d_NameList_ {
     /* 00 */ u8 dummy;
@@ -16,7 +16,7 @@ typedef struct G3d_NameList_ {
     /* 02 */ u16 size;     // size of this NameList in bytes
     /* 04 */ u16 dummy2;
     /* 06 */ u16 ofsHeader;  // offset to the G3d_NameList_Header
-    /* 08 */ void *entry[1]; // variable size
+    /* 08 */ void* entry[1]; // variable size
     /* 0C */
 } G3d_NameList;
 
@@ -51,7 +51,7 @@ typedef struct G3d_Animation_ {
     /* 00 */ PAD(0x00, 0x04);
     /* 04 */ s32 mUnk_04;
     /* 08 */ PAD(0x08, 0x10);
-    /* 10 */ struct G3d_Animation_ *next; // next animation in the list
+    /* 10 */ struct G3d_Animation_* next; // next animation in the list
     /* 14 */ u8 mUnk_14[0x5];
     /* 19 */ u8 numElmnts;        // number of elements in the elementBinds array
     /* 1A */ u16 elementBinds[1]; // each bit corresponds to a bone/material and determines whether an animation exists for it
@@ -64,6 +64,12 @@ typedef struct G3d_AnimTag {
     /* 04 */ char name[16];
     /* 14 */ u32 unknown;
 } G3d_AnimTag; // size = 0x18
+
+//! TODO: confirm if it really belongs to there
+typedef struct G3d_UnkTag1 {
+    /* 00 */ s32 index;
+    /* 04 */ char name[16];
+} G3d_UnkTag1; // size = 0x14
 
 typedef struct G3d_Model_14_ {
     /* 00 */ u8 unk_14;
@@ -108,22 +114,22 @@ typedef enum {
 // Structure that handles the parameters for drawing a model
 typedef struct G3d_RenderObject_ {
     /* 00 */ u32 flag; // G3d_RenderObjFlag
-    /* 04 */ G3d_Model *model;
-    /* 08 */ G3d_Animation *matAnim; // material animation
-    /* 0C */ void *mUnk_0C;
-    /* 10 */ G3d_Animation *jntAnim; // joint animation
-    /* 14 */ void *mUnk_14;
-    /* 18 */ G3d_Animation *mUnk_18;
-    /* 1C */ void *mUnk_1C;
+    /* 04 */ G3d_Model* model;
+    /* 08 */ G3d_Animation* matAnim; // material animation
+    /* 0C */ void* mUnk_0C;
+    /* 10 */ G3d_Animation* jntAnim; // joint animation
+    /* 14 */ void* mUnk_14;
+    /* 18 */ G3d_Animation* mUnk_18;
+    /* 1C */ void* mUnk_1C;
     /* 20 */ G3d_CallbackFunction callbackFunction;
     /* 24 */ u8 callbackIdx; // index of the callbackFunction in the callback array of G3d_RenderState
     /* 25 */ u8 mUnk_25;     // related to callback
     /* 26 */ u16 dummy_;
     /* 28 */ G3d_CallbackFunction callbackInitFunc; // initializes the G3d_RenderState callback array
-    /* 2C */ void *modelRender;                     // pointer to the ModelRender that is rendering this model
-    /* 30 */ u8 *unkCommandsList;                   // if not null, this command list is used instead of the one in the model
-    /* 34 */ G3d_BoneMtxStruct *cacheJntAnm;
-    /* 38 */ void *cacheMatAnm;
+    /* 2C */ void* modelRender;                     // pointer to the ModelRender that is rendering this model
+    /* 30 */ u8* unkCommandsList;                   // if not null, this command list is used instead of the one in the model
+    /* 34 */ G3d_BoneMtxStruct* cacheJntAnm;
+    /* 38 */ void* cacheMatAnm;
     /* 3C */ u32 matAnimBindMap[2];
     /* 44 */ u32 jntAnimBindMap[2];
     /* 4C */ u32 unkAnimBindMap[2];
@@ -171,9 +177,9 @@ typedef struct G3d_MaterialAnimation_ {
 
 #define G3D_TEXIMAGE_PARM_TEX_COORD_MODE 0xC0000000
 
-extern void *G3d_gScaleHandlers[3];
-extern void *G3d_gSRTTransformHandlers[3];
-extern void *G3d_gTextureHandlers[4];
+extern void* G3d_gScaleHandlers[3];
+extern void* G3d_gSRTTransformHandlers[3];
+extern void* G3d_gTextureHandlers[4];
 
 typedef struct BMDHeader {
     /* 00 */ u32 type;      // always 'BMD0'
@@ -196,43 +202,43 @@ typedef struct BMDSectionModel {
     /* 08 */ G3d_NameList modelList;
 } BMDSectionModel;
 
-void G3d_0200e6a0(const G3d_Model *pModel, s32 param2, s32 param3);
-u32 *G3d_0200f05c(const G3d_NameList *pNameList, const char *pName);
-s32 func_0200f218(G3d_NameList *pNameList, const char *pName);
-void func_0200ea38(const G3d_Model *pModel, s32 matId, s32 param3);
+void G3d_0200e6a0(const G3d_Model* pModel, s32 param2, s32 param3);
+u32* G3d_0200f05c(const G3d_NameList* pNameList, const char* pName);
+s32 func_0200f218(G3d_NameList* pNameList, const char* pName);
+void func_0200ea38(const G3d_Model* pModel, s32 matId, s32 param3);
 
-static inline G3d_NameList *G3d_GetBoneList(const G3d_Model *mdl) {
-    return mdl != NULL ? (G3d_NameList *) &mdl->boneList : NULL;
+static inline G3d_NameList* G3d_GetBoneList(const G3d_Model* mdl) {
+    return mdl != NULL ? (G3d_NameList*) &mdl->boneList : NULL;
 }
 
-static inline G3d_Material_List *NNS_G3dGetMat(const G3d_Model *mdl) {
-    return mdl != NULL && mdl->offMat != 0 ? (G3d_Material_List *) ((u8 *) mdl + mdl->offMat) : NULL;
+static inline G3d_Material_List* NNS_G3dGetMat(const G3d_Model* mdl) {
+    return mdl != NULL && mdl->offMat != 0 ? (G3d_Material_List*) ((u8*) mdl + mdl->offMat) : NULL;
 }
 
 //! TODO: find real name
-static inline s32 NNS_G3dGetUnkMatDataByName(G3d_Material_List *pMat, const char *pName) {
+static inline s32 NNS_G3dGetUnkMatDataByName(G3d_Material_List* pMat, const char* pName) {
     return pMat != NULL ? func_0200f218(&pMat->materials, pName) : -1;
 }
 
-static inline G3d_NameList *G3d_GetMesh(const G3d_Model *mdl) {
-    return mdl != NULL && mdl->offMesh != 0 ? (G3d_NameList *) ((u8 *) mdl + mdl->offMesh) : NULL;
+static inline G3d_NameList* G3d_GetMesh(const G3d_Model* mdl) {
+    return mdl != NULL && mdl->offMesh != 0 ? (G3d_NameList*) ((u8*) mdl + mdl->offMesh) : NULL;
 }
 
-static inline u32 *NNS_G3dGetResDataByIdx(const G3d_NameList *pList, u8 index) {
+static inline u32* NNS_G3dGetResDataByIdx(const G3d_NameList* pList, u8 index) {
     if (pList != NULL && index < pList->numElmnts) {
-        G3d_NameList_Header *pHeader = (G3d_NameList_Header *) ((u8 *) pList + pList->ofsHeader);
-        return (u32 *) ((u8 *) pHeader + offsetof(G3d_NameList_Header, data) + pHeader->element_size * index);
+        G3d_NameList_Header* pHeader = (G3d_NameList_Header*) ((u8*) pList + pList->ofsHeader);
+        return (u32*) ((u8*) pHeader + offsetof(G3d_NameList_Header, data) + pHeader->element_size * index);
     }
 
     return NULL;
 }
 
-static inline G3d_Model *NNS_G3dGetMdlByIdx(const BMDSectionModel *pSection, u8 modelIndex) {
+static inline G3d_Model* NNS_G3dGetMdlByIdx(const BMDSectionModel* pSection, u8 modelIndex) {
     if (pSection != NULL) {
-        u32 *pOffset = NNS_G3dGetResDataByIdx(&pSection->modelList, modelIndex);
+        u32* pOffset = NNS_G3dGetResDataByIdx(&pSection->modelList, modelIndex);
 
         if (pOffset != NULL) {
-            return (G3d_Model *) ((u8 *) pSection + *pOffset);
+            return (G3d_Model*) ((u8*) pSection + *pOffset);
         }
     }
 
@@ -240,17 +246,17 @@ static inline G3d_Model *NNS_G3dGetMdlByIdx(const BMDSectionModel *pSection, u8 
 }
 
 //! TODO: fake name/inline? based on `NNS_G3dGetMdlByIdx`
-static inline G3d_Model *NNS_G3dGetMdl(const BMDSectionModel *pSection) {
+static inline G3d_Model* NNS_G3dGetMdl(const BMDSectionModel* pSection) {
     return NNS_G3dGetMdlByIdx(pSection, 0);
 }
 
 //! TODO: determine names
-static inline G3d_Model *G3d_GetUnkPtr(const BMDSectionModel *pSection, const char *name) {
+static inline G3d_Model* G3d_GetUnkPtr(const BMDSectionModel* pSection, const char* name) {
     if (pSection != NULL) {
-        u32 *pOffset = G3d_0200f05c(&pSection->modelList, name);
+        u32* pOffset = G3d_0200f05c(&pSection->modelList, name);
 
         if (pOffset != NULL) {
-            return (G3d_Model *) ((u8 *) pSection + *pOffset);
+            return (G3d_Model*) ((u8*) pSection + *pOffset);
         }
     }
 
@@ -262,10 +268,10 @@ typedef struct UnkG3DStruct1 {
     /* 34 */ u16 unk_34;
 } UnkG3DStruct1;
 
-static inline void *NNS_G3dGetPlttDataByIdx(void *param1, u8 index) {
-    if (param1 != NULL && ((UnkG3DStruct1 *) param1)->unk_34 != 0) {
-        G3d_NameList *pList = (G3d_NameList *) ((u8 *) param1 + ((UnkG3DStruct1 *) param1)->unk_34);
-        return (void *) NNS_G3dGetResDataByIdx(pList, index);
+static inline void* NNS_G3dGetPlttDataByIdx(void* param1, u8 index) {
+    if (param1 != NULL && ((UnkG3DStruct1*) param1)->unk_34 != 0) {
+        G3d_NameList* pList = (G3d_NameList*) ((u8*) param1 + ((UnkG3DStruct1*) param1)->unk_34);
+        return (void*) NNS_G3dGetResDataByIdx(pList, index);
     }
 
     return NULL;
@@ -276,16 +282,16 @@ typedef struct UnkG3DStruct2 {
     /* 3C */ G3d_NameList unk_3C;
 } UnkG3DStruct2;
 
-static inline void *NNS_G3dGetTexDataByIdx(void *param1, u8 index) {
+static inline void* NNS_G3dGetTexDataByIdx(void* param1, u8 index) {
     if (param1 != NULL) {
-        return (void *) NNS_G3dGetResDataByIdx(&((UnkG3DStruct2 *) param1)->unk_3C, index);
+        return (void*) NNS_G3dGetResDataByIdx(&((UnkG3DStruct2*) param1)->unk_3C, index);
     }
 
     return NULL;
 }
 
 void NNS_G3dGeFlushBuffer();
-void NNS_G3dRenderObjSetCallBack(G3d_RenderObject *, G3d_CallbackFunction, s32, s32, s32);
+void NNS_G3dRenderObjSetCallBack(G3d_RenderObject*, G3d_CallbackFunction, s32, s32, s32);
 
 #ifdef __cplusplus
 } // extern "C"

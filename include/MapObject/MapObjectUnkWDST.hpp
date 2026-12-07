@@ -60,7 +60,7 @@ public:
     MapObjectProfileUnkWDST();
     ~MapObjectProfileUnkWDST();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkWDST *GetProfile();
+    static MapObjectProfileUnkWDST* GetProfile();
 };

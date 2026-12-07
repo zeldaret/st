@@ -17,8 +17,8 @@ void G3X_InitMtxStack(void);
 void G3X_Reset(void);
 void G3X_SetClearColor(u32 rgb, u32 a, u32 param3, u32 param4, BOOL param5);
 void G3_RotY(fx16 sin, fx16 cos);
-void G3_MultMtx33(MtxFx33 *param1);
-void G3X_SetToonTable(u16 *param1);
+void G3_MultMtx33(MtxFx33* param1);
+void G3X_SetToonTable(u16* param1);
 
 inline void G3_TexImageParam(GXTexFmt texFmt, GXTexGen texGen, GXTexSizeS texSizeS, GXTexSizeT texSizeT,
                              GXTexRepeat texRepeatST, GXTexFlip texFlip, GXTexPlttColor0 color0, u32 textureAddress) {
@@ -31,11 +31,11 @@ inline void G3_TexImageParam(GXTexFmt texFmt, GXTexGen texGen, GXTexSizeS texSiz
     // A: textureAddress
     // R: texRepeatST (& 1 -> S direction, & 2 -> T direction)
     // f: texFlip (& 1 -> S direction, & 2 -> T direction)
-    REG_GFX_FIFO_TEXTURE_PARAM =
-        (texFmt << REG_G3_TEXIMAGE_PARAM_TEXFMT_SHIFT) | textureAddress | (texGen << REG_G3_TEXIMAGE_PARAM_TGEN_SHIFT) |
-        (texSizeS << REG_G3_TEXIMAGE_PARAM_V_SIZE_SHIFT) | (texSizeT << REG_G3_TEXIMAGE_PARAM_T_SIZE_SHIFT) |
-        (color0 << REG_G3_TEXIMAGE_PARAM_TR_SHIFT) | (texFlip << REG_G3_TEXIMAGE_PARAM_FS_SHIFT) |
-        (texRepeatST << REG_G3_TEXIMAGE_PARAM_RS_SHIFT);
+    REG_GFX_FIFO_TEXTURE_PARAM = (texFmt << REG_G3_TEXIMAGE_PARAM_TEXFMT_SHIFT) | textureAddress |
+                                 (texGen << REG_G3_TEXIMAGE_PARAM_TGEN_SHIFT) |
+                                 (texSizeS << REG_G3_TEXIMAGE_PARAM_V_SIZE_SHIFT) |
+                                 (texSizeT << REG_G3_TEXIMAGE_PARAM_T_SIZE_SHIFT) | (color0 << REG_G3_TEXIMAGE_PARAM_TR_SHIFT) |
+                                 (texFlip << REG_G3_TEXIMAGE_PARAM_FS_SHIFT) | (texRepeatST << REG_G3_TEXIMAGE_PARAM_RS_SHIFT);
 }
 
 #define G3_TEXPLTTBASE_ADDR(addr) ((u32) (addr << 0x10) >> 0x0D) //! TODO: figure out the shifts
@@ -83,15 +83,15 @@ inline void G3_ViewPort(u32 left, u32 top, u32 right, u32 bottom) {
                             (bottom << REG_G3_VIEWPORT_INTEGER_Y2_SHIFT);
 }
 
-void _G3_Ortho(fx32 top, fx32 bottom, fx32 left, fx32 right, fx32 near, fx32 far, fx32 param7, BOOL param8, void *param9);
-inline void G3_Ortho(fx32 top, fx32 bottom, fx32 left, fx32 right, fx32 near, fx32 far, void *param7) {
+void _G3_Ortho(fx32 top, fx32 bottom, fx32 left, fx32 right, fx32 near, fx32 far, fx32 param7, BOOL param8, void* param9);
+inline void G3_Ortho(fx32 top, fx32 bottom, fx32 left, fx32 right, fx32 near, fx32 far, void* param7) {
     _G3_Ortho(top, bottom, left, right, near, far, FX32_ONE, TRUE, param7);
 }
 inline void G3_StoreMtx(u32 param1) {
     REG_GFX_FIFO_MATRIX_STORE = param1;
 }
-void _G3_LookAt(VecFx32 *camera, VecFx32 *up, VecFx32 *lookAt, BOOL param4, void *param5);
-inline void G3_LookAt(VecFx32 *camera, VecFx32 *up, VecFx32 *lookAt, void *param4) {
+void _G3_LookAt(VecFx32* camera, VecFx32* up, VecFx32* lookAt, BOOL param4, void* param5);
+inline void G3_LookAt(VecFx32* camera, VecFx32* up, VecFx32* lookAt, void* param4) {
     _G3_LookAt(camera, up, lookAt, true, param4);
 }
 inline void G3_MtxMode(GXMtxMode mode) {
@@ -188,9 +188,9 @@ inline void G3_LightColor(s32 param1, s32 param2) {
 
 //! TODO: figure out
 void G3_TexCoord(s32 u, s32 v);
-void G3_MultMtx33(MtxFx33 *pMtx);
-void G3_LoadMtx43(MtxFx43 *pMtx);
-void G3_MultMtx43(MtxFx43 *pMtx);
+void G3_MultMtx33(MtxFx33* pMtx);
+void G3_LoadMtx43(MtxFx43* pMtx);
+void G3_MultMtx43(MtxFx43* pMtx);
 void G3_EffectIndex(u16 effectIndex);
 void G3_StartDraw();
 void G3_TargetMask();

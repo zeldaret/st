@@ -12,7 +12,7 @@
 
 THUMB_BEGIN
 
-AdventureModeManager_184::AdventureModeManager_184(GameModeManagerBase_104 *param1) {
+AdventureModeManager_184::AdventureModeManager_184(GameModeManagerBase_104* param1) {
     this->mUnk_0C = param1;
     this->mUnk_10 = NULL;
     this->mUnk_14 = NULL;

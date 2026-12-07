@@ -5,6 +5,9 @@
     .data       start:0x020b3160 end:0x020b66c0 kind:data align:32
     .bss        start:0x020b66c0 end:0x020b7d40 kind:bss align:32
 
+src/000_Second/data_020aa88c.cpp:
+    .rodata     start:0x020ac08c end:0x020ac294
+
 src/000_Second/UnkStruct_ov000_020b1c10.cpp:
     .text       start:0x0205c8ac end:0x0205c914
     .data       start:0x020b3408 end:0x020b3414
@@ -30,6 +33,16 @@ src/000_Second/UnkSystem1_Derived1.cpp:
     complete
     .text       start:0x020687e0 end:0x02068a44
     .data       start:0x020b389c end:0x020b38d0
+
+src/000_Second/Player/PlayerLinkActor_A0_000.cpp:
+    .text       start:0x02093388 end:0x02095bd8
+    .init       start:0x020b1c7c end:0x020b1f70
+    .ctor       start:0x020b3108 end:0x020b310c
+    .data       start:0x020b44ec end:0x020b4660
+
+src/000_Second/Player/data_ov000_020b2e60.cpp:
+    complete
+    .data       start:0x020b4660 end:0x020b4758
 
 src/000_Second/Actor/Actor.cpp:
     complete
@@ -93,9 +106,6 @@ src/000_Second/MapObject/MapObjectPot_Base.cpp:
     .text       start:0x0209eec4 end:0x0209f338
     .data       start:0x020b4dc8 end:0x020b4e28
 
-src/000_Second/data_020aa88c.cpp:
-    .rodata     start:0x020ac08c end:0x020ac294
-
 src/000_Second/MapObject/MapObjectSwitchStep.cpp:
     .text       start:0x0209f4a4 end:0x0209fbbc
     .rodata     start:0x020af548 end:0x020af56c
@@ -133,13 +143,3 @@ src/000_Second/Actor/Actor_Derived1.cpp:
 
 src/000_Second/Item/TreasureManager.cpp:
     .text       start:0x020ab2bc end:0x020aba00
-
-src/000_Second/Player/PlayerLinkActor_A0_000.cpp:
-    .data       start:0x020b44ec end:0x020b4660
-    .init       start:0x020b1c7c end:0x020b1f70
-    .ctor       start:0x020b3108 end:0x020b310c
-    .text       start:0x02093388 end:0x02095bd8
-
-src/000_Second/Player/data_ov000_020b2e60.cpp:
-    complete
-    .data       start:0x020b4660 end:0x020b4758

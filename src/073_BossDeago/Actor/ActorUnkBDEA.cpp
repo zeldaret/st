@@ -5,7 +5,7 @@
 
 DECL_PROFILE(ActorProfileUnkBDEA);
 
-Actor *ActorProfileUnkBDEA::Create() {
+Actor* ActorProfileUnkBDEA::Create() {
     return new(HeapIndex_2) ActorUnkBDEA();
 }
 

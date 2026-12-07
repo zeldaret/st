@@ -30,7 +30,7 @@ public:
     MapObjectProfileDoorTouch();
     ~MapObjectProfileDoorTouch();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileDoorTouch *GetProfile();
+    static MapObjectProfileDoorTouch* GetProfile();
 };

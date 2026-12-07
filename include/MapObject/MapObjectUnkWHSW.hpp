@@ -31,7 +31,7 @@ public:
     MapObjectProfileUnkWHSW();
     ~MapObjectProfileUnkWHSW();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkWHSW *GetProfile();
+    static MapObjectProfileUnkWHSW* GetProfile();
 };

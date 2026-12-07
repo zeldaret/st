@@ -46,7 +46,7 @@ CellAnimObject data_ov063_0216458c;
 
 DECL_PROFILE(MapObjectProfileUnkWLMS);
 
-MapObject *MapObjectProfileUnkWLMS::Create() {
+MapObject* MapObjectProfileUnkWLMS::Create() {
     return new(HeapIndex_ITCM) MapObjectUnkWLMS();
 }
 
@@ -64,7 +64,7 @@ MapObjectProfileUnkWLMS::MapObjectProfileUnkWLMS() :
     SET_FLAG2(mUnk_1E, 0);
 }
 
-UnkStruct_ov063_02163910::UnkStruct_ov063_02163910(Actor *param1) {
+UnkStruct_ov063_02163910::UnkStruct_ov063_02163910(Actor* param1) {
     mUnk_04 = (unk32) param1; // TODO : refactor with type
 }
 
@@ -75,16 +75,16 @@ struct UnkStruct_ov063_02163910_04 {
 };
 void UnkStruct_ov063_02163910::vfunc2_00() {
 
-    void *ptr = mUnk_04p;
+    void* ptr = mUnk_04p;
     if (ptr != NULL) {
-        ptr = &((UnkStruct_ov063_02163910_04 *) mUnk_04p)->mUnk_40;
+        ptr = &((UnkStruct_ov063_02163910_04*) mUnk_04p)->mUnk_40;
     }
 
-    data_0204a088->func_ov000_020611dc((FileSelectManager_UnkDrawBase *) ptr, 7);
+    data_0204a088->func_ov000_020611dc((FileSelectManager_UnkDrawBase*) ptr, 7);
 }
 
 void UnkStruct_ov063_02163910::vfunc2_04() {
-    ((UnkStruct_ov063_02163910_04 *) mUnk_04p)->mUnk_44.Detach();
+    ((UnkStruct_ov063_02163910_04*) mUnk_04p)->mUnk_44.Detach();
 }
 
 MapObjectUnkWLMS::MapObjectUnkWLMS() :
@@ -96,7 +96,7 @@ MapObjectUnkWLMS::MapObjectUnkWLMS() :
 #if IS_JP || IS_EUR1
     mUnk_31F(false),
 #endif
-    mUnk_320((Actor *) this) // TODO : refactor with type
+    mUnk_320((Actor*) this) // TODO : refactor with type
 {
     mUnk_10         = GET_PROFILE_D4(MapObjectProfileUnkWLMS);
     mUnk_D0.mUnk_1C = 0x2000;
@@ -220,12 +220,12 @@ void MapObjectUnkWLMS::func_ov063_02160254(void) {
     }
     unk16 index = 0;
     while (index < 8) {
-        unk32 *data_ov063_021638e8p = (unk32 *) &data_ov063_021638e8;
-        unk16 val1                  = (((s16 *) &data_ov063_021638e8p[index])[0]) + ((s16 *) &data_ov063_021638c0)[0];
-        unk16 val2                  = (((s16 *) &data_ov063_021638e8p[index])[1]) + ((s16 *) &data_ov063_021638c0)[1];
+        unk32* data_ov063_021638e8p = (unk32*) &data_ov063_021638e8;
+        unk16 val1                  = (((s16*) &data_ov063_021638e8p[index])[0]) + ((s16*) &data_ov063_021638c0)[0];
+        unk16 val2                  = (((s16*) &data_ov063_021638e8p[index])[1]) + ((s16*) &data_ov063_021638c0)[1];
 
-        unk16 c = ((s16 *) &data_ov063_021638c0)[2], d = ((s16 *) &data_ov063_021638c0)[3];
-        if (ABS(val1 - *(unk16 *) &((MapObjectUnkWLMS *) &data_ov063_021638c0)->mUnk_2F4.mState) <= c &&
+        unk16 c = ((s16*) &data_ov063_021638c0)[2], d = ((s16*) &data_ov063_021638c0)[3];
+        if (ABS(val1 - *(unk16*) &((MapObjectUnkWLMS*) &data_ov063_021638c0)->mUnk_2F4.mState) <= c &&
             ABS(val2 - mUnk_2F4.mState.touchPos.y) <= d) {
             if (mUnk_316 < 0) {
                 mUnk_316 = index;
@@ -239,8 +239,8 @@ void MapObjectUnkWLMS::func_ov063_02160254(void) {
             if (index != mUnk_316) {
                 mUnk_318 = index;
                 data_ov000_020b5214_eur.func_ov000_0206db44(0x9B);
-                unk16 *cmp_target =
-                    ((unk16 *) (mUnk_D0.mUnk_10.mUnk_00 + (mUnk_D0.mUnk_10.mUnk_04 - mUnk_D0.mUnk_10.mUnk_00))) - 2;
+                unk16* cmp_target =
+                    ((unk16*) (mUnk_D0.mUnk_10.mUnk_00 + (mUnk_D0.mUnk_10.mUnk_04 - mUnk_D0.mUnk_10.mUnk_00))) - 2;
                 if (mUnk_2F4.mState.touchPos.x != cmp_target[0] || mUnk_2F4.mState.touchPos.y != cmp_target[1]) {
                     func_ov000_0205b1d8(&mUnk_D0.mUnk_10, &mUnk_2F4.mState.touchPos.x);
                 }
@@ -339,22 +339,22 @@ void MapObjectUnkWLMS::vfunc_14(unk32 param1) {
 
     if (mState == 4 || mState == 5) {
         if (mUnk_D0.mUnk_10.mUnk_04 - mUnk_D0.mUnk_10.mUnk_00 != 0) {
-            data_027e0954->mUnk_00[1].mUnk_04.Prepend((UnkStruct_ov000_020b1c10 *) &mUnk_D0);
+            data_027e0954->mUnk_00[1].mUnk_04.Prepend((UnkStruct_ov000_020b1c10*) &mUnk_D0);
         }
     }
 }
 
 // non-matching
-void MapObjectUnkWLMS::vfunc_18(s8 *param1) {
+void MapObjectUnkWLMS::vfunc_18(s8* param1) {
     if (param1[0] != 0 && param1[1] != 0) {
         return;
     }
 
-    for (unk16 *ptr = &mUnk_316; ptr < (unk16 *) &mUnk_31C; ++ptr) {
+    for (unk16* ptr = &mUnk_316; ptr < (unk16*) &mUnk_31C; ++ptr) {
         unk16 val = *ptr;
         if (val >= 0) {
-            u16 temp_x   = (&data_ov063_021638e8)[val] + ((s16 *) &data_ov063_021638c0)[0];
-            u16 temp_y   = (&data_ov063_021638e8)[val] + ((s16 *) &data_ov063_021638c0)[1];
+            u16 temp_x   = (&data_ov063_021638e8)[val] + ((s16*) &data_ov063_021638c0)[0];
+            u16 temp_y   = (&data_ov063_021638e8)[val] + ((s16*) &data_ov063_021638c0)[1];
             u16 stack[2] = {temp_x, temp_y};
 
             if (ptr == &mUnk_316 || ptr == &mUnk_31A) {

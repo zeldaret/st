@@ -21,7 +21,7 @@ public:
 
     // data_ov000_020b36e0
     /* 00 */ virtual ~MapObjectSwitchStep_40() override {}
-    /* 1C */ virtual void vfunc_1C(G3d_RenderState *param1) override;
+    /* 1C */ virtual void vfunc_1C(G3d_RenderState* param1) override;
 
     void func_ov000_0209dde0(void);
 };
@@ -52,7 +52,7 @@ public:
     /* 00 */ virtual bool Init() override;
     /* 08 */ virtual void vfunc_08() override;
     /* 14 */ virtual void vfunc_14(unk32 param1) override;
-    /* 18 */ virtual void vfunc_18(s8 *param1) override;
+    /* 18 */ virtual void vfunc_18(s8* param1) override;
     /* 20 */ virtual void vfunc_20(RefStruct param1) override;
     /* 30 */ virtual ~MapObjectSwitchStep() override;
 
@@ -81,7 +81,7 @@ public:
     MapObjectProfileSwitchStep();
     ~MapObjectProfileSwitchStep() {}
 
-    /* 00 */ virtual MapObject *Create();
+    /* 00 */ virtual MapObject* Create();
 
-    static MapObjectProfileSwitchStep *GetProfile();
+    static MapObjectProfileSwitchStep* GetProfile();
 };

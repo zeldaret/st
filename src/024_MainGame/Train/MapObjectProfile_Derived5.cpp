@@ -1,16 +1,16 @@
 #include "MainGame/UnkTrainSystems.hpp"
 #include "Unknown/Common.hpp"
 
-static const char *data_ov024_020d8374[] = {
+static const char* data_ov024_020d8374[] = {
     "pillar",    "seaPillar", "stopper",    "bubble", "blastLava",  "blastSand",
     "blastSnow", "blastSoil", "blastWater", "super",  "darkPillar", "cannonball",
 };
 
-static const char *data_ov024_020d8358[] = {
+static const char* data_ov024_020d8358[] = {
     "ice", "wood", "iron", "fish", "kokko", "jar", "ore",
 };
 
-const char *func_ov024_020d46b4(unk32 param1) {
+const char* func_ov024_020d46b4(unk32 param1) {
     return data_ov024_020d8374[param1];
 }
 

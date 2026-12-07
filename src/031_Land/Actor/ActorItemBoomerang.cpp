@@ -18,15 +18,15 @@
 
 DECL_PROFILE(ActorProfileItemBoomerang);
 
-Actor *ActorProfileItemBoomerang::Create() {
+Actor* ActorProfileItemBoomerang::Create() {
     return new(HeapIndex_2) ActorItemBoomerang();
 }
 
 ActorProfileItemBoomerang::ActorProfileItemBoomerang() :
     ActorProfile(ActorId_ItemBoomerang) {}
 
-static inline G3d_Model *GetModel() {
-    UnkStruct_027e0ce0_1C *ptr = data_027e0ce0->mUnk_1C;
+static inline G3d_Model* GetModel() {
+    UnkStruct_027e0ce0_1C* ptr = data_027e0ce0->mUnk_1C;
     return ptr->func_ov000_0208ed30(0x0, 0x1, ItemManager::func_ov000_020a8974(ItemFlag_Boomerang)->mUnk_10);
 }
 
@@ -67,10 +67,9 @@ bool ActorItemBoomerang::Init(unk32 param1) {
 void ActorItemBoomerang::SetState(ActorState state) {
     this->mState = state;
     this->mTimer.Reset();
-    ;
 }
 
-void ActorItemBoomerang::func_ov031_020e49b0(unk32 param1) {
+void ActorItemBoomerang::func_ov031_020e49b0(u16 param1) {
     data_027e09a8->func_ov000_02071b30(param1, &this->mPos, 0);
     data_027e09a8->func_ov000_02071eac(&this->mPos);
     this->func_ov031_020e5220();
@@ -104,9 +103,7 @@ void ActorItemBoomerang::Update() {
 
     STACK_PAD(0x04);
 
-    VecFx32 *temp_r0 = &this->mPos;
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VEC_Add(temp_r0, &this->mVel, temp_r0);
+    this->UpdatePos();
 
     if ((func_ov000_0205aeac() && this->mUnk_128 == 0x1) || this->mUnk_128 == 0x2) {
         VecFx32_Copy(&this->mPos, &this->mUnk_140.mUnk_00.vec);
@@ -137,7 +134,7 @@ void ActorItemBoomerang::Update() {
             flags |= Actor::func_ov000_0207df88(&sp54, &this->mUnk_CC.mUnk_30, 0xC);
 
             sp54.func_01ffe6c4(this->mRef, &this->mPos, &this->mPrevPos, 0x1F, NULL, &this->mUnk_11C);
-            flags |= Actor::func_ov000_0207e294(&sp54.mUnk_00, &this->mUnk_10C);
+            flags |= Actor::func_ov000_0207e294(&sp54, &this->mUnk_10C);
 
             if (flags != 0 || var1) {
                 this->func_ov031_020e49b0(0x8D70);
@@ -151,7 +148,7 @@ void ActorItemBoomerang::Update() {
 
             sp14.Reset();
 
-            if (!data_027e0d2c->func_ov031_020d962c(&this->mPos, 0x4CD, &sp6C, (RefStruct *) &sp14)) {
+            if (!data_027e0d2c->func_ov031_020d962c(&this->mPos, 0x4CD, &sp6C, (RefStruct*) &sp14)) {
                 this->SetState(ActorItemBoomerangState_ReturningToLink);
             } else {
 
@@ -178,7 +175,7 @@ void ActorItemBoomerang::Update() {
             sp20 = sp14.moRef;
             spE  = sp20.GetUnk02();
 
-            MapObject *temp_r0_5 = gpMapObjManager->func_01fff498(spE);
+            MapObject* temp_r0_5 = gpMapObjManager->func_01fff498(spE);
 
             if (temp_r0_5 == NULL) {
                 return;
@@ -234,10 +231,10 @@ void ActorItemBoomerang::Update() {
                 if (this->mUnk_128 == 0x2) {
                     func_01ffedac(&spC, &sp3C);
 
-                    MapObject *object = gpMapObjManager->func_01fff498(spC);
+                    MapObject* object = gpMapObjManager->func_01fff498(spC);
 
                     if (object != NULL && object->GetMapObjectId() == MapObjectId_ICEB) {
-                        ((MapObjectUnkICEB *) object)->func_ov094_02174870();
+                        ((MapObjectUnkICEB*) object)->func_ov094_02174870();
                     }
                 }
                 data_027e0d2c->func_ov031_020d95b4();
@@ -262,7 +259,7 @@ void ActorItemBoomerang::func_ov031_020e5034(unk32 param1) {
         return;
     }
     this->mUnk_128  = param1;
-    UnkSystem7 *ptr = NULL;
+    UnkSystem7* ptr = NULL;
 
     switch (this->mUnk_128) {
         case 0x1:
@@ -327,8 +324,8 @@ void ActorItemBoomerang::func_ov031_020e5220() {
 
 void ActorItemBoomerang::func_ov031_020e52a0() {
     if (!(this->mUnk_128 != 0x1 && this->mUnk_128 != 0x2)) {
-        for (UnkSystem7 *ptr = this->mUnk_12C; ptr != &this->mUnk_12C[ARRAY_LEN(this->mUnk_12C)]; ++ptr) {
-            UnkSystem7_UnkStruct_00 *data = ptr->mUnk_00;
+        for (UnkSystem7* ptr = this->mUnk_12C; ptr != &this->mUnk_12C[ARRAY_LEN(this->mUnk_12C)]; ++ptr) {
+            UnkSystem7_UnkStruct_00* data = ptr->mUnk_00;
 
             if (data != NULL) {
                 data->mUnk_28.x = this->mPos.x + data->mUnk_20->mUnk_00->mUnk_04.x;
@@ -337,7 +334,7 @@ void ActorItemBoomerang::func_ov031_020e52a0() {
             }
         }
     } else {
-        for (UnkSystem7 *ptr = this->mUnk_12C; ptr != &this->mUnk_12C[ARRAY_LEN(this->mUnk_12C)]; ++ptr) {
+        for (UnkSystem7* ptr = this->mUnk_12C; ptr != &this->mUnk_12C[ARRAY_LEN(this->mUnk_12C)]; ++ptr) {
             ptr->func_ov000_020a0334();
         }
     }
@@ -351,19 +348,19 @@ void ActorItemBoomerang::vfunc_2C(unk32 param1) {
     }
 }
 
-void ActorItemBoomerang_A0::vfunc_10(const Actor *actor) {
+void ActorItemBoomerang_A0::vfunc_10(const Actor* actor) {
     data_027e0d2c->func_ov031_020d95c8(actor->mRef);
 }
 
-void ActorItemBoomerang_CC::vfunc_10(const Actor *actor) {
+void ActorItemBoomerang_CC::vfunc_10(const Actor* actor) {
     data_027e0d2c->func_ov031_020d95c8(actor->mRef);
 }
 
-bool ActorItemBoomerang_CC::vfunc_0C(Actor *actor, VecFx32 *param2) {
+bool ActorItemBoomerang_CC::vfunc_0C(Actor* actor, VecFx32* param2) {
     if (actor != NULL) {
-        u32 refData = *(vu32 *) &this->mUnk_2C;
+        u32 refData = *(vu32*) &this->mUnk_2C;
 
-        if (*(u32 *) &actor->mRef == refData && VecFx32_IsCleared(&actor->mVel)) {
+        if (*(u32*) &actor->mRef == refData && VecFx32_IsCleared(&actor->mVel)) {
             this->mUnk_2C.Reset();
             return UnkStruct_ov031_Items_01::vfunc_0C(actor, param2);
         }
@@ -379,12 +376,12 @@ void Sphere::func_ov031_020e45fc() {
     this->radius   = FX_F32_TO_FX32(0.3f);
 }
 
-ActorItemBoomerang_11C::ActorItemBoomerang_11C(ActorItemBoomerang *param1) :
+ActorItemBoomerang_11C::ActorItemBoomerang_11C(ActorItemBoomerang* param1) :
     mUnk_08(param1) {}
 
 ActorItemBoomerang_11C::~ActorItemBoomerang_11C() {}
 
-bool ActorItemBoomerang_11C::vfunc_08(const UnkStruct_ov031_020f3310 *param1, unk32 param2) {
+bool ActorItemBoomerang_11C::vfunc_08(const UnkStruct_ov031_020f3310* param1, unk32 param2) {
     u32 var = param1->mUnk_04->mUnk_24[param1->mUnk_00->mUnk_06];
 
     if (((var >> 0x18) & 1) == 1) {
@@ -394,8 +391,8 @@ bool ActorItemBoomerang_11C::vfunc_08(const UnkStruct_ov031_020f3310 *param1, un
     return this->UnkStruct_ov031_Items_00::vfunc_08(param1, param2);
 }
 
-bool ActorItemBoomerang_11C::vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4 *param2, const VecFx32 *param3,
-                                      const VecFx32 *param4) {
+bool ActorItemBoomerang_11C::vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4* param2, const VecFx32* param3,
+                                      const VecFx32* param4) {
     u32 val = (param2->mUnk_08 >> 9) & 7;
 
     if (val == 0x2) {
@@ -413,7 +410,7 @@ bool ActorItemBoomerang_11C::vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4 *p
             MapObjRef moRef = ref.moRef;
             Vec2bCpp pos    = moRef.GetUnk02();
 
-            MapObject *mapObject = gpMapObjManager->func_01fff498(pos);
+            MapObject* mapObject = gpMapObjManager->func_01fff498(pos);
 
             if (mapObject == NULL) {
                 return false;
@@ -435,7 +432,7 @@ bool ActorItemBoomerang_11C::vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4 *p
         MapObjRef moRef = ref.moRef;
         Vec2bCpp pos    = moRef.GetUnk02();
 
-        MapObject *mapObject = gpMapObjManager->func_01fff498(pos);
+        MapObject* mapObject = gpMapObjManager->func_01fff498(pos);
 
         if (mapObject == NULL) {
             return false;
@@ -444,7 +441,7 @@ bool ActorItemBoomerang_11C::vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4 *p
         switch (mapObject->GetMapObjectId()) {
             case MapObjectId_Torch:
             case MapObjectId_SWHT:
-                data_027e0d2c->func_ov031_020d95c8(*(RefStruct *) &ref); //! TODO: ref conflicts
+                data_027e0d2c->func_ov031_020d95c8(*(RefStruct*) &ref); //! TODO: ref conflicts
             case MapObjectId_Pot:
                 mapObject->vfunc_1C(this->mUnk_08->mRef, 0xC, &this->mUnk_08->mVel);
                 return false;

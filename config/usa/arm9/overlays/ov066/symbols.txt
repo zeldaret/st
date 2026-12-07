@@ -381,8 +381,8 @@ data_ov066_0215e204 kind:data(any) addr:0x0215e204
 data_ov066_0215e220 kind:data(any) addr:0x0215e220
 data_ov066_0215e23c kind:data(any) addr:0x0215e23c
 data_ov066_0215e264 kind:data(any) addr:0x0215e264 ambiguous
-data_ov066_0215e270 kind:data(any) addr:0x0215e270 ambiguous
 _ZTV16ActorUnkVCFT_2BC kind:data(any) addr:0x0215e26c
+data_ov066_0215e270 kind:data(any) addr:0x0215e270 ambiguous
 _ZTV27ActorCharacter_Derived1_160 kind:data(any) addr:0x0215e2b4
 data_ov066_0215e300 kind:data(any) addr:0x0215e300
 data_ov066_0215e378 kind:data(any) addr:0x0215e378

@@ -1,4 +1,5 @@
 #include "Actor/Actor_Derived1.hpp"
+#include "Actor/ActorUnkTLKT.hpp"
 #include "Course/CourseManager.hpp"
 #include "Unknown/UnkStruct_027e09b8.hpp"
 #include "flags.h"
@@ -14,7 +15,7 @@ void Actor_Derived1::func_ov000_020a8ae0(fx32 param1) {
     this->mVel.y = posY;
 }
 
-Actor_Derived1::Actor_Derived1(ModelRender *param1, UnkStruct_ov000_020b31f0 *param2) :
+Actor_Derived1::Actor_Derived1(ModelRender* param1, UnkStruct_ov000_020b31f0* param2) :
     mUnk_094(param2),
     mUnk_0A4(param1),
     mUnk_0B0(0),
@@ -41,7 +42,7 @@ Actor_Derived1::Actor_Derived1(ModelRender *param1, UnkStruct_ov000_020b31f0 *pa
     this->mUnk_4A[0]       = 5;
     this->mUnk_44          = 0x1F;
     this->mUnk_094.mUnk_08 = 3;
-    this->mUnk_38          = (Actor_38 *) &this->mUnk_094;
+    this->mUnk_38          = (Actor_38*) &this->mUnk_094;
     this->mUnk_0B0 |= 0x08;
 }
 
@@ -64,7 +65,7 @@ bool Actor_Derived1::Init(unk32 param1) {
 void Actor_Derived1::vfunc_54(unk32 param1) {}
 
 void Actor_Derived1::Setup() {
-    this->func_ov031_020e3ca4();
+    ActorUnkTLKTnCLLT_Base::func_ov031_020e3ca4(this);
 }
 
 bool Actor_Derived1::func_ov000_020a8db0() {
@@ -85,10 +86,10 @@ void Actor_Derived1::func_ov000_020a8df0(RefStruct param1, unk32 param2) {
 
     if (this->mRef != param1) {
         this->vfunc_B4();
-        *(u32 *) &this->mUnk_0BC = param1.Get32();
-        this->mUnk_0C0.vec.x     = 0;
-        this->mUnk_0C0.vec.y     = 0;
-        this->mUnk_0C0.vec.z     = 0;
+        *(u32*) &this->mUnk_0BC = param1.Get32();
+        this->mUnk_0C0.vec.x    = 0;
+        this->mUnk_0C0.vec.y    = 0;
+        this->mUnk_0C0.vec.z    = 0;
         this->mUnk_0B0 |= 1;
     }
 }
@@ -98,7 +99,7 @@ void Actor_Derived1::vfunc_B4() {
 }
 
 // non-matching
-void Actor_Derived1::func_ov000_020a8e9c(VecFx32 *param1) {
+void Actor_Derived1::func_ov000_020a8e9c(VecFx32* param1) {
     fx32 z = param1->x;
     fx32 y = param1->y;
     fx32 x = param1->z;
@@ -156,7 +157,7 @@ bool Actor_Derived1::vfunc_64() {
     return GET_FLAG(this->mFlags, ActorFlag_Interacting);
 }
 
-bool Actor_Derived1::func_ov000_020a8ff4(VecFx32 *param1) {}
+bool Actor_Derived1::func_ov000_020a8ff4(VecFx32* param1) {}
 
 void Actor_Derived1::vfunc_6C() {}
 
@@ -181,7 +182,7 @@ unk32 Actor_Derived1::vfunc_84() {
 }
 
 // non-matching
-void Actor_Derived1::func_ov000_020a91b8(VecFx32 *param1, unk32 param2) {
+void Actor_Derived1::func_ov000_020a91b8(VecFx32* param1, unk32 param2) {
     this->func_ov000_020a8e9c(param1);
 
     if (param2 != 0) {
@@ -222,7 +223,7 @@ unk32 Actor_Derived1::vfunc_A8() {
     return 1;
 }
 
-void Actor_Derived1::func_ov000_020a9804(Actor *param1, G3d_RenderState *param2) {}
+void Actor_Derived1::func_ov000_020a9804(Actor* param1, G3d_RenderState* param2) {}
 void Actor_Derived1::Update() {}
 
 // non-matching
@@ -251,7 +252,7 @@ void Actor_Derived1::vfunc_B8() {
     this->func_ov017_020bf5c4(&this->mPos, 0x666, 0x666, 0x1F, 0);
 }
 
-bool Actor_Derived1::vfunc_14(Cylinder *param1) {}
+bool Actor_Derived1::vfunc_14(Cylinder* param1) {}
 void Actor_Derived1::func_ov000_020a9a20() {}
 void Actor_Derived1::func_ov000_020a9a34() {}
 void Actor_Derived1::func_ov000_020a9a50() {}

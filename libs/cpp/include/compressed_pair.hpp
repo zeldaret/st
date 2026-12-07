@@ -49,17 +49,17 @@ namespace Metrowerks {
             compressed_pair_imp(second_param second) :
                 m_Second(second) {}
 
-            T1 &first() {
+            T1& first() {
                 return m_First;
             }
-            const T1 &first() const {
+            const T1& first() const {
                 return m_First;
             }
 
-            T2 &second() {
+            T2& second() {
                 return m_Second;
             }
-            const T2 &second() const {
+            const T2& second() const {
                 return m_Second;
             }
 
@@ -82,17 +82,17 @@ namespace Metrowerks {
             compressed_pair_imp(second_param second) :
                 m_Second(second) {}
 
-            T1 &first() {
+            T1& first() {
                 return *this;
             }
-            const T1 &first() const {
+            const T1& first() const {
                 return *this;
             }
 
-            T2 &second() {
+            T2& second() {
                 return m_Second;
             }
-            const T2 &second() const {
+            const T2& second() const {
                 return m_Second;
             }
 
@@ -114,17 +114,17 @@ namespace Metrowerks {
             compressed_pair_imp(second_param second) :
                 T2(second) {}
 
-            T1 &first() {
+            T1& first() {
                 return m_First;
             }
-            const T1 &first() const {
+            const T1& first() const {
                 return m_First;
             }
 
-            T2 &second() {
+            T2& second() {
                 return *this;
             }
-            const T2 &second() const {
+            const T2& second() const {
                 return *this;
             }
 
@@ -147,7 +147,7 @@ namespace Metrowerks {
             _Base(first, second) {}
 
         template <class U, class V>
-        compressed_pair(const compressed_pair<U, V> &p) :
+        compressed_pair(const compressed_pair<U, V>& p) :
             _Base(p.first(), p.second()) {}
     };
 

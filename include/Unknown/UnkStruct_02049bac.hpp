@@ -11,7 +11,7 @@ union Date {
     };
     u16 data[1];
 
-    void operator=(Date &from) {
+    void operator=(Date& from) {
 #if __MWERKS__
         this->data = from.data;
 #else
@@ -31,11 +31,11 @@ union Date {
         return !(*this == other);
     }
 
-    bool operator==(Date &other) {
+    bool operator==(Date& other) {
         return this->data[0] == other.data[0];
     }
 
-    bool operator!=(Date &other) {
+    bool operator!=(Date& other) {
         return !(*this == other);
     }
 };
@@ -49,7 +49,7 @@ public:
     UnkStruct_02049bac();
     ~UnkStruct_02049bac();
 
-    void func_02014a34(Date *param1);
+    void func_02014a34(Date* param1);
     u64 func_02014b00();
 };
 

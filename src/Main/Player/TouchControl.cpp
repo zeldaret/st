@@ -5,7 +5,7 @@
 #include <nitro/pad.h>
 
 // non-matching
-void TouchControl::UpdateState(TouchState *state, const TPData *data) {
+void TouchControl::UpdateState(TouchState* state, const TPData* data) {
     if (data->touch == 1) {
         if (data->validity == TP_VALIDITY_VALID) {
             state->touch = true;
@@ -126,13 +126,13 @@ void TouchControl::UpdateFlags(u16 speed) {
     }
 }
 
-void TouchControl::UpdateWithStateFlags(TPData *state, u16 speed) {
+void TouchControl::UpdateWithStateFlags(TPData* state, u16 speed) {
     this->mPrevState = this->mState;
     this->UpdateState(&this->mState, state);
     this->UpdateFlags(speed);
 }
 
-void TouchControl::Update(const TouchState *state, u16 speed) {
+void TouchControl::Update(const TouchState* state, u16 speed) {
     this->mPrevState = this->mState;
     this->mState     = *state;
     this->UpdateFlags(speed);
@@ -151,7 +151,7 @@ void TouchControl::func_02014414(u16 speedIncrease, bool shouldIncrease) {
     }
 
     if (TouchControl::func_020143f0()) {
-        MI_CpuFill16(0, (u16 *) &data, sizeof(TPData));
+        MI_CpuFill16(0, (u16*) &data, sizeof(TPData));
     } else {
         TP_GetData(&data);
     }
@@ -159,7 +159,7 @@ void TouchControl::func_02014414(u16 speedIncrease, bool shouldIncrease) {
     this->UpdateWithStateFlags(&data, speedIncrease);
 }
 
-void TouchControl::func_02014478(TouchState *state, u16 speed) {
+void TouchControl::func_02014478(TouchState* state, u16 speed) {
     TouchControl::func_020143f0();
     this->Update(state, speed);
 }

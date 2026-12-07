@@ -15,12 +15,12 @@ class UnkStruct_ov058_02156fb0 {
 public:
     /* 00 */ bool mUnk_00;
     /* 01 */ PAD(0x01, 0x38);
-    /* 38 */ ActorUnkFBRD **mUnk_38;
+    /* 38 */ ActorUnkFBRD** mUnk_38;
 };
 
 extern UnkStruct_ov058_02156fb0 data_ov058_02156fb0;
 
-static ActorUnkFBRD *data_ov058_02156fd0[7] = {};
+static ActorUnkFBRD* data_ov058_02156fd0[7] = {};
 
 const static VecFx32Cpp data_ov058_0215513c(0xA66, 0, 0);
 static G3d_AnimTag data_ov058_02155148[2] = {
@@ -48,7 +48,7 @@ static PTMF<ActorUnkFBRD> data_ov058_021551c8[ActorUnkFBRDState_Max][2] = {
 
 DECL_PROFILE(ActorProfileUnkFBRD);
 
-Actor *ActorProfileUnkFBRD::Create() {
+Actor* ActorProfileUnkFBRD::Create() {
     return new(HeapIndex_2) ActorUnkFBRD();
 }
 
@@ -57,17 +57,17 @@ ActorProfileUnkFBRD::ActorProfileUnkFBRD() :
     this->mUnk_04.Init(FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(2.0f));
 }
 
-unk32 ActorUnkFBRD_1CC::vfunc_04(RefStruct param1, unk32 param2, unk32 param3, unk32 *param4) {
+unk32 ActorUnkFBRD_1CC::vfunc_04(RefStruct param1, unk32 param2, unk32 param3, unk32* param4) {
     this->Actor_9C::vfunc_04(param1, param2, param3, param4);
     return 0x0;
 }
 
-ActorUnkFBRD_1F8::ActorUnkFBRD_1F8(ActorUnkFBRD *actor) :
+ActorUnkFBRD_1F8::ActorUnkFBRD_1F8(ActorUnkFBRD* actor) :
     mUnk_04(actor),
     mUnk_08(false),
     mUnk_09(false) {}
 
-bool ActorUnkFBRD_1F8::vfunc_08(const UnkStruct_ov031_020f3310 *param1, unk32 param2) {
+bool ActorUnkFBRD_1F8::vfunc_08(const UnkStruct_ov031_020f3310* param1, unk32 param2) {
     u32 value = param1->mUnk_04->mUnk_24[param1->mUnk_00->mUnk_06];
     if ((value >> 0x5 & 0x3) == 0x2) {
         this->mUnk_08 = true;
@@ -99,17 +99,17 @@ ActorUnkFBRD::ActorUnkFBRD() :
     this->Actor::func_ov000_0209862c(0x0);
     UNSET_FLAG(this->mFlags, ActorFlag_9);
     this->mUnk_1CC.mUnk_1EC.mUnk_08 = 0x1;
-    this->mUnk_38                   = (Actor_38 *) &this->mUnk_1CC.mUnk_1EC;
+    this->mUnk_38                   = (Actor_38*) &this->mUnk_1CC.mUnk_1EC;
     _MI_CpuFill(0x0, &this->mUnk_1CC.mUnk_208, ARRAY_LEN(this->mUnk_1CC.mUnk_208));
 }
 
 // non-matching
 ActorUnkFBRD::~ActorUnkFBRD() {
-    for (ActorUnkFBRD **bird_ptr = data_ov058_02156fd0; bird_ptr != data_ov058_02156fb0.mUnk_38; ++bird_ptr) {
+    for (ActorUnkFBRD** bird_ptr = data_ov058_02156fd0; bird_ptr != data_ov058_02156fb0.mUnk_38; ++bird_ptr) {
         if (*bird_ptr == this) {
             --data_ov058_02156fb0.mUnk_38;
 
-            for (ActorUnkFBRD **remaining_bird = bird_ptr; remaining_bird != data_ov058_02156fb0.mUnk_38; ++remaining_bird) {
+            for (ActorUnkFBRD** remaining_bird = bird_ptr; remaining_bird != data_ov058_02156fb0.mUnk_38; ++remaining_bird) {
                 *remaining_bird = *(remaining_bird + 1);
             }
 
@@ -125,7 +125,7 @@ bool ActorUnkFBRD::Init(unk32 param1) {
         this->SetState(ActorUnkFBRDState_3);
     } else {
         this->mUnk_44           = 0x1F;
-        this->mUnk_1CC.mUnk_204 = (ActorUnkFBRD_204 *) param1;
+        this->mUnk_1CC.mUnk_204 = (ActorUnkFBRD_204*) param1;
 
         u32 birds_number = data_ov058_02156fb0.mUnk_38 - data_ov058_02156fd0;
         if (birds_number >= 9) {
@@ -181,13 +181,13 @@ bool ActorUnkFBRD::func_ov058_0214938c() {
         }
 
         if (ref.common.type != 0) {
-            Actor *actor = gpActorManager->func_01fff3b4(ref);
+            Actor* actor = gpActorManager->func_01fff3b4(ref);
             if (actor != NULL) {
                 this->mUnk_1CC.mUnk_238.CopyOut(&actor->mPos);
                 return true;
             }
         } else if ((s32) ref.common.unk_00 == 0x100 || ref.common.unk_00 == 0x101) {
-            VecFx32 *vec = data_027e0ce0->func_01fff168(PlayerType_Link);
+            VecFx32* vec = data_027e0ce0->func_01fff168(PlayerType_Link);
             return !(vec->x == data_027e07d4.x && vec->y == data_027e07d4.y && vec->z == data_027e07d4.z);
         }
     }
@@ -200,7 +200,7 @@ bool ActorUnkFBRD::func_ov058_021494c0() {
         return true;
     }
 
-    VecFx32 *vec = data_027e09a8->func_ov000_02071f38(&this->mPos, 0x4000);
+    VecFx32* vec = data_027e09a8->func_ov000_02071f38(&this->mPos, 0x4000);
     if (vec == NULL) {
         return false;
     }
@@ -209,14 +209,14 @@ bool ActorUnkFBRD::func_ov058_021494c0() {
     return true;
 }
 
-void ActorUnkFBRD::func_ov058_0214951c(VecFx32 *vec) {
+void ActorUnkFBRD::func_ov058_0214951c(VecFx32* vec) {
     MtxFx43 sp04;
     data_027e0d34->func_ov031_020d96f4(&sp04);
     MtxFx43_func_01ff8988(&sp04, &sp04, data_ov058_0215513c.vec.x, data_ov058_0215513c.vec.y, data_ov058_0215513c.vec.z);
-    *vec = *(VecFx32 *) &sp04.values[9];
+    *vec = *(VecFx32*) &sp04.values[9];
 }
 
-void ActorUnkFBRD::func_ov058_02149574(MtxFx33 *param1) {
+void ActorUnkFBRD::func_ov058_02149574(MtxFx33* param1) {
     MtxFx33 sp00;
     MTX_RotX33_(param1, SIN(this->mUnk_250.angle_u), COS(this->mUnk_250.angle_u));
     MTX_RotY33_(&sp00, SIN(this->mAngle.angle_u), COS(this->mAngle.angle_u));
@@ -409,16 +409,16 @@ void ActorUnkFBRD::func_ov058_0214a7e0() {
 }
 // non-matching
 void ActorUnkFBRD::func_ov058_0214a840() {
-    ActorUnkFBRD **last_bird = data_ov058_02156fb0.mUnk_38;
-    for (ActorUnkFBRD **bird_ptr = data_ov058_02156fd0; bird_ptr != last_bird; ++bird_ptr) {
-        ActorUnkFBRD *bird = *bird_ptr;
+    ActorUnkFBRD** last_bird = data_ov058_02156fb0.mUnk_38;
+    for (ActorUnkFBRD** bird_ptr = data_ov058_02156fd0; bird_ptr != last_bird; ++bird_ptr) {
+        ActorUnkFBRD* bird = *bird_ptr;
         if (bird != NULL && bird->mState == ActorUnkFBRDState_2 && bird->mUnk_244 == 0x2) {
             data_ov058_02156fb0.mUnk_00 = true;
         }
     }
 
-    for (ActorUnkFBRD **bird_ptr = data_ov058_02156fd0; bird_ptr != last_bird; ++bird_ptr) {
-        ActorUnkFBRD *bird = *bird_ptr;
+    for (ActorUnkFBRD** bird_ptr = data_ov058_02156fd0; bird_ptr != last_bird; ++bird_ptr) {
+        ActorUnkFBRD* bird = *bird_ptr;
         if (bird != NULL) {
             bird->func_ov058_0214a7e0();
         }
@@ -434,8 +434,8 @@ void ActorUnkFBRD::func_ov058_0214a8d0() {
 
 // non-matching
 bool ActorUnkFBRD::func_ov058_0214a8e4() {
-    for (ActorUnkFBRD **bird_ptr = data_ov058_02156fd0; bird_ptr != data_ov058_02156fb0.mUnk_38; ++bird_ptr) {
-        ActorUnkFBRD *bird = *bird_ptr;
+    for (ActorUnkFBRD** bird_ptr = data_ov058_02156fd0; bird_ptr != data_ov058_02156fb0.mUnk_38; ++bird_ptr) {
+        ActorUnkFBRD* bird = *bird_ptr;
         if (bird != NULL) {
             if (bird->mState == ActorUnkFBRDState_2) {
                 return true;

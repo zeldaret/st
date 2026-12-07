@@ -63,7 +63,7 @@ public:
 
     MapObjectProfileUnkSTAT();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkSTAT *GetProfile();
+    static MapObjectProfileUnkSTAT* GetProfile();
 };

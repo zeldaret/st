@@ -1,4 +1,5 @@
 #include "MapObject/MapObjectUnkLTRW.hpp"
+#include "Actor/ActorItemWhip.hpp"
 #include "Actor/Actor_Derived1.hpp"
 #include "CommonFuncs.hpp"
 #include "Course/CourseManager.hpp"
@@ -32,7 +33,7 @@ const UnkStruct_data_ov063_021639c4 data_ov063_021639c4(0x10002);
 
 DECL_PROFILE(MapObjectProfileUnkLTRW);
 
-MapObject *MapObjectProfileUnkLTRW::Create() {
+MapObject* MapObjectProfileUnkLTRW::Create() {
     return new(HeapIndex_ITCM) MapObjectUnkLTRW();
 }
 
@@ -73,18 +74,18 @@ void MapObjectUnkLTRW::vfunc_14(unk32 param1) {
     mUnk_40.vfunc_18(&mPos);
 }
 
-bool MapObjectUnkLTRW::vfunc_1C(RefStruct param1, unk32 param2, VecFx32 *param3) {
+bool MapObjectUnkLTRW::vfunc_1C(RefStruct param1, unk32 param2, VecFx32* param3) {
     if (param2 == 0xD) {
-        func_ov031_020e0f30(param1);
+        ActorItemWhip::func_ov031_020e0f30(param1);
         return false;
     }
     return true;
 }
 
 unk32 MapObjectUnkLTRW::vfunc_28(PlayerType playerType, unk32 param2, unk32 param3) {
-    unk16 *plocal_60;
+    unk16* plocal_60;
     unk16 local_60;
-    plocal_60 = (unk16 *) &local_60;
+    plocal_60 = (unk16*) &local_60;
 
     MapObject::func_ov000_0209d22c(plocal_60, this, playerType);
 
