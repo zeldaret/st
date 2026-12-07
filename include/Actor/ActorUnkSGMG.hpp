@@ -29,8 +29,8 @@ public:
 
     void func_ov030_0214d8d0(void);
     void func_ov030_0214d8e0(void);
-    static unk32 func_ov030_0214dbb4(UnkStruct_027e0d28*, VecFx32*, unk16*);
-    void func_ov030_0214dc30(void);
+    static unk32 func_ov030_0214dbb4(UnkStruct_027e0d28 *, VecFx32 *, u16 *); // Probably belong to UnkStruct_027e0d28
+    static void func_ov030_0214dc30(UnkStruct_027e0d28 *, unk32, unk32);      // Probably belong to UnkStruct_027e0d28
     void func_ov030_0214dc80(void);
     void func_ov030_0214dc90(void);
 };

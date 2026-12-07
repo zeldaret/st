@@ -72,8 +72,8 @@ class ActorUnkSTTG : public Actor {
 public:
     /* 000 (base) */
     /* 094 */ UnkStruct_ov094_02177670 mUnk_94;
-    /* 0F8 */ unk16 mUnk_F8;
-    /* 0FA */ unk16 mUnk_FA;
+    /* 0F8 */ u16 mUnk_F8;
+    /* 0FA */ u16 mUnk_FA;
     /* 0FC */ unk32 mUnk_FC;
     /* 100 */ unk32 mUnk_100;
     /* 104 */ unk32 mUnk_104;
@@ -86,8 +86,7 @@ public:
     /* 17C */ fx32 mUnk_17C;
     /* 180 */ unk32 mUnk_180;
     /* 184 */ unk32 mUnk_184;
-    /* 188 */ unk16 mUnk_188;
-    /* 18A */ unk16 mUnk_18A;
+    /* 188 */ Timer mUnk_188;
     /* 18C */ Timer mUnk_18C;
     /* 190 */ unk16 mUnk_190;
     /* 192 */ bool mUnk_192;
@@ -108,12 +107,11 @@ public:
     void func_ov094_0216a870(void);
     void func_ov094_0216a928(void);
     void func_ov094_0216aa78(void);
-    unk32 func_ov094_0216ab34(void);
+    bool func_ov094_0216ab34(void);
     void func_ov094_0216ada8(void);
-    static void func_ov094_0216aec0(VecFx32* vec, ActorUnkSTTG* actor);
-    void func_ov094_0216aee8(void);
-    static void func_ov094_0216b150(VecFx32* vec, ActorUnkSTTG* actor);
-    void func_ov094_0216b1a4(void);
+    static void func_ov094_0216aec0(VecFx32 *vec, ActorUnkSTTG *actor);
+    bool func_ov094_0216aee8(void);
+    static void func_ov094_0216b150(VecFx32 *vec, ActorUnkSTTG *actor);
 };
 
 class ActorProfileUnkSTTG : public ActorProfile_Derived1 {

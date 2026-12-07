@@ -10,6 +10,7 @@
 #include "Unknown/UnkStruct_027e0cec.hpp"
 #include "Unknown/UnkStruct_027e0d28.hpp"
 #include "flags.h"
+#include "math.hpp"
 #include "nitro/fx.h"
 #include "nitro/fx/consts.h"
 #include "nitro/math.h"
@@ -102,8 +103,7 @@ ActorUnkSTTG::ActorUnkSTTG() :
     mUnk_17C(0),
     mUnk_180(0),
     mUnk_184(0),
-    mUnk_188(0),
-    mUnk_18A(0),
+    mUnk_188(0, 0),
     mUnk_18C(0, 0),
     mUnk_190(0),
     mUnk_192(0) {
@@ -118,6 +118,7 @@ ActorUnkSTTG::ActorUnkSTTG() :
     mUnk_104 = 0x1000;
 }
 
+extern const unk32 data_ov094_02175f78[3];     // = {A, 1E, FFFFFFE2}
 extern const char data_ov094_02175f84[16 * 3]; // = {"target_high", "target_low", "target_goron"}
 
 // non-matching (regalloc)
@@ -153,7 +154,7 @@ void ActorUnkSTTG::Setup(void) {
     mPos.y += FX_F32_TO_FX32(5.0f);
     mPos.y = gpCourseManager->mpMapMgr->vfunc_28(&mPos, 0, 0);
 
-    while (this->func_ov094_0216ab34() == 0) {
+    while (!this->func_ov094_0216ab34()) {
     }
 
     mPos.y += FX_F32_TO_FX32(5.0f);
@@ -197,7 +198,7 @@ void ActorUnkSTTG::Update(void) {
 }
 
 void ActorUnkSTTG::func_ov094_0216a84c(void) {
-    if (this->func_ov094_0216ab34() != 0) {
+    if (this->func_ov094_0216ab34()) {
         this->func_ov094_0216a760(1);
     }
 }
@@ -222,7 +223,37 @@ void ActorUnkSTTG::func_ov094_0216a870(void) {
     }
 }
 
-void ActorUnkSTTG::func_ov094_0216a928(void) {}
+void ActorUnkSTTG::func_ov094_0216a928(void) {
+    Sphere sphere;
+    VecFx32 vec1, vec2;
+    func_01ff916c(&mUnk_17C, mUnk_180, 0x400);
+
+    VecFx32_Init(0, mUnk_17C + 0x99A, 0, &mUnk_154.center);
+
+    MTX_MultVec33(&mUnk_154.center, &mUnk_130, &mUnk_154.center);
+
+    if (this->func_ov094_0216aee8()) {
+        this->func_ov094_0216a760(3);
+        Sphere sphere(mPos.x + mUnk_154.center.x, mPos.y + mUnk_154.center.y, mPos.z + mUnk_154.center.z, mUnk_154.radius);
+        data_027e09a8->func_ov000_02071b30(0x9C7A, &sphere.center, 0);
+        return;
+    }
+
+    if (mUnk_184 != 0) {
+        if (data_027e0d28->mUnk_B4 - mUnk_184 >= 0) {
+            this->func_ov094_0216a760(3);
+        }
+        return;
+    }
+
+    func_ov026_021317dc(&vec1, 0);
+    func_ov026_02131718(&vec2, 1);
+    VEC_Subtract(&mUnk_170.vec, &vec2, &vec2);
+
+    if (VEC_DotProduct(&vec2, &vec1) < 0) {
+        mUnk_184 = data_027e0d28->mUnk_B4;
+    }
+}
 
 void ActorUnkSTTG::func_ov094_0216aa78(void) {
     func_01ff916c(&mUnk_17C, -FX_F32_TO_FX32(1.1f), 0x400);
@@ -245,15 +276,176 @@ void ActorUnkSTTG::vfunc_2C(unk32 param1) {
     mUnk_94.vfunc_10(&vec1, &mUnk_130, &vec2);
 }
 
-unk32 ActorUnkSTTG::func_ov094_0216ab34(void) {}
-void ActorUnkSTTG::func_ov094_0216ada8(void) {}
+// non-matching (regalloc, some conditional mov-s, ldr order)
+bool ActorUnkSTTG::func_ov094_0216ab34(void) {
+    if (mUnk_108 >= 10) {
+        return true;
+    }
+
+    if (mUnk_108 == 0) {
+        unk16 var1[2];
+        func_01fff698(var1, gpCourseManager->mUnk_10, &mPos);
+        mUnk_F8 = var1[0];
+        mUnk_FA = var1[1];
+    }
+
+    u16 var2[2] = {mUnk_F8, mUnk_FA};
+    VecFx32 var3, var4;
+    fx32 unkFC = mUnk_FC, unk100 = mUnk_100, unk104 = mUnk_104;
+    func_ov026_02131860(var2, mUnk_FC, &var3, &var4);
+
+    if (func_01ff9258(var3.x - mPos.x, var3.z - mPos.z) >= FX32_HALF) {
+        func_ov026_02131860(var2, (unkFC + unk104) >> 1, &var3, &var4);
+        fx32 tmp1 = func_01ff9258(var3.x - mPos.x, var3.z - mPos.z);
+        func_ov026_02131860(var2, (unkFC + unk100) >> 1, &var3, &var4);
+        fx32 tmp2 = func_01ff9258(var3.x - mPos.x, var3.z - mPos.z);
+
+        if (tmp1 < tmp2) {
+            mUnk_FC  = (unkFC + unk104) >> 1;
+            mUnk_100 = unkFC;
+        } else {
+            tmp1     = tmp2;
+            mUnk_FC  = (unkFC + unk100) >> 1;
+            mUnk_104 = unkFC;
+        }
+
+        mUnk_108++;
+
+        if (mUnk_108 < 10 && (tmp1 >= FX32_HALF)) {
+            return false;
+        }
+    }
+
+    mUnk_108 = 10;
+
+    func_ov026_02131860(var2, mUnk_FC, &mUnk_170.vec, &var4);
+    mAngle.angle_u = FX_Atan2Idx(var4.x, var4.z);
+
+    VecFx32 vec;
+    vec.y     = 0;
+    vec.z     = mUnk_5C.mParams[2] * 0x4CD + 0xB33;
+    u16 uvar5 = mAngle.angle_u;
+    if (mUnk_5C.mInitialAngle != 0) {
+        vec.z = -vec.z;
+    }
+
+    if ((uvar5 & 0x3FFF) == 0) {
+        if ((uvar5 & 0x4000) != 0) {
+            vec.x = 0;
+        } else {
+            vec.x = vec.z;
+            vec.z = 0;
+        }
+    } else {
+        if ((u32) uvar5 >= DEG_TO_ANG(180)) {
+            uvar5 -= DEG_TO_ANG(180);
+        }
+
+        u32 angle = uvar5 - DEG_TO_ANG(90);
+        if (uvar5 < DEG_TO_ANG(90)) {
+            angle = uvar5 + DEG_TO_ANG(90);
+        }
+
+        vec.x = (vec.z * SIN(angle) + FX32_HALF) >> FX32_SHIFT;
+        vec.z = (vec.z * COS(angle) + FX32_HALF) >> FX32_SHIFT;
+    }
+
+    VecFx32_Init(vec.x + mUnk_170.vec.x, vec.y + mUnk_170.vec.y, vec.z + mUnk_170.vec.z, &mPos);
+
+    return true;
+}
+
+void ActorUnkSTTG::func_ov094_0216ada8() {
+    Sphere sphere;
+    VecFx32 vec;
+    MtxFx33 mtx1, mtx2, mtx3;
+    VecFx32_Init(0, FX32_ONE, 0, &vec);
+    if (func_ov000_0205f7d4(&sphere.center, &vec, &mUnk_164.vec)) {
+        func_ov000_0205f4fc((fx32 *) &sphere.center, &mtx1);
+        MTX_RotX33_(&mtx2, SIN(mUnk_190), COS(mUnk_190));
+        MTX_Concat33(&mtx2, &mtx1, &mtx1);
+        MTX_RotY33_(&mtx3, SIN(mAngle.angle_s), COS(mAngle.angle_s));
+        MTX_Concat33(&mtx3, &mtx1, &mUnk_130);
+    } else {
+        MtxFx33_InitIdentity(&mUnk_130);
+    }
+
+    mUnk_154.Init(0, mUnk_17C + 0x99A, 0, 0xC00);
+    MTX_MultVec33(&mUnk_154.center, &mUnk_130, &mUnk_154.center);
+}
 
 void ActorUnkSTTG::func_ov094_0216aec0(VecFx32* vec, ActorUnkSTTG* actor) {
     VecFx32_Init(0, 0, FX32_ONE, vec);
     MTX_MultVec33(vec, &actor->mUnk_130, vec);
 }
 
-void ActorUnkSTTG::func_ov094_0216aee8(void) {}
+bool ActorUnkSTTG::func_ov094_0216aee8(void) {
+    if (mUnk_192) {
+        return false;
+    }
+
+    mUnk_3C = &mUnk_10C;
+
+    if (mUnk_188.HasExpired()) {
+        if (this->func_ov000_020989e0() != 0) {
+            mUnk_192 = true;
+            mUnk_188.Set(0, 5);
+
+            unk32 tmp1, tmp2, tmp3, tmp4;
+            switch (mUnk_5C.mParams[0]) {
+                case 0:
+                    tmp1 = 0x77;
+                    tmp2 = 0x78;
+                    tmp3 = 0x7E;
+                    tmp4 = 0;
+                    break;
+                case 1:
+                    tmp1 = 0x80;
+                    tmp2 = 0x81;
+                    tmp3 = 0x7D;
+                    tmp4 = mUnk_48 + 2;
+                    mUnk_48++;
+                    if (mUnk_48 < 3) {
+                        mUnk_192 = false;
+                    }
+                    break;
+                case 2:
+                    tmp1 = 0x7B;
+                    tmp2 = 0x7C;
+                    tmp3 = 0x7F;
+                    tmp4 = 1;
+                    break;
+            }
+
+            mUnk_18C.Set(0, 18);
+
+            VecFx32 vec1, vec2, vec3, vec4, vec5;
+            VecFx16 vec6;
+            VecFx32_Init(0, 0, FX32_ONE, &vec1);
+            MTX_MultVec33(&vec1, &mUnk_130, &vec1);
+
+            VecFx32_Copy2VecFx16(&vec1, &vec6);
+
+            this->func_ov094_0216b150(&vec2, this);
+            VEC_MultAdd(0x4CD, &mUnk_164.vec, &vec2, &vec3);
+            VEC_MultAdd(0x99A, &mUnk_164.vec, &vec2, &vec4);
+            VEC_MultAdd(0xCCD, &mUnk_164.vec, &vec2, &vec5);
+
+            if (mUnk_192) {
+                data_027e0cec->func_ov000_0209feac(0x79, &vec4, 2, 0, 0);
+                data_027e0cec->func_ov000_0209ff24(0x7A, &vec4, &vec6, 2);
+                data_027e0cec->func_ov000_0209feac(tmp1, &vec3, 2, 0, 0);
+                data_027e0cec->func_ov000_0209feac(tmp2, &vec3, 2, 0, 0);
+            }
+
+            data_027e0cec->func_ov000_0209feac(tmp3, &vec5, 2, 0, 0);
+            ActorUnkSGMG::func_ov030_0214dc30(data_027e0d28, data_ov094_02175f78[mUnk_5C.mParams[0]], tmp4);
+
+            return mUnk_192;
+        }
+    }
+    return false;
+}
 
 void ActorUnkSTTG::func_ov094_0216b150(VecFx32* vec, ActorUnkSTTG* actor) {
     VecFx32_Init(actor->mUnk_130._10, actor->mUnk_130._11, actor->mUnk_130._12, vec);

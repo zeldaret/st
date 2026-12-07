@@ -62,6 +62,7 @@ struct UnkStruct_ov000_02058a84;
 struct ActorUnkRCFO_910;
 struct Random;
 struct UnkFileSystem4;
+struct UnkStruct_027e0cd8_10;
 
 union Vec2bCpp;
 union Vec3s;
@@ -362,6 +363,9 @@ unk32 func_ov026_020f4c9c(SceneIndex);
 u16 func_ov026_02106564(void*);
 bool func_ov026_0210d664(SceneIndex sceneIndex, MapObjectId mapObjId);
 unk32 func_ov026_0212e54c();
+void func_ov026_021317dc(VecFx32 *, unk32);
+void func_ov026_02131718(VecFx32 *, unk32);
+void func_ov026_02131860(u16 *, unk32, VecFx32 *, VecFx32 *);
 
 // overlay 31
 void func_ov031_0210acd4(Vec2bCpp);
