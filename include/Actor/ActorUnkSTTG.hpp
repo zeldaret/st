@@ -109,9 +109,9 @@ public:
     void func_ov094_0216aa78(void);
     bool func_ov094_0216ab34(void);
     void func_ov094_0216ada8(void);
-    static void func_ov094_0216aec0(VecFx32 *vec, ActorUnkSTTG *actor);
+    static void func_ov094_0216aec0(VecFx32* vec, ActorUnkSTTG* actor);
     bool func_ov094_0216aee8(void);
-    static void func_ov094_0216b150(VecFx32 *vec, ActorUnkSTTG *actor);
+    static void func_ov094_0216b150(VecFx32* vec, ActorUnkSTTG* actor);
 };
 
 class ActorProfileUnkSTTG : public ActorProfile_Derived1 {

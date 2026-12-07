@@ -361,7 +361,7 @@ void ActorUnkSTTG::func_ov094_0216ada8() {
     MtxFx33 mtx1, mtx2, mtx3;
     VecFx32_Init(0, FX32_ONE, 0, &vec);
     if (func_ov000_0205f7d4(&sphere.center, &vec, &mUnk_164.vec)) {
-        func_ov000_0205f4fc((fx32 *) &sphere.center, &mtx1);
+        func_ov000_0205f4fc(&sphere, &mtx1);
         MTX_RotX33_(&mtx2, SIN(mUnk_190), COS(mUnk_190));
         MTX_Concat33(&mtx2, &mtx1, &mtx1);
         MTX_RotY33_(&mtx3, SIN(mAngle.angle_s), COS(mAngle.angle_s));

@@ -321,7 +321,7 @@ public:
     s32 func_ov000_020985f0(void* param1);
     void func_ov000_0209862c(unk32 param1);
     bool func_ov000_020986fc(unk32 param1);
-    void func_ov000_020989e0();
+    unk32 func_ov000_020989e0();
     void func_ov000_02098a18(Sphere* param1);
     bool func_ov000_02098a60(unk32 param1);
     void func_ov000_02098a88(unk32 param1, unk32 param2);
