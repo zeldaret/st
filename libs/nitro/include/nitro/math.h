@@ -41,7 +41,7 @@ fx32 VecFx32_DistanceSquared(VecFx32* a, VecFx32* b);
 void VecFx32_Scale(VecFx32* vec, fx32 scale);
 bool VecFx32_CalculateNormal(VecFx32* vec, VecFx32* a, VecFx32* b, VecFx32* c);
 void VEC_Subtract(const VecFx32*, const VecFx32*, VecFx32*);
-void VEC_MultAdd(s32, VecFx32*, VecFx32*, VecFx32*);
+void VEC_MultAdd(fx32, VecFx32*, VecFx32*, VecFx32*);
 
 static inline void VecFx32_Rotate(VecFx32* vec, fx32 sin, fx32 cos, VecFx32* out) {
     out->x += FX_MUL(vec->z, sin);

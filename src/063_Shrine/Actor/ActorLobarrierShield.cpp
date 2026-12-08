@@ -77,12 +77,12 @@ UnkStruct_ov063_021631a0::UnkStruct_ov063_021631a0(G3d_Model* pModel) :
     mUnk_6C(this->ModelRender::func_ov000_02057f18(data_ov063_02162568)) {}
 
 ActorLobarrierShield_150::ActorLobarrierShield_150(Actor* param1) :
-    Actor_C4(param1, 1) {
+    Actor_C4(&param1->mRef, true) {
     mUnk_20 = param1;
     mUnk_04 = 1;
 }
 
-bool ActorLobarrierShield_150::vfunc_00(RefStruct ref, unk32 param2) {
+bool ActorLobarrierShield_150::vfunc_00(RefStruct ref, bool param2) {
     ActorLobarrierShield* actor = (ActorLobarrierShield*) mUnk_20;
     if (actor->mUnk_1F4 == 0) {
         bool cond = true;
@@ -107,9 +107,9 @@ bool ActorLobarrierShield_150::vfunc_04() {
     return Actor_C4::vfunc_04();
 }
 
-void ActorLobarrierShield_150::vfunc_0C(VecFx32* param1) {
+bool ActorLobarrierShield_150::vfunc_0C(VecFx32* param1) {
     ((ActorLobarrierShield*) mUnk_20)->func_ov063_0215b8e8(param1);
-    Actor_C4::vfunc_0C(param1);
+    return Actor_C4::vfunc_0C(param1);
 }
 
 ActorLobarrierShield_174::ActorLobarrierShield_174(Actor* param1) {
@@ -208,7 +208,7 @@ void ActorLobarrierShield::func_ov063_0215afb8() {
 
     mUnk_1A4 = otherActor->mUnk_154;
 
-    VecFx32 vec = otherActor->mUnk_94[7].mVec.vec;
+    VecFx32 vec = otherActor->mUnk_94.mUnk_00[7].mVec;
     mPos.x      = vec.x;
     mPos.y      = vec.y;
     mPos.z      = vec.z;
@@ -317,9 +317,9 @@ void ActorLobarrierShield::Update() {
         s16 var_r6 = sp14.y;
         var_r4_2   = sp14.x;
 
-        this->mUnk_150.mUnk_0E.x = var_r4_2;
-        this->mUnk_150.mUnk_0E.y = var_r6;
-        this->mUnk_150.mUnk_0E.z = var_r5;
+        this->mUnk_150.mUnk_0E.vec.x = var_r4_2;
+        this->mUnk_150.mUnk_0E.vec.y = var_r6;
+        this->mUnk_150.mUnk_0E.vec.z = var_r5;
 
         VecFx32* var_r0 = data_027e0ce0->func_01fff148(PlayerType_Link);
 
@@ -328,9 +328,9 @@ void ActorLobarrierShield::Update() {
         (void) ((f32) var_r0->z);
 
         fx16 angle = FX_Atan2Idx(this->lobarrier->mUnk_25C.x - var_r0->x, this->lobarrier->mUnk_25C.z - var_r0->z);
-        this->mUnk_150.mUnk_08.x = var_r4_2 + (s16) ((1 - SIN(angle)) >> 1);
-        this->mUnk_150.mUnk_08.y = var_r6;
-        this->mUnk_150.mUnk_08.z = var_r5 + (s16) ((1 - COS(angle)) >> 1);
+        this->mUnk_150.mUnk_08.vec.x = var_r4_2 + (s16) ((1 - SIN(angle)) >> 1);
+        this->mUnk_150.mUnk_08.vec.y = var_r6;
+        this->mUnk_150.mUnk_08.vec.z = var_r5 + (s16) ((1 - COS(angle)) >> 1);
     } else if (this->mState == 5) {
         VecFx32 sp14 = this->mUnk_1CC.vec;
         VEC_Subtract(&sp14, &this->mPos, &sp14);
@@ -340,9 +340,9 @@ void ActorLobarrierShield::Update() {
         s16 var_r6 = sp14.y;
         var_r4_2   = sp14.x;
 
-        this->mUnk_150.mUnk_0E.x = var_r4_2;
-        this->mUnk_150.mUnk_0E.y = var_r6;
-        this->mUnk_150.mUnk_0E.z = var_r5;
+        this->mUnk_150.mUnk_0E.vec.x = var_r4_2;
+        this->mUnk_150.mUnk_0E.vec.y = var_r6;
+        this->mUnk_150.mUnk_0E.vec.z = var_r5;
 
         VecFx32* var_r0 = data_027e0ce0->func_01fff148(PlayerType_Link);
 
@@ -350,10 +350,10 @@ void ActorLobarrierShield::Update() {
         (void) ((f32) this->mUnk_1CC.vec.z);
         (void) ((f32) var_r0->z);
 
-        fx16 angle               = FX_Atan2Idx(this->mUnk_1CC.vec.x - var_r0->x, this->mUnk_1CC.vec.z - var_r0->z);
-        this->mUnk_150.mUnk_08.x = var_r4_2 + (s16) ((1 - SIN(angle)) >> 1);
-        this->mUnk_150.mUnk_08.y = var_r6;
-        this->mUnk_150.mUnk_08.z = var_r5 + (s16) ((1 - COS(angle)) >> 1);
+        fx16 angle                   = FX_Atan2Idx(this->mUnk_1CC.vec.x - var_r0->x, this->mUnk_1CC.vec.z - var_r0->z);
+        this->mUnk_150.mUnk_08.vec.x = var_r4_2 + (s16) ((1 - SIN(angle)) >> 1);
+        this->mUnk_150.mUnk_08.vec.y = var_r6;
+        this->mUnk_150.mUnk_08.vec.z = var_r5 + (s16) ((1 - COS(angle)) >> 1);
     }
 
     this->func_ov000_020989e0();

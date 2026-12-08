@@ -743,7 +743,7 @@ from:0x0205ad2c kind:arm_call to:0x01ffa328 module:itcm
 from:0x0205ad54 kind:load to:0x027e0208 add:0x4c module:dtcm
 from:0x0205ad58 kind:load to:0x027e0964 module:dtcm
 from:0x0205ad5c kind:load to:0x027e0208 module:dtcm
-from:0x0205ad60 kind:load to:0x027e0988 module:dtcm
+from:0x0205ad60 kind:load to:0x027e0964 add:0x24 module:dtcm
 from:0x0205ada0 kind:arm_call to:0x02080080 module:overlay(0)
 from:0x0205adac kind:arm_call to:0x02080068 module:overlay(0)
 from:0x0205add4 kind:arm_call to:0x01ffb66c module:itcm

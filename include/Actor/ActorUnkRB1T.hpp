@@ -4,7 +4,9 @@
 
 #include "Actor/Actor.hpp"
 #include "Actor/ActorProfile.hpp"
+#include "Actor/ActorSpinut.hpp"
 #include "Actor/Actor_Derived1.hpp"
+#include "Unknown/UnkStruct_ov000_020b31a8.hpp"
 #include "global.h"
 #include "nns/g3d/sbc.h"
 #include "types.h"
@@ -15,10 +17,10 @@ class ActorUnkRB1T_C4 : public Actor_C4 {
 public:
     ActorUnkRB1T_C4(Actor* param1);
 
-    /* 00 */ virtual bool vfunc_00(RefStruct ref, BOOL param2) override;
+    /* 00 */ virtual bool vfunc_00(RefStruct ref, bool param2) override;
     /* 04 */ virtual bool vfunc_04() override;
-    /* 08 */ virtual void vfunc_08() override;
-    /* 0C */ virtual void vfunc_0C(unk32 param1) override;
+    /* 08 */ virtual bool vfunc_08() override;
+    /* 0C */ virtual bool vfunc_0C(VecFx32* param1) override;
 };
 
 class ActorUnkRB1T : public Actor_Derived1 {
@@ -30,8 +32,8 @@ public:
     /* 26C */ PAD(0x26C, 0x280);
     /* 280 */ unk32 mUnk_280;
     /* 284 */ PAD(0x284, 0x300);
-    /* 300 */ unk32 mUnk_300;
-    /* 304 */ PAD(0x304, 0x36C);
+    /* 300 */ ActorSpinut_1BC mUnk_300;
+    /* 340 */ PAD(0x340, 0x36C);
     /* 36C */ unk8 mUnk_36C;
     /* 36D */ unk8 mUnk_36D;
     /* 36E */ unk8 mUnk_36E;

@@ -198,7 +198,7 @@ void ActorUnkNSSW::func_ov032_02120190() {
 
     MTX_MultVec33(&vec, &this->mUnk_150, &vec);
 
-    VEC_Add(&vec, &actor->mUnk_94[7].mVec.vec, &vec);
+    VEC_Add(&vec, &actor->mUnk_94.mUnk_00[7].mVec, &vec);
 
     VecFx32_Copy(&vec, &this->mPos);
 
@@ -616,12 +616,12 @@ void ActorUnkNSSW::func_ov032_02120c64(MapObjectUnkSWSW* param1) {
 }
 
 ActorUnkNSSW_0E0::ActorUnkNSSW_0E0(ActorUnkNSSW* actor) :
-    Actor_C4(actor, 0x1) {
+    Actor_C4(&actor->mRef, true) {
     this->mUnk_20 = actor;
     this->mUnk_04 = 0x1;
 }
 
-bool ActorUnkNSSW_0E0::vfunc_00(RefStruct ref, unk32 param2) {
+bool ActorUnkNSSW_0E0::vfunc_00(RefStruct ref, bool param2) {
     if (param2 != 0x0) {
         ActorUnkNSSW* actor = this->GetActorPtr<ActorUnkNSSW>();
         actor->func_ov032_02120b34(ref);
@@ -635,7 +635,7 @@ bool ActorUnkNSSW_0E0::vfunc_04() {
     return this->Actor_C4::vfunc_04();
 }
 
-void ActorUnkNSSW_0E0::vfunc_0C(VecFx32* param1) {
+bool ActorUnkNSSW_0E0::vfunc_0C(VecFx32* param1) {
     if (VEC_Mag(param1) < FX_F32_TO_FX32(0.01f)) {
         this->GetActorPtr<ActorUnkNSSW>()->func_ov032_02120bc0();
     } else {
