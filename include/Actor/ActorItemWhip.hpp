@@ -15,27 +15,6 @@ typedef enum ActorItemWhipState_ {
     ActorItemWhipState_Max,
 } ActorItemWhipState;
 
-class ActorItemWhipBase_18C {
-public:
-    /* 00 */ PAD(0x00, 0x20);
-    /* 20 */ unk32 mUnk_20;
-    /* 24 */ unk32 mUnk_24;
-    /* 28 */ unk32 mUnk_28;
-    /* 2C */ unk32 mUnk_2C;
-    /* 30 */ unk32 mUnk_30;
-    /* 34 */ unk32 mUnk_34;
-    /* 38 */ unk16 mUnk_38;
-    /* 3A */ unk8 mUnk_3A;
-    /* 3C */
-
-    ActorItemWhipBase_18C(unk32 param1, unk32 param2, unk32 param3, unk32 param4);
-
-    // overlay 31
-    void func_ov031_020f5a7c();
-    void func_ov031_020f5b7c(Actor_Derived3_94_Entry* param1);
-    void func_ov031_020f5b94();
-};
-
 class ActorItemWhipBase_1C8 : public UnkStruct_ov031_Items_00 {
 public:
     /* 00 (base) */

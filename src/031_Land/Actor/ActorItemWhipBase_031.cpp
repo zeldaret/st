@@ -12,7 +12,7 @@ static const char data_ov031_02110b80[16] = "whiptop_open";
 
 ActorItemWhipBase::ActorItemWhipBase() :
     mUnk_180(data_027e0ce0->mUnk_1C->func_ov000_0208ed30(0x00, 0x01, data_ov031_02110b70), true),
-    mUnk_18C(0x0A, 0x02, 0x00, 0x00),
+    mUnk_18C(0x0A, GX_TEXFMT_PLTT4, GX_TEXSIZE_S8, GX_TEXSIZE_T8),
     mUnk_1D0(FX32_ONE, FX32_ONE, FX32_ONE, FX32_ONE) {}
 
 bool ActorItemWhipBase::Init(unk32 param1) {

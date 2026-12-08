@@ -47,6 +47,8 @@ inline void G3_TexPlttBase(u32 paletteAddress, GXTexFmt fmt) {
     REG_GFX_FIFO_TEXTURE_PALETTE = paletteAddress >> (4 - (fmt == GX_TEXFMT_PLTT4));
 }
 
+#define G3_MISC(fog, b) ((fog << REG_G3_POLYGON_ATTR_FE_SHIFT) | (b))
+
 inline void G3_PolygonAttr(GXLightMask lightMask, GXPolygonMode polygonMode, GXCull cull, u32 id, u32 alpha, u32 misc) {
     // uuIIIIII_uuuAAAAA_uuuFuuuu_CCPPLLLL (based on gbatek)
     // I: id
@@ -56,9 +58,9 @@ inline void G3_PolygonAttr(GXLightMask lightMask, GXPolygonMode polygonMode, GXC
     // P: polygonMode
     // L: lightMask
     // u: unknown
-    REG_GFX_FIFO_POLYGON_ATTR = (id << REG_G3_POLYGON_ATTR_ID_SHIFT) | (misc << REG_G3_POLYGON_ATTR_FE_SHIFT) |
-                                (cull << REG_G3_POLYGON_ATTR_BK_SHIFT) | (polygonMode << REG_G3_POLYGON_ATTR_PM_SHIFT) |
-                                (alpha << REG_G3_POLYGON_ATTR_ALPHA_SHIFT) | lightMask;
+    REG_GFX_FIFO_POLYGON_ATTR = (id << REG_G3_POLYGON_ATTR_ID_SHIFT) | (misc) | (cull << REG_G3_POLYGON_ATTR_BK_SHIFT) |
+                                (polygonMode << REG_G3_POLYGON_ATTR_PM_SHIFT) | (alpha << REG_G3_POLYGON_ATTR_ALPHA_SHIFT) |
+                                lightMask;
 }
 
 inline void G3_PushMtx(void) {

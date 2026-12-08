@@ -57,9 +57,9 @@ void UnkStruct_027e09b4::func_ov017_020c0970(const VecFx32* param1, unk32 param2
     G3_PushMtx();
     G3_Translate(param1->x, param1->y + this->mUnk_308, param1->z);
     G3_Scale(param2, param7, param3);
-    G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_SHADOW, GX_CULL_FRONT, 0, 1, FALSE);
+    G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_SHADOW, GX_CULL_FRONT, 0, 1, G3_MISC(FALSE, 0));
     UnkStruct_027e09b4::func_ov017_020c0c50(param5);
-    G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_SHADOW, GX_CULL_BACK, param4, param6, TRUE);
+    G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_SHADOW, GX_CULL_BACK, param4, param6, G3_MISC(TRUE, 0));
     UnkStruct_027e09b4::func_ov017_020c0c50(param5);
     G3_PopMtx(1);
 }
@@ -77,9 +77,9 @@ void UnkStruct_027e09b4::func_ov017_020c0a6c(const VecFx32* param1, s32 param2, 
     G3_PushMtx();
     G3_Translate(param1->x, param1->y + this->mUnk_308 - param4, param1->z);
     G3_Scale(param2, param4, param3);
-    G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_SHADOW, GX_CULL_FRONT, 0, 1, FALSE);
+    G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_SHADOW, GX_CULL_FRONT, 0, 1, G3_MISC(FALSE, 0));
     func_ov000_0205dbe4(param6);
-    G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_SHADOW, GX_CULL_BACK, param5, param7, FALSE);
+    G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_SHADOW, GX_CULL_BACK, param5, param7, G3_MISC(FALSE, 0));
     func_ov000_0205dbe4(param6);
     G3_PopMtx(1);
 }
@@ -111,9 +111,9 @@ void UnkStruct_027e09b4::func_ov017_020c0b24(const VecFx32* param1, s32 param2, 
     G3_Translate(param1->x, param1->y, param1->z);
     G3_MultMtx33(&sp0);
     G3_Scale(param2, param2, 0x666);
-    G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_SHADOW, GX_CULL_FRONT, 0, 1, FALSE);
+    G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_SHADOW, GX_CULL_FRONT, 0, 1, G3_MISC(FALSE, 0));
     UnkStruct_027e09b4::func_ov017_020c0dec();
-    G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_SHADOW, GX_CULL_BACK, param3, temp_r7, TRUE);
+    G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_SHADOW, GX_CULL_BACK, param3, temp_r7, G3_MISC(TRUE, 0));
     UnkStruct_027e09b4::func_ov017_020c0dec();
     G3_PopMtx(1);
 }
@@ -207,7 +207,7 @@ void UnkStruct_027e09b4::func_ov017_020c0edc() {
         u16 unk14  = var_r8->unk_14;
         u32 polyId = data_ov000_020b4ec4.func_01ffc768(2);
 
-        //! TODO: make this work with G3_PolygonAttr
+        //! TODO: make this work with G3_MISC(G3_PolygonAt, 0)tr
         REG_GFX_FIFO_POLYGON_ATTR = (unk14 & 0x4000) | ((1 << 0x0F) | (2 << 0x06)) |
                                     ((polyId << 0x18) | (GX_POLYGONMODE_MODULATE << 0x04) | (0 << 0x10) | GX_LIGHTMASK_NONE) |
                                     ((u32) (unk14 << 0x1B) >> 0xB);
