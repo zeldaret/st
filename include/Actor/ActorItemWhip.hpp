@@ -124,7 +124,7 @@ public:
     void func_ov105_02189e90(void);
     void func_ov105_02189ec4(void);
     void func_ov105_02189ef8(void);
-    BOOL func_ov105_02189f28(void);
+    bool func_ov105_02189f28(void);
     void func_ov105_02189f80(RefStruct ref);
     void func_ov105_02189fc8(RefStruct ref);
     void func_ov105_0218a010(void);

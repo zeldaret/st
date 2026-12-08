@@ -103,17 +103,17 @@ void ActorHeart::Update() {
     func_01fff17c(psp0, data_027e0ce0, 0);
     func_02018114(&sp2.x, *psp0);
 
-    this->mUnk_C8.mUnk_08.x = sp2.x;
-    this->mUnk_C8.mUnk_08.y = sp2.y;
-    this->mUnk_C8.mUnk_08.z = sp2.z;
+    this->mUnk_C8.mUnk_08.vec.x = sp2.x;
+    this->mUnk_C8.mUnk_08.vec.y = sp2.y;
+    this->mUnk_C8.mUnk_08.vec.z = sp2.z;
 
     sp2.x = 0;
     sp2.y = 0x666;
     sp2.z = 0;
 
-    this->mUnk_C8.mUnk_0E.x = sp2.x;
-    this->mUnk_C8.mUnk_0E.y = sp2.y;
-    this->mUnk_C8.mUnk_0E.z = sp2.z;
+    this->mUnk_C8.mUnk_0E.vec.x = sp2.x;
+    this->mUnk_C8.mUnk_0E.vec.y = sp2.y;
+    this->mUnk_C8.mUnk_0E.vec.z = sp2.z;
 
     this->mUnk_3C = &this->mUnk_98;
 
@@ -403,12 +403,12 @@ void ActorHeart::func_ov031_020ef698() {
 }
 
 ActorHeart_C4::ActorHeart_C4(Actor* param1) :
-    Actor_C4(param1) {
+    Actor_C4(&param1->mRef, false) {
     this->mUnk_20 = param1;
     this->mUnk_04 = 1;
 }
 
-bool ActorHeart_C4::vfunc_00(RefStruct ref, unk32 param3) {
+bool ActorHeart_C4::vfunc_00(RefStruct ref, bool param3) {
     if (param3 != 0) {
         ActorHeart* pHeart = this->GetActorPtr<ActorHeart>();
         pHeart->mUnk_C4    = ref;
@@ -423,12 +423,12 @@ bool ActorHeart_C4::vfunc_04() {
     return this->Actor_C4::vfunc_04();
 }
 
-void ActorHeart_C4::vfunc_0C(VecFx32* param1) {
+bool ActorHeart_C4::vfunc_0C(VecFx32* param1) {
     this->GetActorPtr<ActorHeart>()->SetState(ActorHeartState_FallingDown);
-    this->Actor_C4::vfunc_0C(param1);
+    return this->Actor_C4::vfunc_0C(param1);
 }
 
-void ActorHeart_C4::vfunc_08() {
+bool ActorHeart_C4::vfunc_08() {
     this->GetActorPtr<ActorHeart>()->func_ov031_020ef528();
-    this->Actor_C4::vfunc_08();
+    return this->Actor_C4::vfunc_08();
 }

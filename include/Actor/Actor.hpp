@@ -381,38 +381,33 @@ public:
     void func_ov071_0215414c();
 };
 
-class Actor_C4_Base {
+class Actor_C4 {
 public:
-    Actor_C4_Base(void* param1, unk32 param2);
-};
-
-class Actor_C4 : public Actor_C4_Base {
-public:
+    /* 00 (base) */
     /* 00 (vtable) */
     /* 04 */ unk32 mUnk_04;
-    /* 08 */ VecFx16 mUnk_08;
-    /* 0E */ VecFx16 mUnk_0E;
-    /* 14 */ unk32 mUnk_14;
+    /* 08 */ VecFx16Cpp mUnk_08;
+    /* 0E */ VecFx16Cpp mUnk_0E;
+    /* 14 */ RefStruct* mUnk_14;
     /* 18 */ bool mUnk_18;
     /* 1C */ unk32 mUnk_1C;
     /* 20 */ Actor* mUnk_20;
     /* 24 */
 
-    /* 00 */ virtual bool vfunc_00(RefStruct ref, BOOL param2);
+    /* 00 */ virtual bool vfunc_00(RefStruct ref, bool param2);
     /* 04 */ virtual bool vfunc_04();
-    /* 08 */ virtual void vfunc_08();
-    /* 0C */ virtual void vfunc_0C(VecFx32* param1);
+    /* 08 */ virtual bool vfunc_08();
+    /* 0C */ virtual bool vfunc_0C(VecFx32* param1);
     /* 10 */
 
     template <typename T> T* GetActorPtr() {
         return (T*) this->mUnk_20;
     }
 
-    Actor_C4(Actor* param1) :
-        Actor_C4_Base(&param1->mRef, 0) {}
+    Actor_C4(RefStruct* param1, bool param2);
 
-    Actor_C4(Actor* param1, unk32 param2) :
-        Actor_C4_Base(&param1->mRef, param2) {}
+#define a(...) Actor_C4_Base(&param1->mRef, false)
+#define b(...) Actor_C4_Base(&param1->mRef, param2)
 };
 
 class Actor_Derived2_A8 {

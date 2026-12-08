@@ -16,9 +16,9 @@ public:
 
     ActorUnkNSSW_0E0(ActorUnkNSSW* param1);
 
-    /* 00 */ virtual bool vfunc_00(RefStruct ref, BOOL param2) override;
+    /* 00 */ virtual bool vfunc_00(RefStruct ref, bool param2) override;
     /* 04 */ virtual bool vfunc_04() override;
-    /* 0C */ virtual void vfunc_0C(VecFx32* param1) override;
+    /* 0C */ virtual bool vfunc_0C(VecFx32* param1) override;
 };
 
 class ActorUnkNSSW_104 : public UnkStruct_ov031_Items_01 {
