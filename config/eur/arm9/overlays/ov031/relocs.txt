@@ -3371,7 +3371,7 @@ from:0x020f77f4 kind:load to:0x020e33ac module:overlay(31)
 from:0x020f7828 kind:arm_call to:0x020a0140 module:overlay(0)
 from:0x020f783c kind:load to:0x027e0cec module:dtcm
 from:0x020f784c kind:arm_call_thumb to:0x02057b54 module:overlay(0)
-from:0x020f7860 kind:load to:0x021147e0 module:overlay(31)
+from:0x020f7860 kind:load to:0x021147d8 module:overlay(31) add:0x8
 from:0x020f7880 kind:arm_call to:0x020a4c00 module:overlay(0)
 from:0x020f7898 kind:arm_call to:0x02034060 module:main
 from:0x020f78a4 kind:arm_call to:0x02015ea8 module:main

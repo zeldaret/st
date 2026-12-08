@@ -445,4 +445,70 @@ public:
     void func_ov000_020997c4(unk32 param1);
 };
 
+// room actor base classes?
+class Actor_Derived4 : public Actor {
+public:
+    /* 00 (base) */
+    /* 94 */
+
+    Actor_Derived4();
+
+    // data_ov031_02114664
+    /* 18 */ virtual bool Init(unk32 param1) override;
+    /* 1C */ virtual void Setup() override;
+};
+
+class Actor_Derived5 : public Actor_Derived4 {
+public:
+    /* 00 (base) */
+    /* 94 */ ModelRender mUnk_94;
+    /* F4 */
+
+    Actor_Derived5();
+
+    // data_ov031_02114780
+    /* 18 */ virtual bool Init(unk32 param1) override;
+    /* 2C */ virtual void vfunc_2C(unk32 param1) override;
+    /* 54 */ virtual G3d_Model* vfunc_54();
+};
+
+class Actor_Derived6_94 : public ModelRender_Derived1 {
+public:
+    /* 00 (base) */
+    /* 6C */ unk32 mUnk_6C;
+    /* 70 */
+
+    Actor_Derived6_94(unk32 param2, void* param3);
+
+    // data_ov060_02162180
+};
+
+class Actor_Derived6 : public Actor_Derived4 {
+public:
+    /* 00 (base) */
+    /* 94 */ Actor_Derived6_94 mUnk_94;
+
+    Actor_Derived6() :
+        mUnk_94(0x0C, &this->mUnk_94.mUnk_6C) {}
+
+    // data_ov031_021146c0
+    /* 18 */ virtual bool Init(unk32 param1) override;
+    /* 2C */ virtual void vfunc_2C(unk32 param1) override;
+    /* 54 */ virtual G3d_Model* vfunc_54();
+};
+
+class Actor_Derived7 : public Actor_Derived4 {
+public:
+    /* 00 (base) */
+    /* 94 */ Actor_Derived6_94 mUnk_94;
+
+    Actor_Derived7() :
+        mUnk_94(0x18, &this->mUnk_94.mUnk_6C) {}
+
+    // data_ov031_02114720
+    /* 18 */ virtual bool Init(unk32 param1) override;
+    /* 2C */ virtual void vfunc_2C(unk32 param1) override;
+    /* 54 */ virtual G3d_Model* vfunc_54();
+};
+
 extern UnkStruct_ov000_020b539c data_ov000_020b539c_eur;
