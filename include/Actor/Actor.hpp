@@ -511,4 +511,15 @@ public:
     /* 54 */ virtual G3d_Model* vfunc_54();
 };
 
+class UnkActorSystem3 {
+public:
+    /* 00 */ ActorBomb_unk mUnk_00[2];
+    /* 18 */
+
+    UnkActorSystem3();
+
+    // overlay 31
+    void func_ov031_020f77fc(VecFx32* param1);
+};
+
 extern UnkStruct_ov000_020b539c data_ov000_020b539c_eur;
