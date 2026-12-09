@@ -65,6 +65,7 @@ struct UnkFileSystem4;
 struct UnkStruct_027e0cd8_10;
 struct AdventureModeManager_168_14;
 struct AdventureModeManager_168_1C;
+struct AdventureModeManager_188_0C;
 
 union Vec2bCpp;
 union Vec3s;
@@ -326,7 +327,7 @@ GameModeManagerBase_104* func_ov003_020b6520(void* param1, void* param2);
 unk32 func_ov004_020b697c(void*, unk32 param1);
 
 // overlay 5
-void func_ov005_020b6520();
+void func_ov005_020b6520(void);
 AdventureModeManager_168_14* func_ov005_020b6d00(void*);
 AdventureModeManager_168_1C* func_ov005_020b6fbc(void*);
 unk32 func_ov005_020b78dc(void*);
@@ -342,6 +343,7 @@ void func_ov007_021028a0(UnkStruct_027e0ce0**);
 GameModeManagerBase_104* func_ov008_020b6520(void*);
 
 // overlay 9
+AdventureModeManager_188_0C* func_ov009_020b6520(void*);
 void func_ov009_020b669c(UnkStruct_ov031_02118fa4* param1, unk32 param2, unk32 param3);
 void func_ov009_020b675c(UnkStruct_ov031_02118fa4* param1, unk32 param2);
 

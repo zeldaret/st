@@ -541,15 +541,33 @@ public:
     void func_ov024_020c979c(unk32 param1);
 };
 
+class AdventureModeManager_188_0C : public GameModeManagerBase_104 {
+public:
+    // overlay 9
+    void func_ov009_020b675c(unk32 param1);
+};
+
+class AdventureModeManager_188_14 : public UnkStruct_0204a060_Base {
+public:
+    /* 00 (base) */
+    /* 24 */
+
+    // data_ov031_02116284
+    /* 0C */ virtual void vfunc_0C(void);
+};
+
 class AdventureModeManager_188 : public FileSelectManager_UnkDrawBase {
 public:
     /* 00 (base) */
-    /* 0C */ PAD(0x0C, 0x38);
+    /* 0C */ AdventureModeManager_188_0C* mUnk_0C;
+    /* 10 */ GameModeManagerBase_104* mUnk_10;
+    /* 14 */ AdventureModeManager_188_14 mUnk_14;
+    /* 38 */
 
     AdventureModeManager_188(GameModeManagerBase_104* param1); // overlay 31
 
     // data_ov031_021162a0
-    /* 00 */ virtual ~AdventureModeManager_188() override;
+    // /* 00 */ virtual ~AdventureModeManager_188() override;
     /* 08 */ virtual void vfunc2_08(unk32 param1) override;
     /* 0C */ virtual void vfunc2_0C(unk32 param1) override;
     /* 10 */ virtual void vfunc_54(unk32 param1, unk32 param2) override;
