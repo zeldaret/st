@@ -50,16 +50,6 @@ public:
     /* 04 */ virtual unk32 vfunc_04(RefStruct param1, unk32 param2, unk32 param3, unk32* param4) override;
 };
 
-struct UnkStruct_func_ov094_0216a5d4_0 {
-    /* 00 */ PAD(0x0, 0x4);
-    /* 04 */ VecFx32* vec;
-};
-
-struct UnkStruct_func_ov094_0216a5d4_1 {
-    /* 00 */ PAD(0x0, 0x8);
-    /* 08 */ VecFx16 vec;
-};
-
 typedef enum ActorUnkSTTGState_ {
     ActorUnkSTTGState_0,
     ActorUnkSTTGState_1,
@@ -99,9 +89,6 @@ public:
     /* 24 */ virtual void vfunc_24() override;
     /* 2C */ virtual void vfunc_2C(unk32 param1) override;
 
-    void func_ov094_0216a4fc(void);
-    static unk32 func_ov094_0216a5d4(UnkStruct_func_ov094_0216a5d4_0* param1, UnkStruct_func_ov094_0216a5d4_1* param2);
-    void func_ov094_0216a74c(void);
     void func_ov094_0216a760(ActorUnkSTTGState state);
     void func_ov094_0216a84c(void);
     void func_ov094_0216a870(void);
