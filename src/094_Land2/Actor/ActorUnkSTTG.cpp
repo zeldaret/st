@@ -62,7 +62,8 @@ unk32 UnkStruct_ov094_02177600::vfunc_04(RefStruct param1, unk32 param2, unk32 p
         return 0;
     }
 
-    unk32 cosqrt = FX_Sqrt(FX_MUL2(vec1.x, vec1.x) + FX_MUL2(vec1.y, vec1.y) + FX_MUL2(vec1.z, vec1.z) - FX_MUL2(dot, dot));
+    unk32 cosqrt =
+        FX_Sqrt(ROUND_FX32(POW_2(vec1.x)) + ROUND_FX32(POW_2(vec1.y)) + ROUND_FX32(POW_2(vec1.z)) - ROUND_FX32(POW_2(dot)));
     if (cosqrt > FX_F32_TO_FX32(0.55f)) {
         return 0;
     }
@@ -347,8 +348,8 @@ bool ActorUnkSTTG::func_ov094_0216ab34(void) {
             angle = uvar5 + DEG_TO_ANG(90);
         }
 
-        vec.x = FX_MUL2(vec.z, SIN(angle));
-        vec.z = FX_MUL2(vec.z, COS(angle));
+        vec.x = ROUND_FX32(vec.z * SIN(angle));
+        vec.z = ROUND_FX32(vec.z * COS(angle));
     }
 
     VecFx32_Init(vec.x + mUnk_170.vec.x, vec.y + mUnk_170.vec.y, vec.z + mUnk_170.vec.z, &mPos);
