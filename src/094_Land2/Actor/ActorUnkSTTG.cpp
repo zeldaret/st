@@ -15,18 +15,12 @@
 #include "nitro/math.h"
 #include "nitro/mi.h"
 #include "nns/g3d/g3d.h"
+#include "nns/g3d/sbc.h"
 #include "profile.hpp"
 #include "types.h"
 
 void UnkStruct_ov094_02177670::vfunc_1C(G3d_RenderState* param1) {
-    unk32 var;
-    if (GET_FLAG2(param1->flag, 3)) {
-        var = param1->currentMaterialId;
-    } else {
-        var = -1;
-    }
-
-    if (var == 1) {
+    if (G3d_GetCurMatId(param1) == 1) {
         if (mUnk_60->mUnk_192) {
             param1->matAnim->polygon_attr &= ~0x1F0000;
         }
