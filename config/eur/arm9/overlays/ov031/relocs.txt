@@ -2557,7 +2557,7 @@ from:0x020efcdc kind:arm_call to:0x02098388 module:overlay(0)
 from:0x020efd24 kind:arm_call to:0x02097bb8 module:overlay(0)
 from:0x020efd38 kind:arm_call to:0x020f09d0 module:overlay(31)
 from:0x020efd64 kind:load to:0x02113fcc add:0x8 module:overlay(31)
-from:0x020efd68 kind:load to:0x020b30ac module:overlay(0) add:0x8
+from:0x020efd68 kind:load to:0x020b30ac add:0x8 module:overlay(0)
 from:0x020efdf8 kind:arm_call to:0x02098584 module:overlay(0)
 from:0x020efe60 kind:arm_call to:0x0209853c module:overlay(0)
 from:0x020efea8 kind:arm_call to:0x020985f0 module:overlay(0)

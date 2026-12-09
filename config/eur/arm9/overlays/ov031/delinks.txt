@@ -195,8 +195,8 @@ src/031_Land/Actor/ActorBlast.cpp:
 src/031_Land/Actor/ActorUnkTLKTnCLLT_Base_031.cpp:
     complete
     .text       start:0x020e3ca4 end:0x020e40d8
-    .data       start:0x02112de0 end:0x02112e4c
     .rodata     start:0x02110a80 end:0x02110a88
+    .data       start:0x02112de0 end:0x02112e4c
 
 src/031_Land/Actor/ActorUnkTLKT.cpp:
     complete

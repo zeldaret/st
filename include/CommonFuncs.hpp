@@ -62,6 +62,7 @@ struct UnkStruct_ov000_02058a84;
 struct ActorUnkRCFO_910;
 struct Random;
 struct UnkFileSystem4;
+struct UnkStruct_027e0cd8_10;
 
 union Vec2bCpp;
 union Vec3s;
@@ -111,6 +112,7 @@ bool func_01ffd218(Capsule* param1, Sphere* param2);
 bool func_01ffd118(VecFx32*, VecFx32*);
 unk32 func_01ffe8e0(void*, VecFx32*, unk32);
 fx16 func_01ff947c(VecFx32*, VecFx32*);
+void func_01fff698(unk16*, UnkStruct_027e0cd8_10*, VecFx32*);
 
 // main
 unk32 func_020013ac(void* param1);
@@ -363,6 +365,9 @@ unk32 func_ov026_020f4c9c(SceneIndex);
 u16 func_ov026_02106564(void*);
 bool func_ov026_0210d664(SceneIndex sceneIndex, MapObjectId mapObjId);
 unk32 func_ov026_0212e54c();
+void func_ov026_021317dc(VecFx32*, unk32);
+void func_ov026_02131718(VecFx32*, unk32);
+void func_ov026_02131860(u16*, unk32, VecFx32*, VecFx32*);
 
 // overlay 31
 void func_ov031_0210acd4(Vec2bCpp);
