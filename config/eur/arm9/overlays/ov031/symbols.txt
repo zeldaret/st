@@ -1075,10 +1075,10 @@ _ZN12ActorUnkSWCH8vfunc_2CEi kind:function(arm,size=0x10) addr:0x020f7b88
 _ZN12ActorUnkSWCHD1Ev kind:function(arm,size=0x14) addr:0x020f7b98
 _ZN12ActorUnkSWCHD0Ev kind:function(arm,size=0x1c) addr:0x020f7bac
 _ZN19ActorProfileUnkSWCHD1Ev kind:function(arm,size=0x14) addr:0x020f7bc8
-func_ov031_020f7bdc kind:function(arm,size=0x30) addr:0x020f7bdc
+_ZN18ActorShotArrow_140C2EP5Actor kind:function(arm,size=0x30) addr:0x020f7bdc
 _ZN18ActorShotArrow_140C1EP5Actor kind:function(arm,size=0x30) addr:0x020f7c0c
-func_ov031_020f7c3c kind:function(arm,size=0x158) addr:0x020f7c3c
-func_ov031_020f7d94 kind:function(arm,size=0x28) addr:0x020f7d94
+_ZN18ActorShotArrow_1408vfunc_04E9RefStructiiPi kind:function(arm,size=0x158) addr:0x020f7c3c
+_ZN15UnkActorSystem58vfunc_04E9RefStructiiPi kind:function(arm,size=0x28) addr:0x020f7d94
 _ZN19ActorProfileUnkSWON10GetProfileEv kind:function(arm,size=0xc) addr:0x020f7dbc
 _ZN19ActorProfileUnkSWON6CreateEv kind:function(arm,size=0x24) addr:0x020f7dc8
 _ZN19ActorProfileUnkSWONC1Ev kind:function(arm,size=0x28) addr:0x020f7dec
@@ -2350,8 +2350,8 @@ _ZTV15UnkActorSystem4 kind:data(any) addr:0x021147d8
 @7546 kind:data(any) addr:0x0211480c local
 _ZTV19ActorProfileUnkSWCH kind:data(any) addr:0x02114818
 _ZTV12ActorUnkSWCH kind:data(any) addr:0x0211483c
-_ZTV19data_ov031_021148a0 kind:data(any) addr:0x02114898 ambiguous
-data_ov031_021148b0 kind:data(any) addr:0x021148b0
+_ZTV15UnkActorSystem5 kind:data(any) addr:0x02114898
+_ZTV18ActorShotArrow_140 kind:data(any) addr:0x021148a8
 _ZTV19ActorProfileUnkSWON kind:data(any) addr:0x021148b8
 _ZTV12ActorUnkSWON kind:data(any) addr:0x021148dc
 _ZTV19ActorProfileUnkNORE kind:data(any) addr:0x02114938

@@ -3416,9 +3416,9 @@ from:0x020f7bb4 kind:arm_call to:0x02098488 module:overlay(0)
 from:0x020f7bbc kind:arm_call to:0x02011ff4 module:main
 from:0x020f7bd0 kind:arm_call to:0x02097724 module:overlay(0)
 from:0x020f7be8 kind:arm_call to:0x02097b84 module:overlay(0)
-from:0x020f7c08 kind:load to:0x021148b0 module:overlay(31)
+from:0x020f7c08 kind:load to:0x021148a8 module:overlay(31) add:0x8
 from:0x020f7c18 kind:arm_call to:0x02097b84 module:overlay(0)
-from:0x020f7c38 kind:load to:0x021148b0 module:overlay(31)
+from:0x020f7c38 kind:load to:0x021148a8 module:overlay(31) add:0x8
 from:0x020f7c60 kind:arm_call to:0x02097c20 module:overlay(0)
 from:0x020f7cc4 kind:arm_call to:0x01fff3b4 module:itcm
 from:0x020f7cd0 kind:arm_call to:0x01fff458 module:itcm

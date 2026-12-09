@@ -112,8 +112,8 @@ public:
     /* 20 */
 
     /* 00 */ virtual void vfunc_00(); // corresponds to func_ov000_02097c14
-    /* 04 */ virtual unk32 vfunc_04(RefStruct param1, unk32 param2, unk32 param3,
-                                    unk32* param4) override; // corresponds to func_ov000_02097c20
+    /* 04 */ virtual bool vfunc_04(RefStruct param1, unk32 param2, unk32 param3,
+                                   unk32* param4) override; // corresponds to func_ov000_02097c20
     /* 08 */
 
     Actor_9C();
@@ -535,6 +535,30 @@ public:
     void func_ov031_020f7864(ItemId itemId);
     void func_ov031_020f7a20();
     void func_ov031_020f7a44();
+};
+
+class ActorShotArrow_140 : public Actor_9C {
+public:
+    /* 00 (vtable) */
+    /* 20 */ Actor* mpActor;
+    /* 24 */ u8 mUnk_24;
+    /* 28 */
+
+    ActorShotArrow_140(Actor* param1);
+
+    // data_ov031_021148b0
+    /* 04 */ virtual bool vfunc_04(RefStruct param1, unk32 param2, unk32 param3, unk32* param4) override;
+};
+
+class UnkActorSystem5 : public Actor_9C {
+public:
+    /* 00 (vtable) */
+    /* 20 */
+
+    UnkActorSystem5() {}
+
+    // data_ov031_021148a0
+    /* 04 */ virtual bool vfunc_04(RefStruct param1, unk32 param2, unk32 param3, unk32* param4) override;
 };
 
 extern UnkStruct_ov000_020b539c data_ov000_020b539c_eur;

@@ -101,10 +101,10 @@ UnkStruct_ov063_02162ee8::UnkStruct_ov063_02162ee8(G3d_Model* pModel) :
 UnkStruct_ov063_02162e88::UnkStruct_ov063_02162e88(ActorLobarrier* param1) :
     mUnk_20(param1) {}
 
-unk32 UnkStruct_ov063_02162e88::vfunc_04(RefStruct param1, unk32 param2, unk32 param3, unk32* param4) {
-    unk32 ret1 = Actor_9C::vfunc_04(param1, param2, param3, param4);
+bool UnkStruct_ov063_02162e88::vfunc_04(RefStruct param1, unk32 param2, unk32 param3, unk32* param4) {
+    bool ret1 = Actor_9C::vfunc_04(param1, param2, param3, param4);
 
-    if (ret1 == 0) {
+    if (!ret1) {
         return ret1;
     }
 
@@ -125,10 +125,10 @@ unk32 UnkStruct_ov063_02162e88::vfunc_04(RefStruct param1, unk32 param2, unk32 p
             vec.z = cos_val;
             vec.y = 0;
             ret4->func_ov031_020f2cac(&vec, true);
-            return 0;
+            return false;
         }
 
-        return 1;
+        return true;
     }
     return ret1;
 }

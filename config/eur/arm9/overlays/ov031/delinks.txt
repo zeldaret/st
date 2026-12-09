@@ -392,7 +392,9 @@ src/031_Land/Actor/ActorUnkSWCH.cpp:
     .bss        start:0x02116c54 end:0x02116ca0
 
 src/031_Land/code_020f7bdc_031.cpp:
+    complete
     .text       start:0x020f7bdc end:0x020f7dbc
+    .data       start:0x02114898 end:0x021148b8
 
 src/031_Land/Actor/ActorUnkSWON.cpp:
     complete
