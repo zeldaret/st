@@ -2,6 +2,7 @@
 
 #include "Actor/ActorId.hpp"
 #include "Actor/ActorProfile.hpp"
+#include "Item/Item.hpp"
 #include "Physics/AABB.hpp"
 #include "Physics/Cylinder.hpp"
 #include "Physics/Sphere.hpp"
@@ -520,6 +521,20 @@ public:
 
     // overlay 31
     void func_ov031_020f77fc(VecFx32* param1);
+};
+
+class UnkActorSystem4 : public ModelRender {
+public:
+    /* 00 (base) */
+    /* 60 */ void* mUnk_60;
+    /* 64 */
+
+    UnkActorSystem4();
+
+    // overlay 31
+    void func_ov031_020f7864(ItemId itemId);
+    void func_ov031_020f7a20();
+    void func_ov031_020f7a44();
 };
 
 extern UnkStruct_ov000_020b539c data_ov000_020b539c_eur;

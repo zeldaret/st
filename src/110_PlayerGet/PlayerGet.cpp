@@ -564,32 +564,32 @@ void PlayerGet::vfunc_0C(const UnkStruct_PlayerGet_vfunc_0C_param1* param1) {
                         niVar10 = func_ov000_020a4c00(ItemId_NormalSword);
                     }
 
-                    wchar_t pathBuffer[32];
-                    char modelPath[64];
-                    u16 idStr[5];
+                    wchar_t pathBuffer[29];
+                    wchar_t modelPath[32];
+                    wchar_t idStr[4];
 
-                    idStr[0] = 0;
-                    idStr[1] = 0;
+                    idStr[0] = L'\0';
+                    idStr[2] = L'\0';
                     func_02015ea8(niVar10, idStr);
-                    idStr[4] = '\0';
 
-                    strncpy((char*) pathBuffer, "Player/get/", 0x39);
+                    pathBuffer[ARRAY_LEN(pathBuffer) - 1] = '\0';
+                    strncpy((char*) pathBuffer, "Player/get/", sizeof(pathBuffer) - 1);
                     size_t l = strlen((char*) pathBuffer);
-                    strncpy((char*) pathBuffer + l, (char*) idStr, 0x39 - l);
-                    pathBuffer[31] = '\0';
+                    strncpy((char*) pathBuffer + l, (char*) idStr, sizeof(pathBuffer) - 1 - l);
 
-                    strncpy(modelPath, (char*) pathBuffer, 0x3F);
-                    l = strlen(modelPath);
-                    strncpy(modelPath + l, data_ov000_020aa248, 0x3F - l);
+                    modelPath[ARRAY_LEN(pathBuffer) - 1] = '\0';
+                    strncpy((char*) modelPath, (char*) pathBuffer, 0x3F);
+                    l = strlen((char*) modelPath);
+                    strncpy((char*) modelPath + l, data_ov000_020aa248, 0x3F - l);
 
-                    UnkFileSystem4 fs4(modelPath, 0, (unk32) &data_ov110_02186240, sizeof(UnkStruct_02186240));
+                    UnkFileSystem4 fs4((char*) modelPath, 0, &data_ov110_02186240, sizeof(UnkStruct_02186240));
                     fs4.vfunc_08(0x10);
 
-                    strncpy(modelPath, (char*) pathBuffer, 0x3F);
-                    l = strlen(modelPath);
-                    strncpy(modelPath + l, data_ov000_020aa240, 0x3F - l);
+                    strncpy((char*) modelPath, (char*) pathBuffer, 0x3F);
+                    l = strlen((char*) modelPath);
+                    strncpy((char*) modelPath + l, data_ov000_020aa240, 0x3F - l);
 
-                    UnkFileSystem2 fs2(modelPath, 0);
+                    UnkFileSystem2 fs2((char*) modelPath, 0);
                     BMDSectionModel* res = func_ov000_0205abcc((void*) &fs4, (void*) &fs2, 0, 1, this->mUnk_30->mUnk_24);
 
                     this->mUnk_8C.vfunc_08(NNS_G3dGetMdl(res));

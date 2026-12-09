@@ -689,7 +689,7 @@ config.libs = [
             Object("031_Land/ActorUnkZLSL_1690_Base_031.cpp"),
             Object("031_Land/Actor/Actor_Derived5_031.cpp"),
             Object("031_Land/UnkActorSystem3_031.cpp"),
-            Object("031_Land/code_020f7840_031.cpp"),
+            Object("031_Land/UnkActorSystem4_031.cpp"),
             Object("031_Land/code_020f7bdc_031.cpp"),
             Object("031_Land/Game/AdventureModeManager_168_031.cpp"),
             Object("031_Land/Game/AdventureModeManager_188_031.cpp"),

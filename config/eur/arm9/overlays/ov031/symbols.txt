@@ -1059,12 +1059,12 @@ _ZN14Actor_Derived7D1Ev kind:function(arm,size=0x20) addr:0x020f774c
 _ZN14Actor_Derived7D0Ev kind:function(arm,size=0x28) addr:0x020f776c
 _ZN15UnkActorSystem3C1Ev kind:function(arm,size=0x68) addr:0x020f7794
 _ZN15UnkActorSystem319func_ov031_020f77fcEP7VecFx32 kind:function(arm,size=0x44) addr:0x020f77fc
-func_ov031_020f7840 kind:function(arm,size=0x24) addr:0x020f7840
-func_ov031_020f7864 kind:function(arm,size=0x1bc) addr:0x020f7864
-func_ov031_020f7a20 kind:function(arm,size=0x24) addr:0x020f7a20
-func_ov031_020f7a44 kind:function(arm,size=0x10) addr:0x020f7a44
-_ZN19func_ov031_020f7a54D1Ev kind:function(arm,size=0x14) addr:0x020f7a54
-_ZN19func_ov031_020f7a68D0Ev kind:function(arm,size=0x1c) addr:0x020f7a68
+_ZN15UnkActorSystem4C1Ev kind:function(arm,size=0x24) addr:0x020f7840
+_ZN15UnkActorSystem419func_ov031_020f7864Ei kind:function(arm,size=0x1bc) addr:0x020f7864
+_ZN15UnkActorSystem419func_ov031_020f7a20Ev kind:function(arm,size=0x24) addr:0x020f7a20
+_ZN15UnkActorSystem419func_ov031_020f7a44Ev kind:function(arm,size=0x10) addr:0x020f7a44
+_ZN15UnkActorSystem4D1Ev kind:function(arm,size=0x14) addr:0x020f7a54
+_ZN15UnkActorSystem4D0Ev kind:function(arm,size=0x1c) addr:0x020f7a68
 _ZN19ActorProfileUnkSWCH10GetProfileEv kind:function(arm,size=0xc) addr:0x020f7a84
 _ZN19ActorProfileUnkSWCH6CreateEv kind:function(arm,size=0x24) addr:0x020f7a90
 _ZN19ActorProfileUnkSWCHC1Ev kind:function(arm,size=0x28) addr:0x020f7ab4
@@ -2345,9 +2345,9 @@ _ZTV14Actor_Derived4 kind:data(any) addr:0x0211465c
 _ZTV14Actor_Derived6 kind:data(any) addr:0x021146b8
 _ZTV14Actor_Derived7 kind:data(any) addr:0x02114718
 _ZTV14Actor_Derived5 kind:data(any) addr:0x02114778
-_ZTV19data_ov031_021147e0 kind:data(any) addr:0x021147d8
-data_ov031_02114804 kind:data(any) addr:0x02114804
-data_ov031_0211480c kind:data(any) addr:0x0211480c
+_ZTV15UnkActorSystem4 kind:data(any) addr:0x021147d8
+@7545 kind:data(byte[5]) addr:0x02114804 local
+@7546 kind:data(any) addr:0x0211480c local
 _ZTV19ActorProfileUnkSWCH kind:data(any) addr:0x02114818
 _ZTV12ActorUnkSWCH kind:data(any) addr:0x0211483c
 _ZTV19data_ov031_021148a0 kind:data(any) addr:0x02114898 ambiguous

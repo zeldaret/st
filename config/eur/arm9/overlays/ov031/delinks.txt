@@ -378,8 +378,10 @@ src/031_Land/UnkActorSystem3_031.cpp:
     complete
     .text       start:0x020f7794 end:0x020f7840
 
-src/031_Land/code_020f7840_031.cpp:
+src/031_Land/UnkActorSystem4_031.cpp:
+    complete
     .text       start:0x020f7840 end:0x020f7a84
+    .data       start:0x021147d8 end:0x02114818
 
 src/031_Land/Actor/ActorUnkSWCH.cpp:
     complete
