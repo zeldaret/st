@@ -104,15 +104,15 @@ void UnkStruct_027e0ce0_1C::func_ov001_020bccec() {
             } else if (var_r5 == 1) {
                 if (value == 12 && gOverlayManager.IsBossDeago()) {
                     canLoadAnimation = true;
-                } else if (value == 13 && data_027e09a4->CurrentSceneIndex() == 0x24) {
+                } else if (value == 13 && data_027e09a4->CurrentSceneIndex() == SceneIndex_b_last1) {
                     canLoadAnimation = true;
                 }
             } else if (var_r5 == 2) {
-                if (value == 11 && data_027e09a4->CurrentSceneIndex() == 0x28) {
+                if (value == 11 && data_027e09a4->CurrentSceneIndex() == SceneIndex_f_hyral) {
                     canLoadAnimation = true;
-                } else if (value == 14 && data_027e09a4->CurrentSceneIndex() == 0x25) {
+                } else if (value == 14 && data_027e09a4->CurrentSceneIndex() == SceneIndex_b_last2) {
                     canLoadAnimation = true;
-                } else if (value == 15 && data_027e09a4->CurrentSceneIndex() == 0x27) {
+                } else if (value == 15 && data_027e09a4->CurrentSceneIndex() == SceneIndex_b_last23) {
                     canLoadAnimation = true;
                 }
             } else {

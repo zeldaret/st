@@ -843,14 +843,14 @@ public:
 class AdventureModeManager_1B0 : public GameModeManagerBase_104 {
 public:
     /* 1C */ UnkStruct_ov019_020d24c8_28_258 mUnk_1C;
-    /* 34 */ PAD(0x34, 0x50);
+    /* 34 */ UnkStruct_ov019_020d24c8_28_258 mUnk_34;
+    /* 4C */ bool mUnk_4C;
     /* 50 */
 
     AdventureModeManager_1B0(); // overlay 31
     void func_ov031_0210fad0();
 
     // data_ov031_02116358
-    /* 00 */ virtual ~AdventureModeManager_1B0() override;
     /* 08 */ virtual void vfunc_08(Input* pButtons, TouchControl* pTouchControl) override;
     /* 10 */ virtual void vfunc_10(unk8* param1) override;
 };

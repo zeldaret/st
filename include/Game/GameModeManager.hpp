@@ -75,8 +75,8 @@ public:
     /* 00 (vtable) */
     /* 04 (base) */
     /* 0C */ GameModeManagerBase_104_0C mUnk_0C;
-    /* 18 */ bool mUnk_18;
-    /* 19 */ bool mUnk_19;
+    /* 18 */ bool mUnk_18; // do a screen?
+    /* 19 */ bool mUnk_19; // do a screen?
     /* 1A */ bool mUnk_1A;
     /* 1C */
 

@@ -6308,7 +6308,7 @@ from:0x0210fa44 kind:arm_call to:0x02061ac4 module:overlay(0)
 from:0x0210fa4c kind:arm_call to:0x02011ff4 module:main
 from:0x0210fa60 kind:arm_call to:0x02061ae4 module:overlay(0)
 from:0x0210fa98 kind:arm_call to:0x0205fc20 module:overlay(0)
-from:0x0210facc kind:load to:0x02116358 module:overlay(31)
+from:0x0210facc kind:load to:0x02116350 module:overlay(31) add:0x8
 from:0x0210faf8 kind:arm_call to:0x01ffd400 module:itcm
 from:0x0210fb0c kind:arm_call to:0x01ffd400 module:itcm
 from:0x0210fb80 kind:arm_call to:0x0205fc20 module:overlay(0)

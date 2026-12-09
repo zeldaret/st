@@ -119,7 +119,7 @@ void PlayerLinkActor_A0_38_18::vfunc_00() {
 THUMB_BEGIN
 
 PlayerLinkActor_A0_38::PlayerLinkActor_A0_38() :
-    mUnk_00(SUBSCREEN_WIDTH / 2, SUBSCREEN_HEIGHT / 2),
+    mUnk_00(GX_LCD_SIZE_X / 2, GX_LCD_SIZE_Y / 2),
     mUnk_04(this),
     mUnk_18(this) {
     this->func_ov024_020d19d8();

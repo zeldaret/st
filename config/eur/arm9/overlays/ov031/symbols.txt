@@ -1944,10 +1944,10 @@ _ZN19func_ov031_0210fa28D1Ev kind:function(arm,size=0x14) addr:0x0210fa28
 _ZN19func_ov031_0210fa3cD0Ev kind:function(arm,size=0x1c) addr:0x0210fa3c
 _ZN24AdventureModeManager_1B0C1Ev kind:function(arm,size=0x78) addr:0x0210fa58
 _ZN24AdventureModeManager_1B019func_ov031_0210fad0Ev kind:function(arm,size=0x114) addr:0x0210fad0
-func_ov031_0210fbe4 kind:function(arm,size=0x4) addr:0x0210fbe4
-func_ov031_0210fbe8 kind:function(arm,size=0x104) addr:0x0210fbe8
-_ZN19func_ov031_0210fcecD1Ev kind:function(arm,size=0x14) addr:0x0210fcec
-_ZN19func_ov031_0210fd00D0Ev kind:function(arm,size=0x1c) addr:0x0210fd00
+_ZN24AdventureModeManager_1B08vfunc_08EP5InputP12TouchControl kind:function(arm,size=0x4) addr:0x0210fbe4
+_ZN24AdventureModeManager_1B08vfunc_10EPc kind:function(arm,size=0x104) addr:0x0210fbe8
+_ZN24AdventureModeManager_1B0D1Ev kind:function(arm,size=0x14) addr:0x0210fcec
+_ZN24AdventureModeManager_1B0D0Ev kind:function(arm,size=0x1c) addr:0x0210fd00
 data_ov031_0210fd1c kind:data(any) addr:0x0210fd1c ambiguous
 data_ov031_0210fd88 kind:data(any) addr:0x0210fd88 ambiguous
 data_ov031_02110250 kind:data(any) addr:0x02110250 ambiguous
@@ -2052,7 +2052,7 @@ data_ov031_02110f3c kind:data(any) addr:0x02110f3c
 data_ov031_02110f4c kind:data(any) addr:0x02110f4c
 data_ov031_02110f60 kind:data(any) addr:0x02110f60
 data_ov031_02110f74 kind:data(any) addr:0x02110f74
-data_ov031_02110f88 kind:data(any) addr:0x02110f88
+data_ov031_02110f88 kind:data(any) addr:0x02110f88 local
 __sinit_code_020db0fc_031.cpp kind:function(arm,size=0x18) addr:0x02110fd0 local
 __sinit_UnkStruct_ItemManager_20_0C_031.cpp kind:function(arm,size=0x10) addr:0x02110fe8 local
 __sinit_ActorBomb.cpp kind:function(arm,size=0x50) addr:0x02110ff8 local
@@ -2492,7 +2492,7 @@ _ZTV24AdventureModeManager_194 kind:data(any) addr:0x021162e4
 _ZTV15UICounter_Items kind:data(any) addr:0x02116314
 data_ov031_0211632c kind:data(any) addr:0x0211632c
 data_ov031_02116340 kind:data(any) addr:0x02116340 ambiguous
-data_ov031_02116358 kind:data(any) addr:0x02116358
+_ZTV24AdventureModeManager_1B0 kind:data(byte[0x24]) addr:0x02116350
 data_ov031_02116380 kind:bss addr:0x02116380
 _ZGVN15ProfileInstanceI16ActorProfileBombE8sProfileE kind:bss addr:0x02116404
 @10775 kind:bss addr:0x02116408 local

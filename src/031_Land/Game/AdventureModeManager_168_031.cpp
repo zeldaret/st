@@ -194,7 +194,7 @@ void AdventureModeManager_168::func_ov031_0210dd64(unk32 param1) {
         this->mUnk_1C->Detach();
     }
 
-    if (data_027e09a4->GetCurrentCourseEntry()->unk_10 == 0x06 && data_027e09a4->CurrentSceneIndex() == 0x45) {
+    if (data_027e09a4->GetCurrentCourseEntry()->unk_10 == 0x06 && data_027e09a4->CurrentSceneIndex() == SceneIndex_f_trnnpc) {
         UnkStruct_027e0cd8_04* temp_r3 = gpCourseManager->mUnk_04;
 
         if (temp_r3->mUnk_40[temp_r3->mUnk_10][temp_r3->mUnk_11] != 0x03) {

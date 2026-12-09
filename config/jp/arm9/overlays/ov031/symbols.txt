@@ -1945,10 +1945,10 @@ _ZN19func_ov031_0210fa28D1Ev kind:function(arm,size=0x14) addr:0x02111798
 _ZN19func_ov031_0210fa3cD0Ev kind:function(arm,size=0x1c) addr:0x021117ac
 _ZN24AdventureModeManager_1B0C1Ev kind:function(arm,size=0x78) addr:0x021117c8
 _ZN24AdventureModeManager_1B019func_ov031_0210fad0Ev kind:function(arm,size=0x114) addr:0x02111840
-func_ov031_0210fbe4 kind:function(arm,size=0x4) addr:0x02111954
-func_ov031_0210fbe8 kind:function(arm,size=0x104) addr:0x02111958
-_ZN19func_ov031_0210fcecD1Ev kind:function(arm,size=0x14) addr:0x02111a5c
-_ZN19func_ov031_0210fd00D0Ev kind:function(arm,size=0x1c) addr:0x02111a70
+_ZN24AdventureModeManager_1B08vfunc_08EP5InputP12TouchControl kind:function(arm,size=0x4) addr:0x02111954
+_ZN24AdventureModeManager_1B08vfunc_10EPc kind:function(arm,size=0x104) addr:0x02111958
+_ZN24AdventureModeManager_1B0D1Ev kind:function(arm,size=0x14) addr:0x02111a5c
+_ZN24AdventureModeManager_1B0D0Ev kind:function(arm,size=0x1c) addr:0x02111a70
 data_ov031_02111a8c kind:data(any) addr:0x02111a8c ambiguous
 data_ov031_02111fe4 kind:data(any) addr:0x02111fe4 ambiguous
 data_ov031_021123b0 kind:data(any) addr:0x021123b0

@@ -40,8 +40,8 @@ void UnkStruct_027e0ce0_40_Base::func_ov001_020bc0e0(bool param1) {
     }
 
     this->mUnk_094.mUnk_5C   = 0;
-    this->mUnk_094.mUnk_60.x = SUBSCREEN_WIDTH / 2;
-    this->mUnk_094.mUnk_60.y = SUBSCREEN_HEIGHT / 2;
+    this->mUnk_094.mUnk_60.x = GX_LCD_SIZE_X / 2;
+    this->mUnk_094.mUnk_60.y = GX_LCD_SIZE_Y / 2;
     this->mUnk_094.mUnk_64   = 0;
     this->mUnk_094.mUnk_65   = 0;
     this->mUnk_094.mUnk_66   = 0;
