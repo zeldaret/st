@@ -1,59 +1,112 @@
-//! TODO: This file was generated automatically and might contain errors
-
 #pragma once
 
 #include "Actor/Actor.hpp"
 #include "Actor/ActorProfile.hpp"
+#include "Actor/ActorSpinut.hpp"
+#include "Physics/Sphere.hpp"
+#include "Render/ModelRender.hpp"
+#include "Unknown/UnkStruct_027e0ce0.hpp"
 #include "global.h"
+#include "math.hpp"
+#include "nitro/fx.h"
+#include "nns/g3d/g3d.h"
 #include "types.h"
 
-class ActorUnkSTTG_C4 : public Actor_C4 {
-public:
-    ActorUnkSTTG_C4(Actor* param1);
+struct ActorUnkSTTG;
 
-    /* 00 */ virtual bool vfunc_00(RefStruct ref, bool param2) override;
-    /* 04 */ virtual bool vfunc_04() override;
-    /* 08 */ virtual bool vfunc_08() override;
-    /* 0C */ virtual bool vfunc_0C(VecFx32* param1) override;
+class UnkStruct_ov094_02177670 : public ModelRender_ov000_020b1a1c {
+public:
+    /* 00 (vtable) */
+    /* 60 */ ActorUnkSTTG* mUnk_60;
+
+    UnkStruct_ov094_02177670(G3d_Model* pModel, ActorUnkSTTG* actor) :
+        ModelRender_ov000_020b1a1c(pModel),
+        mUnk_60(actor) {};
+
+    /* 1C */ virtual void vfunc_1C(G3d_RenderState* param1) override;
 };
+
+class UnkStruct_ov094_02177610 : public UnkStruct_ov031_Items_00_Base {
+public:
+    /* 00 (vtable) */
+    /* 04 */ VecFx32* mUnk_04;
+
+    UnkStruct_ov094_02177610(VecFx32* param1) :
+        mUnk_04(param1) {}
+
+    // /* 00 */ virtual ~UnkStruct_ov094_02177610();
+    /* 08 */ virtual bool vfunc_08(const UnkStruct_ov031_020f3310* param1, unk32 param2) override;
+};
+
+class UnkStruct_ov094_02177600 : public Actor_9C {
+public:
+    /* 00 (vtable) */
+    /* 20 */ ActorUnkSTTG* mUnk_20;
+
+    UnkStruct_ov094_02177600(ActorUnkSTTG* actor) :
+        Actor_9C(),
+        mUnk_20(actor) {};
+
+    /* 04 */ virtual unk32 vfunc_04(RefStruct param1, unk32 param2, unk32 param3, unk32* param4) override;
+};
+
+typedef enum ActorUnkSTTGState_ {
+    ActorUnkSTTGState_0,
+    ActorUnkSTTGState_1,
+    ActorUnkSTTGState_2,
+    ActorUnkSTTGState_3,
+    ActorUnkSTTGState_Max
+} ActorUnkSTTGState;
 
 class ActorUnkSTTG : public Actor {
 public:
-    /* 00 (base) */
-    /* 94 */
+    /* 000 (base) */
+    /* 094 */ UnkStruct_ov094_02177670 mUnk_94;
+    /* 0F8 */ u16 mUnk_F8;
+    /* 0FA */ u16 mUnk_FA;
+    /* 0FC */ unk32 mUnk_FC;
+    /* 100 */ unk32 mUnk_100;
+    /* 104 */ unk32 mUnk_104;
+    /* 108 */ unk32 mUnk_108;
+    /* 10C */ UnkStruct_ov094_02177600 mUnk_10C;
+    /* 130 */ MtxFx33 mUnk_130;
+    /* 154 */ Sphere mUnk_154;
+    /* 164 */ VecFx32Cpp mUnk_164;
+    /* 170 */ VecFx32Cpp mUnk_170;
+    /* 17C */ fx32 mUnk_17C;
+    /* 180 */ unk32 mUnk_180;
+    /* 184 */ unk32 mUnk_184;
+    /* 188 */ Timer mUnk_188;
+    /* 18C */ Timer mUnk_18C;
+    /* 190 */ unk16 mUnk_190;
+    /* 192 */ bool mUnk_192;
 
     ActorUnkSTTG();
 
-    /* 4C */ virtual ~ActorUnkSTTG() override;
+    /* 18 */ virtual bool Init(unk32 param1) override;
+    /* 1C */ virtual void Setup() override;
+    /* 20 */ virtual void Update() override;
+    /* 24 */ virtual void vfunc_24() override;
+    /* 2C */ virtual void vfunc_2C(unk32 param1) override;
 
-    void func_ov094_0216a4a0(void);
-    void func_ov094_0216a4fc(void);
-    void func_ov094_0216a5d4(void);
-    void func_ov094_0216a600(void);
-    void func_ov094_0216a74c(void);
-    void func_ov094_0216a760(void);
-    void func_ov094_0216a768(void);
-    void func_ov094_0216a788(void);
+    void func_ov094_0216a760(ActorUnkSTTGState state);
     void func_ov094_0216a84c(void);
     void func_ov094_0216a870(void);
     void func_ov094_0216a928(void);
     void func_ov094_0216aa78(void);
-    void func_ov094_0216aae4(void);
-    void func_ov094_0216ab34(void);
+    bool func_ov094_0216ab34(void);
     void func_ov094_0216ada8(void);
-    void func_ov094_0216aec0(void);
-    void func_ov094_0216aee8(void);
-    void func_ov094_0216b150(void);
-    void func_ov094_0216b188(void);
-    void func_ov094_0216b1a4(void);
+    static void func_ov094_0216aec0(VecFx32* vec, ActorUnkSTTG* actor);
+    bool func_ov094_0216aee8(void);
+    static void func_ov094_0216b150(VecFx32* vec, ActorUnkSTTG* actor);
 };
 
 class ActorProfileUnkSTTG : public ActorProfile_Derived1 {
 public:
     /* 00 (base) */
+    /* D8 */
 
     ActorProfileUnkSTTG();
-    ~ActorProfileUnkSTTG();
 
     /* 0C */ virtual Actor* Create();
 

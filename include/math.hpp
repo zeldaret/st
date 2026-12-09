@@ -59,6 +59,9 @@ struct VecFx32Cpp {
     VecFx32Cpp(VecFx32 vec) {
         this->vec = vec;
     }
+    VecFx32Cpp(VecFx32* vec) {
+        VecFx32_Copy(vec, &this->vec);
+    }
 
     VecFx32* operator&() {
         return &this->vec;
