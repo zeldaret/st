@@ -3679,7 +3679,7 @@ _ZTV14ActorEventIcon kind:data(any) addr:0x020b3410
 _ZTV19ActorProfileUnkEFIK kind:data(any) addr:0x020b346c
 _ZTV12ActorUnkEFIK kind:data(any) addr:0x020b3490
 _ZTV19data_ov000_020b34f8 kind:data(any) addr:0x020b34f0
-data_ov000_020b34c4 kind:data(any) addr:0x020b3504
+_ZTV24UnkStruct_ov000_020b34c4 kind:data(any) addr:0x020b34fc
 _ZTV25MapObjectProfile_Derived4 kind:data(any) addr:0x020b3508
 _ZTV25MapObjectProfile_Derived3 kind:data(any) addr:0x020b3524
 _ZTV25MapObjectProfile_Derived2 kind:data(any) addr:0x020b3540

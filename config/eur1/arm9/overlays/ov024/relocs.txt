@@ -928,13 +928,13 @@ from:0x020c95c0 kind:thumb_call_arm to:0x0201ced8 module:main
 from:0x020c95d8 kind:thumb_call_arm to:0x01fff520 module:itcm
 from:0x020c95e6 kind:thumb_call_arm to:0x0210baf4 module:overlay(31)
 from:0x020c95f0 kind:load to:0x0204a110 add:0xda8 module:main
-from:0x020c95f4 kind:load to:0x020b3504 module:overlay(0)
+from:0x020c95f4 kind:load to:0x020b34fc module:overlay(0) add:0x8
 from:0x020c95f8 kind:load to:0x027e0ce8 module:dtcm
 from:0x020c9608 kind:thumb_call_arm to:0x0201cf30 module:main
 from:0x020c9620 kind:thumb_call_arm to:0x01fff520 module:itcm
 from:0x020c962e kind:thumb_call_arm to:0x0210bb10 module:overlay(31)
 from:0x020c9638 kind:load to:0x0204a110 add:0xda8 module:main
-from:0x020c963c kind:load to:0x020b3504 module:overlay(0)
+from:0x020c963c kind:load to:0x020b34fc module:overlay(0) add:0x8
 from:0x020c9640 kind:load to:0x027e0ce8 module:dtcm
 from:0x020c9650 kind:arm_call to:0x0201bacc module:main
 from:0x020c9658 kind:arm_call to:0x02011ff4 module:main
