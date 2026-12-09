@@ -8,7 +8,6 @@
 #include "Course/CourseManager.hpp"
 #include "Unknown/UnkStruct_027e09a8.hpp"
 #include "Unknown/UnkStruct_027e0cec.hpp"
-#include "Unknown/UnkStruct_027e0d28.hpp"
 #include "flags.h"
 #include "math.hpp"
 #include "nitro/fx.h"
@@ -206,7 +205,7 @@ void ActorUnkSTTG::func_ov094_0216a84c(void) {
 }
 
 void ActorUnkSTTG::func_ov094_0216a870(void) {
-    if (ActorUnkSGMG::func_ov030_0214dbb4(data_027e0d28, &mUnk_170.vec, &mUnk_F8)) {
+    if (gpActorUnkSGMG->func_ov030_0214dbb4(&mUnk_170.vec, &mUnk_F8)) {
         SET_FLAG(mFlags, 1);
         this->func_ov000_0209862c(4);
 
@@ -242,7 +241,7 @@ void ActorUnkSTTG::func_ov094_0216a928(void) {
     }
 
     if (mUnk_184 != 0) {
-        if (data_027e0d28->mUnk_B4 - mUnk_184 >= 0) {
+        if (gpActorUnkSGMG->mUnk_B4 - mUnk_184 >= 0) {
             this->func_ov094_0216a760(ActorUnkSTTGState_3);
         }
         return;
@@ -253,7 +252,7 @@ void ActorUnkSTTG::func_ov094_0216a928(void) {
     VEC_Subtract(&mUnk_170.vec, &vec2, &vec2);
 
     if (VEC_DotProduct(&vec2, &vec1) < 0) {
-        mUnk_184 = data_027e0d28->mUnk_B4;
+        mUnk_184 = gpActorUnkSGMG->mUnk_B4;
     }
 }
 
@@ -441,7 +440,7 @@ bool ActorUnkSTTG::func_ov094_0216aee8(void) {
             }
 
             data_027e0cec->func_ov000_0209feac(tmp3, &vec5, 2, 0, 0);
-            ActorUnkSGMG::func_ov030_0214dc30(data_027e0d28, data_ov094_02175f78[mUnk_5C.mParams[0]], tmp4);
+            gpActorUnkSGMG->func_ov030_0214dc30(data_ov094_02175f78[mUnk_5C.mParams[0]], tmp4);
 
             return mUnk_192;
         }

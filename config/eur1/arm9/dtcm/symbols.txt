@@ -122,7 +122,7 @@ data_027e0d18 kind:bss addr:0x027e0d18
 data_027e0d1c kind:bss addr:0x027e0d1c
 data_027e0d20 kind:bss addr:0x027e0d20
 data_027e0d24 kind:bss addr:0x027e0d24
-data_027e0d28 kind:bss addr:0x027e0d28
+gpActorUnkSGMG kind:bss addr:0x027e0d28
 data_027e0d2c kind:bss addr:0x027e0d2c
 data_027e0d30 kind:bss addr:0x027e0d30
 data_027e0d34 kind:bss addr:0x027e0d34

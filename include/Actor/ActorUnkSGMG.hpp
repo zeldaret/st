@@ -4,7 +4,6 @@
 
 #include "Actor/Actor.hpp"
 #include "Actor/ActorProfile.hpp"
-#include "Unknown/UnkStruct_027e0d28.hpp"
 #include "global.h"
 #include "types.h"
 
@@ -21,7 +20,8 @@ public:
 class ActorUnkSGMG : public Actor {
 public:
     /* 00 (base) */
-    /* 94 */
+    /* 94 */ PAD(0x94, 0xB4);
+    /* B4 */ unk32 mUnk_B4;
 
     ActorUnkSGMG();
 
@@ -29,11 +29,13 @@ public:
 
     void func_ov030_0214d8d0(void);
     void func_ov030_0214d8e0(void);
-    static unk32 func_ov030_0214dbb4(UnkStruct_027e0d28*, VecFx32*, u16*); // Probably belong to UnkStruct_027e0d28
-    static void func_ov030_0214dc30(UnkStruct_027e0d28*, unk32, unk32);    // Probably belong to UnkStruct_027e0d28
+    unk32 func_ov030_0214dbb4(VecFx32*, u16*);
+    void func_ov030_0214dc30(unk32, unk32);
     void func_ov030_0214dc80(void);
     void func_ov030_0214dc90(void);
 };
+
+extern ActorUnkSGMG* gpActorUnkSGMG;
 
 class ActorProfileUnkSGMG : public ActorProfile {
 public:
