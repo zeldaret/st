@@ -872,9 +872,10 @@ void PlayerGet::vfunc_10(LinkState state, unk32 param2) {
                         }
 
                         if (var_r5_2 != MapObjectId_None) {
-                            data_ov000_020b34c4.mUnk_04    = var_r5_2;
-                            MapObjectChestBase** temp_r0_6 = (MapObjectChestBase**) gpMapObjManager->func_01fff520(
-                                &data_ov000_020b34c4, gpMapObjManager->mMapObjTable);
+                            UnkStruct_ov000_020b34c4 local_24(var_r5_2);
+
+                            MapObjectChestBase** temp_r0_6 =
+                                (MapObjectChestBase**) gpMapObjManager->func_01fff520(&local_24, gpMapObjManager->mMapObjTable);
 
                             if ((MapObject**) temp_r0_6 == gpMapObjManager->mUnk_08) {
                                 (*temp_r0_6)->func_ov031_02103878();

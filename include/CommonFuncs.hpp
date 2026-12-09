@@ -66,6 +66,7 @@ struct UnkStruct_027e0cd8_10;
 struct AdventureModeManager_168_14;
 struct AdventureModeManager_168_1C;
 struct AdventureModeManager_188_0C;
+struct AdventureModeManager_194_0C;
 
 union Vec2bCpp;
 union Vec3s;
@@ -356,6 +357,10 @@ AdventureModeManager_184_14* func_ov010_020b88c4(void*);
 AdventureModeManager_18C_10* func_ov011_020b6520(void*, int);
 void func_ov011_020b84f0(s16* param1, void*, unk32 param2);
 AdventureModeManager_190_10* func_ov011_020b8e54(void*, int);
+
+// overlay 12
+void func_ov012_020b7e94();
+AdventureModeManager_194_0C* func_ov012_020b6520(void*);
 
 // overlay 14
 unk32 func_ov014_020b6520(void*, int, int);

@@ -699,17 +699,31 @@ public:
     /* C8 */
 };
 
+class AdventureModeManager_194_14 : public UnkStruct_0204a060_Base {
+public:
+    /* 00 (base) */
+    /* 24 */
+
+    // data_ov031_02116284
+    /* 0C */ virtual void vfunc_0C(void);
+};
+
 class AdventureModeManager_194 : public FileSelectManager_UnkDrawBase {
 public:
     /* 00 (base) */
     /* 0C */ AdventureModeManager_194_0C* mUnk_0C;
-    /* 10 */ PAD(0x10, 0x48);
+    /* 10 */ GameModeManagerBase_104* mUnk_10;
+    /* 14 */ AdventureModeManager_194_14 mUnk_14;
+    /* 38 */ bool mUnk_38;
+    /* 39 */ bool mUnk_39;
+    /* 3C */ unk32 mUnk_3C;
+    /* 40 */ Vec2s mUnk_40;
+    /* 44 */ unk16 mUnk_44;
     /* 48 */
 
     AdventureModeManager_194(GameModeManagerBase_104* param1);
 
     // data_ov031_021162ec
-    /* 00 */ virtual ~AdventureModeManager_194() override;
     /* 08 */ virtual void vfunc2_08(unk32 param1) override;
     /* 0C */ virtual void vfunc2_0C(unk32 param1) override;
     /* 10 */ virtual void vfunc_54(unk32 param1, unk32 param2) override;
@@ -717,6 +731,11 @@ public:
     /* 1C */ virtual void vfunc_5C(unk32 param1) override;
     /* 20 */ virtual void vfunc_58(unk32 param1, unk32 param2) override;
     /* 24 */ virtual void vfunc_60() override;
+
+    // overlay 31
+    void func_ov031_0210e9b4(bool doBottomScreen, bool doTopScreen);
+    void func_ov031_0210e9f4();
+    void func_ov031_0210ea30();
 };
 
 class AdventureModeManager_198 : public FileSelectManager_UnkDrawBase {
@@ -981,7 +1000,7 @@ public:
     /* 188 */ AdventureModeManager_188* mUnk_188;
     /* 18C */ AdventureModeManager_18C* mUnk_18C; // related to world map?
     /* 190 */ AdventureModeManager_190* mUnk_190; // related to world map?
-    /* 194 */ AdventureModeManager_194* mUnk_194;
+    /* 194 */ AdventureModeManager_194* mUnk_194; // related to pan flute?
     /* 198 */ AdventureModeManager_198* mUnk_198;
     /* 19C */ AdventureModeManager_19C* mUnk_19C;
     /* 1A0 */ AdventureModeManager_1A0* mUnk_1A0;
