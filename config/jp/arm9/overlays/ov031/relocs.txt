@@ -3211,7 +3211,7 @@ from:0x020f7998 kind:arm_call to:0x01ffb974 module:itcm
 from:0x020f7ae4 kind:arm_call to:0x01ffb9cc module:itcm
 from:0x020f7b50 kind:load to:0x027e09bc module:dtcm
 from:0x020f7b54 kind:load to:0x027e0964 module:dtcm
-from:0x020f7b58 kind:load to:0x027e0970 module:dtcm
+from:0x020f7b58 kind:load to:0x027e0964 add:0xc module:dtcm
 from:0x020f7b60 kind:load to:0x027e095c module:dtcm
 from:0x020f7b70 kind:load to:0x0203feb0 module:main
 from:0x020f7b80 kind:arm_call to:0x02099c30 module:overlay(0)

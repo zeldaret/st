@@ -71,8 +71,6 @@ data_027e0958 kind:bss addr:0x027e0958
 data_027e095c kind:bss addr:0x027e095c
 data_027e0960 kind:bss addr:0x027e0960
 data_027e0964 kind:bss addr:0x027e0964
-data_027e0970 kind:bss addr:0x027e0970
-data_027e0988 kind:bss addr:0x027e0988
 gpCurrentGameModeMgr kind:bss addr:0x027e0994
 data_027e0998 kind:bss addr:0x027e0998
 data_027e099c kind:bss addr:0x027e099c

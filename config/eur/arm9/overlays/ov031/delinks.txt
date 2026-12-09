@@ -337,8 +337,10 @@ src/031_Land/Actor/ActorItemWhipBase_031.cpp:
     .rodata     start:0x02110b70 end:0x02110b90
     .data       start:0x0211441c end:0x0211449c
 
-src/031_Land/Actor/code_020f46c0_031.cpp:
+src/031_Land/Actor/Actor_Derived3_031.cpp:
+    complete
     .text       start:0x020f46ac end:0x020f6108
+    .data       start:0x0211449c end:0x02114504
 
 src/031_Land/Actor/ActorUnkNTTZ.cpp:
     complete
@@ -349,7 +351,11 @@ src/031_Land/Actor/ActorUnkNTTZ.cpp:
     .bss        start:0x02116b08 end:0x02116b54
 
 src/031_Land/Actor/Actor_C4_031.cpp:
+    complete
     .text       start:0x020f6284 end:0x020f638c
+    .ctor       start:0x021127e0 end:0x021127e4
+    .init       start:0x02111638 end:0x0211165c
+    .data       start:0x02114584 end:0x021145a4
 
 src/031_Land/code_020f638c_031.cpp:
     .text       start:0x020f638c end:0x020f6834

@@ -3206,7 +3206,7 @@ from:0x020f5ed8 kind:arm_call to:0x01ffb974 module:itcm
 from:0x020f6024 kind:arm_call to:0x01ffb9cc module:itcm
 from:0x020f6090 kind:load to:0x027e09bc module:dtcm
 from:0x020f6094 kind:load to:0x027e0964 module:dtcm
-from:0x020f6098 kind:load to:0x027e0970 module:dtcm
+from:0x020f6098 kind:load to:0x027e0964 add:0xc module:dtcm
 from:0x020f60a0 kind:load to:0x027e095c module:dtcm
 from:0x020f60b0 kind:load to:0x0203e93c module:main
 from:0x020f60c0 kind:arm_call to:0x02098468 module:overlay(0)
