@@ -686,7 +686,7 @@ config.libs = [
             Object("031_Land/Actor/ActorItemWhipBase_031.cpp"),
             Object("031_Land/Actor/Actor_Derived3_031.cpp"),
             Object("031_Land/Actor/Actor_C4_031.cpp"),
-            Object("031_Land/code_020f638c_031.cpp"),
+            Object("031_Land/ActorUnkZLSL_1690_Base_031.cpp"),
             Object("031_Land/Actor/Actor_Derived5_031.cpp"),
             Object("031_Land/code_020f7794_031.cpp"),
             Object("031_Land/code_020f7840_031.cpp"),

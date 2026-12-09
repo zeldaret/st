@@ -9,9 +9,9 @@
 ActorUnkZLSL_1690::ActorUnkZLSL_1690() {
     this->mUnk_00   = 0x00;
     this->mUnk_04   = 0x00;
-    this->mUnk_0C   = &this->mUnk_1C;
-    this->mUnk_10   = &this->mUnk_83C;
-    this->mUnk_14   = ARRAY_LEN(this->mUnk_83C);
+    this->mUnk_0C   = this->mUnk_1C;
+    this->mUnk_10   = this->mUnk_83C;
+    this->mUnk_14   = sizeof(this->mUnk_83C);
     this->mUnk_105C = 0x1000;
     this->mUnk_1060 = 0x00;
 }

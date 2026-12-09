@@ -122,7 +122,6 @@ void func_0200eab0(G3d_Model*, unk32, unk32);
 void func_0200ef5c(G3d_Model*, unk32);
 void func_0200ef9c(G3d_Model*, unk32);
 UnkResourceStruct2* func_0200f05c(G3d_NameList*, char*);
-unk32 func_0200f218(G3d_NameList*, const char name[16]);
 void* func_02012ec8(unk32, unk16, const char*, size_t*, unk32, u8);
 void* func_02012ee4(const char*, unk32, unk32, size_t*, u8);
 void* func_02012f6c(const char*, size_t*);
@@ -205,6 +204,7 @@ void func_02003f98(unk32 param1, unk32 param2);
 void func_02005030(void* param1);
 void func_020158e8(unk32*, unk16*, unk16*, const VecFx32*, const VecFx32*);
 unk32 func_0200f428(void*, const char*);
+void func_02007430(unk32, unk32, u16*, unk32);
 
 // overlay 0
 void func_ov000_02052238(void*, void*);
