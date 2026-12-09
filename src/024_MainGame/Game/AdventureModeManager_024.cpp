@@ -444,8 +444,8 @@ bool AdventureModeManager::func_ov024_020c5dac() {
         if (!data_027e09b8->func_ov000_020732dc(0) && !data_027e09b8->func_ov000_020732dc(1) &&
             !data_027e09b8->func_ov000_020732dc(3) && !data_027e09b8->func_ov000_020732dc(4)) {
             if (data_0204e5f8.mUnk_00.GetNextTarget() == GetLinkListOrigin(data_0204e5f8.mUnk_00) &&
-                (unk_00 != 1 || this->func_ov024_020c69d0() != 0) &&
-                (data_027e09a4->IsTrain() || this->mUnk_168->func_ov031_0210dfd8() == 0) &&
+                (unk_00 != 1 || this->func_ov024_020c69d0()) &&
+                (data_027e09a4->IsTrain() || !this->mUnk_168->func_ov031_0210dfd8()) &&
                 (!data_027e09a4->IsTrain() || data_ov026_02138d10->func_ov026_020e18fc() != 0)) {
                 return true;
             }
@@ -480,9 +480,9 @@ bool AdventureModeManager::func_ov024_020c5f70() {
         if (this->func_ov024_020c6af4(4) && data_0204a110.mUnk_008 != 1 && !data_027e09b8->func_ov000_020732dc(0) &&
             !data_027e09b8->func_ov000_020732dc(1) && !data_027e09b8->func_ov000_020732dc(4)) {
             if (data_0204e5f8.mUnk_00.GetNextTarget() == GetLinkListOrigin(data_0204e5f8.mUnk_00) &&
-                (unk_00 == 1 || unk_00 - 6 <= 1) && (unk_00 != 1 || this->func_ov024_020c69d0() != 0) &&
+                (unk_00 == 1 || unk_00 - 6 <= 1) && (unk_00 != 1 || this->func_ov024_020c69d0()) &&
                 (data_ov024_020d8660 == NULL || data_ov024_020d8660->mUnk_00 == NULL) &&
-                (data_027e09a4->IsTrain() || this->mUnk_168->func_ov031_0210dfd8() == 0) && !data_027e09a4->IsDarkRealm()) {
+                (data_027e09a4->IsTrain() || !this->mUnk_168->func_ov031_0210dfd8()) && !data_027e09a4->IsDarkRealm()) {
                 return true;
             }
         }
@@ -505,7 +505,7 @@ bool AdventureModeManager::func_ov024_020c60f4() {
     if (var_r4 && this->func_ov024_020c6af4(4) && !data_027e09b8->func_ov000_020732dc(0) &&
         !data_027e09b8->func_ov000_020732dc(1) && !data_027e09b8->func_ov000_020732dc(2) &&
         !data_027e09b8->func_ov000_020732dc(4) && (unk_00 == 1 || unk_00 == 6) &&
-        (unk_00 != 1 || this->func_ov024_020c69d0() != 0) && data_ov024_020d8660->mUnk_00 == NULL &&
+        (unk_00 != 1 || this->func_ov024_020c69d0()) && data_ov024_020d8660->mUnk_00 == NULL &&
         (data_ov024_020d8660 == NULL || data_ov024_020d8660->mUnk_00 == NULL) && !data_027e09a4->IsDarkRealm()) {
         return true;
     }
@@ -754,12 +754,12 @@ void AdventureModeManager::func_ov024_020c699c() {
     }
 }
 
-unk32 AdventureModeManager::func_ov024_020c69d0() {
+bool AdventureModeManager::func_ov024_020c69d0() {
     if (data_027e09a4->IsTrain()) {
-        unk32 uVar2 = 0;
+        bool uVar2 = false;
 
         if (this->mUnk_16C != NULL && this->mUnk_16C->func_ov026_020d8e30() != 0) {
-            uVar2 = 1;
+            uVar2 = true;
         }
 
         return uVar2;

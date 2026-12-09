@@ -63,6 +63,8 @@ struct ActorUnkRCFO_910;
 struct Random;
 struct UnkFileSystem4;
 struct UnkStruct_027e0cd8_10;
+struct AdventureModeManager_168_14;
+struct AdventureModeManager_168_1C;
 
 union Vec2bCpp;
 union Vec3s;
@@ -322,6 +324,12 @@ GameModeManagerBase_104* func_ov003_020b6520(void* param1, void* param2);
 
 // overlay 4
 unk32 func_ov004_020b697c(void*, unk32 param1);
+
+// overlay 5
+void func_ov005_020b6520();
+AdventureModeManager_168_14* func_ov005_020b6d00(void*);
+AdventureModeManager_168_1C* func_ov005_020b6fbc(void*);
+unk32 func_ov005_020b78dc(void*);
 
 // overlay 6
 AdventureModeManager_160_18* func_ov006_020b6ab0(void*, void*);

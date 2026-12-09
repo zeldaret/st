@@ -242,10 +242,31 @@ public:
     /* 1C */ virtual void vfunc_5C(unk32 param1) override;
 };
 
+class AdventureModeManager_168_14 : public GameModeManagerBase_104 {
+public:
+    // overlay 5
+    bool func_ov005_020b6f40();
+    void func_ov005_020b6f68(unk32 param1);
+};
+
+class AdventureModeManager_168_1C : public GameModeManagerBase_104 {
+public:
+    /* 00 (base) */
+    /* 1B */ PAD(0x1B, 0x46);
+    /* 46 */ bool mUnk_46;
+
+    // overlay 5
+    void func_ov005_020b7140();
+};
+
 class AdventureModeManager_168 : public FileSelectManager_UnkDrawBase {
 public:
     /* 00 (base) */
-    /* 0C */ PAD(0x0C, 0x20);
+    /* 0C */ PAD(0x0C, 0x10);
+    /* 10 */ GameModeManagerBase_104* mUnk_10;
+    /* 14 */ AdventureModeManager_168_14* mUnk_14;
+    /* 18 */ unk32 mUnk_18;
+    /* 1C */ AdventureModeManager_168_1C* mUnk_1C;
     /* 20 */ bool mUnk_20;
     /* 21 */ bool mUnk_21;
     /* 24 */
@@ -260,10 +281,12 @@ public:
     /* 1C */ virtual void vfunc_5C(unk32 param1) override;
     /* 20 */ virtual void vfunc_58(unk32 param1, unk32 param2) override;
 
+    // overlay 31
+    void func_ov031_0210dd64(unk32 param1);
     void func_ov031_0210df60(unk32 param1);
-    void func_ov031_0210df70(unk32 param1);
-    unk32 func_ov031_0210dfcc();
-    unk32 func_ov031_0210dfd8();
+    void func_ov031_0210df70(bool param1);
+    bool func_ov031_0210dfcc();
+    bool func_ov031_0210dfd8();
 };
 
 class AdventureModeManager_16C : public FileSelectManager_UnkDrawBase {
@@ -1005,7 +1028,7 @@ public:
     bool func_ov024_020c68ec(unk32 param1, unk32 param2);
     void func_ov024_020c6930();
     bool func_ov024_020c6940(unk32 param1, unk32 param2);
-    unk32 func_ov024_020c69d0();
+    bool func_ov024_020c69d0();
     unk32 func_ov024_020c6a20();
     void func_ov024_020c6a48(unk32 param1, bool param2);
     bool func_ov024_020c6af4(unk32 param1);

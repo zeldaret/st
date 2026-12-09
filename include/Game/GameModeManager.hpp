@@ -67,6 +67,7 @@ public:
 
 class AdventureModeManager_160_14;
 class AdventureModeManager_160_18;
+class AdventureModeManager_168_1C;
 class AdventureModeManager_1B8;
 
 class GameModeManagerBase_104 : public LinkList<GameModeManagerBase_104> {
@@ -89,6 +90,7 @@ public:
     /* 14 */ virtual void vfunc_14(unk8* param1);
     /* 18 */ virtual void vfunc_18(void);
 
+    // overlay 88
     void func_ov088_0217230c();
 };
 
