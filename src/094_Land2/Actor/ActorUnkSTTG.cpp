@@ -27,18 +27,18 @@ void UnkStruct_ov094_02177670::vfunc_1C(G3d_RenderState* param1) {
     }
 }
 
-unk32 UnkStruct_ov094_02177600::vfunc_04(RefStruct param1, unk32 param2, unk32 param3, unk32* param4) {
+bool UnkStruct_ov094_02177600::vfunc_04(RefStruct param1, unk32 param2, unk32 param3, unk32* param4) {
     if (param2 != 6) {
-        return 0;
+        return false;
     }
 
     if (param1.common.type == 0) {
-        return 0;
+        return false;
     }
 
     ActorUnkMNCB* actor = (ActorUnkMNCB*) gpActorManager->func_01fff3b4(param1);
     if (actor == NULL || actor->GetActorId() != ActorId_MNCB) {
-        return 0;
+        return false;
     }
 
     VecFx32 vec1;
@@ -53,17 +53,17 @@ unk32 UnkStruct_ov094_02177600::vfunc_04(RefStruct param1, unk32 param2, unk32 p
 
     fx32 dot = VEC_DotProduct(&vec1, &vec2);
     if ((dot > FX_F32_TO_FX32(0.31f)) || (dot < -FX_F32_TO_FX32(0.31f))) {
-        return 0;
+        return false;
     }
 
     unk32 cosqrt =
         FX_Sqrt(ROUND_FX32(POW_2(vec1.x)) + ROUND_FX32(POW_2(vec1.y)) + ROUND_FX32(POW_2(vec1.z)) - ROUND_FX32(POW_2(dot)));
     if (cosqrt > FX_F32_TO_FX32(0.55f)) {
-        return 0;
+        return false;
     }
 
     Actor_9C::vfunc_04(param1, param2, param3, param4);
-    return 1;
+    return true;
 }
 
 DECL_PROFILE(ActorProfileUnkSTTG);

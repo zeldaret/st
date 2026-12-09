@@ -47,7 +47,7 @@ public:
         Actor_9C(),
         mUnk_20(actor) {};
 
-    /* 04 */ virtual unk32 vfunc_04(RefStruct param1, unk32 param2, unk32 param3, unk32* param4) override;
+    /* 04 */ virtual bool vfunc_04(RefStruct param1, unk32 param2, unk32 param3, unk32* param4) override;
 };
 
 typedef enum ActorUnkSTTGState_ {
