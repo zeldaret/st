@@ -82,7 +82,7 @@ public:
     UnkStruct_020d8698_24_5C_Base() :
         mUnk_80(0x00),
         mUnk_84(0x00) {}
-    UnkStruct_020d8698_24_5C_Base(unk32 param1, const u16* param2, u16 param3, unk32 param4);
+    UnkStruct_020d8698_24_5C_Base(s16 param1, const u16* param2, u16 param3, unk32 param4);
 
     void func_ov000_02065884();
     void func_ov000_0206590c(u16 param1, unk32 param2);
@@ -98,7 +98,7 @@ public:
     /* 98 */ unk32 mUnk_9C;
     /* A0 */
 
-    UnkStruct_020d8698_24_5C(unk32 param1, const u16* param2, u16 param3, unk32 param4);
+    UnkStruct_020d8698_24_5C(s16 param1, const u16* param2, u16 param3, unk32 param4);
 
     void func_ov000_02065b48(unk32 param1, unk32 param2);
     void func_ov000_02065b8c();
