@@ -1005,6 +1005,7 @@ public:
     bool func_ov000_0208be0c(RefStruct param1);
     bool func_ov000_0208be70();
     bool func_ov000_0208bee8();
+    u8 func_ov000_0208bf08();
     bool func_ov000_0208bf34(unk32 param1);
     void func_ov000_0208bf88(unk32 param1);
     void func_ov000_0208bfd0(void* param1, VecFx32* param2, unk32 param3);

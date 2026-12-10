@@ -2049,9 +2049,9 @@ data_ov031_02110f0c kind:data(any) addr:0x02110f0c
 data_ov031_02110f1c kind:data(any) addr:0x02110f1c
 data_ov031_02110f2c kind:data(any) addr:0x02110f2c
 data_ov031_02110f3c kind:data(any) addr:0x02110f3c
-data_ov031_02110f4c kind:data(any) addr:0x02110f4c
-data_ov031_02110f60 kind:data(any) addr:0x02110f60
-data_ov031_02110f74 kind:data(any) addr:0x02110f74
+data_ov031_02110f4c kind:data(any) addr:0x02110f4c local
+data_ov031_02110f60 kind:data(any) addr:0x02110f60 local
+data_ov031_02110f74 kind:data(any) addr:0x02110f74 local
 data_ov031_02110f88 kind:data(any) addr:0x02110f88 local
 __sinit_code_020db0fc_031.cpp kind:function(arm,size=0x18) addr:0x02110fd0 local
 __sinit_UnkStruct_ItemManager_20_0C_031.cpp kind:function(arm,size=0x10) addr:0x02110fe8 local

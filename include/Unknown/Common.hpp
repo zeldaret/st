@@ -283,6 +283,7 @@ public:
 #define BTN_ID_UNK_02 0x02
 
 #define BTN_ID_ITEM 0x03
+#define BTN_ID_UNK_04 0x04
 #define BTN_ID_RETURN 0x05
 
 #define BTN_ID_UNK_08 0x08

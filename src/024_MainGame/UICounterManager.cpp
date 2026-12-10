@@ -865,7 +865,7 @@ void UICounter_Rupees::func_ov024_020ce5cc() {
     this->mUnk_05C.func_ov000_02065b48(data_027e0ce0->mUnk_2C->GetNumRupees(), 1);
 
     if (data_0204a110.mUnk_000 == 1) {
-        switch (func_02015788(this->mUnk_05C.mUnk_94)) {
+        switch (func_02015788(this->mUnk_05C.mAmount)) {
             case 1:
                 this->mUnk_106.x = this->mUnk_05C.mUnk_04 * 3;
                 this->mUnk_106.y = 0;
@@ -1067,7 +1067,7 @@ void UICounter_Cargo::func_ov024_020cef58() {
     this->mUnk_090.func_ov000_02065b48(gpCargoManager->GetCargo()->GetAmount(), 1);
 
     if (data_0204a110.mUnk_000 == 1) {
-        switch (func_02015788(this->mUnk_090.mUnk_94)) {
+        switch (func_02015788(this->mUnk_090.mAmount)) {
             case 1:
                 this->mUnk_218.x = this->mUnk_090.mUnk_04;
                 this->mUnk_218.y = 0;
