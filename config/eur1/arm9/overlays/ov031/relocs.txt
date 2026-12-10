@@ -6099,7 +6099,7 @@ from:0x0210e4e8 kind:arm_call to:0x0210cd58 module:overlay(31)
 from:0x0210e4f4 kind:load to:0x0204a088 module:main
 from:0x0210e4f8 kind:load to:0x027e0ce4 module:dtcm
 from:0x0210e500 kind:load to:0x027e0ce8 module:dtcm
-from:0x0210e508 kind:load to:0x020b34fc module:overlay(0) add:0x8
+from:0x0210e508 kind:load to:0x020b34fc add:0x8 module:overlay(0)
 from:0x0210e51c kind:arm_call to:0x02061648 module:overlay(0)
 from:0x0210e538 kind:arm_call to:0x0201baec module:main
 from:0x0210e56c kind:arm_call to:0x020611dc module:overlay(0)

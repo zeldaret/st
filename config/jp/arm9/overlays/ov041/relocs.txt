@@ -588,7 +588,7 @@ from:0x0212a544 kind:arm_call to:0x02099c78 module:overlay(0)
 from:0x0212a568 kind:arm_call to:0x01fff520 module:itcm
 from:0x0212a598 kind:arm_call to:0x02099c78 module:overlay(0)
 from:0x0212a5a4 kind:load to:0x027e0ce8 module:dtcm
-from:0x0212a5a8 kind:load to:0x020b4cbc module:overlay(0) add:0x8
+from:0x0212a5a8 kind:load to:0x020b4cbc add:0x8 module:overlay(0)
 from:0x0212a5bc kind:load to:0x0209ee2c module:overlay(0)
 from:0x0212a5e8 kind:arm_call to:0x02099c5c module:overlay(0)
 from:0x0212a604 kind:arm_call to:0x01ffedac module:itcm

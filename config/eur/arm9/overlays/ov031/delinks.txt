@@ -353,8 +353,8 @@ src/031_Land/Actor/ActorUnkNTTZ.cpp:
 src/031_Land/Actor/Actor_C4_031.cpp:
     complete
     .text       start:0x020f6284 end:0x020f638c
-    .ctor       start:0x021127e0 end:0x021127e4
     .init       start:0x02111638 end:0x0211165c
+    .ctor       start:0x021127e0 end:0x021127e4
     .data       start:0x02114584 end:0x021145a4
 
 src/031_Land/ActorUnkZLSL_1690_Base_031.cpp:
@@ -706,8 +706,8 @@ src/031_Land/Game/AdventureModeManager_194_031.cpp:
 src/031_Land/UICounter_Items_031.cpp:
     complete
     .text       start:0x0210eae8 end:0x0210f930
-    .data       start:0x02116314 end:0x02116338
     .rodata     start:0x02110f4c end:0x02110f88
+    .data       start:0x02116314 end:0x02116338
 
 src/031_Land/AdventureModeManager_168_14_1C_031.cpp:
     complete
@@ -717,5 +717,5 @@ src/031_Land/AdventureModeManager_168_14_1C_031.cpp:
 src/031_Land/Game/AdventureModeManager_1B0_031.cpp:
     complete
     .text       start:0x0210fa58 end:0x0210fd1c
-    .data       start:0x02116350 end:0x02116380
     .rodata     start:0x02110f88 end:0x02110fd0
+    .data       start:0x02116350 end:0x02116380
