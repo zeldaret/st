@@ -1970,8 +1970,9 @@ data_ov031_02110700 kind:data(any) addr:0x02110700 ambiguous
 data_ov031_02110704 kind:data(any) addr:0x02110704
 data_ov031_02110718 kind:data(any) addr:0x02110718
 data_ov031_02110728 kind:data(any) addr:0x02110728
-data_ov031_02110754 kind:data(any) addr:0x02110754
+data_ov031_02110754 kind:data(any) addr:0x02110750
 data_ov031_02110768 kind:data(any) addr:0x02110768
+data_ov031_02110778 kind:data(any) addr:0x02110778
 data_ov031_0211077c kind:data(any) addr:0x0211077c
 data_ov031_0211077e kind:data(any) addr:0x0211077e
 data_ov031_02110780 kind:data(any) addr:0x02110780
