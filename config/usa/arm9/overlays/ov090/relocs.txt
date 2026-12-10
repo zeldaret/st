@@ -1043,7 +1043,7 @@ from:0x0216f194 kind:arm_call to:0x01ff8e58 module:itcm
 from:0x0216f1a4 kind:arm_call to:0x0200e750 module:main
 from:0x0216f1b4 kind:load to:0x0203e93c module:main
 from:0x0216f1b8 kind:load to:0x027e0130 module:dtcm
-from:0x0216f1bc kind:load to:0x027e0254 module:dtcm
+from:0x0216f1bc kind:load to:0x027e0208 add:0x4c module:dtcm
 from:0x0216f280 kind:arm_call_thumb to:0x01ffa184 module:itcm
 from:0x0216f290 kind:arm_call to:0x01ffa60c module:itcm
 from:0x0216f324 kind:arm_call_thumb to:0x01ffa1a0 module:itcm

@@ -509,7 +509,7 @@ from:0x020dd2d4 kind:arm_call to:0x01ff8e58 module:itcm
 from:0x020dd2f4 kind:arm_call to:0x01ff8e58 module:itcm
 from:0x020dd300 kind:load to:0x0203e93c add:0x3000 module:main
 from:0x020dd304 kind:load to:0x020aa374 module:overlay(0)
-from:0x020dd308 kind:load to:0x027e0254 module:dtcm
+from:0x020dd308 kind:load to:0x027e0208 add:0x4c module:dtcm
 from:0x020dd318 kind:arm_call to:0x0207b6a0 module:overlay(0)
 from:0x020dd320 kind:arm_call_thumb to:0x02057eb4 module:overlay(0)
 from:0x020dd328 kind:arm_call_thumb to:0x0208c6b0 module:overlay(0)

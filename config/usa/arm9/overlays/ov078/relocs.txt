@@ -76,7 +76,7 @@ from:0x02153b6c kind:arm_call_thumb to:0x01ffa1bc module:itcm
 from:0x02153b7c kind:arm_call to:0x01ffa60c module:itcm
 from:0x02153b88 kind:load to:0x027e0964 module:dtcm
 from:0x02153b8c kind:load to:0x0203e93c module:main
-from:0x02153b90 kind:load to:0x027e0254 module:dtcm
+from:0x02153b90 kind:load to:0x027e0208 add:0x4c module:dtcm
 from:0x02153bd0 kind:arm_call to:0x020a0314 module:overlay(0)
 from:0x02153bf8 kind:arm_call to:0x0215a94c module:overlay(78)
 from:0x02153c14 kind:arm_call to:0x02097bcc module:overlay(0)

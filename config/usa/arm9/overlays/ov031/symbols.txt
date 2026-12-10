@@ -2067,8 +2067,8 @@ data_ov031_02110f2c kind:data(any) addr:0x02110f2c
 data_ov031_02110f40 kind:data(any) addr:0x02110f40
 data_ov031_02110f54 kind:data(any) addr:0x02110f54
 data_ov031_02110f68 kind:data(any) addr:0x02110f68
-__sinit_ov031_02110fd0 kind:function(arm,size=0x18) addr:0x02110fb0 local
-__sinit_ov031_02110fe8 kind:function(arm,size=0x10) addr:0x02110fc8 local
+__sinit_code_020db0fc_031.cpp kind:function(arm,size=0x18) addr:0x02110fb0 local
+__sinit_UnkStruct_ItemManager_20_0C_031.cpp kind:function(arm,size=0x10) addr:0x02110fc8 local
 __sinit_ActorBomb.cpp kind:function(arm,size=0x50) addr:0x02110fd8 local
 __sinit_ActorBlast.cpp kind:function(arm,size=0x50) addr:0x02111028 local
 __sinit_ActorUnkTLKT.cpp kind:function(arm,size=0x50) addr:0x02111078 local
@@ -2086,7 +2086,7 @@ __sinit_ActorItemFlower.cpp kind:function(arm,size=0x50) addr:0x021114d8 local
 __sinit_ActorShotArrow.cpp kind:function(arm,size=0x50) addr:0x02111528 local
 __sinit_ActorUnkATTG.cpp kind:function(arm,size=0x50) addr:0x02111578 local
 __sinit_ActorUnkNTTZ.cpp kind:function(arm,size=0x50) addr:0x021115c8 local
-__sinit_ov031_02111638 kind:function(arm,size=0x24) addr:0x02111618 local
+__sinit_Actor_C4_031.cpp kind:function(arm,size=0x24) addr:0x02111618 local
 __sinit_ActorUnkTGTZ.cpp kind:function(arm,size=0x64) addr:0x0211163c local
 __sinit_ActorUnkSWCH.cpp kind:function(arm,size=0x50) addr:0x021116a0 local
 __sinit_ActorUnkSWON.cpp kind:function(arm,size=0x50) addr:0x021116f0 local
@@ -2131,8 +2131,8 @@ __sinit_MapObjectUnkSAND.cpp kind:function(arm,size=0xe0) addr:0x02112560 local
 __sinit_MapObjectUnkSPTB.cpp kind:function(arm,size=0x74) addr:0x02112640 local
 __sinit_MapObjectUnkGSST.cpp kind:function(arm,size=0x50) addr:0x021126b4 local
 __sinit_MapObjectUnkSWFS.cpp kind:function(arm,size=0x70) addr:0x02112704 local
-.p__sinit_ov031_02110fd0 kind:data(word) addr:0x02112774 local
-.p__sinit_ov031_02110fe8 kind:data(word) addr:0x02112778 local
+.p__sinit_code_020db0fc_031.cpp kind:data(word) addr:0x02112774 local
+.p__sinit_UnkStruct_ItemManager_20_0C_031.cpp kind:data(word) addr:0x02112778 local
 .p__sinit_ActorBomb.cpp kind:data(word) addr:0x0211277c local
 .p__sinit_ActorBlast.cpp kind:data(word) addr:0x02112780 local
 .p__sinit_ActorUnkTLKT.cpp kind:data(word) addr:0x02112784 local
@@ -2150,7 +2150,7 @@ __sinit_MapObjectUnkSWFS.cpp kind:function(arm,size=0x70) addr:0x02112704 local
 .p__sinit_ActorShotArrow.cpp kind:data(word) addr:0x021127b4 local
 .p__sinit_ActorUnkATTG.cpp kind:data(word) addr:0x021127b8 local
 .p__sinit_ActorUnkNTTZ.cpp kind:data(word) addr:0x021127bc local
-.p__sinit_ov031_02111638 kind:data(word) addr:0x021127c0 local
+.p__sinit_Actor_C4_031.cpp kind:data(word) addr:0x021127c0 local
 .p__sinit_ActorUnkTGTZ.cpp kind:data(word) addr:0x021127c4 local
 .p__sinit_ActorUnkSWCH.cpp kind:data(word) addr:0x021127c8 local
 .p__sinit_ActorUnkSWON.cpp kind:data(word) addr:0x021127cc local

@@ -223,7 +223,7 @@ from:0x021327b8 kind:load to:0x02136880 module:overlay(52)
 from:0x021327d4 kind:arm_call to:0x02098f88 module:overlay(0)
 from:0x02132844 kind:arm_call to:0x02097c40 module:overlay(0)
 from:0x02132854 kind:load to:0x02136048 module:overlay(52)
-from:0x02132874 kind:arm_call to:0x020d9d34 module:overlays(26,31)
+from:0x02132874 kind:arm_call to:0x020d9d34 module:overlays(31,26)
 from:0x021328b4 kind:arm_call to:0x02130a7c module:overlay(52)
 from:0x021328c8 kind:load to:0x027e0d38 module:dtcm
 from:0x021328cc kind:load to:0x020aed40 module:overlay(0)

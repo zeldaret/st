@@ -1951,12 +1951,12 @@ _ZN24AdventureModeManager_1B0D0Ev kind:function(arm,size=0x1c) addr:0x0210fe30
 data_ov031_0210fe4c kind:data(any) addr:0x0210fe4c ambiguous
 data_ov031_0210fea8 kind:data(any) addr:0x0210fea8 ambiguous
 data_ov031_02110370 kind:data(any) addr:0x02110370 ambiguous
-data_ov031_02110770 kind:data(any) addr:0x02110770
-data_ov031_02110781 kind:data(any) addr:0x02110781
-data_ov031_021107ac kind:data(any) addr:0x021107ac
-data_ov031_021107b4 kind:data(any) addr:0x021107b4
-data_ov031_021107cc kind:data(any) addr:0x021107cc
-data_ov031_0211081c kind:data(any) addr:0x0211081c
+data_ov031_02110640 kind:data(any) addr:0x02110770 local
+data_ov031_02110650 kind:data(any) addr:0x02110780 local
+data_ov031_0211067c kind:data(byte[5]) addr:0x021107ac local
+data_ov031_02110684 kind:data(any) addr:0x021107b4 local
+data_ov031_0211069c kind:data(any) addr:0x021107cc local
+data_ov031_021106ec kind:data(any) addr:0x0211081c local
 data_ov031_0211082c kind:data(any) addr:0x0211082c
 data_ov031_02110830 kind:data(any) addr:0x02110830 ambiguous
 data_ov031_02110834 kind:data(any) addr:0x02110834 ambiguous
@@ -1967,26 +1967,15 @@ data_ov031_02110844 kind:data(any) addr:0x02110844 ambiguous
 data_ov031_02110848 kind:data(any) addr:0x02110848 ambiguous
 data_ov031_0211084c kind:data(any) addr:0x0211084c ambiguous
 data_ov031_02110850 kind:data(any) addr:0x02110850 ambiguous
-data_ov031_02110854 kind:data(any) addr:0x02110854
-data_ov031_02110868 kind:data(any) addr:0x02110868
-data_ov031_02110878 kind:data(any) addr:0x02110878
-data_ov031_021108a4 kind:data(any) addr:0x021108a0
-data_ov031_021108b8 kind:data(any) addr:0x021108b8
-data_ov031_021108c8 kind:data(any) addr:0x021108c8
-data_ov031_021108cc kind:data(any) addr:0x021108cc
-data_ov031_021108ce kind:data(any) addr:0x021108ce
-data_ov031_021108d0 kind:data(any) addr:0x021108d0
-data_ov031_021108d2 kind:data(any) addr:0x021108d2
-data_ov031_021108d4 kind:data(any) addr:0x021108d4
-data_ov031_021108d5 kind:data(any) addr:0x021108d5
-data_ov031_021108d6 kind:data(any) addr:0x021108d6
-data_ov031_021108d8 kind:data(any) addr:0x021108d8
-data_ov031_021108dc kind:data(any) addr:0x021108dc
-data_ov031_021109a4 kind:data(any) addr:0x021109a4
-data_ov031_021109b6 kind:data(any) addr:0x021109b6
-data_ov031_021109c8 kind:data(any) addr:0x021109c8
-data_ov031_021109dc kind:data(any) addr:0x021109dc
-data_ov031_021109f0 kind:data(any) addr:0x021109f0
+data_ov031_02110724 kind:data(any) addr:0x02110854 local
+data_ov031_02110734 kind:data(any) addr:0x02110864 local
+data_ov031_02110770 kind:data(any) addr:0x021108a0 local
+data_ov031_02110798 kind:data(any) addr:0x021108c8 local
+data_ov031_02110874 kind:data(byte[0x12]) addr:0x021109a4 local
+data_ov031_02110886 kind:data(byte[0x12]) addr:0x021109b6 local
+data_ov031_02110898 kind:data(byte[0x12]) addr:0x021109c8 local
+data_ov031_021108ac kind:data(any) addr:0x021109dc local
+data_ov031_021108c0 kind:data(any) addr:0x021109f0 local
 data_ov031_02110a04 kind:data(any) addr:0x02110a04 ambiguous
 data_ov031_02110a08 kind:data(any) addr:0x02110a08 ambiguous
 data_ov031_02110a28 kind:data(any) addr:0x02110a28 ambiguous
@@ -2002,7 +1991,7 @@ data_ov031_021109fc kind:data(any) addr:0x02110b2c local
 data_ov031_02110a10 kind:data(byte[24]) addr:0x02110b40 local
 data_ov031_02110a28 kind:data(byte[24]) addr:0x02110b58 local
 data_ov031_02110a40 kind:data(any) addr:0x02110b70 local
-data_ov031_02110bb0 kind:data(any) addr:0x02110bb0
+data_ov031_02110a80 kind:data(any) addr:0x02110bb0 local
 data_ov031_02110a88 kind:data(any) addr:0x02110bb8 local
 data_ov031_02110bc8_eur1 kind:data(any) addr:0x02110bc8
 data_ov031_02110bcc kind:data(any) addr:0x02110bcc
@@ -2016,8 +2005,8 @@ data_ov031_02110b08 kind:data(any) addr:0x02110c38
 data_ov031_02110b3c kind:data(any) addr:0x02110c6c
 data_ov031_02110b4c kind:data(any) addr:0x02110c7c
 data_ov031_02110b5c kind:data(any) addr:0x02110c8c
-data_ov031_02110ca0 kind:data(any) addr:0x02110ca0
-data_ov031_02110cb0 kind:data(any) addr:0x02110cb0
+data_ov031_02110b70 kind:data(any) addr:0x02110ca0 local
+data_ov031_02110b80 kind:data(any) addr:0x02110cb0 local
 data_ov031_02110b90 kind:data(any) addr:0x02110cc0 local
 data_ov031_02110b94 kind:data(any) addr:0x02110cc4 local
 data_ov031_02110b98 kind:data(any) addr:0x02110cc8 local
@@ -2065,12 +2054,12 @@ data_ov031_0211103c kind:data(any) addr:0x0211103c
 data_ov031_0211104c kind:data(any) addr:0x0211104c
 data_ov031_0211105c kind:data(any) addr:0x0211105c
 data_ov031_0211106c kind:data(any) addr:0x0211106c
-data_ov031_0211107c kind:data(any) addr:0x0211107c
-data_ov031_02111090 kind:data(any) addr:0x02111090
-data_ov031_021110a4 kind:data(any) addr:0x021110a4
-data_ov031_021110b8 kind:data(any) addr:0x021110b8
-__sinit_ov031_02110fd0 kind:function(arm,size=0x18) addr:0x02111100 local
-__sinit_ov031_02110fe8 kind:function(arm,size=0x10) addr:0x02111118 local
+data_ov031_02110f4c kind:data(any) addr:0x0211107c local
+data_ov031_02110f60 kind:data(any) addr:0x02111090 local
+data_ov031_02110f74 kind:data(any) addr:0x021110a4 local
+data_ov031_02110f88 kind:data(any) addr:0x021110b8 local
+__sinit_code_020db0fc_031.cpp kind:function(arm,size=0x18) addr:0x02111100 local
+__sinit_UnkStruct_ItemManager_20_0C_031.cpp kind:function(arm,size=0x10) addr:0x02111118 local
 __sinit_ActorBomb.cpp kind:function(arm,size=0x50) addr:0x02111128 local
 __sinit_ActorBlast.cpp kind:function(arm,size=0x50) addr:0x02111178 local
 __sinit_ActorUnkTLKT.cpp kind:function(arm,size=0x50) addr:0x021111c8 local
@@ -2088,7 +2077,7 @@ __sinit_ActorItemFlower.cpp kind:function(arm,size=0x50) addr:0x02111628 local
 __sinit_ActorShotArrow.cpp kind:function(arm,size=0x50) addr:0x02111678 local
 __sinit_ActorUnkATTG.cpp kind:function(arm,size=0x50) addr:0x021116c8 local
 __sinit_ActorUnkNTTZ.cpp kind:function(arm,size=0x50) addr:0x02111718 local
-__sinit_ov031_02111638 kind:function(arm,size=0x24) addr:0x02111768 local
+__sinit_Actor_C4_031.cpp kind:function(arm,size=0x24) addr:0x02111768 local
 __sinit_ActorUnkTGTZ.cpp kind:function(arm,size=0x64) addr:0x0211178c local
 __sinit_ActorUnkSWCH.cpp kind:function(arm,size=0x50) addr:0x021117f0 local
 __sinit_ActorUnkSWON.cpp kind:function(arm,size=0x50) addr:0x02111840 local
@@ -2133,8 +2122,8 @@ __sinit_MapObjectUnkSAND.cpp kind:function(arm,size=0xe0) addr:0x021126b0 local
 __sinit_MapObjectUnkSPTB.cpp kind:function(arm,size=0x74) addr:0x02112790 local
 __sinit_MapObjectUnkGSST.cpp kind:function(arm,size=0x50) addr:0x02112804 local
 __sinit_MapObjectUnkSWFS.cpp kind:function(arm,size=0x70) addr:0x02112854 local
-.p__sinit_ov031_02110fd0 kind:data(word) addr:0x021128c4 local
-.p__sinit_ov031_02110fe8 kind:data(word) addr:0x021128c8 local
+.p__sinit_code_020db0fc_031.cpp kind:data(word) addr:0x021128c4 local
+.p__sinit_UnkStruct_ItemManager_20_0C_031.cpp kind:data(word) addr:0x021128c8 local
 .p__sinit_ActorBomb.cpp kind:data(word) addr:0x021128cc local
 .p__sinit_ActorBlast.cpp kind:data(word) addr:0x021128d0 local
 .p__sinit_ActorUnkTLKT.cpp kind:data(word) addr:0x021128d4 local
@@ -2152,7 +2141,7 @@ __sinit_MapObjectUnkSWFS.cpp kind:function(arm,size=0x70) addr:0x02112854 local
 .p__sinit_ActorShotArrow.cpp kind:data(word) addr:0x02112904 local
 .p__sinit_ActorUnkATTG.cpp kind:data(word) addr:0x02112908 local
 .p__sinit_ActorUnkNTTZ.cpp kind:data(word) addr:0x0211290c local
-.p__sinit_ov031_02111638 kind:data(word) addr:0x02112910 local
+.p__sinit_Actor_C4_031.cpp kind:data(word) addr:0x02112910 local
 .p__sinit_ActorUnkTGTZ.cpp kind:data(word) addr:0x02112914 local
 .p__sinit_ActorUnkSWCH.cpp kind:data(word) addr:0x02112918 local
 .p__sinit_ActorUnkSWON.cpp kind:data(word) addr:0x0211291c local
@@ -2321,10 +2310,9 @@ data_ov031_02113c08 kind:data(any) addr:0x02113c08
 data_ov031_02113c20 kind:data(any) addr:0x02113c20
 data_ov031_02113c38 kind:data(any) addr:0x02113c38
 data_ov031_02113c98 kind:data(any) addr:0x02113c98
-data_ov031_02113e48 kind:data(any) addr:0x02113e48
+data_ov031_02113d08 kind:data(byte[1]) addr:0x02113e48 local
 _ZTV21ActorUnkZSRS_120_Base kind:data(any) addr:0x02113e4c
-data_ov031_02113e5c kind:data(any) addr:0x02113e5c ambiguous
-data_ov031_02113e98 kind:data(any) addr:0x02113e98
+@5022 kind:data(byte[10]) addr:0x02113e98 local
 data_ov031_02113d64 kind:data(any) addr:0x02113ea4 local
 data_ov031_02113d74 kind:data(any) addr:0x02113eb4 local
 data_ov031_02113da4 kind:data(any) addr:0x02113ee4 local
@@ -2357,11 +2345,11 @@ _ZTV19ActorProfileUnkATTG kind:data(any) addr:0x021144dc
 _ZTV12ActorUnkATTG kind:data(any) addr:0x02114500
 _ZTV21ActorItemWhipBase_1C8 kind:data(any) addr:0x0211455c
 _ZTV17ActorItemWhipBase kind:data(any) addr:0x02114578
-data_ov031_021145dc kind:data(any) addr:0x021145dc
+data_ov031_0211449c kind:data(any) addr:0x021145dc local
 _ZTV14Actor_Derived3 kind:data(any) addr:0x021145e0
 _ZTV19ActorProfileUnkNTTZ kind:data(any) addr:0x02114644
 _ZTV12ActorUnkNTTZ kind:data(any) addr:0x02114668
-data_ov031_021146c4 kind:data(any) addr:0x021146c4
+data_ov031_02114584 kind:data(byte[6]) addr:0x021146c4 local
 _ZTV8Actor_C4 kind:data(any) addr:0x021146cc
 data_ov031_021145a4 kind:data(any) addr:0x021146e4 local
 @8384 kind:data(byte[7]) addr:0x021146e8 local
@@ -2373,8 +2361,8 @@ _ZTV14Actor_Derived6 kind:data(any) addr:0x021147f8 ambiguous
 _ZTV14Actor_Derived7 kind:data(any) addr:0x02114858 ambiguous
 _ZTV14Actor_Derived5 kind:data(any) addr:0x021148b8
 _ZTV15UnkActorSystem4 kind:data(any) addr:0x02114918
-data_ov031_02114944 kind:data(any) addr:0x02114944
-data_ov031_0211494c kind:data(any) addr:0x0211494c
+@7590 kind:data(byte[5]) addr:0x02114944 local
+@7591 kind:data(byte[12]) addr:0x0211494c local
 _ZTV19ActorProfileUnkSWCH kind:data(any) addr:0x02114958
 _ZTV12ActorUnkSWCH kind:data(any) addr:0x0211497c
 _ZTV15UnkActorSystem5 kind:data(any) addr:0x021149d8 ambiguous
@@ -2523,10 +2511,10 @@ _ZTV24AdventureModeManager_188 kind:data(any) addr:0x021163d8
 _ZTV27AdventureModeManager_194_14 kind:data(any) addr:0x02116408
 _ZTV24AdventureModeManager_194 kind:data(any) addr:0x02116424
 _ZTV15UICounter_Items kind:data(any) addr:0x02116454
-@9624 kind:data(any) addr:0x0211646c
+@9624 kind:data(any) addr:0x0211646c local
 _ZTV30AdventureModeManager_168_14_1C kind:data(any) addr:0x02116478 ambiguous
 _ZTV24AdventureModeManager_1B0 kind:data(byte[36]) addr:0x02116490
-data_ov031_021164c0 kind:bss addr:0x021164c0
+data_ov031_02116380 kind:bss addr:0x021164c0
 _ZGVN15ProfileInstanceI16ActorProfileBombE8sProfileE kind:bss addr:0x02116544
 @10775 kind:bss addr:0x02116548 local
 _ZN15ProfileInstanceI16ActorProfileBombE8sProfileE kind:bss addr:0x02116554

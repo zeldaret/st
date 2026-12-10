@@ -202,7 +202,7 @@ from:0x02185f54 kind:arm_call to:0x02002f04 module:main
 from:0x02185f98 kind:arm_call to:0x02002f54 module:main
 from:0x02185fac kind:arm_call to:0x02002f54 module:main
 from:0x02185fc0 kind:arm_call to:0x02002f54 module:main
-from:0x0218604c kind:arm_call to:0x020d9a7c module:overlays(20,31)
+from:0x0218604c kind:arm_call to:0x020d9a7c module:overlays(31,20)
 from:0x02186058 kind:load to:0x020b51f8 module:overlay(0)
 from:0x0218605c kind:load to:0x020b5200 module:overlay(0)
 from:0x02186060 kind:load to:0x020b5208 module:overlay(0)

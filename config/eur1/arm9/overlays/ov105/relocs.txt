@@ -551,7 +551,7 @@ from:0x021899b0 kind:load to:0x027e0ce0 module:dtcm
 from:0x021899b4 kind:load to:0x0203e964 module:main
 from:0x021899bc kind:load to:0x027e09c0 module:dtcm
 from:0x02189a4c kind:arm_call to:0x020f4a74 module:overlay(31)
-from:0x02189a5c kind:arm_call to:0x020f5a10 module:overlays(21,31)
+from:0x02189a5c kind:arm_call to:0x020f5a10 module:overlay(31)
 from:0x02189a70 kind:arm_call to:0x01ffb9cc module:itcm
 from:0x02189a80 kind:arm_call to:0x020f4a74 module:overlay(31)
 from:0x02189aa0 kind:arm_call to:0x020f5a08 module:overlay(31)
@@ -571,12 +571,12 @@ from:0x02189c54 kind:arm_call to:0x020f4a14 module:overlay(31)
 from:0x02189c7c kind:arm_call to:0x020f44cc module:overlay(31)
 from:0x02189c84 kind:arm_call to:0x0218a0f8 module:overlay(105)
 from:0x02189c94 kind:arm_call to:0x020f4a74 module:overlay(31)
-from:0x02189ca4 kind:arm_call to:0x020f5a10 module:overlays(21,31)
+from:0x02189ca4 kind:arm_call to:0x020f5a10 module:overlay(31)
 from:0x02189cb4 kind:arm_call to:0x020f5578 module:overlay(31)
-from:0x02189cc4 kind:arm_call to:0x020f5a10 module:overlays(21,31)
+from:0x02189cc4 kind:arm_call to:0x020f5a10 module:overlay(31)
 from:0x02189ce0 kind:arm_call to:0x020f5a9c module:overlay(31)
 from:0x02189cf0 kind:arm_call to:0x020f4a74 module:overlay(31)
-from:0x02189d00 kind:arm_call to:0x020f5a10 module:overlays(21,31)
+from:0x02189d00 kind:arm_call to:0x020f5a10 module:overlay(31)
 from:0x02189d18 kind:arm_call to:0x020f4a74 module:overlay(31)
 from:0x02189d50 kind:arm_call to:0x01fff3b4 module:itcm
 from:0x02189d6c kind:arm_call to:0x01ffb714 module:itcm
@@ -596,7 +596,7 @@ from:0x02189f50 kind:arm_call to:0x01ffb9cc module:itcm
 from:0x02189f60 kind:arm_call to:0x020f4a74 module:overlay(31)
 from:0x02189f80 kind:arm_call to:0x020f5a08 module:overlay(31)
 from:0x02189f8c kind:arm_call to:0x020f4a14 module:overlay(31)
-from:0x02189f94 kind:arm_call to:0x020f5b20 module:overlays(21,31)
+from:0x02189f94 kind:arm_call to:0x020f5b20 module:overlay(31)
 from:0x02189f9c kind:arm_call to:0x020f5cc4 module:overlay(31)
 from:0x02189fa4 kind:arm_call to:0x020f4450 module:overlay(31)
 from:0x02189fb4 kind:load to:0x02110a28 module:overlay(31)
