@@ -230,7 +230,7 @@ struct UnkStruct_ov019_020d24c8_28_258_00 {
         this->mUnk_04 = 0;
     }
 
-    void func_ov000_0205fc20(unk32 param1, unk32 param2, void* param3, void* param4);
+    void func_ov000_0205fc20(s16 param1, unk32 param2, void* param3, void* param4);
 };
 
 struct UnkStruct_ov019_020d24c8_28_258_00_Derived1 : public UnkStruct_ov019_020d24c8_28_258_00 {
@@ -240,6 +240,10 @@ struct UnkStruct_ov019_020d24c8_28_258_00_Derived1 : public UnkStruct_ov019_020d
 
     UnkStruct_ov019_020d24c8_28_258_00_Derived1() :
         UnkStruct_ov019_020d24c8_28_258_00(NULL, 0) {}
+
+    UnkStruct_ov019_020d24c8_28_258_00_Derived1(s16 param1, unk32 param2) {
+        this->func_ov000_0205fc20(param1, param2, NULL, NULL);
+    }
 };
 
 class UnkStruct_ov019_020d24c8_28_258 : public UnkStruct_ov019_020d24c8_28_258_00 {
@@ -261,7 +265,7 @@ public:
         this->mPos.y = 0;
     };
 
-    UnkStruct_ov019_020d24c8_28_258(s16 param1, unk32 param2) :
+    UnkStruct_ov019_020d24c8_28_258(s16 param1, s32 param2) :
         UnkStruct_ov019_020d24c8_28_258_00(NULL, 0) {
         this->UnknownAction(param1, param2);
     }

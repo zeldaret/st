@@ -1056,7 +1056,7 @@ void UICounter_Cargo::func_ov024_020cee84() {
 #endif
 
     CargoType eType = gpCargoManager->GetCargo()->GetType();
-    this->mUnk_14C.func_ov000_02060c50(path, &this->mUnk_198, 0x80, &this->mUnk_004);
+    this->mUnk_14C.func_ov000_02060c50(path, &this->mUnk_198, sizeof(this->mUnk_198), &this->mUnk_004);
     this->mUnk_14C.func_ov000_02060db8(data_ov024_020d73ec[eType]);
     this->mUnk_14C.func_ov000_02060c7c(0);
     this->mUnk_14C.func_ov000_02060d7c(0x1D, data_ov024_020d73de[eType]);

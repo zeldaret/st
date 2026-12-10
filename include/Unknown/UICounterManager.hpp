@@ -4,6 +4,7 @@
 #include "Item/Item.hpp"
 #include "Unknown/Common.hpp"
 #include "iterator.hpp"
+#include "math.hpp"
 #include "types.h"
 
 struct UnkStructIterator1 {
@@ -67,7 +68,7 @@ class UnkStruct_020d8698_24_5C_Base {
 public:
     /* 00 */ Vec2s mUnk_00;
     /* 04 */ unk16 mUnk_04;
-    /* 06 */ unk16 mUnk_06;
+    /* 04 */ unk16 mUnk_06;
     /* 08 */ UnkStruct_ov019_020d24c8_28_258_00_Derived1 mUnk_08[10];
     /* 80 */ unk32 mUnk_80;
     /* 84 */ unk32 mUnk_84;
@@ -77,11 +78,14 @@ public:
     /* 94 */ unk32 mUnk_94;
     /* 98 */
 
+    UnkStruct_020d8698_24_5C_Base() :
+        mUnk_80(0x00),
+        mUnk_84(0x00) {}
     UnkStruct_020d8698_24_5C_Base(unk32 param1, const u16* param2, u16 param3, unk32 param4);
 
     void func_ov000_02065884();
     void func_ov000_0206590c(u16 param1, unk32 param2);
-    void func_ov000_02065930();
+    void func_ov000_02065930(unk32 param1, const u16* param2, unk32 param3, unk32 param4);
     void func_ov000_02065988(u16 param1, const u16* param2);
     void func_ov000_020659d0(unk8* param1, UnkDataStruct1* param2);
 };
@@ -141,7 +145,7 @@ public:
                              UnkStruct_ov019_020d24c8_28_258_00* param4); // is param3 sizeof(param2)?
     void func_ov000_02060c7c(unk32 param1);
     void func_ov000_02060d7c(unk32 param1, u16 param2);
-    void func_ov000_02060db8(u16 param1);
+    void func_ov000_02060db8(s32 param1);
     void func_ov000_02060e3c(unk32 param1, const char* filename, wchar_t* param3);
 };
 
@@ -216,18 +220,70 @@ public:
     void func_ov024_020cf88c();
 };
 
-// this is the item button, it's technically a counter because of arrows and bombs
-class UICounter_Items : public LinkList<UICounter_Items> {
+class UICounter_Items_158 {
 public:
-    /* 008 */ PAD(0x0C, 0x18B);
+    /* 00 */ unk16 mUnk_00;
+    /* 02 */ unk16 mUnk_02;
+    /* 04 */ unk16 mUnk_04;
+    /* 06 */ unk16 mUnk_06;
+    /* 08 */
+
+    UICounter_Items_158() :
+        mUnk_00(0x00),
+        mUnk_02(0x00),
+        mUnk_04(0x00),
+        mUnk_06(0x00) {}
+
+    void func_02018268(s16 param1, unk32 param2);
+};
+
+// this is the item button, it's technically a counter because of arrows and bombs
+class UICounter_Items : public GameModeManagerBase_104_0C {
+public:
+    /* 000 (base) */
+    /* 00C */ bool mUnk_0C;
+    /* 010 */ CellAnimObject mUnk_010[2];
+    /* 100 */ UnkStruct_ov019_020d24c8_28_258 mUnk_100;
+    /* 100 */ UnkStruct_ov019_020d24c8_28_258 mUnk_118;
+    /* 130 */ unk32 mUnk_130;
+    /* 134 */ UnkStruct_ov019_020d24c8_28_258_00_Derived1 mUnk_134;
+    /* 140 */ UnkStruct_ov019_020d24c8_28_258 mUnk_140;
+    /* 158 */ UICounter_Items_158 mUnk_158[2];
+    /* 168 */ UnkStruct_ov019_020d24c8_28_258 mUnk_168;
+    /* 180 */ Vec2s mUnk_180;
+    /* 184 */ Vec2s mUnk_184;
+    /* 188 */ unk8 mUnk_188;
+    /* 189 */ unk8 mUnk_189;
+    /* 18A */ unk8 mUnk_18A;
     /* 18B */ bool mUnk_18B;
-    /* 18C */ PAD(0x18C, 0x52C);
+    /* 18C */ unk8 mUnk_18C;
+    /* 190 */ unk32 mUnk_190;
+    /* 194 */ unk8 mUnk_194;
+    /* 195 */ unk8 mUnk_195;
+    /* 198 */ UnkStruct_020d8698_2C_14C mUnk_198;
+    /* 1E4 */ UnkStruct_ov019_020d24c8_28_258 mUnk_1E4;
+    /* 1FC */ UnkStruct_020d8698_24_5C_Base mUnk_1FC[2];
+    /* 32C */ UnkStruct_020d8698_2C_198 mUnk_32C[4];
     /* 52C */
+
+    void UnknownAction1(UnkStruct_ov019_020d24c8_28_258* psp3C, s32 spC, unk32 param3, unk32 param4) {
+        s32 prevX = psp3C->mPos.x;
+        psp3C->UnknownAction(spC, param4);
+        s32 nextX = psp3C->mPos.x;
+        s32 nextY = psp3C->mPos.y;
+
+        this->mUnk_1FC[param3].mUnk_04 = nextX - prevX;
+
+        Vec2s sp20(nextX, nextY);
+        Vec2s_Copy(&sp20, &this->mUnk_1FC[param3].mUnk_00);
+    }
 
     UICounter_Items(); // overlay 31
 
+    // data_ov031_0211631c
     /* 00 */ virtual ~UICounter_Items();
-    /* 08 */
+    /* 08 */ virtual void vfunc_08(const InputInformations* param1) override;
+    /* 0C */ virtual void vfunc_0C(const UnkStruct6* param1) override;
 
     void func_ov031_0210eeb4();
     void func_ov031_0210f7e4(ItemFlag itemFlag, bool param2);
