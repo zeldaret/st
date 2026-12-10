@@ -1938,10 +1938,10 @@ _ZN15UICounter_Items19func_ov031_0210f7e4Ejb kind:function(arm,size=0x30) addr:0
 _ZN15UICounter_Items19func_ov031_0210f814Ev kind:function(arm,size=0xec) addr:0x0210f814
 _ZN15UICounter_ItemsD1Ev kind:function(arm,size=0x14) addr:0x0210f900
 _ZN15UICounter_ItemsD0Ev kind:function(arm,size=0x1c) addr:0x0210f914
-func_ov031_0210f930 kind:function(arm,size=0xac) addr:0x0210f930
-func_ov031_0210f9dc kind:function(arm,size=0x4c) addr:0x0210f9dc
-_ZN19func_ov031_0210fa28D1Ev kind:function(arm,size=0x14) addr:0x0210fa28
-_ZN19func_ov031_0210fa3cD0Ev kind:function(arm,size=0x1c) addr:0x0210fa3c
+_ZN30AdventureModeManager_168_14_1C8vfunc_08EPK17InputInformations kind:function(arm,size=0xac) addr:0x0210f930
+_ZN30AdventureModeManager_168_14_1C8vfunc_0CEPK10UnkStruct6 kind:function(arm,size=0x4c) addr:0x0210f9dc
+_ZN30AdventureModeManager_168_14_1CD1Ev kind:function(arm,size=0x14) addr:0x0210fa28
+_ZN30AdventureModeManager_168_14_1CD0Ev kind:function(arm,size=0x1c) addr:0x0210fa3c
 _ZN24AdventureModeManager_1B0C1Ev kind:function(arm,size=0x78) addr:0x0210fa58
 _ZN24AdventureModeManager_1B019func_ov031_0210fad0Ev kind:function(arm,size=0x114) addr:0x0210fad0
 _ZN24AdventureModeManager_1B08vfunc_08EP5InputP12TouchControl kind:function(arm,size=0x4) addr:0x0210fbe4
@@ -2491,7 +2491,7 @@ _ZTV27AdventureModeManager_194_14 kind:data(any) addr:0x021162c8
 _ZTV24AdventureModeManager_194 kind:data(any) addr:0x021162e4
 _ZTV15UICounter_Items kind:data(any) addr:0x02116314
 data_ov031_0211632c kind:data(any) addr:0x0211632c
-data_ov031_02116340 kind:data(any) addr:0x02116340 ambiguous
+_ZTV30AdventureModeManager_168_14_1C kind:data(any) addr:0x02116338
 _ZTV24AdventureModeManager_1B0 kind:data(byte[0x24]) addr:0x02116350
 data_ov031_02116380 kind:bss addr:0x02116380
 _ZGVN15ProfileInstanceI16ActorProfileBombE8sProfileE kind:bss addr:0x02116404

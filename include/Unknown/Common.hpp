@@ -276,6 +276,7 @@ public:
 #define BTN_ID_NONE -1
 
 #define BTN_ID_UNK_00 0x00
+#define BTN_ID_UNK_02 0x02
 
 #define BTN_ID_ITEM 0x03
 #define BTN_ID_RETURN 0x05
@@ -295,6 +296,9 @@ public:
 #define BTN_ID_PAUSE_CONTINUE 0x28
 #define BTN_ID_PAUSE_SAVE_AND_QUIT 0x29
 
+#define BTN_ID_UNK_2B 0x2B
+#define BTN_ID_UNK_2C 0x2C
+
 #define BTN_ID_MENU_OPEN 0x2D
 #define BTN_ID_MENU_ROUTE 0x2E
 #define BTN_ID_MENU_CLOSE_BOTTOM 0x2F
@@ -312,6 +316,8 @@ public:
 #define BTN_ID_MENU_RAIL_MAP 0x3B
 #define BTN_ID_MENU_PAN_FLUTE 0x3C
 #define BTN_ID_MENU_CLOSE_TOP 0x3D
+
+#define BTN_ID_UNK_3E 0x3E
 
 #define BTN_ID_FILE_SELECT_UNK_0F 0x0F
 #define BTN_ID_FILE_SELECT_UNK_14 0x14
@@ -1253,13 +1259,6 @@ struct UnkDataStruct3 {
 
     UnkDataStruct3(unk32 param1) :
         mUnk_00(param1) {}
-};
-
-struct InputInformations {
-    void* unk_00;
-    void* unk_04;
-    void* unk_08;
-    void* unk_0C;
 };
 
 class MapObjectProfile_Derived5 : public MapObjectProfile_Derived2_20_Base {

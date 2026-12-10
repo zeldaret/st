@@ -177,10 +177,10 @@ void AdventureModeManager::vfunc_24() {
         }
 
         InputInformations sp24;
-        sp24.unk_00 = &this->mNextButtonID;
-        sp24.unk_04 = &this->mButtonID;
-        sp24.unk_08 = &this->mButtons;
-        sp24.unk_0C = &this->mTouchControl;
+        sp24.pNextBtnId    = &this->mNextButtonID;
+        sp24.pBtnId        = &this->mButtonID;
+        sp24.pInput        = &this->mButtons;
+        sp24.pTouchControl = &this->mTouchControl;
 
         for (GameModeManagerBase_104::Iterator it1 = GetBeginIter(this->mUnk_15C->mUnk_04);
              it1 != GetEndIter(this->mUnk_15C->mUnk_04); it1++) {
@@ -548,15 +548,15 @@ void AdventureModeManager::DrawUI(unk8* param1) {
 
     if (this->mUnk_150 && value != -1) {
         if (this->mUnk_15C->mUnk_47) {
-            u32 savedUnk[2];
-            savedUnk[1] = this->mNextButtonID;
-            savedUnk[0] = (u32) param1;
+            UnkStruct6 savedUnk;
+            savedUnk.nextBtnId = this->mNextButtonID;
+            savedUnk.unk_00    = param1;
 
             for (GameModeManagerBase_104::Iterator it1 = GetBeginIterReverse(this->mUnk_15C->mUnk_04);
                  it1 != GetEndIter(this->mUnk_15C->mUnk_04); it1--) {
                 for (GameModeManagerBase_104_0C::Iterator it2 = GetBeginIterReverse(it1->mUnk_0C);
                      it2 != GetEndIter(it1->mUnk_0C); it2--) {
-                    it2->vfunc_0C(savedUnk);
+                    it2->vfunc_0C(&savedUnk);
                 }
             }
 

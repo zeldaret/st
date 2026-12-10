@@ -234,7 +234,7 @@ public:
     void func_ov031_0210f814();
 };
 
-class UICounterManager : public GameModeManagerBase_104, AutoInstance<UICounterManager> {
+class UICounterManager : public GameModeManagerBase_104, public AutoInstance<UICounterManager> {
 public:
     /* 000 (base) */
     /* 01C */ UICounter_Health* mpHealth;

@@ -695,7 +695,7 @@ config.libs = [
             Object("031_Land/Game/AdventureModeManager_188_031.cpp"),
             Object("031_Land/Game/AdventureModeManager_194_031.cpp"),
             Object("031_Land/UICounter_Items_031.cpp"),
-            Object("031_Land/code_0210f930_031.cpp"),
+            Object("031_Land/AdventureModeManager_168_14_1C_031.cpp"),
             Object("031_Land/Game/AdventureModeManager_1B0_031.cpp"),
         ]
     ),

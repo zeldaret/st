@@ -10,6 +10,7 @@
 #include "Unknown/UnkSystem1.hpp"
 
 class AdventureModeManager_1B8;
+class LinkStateActorPush_60;
 class GameSaveSlot;
 
 class AdventureModeManager_15C_20_00 : public GameModeManagerBase_104 {
@@ -242,8 +243,24 @@ public:
     /* 1C */ virtual void vfunc_5C(unk32 param1) override;
 };
 
+class AdventureModeManager_168_14_1C : public GameModeManagerBase_104_0C {
+public:
+    /* 00 (base) */
+    /* 0C */ unk32 mUnk_0C;
+
+    // data_ov031_02116340
+    /* 08 */ virtual void vfunc_08(const InputInformations* param1) override;
+    /* 0C */ virtual void vfunc_0C(const UnkStruct6* param1) override;
+
+    // overlay 48
+    void func_ov048_02136f78(LinkStateActorPush_60* param1, TouchControl* pTouchControl, unk32* pNextBtnId, unk32* pBtnId);
+};
+
 class AdventureModeManager_168_14 : public GameModeManagerBase_104 {
 public:
+    /* 00 (base) */
+    /* 1C */ AdventureModeManager_168_14_1C mUnk_1C;
+
     // overlay 5
     bool func_ov005_020b6f40();
     void func_ov005_020b6f68(unk32 param1);
