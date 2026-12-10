@@ -228,7 +228,7 @@ _ZN29UnkStruct_027e0ce0_40_Base_7819func_ov031_020dcd9cEPK7VecFx32PS0_ kind:func
 _ZN29UnkStruct_027e0ce0_40_Base_7819func_ov031_020dcea4EP14UnkAngleStructPS_S0_ kind:function(arm,size=0x110) addr:0x020de844
 _ZN29UnkStruct_027e0ce0_40_Base_7819func_ov031_020dcfb4EP7VecFx32 kind:function(arm,size=0x12c) addr:0x020de954
 _ZN21PlayerLinkActor_A0_14C1Ev kind:function(arm,size=0x44) addr:0x020dea80
-func_ov031_020dd124 kind:function(arm,size=0x80) addr:0x020deac4
+_ZN21PlayerLinkActor_A0_1419func_ov031_020dd124Ev kind:function(arm,size=0x80) addr:0x020deac4
 _ZN21PlayerLinkActor_A0_1419func_ov031_020dd1a4EbP7VecFx3214UnkAngleStruct kind:function(arm,size=0xd0) addr:0x020deb44
 _ZN21PlayerLinkActor_A0_148vfunc_08Ev kind:function(arm,size=0xb8) addr:0x020dec14
 _ZN21PlayerLinkActor_A0_14D1Ev kind:function(arm,size=0x28) addr:0x020deccc
