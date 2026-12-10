@@ -132,7 +132,7 @@ from:0x0215ae98 kind:load to:0x020731e8 module:overlay(0)
 from:0x0215aecc kind:arm_call to:0x01fff520 module:itcm
 from:0x0215af00 kind:arm_call to:0x01fff520 module:itcm
 from:0x0215af20 kind:load to:0x027e0ce8 module:dtcm
-from:0x0215af24 kind:load to:0x020b4cc4 module:overlay(0)
+from:0x0215af24 kind:load to:0x020b4cbc module:overlay(0) add:0x8
 from:0x0215afb4 kind:arm_call to:0x02168288 module:overlays(93,94)
 from:0x0215afe8 kind:load to:0x0215e2e4 module:overlay(67)
 from:0x0215afec kind:load to:0x0217a7f0 module:overlays(89,91,93,94)

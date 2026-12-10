@@ -94,7 +94,7 @@ public:
     // overlay 0
     G3d_Model* func_ov000_0208ed30(unk32 param1, unk32 param2, const char* param3);
     UnkStruct_ov000_02058a84* func_ov000_0208ee94(unk32 param1, unk32 param2, const char* param3, unk32 param4);
-    unk32 func_ov000_0208ecf4(unk32 param1, unk32 param2);
+    const G3d_SectionTextures* func_ov000_0208ecf4(unk32 param1, unk32 param2);
 
     // overlay 1
     void func_ov001_020bccec();
@@ -1005,6 +1005,7 @@ public:
     bool func_ov000_0208be0c(RefStruct param1);
     bool func_ov000_0208be70();
     bool func_ov000_0208bee8();
+    u8 func_ov000_0208bf08();
     bool func_ov000_0208bf34(unk32 param1);
     void func_ov000_0208bf88(unk32 param1);
     void func_ov000_0208bfd0(void* param1, VecFx32* param2, unk32 param3);

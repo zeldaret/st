@@ -202,6 +202,17 @@ typedef struct BMDSectionModel {
     /* 08 */ G3d_NameList modelList;
 } BMDSectionModel;
 
+typedef struct G3d_SectionTextures {
+    /* 00 */ BMDSectionHeader header; // type will be 'TEX0'
+    /* 08 */ PAD(0x08, 0x2C);
+    /* 2C */ u32 unk_2C;
+    /* 30 */ u16 unk_30;
+    /* 32 */ u16 unk_32;
+    /* 34 */ u16 unk_34;
+    /* 34 */ u16 unk_36;
+    /* 38 */ u32 unk_38;
+} G3d_SectionTextures;
+
 void G3d_0200e6a0(const G3d_Model* pModel, s32 param2, s32 param3);
 u32* G3d_0200f05c(const G3d_NameList* pNameList, const char* pName);
 s32 func_0200f218(G3d_NameList* pNameList, const char* pName);
@@ -224,7 +235,11 @@ static inline G3d_NameList* G3d_GetMesh(const G3d_Model* mdl) {
     return mdl != NULL && mdl->offMesh != 0 ? (G3d_NameList*) ((u8*) mdl + mdl->offMesh) : NULL;
 }
 
-static inline u32* NNS_G3dGetResDataByIdx(const G3d_NameList* pList, u8 index) {
+static inline G3d_NameList* G3d_GetPalette(const G3d_SectionTextures* pTex0) {
+    return (G3d_NameList*) ((u8*) pTex0 + pTex0->unk_34);
+}
+
+static inline u32* NNS_G3dGetResDataByIdx(const G3d_NameList* pList, u32 index) {
     if (pList != NULL && index < pList->numElmnts) {
         G3d_NameList_Header* pHeader = (G3d_NameList_Header*) ((u8*) pList + pList->ofsHeader);
         return (u32*) ((u8*) pHeader + offsetof(G3d_NameList_Header, data) + pHeader->element_size * index);
@@ -233,7 +248,7 @@ static inline u32* NNS_G3dGetResDataByIdx(const G3d_NameList* pList, u8 index) {
     return NULL;
 }
 
-static inline G3d_Model* NNS_G3dGetMdlByIdx(const BMDSectionModel* pSection, u8 modelIndex) {
+static inline G3d_Model* NNS_G3dGetMdlByIdx(const BMDSectionModel* pSection, u32 modelIndex) {
     if (pSection != NULL) {
         u32* pOffset = NNS_G3dGetResDataByIdx(&pSection->modelList, modelIndex);
 
@@ -263,15 +278,14 @@ static inline G3d_Model* G3d_GetUnkPtr(const BMDSectionModel* pSection, const ch
     return NULL;
 }
 
-typedef struct UnkG3DStruct1 {
-    /* 00 */ PAD(0x00, 0x34);
-    /* 34 */ u16 unk_34;
-} UnkG3DStruct1;
+typedef struct G3d_PlttData {
+    /* 00 */ u16 unk_00;
+} G3d_PlttData;
 
-static inline void* NNS_G3dGetPlttDataByIdx(void* param1, u8 index) {
-    if (param1 != NULL && ((UnkG3DStruct1*) param1)->unk_34 != 0) {
-        G3d_NameList* pList = (G3d_NameList*) ((u8*) param1 + ((UnkG3DStruct1*) param1)->unk_34);
-        return (void*) NNS_G3dGetResDataByIdx(pList, index);
+static inline G3d_PlttData* NNS_G3dGetPlttDataByIdx(const G3d_SectionTextures* param1, u32 index) {
+    if (param1 != NULL && param1->unk_34 != 0) {
+        G3d_NameList* pList = (G3d_NameList*) ((u8*) param1 + param1->unk_34);
+        return (G3d_PlttData*) NNS_G3dGetResDataByIdx(pList, index);
     }
 
     return NULL;
@@ -282,7 +296,7 @@ typedef struct UnkG3DStruct2 {
     /* 3C */ G3d_NameList unk_3C;
 } UnkG3DStruct2;
 
-static inline void* NNS_G3dGetTexDataByIdx(void* param1, u8 index) {
+static inline void* NNS_G3dGetTexDataByIdx(void* param1, u32 index) {
     if (param1 != NULL) {
         return (void*) NNS_G3dGetResDataByIdx(&((UnkG3DStruct2*) param1)->unk_3C, index);
     }

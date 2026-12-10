@@ -80,9 +80,9 @@ BOOL ZAB_ParseCAMB(FileInfos* pFileInfos, ZABSectionCABM* pCABM, u32 sceneIndex,
             *(u16*) uVar4 = *(u16*) &pDst->mUnk_16;
 
             if (uVar4[0] > uVar4[1]) {
-                sp44.y = (SUBSCREEN_HEIGHT / (uVar4[0] * 2)) * (uVar4[0] - uVar4[1]);
+                sp44.y = (GX_LCD_SIZE_Y / (uVar4[0] * 2)) * (uVar4[0] - uVar4[1]);
             } else if (uVar4[0] < uVar4[1]) {
-                sp44.x = (SUBSCREEN_WIDTH / (uVar4[1] * 2)) * (uVar4[1] - ((u8*) uVar4)[0]);
+                sp44.x = (GX_LCD_SIZE_X / (uVar4[1] * 2)) * (uVar4[1] - ((u8*) uVar4)[0]);
             }
 
             pDst->mUnk_18 = sp44;

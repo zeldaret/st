@@ -6098,7 +6098,7 @@ from:0x0210e398 kind:arm_call to:0x0210cc08 module:overlay(31)
 from:0x0210e3a4 kind:load to:0x0204a068 module:main
 from:0x0210e3a8 kind:load to:0x027e0ce4 module:dtcm
 from:0x0210e3b0 kind:load to:0x027e0ce8 module:dtcm
-from:0x0210e3b8 kind:load to:0x020b34a4 module:overlay(0)
+from:0x0210e3b8 kind:load to:0x020b349c module:overlay(0) add:0x8
 from:0x0210e3cc kind:arm_call to:0x02061628 module:overlay(0)
 from:0x0210e3e8 kind:arm_call to:0x0201bac4 module:main
 from:0x0210e41c kind:arm_call to:0x020611bc module:overlay(0)

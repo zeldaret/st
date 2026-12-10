@@ -56,12 +56,12 @@ public:
 class UnkFileSystem4 : public UnkFileSystem1 {
 public:
     /* 00 (base) */
-    /* 10 */ unk32 mUnk_10;
+    /* 10 */ void* mUnk_10;
     /* 14 */ unk32 mUnk_14;
     /* 18 */ u8 mUnk_18;
     /* 1C */
 
-    UnkFileSystem4(const char* param1, unk32 param2, unk32 param3, unk32 param4); // func_02015628
+    UnkFileSystem4(const char* param1, unk32 param2, void* param3, unk32 param4); // func_02015628
 
     // data_02043f24
     /* 00 */ virtual ~UnkFileSystem4() override;            // func_02015644 && func_02015650

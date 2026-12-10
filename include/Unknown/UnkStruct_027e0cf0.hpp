@@ -15,6 +15,10 @@ public:
 
     UnkStruct_027e0cf0();
     ~UnkStruct_027e0cf0();
+
+    // overlay 31
+    static void Destroy();
 };
 
+// related to pan flute?
 extern UnkStruct_027e0cf0* data_027e0cf0;

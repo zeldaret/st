@@ -205,14 +205,9 @@ void AdventureModeManager_180::func_ov024_020c957c() {
     data_0204a110.mUnk_DA8.func_0201ced8();
     this->mUnk_0C = 2;
 
-    struct {
-        void* ptr;
-        unk32 actorId;
-    } local_10;
-    local_10.ptr     = &data_ov000_020b34c4;
-    local_10.actorId = MapObjectId_SPTB;
+    UnkStruct_ov000_020b34c4 local_10(MapObjectId_SPTB);
 
-    MapObject** ppMapObj = gpMapObjManager->func_01fff520((UnkStruct_ov000_020b34c4*) &local_10, gpMapObjManager->mMapObjTable);
+    MapObject** ppMapObj = gpMapObjManager->func_01fff520(&local_10, gpMapObjManager->mMapObjTable);
     if (gpMapObjManager->mUnk_08 != ppMapObj) {
         MapObjectUnkSPTB* pStampStation = (MapObjectUnkSPTB*) *ppMapObj;
         pStampStation->func_ov031_0210b9c4();
@@ -223,14 +218,9 @@ void AdventureModeManager_180::func_ov024_020c95c4() {
     data_0204a110.mUnk_DA8.func_0201cf30();
     this->mUnk_0C = 3;
 
-    struct {
-        void* ptr;
-        unk32 actorId;
-    } local_10;
-    local_10.ptr     = &data_ov000_020b34c4;
-    local_10.actorId = MapObjectId_SPTB;
+    UnkStruct_ov000_020b34c4 local_10(MapObjectId_SPTB);
 
-    MapObject** ppMapObj = gpMapObjManager->func_01fff520((UnkStruct_ov000_020b34c4*) &local_10, gpMapObjManager->mMapObjTable);
+    MapObject** ppMapObj = gpMapObjManager->func_01fff520(&local_10, gpMapObjManager->mMapObjTable);
     if (gpMapObjManager->mUnk_08 != ppMapObj) {
         MapObjectUnkSPTB* pStampStation = (MapObjectUnkSPTB*) *ppMapObj;
         pStampStation->func_ov031_0210b9e0();

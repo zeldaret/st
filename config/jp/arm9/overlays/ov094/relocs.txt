@@ -1688,7 +1688,7 @@ from:0x02175830 kind:load to:0x020b69b8 module:overlay(0)
 from:0x02175840 kind:load to:0x021758e0 module:overlay(94)
 from:0x02175870 kind:arm_call to:0x01fff520 module:itcm
 from:0x021758cc kind:load to:0x027e0ce8 module:dtcm
-from:0x021758d4 kind:load to:0x020b4cc4 module:overlay(0)
+from:0x021758d4 kind:load to:0x020b4cbc module:overlay(0) add:0x8
 from:0x02175924 kind:arm_call to:0x0206749c module:overlay(0)
 from:0x02175930 kind:arm_call to:0x0201b798 module:main
 from:0x02175938 kind:load to:0x0217845a module:overlay(94)

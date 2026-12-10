@@ -1037,7 +1037,7 @@ from:0x0215e4f4 kind:load to:0x027e0cd8 module:dtcm
 from:0x0215e4f8 kind:load to:0x027e0ce4 module:dtcm
 from:0x0215e500 kind:load to:0x020b2fd8 add:0x8 module:overlay(0)
 from:0x0215e504 kind:load to:0x027e0ce8 module:dtcm
-from:0x0215e50c kind:load to:0x020b34a4 module:overlay(0)
+from:0x0215e50c kind:load to:0x020b349c module:overlay(0) add:0x8
 from:0x0215e574 kind:arm_call to:0x020732cc module:overlay(0)
 from:0x0215e5b8 kind:arm_call to:0x021607c4 module:overlay(87)
 from:0x0215e5d4 kind:arm_call to:0x01ff8fa8 module:itcm

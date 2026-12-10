@@ -2125,14 +2125,14 @@ from:0x02151afc kind:arm_call to:0x0215218c module:overlay(58)
 from:0x02151b14 kind:arm_call to:0x0209d254 module:overlay(0)
 from:0x02151b4c kind:arm_call to:0x0215218c module:overlay(58)
 from:0x02151b58 kind:load to:0x027e0ce8 module:dtcm
-from:0x02151b60 kind:load to:0x020b34a4 module:overlay(0)
+from:0x02151b60 kind:load to:0x020b349c module:overlay(0) add:0x8
 from:0x02151b64 kind:load to:0x020d8690 module:overlay(24)
 from:0x02151b8c kind:arm_call to:0x02173564 module:overlay(94)
 from:0x02151bb8 kind:arm_call to:0x01fff520 module:itcm
 from:0x02151bc4 kind:arm_call to:0x0209d254 module:overlay(0)
 from:0x02151be8 kind:arm_call to:0x0209d254 module:overlay(0)
 from:0x02151c28 kind:load to:0x027e0ce8 module:dtcm
-from:0x02151c30 kind:load to:0x020b34a4 module:overlay(0)
+from:0x02151c30 kind:load to:0x020b349c module:overlay(0) add:0x8
 from:0x02151c34 kind:load to:0x020d8690 module:overlay(24)
 from:0x02151c44 kind:arm_call to:0x0209cfc0 module:overlay(0)
 from:0x02151c9c kind:arm_call_thumb to:0x02057b50 module:overlay(0)

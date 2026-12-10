@@ -205,7 +205,7 @@ from:0x02169140 kind:load to:0x027e09a8 module:dtcm
 from:0x02169144 kind:load to:0x027e0ce4 module:dtcm
 from:0x0216914c kind:load to:0x020b47f8 add:0x8 module:overlay(0)
 from:0x02169150 kind:load to:0x027e0ce8 module:dtcm
-from:0x02169158 kind:load to:0x020b4cc4 module:overlay(0)
+from:0x02169158 kind:load to:0x020b4cbc module:overlay(0) add:0x8
 from:0x0216915c kind:load to:0x027e0ce0 module:dtcm
 from:0x02169194 kind:arm_call to:0x020a6550 module:overlay(0)
 from:0x021691bc kind:arm_call to:0x0203e690 module:main

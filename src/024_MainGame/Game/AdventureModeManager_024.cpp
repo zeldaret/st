@@ -177,10 +177,10 @@ void AdventureModeManager::vfunc_24() {
         }
 
         InputInformations sp24;
-        sp24.unk_00 = &this->mNextButtonID;
-        sp24.unk_04 = &this->mButtonID;
-        sp24.unk_08 = &this->mButtons;
-        sp24.unk_0C = &this->mTouchControl;
+        sp24.pNextBtnId    = &this->mNextButtonID;
+        sp24.pBtnId        = &this->mButtonID;
+        sp24.pInput        = &this->mButtons;
+        sp24.pTouchControl = &this->mTouchControl;
 
         for (GameModeManagerBase_104::Iterator it1 = GetBeginIter(this->mUnk_15C->mUnk_04);
              it1 != GetEndIter(this->mUnk_15C->mUnk_04); it1++) {
@@ -444,8 +444,8 @@ bool AdventureModeManager::func_ov024_020c5dac() {
         if (!data_027e09b8->func_ov000_020732dc(0) && !data_027e09b8->func_ov000_020732dc(1) &&
             !data_027e09b8->func_ov000_020732dc(3) && !data_027e09b8->func_ov000_020732dc(4)) {
             if (data_0204e5f8.mUnk_00.GetNextTarget() == GetLinkListOrigin(data_0204e5f8.mUnk_00) &&
-                (unk_00 != 1 || this->func_ov024_020c69d0() != 0) &&
-                (data_027e09a4->IsTrain() || this->mUnk_168->func_ov031_0210dfd8() == 0) &&
+                (unk_00 != 1 || this->func_ov024_020c69d0()) &&
+                (data_027e09a4->IsTrain() || !this->mUnk_168->func_ov031_0210dfd8()) &&
                 (!data_027e09a4->IsTrain() || data_ov026_02138d10->func_ov026_020e18fc() != 0)) {
                 return true;
             }
@@ -480,9 +480,9 @@ bool AdventureModeManager::func_ov024_020c5f70() {
         if (this->func_ov024_020c6af4(4) && data_0204a110.mUnk_008 != 1 && !data_027e09b8->func_ov000_020732dc(0) &&
             !data_027e09b8->func_ov000_020732dc(1) && !data_027e09b8->func_ov000_020732dc(4)) {
             if (data_0204e5f8.mUnk_00.GetNextTarget() == GetLinkListOrigin(data_0204e5f8.mUnk_00) &&
-                (unk_00 == 1 || unk_00 - 6 <= 1) && (unk_00 != 1 || this->func_ov024_020c69d0() != 0) &&
+                (unk_00 == 1 || unk_00 - 6 <= 1) && (unk_00 != 1 || this->func_ov024_020c69d0()) &&
                 (data_ov024_020d8660 == NULL || data_ov024_020d8660->mUnk_00 == NULL) &&
-                (data_027e09a4->IsTrain() || this->mUnk_168->func_ov031_0210dfd8() == 0) && !data_027e09a4->IsDarkRealm()) {
+                (data_027e09a4->IsTrain() || !this->mUnk_168->func_ov031_0210dfd8()) && !data_027e09a4->IsDarkRealm()) {
                 return true;
             }
         }
@@ -505,7 +505,7 @@ bool AdventureModeManager::func_ov024_020c60f4() {
     if (var_r4 && this->func_ov024_020c6af4(4) && !data_027e09b8->func_ov000_020732dc(0) &&
         !data_027e09b8->func_ov000_020732dc(1) && !data_027e09b8->func_ov000_020732dc(2) &&
         !data_027e09b8->func_ov000_020732dc(4) && (unk_00 == 1 || unk_00 == 6) &&
-        (unk_00 != 1 || this->func_ov024_020c69d0() != 0) && data_ov024_020d8660->mUnk_00 == NULL &&
+        (unk_00 != 1 || this->func_ov024_020c69d0()) && data_ov024_020d8660->mUnk_00 == NULL &&
         (data_ov024_020d8660 == NULL || data_ov024_020d8660->mUnk_00 == NULL) && !data_027e09a4->IsDarkRealm()) {
         return true;
     }
@@ -548,15 +548,15 @@ void AdventureModeManager::DrawUI(unk8* param1) {
 
     if (this->mUnk_150 && value != -1) {
         if (this->mUnk_15C->mUnk_47) {
-            u32 savedUnk[2];
-            savedUnk[1] = this->mNextButtonID;
-            savedUnk[0] = (u32) param1;
+            UnkStruct6 savedUnk;
+            savedUnk.nextBtnId = this->mNextButtonID;
+            savedUnk.unk_00    = param1;
 
             for (GameModeManagerBase_104::Iterator it1 = GetBeginIterReverse(this->mUnk_15C->mUnk_04);
                  it1 != GetEndIter(this->mUnk_15C->mUnk_04); it1--) {
                 for (GameModeManagerBase_104_0C::Iterator it2 = GetBeginIterReverse(it1->mUnk_0C);
                      it2 != GetEndIter(it1->mUnk_0C); it2--) {
-                    it2->vfunc_0C(savedUnk);
+                    it2->vfunc_0C(&savedUnk);
                 }
             }
 
@@ -754,12 +754,12 @@ void AdventureModeManager::func_ov024_020c699c() {
     }
 }
 
-unk32 AdventureModeManager::func_ov024_020c69d0() {
+bool AdventureModeManager::func_ov024_020c69d0() {
     if (data_027e09a4->IsTrain()) {
-        unk32 uVar2 = 0;
+        bool uVar2 = false;
 
         if (this->mUnk_16C != NULL && this->mUnk_16C->func_ov026_020d8e30() != 0) {
-            uVar2 = 1;
+            uVar2 = true;
         }
 
         return uVar2;

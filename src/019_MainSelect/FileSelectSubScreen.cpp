@@ -168,8 +168,8 @@ FileSelect_UnkClass7::FileSelect_UnkClass7() {
         this->mUnk_004.mUnk_000[i].func_ov000_02060bd8(value);
 
         Vec2us pos;
-        pos.x = pRandom->Next32(SUBSCREEN_WIDTH);
-        pos.y = pRandom->Next32(SUBSCREEN_HEIGHT);
+        pos.x = pRandom->Next32(GX_LCD_SIZE_X);
+        pos.y = pRandom->Next32(GX_LCD_SIZE_Y);
 
         Vec2us* pVec = &this->mUnk_004.mUnk_E10[i];
         pVec->x      = pos.x;
@@ -185,8 +185,8 @@ void FileSelect_UnkClass7::vfunc_00() {
             this->mUnk_004.mUnk_000[i].func_ov000_02060b64();
 
             Vec2us pos;
-            pos.x = gRandom.Next32(SUBSCREEN_WIDTH);
-            pos.y = gRandom.Next32(SUBSCREEN_HEIGHT);
+            pos.x = gRandom.Next32(GX_LCD_SIZE_X);
+            pos.y = gRandom.Next32(GX_LCD_SIZE_Y);
 
             Vec2us* pVec = &this->mUnk_004.mUnk_E10[i];
             pVec->x      = pos.x;

@@ -1689,7 +1689,7 @@ from:0x02173550 kind:load to:0x020b5198 module:overlay(0)
 from:0x02173560 kind:load to:0x02173600 module:overlay(94)
 from:0x02173590 kind:arm_call to:0x01fff520 module:itcm
 from:0x021735ec kind:load to:0x027e0ce8 module:dtcm
-from:0x021735f4 kind:load to:0x020b34a4 module:overlay(0)
+from:0x021735f4 kind:load to:0x020b349c module:overlay(0) add:0x8
 from:0x02173644 kind:arm_call to:0x02065ef4 module:overlay(0)
 from:0x02173650 kind:arm_call to:0x0201b980 module:main
 from:0x02173658 kind:load to:0x0217617a module:overlay(94)

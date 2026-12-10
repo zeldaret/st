@@ -63,6 +63,10 @@ struct ActorUnkRCFO_910;
 struct Random;
 struct UnkFileSystem4;
 struct UnkStruct_027e0cd8_10;
+struct AdventureModeManager_168_14;
+struct AdventureModeManager_168_1C;
+struct AdventureModeManager_188_0C;
+struct AdventureModeManager_194_0C;
 
 union Vec2bCpp;
 union Vec3s;
@@ -124,9 +128,8 @@ void func_0200eab0(G3d_Model*, unk32, unk32);
 void func_0200ef5c(G3d_Model*, unk32);
 void func_0200ef9c(G3d_Model*, unk32);
 UnkResourceStruct2* func_0200f05c(G3d_NameList*, char*);
-unk32 func_0200f218(G3d_NameList*, const char name[16]);
 void* func_02012ec8(unk32, unk16, const char*, size_t*, unk32, u8);
-void* func_02012ee4(const char*, unk32, unk32, size_t*, u8);
+void* func_02012ee4(const char*, void*, unk32, size_t*, u8);
 void* func_02012f6c(const char*, size_t*);
 BOOL func_02012fa8(const char*);
 unk32 func_02012fc4(unk32);
@@ -207,6 +210,7 @@ void func_02003f98(unk32 param1, unk32 param2);
 void func_02005030(void* param1);
 void func_020158e8(unk32*, unk16*, unk16*, const VecFx32*, const VecFx32*);
 unk32 func_0200f428(void*, const char*);
+void func_02007430(unk32, unk32, u16*, unk32);
 
 // overlay 0
 void func_ov000_02052238(void*, void*);
@@ -323,6 +327,12 @@ GameModeManagerBase_104* func_ov003_020b6520(void* param1, void* param2);
 // overlay 4
 unk32 func_ov004_020b697c(void*, unk32 param1);
 
+// overlay 5
+void func_ov005_020b6520(void);
+AdventureModeManager_168_14* func_ov005_020b6d00(void*);
+AdventureModeManager_168_1C* func_ov005_020b6fbc(void*);
+unk32 func_ov005_020b78dc(void*);
+
 // overlay 6
 AdventureModeManager_160_18* func_ov006_020b6ab0(void*, void*);
 
@@ -334,6 +344,7 @@ void func_ov007_021028a0(UnkStruct_027e0ce0**);
 GameModeManagerBase_104* func_ov008_020b6520(void*);
 
 // overlay 9
+AdventureModeManager_188_0C* func_ov009_020b6520(void*);
 void func_ov009_020b669c(UnkStruct_ov031_02118fa4* param1, unk32 param2, unk32 param3);
 void func_ov009_020b675c(UnkStruct_ov031_02118fa4* param1, unk32 param2);
 
@@ -346,6 +357,10 @@ AdventureModeManager_184_14* func_ov010_020b88c4(void*);
 AdventureModeManager_18C_10* func_ov011_020b6520(void*, int);
 void func_ov011_020b84f0(s16* param1, void*, unk32 param2);
 AdventureModeManager_190_10* func_ov011_020b8e54(void*, int);
+
+// overlay 12
+void func_ov012_020b7e94();
+AdventureModeManager_194_0C* func_ov012_020b6520(void*);
 
 // overlay 14
 unk32 func_ov014_020b6520(void*, int, int);

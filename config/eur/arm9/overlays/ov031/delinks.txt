@@ -357,7 +357,8 @@ src/031_Land/Actor/Actor_C4_031.cpp:
     .init       start:0x02111638 end:0x0211165c
     .data       start:0x02114584 end:0x021145a4
 
-src/031_Land/code_020f638c_031.cpp:
+src/031_Land/ActorUnkZLSL_1690_Base_031.cpp:
+    complete
     .text       start:0x020f638c end:0x020f6834
 
 src/031_Land/Actor/ActorUnkTGTZ.cpp:
@@ -368,14 +369,19 @@ src/031_Land/Actor/ActorUnkTGTZ.cpp:
     .data       start:0x021145a4 end:0x0211465c
     .bss        start:0x02116b54 end:0x02116c54
 
-src/031_Land/Actor/code_020f7474_031.cpp:
+src/031_Land/Actor/Actor_Derived5_031.cpp:
+    complete
     .text       start:0x020f7474 end:0x020f7794
+    .data       start:0x0211465c end:0x021147d8
 
-src/031_Land/code_020f7794_031.cpp:
+src/031_Land/UnkActorSystem3_031.cpp:
+    complete
     .text       start:0x020f7794 end:0x020f7840
 
-src/031_Land/code_020f7840_031.cpp:
+src/031_Land/UnkActorSystem4_031.cpp:
+    complete
     .text       start:0x020f7840 end:0x020f7a84
+    .data       start:0x021147d8 end:0x02114818
 
 src/031_Land/Actor/ActorUnkSWCH.cpp:
     complete
@@ -386,7 +392,9 @@ src/031_Land/Actor/ActorUnkSWCH.cpp:
     .bss        start:0x02116c54 end:0x02116ca0
 
 src/031_Land/code_020f7bdc_031.cpp:
+    complete
     .text       start:0x020f7bdc end:0x020f7dbc
+    .data       start:0x02114898 end:0x021148b8
 
 src/031_Land/Actor/ActorUnkSWON.cpp:
     complete
@@ -681,19 +689,33 @@ src/031_Land/MapObject/MapObjectUnkSWFS.cpp:
     .bss        start:0x02118e9c end:0x02118ecc
 
 src/031_Land/Game/AdventureModeManager_168_031.cpp:
+    complete
     .text       start:0x0210d9ac end:0x0210e000
+    .data       start:0x0211624c end:0x0211627c
 
 src/031_Land/Game/AdventureModeManager_188_031.cpp:
+    complete
     .text       start:0x0210e000 end:0x0210e2dc
+    .data       start:0x0211627c end:0x021162c8
 
 src/031_Land/Game/AdventureModeManager_194_031.cpp:
+    complete
     .text       start:0x0210e2dc end:0x0210eae8
+    .data       start:0x021162c8 end:0x02116314
 
 src/031_Land/UICounter_Items_031.cpp:
+    complete
     .text       start:0x0210eae8 end:0x0210f930
+    .data       start:0x02116314 end:0x02116338
+    .rodata     start:0x02110f4c end:0x02110f88
 
-src/031_Land/code_0210f930_031.cpp:
+src/031_Land/AdventureModeManager_168_14_1C_031.cpp:
+    complete
     .text       start:0x0210f930 end:0x0210fa58
+    .data       start:0x02116338 end:0x02116350
 
 src/031_Land/Game/AdventureModeManager_1B0_031.cpp:
+    complete
     .text       start:0x0210fa58 end:0x0210fd1c
+    .data       start:0x02116350 end:0x02116380
+    .rodata     start:0x02110f88 end:0x02110fd0

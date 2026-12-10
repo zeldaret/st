@@ -23,19 +23,6 @@ enum ActorShotArrowState_ {
 
 class ActorShotArrow;
 
-class ActorShotArrow_140 : public Actor_9C {
-public:
-    /* 00 (vtable) */
-    /* 20 */ PAD(0x20, 0x24);
-    /* 24 */ bool mUnk_24;
-    /* 25 */ unk8 mUnk_25;
-    /* 26 */ unk8 mUnk_26;
-    /* 27 */ unk8 mUnk_27;
-    /* 28 */
-
-    ActorShotArrow_140(Actor* param1);
-};
-
 class ActorShotArrow_178 : public UnkStruct_ov031_Items_00 {
 public:
     /* 00 (vtable) */

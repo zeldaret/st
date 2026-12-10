@@ -138,7 +138,7 @@ from:0x02185e8c kind:load to:0x020b508c module:overlay(0)
 from:0x02185e90 kind:load to:0x027e0ce4 module:dtcm
 from:0x02185e98 kind:load to:0x027e09a4 module:dtcm
 from:0x02185e9c kind:load to:0x027e0ce8 module:dtcm
-from:0x02185ea4 kind:load to:0x020b3504 module:overlay(0)
+from:0x02185ea4 kind:load to:0x020b34fc module:overlay(0) add:0x8
 from:0x02185ea8 kind:load to:0x027e09bc module:dtcm
 from:0x02185eac kind:load to:0x027e0cd8 module:dtcm
 from:0x02185eb0 kind:load to:0x020b5200 module:overlay(0)
