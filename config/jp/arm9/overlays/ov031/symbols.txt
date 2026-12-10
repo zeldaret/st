@@ -1970,8 +1970,9 @@ data_ov031_02112494 kind:data(any) addr:0x02112494
 data_ov031_021124a8 kind:data(any) addr:0x021124a8
 data_ov031_021124ac kind:data(any) addr:0x021124ac ambiguous
 data_ov031_021124b8 kind:data(any) addr:0x021124b8
-data_ov031_021124e4 kind:data(any) addr:0x021124e4
+data_ov031_021124e4 kind:data(any) addr:0x021124e0
 data_ov031_021124f8 kind:data(any) addr:0x021124f8
+data_ov031_02112508 kind:data(any) addr:0x02112508
 data_ov031_0211250c kind:data(any) addr:0x0211250c
 data_ov031_0211250e kind:data(any) addr:0x0211250e
 data_ov031_02112510 kind:data(any) addr:0x02112510
@@ -2368,7 +2369,7 @@ data_ov031_02116578 kind:data(any) addr:0x02116578
 data_ov031_02116580 kind:data(any) addr:0x02116580
 _ZTV19ActorProfileUnkSWCH kind:data(any) addr:0x0211658c
 _ZTV12ActorUnkSWCH kind:data(any) addr:0x021165b0
-_ZTV15UnkActorSystem5 kind:data(any) addr:0x0211660c ambiguous
+_ZTV15UnkActorSystem5 kind:data(any) addr:0x0211660c
 _ZTV18ActorShotArrow_140 kind:data(any) addr:0x0211661c
 _ZTV19ActorProfileUnkSWON kind:data(any) addr:0x0211662c
 _ZTV12ActorUnkSWON kind:data(any) addr:0x02116650

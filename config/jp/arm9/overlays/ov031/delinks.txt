@@ -5,8 +5,174 @@
     .data       start:0x02114640 end:0x02118120 kind:data align:32
     .bss        start:0x02118120 end:0x0211ad60 kind:bss align:32
 
+src/031_Land/Course/MapManagerLand.cpp:
+    complete
+    .text       start:0x020da0c0 end:0x020da698
+    .rodata     start:0x021123b0 end:0x021123ec
+    .data       start:0x02114644 end:0x021147fc
+
+src/031_Land/UnkStruct_ov031_Items_02_031.cpp:
+    complete
+    .text       start:0x020da698 end:0x020da974
+    .data       start:0x021147fc end:0x02114838
+
+src/031_Land/Render/SkyboxLand.cpp:
+    complete
+    .text       start:0x020da974 end:0x020dacb4
+    .rodata     start:0x021123ec end:0x0211245c
+    .data       start:0x02114838 end:0x0211486c
+
+src/031_Land/Course/UnkStruct_027e0cd8_0C_1D0_031.cpp:
+    complete
+    .text       start:0x020dacb4 end:0x020dad90
+    .data       start:0x0211486c end:0x02114878
+
+src/031_Land/UnkStruct_ov031_Items_01_Derived1.cpp:
+    complete
+    .text       start:0x020dad90 end:0x020dae70
+    .data       start:0x02114878 end:0x02114894
+
+src/031_Land/UnkStruct_ov031_Items_01_Derived2.cpp:
+    complete
+    .text       start:0x020dae70 end:0x020daf38
+    .data       start:0x02114894 end:0x021148b0
+
+src/031_Land/UnkStruct_027e0d2c_031.cpp:
+    complete
+    .text       start:0x020daf38 end:0x020daff8
+
+src/031_Land/UnkStruct_027e0d30_031.cpp:
+    complete
+    .text       start:0x020daff8 end:0x020db044
+
 src/031_Land/UnkStruct_027e0d34.cpp:
     .text       start:0x020db1d4 end:0x020db1f4
+
+src/031_Land/UnkStruct_027e0d38.cpp:
+    complete
+    .text       start:0x020db570 end:0x020db604
+
+src/031_Land/UnkStruct_ItemManager_20_04_32C_031.cpp:
+    complete
+    .text       start:0x020db604 end:0x020dbb68
+
+src/031_Land/code_020d9c64_031.cpp:
+    complete
+    .text       start:0x020dbb68 end:0x020dbf24
+    .data       start:0x021148b0 end:0x021148d8
+
+src/031_Land/UnkStruct_ov031_02112b40_031.cpp:
+    complete
+    .text       start:0x020dbf24 end:0x020dc5c0
+    .data       start:0x021148d8 end:0x021148f4
+
+src/031_Land/Player/LinkStateDamage_031.cpp:
+    complete
+    .text       start:0x020dc5c0 end:0x020dca9c
+    .rodata     start:0x0211245c end:0x0211246c
+
+src/031_Land/code_020db0fc_031.cpp:
+    complete
+    .text       start:0x020dca9c end:0x020dcc50
+    .init       start:0x02112d40 end:0x02112d58
+    .ctor       start:0x02114520 end:0x02114524
+    .data       start:0x021148f4 end:0x02114904
+
+src/031_Land/UnkStruct_ItemManager_20_10_031.cpp:
+    complete
+    .text       start:0x020dcc50 end:0x020dccd8
+
+src/031_Land/UnkStruct_ItemManager_20_04_031.cpp:
+    complete
+    .text       start:0x020dccd8 end:0x020dcf54
+
+src/031_Land/UnkStruct_ItemManager_20_08_031.cpp:
+    complete
+    .text       start:0x020dcf54 end:0x020dd160
+
+src/031_Land/UnkStruct_ItemManager_20_14_031.cpp:
+    complete
+    .text       start:0x020dd160 end:0x020dd1e4
+
+src/031_Land/UnkStruct_ItemManager_20_031.cpp:
+    complete
+    .text       start:0x020dd1e4 end:0x020dd2dc
+
+src/031_Land/UnkStruct_ItemManager_20_0C_031.cpp:
+    complete
+    .text       start:0x020dd2dc end:0x020dd3e0
+    .init       start:0x02112d58 end:0x02112d68
+    .ctor       start:0x02114524 end:0x02114528
+    .bss        start:0x02118120 end:0x021181a4
+
+src/031_Land/UnkStruct_ItemManager_20_00_031.cpp:
+    complete
+    .text       start:0x020dd3e0 end:0x020dd7fc
+
+src/031_Land/UnkStruct_027e0ce0_40_031.cpp:
+    complete
+    .text       start:0x020dd7fc end:0x020dddb4
+
+src/031_Land/UnkStruct_ItemManager_20_04_08_031.cpp:
+    complete
+    .text       start:0x020dddb4 end:0x020de3c0
+
+src/031_Land/UnkStruct_027e0ce0_40_Base_7C_04_031.cpp:
+    complete
+    .text       start:0x020de3c0 end:0x020de65c
+    .rodata     start:0x02112494 end:0x021124e0
+
+src/031_Land/Player/PlayerActors_031.cpp:
+    complete
+    .text       start:0x020de65c end:0x020de730
+
+src/031_Land/UnkStruct_027e0ce0_40_Base_78_031.cpp:
+    complete
+    .text       start:0x020de730 end:0x020dea80
+
+src/031_Land/Player/PlayerLinkActor_A0_14_031.cpp:
+    complete
+    .text       start:0x020dea80 end:0x020ded24
+    .rodata     start:0x021124e0 end:0x02112508
+    .data       start:0x02114910 end:0x02114924
+
+src/031_Land/Player/LinkStateGrabbed_031.cpp:
+    complete
+    .text       start:0x020ded24 end:0x020df424
+    .data       start:0x02114924 end:0x0211494c
+
+src/031_Land/Player/PlayerLinkActor_A0_031.cpp:
+    complete
+    .text       start:0x020df424 end:0x020dfbc8
+
+src/031_Land/Player/LinkStateHit_031.cpp:
+    complete
+    .text       start:0x020dfbc8 end:0x020e1c48
+    .rodata     start:0x02112508 end:0x021125e4
+    .data       start:0x0211494c end:0x02114974
+
+src/031_Land/Player/LinkStateHit_BC_031.cpp:
+    complete
+    .text       start:0x020e1c48 end:0x020e1ff4
+    .rodata     start:0x021125e4 end:0x0211261c
+
+src/031_Land/Player/PlayerLinkActor_A0_10_031.cpp:
+    complete
+    .text       start:0x020e1ff4 end:0x020e233c
+    .rodata     start:0x0211261c end:0x02112644
+    .data       start:0x02114974 end:0x02114988
+
+src/031_Land/UnkStruct_ItemManager_20_00_20_031.cpp:
+    complete
+    .text       start:0x020e233c end:0x020e2604
+
+src/031_Land/code_020e0c34_031.cpp:
+    complete
+    .text       start:0x020e2604 end:0x020e2978
+
+src/031_Land/UnkStruct_ItemManager_20_00_08_031.cpp:
+    .text       start:0x020e2978 end:0x020e2e94
+    .rodata     start:0x02112754 end:0x0211276c
 
 src/031_Land/Actor/ActorBomb.cpp:
     complete
@@ -24,6 +190,12 @@ src/031_Land/Actor/ActorBlast.cpp:
     .ctor       start:0x0211452c end:0x02114530
     .data       start:0x02114ae4 end:0x02114b80
     .bss        start:0x021181f0 end:0x0211823c
+
+src/031_Land/Actor/ActorUnkTLKTnCLLT_Base_031.cpp:
+    complete
+    .text       start:0x020e5690 end:0x020e5ac4
+    .rodata     start:0x021127f0 end:0x021127f8
+    .data       start:0x02114b80 end:0x02114bec
 
 src/031_Land/Actor/ActorUnkTLKT.cpp:
     complete
@@ -48,6 +220,11 @@ src/031_Land/Actor/ActorItemTornado.cpp:
     .ctor       start:0x02114538 end:0x0211453c
     .data       start:0x02114d70 end:0x02114e28
     .bss        start:0x021182d4 end:0x02118320
+
+src/031_Land/Actor/ActorItemWhip_031.cpp:
+    complete
+    .text       start:0x020e7ec4 end:0x020e82c4
+    .data       start:0x02114e28 end:0x02114ea8
 
 src/031_Land/Actor/ActorUnkSWBM.cpp:
     complete
@@ -82,6 +259,14 @@ src/031_Land/Actor/ActorUnkZLSL_ZSRS.cpp:
     .data       start:0x02115390 end:0x02115b04
     .bss        start:0x021184cc end:0x021185f8
 
+src/031_Land/ActorUnkZSRS_120_Base_031.cpp:
+    complete
+    .text       start:0x020f02b8 end:0x020f0504
+
+src/031_Land/ActorUnkZLSL_1690_031.cpp:
+    complete
+    .text       start:0x020f0504 end:0x020f06e0
+
 src/031_Land/Actor/ActorHeart.cpp:
     complete
     .text       start:0x020f06e0 end:0x020f1218
@@ -105,6 +290,11 @@ src/031_Land/Actor/ActorUnkSCCN.cpp:
     .ctor       start:0x02114554 end:0x02114558
     .data       start:0x02115c8c end:0x02115d34
     .bss        start:0x0211872c end:0x02118778
+
+src/031_Land/Actor/ActorItemDropper_031.cpp:
+    complete
+    .text       start:0x020f16d0 end:0x020f25fc
+    .data       start:0x02115d34 end:0x02115ddc
 
 src/031_Land/Actor/ActorPot.cpp:
     complete
@@ -139,6 +329,17 @@ src/031_Land/Actor/ActorUnkATTG.cpp:
     .data       start:0x0211613c end:0x021161bc
     .bss        start:0x0211885c end:0x021188a8
 
+src/031_Land/Actor/ActorItemWhipBase_031.cpp:
+    complete
+    .text       start:0x020f5b40 end:0x020f6150
+    .rodata     start:0x021128e0 end:0x02112900
+    .data       start:0x021161bc end:0x0211623c
+
+src/031_Land/Actor/Actor_Derived3_031.cpp:
+    complete
+    .text       start:0x020f6150 end:0x020f7ba8
+    .data       start:0x0211623c end:0x021162a4
+
 src/031_Land/Actor/ActorUnkNTTZ.cpp:
     complete
     .text       start:0x020f7ba8 end:0x020f7d24
@@ -146,6 +347,17 @@ src/031_Land/Actor/ActorUnkNTTZ.cpp:
     .ctor       start:0x02114568 end:0x0211456c
     .data       start:0x021162a4 end:0x02116324
     .bss        start:0x021188a8 end:0x021188f4
+
+src/031_Land/Actor/Actor_C4_031.cpp:
+    complete
+    .text       start:0x020f7d24 end:0x020f7e2c
+    .init       start:0x021133a8 end:0x021133cc
+    .ctor       start:0x0211456c end:0x02114570
+    .data       start:0x02116324 end:0x02116344
+
+src/031_Land/ActorUnkZLSL_1690_Base_031.cpp:
+    complete
+    .text       start:0x020f7e2c end:0x020f82d4
 
 src/031_Land/Actor/ActorUnkTGTZ.cpp:
     complete
@@ -155,6 +367,20 @@ src/031_Land/Actor/ActorUnkTGTZ.cpp:
     .data       start:0x02116344 end:0x021163d0
     .bss        start:0x021188f4 end:0x021189f4
 
+src/031_Land/Actor/Actor_Derived5_031.cpp:
+    complete
+    .text       start:0x020f8ea4 end:0x020f91d8
+    .data       start:0x021163d0 end:0x0211654c
+
+src/031_Land/UnkActorSystem3_031.cpp:
+    complete
+    .text       start:0x020f91d8 end:0x020f9284
+
+src/031_Land/UnkActorSystem4_031.cpp:
+    complete
+    .text       start:0x020f9284 end:0x020f94c8
+    .data       start:0x0211654c end:0x0211658c
+
 src/031_Land/Actor/ActorUnkSWCH.cpp:
     complete
     .text       start:0x020f94c8 end:0x020f9620
@@ -162,6 +388,11 @@ src/031_Land/Actor/ActorUnkSWCH.cpp:
     .ctor       start:0x02114574 end:0x02114578
     .data       start:0x0211658c end:0x0211660c
     .bss        start:0x021189f4 end:0x02118a40
+
+src/031_Land/code_020f7bdc_031.cpp:
+    complete
+    .text       start:0x020f9620 end:0x020f9800
+    .data       start:0x0211660c end:0x0211662c
 
 src/031_Land/Actor/ActorUnkSWON.cpp:
     complete
@@ -452,3 +683,35 @@ src/031_Land/MapObject/MapObjectUnkSWFS.cpp:
     .init       start:0x021144b0 end:0x02114520
     .ctor       start:0x0211461c end:0x02114620
     .bss        start:0x0211ac3c end:0x0211ac6c
+
+src/031_Land/Game/AdventureModeManager_168_031.cpp:
+    complete
+    .text       start:0x0210f71c end:0x0210fd70
+    .data       start:0x02117fec end:0x0211801c
+
+src/031_Land/Game/AdventureModeManager_188_031.cpp:
+    complete
+    .text       start:0x0210fd70 end:0x0211004c
+    .data       start:0x0211801c end:0x02118068
+
+src/031_Land/Game/AdventureModeManager_194_031.cpp:
+    complete
+    .text       start:0x0211004c end:0x02110858
+    .data       start:0x02118068 end:0x021180b4
+
+src/031_Land/UICounter_Items_031.cpp:
+    complete
+    .text       start:0x02110858 end:0x021116a0
+    .rodata     start:0x02112cbc end:0x02112cf8
+    .data       start:0x021180b4 end:0x021180d8
+
+src/031_Land/AdventureModeManager_168_14_1C_031.cpp:
+    complete
+    .text       start:0x021116a0 end:0x021117c8
+    .data       start:0x021180d8 end:0x021180f0
+
+src/031_Land/Game/AdventureModeManager_1B0_031.cpp:
+    complete
+    .text       start:0x021117c8 end:0x02111a8c
+    .rodata     start:0x02112cf8 end:0x02112d40
+    .data       start:0x021180f0 end:0x02118120

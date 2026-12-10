@@ -493,7 +493,7 @@ from:0x020deadc kind:arm_call to:0x020a9ea4 module:overlay(0)
 from:0x020deaf8 kind:arm_call_thumb to:0x0209040c module:overlay(0)
 from:0x020deb1c kind:arm_call_thumb to:0x0209040c module:overlay(0)
 from:0x020deb38 kind:load to:0x027e0ce0 module:dtcm
-from:0x020deb3c kind:load to:0x021124e4 module:overlay(31)
+from:0x020deb3c kind:load to:0x021124e0 add:0x4 module:overlay(31)
 from:0x020deb40 kind:load to:0x021124f8 module:overlay(31)
 from:0x020debd0 kind:arm_call to:0x01ffb6e4 module:itcm
 from:0x020debf4 kind:arm_call to:0x0207fc44 module:overlay(0)
