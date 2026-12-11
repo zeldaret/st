@@ -46,7 +46,8 @@ src/031_Land/UnkStruct_027e0d30_031.cpp:
     .text       start:0x020d9638 end:0x020d9684
 
 src/031_Land/UnkStruct_027e0d34.cpp:
-    .text       start:0x020d9814 end:0x020d9834
+    complete
+    .text       start:0x020d9684 end:0x020d9bb0
 
 src/031_Land/UnkStruct_027e0d38.cpp:
     complete
@@ -256,12 +257,13 @@ src/031_Land/Actor/ActorUnkZLSL_ZSRS.cpp:
     .text       start:0x020ea00c end:0x020ee8ac
     .init       start:0x021112e8 end:0x0211137c
     .ctor       start:0x0211279c end:0x021127a0
-    .data       start:0x021135d0 end:0x02113d44
+    .data       start:0x021135d0 end:0x02113ce8
     .bss        start:0x0211670c end:0x02116838
 
 src/031_Land/ActorUnkZSRS_120_Base_031.cpp:
     complete
     .text       start:0x020ee8ac end:0x020eeaf8
+    .data       start:0x02113ce8 end:0x02113d44
 
 src/031_Land/ActorUnkZLSL_1690_031.cpp:
     complete
