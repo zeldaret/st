@@ -125,7 +125,7 @@ _ZN18PlayerLinkActor_A019func_ov082_02158810Ei kind:function(arm,size=0x34) addr
 data_ov082_02158824 kind:data(any) addr:0x02158824
 data_ov082_02158828 kind:data(any) addr:0x02158828
 data_ov082_0215882c kind:data(any) addr:0x0215882c
-data_ov082_02158830 kind:data(any) addr:0x02158830
+data_ov082_02158850 kind:data(any) addr:0x02158830
 data_ov082_02158834 kind:data(any) addr:0x02158834
 __sinit_ov082_02158838 kind:function(arm,size=0x50) addr:0x02158838
 __sinit_ov082_02158888 kind:function(arm,size=0x50) addr:0x02158888

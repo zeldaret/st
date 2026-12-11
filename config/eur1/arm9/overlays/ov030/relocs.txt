@@ -1090,7 +1090,7 @@ from:0x0214ae54 kind:arm_call to:0x01ffbbe0 module:itcm
 from:0x0214af10 kind:arm_call to:0x02028c4c module:main
 from:0x0214afc8 kind:arm_call to:0x0201aad0 module:main
 from:0x0214b030 kind:arm_call to:0x0201aa44 module:main
-from:0x0214b03c kind:arm_call to:0x020d98a8 module:overlays(26,31)
+from:0x0214b03c kind:arm_call to:0x020d98a8 module:overlays(31,26)
 from:0x0214b048 kind:load to:0x027e0d24 module:dtcm
 from:0x0214b04c kind:load to:0x027e0998 module:dtcm
 from:0x0214b050 kind:load to:0x0204af1c module:main

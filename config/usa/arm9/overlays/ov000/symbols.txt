@@ -1492,7 +1492,7 @@ _ZN15ActorUnkSCCN_B8C2Ev kind:function(arm,size=0x20) addr:0x0207ec48
 _ZN15ActorUnkSCCN_B8C1Ev kind:function(arm,size=0x20) addr:0x0207ec68
 _ZN15ActorUnkSCCN_B8D1Ev kind:function(arm,size=0x30) addr:0x0207ec88
 _ZN19func_ov000_0207ecd8D0Ev kind:function(arm,size=0x38) addr:0x0207ecb8
-_ZN19func_ov000_0207ed10D2Ev kind:function(arm,size=0x30) addr:0x0207ecf0
+_ZN15ActorUnkSCCN_B8D2Ev kind:function(arm,size=0x30) addr:0x0207ecf0
 func_ov000_0207ed40 kind:function(arm,size=0x44) addr:0x0207ed20
 func_ov000_0207ed84 kind:function(arm,size=0x8) addr:0x0207ed64
 func_ov000_0207ed8c kind:function(arm,size=0x20) addr:0x0207ed6c
@@ -3097,16 +3097,16 @@ _ZN8InstanceI15TreasureManagerEC2Ev kind:function(arm,size=0x10) addr:0x020aa1e0
 _ZN8InstanceI15TreasureManagerED2Ev kind:function(arm,size=0x14) addr:0x020aa1f0
 func_ov000_020aa224 kind:function(arm,size=0x14) addr:0x020aa204
 data_ov000_020aa218 kind:data(any) addr:0x020aa218
-data_ov000_020aa220 kind:data(any) addr:0x020aa220
+data_ov000_020aa240 kind:data(any) addr:0x020aa220
 data_ov000_020aa244 kind:data(any) addr:0x020aa224
-data_ov000_020aa228 kind:data(any) addr:0x020aa228
+data_ov000_020aa248 kind:data(any) addr:0x020aa228
 data_ov000_020aa24c kind:data(any) addr:0x020aa22c
 data_ov000_020aa250 kind:data(any) addr:0x020aa230
-data_ov000_020aa240 kind:data(any) addr:0x020aa240
+data_ov000_020aa240_usa kind:data(any) addr:0x020aa240
 data_ov000_020aa340 kind:data(any) addr:0x020aa340
 data_ov000_020aa350 kind:data(any) addr:0x020aa350
 data_ov000_020aa360 kind:data(any) addr:0x020aa360
-data_ov000_020aa374 kind:data(any) addr:0x020aa374
+data_ov000_020aa394 kind:data(any) addr:0x020aa374
 data_ov000_020aa380 kind:data(any) addr:0x020aa380
 data_ov000_020aa3b0 kind:data(any) addr:0x020aa390
 data_ov000_020aa3fc kind:data(any) addr:0x020aa3fc
@@ -3214,7 +3214,7 @@ data_ov000_020ace50 kind:data(any) addr:0x020ace50
 data_ov000_020ace54_usa kind:data(any) addr:0x020ace54
 data_ov000_020ace58 kind:data(any) addr:0x020ace58
 data_ov000_020ace5c kind:data(any) addr:0x020ace5c
-data_ov000_020ace60_usa kind:data(any) addr:0x020ace60
+data_ov000_020ace80 kind:data(any) addr:0x020ace60
 data_ov000_020ace64 kind:data(any) addr:0x020ace64
 data_ov000_020ace68 kind:data(any) addr:0x020ace68
 data_ov000_020ace6c kind:data(any) addr:0x020ace6c
@@ -3510,7 +3510,7 @@ _ZTV21UnkStruct_027e09b8_0C kind:data(any) addr:0x020b2324
 data_ov000_020b2358 kind:data(any) addr:0x020b2358
 data_ov000_020b2364 kind:data(any) addr:0x020b2364
 data_ov000_020b2398 kind:data(any) addr:0x020b2380
-data_ov000_020b23ac kind:data(any) addr:0x020b23ac
+data_ov000_020b23cc kind:data(any) addr:0x020b23ac
 data_ov000_020b2430 kind:data(any) addr:0x020b2430
 data_ov000_020b2448 kind:data(any) addr:0x020b2448
 _ZTV18UnkStruct_027e09bc kind:data(any) addr:0x020b2450
@@ -3660,7 +3660,7 @@ data_ov000_020b306c kind:data(any) addr:0x020b306c
 data_ov000_020b3070 kind:data(any) addr:0x020b3070
 data_ov000_020b3078 kind:data(any) addr:0x020b3078
 data_ov000_020b3084 kind:data(any) addr:0x020b3084
-data_ov000_020b3094 kind:data(any) addr:0x020b3094
+_ZTV33UnkStruct_ov031_Items_01_Derived5 kind:data(any) addr:0x020b308c
 data_ov000_020b30b0 kind:data(any) addr:0x020b30b0
 _ZTV5Actor kind:data(any) addr:0x020b30c4
 _ZTV19data_ov000_020b3140 kind:data(any) addr:0x020b3120

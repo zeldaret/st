@@ -64,7 +64,7 @@ from:0x020b86bc kind:arm_call to:0x02011f3c module:main
 from:0x020b86c8 kind:arm_call_thumb to:0x021780dc module:overlay(93)
 from:0x020b86dc kind:arm_call to:0x02016664 module:main
 from:0x020b86e8 kind:load to:0x020ba4c0 add:0x8 module:overlay(5)
-from:0x020b86ec kind:load to:0x021180e0 module:overlay(31)
+from:0x020b86ec kind:load to:0x021180d8 add:0x8 module:overlay(31)
 from:0x020b86f0 kind:load to:0x020453b0 module:main
 from:0x020b86f4 kind:load to:0x020da000 module:overlay(24)
 from:0x020b86f8 kind:load to:0x027e09a4 module:dtcm

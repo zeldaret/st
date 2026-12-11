@@ -221,7 +221,7 @@ from:0x02154890 kind:arm_call to:0x0209a208 module:overlay(0)
 from:0x02154918 kind:arm_call to:0x02153bec module:overlay(79)
 from:0x02154930 kind:arm_call to:0x01fff520 module:itcm
 from:0x0215494c kind:load to:0x027e0ce8 module:dtcm
-from:0x02154950 kind:load to:0x020b4cbc module:overlay(0) add:0x8
+from:0x02154950 kind:load to:0x020b4cbc add:0x8 module:overlay(0)
 from:0x02154958 kind:load to:0x02159da0 module:overlay(79)
 from:0x0215497c kind:arm_call to:0x02099a50 module:overlay(0)
 from:0x021549a8 kind:arm_call to:0x01ffe6c4 module:itcm

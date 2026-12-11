@@ -584,15 +584,15 @@ from:0x0216a308 kind:load to:0x02178998 module:overlay(94)
 from:0x0216a31c kind:arm_call to:0x02011f3c module:main
 from:0x0216a328 kind:arm_call to:0x0216a37c module:overlay(94)
 from:0x0216a33c kind:arm_call to:0x02097878 module:overlay(0)
-from:0x0216a378 kind:load to:0x02177624 module:overlay(94) add:0x8
+from:0x0216a378 kind:load to:0x02177624 add:0x8 module:overlay(94)
 from:0x0216a384 kind:arm_call to:0x02098368 module:overlay(0)
 from:0x0216a39c kind:arm_call_thumb to:0x020579f0 module:overlay(0)
 from:0x0216a3b0 kind:arm_call to:0x02097b64 module:overlay(0)
 from:0x0216a428 kind:arm_call to:0x0209860c module:overlay(0)
 from:0x0216a444 kind:arm_call to:0x02028c24 module:main
-from:0x0216a470 kind:load to:0x02177674 module:overlay(94) add:0x8
-from:0x0216a474 kind:load to:0x02177648 module:overlay(94) add:0x8
-from:0x0216a478 kind:load to:0x021775d8 module:overlay(94) add:0x8
+from:0x0216a470 kind:load to:0x02177674 add:0x8 module:overlay(94)
+from:0x0216a474 kind:load to:0x02177648 add:0x8 module:overlay(94)
+from:0x0216a478 kind:load to:0x021775d8 add:0x8 module:overlay(94)
 from:0x0216a47c kind:load to:0x027e07d4 module:dtcm
 from:0x0216a488 kind:arm_call_thumb to:0x02057bb4 module:overlay(0)
 from:0x0216a4a0 kind:arm_call_thumb to:0x02057bb4 module:overlay(0)
@@ -614,7 +614,7 @@ from:0x0216a700 kind:arm_call to:0x0216ad88 module:overlay(94)
 from:0x0216a70c kind:arm_call to:0x0216a740 module:overlay(94)
 from:0x0216a714 kind:arm_call to:0x0207bfdc module:overlay(0)
 from:0x0216a720 kind:load to:0x027e0cd8 module:dtcm
-from:0x0216a724 kind:load to:0x021775e8 module:overlay(94) add:0x8
+from:0x0216a724 kind:load to:0x021775e8 add:0x8 module:overlay(94)
 from:0x0216a734 kind:arm_call to:0x0207bfdc module:overlay(0)
 from:0x0216a818 kind:arm_call to:0x0216ad88 module:overlay(94)
 from:0x0216a820 kind:load to:0x02177604 module:overlay(94)
@@ -777,7 +777,7 @@ from:0x0216c1a4 kind:load to:0x02175f9c module:overlay(94)
 from:0x0216c2e8 kind:arm_call to:0x01ff93c0 module:itcm
 from:0x0216c31c kind:load to:0x02049bc4 module:main
 from:0x0216c334 kind:arm_call to:0x020590e8 module:overlay(0)
-from:0x0216c348 kind:load to:0x021776d0 module:overlay(94) add:0x8
+from:0x0216c348 kind:load to:0x021776d0 add:0x8 module:overlay(94)
 from:0x0216c374 kind:load to:0x01ffc5a0 module:itcm
 from:0x0216c380 kind:arm_call to:0x020978ec module:overlay(0)
 from:0x0216c420 kind:arm_call to:0x01fff3b4 module:itcm
@@ -1689,7 +1689,7 @@ from:0x02173550 kind:load to:0x020b5198 module:overlay(0)
 from:0x02173560 kind:load to:0x02173600 module:overlay(94)
 from:0x02173590 kind:arm_call to:0x01fff520 module:itcm
 from:0x021735ec kind:load to:0x027e0ce8 module:dtcm
-from:0x021735f4 kind:load to:0x020b349c module:overlay(0) add:0x8
+from:0x021735f4 kind:load to:0x020b349c add:0x8 module:overlay(0)
 from:0x02173644 kind:arm_call to:0x02065ef4 module:overlay(0)
 from:0x02173650 kind:arm_call to:0x0201b980 module:main
 from:0x02173658 kind:load to:0x0217617a module:overlay(94)

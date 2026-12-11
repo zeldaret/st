@@ -2492,7 +2492,7 @@ _ZTV24AdventureModeManager_194 kind:data(any) addr:0x021162e4
 _ZTV15UICounter_Items kind:data(any) addr:0x02116314
 @9624 kind:data(any) addr:0x0211632c local
 _ZTV30AdventureModeManager_168_14_1C kind:data(any) addr:0x02116338
-_ZTV24AdventureModeManager_1B0 kind:data(byte[0x24]) addr:0x02116350
+_ZTV24AdventureModeManager_1B0 kind:data(byte[36]) addr:0x02116350
 data_ov031_02116380 kind:bss addr:0x02116380
 _ZGVN15ProfileInstanceI16ActorProfileBombE8sProfileE kind:bss addr:0x02116404
 @10775 kind:bss addr:0x02116408 local

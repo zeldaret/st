@@ -460,7 +460,7 @@ from:0x020bf8a4 kind:arm_call to:0x020a0388 module:overlay(0)
 from:0x020bf900 kind:arm_call to:0x020a0388 module:overlay(0)
 from:0x020bf92c kind:arm_call to:0x02099944 module:overlay(0)
 from:0x020bf974 kind:load to:0x027e07d4 module:dtcm
-from:0x020bf9a0 kind:arm_call to:0x020d9d34 module:overlays(26,31)
+from:0x020bf9a0 kind:arm_call to:0x020d9d34 module:overlays(31,26)
 from:0x020bf9d4 kind:load to:0x027e0d38 module:dtcm
 from:0x020bf9d8 kind:load to:0x020aed40 module:overlay(0)
 from:0x020bfa24 kind:arm_call to:0x01ffb714 module:itcm

@@ -2134,14 +2134,14 @@ from:0x02153858 kind:arm_call to:0x02153ee8 module:overlay(58)
 from:0x02153870 kind:arm_call to:0x0209ea38 module:overlay(0)
 from:0x021538a8 kind:arm_call to:0x02153ee8 module:overlay(58)
 from:0x021538b4 kind:load to:0x027e0ce8 module:dtcm
-from:0x021538bc kind:load to:0x020b4cbc module:overlay(0) add:0x8
+from:0x021538bc kind:load to:0x020b4cbc add:0x8 module:overlay(0)
 from:0x021538c0 kind:load to:0x020da050 module:overlay(24)
 from:0x021538e8 kind:arm_call to:0x02175844 module:overlay(94)
 from:0x02153914 kind:arm_call to:0x01fff520 module:itcm
 from:0x02153920 kind:arm_call to:0x0209ea38 module:overlay(0)
 from:0x02153944 kind:arm_call to:0x0209ea38 module:overlay(0)
 from:0x02153984 kind:load to:0x027e0ce8 module:dtcm
-from:0x0215398c kind:load to:0x020b4cbc module:overlay(0) add:0x8
+from:0x0215398c kind:load to:0x020b4cbc add:0x8 module:overlay(0)
 from:0x02153990 kind:load to:0x020da050 module:overlay(24)
 from:0x021539a0 kind:arm_call to:0x0209e7a4 module:overlay(0)
 from:0x021539f8 kind:arm_call_thumb to:0x020590f0 module:overlay(0)

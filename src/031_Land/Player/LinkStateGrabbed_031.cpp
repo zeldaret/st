@@ -96,6 +96,10 @@ void LinkStateGrabbed::vfunc_0C(const UnkStruct_PlayerGet_vfunc_0C_param1* param
 
     STACK_PAD(8);
 
+#if IS_JP
+    func_ov000_0205ca34();
+#endif
+
     this->mUnk_2C->mUnk_58 = 0;
     func_ov000_0208ba10(&sp18, &this->mUnk_24->mUnk_094, 0);
 
