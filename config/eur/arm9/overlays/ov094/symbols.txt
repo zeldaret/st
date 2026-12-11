@@ -242,12 +242,12 @@ _ZN19ActorProfileUnkFBRG6CreateEv kind:function(arm,size=0x24) addr:0x0216de74
 _ZN19ActorProfileUnkFBRGC1Ev kind:function(arm,size=0x3c) addr:0x0216de98
 _ZN12ActorUnkFBRGC1Ev kind:function(arm,size=0xc0) addr:0x0216ded4
 _ZN12ActorUnkFBRG19func_ov094_0216df94Ev kind:function(arm,size=0x14) addr:0x0216df94
-_ZN12ActorUnkFBRG19func_ov094_0216dfa8Ev kind:function(arm,size=0x2e8) addr:0x0216dfa8
-_ZN12ActorUnkFBRG19func_ov094_0216e290Ev kind:function(arm,size=0x14) addr:0x0216e290
-_ZN12ActorUnkFBRG19func_ov094_0216e2a4Ev kind:function(arm,size=0x8) addr:0x0216e2a4
-_ZN12ActorUnkFBRG19func_ov094_0216e2acEv kind:function(arm,size=0x28) addr:0x0216e2ac
-_ZN12ActorUnkFBRG19func_ov094_0216e2d4Ev kind:function(arm,size=0x20) addr:0x0216e2d4
-_ZN12ActorUnkFBRG19func_ov094_0216e2f4Ev kind:function(arm,size=0xc) addr:0x0216e2f4
+_ZN12ActorUnkFBRG4InitEi kind:function(arm,size=0x2e8) addr:0x0216dfa8
+_ZN12ActorUnkFBRG6UpdateEv kind:function(arm,size=0x14) addr:0x0216e290
+_ZN12ActorUnkFBRG8vfunc_54Ei kind:function(arm,size=0x8) addr:0x0216e2a4
+_ZN12ActorUnkFBRG8vfunc_2CEi kind:function(arm,size=0x28) addr:0x0216e2ac
+_ZN27ActorProfile_ov094_021779848vfunc_18Ev kind:function(arm,size=0x20) addr:0x0216e2d4
+_ZN27ActorProfile_ov094_021779848vfunc_10Ev kind:function(arm,size=0xc) addr:0x0216e2f4
 _ZN12ActorUnkFBRGD0Ev kind:function(arm,size=0x1c) addr:0x0216e300
 _ZN12ActorUnkFBRGD1Ev kind:function(arm,size=0x30) addr:0x0216e31c
 _ZN12ActorUnkFBRG19func_ov094_0216e34cEv kind:function(arm,size=0x38) addr:0x0216e34c
@@ -656,13 +656,13 @@ _ZTV19data_ov094_021778c4 kind:data(any) addr:0x021778c4
 _ZTV19data_ov094_021778e8 kind:data(any) addr:0x021778e8
 data_ov094_02177948 kind:data(any) addr:0x02177948
 data_ov094_02177950 kind:data(any) addr:0x02177950
-_ZTV19data_ov094_02177958 kind:data(any) addr:0x02177958
-data_ov094_02177984 kind:data(any) addr:0x02177984
+_ZTV19ActorProfileUnkFBRG kind:data(any) addr:0x02177958
+_ZTV27ActorProfile_ov094_02177984 kind:data(any) addr:0x0217797c
 data_ov094_021779a0 kind:data(any) addr:0x021779a0
 data_ov094_021779b8 kind:data(any) addr:0x021779b8
-data_ov094_021779d8 kind:data(any) addr:0x021779d8
+_ZTV15ActorUnkFBRG_F4 kind:data(any) addr:0x021779d0
 data_ov094_021779f4 kind:data(any) addr:0x021779f4 ambiguous
-_ZTV19data_ov094_02177a18 kind:data(any) addr:0x02177a18
+_ZTV12ActorUnkFBRG kind:data(any) addr:0x02177a18
 _ZTV19ActorProfileUnkKOTA kind:data(any) addr:0x02177a78
 _ZTV12ActorUnkKOTA kind:data(any) addr:0x02177a9c
 data_ov094_02177af8 kind:data(any) addr:0x02177af8
