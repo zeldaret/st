@@ -14,7 +14,7 @@ static const u32 data_ov031_02110c1c[] = {
 
 static const u16 data_ov031_02110c28[] = {0x00, 0x00, 0x00, 0x00, 0x07, 0x0A, 0x0C, 0x0C, 0x14, 0x00};
 
-const UnkStruct_ov031_021150b0 data_ov031_02115328(0x1E66);
+static const s32 data_ov031_02115328 = UnkMapObjDoorInline1();
 
 DECL_PROFILE(MapObjectProfileDoorClick);
 
@@ -207,9 +207,9 @@ void MapObjectDoorClick::vfunc_14(unk32 param1) {
     VecFx32 temp;
 
     if (this->mUnk_8B) {
-        temp_r7 = 16384.0f * (func_02039f04(this->mUnk_6C) / 4096.0f);
+        temp_r7 = 16384.0f * (this->mUnk_6C / 4096.0f);
     } else {
-        temp_r7 = -16384.0f * (func_02039f04(this->mUnk_6C) / 4096.0f);
+        temp_r7 = -16384.0f * (this->mUnk_6C / 4096.0f);
     }
 
     MTX_RotY33_(&spC, SIN(temp_r7), COS(temp_r7));
@@ -366,7 +366,7 @@ void MapObjectDoorClick::vfunc_78(void) {
     local_30.y = temp.y;
     local_30.z = temp.z;
 
-    f32 div   = func_02039f04(this->mUnk_6C) / 4096.0f;
+    f32 div   = this->mUnk_6C / 4096.0f;
     s16 angle = 21845.0f * div;
 
     MtxFx43_InitYRotation(&m, SIN(angle), COS(angle));

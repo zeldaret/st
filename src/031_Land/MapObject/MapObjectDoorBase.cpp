@@ -1,16 +1,14 @@
-#include "CommonFuncs.hpp"
-#include "math.hpp"
-#include "nitro/fx/consts.h"
-#include "nitro/math.h"
-#define DOORBASE_DTOR_NOINLINE
 #include "MapObject/MapObjectDoorBase.hpp"
-
 #include "Actor/ActorUnkSCCN.hpp"
+#include "CommonFuncs.hpp"
 #include "Unknown/Common.hpp"
 #include "Unknown/UnkStruct_0204af1c.hpp"
 #include "Unknown/UnkStruct_027e0998.hpp"
 #include "Unknown/UnkStruct_027e09b8.hpp"
 #include "Unknown/UnkStruct_027e0ce0.hpp"
+#include "math.hpp"
+#include "nitro/fx/consts.h"
+#include "nitro/math.h"
 
 #include <nitro/mi.h>
 
@@ -22,9 +20,9 @@ public:
     UnkStruct_ov031_02117210();
 };
 
-const UnkStruct_ov031_021150b0 data_ov031_02114ffc(0x1E66);
-UnkStruct_ov031_02117210 data_ov031_02117210;
-UnkStruct_ov019_020d24c8_28_258_00 data_ov031_02117204(NULL, 0);
+static const s32 data_ov031_02114ffc = UnkMapObjDoorInline1();
+static UnkStruct_ov031_02117210 data_ov031_02117210;
+static UnkStruct_ov019_020d24c8_28_258_00_Derived1 data_ov031_02117204;
 
 UnkStruct_ov031_02117210::UnkStruct_ov031_02117210() {
     this->mUnk_00[0].mUnk_0C.x = -FX_F32_TO_FX32(1.0f);
@@ -681,6 +679,3 @@ void MapObjectDoorBase::vfunc_50() {}
 void MapObjectDoorBase::vfunc_54() {}
 
 void MapObjectDoorBase::vfunc_58() {}
-
-//! TODO: this is fake but we don't have any other choice currently to match the function order
-MapObjectDoorBase::~MapObjectDoorBase() {}

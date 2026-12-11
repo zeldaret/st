@@ -17,7 +17,7 @@
 
 extern unk32 data_ov031_02110c00[];
 
-const UnkStruct_ov031_021150b0 data_ov031_021150b0(0x1E66);
+static const s32 data_ov031_021150b0 = UnkMapObjDoorInline1();
 
 DECL_PROFILE(MapObjectProfileDoorDangerSpawn);
 
@@ -83,22 +83,19 @@ void MapObjectDoorDangerSpawn::Setup(void) {
     this->vfunc_5C(MapObjDoorDangerSpawnState_8, 1);
 
 #if IS_JP
-    //! TODO: non-matching
-    MapObjectDoorDangerSpawn_ov031_02116e24 stack(MapObjectId_DoorDangerSpawn);
+    UnkStruct_ov000_020b34c4 stack(MapObjectId_DoorDangerSpawn);
     bool run = true;
 
     MapObject** ppMapObject = gpMapObjManager->func_01fff520(&stack, gpMapObjManager->mMapObjTable);
 
     if (ppMapObject != gpMapObjManager->mUnk_08) {
         MapObjectDoorDangerSpawn* pMapObject = (MapObjectDoorDangerSpawn*) *ppMapObject;
-        u32 temp1;
-        u32 temp2;
 
         if (pMapObject != NULL) {
-            temp1 = *(u32*) &this->mRef;
-            temp2 = *(u32*) &pMapObject->mRef;
+            RefStruct ref1 = this->mRef;
+            RefStruct ref2 = pMapObject->mRef;
 
-            if (temp2 != temp1 && pMapObject->mUnk_A2) {
+            if (ref1 != ref2 && pMapObject->mUnk_A2) {
                 run = false;
             }
         }
@@ -726,6 +723,3 @@ void MapObjectDoorDangerSpawn::func_ov031_020fe5fc(VecFx32* param1, MapObjectDoo
         *param1         = *piVar4;
     }
 }
-
-MapObjectDoorDangerSpawn::~MapObjectDoorDangerSpawn() {}
-MapObjectProfileDoorDangerSpawn::~MapObjectProfileDoorDangerSpawn() {}

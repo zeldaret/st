@@ -5,7 +5,7 @@
 #include "Unknown/UnkStruct_027e0ce0.hpp"
 #include "Unknown/UnkStruct_027e0cec.hpp"
 
-const UnkStruct_ov031_021150b0 data_ov031_02115184(0x1E66);
+static const s32 data_ov031_02115184 = UnkMapObjDoorInline1();
 
 DECL_PROFILE(MapObjectProfileDoorKey);
 
@@ -55,9 +55,9 @@ void MapObjectDoorKey::vfunc_14(unk32 param1) {
     VecFx32 temp;
 
     if (this->mUnk_8B) {
-        temp_r7 = 16384.0f * (func_02039f04(this->mUnk_6C) / 4096.0f);
+        temp_r7 = 16384.0f * (this->mUnk_6C / 4096.0f);
     } else {
-        temp_r7 = -16384.0f * (func_02039f04(this->mUnk_6C) / 4096.0f);
+        temp_r7 = -16384.0f * (this->mUnk_6C / 4096.0f);
     }
 
     MTX_RotY33_(&spC, SIN(temp_r7), COS(temp_r7));
@@ -193,7 +193,7 @@ void MapObjectDoorKey::vfunc_78(void) {
     local_30.y = temp.y;
     local_30.z = temp.z;
 
-    f32 div   = func_02039f04(this->mUnk_6C) / 4096.0f;
+    f32 div   = this->mUnk_6C / 4096.0f;
     s16 angle = 16384.0f * div;
 
     MtxFx43_InitYRotation(&m, SIN(angle), COS(angle));
@@ -238,6 +238,3 @@ void MapObjectDoorKey::vfunc_44(void) {
 void MapObjectDoorKey::vfunc_48(void) {}
 
 void MapObjectDoorKey::vfunc_4C(void) {}
-
-MapObjectDoorKey::~MapObjectDoorKey() {}
-MapObjectProfileDoorKey::~MapObjectProfileDoorKey() {}

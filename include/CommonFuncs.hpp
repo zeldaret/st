@@ -181,9 +181,8 @@ u32 func_0202447c();
 u32 func_02024494();
 u16 func_02032920(void* param1, size_t param2);
 unk32 func_02039d60(f32, unk32);
-f32 func_02039f04(fx32);
-f32 func_0203ab58(unk32, f32);
-f32 func_0203ad88(f32, unk32);
+f32 func_0203ab58(unk32, f32); //! TODO: intrinsic
+f32 func_0203ad88(f32, unk32); //! TODO: intrinsic
 void func_02097bb8(void);
 void func_02098388(void);
 BOOL ZMB_020ba350(ZMBFileInfos* pFileInfos, u8 param2, MapManagerBase* pDst);

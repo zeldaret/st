@@ -8,26 +8,6 @@
 #include "timer.hpp"
 #include "types.h"
 
-class MapObjectDoorDangerSpawn_ov031_02116e24 : public UnkStruct_ov000_020b34c4 {
-public:
-    MapObjectDoorDangerSpawn_ov031_02116e24(MapObjectId mapObjectId) :
-        UnkStruct_ov000_020b34c4(mapObjectId) {}
-
-    bool vfunc_00(MapObject* param1) override;
-};
-
-class MapObjectProfileDoorDangerSpawn : public MapObjectProfile_Derived2 {
-public:
-    /* 00 (base) */
-
-    MapObjectProfileDoorDangerSpawn();
-    ~MapObjectProfileDoorDangerSpawn();
-
-    /* 0C */ virtual MapObject* Create();
-
-    static MapObjectProfileDoorDangerSpawn* GetProfile();
-};
-
 enum MapObjDoorDangerSpawnState_ {
     MapObjDoorDangerSpawnState_0 = 0,
     MapObjDoorDangerSpawnState_1 = 1,
@@ -62,7 +42,6 @@ public:
     /* 0C */ virtual void vfunc_0C() override;
     /* 14 */ virtual void vfunc_14(unk32 param1) override;
     /* 18 */ virtual void vfunc_18(s8* param1) override;
-    /* 30 */ virtual ~MapObjectDoorDangerSpawn() override;
 
     // (MapObject_UnkStruct1_Derived1)
     /* 04 */ virtual void vfunc2_04() override;
@@ -89,4 +68,15 @@ public:
     bool func_ov031_020fdec8(void);
 
     static void func_ov031_020fe5fc(VecFx32* param1, MapObjectDoorDangerSpawn* thisx);
+};
+
+class MapObjectProfileDoorDangerSpawn : public MapObjectProfile_Derived2 {
+public:
+    /* 00 (base) */
+
+    MapObjectProfileDoorDangerSpawn();
+
+    /* 0C */ virtual MapObject* Create();
+
+    static MapObjectProfileDoorDangerSpawn* GetProfile();
 };
