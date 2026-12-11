@@ -1,4 +1,6 @@
 #include "CommonFuncs.hpp"
+#include "math.hpp"
+#include "nitro/fx/consts.h"
 #include "nitro/math.h"
 #define DOORBASE_DTOR_NOINLINE
 #include "MapObject/MapObjectDoorBase.hpp"
@@ -494,8 +496,6 @@ struct stack_struct {
     /* 08 */
 };
 
-extern fx16 data_0203f964[];
-
 void MapObjectDoorBase::func_ov031_020fcb78(s8* param1) {
     Vec2s sp10;
     stack_struct sp8;
@@ -514,14 +514,13 @@ void MapObjectDoorBase::func_ov031_020fcb78(s8* param1) {
 
     bool uVar4 = (this->mUnk_84 % 0x1A) >= 0x0D ? true : false;
 
-    //! TODO: fake match?
-    sp4 = *(RefStruct*) &this->mRef; //! TODO: ref conflicts
+    sp4 = this->mRef;
 
-    if (data_027e0998->vfunc_00(&this->mPos, &sp10, &sp4) && uVar4 != 0) {
+    if (data_027e0998->vfunc_00(&this->mPos, &sp10, &sp4) && uVar4) {
         MtxFx22 m;
 
         if (this->IsOrientedVertically()) {
-            MtxFx22_InitRotation(&m, data_0203f964[0], data_0203f964[1]);
+            MtxFx22_InitRotation(&m, SIN(DEG_TO_ANG(90)), COS(DEG_TO_ANG(90)));
         } else {
             MtxFx22_InitIdentity(&m);
         }
@@ -639,46 +638,34 @@ bool MapObjectDoorBase::func_ov031_020fcf30() {
 
 void MapObjectDoorBase::vfunc2_04() {}
 
-// https://decomp.me/scratch/JINmb
 void MapObjectDoorBase::vfunc2_08() {
-    s32 temp_r0;
-    s32 temp_r1;
-    s32 temp_r2;
-    u16* temp_r2_2;
-    u16* temp_r3;
-    u16* temp_r3_2;
-
-    if (this->mState != MapObjDoorBaseState_1 || !this->mUnk_8C ||
-        (u16) (this->mAngle.angle_s + 0x2000) / DEG_TO_ANG(90) != 2) {
+    if (this->mState != MapObjDoorBaseState_1 || !this->mUnk_8C || this->GetDirection() != 2) {
         return;
     }
 
-    bool result = data_027e0ce0->func_01fff1a4();
-    temp_r2     = this->mPos.z - FX_F32_TO_FX32(3.0f);
-    temp_r1     = this->mPos.y;
-    temp_r0     = this->mPos.x;
-
-    if (!result) {
-        this->mUnk_4C.x = temp_r0;
-        this->mUnk_4C.y = temp_r1;
-        this->mUnk_4C.z = temp_r2;
+    if (!data_027e0ce0->func_01fff1a4()) {
+        this->mUnk_4C.z = this->mPos.z - FX32_ONE * 3;
+        this->mUnk_4C.y = this->mPos.y;
+        this->mUnk_4C.z = this->mPos.z - FX32_ONE * 3;
+        this->mUnk_4C.x = this->mPos.x;
 
         data_027e0ce0->func_ov000_0208bbd4(this->mPlayerType, &this->mUnk_4C, this->mUnk_4A);
-        return;
+    } else {
+        this->mUnk_4C.z = this->mPos.z - FX32_ONE * 3;
+        this->mUnk_4C.y = this->mPos.y;
+        this->mUnk_4C.x = this->mPos.x - FX32_ONE;
+        this->mUnk_4C.z = this->mPos.z - FX32_ONE * 3;
+
+        data_027e0ce0->func_ov000_0208bbd4(this->mPlayerType, &this->mUnk_4C, this->mUnk_4A);
+
+        s16 angle             = this->mUnk_4A.angle_s;
+        this->mUnk_5C.z       = this->mPos.z - FX32_ONE * 3;
+        this->mUnk_5C.y       = this->mPos.y;
+        this->mUnk_5C.x       = this->mPos.x + FX32_ONE;
+        this->mUnk_5A.angle_s = angle;
+
+        data_027e0ce0->func_ov000_0208bbd4(PlayerType_Zelda, &this->mUnk_5C, this->mUnk_5A);
     }
-
-    this->mUnk_4C.x = temp_r0 - FX_F32_TO_FX32(1.0f);
-    this->mUnk_4C.y = temp_r1;
-    this->mUnk_4C.z = temp_r2;
-
-    data_027e0ce0->func_ov000_0208bbd4(this->mPlayerType, &this->mUnk_4C, this->mUnk_4A);
-
-    this->mUnk_5C.z       = this->mPos.z - FX_F32_TO_FX32(3.0f);
-    this->mUnk_5C.y       = this->mPos.y;
-    this->mUnk_5C.x       = this->mPos.x + FX_F32_TO_FX32(1.0f);
-    this->mUnk_5A.angle_s = this->mUnk_4A.angle_s;
-
-    data_027e0ce0->func_ov000_0208bbd4(PlayerType_Zelda, &this->mUnk_5C, this->mUnk_5A);
 }
 
 bool MapObjectDoorBase::vfunc_88() {
@@ -690,7 +677,9 @@ unk32 MapObjectDoorBase::vfunc_8C() {
 }
 
 void MapObjectDoorBase::vfunc_50() {}
+
 void MapObjectDoorBase::vfunc_54() {}
+
 void MapObjectDoorBase::vfunc_58() {}
 
 //! TODO: this is fake but we don't have any other choice currently to match the function order

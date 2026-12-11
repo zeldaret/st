@@ -142,7 +142,6 @@ void MapObjectDoorDangerSpawn::vfunc2_08(void) {
     data_ov000_020b51b8.func_ov000_0206c96c(data_ov031_02110c00[this->mUnk_20.mParams[3]]);
 }
 
-// https://decomp.me/scratch/KLkdU
 void MapObjectDoorDangerSpawn::vfunc_08(void) {
     UnkStackStruct2 sp3C;
     UnkStackStruct2 sp1C;
@@ -210,26 +209,17 @@ void MapObjectDoorDangerSpawn::vfunc_08(void) {
             break;
         case MapObjDoorDangerSpawnState_2:
             if (this->mUnk_20.mParams[1] == 4 && this->func_ov000_0209d29c(0) != 0) {
-                if (this->func_ov000_0209d29c(1) != 0) {
-                    return;
+                if (!this->func_ov000_0209d29c(1) && this->vfunc_68() && !this->mUnk_A1) {
+                    data_ov000_020b51b8.func_ov000_0206d0bc(0);
+                    this->mUnk_A1 = true;
+
+                    data_ov000_020b51b8.func_ov000_0206d0ec(gpCourseManager->mpMapMgr->func_ov000_02080a44(), 0x78, 0x7F, -1);
+                    this->func_ov000_0209d2c4(1, true);
                 }
 
-                if (this->vfunc_68() == 0) {
-                    return;
-                }
-
-                if (this->mUnk_A1) {
-                    return;
-                }
-
-                data_ov000_020b51b8.func_ov000_0206d0bc(0);
-                this->mUnk_A1 = true;
-
-                unk32 temp = gpCourseManager->mpMapMgr->func_ov000_02080a44();
-                data_ov000_020b51b8.func_ov000_0206d0ec(temp, 0x78, 0x7F, -1);
-                this->func_ov000_0209d2c4(1, true);
                 return;
             }
+
             break;
         default:
             break;
@@ -546,6 +536,8 @@ void MapObjectDoorDangerSpawn::vfunc_18(s8* param1) {
 }
 
 void MapObjectDoorDangerSpawn::vfunc_14(unk32 param1) {
+#pragma unused(param1)
+
     MtxFx33 m;
     MTX_RotY33_(&m, SIN(this->mAngle.angle_s), COS(this->mAngle.angle_s));
 
@@ -579,48 +571,49 @@ void MapObjectDoorDangerSpawn::vfunc2_10(void) {
     }
 }
 
-// https://decomp.me/scratch/DEJfq
 void MapObjectDoorDangerSpawn::vfunc_74(void) {
-    VecFx32 local_28;
-    VecFx32 local_34;
-    VecFx32 local_40;
-    VecFx32 local_4c;
+    VecFx32 sp58;
+    VecFx32 sp4C;
+    VecFx32 sp40;
+    VecFx32 sp34;
     MtxFx43 m;
 
-    fx32 b33 = 0xB33;
+    fx32 z = this->mPos.z;
+    fx32 y = this->mPos.y;
+    fx32 x = this->mPos.x;
 
-    local_34.x = this->mPos.x;
-    local_34.y = this->mPos.y;
-    local_34.z = this->mPos.z;
+    sp58.x = x;
+    sp58.y = y;
+    sp58.z = z;
 
-    local_40.x = 0;
-    local_40.y = 0;
-    local_40.z = b33;
+    sp4C.x = x;
+    sp4C.y = y;
+    sp4C.z = z;
 
-    local_4c.x = 0;
-    local_4c.y = 0;
-    local_4c.z = -b33;
+    sp40.x = 0;
+    sp40.y = 0;
+    sp40.z = 0xB33;
 
-    local_28.x = local_34.x;
-    local_28.y = local_34.y;
-    local_28.z = local_34.z;
+    sp34.x = 0;
+    sp34.y = 0;
+    sp34.z = -0xB33;
 
-    u16 var_r5 = (u16) (this->mAngle.angle_s + DEG_TO_ANG(45));
+    u16 var_r5 = this->mAngle.angle_s;
 
-    if (((u16) this->mAngle.angle_s / DEG_TO_ANG(90)) == 2 && this->mState == MapObjDoorDangerSpawnState_5) {
+    if (this->GetDirection() == 2 && this->mState == MapObjDoorDangerSpawnState_5) {
         var_r5 = 0;
     }
 
     MtxFx43_InitYRotation(&m, SIN(var_r5), COS(var_r5));
 
-    func_01ffaf74(&local_40, &m, &local_40);
-    func_01ffaf74(&local_4c, &m, &local_4c);
+    func_01ffaf74(&sp40, &m, &sp40);
+    func_01ffaf74(&sp34, &m, &sp34);
 
-    VEC_Add(&local_28, &local_40, &local_28);
-    VEC_Add(&local_34, &local_4c, &local_34);
+    VEC_Add(&sp58, &sp40, &sp58);
+    VEC_Add(&sp4C, &sp34, &sp4C);
 
-    data_027e0cec->func_ov000_0209ff8c(&this->mUnk_68.mUnk_00, 0x8CF, &local_28, 4);
-    data_027e0cec->func_ov000_0209ff8c(&this->mUnk_A8.mUnk_00, 0x8CF, &local_34, 4);
+    data_027e0cec->func_ov000_0209ff8c(&this->mUnk_68.mUnk_00, 0x8CF, &sp58, 4);
+    data_027e0cec->func_ov000_0209ff8c(&this->mUnk_A8.mUnk_00, 0x8CF, &sp4C, 4);
 
     if (this->mUnk_68.mUnk_00.mUnk_00 != NULL) {
         this->mUnk_68.mUnk_00.mUnk_00->mUnk_A4 = var_r5;
@@ -714,6 +707,8 @@ void MapObjectDoorDangerSpawn::vfunc_84(unk32 param1, VecFx32* param2, UnkAngleS
 }
 
 void MapObjectDoorDangerSpawn::func_ov031_020fe5fc(VecFx32* param1, MapObjectDoorDangerSpawn* thisx) {
+#pragma unused(thisx)
+
     if (data_027e0ce0->func_01fff1a4()) {
         VecFx32* piVar2 = data_027e0ce0->func_01fff148(PlayerType_Zelda);
         VecFx32* piVar3 = data_027e0ce0->func_01fff148(PlayerType_Link);

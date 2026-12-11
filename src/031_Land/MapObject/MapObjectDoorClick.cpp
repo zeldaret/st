@@ -2,8 +2,9 @@
 #include "CommonFuncs.hpp"
 #include "System/SysNew.hpp"
 #include "Unknown/UnkStruct_027e09a8.hpp"
-#include "Unknown/UnkStruct_027e09b8.hpp"
 #include "Unknown/UnkStruct_027e0cec.hpp"
+#include "nitro/fx/consts.h"
+#include "nitro/math.h"
 
 static const u32 data_ov031_02110c1c[] = {
     'DRCG',
@@ -41,7 +42,6 @@ u16 MapObjectDoorClick::vfunc2_1C(unk32 param1) {
     return data_ov031_02110c28[param1];
 }
 
-// https://decomp.me/scratch/zmw3b
 bool MapObjectDoorClick::Init(void) {
     VecFx32 local_1c;
     VecFx32 local_28;
@@ -60,18 +60,18 @@ bool MapObjectDoorClick::Init(void) {
     local_1c.x = -0x1000;
     local_1c.y = 0;
     local_1c.z = -0x266;
-    local_28.y = 0x2000;
+
     local_28.x = 0x1000;
+    local_28.y = 0x2000;
     local_28.z = 0x266;
 
-    unk32 value = ((this->mUnk_20.mParams[2] & 0xFF) << 8) | 0x21C07006;
-    unk32 uVar2;
+    unk32 value = ((u8) this->mUnk_20.mParams[2] << 16) | 0x21C07006;
+
     if (this->mUnk_20.mParams[3] == 0) {
-        uVar2 = 0x1B;
+        this->mUnk_A8.mUnk_07 = 0x1B;
     } else {
-        uVar2 = 0x1C;
+        this->mUnk_A8.mUnk_07 = 0x1C;
     }
-    this->mUnk_A8.mUnk_07 = uVar2;
 
     func_01ffcfcc((fx32*) local_40, &local_1c, &local_28);
 
@@ -196,48 +196,46 @@ void MapObjectDoorClick::vfunc_18(s8* param1) {
     this->func_ov031_020fcb78(param1);
 }
 
-// https://decomp.me/scratch/3XTMj
 void MapObjectDoorClick::vfunc_14(unk32 param1) {
-    f32 factor;
-    f32 uVar3;
-    s32 sVar2;
-    s32 sVar2_2;
-    u16 uVar2;
-
-    if (this->mUnk_8B) {
-        uVar3  = func_02039f04(this->mUnk_6C) / 4096.0f;
-        factor = 16384.0f;
-    } else {
-        uVar3  = func_02039f04(this->mUnk_6C) / 4096.0f;
-        factor = -16384.0f;
-    }
-
-    s32 mul   = factor * uVar3;
-    sVar2     = (s16) mul;
-    u16 angle = (u16) sVar2;
-
-    MtxFx33 m;
-    VecFx32 local_48;
+#pragma unused(param1)
+    f32 var_r0;
+    f32 var_r1;
+    s32 temp_r1;
+    fx16 temp_r7;
+    MtxFx33 spC;
+    VecFx32 sp0;
     VecFx32 temp;
 
-    MTX_RotY33_(&m, SIN(angle), COS(angle));
-    temp.x     = this->mPos.x - FX_F32_TO_FX32(1.0f) + this->mUnk_70;
-    temp.z     = this->mPos.z;
-    temp.y     = this->mPos.y;
-    local_48.x = temp.x;
-    local_48.y = temp.y;
-    local_48.z = temp.z;
-    this->mUnk_94.vfunc_14(&m, &local_48);
+    if (this->mUnk_8B) {
+        temp_r7 = 16384.0f * (func_02039f04(this->mUnk_6C) / 4096.0f);
+    } else {
+        temp_r7 = -16384.0f * (func_02039f04(this->mUnk_6C) / 4096.0f);
+    }
 
-    u16 var = (-0x8000 - sVar2);
-    MTX_RotY33_(&m, SIN(var), COS(var));
-    temp.x     = this->mPos.x + FX_F32_TO_FX32(1.0f) - this->mUnk_70;
-    temp.z     = this->mPos.z;
-    temp.y     = this->mPos.y;
-    local_48.x = temp.x;
-    local_48.y = temp.y;
-    local_48.z = temp.z;
-    this->mUnk_94.vfunc_14(&m, &local_48);
+    MTX_RotY33_(&spC, SIN(temp_r7), COS(temp_r7));
+
+    temp.z = this->mPos.z;
+    temp.y = this->mPos.y;
+    temp.x = this->mPos.x;
+
+    sp0.x = this->mUnk_70 + (temp.x - FX32_ONE);
+    sp0.y = temp.y;
+    sp0.z = temp.z;
+
+    this->mUnk_94.vfunc_14(&spC, &sp0);
+
+    temp_r1 = -0x8000 - temp_r7;
+    MTX_RotY33_(&spC, SIN(temp_r1), COS(temp_r1));
+
+    temp.z = this->mPos.z;
+    temp.y = this->mPos.y;
+    temp.x = this->mPos.x;
+
+    sp0.x = (temp.x + FX32_ONE) - this->mUnk_70;
+    sp0.y = temp.y;
+    sp0.z = temp.z;
+
+    this->mUnk_94.vfunc_14(&spC, &sp0);
 }
 
 void MapObjectDoorClick::vfunc_5C(MapObjState state, unk32 param2) {
@@ -303,6 +301,8 @@ bool MapObjectDoorClick::func_ov031_020ffde4(void) {
 }
 
 unk32 MapObjectDoorClick::vfunc_28(PlayerType playerType, unk32 param2, unk32 param3) {
+#pragma unused(playerType, param2, param3)
+
     switch (this->mState) {
         case MapObjDoorClickState_3:
         case MapObjDoorClickState_4:
