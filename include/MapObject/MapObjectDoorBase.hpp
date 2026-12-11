@@ -53,13 +53,6 @@ public:
     /* 08 */ virtual void vfunc_08() override;
     /* 0C */ virtual void vfunc_0C() override;
 
-#ifdef DOORBASE_DTOR_NOINLINE
-    //! TODO: hacky trick to match function order (pch hint?)
-    /* 30 */ virtual ~MapObjectDoorBase() override;
-#else
-    /* 30 */ virtual ~MapObjectDoorBase() override {}
-#endif
-
     // (MapObject_UnkStruct1_Derived2)
     /* 04 */ virtual void vfunc2_04() override;
     /* 08 */ virtual void vfunc2_08() override;
@@ -94,9 +87,7 @@ public:
     bool func_ov031_020fcf30();
 };
 
-struct UnkStruct_ov031_021150b0 {
-    /* 00 */ u32 mUnk_00;
-
-    UnkStruct_ov031_021150b0(u32 val) :
-        mUnk_00(val) {}
-};
+// this is required to match static initializers...
+static inline s32 UnkMapObjDoorInline1() {
+    return 0x1E66;
+}

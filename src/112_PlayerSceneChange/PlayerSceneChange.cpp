@@ -79,7 +79,6 @@ s16 PlayerSceneChange::func_ov112_02184bbc(s16 param1) {
 extern fx16 data_02040964[];
 extern fx16 data_0203e964[];
 extern fx16 data_02041964[];
-extern fx16 data_0203f964[];
 extern fx16 data_0203feb0[];
 
 // https://decomp.me/scratch/c7PhN
@@ -149,8 +148,8 @@ void PlayerSceneChange::vfunc_0C(const UnkStruct_PlayerGet_vfunc_0C_param1* para
                     this->mUnk_70.z = temp_r8->z + FX_MUL(data_02041964[1], FX_F32_TO_FX32(2.0f));
                     break;
                 case EntryTransitionType_35:
-                    this->mUnk_70.x = temp_r8->x + FX_MUL(data_0203f964[0], FX_F32_TO_FX32(2.0f));
-                    this->mUnk_70.z = temp_r8->z + FX_MUL(data_0203f964[1], FX_F32_TO_FX32(2.0f));
+                    this->mUnk_70.x = temp_r8->x + FX_MUL(SIN(DEG_TO_ANG(90)), FX_F32_TO_FX32(2.0f));
+                    this->mUnk_70.z = temp_r8->z + FX_MUL(COS(DEG_TO_ANG(90)), FX_F32_TO_FX32(2.0f));
                     break;
                 default:
                     if (this->mUnk_2C->mUnk_150.moRef.unk_00_u16 == 0x1000) {

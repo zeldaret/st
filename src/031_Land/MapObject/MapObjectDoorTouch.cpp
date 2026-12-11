@@ -48,7 +48,3 @@ void MapObjectDoorTouch::vfunc_4C(void) {}
 void MapObjectDoorTouch::vfunc2_18(void) {
     data_027e09a8->func_ov000_02071b30(0x146, &this->mPos, 0);
 }
-
-MapObjectDoorTouch::~MapObjectDoorTouch() {}
-
-MapObjectProfileDoorTouch::~MapObjectProfileDoorTouch() {}
