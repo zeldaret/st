@@ -2305,7 +2305,7 @@ data_ov031_02113aa8 kind:data(any) addr:0x02113aa8
 data_ov031_02113ac0 kind:data(any) addr:0x02113ac0
 data_ov031_02113ad8 kind:data(any) addr:0x02113ad8
 data_ov031_02113b38 kind:data(any) addr:0x02113b38
-data_ov031_02113d08 kind:data(byte[1]) addr:0x02113ce8 local
+data_ov031_02113d08 kind:data(byte) addr:0x02113ce8 local
 _ZTV21ActorUnkZSRS_120_Base kind:data(any) addr:0x02113cec
 @5022 kind:data(byte[10]) addr:0x02113d38 local
 data_ov031_02113d64 kind:data(any) addr:0x02113d44 local

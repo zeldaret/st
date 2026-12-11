@@ -1592,7 +1592,7 @@ from:0x0214c180 kind:arm_call to:0x0214da68 module:overlay(70)
 from:0x0214c1d0 kind:load to:0x0214f7cc module:overlay(70)
 from:0x0214c1d4 kind:load to:0x02150b04 module:overlay(70)
 from:0x0214c1d8 kind:load to:0x0214f78c module:overlay(70)
-from:0x0214c1dc kind:load to:0x020b308c module:overlay(0) add:0x8
+from:0x0214c1dc kind:load to:0x020b308c add:0x8 module:overlay(0)
 from:0x0214c1ec kind:arm_call to:0x0207bfdc module:overlay(0)
 from:0x0214c200 kind:arm_call to:0x0207b6a0 module:overlay(0)
 from:0x0214c328 kind:load to:0x02150af4 module:overlay(70)

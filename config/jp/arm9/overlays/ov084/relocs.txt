@@ -1589,7 +1589,7 @@ from:0x02160efc kind:arm_call to:0x02099a50 module:overlay(0)
 from:0x02160fa4 kind:load to:0x02165a80 add:0x8 module:overlay(84)
 from:0x02160fa8 kind:load to:0x02165948 module:overlay(84)
 from:0x02160fac kind:load to:0x02165a18 module:overlay(84)
-from:0x02160fb0 kind:load to:0x020b48ac module:overlay(0) add:0x8
+from:0x02160fb0 kind:load to:0x020b48ac add:0x8 module:overlay(0)
 from:0x02160fb4 kind:load to:0x02165a48 module:overlay(84)
 from:0x02160fb8 kind:load to:0x02166688 module:overlay(84)
 from:0x02160fc4 kind:arm_call to:0x020803c8 module:overlay(0)

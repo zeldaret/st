@@ -1971,9 +1971,9 @@ data_ov031_02110724 kind:data(any) addr:0x02110854 local
 data_ov031_02110734 kind:data(any) addr:0x02110864 local
 data_ov031_02110770 kind:data(any) addr:0x021108a0 local
 data_ov031_02110798 kind:data(any) addr:0x021108c8 local
-data_ov031_02110874 kind:data(byte[0x12]) addr:0x021109a4 local
-data_ov031_02110886 kind:data(byte[0x12]) addr:0x021109b6 local
-data_ov031_02110898 kind:data(byte[0x12]) addr:0x021109c8 local
+data_ov031_02110874 kind:data(byte[18]) addr:0x021109a4 local
+data_ov031_02110886 kind:data(byte[18]) addr:0x021109b6 local
+data_ov031_02110898 kind:data(byte[18]) addr:0x021109c8 local
 data_ov031_021108ac kind:data(any) addr:0x021109dc local
 data_ov031_021108c0 kind:data(any) addr:0x021109f0 local
 data_ov031_02110a04 kind:data(any) addr:0x02110a04 ambiguous
@@ -2310,7 +2310,7 @@ data_ov031_02113c08 kind:data(any) addr:0x02113c08
 data_ov031_02113c20 kind:data(any) addr:0x02113c20
 data_ov031_02113c38 kind:data(any) addr:0x02113c38
 data_ov031_02113c98 kind:data(any) addr:0x02113c98
-data_ov031_02113d08 kind:data(byte[1]) addr:0x02113e48 local
+data_ov031_02113d08 kind:data(byte) addr:0x02113e48 local
 _ZTV21ActorUnkZSRS_120_Base kind:data(any) addr:0x02113e4c
 @5022 kind:data(byte[10]) addr:0x02113e98 local
 data_ov031_02113d64 kind:data(any) addr:0x02113ea4 local
