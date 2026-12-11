@@ -57,6 +57,10 @@ void Actor_Derived3::vfunc_54() {
     VecFx32_Copy(&this->mUnk_94.mUnk_00[7].mVec, &this->mPos);
     this->func_ov031_020f58f0();
     this->mUnk_17E = false;
+
+#if IS_JP
+    this->mUnk_17F = false;
+#endif
 }
 
 void Actor_Derived3::func_ov031_020f4820(const VecFx32* param1) {
@@ -300,9 +304,11 @@ void Actor_Derived3::func_ov031_020f4944(bool param1) {
         var_r5++;
     }
 
+#if !IS_JP
     if (var_r7_2) {
         this->mUnk_17F = true;
     }
+#endif
 }
 
 void Actor_Derived3::func_ov031_020f4f80() {

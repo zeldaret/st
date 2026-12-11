@@ -2521,7 +2521,7 @@ _ZTV24AdventureModeManager_188 kind:data(any) addr:0x02116278
 _ZTV27AdventureModeManager_194_14 kind:data(any) addr:0x021162a8
 _ZTV24AdventureModeManager_194 kind:data(any) addr:0x021162c4
 _ZTV15UICounter_Items kind:data(any) addr:0x021162f4
-@9624 kind:data(any) addr:0x0211630c
+@9624 kind:data(any) addr:0x0211630c local
 _ZTV30AdventureModeManager_168_14_1C kind:data(any) addr:0x02116318 ambiguous
 _ZTV24AdventureModeManager_1B0 kind:data(byte[36]) addr:0x02116330
 data_ov031_02116360 kind:bss addr:0x02116360
