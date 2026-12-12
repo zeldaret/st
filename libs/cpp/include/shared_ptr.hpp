@@ -19,8 +19,11 @@ namespace std {
             class shared_ptr_deleter_common {
             public:
                 virtual ~shared_ptr_deleter_common() {}
+
+#if __MWERKS__
                 // Return type is most definitely not correct
                 virtual const void *get_deleter(const std::type_info &info) const = 0;
+#endif
 
             protected:
                 virtual void dispose() = 0;
@@ -39,6 +42,7 @@ namespace std {
                     m_Ptr(ptr) {}
                 ~shared_ptr_deleter() {}
 
+#if __MWERKS__
                 const void *get_deleter(const std::type_info &info) const {
                     if (info == typeid(Deleter)) {
                         return &m_Ptr.second();
@@ -46,6 +50,7 @@ namespace std {
 
                     return nullptr;
                 }
+#endif
 
             protected:
                 void dispose() {

@@ -6,6 +6,11 @@
 #include "type_traits/integral_constant.hpp"
 #include "type_traits/utility.hpp"
 
+#if __GNUC__
+    #pragma GCC diagnostic push
+    #pragma GCC diagnostic ignored "-Wreturn-type"
+#endif
+
 // clang-format off: conciseness
 namespace std {
 
@@ -50,5 +55,9 @@ typedef false_type type;
 
 }
 // clang-format on
+
+#if __GNUC__
+    #pragma GCC diagnostic pop
+#endif
 
 #endif

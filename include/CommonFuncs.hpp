@@ -129,7 +129,7 @@ void func_0200ef5c(G3d_Model*, unk32);
 void func_0200ef9c(G3d_Model*, unk32);
 UnkResourceStruct2* func_0200f05c(G3d_NameList*, char*);
 void* func_02012ec8(unk32, unk16, const char*, size_t*, unk32, u8);
-void* func_02012ee4(const char*, void*, unk32, size_t*, u8);
+void* func_02012ee4(const char* path, void* buffer, size_t size, size_t*, u8);
 void* func_02012f6c(const char*, size_t*);
 BOOL func_02012fa8(const char*);
 unk32 func_02012fc4(unk32);
