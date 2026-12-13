@@ -1,5 +1,5 @@
 #include "Game/Game.hpp"
 
-void NitroMain() {
+extern "C" void NitroMain() {
     gGame.Run();
 }

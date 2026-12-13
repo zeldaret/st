@@ -7,8 +7,12 @@
     .data       start:0x02043200 end:0x02044da0 kind:data align:32
     .bss        start:0x02044da0 end:0x02051ac0 kind:bss align:32
 
+libs/nitro/src/os/_start.c:
+    .text       start:0x02000800 end:0x02000bc8
+
 src/Main/Main.cpp:
-    .text       start:0x02000800 end:0x02000bdc
+    complete
+    .text       start:0x02000bc8 end:0x02000bdc
 
 libs/nns/src/g3d/sbc.c:
     .text       start:0x0200c8cc end:0x0200e2ec
