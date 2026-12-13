@@ -16,15 +16,15 @@ Mod kind:function(thumb,size=0x6) addr:0x0200067c
 GetCRC16 kind:function(thumb,size=0x4) addr:0x020006ce
 RLUnCompReadByCallbackWrite16bit kind:function(thumb,size=0x4) addr:0x02000732
 BitUnPack kind:function(thumb,size=0x4) addr:0x0200078e
-Entry kind:function(arm,size=0x13c) addr:0x02000800
-Entry_Fill32 kind:function(arm,size=0x14) addr:0x0200093c
+_start kind:function(arm,size=0x13c) addr:0x02000800
+INITi_CpuClear32 kind:function(arm,size=0x14) addr:0x0200093c local
 MIi_UncompressBackward kind:function(arm,size=0xac) addr:0x02000950
-LoadAutoloadBlocks kind:function(arm,size=0x78) addr:0x020009fc
+do_autoload kind:function(arm,size=0x78) addr:0x020009fc local
 AutoloadCallback kind:function(arm,size=0x4) addr:0x02000a74
-init_cp15 kind:function(arm,size=0xe8) addr:0x02000a78
+init_cp15 kind:function(arm,size=0xe8) addr:0x02000a78 local
 OSi_ReferSymbol kind:function(arm,size=0x4) addr:0x02000b60
 BuildInfo kind:data(any) addr:0x02000b64
-main kind:function(arm,size=0x14) addr:0x02000bc8
+NitroMain kind:function(arm,size=0x14) addr:0x02000bc8
 func_02000bdc kind:function(thumb,size=0x34) addr:0x02000bdc
 func_02000c10 kind:function(thumb,size=0xcc) addr:0x02000c10
 func_02000cdc kind:function(thumb,size=0x1a) addr:0x02000cdc
@@ -600,7 +600,7 @@ func_02011b58 kind:function(arm,size=0xac) addr:0x02011b58
 func_02011c04 kind:function(arm,size=0x40) addr:0x02011c04
 func_02011c44 kind:function(arm,size=0x24) addr:0x02011c44
 func_02011c68 kind:function(arm,size=0x138) addr:0x02011c68
-func_02011da0 kind:function(arm,size=0x70) addr:0x02011da0
+NitroStartUp kind:function(arm,size=0x70) addr:0x02011da0
 _Z6SysNewP16NNSiFndHeapHead_jj kind:function(arm,size=0x94) addr:0x02011e10
 _Z9SysDeletePv kind:function(arm,size=0x6c) addr:0x02011ea4
 _Z13func_02011f10i kind:function(arm,size=0x20) addr:0x02011f10
@@ -1479,22 +1479,22 @@ OS_SPrintf kind:function(arm,size=0x28) addr:0x020267c0
 OS_VSPrintf kind:function(arm,size=0x18) addr:0x020267e8
 OS_SNPrintf kind:function(arm,size=0x28) addr:0x02026800
 OS_VSNPrintf kind:function(arm,size=0xc) addr:0x02026828
-OSi_GetUnusedThreadId kind:function(arm,size=0x18) addr:0x02026834
-OSi_InsertLinkToQueue kind:function(arm,size=0x78) addr:0x0202684c
-OSi_RemoveLinkFromQueue kind:function(arm,size=0x34) addr:0x020268c4
-OSi_RemoveSpecifiedLinkFromQueue kind:function(arm,size=0x54) addr:0x020268f8
+OSi_GetUnusedThreadId kind:function(arm,size=0x18) addr:0x02026834 local
+OSi_InsertLinkToQueue kind:function(arm,size=0x78) addr:0x0202684c local
+OSi_RemoveLinkFromQueue kind:function(arm,size=0x34) addr:0x020268c4 local
+OSi_RemoveSpecifiedLinkFromQueue kind:function(arm,size=0x54) addr:0x020268f8 local
 OSi_RemoveMutexLinkFromQueue kind:function(arm,size=0x30) addr:0x0202694c
-OSi_InsertThreadToList kind:function(arm,size=0x5c) addr:0x0202697c
-OSi_RemoveThreadFromList kind:function(arm,size=0x48) addr:0x020269d8
-OSi_RescheduleThread kind:function(arm,size=0xd0) addr:0x02026a20
+OSi_InsertThreadToList kind:function(arm,size=0x5c) addr:0x0202697c local
+OSi_RemoveThreadFromList kind:function(arm,size=0x48) addr:0x020269d8 local
+OSi_RescheduleThread kind:function(arm,size=0xd0) addr:0x02026a20 local
 OS_InitThread kind:function(thumb,size=0xdc) addr:0x02026af0
 OS_CreateThread kind:function(thumb,size=0xc0) addr:0x02026bcc
 OS_ExitThread kind:function(arm,size=0x20) addr:0x02026c8c
-OSi_ExitThread_ArgSpecified kind:function(arm,size=0x58) addr:0x02026cac
-OSi_ExitThread kind:function(arm,size=0x38) addr:0x02026d04
-OSi_ExitThread_Destroy kind:function(arm,size=0x5c) addr:0x02026d3c
+OSi_ExitThread_ArgSpecified kind:function(arm,size=0x58) addr:0x02026cac local
+OSi_ExitThread kind:function(arm,size=0x38) addr:0x02026d04 local
+OSi_ExitThread_Destroy kind:function(arm,size=0x5c) addr:0x02026d3c local
 OS_DestroyThread kind:function(thumb,size=0x58) addr:0x02026d98
-OSi_CancelThreadAlarmForSleep kind:function(arm,size=0x18) addr:0x02026df0
+OSi_CancelThreadAlarmForSleep kind:function(arm,size=0x18) addr:0x02026df0 local
 OS_JoinThread kind:function(arm,size=0x30) addr:0x02026e08
 OS_SleepThread kind:function(arm,size=0x50) addr:0x02026e38
 OS_WakeupThread kind:function(arm,size=0x68) addr:0x02026e88
@@ -1504,7 +1504,7 @@ OS_RescheduleThread kind:function(arm,size=0x1c) addr:0x02026f44
 OS_SetThreadPriority kind:function(arm,size=0xa8) addr:0x02026f60
 OS_GetThreadPriority kind:function(arm,size=0x8) addr:0x02027008
 OS_SetSwitchThreadCallback kind:function(arm,size=0x28) addr:0x02027010
-OSi_IdleThreadProc kind:function(arm,size=0x10) addr:0x02027038
+OSi_IdleThreadProc kind:function(arm,size=0x10) addr:0x02027038 local
 OS_DisableScheduler kind:function(arm,size=0x30) addr:0x02027048
 OS_EnableScheduler kind:function(arm,size=0x34) addr:0x02027078
 OS_SetThreadDestructor kind:function(arm,size=0x8) addr:0x020270ac
@@ -1522,8 +1522,8 @@ OS_LockMutex kind:function(arm,size=0x80) addr:0x020273e0
 OS_UnlockMutex kind:function(arm,size=0x5c) addr:0x02027460
 OSi_UnlockAllMutex kind:function(arm,size=0x3c) addr:0x020274bc
 OS_TryLockMutex kind:function(arm,size=0x70) addr:0x020274f8
-OSi_EnqueueTail kind:function(arm,size=0x24) addr:0x02027568
-OSi_DequeueItem kind:function(arm,size=0x24) addr:0x0202758c
+OSi_EnqueueTail kind:function(arm,size=0x24) addr:0x02027568 local
+OSi_DequeueItem kind:function(arm,size=0x24) addr:0x0202758c local
 DC_InvalidateAll kind:function(arm,size=0xc) addr:0x020275b0
 DC_StoreAll kind:function(arm,size=0x2c) addr:0x020275bc
 DC_FlushAll kind:function(arm,size=0x34) addr:0x020275e8
@@ -2078,7 +2078,7 @@ func_0203ad74 kind:function(arm,size=0x8) addr:0x0203ad74
 func_0203ad88 kind:function(arm,size=0x278) addr:0x0203ad88
 _fdiv kind:function(arm,size=0x3b8) addr:0x0203b00c
 _ddiv kind:function(arm,size=0x544) addr:0x0203b3dc
-func_0203b920 kind:function(arm,size=0x4) addr:0x0203b920
+OS_func_02147c38 kind:function(arm,size=0x4) addr:0x0203b920
 _ExitProcess kind:function(arm,size=0xc) addr:0x0203b924
 func_0203b930 kind:function(arm,size=0x4) addr:0x0203b930
 func_0203b934 kind:function(arm,size=0x4) addr:0x0203b934
@@ -2106,7 +2106,7 @@ _Z14__ThrowHandlerP12ThrowContext kind:function(arm,size=0xf4) addr:0x0203cc7c
 __end__catch kind:function(arm,size=0x28) addr:0x0203cd70
 _ZN13func_0203cd98D0Ev kind:function(arm,size=0x14) addr:0x0203cd98
 func_0203cdac kind:function(arm,size=0xc) addr:0x0203cdac
-_Z26__call_static_initializersv kind:function(arm,size=0x30) addr:0x0203cdb8
+__call_static_initializers kind:function(arm,size=0x30) addr:0x0203cdb8
 __destroy_global_chain kind:function(arm,size=0x44) addr:0x0203cde8
 _ZSt9dthandlerv kind:function(arm,size=0xc) addr:0x0203ce2c
 _ZSt9duhandlerv kind:function(arm,size=0xc) addr:0x0203ce38
@@ -2798,8 +2798,10 @@ GX_banks kind:bss addr:0x0204e668
 data_0204e684 kind:bss addr:0x0204e684
 data_0204e6a0 kind:bss addr:0x0204e6a0
 data_0204e6c0 kind:bss addr:0x0204e6c0
-data_0204e6c4 kind:bss addr:0x0204e6c4
-data_0204e84c kind:bss addr:0x0204e84c
+OSi_IdleThread kind:bss(size=0xb8) addr:0x0204e6c4 local
+OSi_IdleThreadStack kind:bss addr:0x0204e784 local
+OSi_ArenaInitialized kind:bss addr:0x0204e84c
+sMainExArenaEnabled kind:bss addr:0x0204e850 local
 data_0204e854 kind:bss addr:0x0204e854
 data_0204e858 kind:bss addr:0x0204e858
 data_0204e85c kind:bss addr:0x0204e85c

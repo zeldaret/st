@@ -15,10 +15,10 @@ typedef void (*OSThreadDtor)(void*);
 typedef struct OSThreadInfo {
     /* 0x00 */ u16 isSchedulerWaiting;
     /* 0x02 */ u16 irqDepth;
-    /* 0x10 */ struct OSThread* current;
-    /* 0x14 */ struct OSThread* list;
-    /* 0x18 */ OSThreadSwitchCallback callback;
-} OSThreadInfo;
+    /* 0x04 */ struct OSThread* current;
+    /* 0x08 */ struct OSThread* list;
+    /* 0x0C */ OSThreadSwitchCallback callback;
+} OSThreadInfo; // size = 0x10
 
 typedef struct OSThread {
     /* 00 */ OSContext context;
@@ -42,7 +42,7 @@ typedef struct OSThread {
     /* b8 */
 } OSThread;
 
-extern OSThreadInfo ThreadInfo;
+extern OSThreadInfo OS_ThreadInfo;
 
 /// MARK: Functions
 
@@ -57,6 +57,13 @@ void OS_WakeupThreadDirect(OSThread* param1);
 BOOL OS_IsThreadTerminated(const OSThread* thread);
 void OS_KillThread(OSThread* thread, void*);
 void OS_SleepThread(OSThreadQueue* list); // sleeps current thread, list is optional
+OSThreadSwitchCallback OS_SetSwitchThreadCallback(OSThreadSwitchCallback callback);
+u32 OS_DisableScheduler(void);
+u32 OS_EnableScheduler(void);
+void OS_SetThreadDestructor(OSThread* thread, OSThreadDtor dtor);
+void OS_RescheduleThread(void);
+BOOL OS_SetThreadPriority(OSThread* thread, u32 prio);
+u32 OS_GetThreadPriority(OSThread* thread);
 
 /// MARK: Inlines
 
@@ -66,7 +73,7 @@ static inline void OS_InitThreadQueue(OSThreadQueue* queue) {
 }
 
 static inline OSThreadInfo* OS_GetThreadInfo(void) {
-    return &ThreadInfo;
+    return &OS_ThreadInfo;
 }
 
 static inline OSThread* OS_GetCurrentThread(void) {

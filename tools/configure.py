@@ -27,12 +27,14 @@ config.wibo_tag = "1.1.0"
 config.objdiff_tag = "v3.7.1"
 config.sjiswrap_tag = "v1.2.2"
 
-GAME_VERSIONS = [
-    "eur",
-    "eur1",
-    "jp",
-    "usa",
-]
+config.sdk_versions = {
+    "eur": "0x4027539",
+    "eur1": "0x4027539",
+    "jp": "0x4027539",
+    "usa": "0x4027539",
+}
+
+GAME_VERSIONS = list(config.sdk_versions.keys())
 
 # Only configure versions for which a baserom file exists
 def version_exists(version: str) -> bool:
@@ -1627,6 +1629,8 @@ config.libs = [
             Object("112_PlayerSceneChange/PlayerSceneChange2.cpp"),
         ]
     ),
+
+    # MSL C
     LibC(
         "libc",
         [
@@ -1662,18 +1666,57 @@ config.libs = [
             Object("math/w_pow.c"),
         ]
     ),
+
+    # MSL C++
     LibCPP(
         "libcpp",
         [
             Object("__register_global_object.c"),
         ]
     ),
+
+    # SDK
+    NitroLib(
+        "nitro/os",
+        [
+            Object("os/_start.c"),
+            Object("os/os_irq.c"),
+            Object("os/os_lock.c"),
+            Object("os/os_error.c"),
+            Object("os/os_thread.c"),
+            Object("os/os_context.c"),
+            Object("os/os_platform.c"),
+            Object("os/os_message.c"),
+            Object("os/os_mutex.c"),
+            Object("os/os_cache.c"),
+            Object("os/os_init.c"),
+            Object("os/os_arena.c"),
+            Object("os/os_protection.c"),
+            Object("os/os_exception.c"),
+            Object("os/os_time.c"),
+            Object("os/os_alarm.c"),
+            Object("os/os_interrupt.c"),
+            Object("os/os_reset.c"),
+            Object("os/os_unk.c"),
+        ]
+    ),
+
+    NitroLib(
+        "nitro/cp",
+        [
+            Object("cp/cp.c"),
+        ]
+    ),
+
+    # NNS
     NNSLib(
         "nns/g3d",
         [
             Object("g3d/sbc.c"),
         ]
     ),
+
+    # DS Protect
     DSProtLib(
         "dsprot",
         [

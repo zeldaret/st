@@ -47,6 +47,10 @@ inline void MI_CpuCopyFast(void* src, void* dest, u32 size) {
     _MI_CpuCopy(src, dest, size);
 }
 
+inline void MIi_CpuClear32(u32 value, void* ptr, u32 size) {
+    MI_CpuFill32(value, ptr, size);
+}
+
 #ifdef __cplusplus
 } // extern "C"
 #endif

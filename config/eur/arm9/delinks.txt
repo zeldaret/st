@@ -7,8 +7,11 @@
     .data       start:0x02043220 end:0x02044dc0 kind:data align:32
     .bss        start:0x02044dc0 end:0x02051ae0 kind:bss align:32
 
+libs/nitro/src/os/_start.c:
+    .text       start:0x02000800 end:0x02000bc8
+
 src/Main/Main.cpp:
-    .text       start:0x02000800 end:0x02000bdc
+    .text       start:0x02000bc8 end:0x02000bdc
 
 libs/nns/src/g3d/sbc.c:
     .text       start:0x0200c8cc end:0x0200e2ec
@@ -197,3 +200,68 @@ libs/cpp/src/__register_global_object.c:
     complete
     .text       start:0x0203ce74 end:0x0203ce94
     .bss        start:0x02051ad4 end:0x02051ad8
+
+libs/nitro/src/os/os_irq.c:
+    .text       start:0x02026058 end:0x0202647c
+
+libs/nitro/src/os/os_lock.c:
+    .text       start:0x0202647c end:0x020267c0
+
+libs/nitro/src/os/os_error.c:
+    .text       start:0x020267c0 end:0x02026834
+
+libs/nitro/src/os/os_thread.c:
+    .text       start:0x02026834 end:0x020270b4
+    .dtcm       start:0x027e0848 end:0x027e0930
+    .bss        start:0x0204e6c4 end:0x0204e84c
+
+libs/nitro/src/os/os_context.c:
+    complete
+    .text       start:0x020270b4 end:0x020271b0
+
+libs/nitro/src/os/os_platform.c:
+    .text       start:0x020271b0 end:0x020271d0
+
+libs/nitro/src/os/os_message.c:
+    .text       start:0x020271d0 end:0x020273c8
+
+libs/nitro/src/os/os_mutex.c:
+    complete
+    .text       start:0x020273c8 end:0x020275b0
+
+libs/nitro/src/os/os_cache.c:
+    complete
+    .text       start:0x020275b0 end:0x020276ac
+
+libs/nitro/src/os/os_init.c:
+    .text       start:0x020276ac end:0x02027710
+
+libs/nitro/src/os/os_arena.c:
+    .text       start:0x02027710 end:0x020279a0
+    .bss        start:0x0204e84c end:0x0204e854
+
+libs/nitro/src/os/os_protection.c:
+    complete
+    .text       start:0x020279a0 end:0x020279e4
+
+libs/nitro/src/os/os_exception.c:
+    .text       start:0x020279e4 end:0x02027bd0
+
+libs/nitro/src/os/os_time.c:
+    .text       start:0x02027bd0 end:0x02027de8
+
+libs/nitro/src/os/os_alarm.c:
+    .text       start:0x02027de8 end:0x020280d8
+
+libs/nitro/src/os/os_interrupt.c:
+    .text       start:0x020280d8 end:0x02028188
+
+libs/nitro/src/os/os_reset.c:
+    .text       start:0x02028188 end:0x020282f4
+
+libs/nitro/src/os/os_unk.c:
+    .text       start:0x020282f4 end:0x02028538
+
+libs/nitro/src/cp/cp.c:
+    complete
+    .text       start:0x0202e530 end:0x0202e5ac

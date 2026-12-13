@@ -130,7 +130,7 @@ extern u32 __DTCM_HI;
 extern u32 __ITCM_HI;
 extern u32 __CODE_HI;
 #define DTCM_LO ((u8*) &__DTCM_LO)
-#define DTCM_HI ((u8*) &__DTCM_HI)
+#define DTCM_HI ((u8*) 0x027E0DA0) //! TODO: dsd don't support `((u8*) &__DTCM_HI)` yet
 #define ITCM_HI ((u8*) &__ITCM_HI)
 #define CODE_HI ((u8*) (&__CODE_HI))
 
