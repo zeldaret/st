@@ -1716,6 +1716,12 @@ config.libs = [
         ]
     ),
     NitroLib(
+        "nitro/pxi",
+        [
+            Object("pxi/pxi.c"),
+        ]
+    ),
+    NitroLib(
         "nitro/fs",
         [
             Object("fs/fs_command.c"),

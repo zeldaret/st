@@ -88,6 +88,12 @@ typedef struct SqrtParam {
 #define REG_SQRT_RESULT (*(vu32*) (REG_BASE | 0x2b4))
 #define REG_SQRT_PARAM (*(SqrtParam*) (REG_BASE | 0x2b8))
 
+typedef struct UnkStruct_027ffc00 {
+    /* 000 */ u8 unk_00[0x388];
+    /* 388 */ s32 fifoRecvCallback[];
+} UnkStruct_027ffc00;
+#define REG_027FFC00 ((UnkStruct_027ffc00*) (_BIOS_REG_BASE | 0xC00))
+
 #define REG_FRAME_COUNTER (*(u32*) (_BIOS_REG_BASE | 0xC3C))
 #define REG_027FFC40 (*(u16*) (_BIOS_REG_BASE | 0xC40))
 #define REG_027FFC42 (*(u16*) (_BIOS_REG_BASE | 0xC42))

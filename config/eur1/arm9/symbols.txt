@@ -2832,8 +2832,8 @@ data_0204fc60 kind:bss addr:0x0204fc60
 data_02050448 kind:bss addr:0x02050448
 data_02050460 kind:bss addr:0x02050460
 data_020504c0 kind:bss addr:0x020504c0
-data_020504c4 kind:bss addr:0x020504c4
-data_020504c8 kind:bss addr:0x020504c8
+PXIi_fifoInitialized kind:bss(size=2) addr:0x020504c4
+PXIi_FifoRecvCallbacks kind:bss addr:0x020504c8
 data_02050548 kind:bss addr:0x02050548
 data_0205054c kind:bss addr:0x0205054c
 FSi_Initialized kind:bss addr:0x02050558

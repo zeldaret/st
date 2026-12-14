@@ -267,6 +267,10 @@ libs/nitro/src/cp/cp.c:
     complete
     .text       start:0x0202e530 end:0x0202e5ac
 
+libs/nitro/src/pxi/pxi.c:
+    .text       start:0x0202b5e4 end:0x0202b87c
+    .bss        start:0x020504c4 end:0x02050548
+
 libs/nitro/src/fs/fs_command.c:
     .text       start:0x0202b87c end:0x0202c920
 
