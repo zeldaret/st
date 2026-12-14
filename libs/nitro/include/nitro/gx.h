@@ -90,7 +90,7 @@ typedef struct GXDispCnt_ {
 
 typedef u32 GXSt;
 
-inline GXSt GX_ST(GXTexSizeS sizeS, GXTexSizeT sizeT) {
+inline GXSt GX_ST(s32 sizeS, s32 sizeT) {
     u16 t = sizeT << 8 >> 16;
     u16 s = sizeS << 8 >> 16;
     return s | (t << 16);

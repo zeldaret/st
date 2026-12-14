@@ -12,6 +12,7 @@ class UnkStruct_027e0ce0_40_150;
 class PlayerLinkActor_A0_38;
 class ItemManager;
 class LinkStateBase;
+class LinkStateActorPush_60;
 union UnkStruct_027e0478;
 
 class PlayerLinkActor_A0_10_14_174 {
@@ -348,7 +349,7 @@ public:
     unk32 func_ov000_020938a4();
     unk32 func_ov000_020938d0();
     void func_ov000_02093a04();
-    unk32 func_ov000_02093ad8();
+    LinkStateActorPush_60* func_ov000_02093ad8();
     RefStruct* func_ov000_02093b84();
     bool func_ov000_02093bc8(unk32 param1);
     void func_ov000_02093d0c();

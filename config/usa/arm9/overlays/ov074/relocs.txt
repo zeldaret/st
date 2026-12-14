@@ -526,7 +526,7 @@ from:0x021554e8 kind:arm_call to:0x01ff8e58 module:itcm
 from:0x021554fc kind:arm_call to:0x01ff8e58 module:itcm
 from:0x02155514 kind:load to:0x0203e93c module:main
 from:0x02155518 kind:load to:0x027e0964 module:dtcm
-from:0x0215551c kind:load to:0x027e0254 module:dtcm
+from:0x0215551c kind:load to:0x027e0208 add:0x4c module:dtcm
 from:0x0215562c kind:load to:0x021629f4 module:overlay(74)
 from:0x02155640 kind:arm_call to:0x02057c78 module:overlay(0)
 from:0x0215564c kind:arm_call to:0x02057c78 module:overlay(0)

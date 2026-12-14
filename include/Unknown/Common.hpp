@@ -230,7 +230,7 @@ struct UnkStruct_ov019_020d24c8_28_258_00 {
         this->mUnk_04 = 0;
     }
 
-    void func_ov000_0205fc20(unk32 param1, unk32 param2, void* param3, void* param4);
+    void func_ov000_0205fc20(s16 param1, unk32 param2, void* param3, void* param4);
 };
 
 struct UnkStruct_ov019_020d24c8_28_258_00_Derived1 : public UnkStruct_ov019_020d24c8_28_258_00 {
@@ -240,6 +240,10 @@ struct UnkStruct_ov019_020d24c8_28_258_00_Derived1 : public UnkStruct_ov019_020d
 
     UnkStruct_ov019_020d24c8_28_258_00_Derived1() :
         UnkStruct_ov019_020d24c8_28_258_00(NULL, 0) {}
+
+    UnkStruct_ov019_020d24c8_28_258_00_Derived1(s16 param1, unk32 param2) {
+        this->func_ov000_0205fc20(param1, param2, NULL, NULL);
+    }
 };
 
 class UnkStruct_ov019_020d24c8_28_258 : public UnkStruct_ov019_020d24c8_28_258_00 {
@@ -261,7 +265,7 @@ public:
         this->mPos.y = 0;
     };
 
-    UnkStruct_ov019_020d24c8_28_258(s16 param1, unk32 param2) :
+    UnkStruct_ov019_020d24c8_28_258(s16 param1, s32 param2) :
         UnkStruct_ov019_020d24c8_28_258_00(NULL, 0) {
         this->UnknownAction(param1, param2);
     }
@@ -276,8 +280,10 @@ public:
 #define BTN_ID_NONE -1
 
 #define BTN_ID_UNK_00 0x00
+#define BTN_ID_UNK_02 0x02
 
 #define BTN_ID_ITEM 0x03
+#define BTN_ID_UNK_04 0x04
 #define BTN_ID_RETURN 0x05
 
 #define BTN_ID_UNK_08 0x08
@@ -294,6 +300,9 @@ public:
 
 #define BTN_ID_PAUSE_CONTINUE 0x28
 #define BTN_ID_PAUSE_SAVE_AND_QUIT 0x29
+
+#define BTN_ID_UNK_2B 0x2B
+#define BTN_ID_UNK_2C 0x2C
 
 #define BTN_ID_MENU_OPEN 0x2D
 #define BTN_ID_MENU_ROUTE 0x2E
@@ -312,6 +321,8 @@ public:
 #define BTN_ID_MENU_RAIL_MAP 0x3B
 #define BTN_ID_MENU_PAN_FLUTE 0x3C
 #define BTN_ID_MENU_CLOSE_TOP 0x3D
+
+#define BTN_ID_UNK_3E 0x3E
 
 #define BTN_ID_FILE_SELECT_UNK_0F 0x0F
 #define BTN_ID_FILE_SELECT_UNK_14 0x14
@@ -1253,13 +1264,6 @@ struct UnkDataStruct3 {
 
     UnkDataStruct3(unk32 param1) :
         mUnk_00(param1) {}
-};
-
-struct InputInformations {
-    void* unk_00;
-    void* unk_04;
-    void* unk_08;
-    void* unk_0C;
 };
 
 class MapObjectProfile_Derived5 : public MapObjectProfile_Derived2_20_Base {

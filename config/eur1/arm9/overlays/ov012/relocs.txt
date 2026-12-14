@@ -183,7 +183,7 @@ from:0x020b7376 kind:thumb_call to:0x020b7b20 module:overlay(12)
 from:0x020b737e kind:thumb_call to:0x020b7b20 module:overlay(12)
 from:0x020b7392 kind:thumb_call_arm to:0x01ffb428 module:itcm
 from:0x020b739e kind:thumb_call to:0x020b7b34 module:overlay(12)
-from:0x020b73c0 kind:thumb_call_arm to:0x020d9a7c module:overlays(20,31)
+from:0x020b73c0 kind:thumb_call_arm to:0x020d9a7c module:overlays(31,20)
 from:0x020b73c8 kind:load to:0x027e0cf0 module:dtcm
 from:0x020b73cc kind:load to:0x027e0d34 module:dtcm
 from:0x020b743a kind:thumb_call to:0x020b77c8 module:overlay(12)

@@ -186,7 +186,7 @@ void UnkStruct_027e0d34::func_ov031_020d99bc() {
     this->mUnk_04->func_ov031_020ddf44();
 }
 
-unk32 UnkStruct_027e0d34::func_ov031_020d99cc() {
+LinkStateActorPush_60* UnkStruct_027e0d34::func_ov031_020d99cc() {
     return this->mUnk_04->func_ov000_02093ad8();
 }
 

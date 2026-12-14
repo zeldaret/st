@@ -702,14 +702,28 @@ void LinkStateHit::vfunc_10(LinkState state, unk32 param2) {
                                     this->mUnk_58 = 0;
                                     this->mUnk_74 = 0;
 
-                                    fx32 temp_r5  = this->mUnk_4C->mUnk_0C;
-                                    fx32 var_r6_2 = this->mUnk_4C->mUnk_10;
-                                    fx32 var_r1_3 = 0x1000;
+                                    fx32 var_r1_3;
+                                    fx32 temp_r5;
+                                    fx32 var_r6_2;
+
+                                    temp_r5  = this->mUnk_4C->mUnk_0C;
+                                    var_r6_2 = this->mUnk_4C->mUnk_10;
+                                    var_r1_3 = FX32_ONE;
 
                                     switch (this->mUnk_48->mUnk_030.mUnk_0E) {
                                         case 7:
                                             if (this->mUnk_38->y > 0 && this->mUnk_B4 > 0) {
-                                                var_r6_2 -= FX_MUL(var_r6_2 - temp_r5, FX_Div(this->mUnk_38->y, this->mUnk_B4));
+                                                fx32 div = FX_Div(this->mUnk_38->y, this->mUnk_B4);
+
+#if IS_JP
+                                                if (div > FX32_ONE) {
+                                                    div = FX32_ONE;
+                                                } else if (div < 0) {
+                                                    div = 0;
+                                                }
+#endif
+
+                                                var_r6_2 -= FX_MUL(var_r6_2 - temp_r5, div);
                                             }
 
                                             this->mUnk_4C->mUnk_08 = var_r6_2;
@@ -733,8 +747,16 @@ void LinkStateHit::vfunc_10(LinkState state, unk32 param2) {
                                             if (this->mUnk_34->y - this->mUnk_A8.vec.y > 0xCCD) {
                                                 var_r1_3 = 0;
                                             } else if (this->mUnk_B8 > this->mUnk_A8.vec.y) {
-                                                var_r1_3 = FX32_ONE - FX_Div(this->mUnk_34->y - this->mUnk_A8.vec.y,
-                                                                             this->mUnk_B8 - this->mUnk_A8.vec.y);
+                                                fx32 invdiv = FX32_ONE - FX_Div(this->mUnk_34->y - this->mUnk_A8.vec.y,
+                                                                                this->mUnk_B8 - this->mUnk_A8.vec.y);
+#if IS_JP
+                                                if (invdiv > FX32_ONE) {
+                                                    invdiv = FX32_ONE;
+                                                } else if (invdiv < 0) {
+                                                    invdiv = 0;
+                                                }
+#endif
+                                                var_r1_3 = invdiv;
                                             }
 
                                             fx32 temp_r2_7         = temp_r5 + FX_MUL(var_r6_2 - temp_r5, var_r1_3);

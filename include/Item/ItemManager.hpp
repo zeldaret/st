@@ -18,8 +18,9 @@ class Inventory;
 
 struct UnkStruct_ov000_020afc48 {
     /* 00 */ ItemId_s16 mItemId;
-    /* 02 */ unk16 mUnk_02;
-    /* 04 */ unk32 mUnk_04;
+    /* 02 */ u16 mUnk_02;
+    /* 04 */ unk16 mUnk_04;
+    /* 06 */ unk16 mUnk_06;
     /* 08 */ unk32 mUnk_08;
     /* 0C */ unk32 mUnk_0C;
     /* 10 */ char mUnk_10[16];

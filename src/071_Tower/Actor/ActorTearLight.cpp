@@ -426,12 +426,12 @@ void ActorTearLight::func_ov071_0215ffbc() {
 }
 
 ActorTearLight_194::ActorTearLight_194(ActorTearLight* param1) :
-    Actor_C4(param1) {
+    Actor_C4(&param1->mRef, false) {
     this->mUnk_20 = param1;
     this->mUnk_04 = 0x1;
 }
 
-bool ActorTearLight_194::vfunc_00(RefStruct ref, unk32 param2) {
+bool ActorTearLight_194::vfunc_00(RefStruct ref, bool param2) {
     if (param2 != 0x0) {
         ActorTearLight* actor = this->GetActorPtr<ActorTearLight>();
         actor->mUnk_190       = ref;
@@ -445,12 +445,12 @@ bool ActorTearLight_194::vfunc_04() {
     return this->Actor_C4::vfunc_04();
 }
 
-void ActorTearLight_194::vfunc_0C(VecFx32* param1) {
+bool ActorTearLight_194::vfunc_0C(VecFx32* param1) {
     this->GetActorPtr<ActorTearLight>()->func_ov071_0215fca4();
     return this->Actor_C4::vfunc_0C(param1);
 }
 
-void ActorTearLight_194::vfunc_08() {
+bool ActorTearLight_194::vfunc_08() {
     this->GetActorPtr<ActorTearLight>()->func_ov071_0215fc0c();
     return this->Actor_C4::vfunc_08();
 }

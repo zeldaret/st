@@ -1,6 +1,6 @@
 #include "Actor/ActorUnkRMSBase.hpp"
+#include "Actor/Actor.hpp"
 #include "Course/CourseManager.hpp"
-#include "Unknown/UnkStruct_ov031_02114870.hpp"
 
 ActorUnkRMSBase::ActorUnkRMSBase() :
     mUnk_F4(NULL),
@@ -8,7 +8,7 @@ ActorUnkRMSBase::ActorUnkRMSBase() :
     mUnk_155(0) {}
 
 bool ActorUnkRMSBase::Init(unk32 param1) {
-    bool res = UnkStruct_ov031_02114870::Init(param1);
+    bool res = Actor_Derived5::Init(param1);
     mUnk_F4.vfunc_08(this->vfunc_58());
     gpCourseManager->mpMapMgr->mUnk_12A = 1;
     return res;
@@ -23,7 +23,7 @@ void ActorUnkRMSBase::vfunc_24() {
 }
 
 void ActorUnkRMSBase::vfunc_2C(unk32 param1) {
-    UnkStruct_ov031_02114870::vfunc_2C(param1);
+    Actor_Derived5::vfunc_2C(param1);
 
     if (mUnk_154) {
         mUnk_F4.vfunc_18(&mPos);

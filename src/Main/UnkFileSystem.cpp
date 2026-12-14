@@ -61,7 +61,7 @@ size_t UnkFileSystem5::vfunc_10(unk32 param1) {
     return prevFileSize;
 }
 
-UnkFileSystem4::UnkFileSystem4(const char* param1, unk32 param2, unk32 param3, unk32 param4) :
+UnkFileSystem4::UnkFileSystem4(const char* param1, unk32 param2, void* param3, unk32 param4) :
     UnkFileSystem1(param1) {
     this->mUnk_18 = param2;
     this->mUnk_10 = param3;

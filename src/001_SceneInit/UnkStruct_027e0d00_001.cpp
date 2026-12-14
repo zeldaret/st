@@ -73,7 +73,7 @@ void UnkStruct_027e0d00::func_ov001_020bf590() {
         this->mUnk_0A0[i] = ::operator new(data_ov024_020d766c[i], HeapIndex_1);
     }
 
-    this->mUnk_0F8 = new(HeapIndex_1) UnkStruct_027e0d00_00(0x00, SUBSCREEN_WIDTH, SUBSCREEN_HEIGHT, 0x00);
+    this->mUnk_0F8 = new(HeapIndex_1) UnkStruct_027e0d00_00(0x00, GX_LCD_SIZE_X, GX_LCD_SIZE_Y, 0x00);
     this->mUnk_0FC = (UnkStruct_027e0d00_FC*) ::operator new(sizeof(UnkStruct_027e0d00_FC), HeapIndex_1);
     this->mUnk_100 = (MapObjectProfile_Derived5*) ::operator new(sizeof(MapObjectProfile_Derived5), HeapIndex_1);
     this->mUnk_104 = true;

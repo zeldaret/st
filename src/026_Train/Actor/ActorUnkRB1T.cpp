@@ -6,7 +6,7 @@
 #include "System/SysNew.hpp"
 #include "Unknown/ActorUnkZSRS_120.hpp"
 
-extern UnkActorDataStruct1 data_ov026_02137edc;
+extern G3d_AnimTag data_ov026_02137edc;
 
 DECL_PROFILE(ActorProfileUnkRB1T);
 
@@ -19,6 +19,7 @@ ActorProfileUnkRB1T::ActorProfileUnkRB1T() :
 
 ActorUnkRB1T::ActorUnkRB1T() :
     Actor_Derived1(&this->mUnk_20C, this->mUnk_120),
+    mUnk_300(&this->mUnk_20C, GET_PROFILE(ActorProfileUnkRB1T)->vfunc_04()),
     mUnk_20C(0) {}
 
 void ActorUnkRB1T::func_ov026_0211e3cc(void) {}
@@ -33,7 +34,7 @@ bool ActorUnkRB1T::func_ov026_0211e3e0(int param1) {
     this->mUnk_0E4 = ActorUnkRB1T::func_ov026_021208a0;
 
     int result = this->func_ov026_0211e6cc();
-    func_ov000_02099ddc(&this->mUnk_300, data_ov026_02137edc, 0x1000, result << 12);
+    this->mUnk_300.func_ov000_02099ddc(data_ov026_02137edc, 0x1000, result << 12);
 
     this->func_ov026_0211e554();
 

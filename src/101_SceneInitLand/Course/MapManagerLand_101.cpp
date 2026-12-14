@@ -116,16 +116,9 @@ void UnkStruct_027e0cd8_0C_1D0::func_ov101_021837a0() {
     if (data_027e09a4->IsCutscene()) {
         var_r6 = false;
     } else {
-        var_r6        = true;
-        bool var_r4_2 = true;
+        var_r6 = true;
 
-        UnkStruct_027e09a4* ptr = data_027e09a4;
-        if (ptr->GetCurrentCourseEntry()->unk_10 != 0x01 && ptr->GetCurrentCourseEntry()->unk_10 != 0x03) {
-            var_r4_2 = false;
-        }
-
-        if (var_r4_2) {
-
+        if (data_027e09a4->UnkCheck2()) {
             stack.sceneIndex = data_027e09a4->CurrentSceneIndex();
 
             for (stack.i = 0; stack.i < ARRAY_LEN(data_ov070_0214dc74); stack.i++) {

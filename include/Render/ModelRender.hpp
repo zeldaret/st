@@ -69,10 +69,11 @@ public:
     void func_ov000_02057d20(u8 numBones);
     void func_ov000_02057d3c(G3d_BoneMtxStruct* pCacheJntAnm);
     void func_ov000_02057d9c();
-    void func_ov000_0209a7b8(void* param1, UnkSystem4_UnkCallback param2);
     void func_ov000_02057c98(UnkSystem5* param1);
     void func_ov000_02057cc8();
     void func_ov000_02057cf4();
+
+    void func_ov000_0209a7b8(void* param1, UnkSystem4_UnkCallback param2);
 };
 
 class UnkSystem6_Derived1 : public ModelRenderBase {
@@ -220,6 +221,7 @@ public:
     /* 68 */ unk32 mUnk_68;
     /* 6C */
 
+    ModelRender_Derived1(unk32 param2, void* param3);
     ModelRender_Derived1(G3d_Model* pModel, unk32 param2, void* param3);
 
     // data_ov000_020b1be4
@@ -227,8 +229,10 @@ public:
     /* 08 */ virtual void vfunc_08(G3d_Model* pModel) override;
     /* 1C */ virtual void vfunc_1C(G3d_RenderState* param1) override;
 
+    // overlay 0
     unk32 func_ov000_0205a778(const char* param1);
     VecFx32* func_ov000_0205a7a8(unk32 param1);
+    void func_ov000_0205a7e0(unk32 param1);
 };
 
 class ModelRender_Derived2 : public ModelRender_Derived1 {

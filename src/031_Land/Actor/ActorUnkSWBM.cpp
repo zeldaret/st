@@ -281,7 +281,8 @@ void ActorUnkSWBM::func_ov031_020e718c(const VecFx32* param0, MtxFx33* param1, s
         return;
     }
 
-    G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_BACK, data_ov000_020b4ec4.func_01ffc768(0x4), param2, 0);
+    G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_BACK, data_ov000_020b4ec4.func_01ffc768(0x4), param2,
+                   G3_MISC(FALSE, 0));
     G3_PushMtx();
     G3_Translate(param0->x, param0->y, param0->z);
 

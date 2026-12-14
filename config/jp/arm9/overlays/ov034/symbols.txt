@@ -216,7 +216,7 @@ _ZN16MapObjectUnkGELGD1Ev kind:function(arm,size=0x28) addr:0x02124124
 _ZN16MapObjectUnkGELGD0Ev kind:function(arm,size=0x30) addr:0x0212414c
 _ZN23MapObjectProfileUnkGELGD1Ev kind:function(arm,size=0x14) addr:0x0212417c
 _ZN19func_ov034_02124190D0Ev kind:function(arm,size=0x1c) addr:0x02124190
-func_ov034_021241ac kind:function(thumb,size=0x48) addr:0x021241ac
+_ZN15PlayerLinkActor19func_ov034_021223f0Eb kind:function(thumb,size=0x48) addr:0x021241ac
 data_ov034_021241f4 kind:data(any) addr:0x021241f4
 data_ov034_02124204 kind:data(any) addr:0x02124204
 data_ov034_02124214 kind:data(any) addr:0x02124214

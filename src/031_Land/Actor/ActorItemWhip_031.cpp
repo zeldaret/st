@@ -28,7 +28,7 @@ void UnkStruct_ov031_Items_01_Derived4::vfunc_10(const Actor* actor) {
     Actor_C4* temp_r6 = actor->mUnk_40;
 
     if (temp_r6 != NULL) {
-        BOOL result = ((ActorItemWhip*) this->pActor)->func_ov105_02189f28();
+        bool result = ((ActorItemWhip*) this->pActor)->func_ov105_02189f28();
 
         switch (temp_r6->mUnk_04) {
             case 0x00:

@@ -12,7 +12,7 @@ static const char data_ov031_02110b80[16] = "whiptop_open";
 
 ActorItemWhipBase::ActorItemWhipBase() :
     mUnk_180(data_027e0ce0->mUnk_1C->func_ov000_0208ed30(0x00, 0x01, data_ov031_02110b70), true),
-    mUnk_18C(0x0A, 0x02, 0x00, 0x00),
+    mUnk_18C(0x0A, GX_TEXFMT_PLTT4, GX_TEXSIZE_S8, GX_TEXSIZE_T8),
     mUnk_1D0(FX32_ONE, FX32_ONE, FX32_ONE, FX32_ONE) {}
 
 bool ActorItemWhipBase::Init(unk32 param1) {
@@ -22,7 +22,8 @@ bool ActorItemWhipBase::Init(unk32 param1) {
     this->mUnk_178 = &this->mUnk_1C8;
     this->Actor_Derived3::Init(param1);
 
-    for (Actor_Derived3_94* var_r5 = this->mUnk_94; var_r5 != &this->mUnk_94[ARRAY_LEN(this->mUnk_94)]; var_r5++) {
+    for (Actor_Derived3_94_Entry* var_r5 = this->mUnk_94.mUnk_00;
+         var_r5 != &this->mUnk_94.mUnk_00[ARRAY_LEN(this->mUnk_94.mUnk_00)]; var_r5++) {
         this->mUnk_18C.func_ov031_020f5b7c(var_r5);
     }
 
@@ -84,7 +85,7 @@ void ActorItemWhipBase::func_ov031_020f4284() {
     this->func_ov031_020f4538(&spC);
 
     fx32 var_r2 = FX32_HALF;
-    if (this->mUnk_FC < FX_F32_TO_FX32(0.1f)) {
+    if (this->mUnk_94.mUnk_68 < FX_F32_TO_FX32(0.1f)) {
         var_r2 = FX_F32_TO_FX32(0.1f);
     }
 
@@ -101,7 +102,7 @@ void ActorItemWhipBase::func_ov031_020f4320() {
     func_ov031_020f4284();
     MTX_RotZ33_(&sp0, SIN(this->mUnk_17C), COS(this->mUnk_17C));
     MTX_Concat33(&sp0, &this->mUnk_154, &sp24);
-    this->mUnk_180.vfunc_14(&sp24, &this->mUnk_94[7].mVec.vec);
+    this->mUnk_180.vfunc_14(&sp24, &this->mUnk_94.mUnk_00[7].mVec);
 }
 
 void ActorItemWhipBase::func_ov031_020f439c(VecFx32* param1, VecFx16* param2, u32 param3) {

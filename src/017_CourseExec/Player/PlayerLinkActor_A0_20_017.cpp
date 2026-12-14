@@ -1,6 +1,7 @@
 #include "Player/PlayerLink.hpp"
 #include "Unknown/UnkStruct_027e0954.hpp"
 #include "Unknown/UnkStruct_027e09bc.hpp"
+#include "nitro/gx.h"
 
 void PlayerLinkActor_A0_38::func_ov017_020be0a8(unk32 param1) {
     if (param1 != 0) {
@@ -28,13 +29,13 @@ void PlayerLinkActor_A0_38::func_ov017_020be0e0(s32 param1, VecFx32* param2, boo
 
             if (this->mUnk_37 == 0 || UnknownCheck1(0x01, this->mUnk_2C.x, 170, 92) ||
                 UnknownCheck1(0x02, this->mUnk_2C.y, 125, 88)) {
-                if (this->mUnk_2C.x < SUBSCREEN_WIDTH / 2) {
+                if (this->mUnk_2C.x < GX_LCD_SIZE_X / 2) {
                     this->mUnk_34 |= 0x01;
                 } else {
                     this->mUnk_34 &= ~0x01;
                 }
 
-                if (this->mUnk_2C.y < SUBSCREEN_HEIGHT / 2) {
+                if (this->mUnk_2C.y < GX_LCD_SIZE_Y / 2) {
                     this->mUnk_34 |= 0x02;
                 } else {
                     this->mUnk_34 &= ~0x02;

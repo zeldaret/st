@@ -75,7 +75,7 @@ unk32 ActorUnkZSRS_120_Base::vfunc_18(unk32 param1, const char* param2) {
     temp_r0_2 = strlen((char*) sp20);
     strncpy((char*) sp20 + temp_r0_2, data_ov000_020aa250[0], sizeof(sp20) - 1 - temp_r0_2);
 
-    UnkFileSystem4 sp4((char*) sp20, 0x00, (unk32) & this->mUnk_2C, sizeof(this->mUnk_2C));
+    UnkFileSystem4 sp4((char*) sp20, 0x00, &this->mUnk_2C, sizeof(this->mUnk_2C));
     return func_ov000_0205ac70(&sp4, param2);
 }
 

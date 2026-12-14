@@ -62,6 +62,11 @@ struct UnkStruct_ov000_02058a84;
 struct ActorUnkRCFO_910;
 struct Random;
 struct UnkFileSystem4;
+struct UnkStruct_027e0cd8_10;
+struct AdventureModeManager_168_14;
+struct AdventureModeManager_168_1C;
+struct AdventureModeManager_188_0C;
+struct AdventureModeManager_194_0C;
 
 union Vec2bCpp;
 union Vec3s;
@@ -110,6 +115,8 @@ bool func_01ffccc0(Sphere* param1, Sphere* param2);
 bool func_01ffd218(Capsule* param1, Sphere* param2);
 bool func_01ffd118(VecFx32*, VecFx32*);
 unk32 func_01ffe8e0(void*, VecFx32*, unk32);
+fx16 func_01ff947c(VecFx32*, VecFx32*);
+void func_01fff698(unk16*, UnkStruct_027e0cd8_10*, VecFx32*);
 
 // main
 unk32 func_020013ac(void* param1);
@@ -121,9 +128,8 @@ void func_0200eab0(G3d_Model*, unk32, unk32);
 void func_0200ef5c(G3d_Model*, unk32);
 void func_0200ef9c(G3d_Model*, unk32);
 UnkResourceStruct2* func_0200f05c(G3d_NameList*, char*);
-unk32 func_0200f218(G3d_NameList*, const char name[16]);
 void* func_02012ec8(unk32, unk16, const char*, size_t*, unk32, u8);
-void* func_02012ee4(const char*, unk32, unk32, size_t*, u8);
+void* func_02012ee4(const char* path, void* buffer, size_t size, size_t*, u8);
 void* func_02012f6c(const char*, size_t*);
 BOOL func_02012fa8(const char*);
 unk32 func_02012fc4(unk32);
@@ -175,9 +181,8 @@ u32 func_0202447c();
 u32 func_02024494();
 u16 func_02032920(void* param1, size_t param2);
 unk32 func_02039d60(f32, unk32);
-f32 func_02039f04(fx32);
-f32 func_0203ab58(unk32, f32);
-f32 func_0203ad88(f32, unk32);
+f32 func_0203ab58(unk32, f32); //! TODO: intrinsic
+f32 func_0203ad88(f32, unk32); //! TODO: intrinsic
 void func_02097bb8(void);
 void func_02098388(void);
 BOOL ZMB_020ba350(ZMBFileInfos* pFileInfos, u8 param2, MapManagerBase* pDst);
@@ -204,6 +209,7 @@ void func_02003f98(unk32 param1, unk32 param2);
 void func_02005030(void* param1);
 void func_020158e8(unk32*, unk16*, unk16*, const VecFx32*, const VecFx32*);
 unk32 func_0200f428(void*, const char*);
+void func_02007430(unk32, unk32, u16*, unk32);
 
 // overlay 0
 void func_ov000_02052238(void*, void*);
@@ -320,6 +326,12 @@ GameModeManagerBase_104* func_ov003_020b6520(void* param1, void* param2);
 // overlay 4
 unk32 func_ov004_020b697c(void*, unk32 param1);
 
+// overlay 5
+void func_ov005_020b6520(void);
+AdventureModeManager_168_14* func_ov005_020b6d00(void*);
+AdventureModeManager_168_1C* func_ov005_020b6fbc(void*);
+unk32 func_ov005_020b78dc(void*);
+
 // overlay 6
 AdventureModeManager_160_18* func_ov006_020b6ab0(void*, void*);
 
@@ -331,6 +343,7 @@ void func_ov007_021028a0(UnkStruct_027e0ce0**);
 GameModeManagerBase_104* func_ov008_020b6520(void*);
 
 // overlay 9
+AdventureModeManager_188_0C* func_ov009_020b6520(void*);
 void func_ov009_020b669c(UnkStruct_ov031_02118fa4* param1, unk32 param2, unk32 param3);
 void func_ov009_020b675c(UnkStruct_ov031_02118fa4* param1, unk32 param2);
 
@@ -343,6 +356,10 @@ AdventureModeManager_184_14* func_ov010_020b88c4(void*);
 AdventureModeManager_18C_10* func_ov011_020b6520(void*, int);
 void func_ov011_020b84f0(s16* param1, void*, unk32 param2);
 AdventureModeManager_190_10* func_ov011_020b8e54(void*, int);
+
+// overlay 12
+void func_ov012_020b7e94();
+AdventureModeManager_194_0C* func_ov012_020b6520(void*);
 
 // overlay 14
 unk32 func_ov014_020b6520(void*, int, int);
@@ -362,6 +379,9 @@ unk32 func_ov026_020f4c9c(SceneIndex);
 u16 func_ov026_02106564(void*);
 bool func_ov026_0210d664(SceneIndex sceneIndex, MapObjectId mapObjId);
 unk32 func_ov026_0212e54c();
+void func_ov026_021317dc(VecFx32*, unk32);
+void func_ov026_02131718(VecFx32*, unk32);
+void func_ov026_02131860(u16*, unk32, VecFx32*, VecFx32*);
 
 // overlay 31
 void func_ov031_0210acd4(Vec2bCpp);

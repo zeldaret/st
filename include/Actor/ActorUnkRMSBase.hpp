@@ -1,11 +1,11 @@
 #pragma once
 
+#include "Actor/Actor.hpp"
 #include "Render/ModelRender.hpp"
-#include "Unknown/UnkStruct_ov031_02114870.hpp"
 #include "nitro/types.h"
 #include "nns/g3d/g3d.h"
 
-class ActorUnkRMSBase : public UnkStruct_ov031_02114870 {
+class ActorUnkRMSBase : public Actor_Derived5 {
 public:
     /* 00 (base) */
     /* 0F4 */ ModelRender mUnk_F4;

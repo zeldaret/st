@@ -60,7 +60,7 @@ public:
         this->mUnk_04 = 0x13119;
     }
 
-    /* 04 */ virtual unk32 vfunc_04(RefStruct param1, unk32 param2, unk32 param3, unk32* param4) override;
+    /* 04 */ virtual bool vfunc_04(RefStruct param1, unk32 param2, unk32 param3, unk32* param4) override;
 };
 
 class ActorUnkFBRD : public Actor {

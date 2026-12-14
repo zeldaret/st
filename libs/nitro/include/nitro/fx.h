@@ -181,8 +181,11 @@ static inline fx16 FX_CosIdx(fx32 n) {
 #define FX_FX16_TO_F32(x)
 #define FX_F32_TO_FX16(x)
 
+static inline fx32 FX_Whole(fx32 v) {
+    return v >> FX32_SHIFT;
+}
+
 //! TODO: figure out what is inlined or not
-fx32 FX_Whole(fx32 v); // { return v >> FX32_SHIFT; } according to castlevania
 fx32 FX_Floor(fx32 v);
 u16 FX_AcosIdx(fx32 x);
 

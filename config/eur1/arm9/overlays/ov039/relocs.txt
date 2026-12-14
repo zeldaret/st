@@ -235,7 +235,7 @@ from:0x0211adfc kind:load to:0x0211d948 module:overlay(39)
 from:0x0211ae00 kind:load to:0x0211e2c4 module:overlay(39)
 from:0x0211ae04 kind:load to:0x0211d000 module:overlay(39)
 from:0x0211ae08 kind:load to:0x0211ae24 module:overlay(39)
-from:0x0211ae0c kind:load to:0x020f78c4 module:overlays(22,23,31)
+from:0x0211ae0c kind:load to:0x020f78c4 module:overlay(31)
 from:0x0211ae18 kind:arm_call_thumb to:0x02057bd4 module:overlay(0)
 from:0x0211ae38 kind:arm_call to:0x0203d210 module:main
 from:0x0211ae44 kind:load to:0x0211ae48 module:overlay(39)

@@ -685,7 +685,7 @@ from:0x02129084 kind:thumb_call_arm to:0x01ff8e58 module:itcm
 from:0x0212908c kind:load to:0x020b4ea4 module:overlay(0)
 from:0x02129090 kind:load to:0x0212ddac module:overlay(43)
 from:0x02129094 kind:load to:0x027e0964 module:dtcm
-from:0x0212909c kind:load to:0x027e0254 module:dtcm
+from:0x0212909c kind:load to:0x027e0208 add:0x4c module:dtcm
 from:0x02129122 kind:thumb_call_arm to:0x01ffc3b4 module:itcm
 from:0x02129142 kind:thumb_call_arm to:0x02015058 module:main
 from:0x0212915e kind:thumb_call_arm to:0x02015058 module:main

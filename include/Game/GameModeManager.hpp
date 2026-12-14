@@ -16,6 +16,18 @@ class GameModeManagerBase_104;
 class GameModeManagerBase_104_0C;
 class UnkStruct_0204a110_Sub2;
 
+struct InputInformations {
+    /* 00 */ unk32* pNextBtnId;
+    /* 04 */ unk32* pBtnId;
+    /* 08 */ Input* pInput;
+    /* 0C */ TouchControl* pTouchControl;
+};
+
+struct UnkStruct6 {
+    unk8* unk_00;
+    unk32 nextBtnId;
+};
+
 class GameModeManagerBase_004_00 {
 public:
     /* 00 */ PAD(0x00, 0x38);
@@ -61,12 +73,13 @@ public:
 
     // data_ov000_020b1e48 vtable
     /* 00 */ virtual ~GameModeManagerBase_104_0C();
-    /* 08 */ virtual void vfunc_08(void* param1);
-    /* 0C */ virtual void vfunc_0C(void* param1);
+    /* 08 */ virtual void vfunc_08(const InputInformations* param1);
+    /* 0C */ virtual void vfunc_0C(const UnkStruct6* param1);
 };
 
 class AdventureModeManager_160_14;
 class AdventureModeManager_160_18;
+class AdventureModeManager_168_1C;
 class AdventureModeManager_1B8;
 
 class GameModeManagerBase_104 : public LinkList<GameModeManagerBase_104> {
@@ -74,8 +87,8 @@ public:
     /* 00 (vtable) */
     /* 04 (base) */
     /* 0C */ GameModeManagerBase_104_0C mUnk_0C;
-    /* 18 */ bool mUnk_18;
-    /* 19 */ bool mUnk_19;
+    /* 18 */ bool mUnk_18; // do a screen?
+    /* 19 */ bool mUnk_19; // do a screen?
     /* 1A */ bool mUnk_1A;
     /* 1C */
 
@@ -89,6 +102,7 @@ public:
     /* 14 */ virtual void vfunc_14(unk8* param1);
     /* 18 */ virtual void vfunc_18(void);
 
+    // overlay 88
     void func_ov088_0217230c();
 };
 

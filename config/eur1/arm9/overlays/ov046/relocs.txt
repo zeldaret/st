@@ -686,7 +686,7 @@ from:0x02129814 kind:arm_call to:0x0212985c module:overlay(46)
 from:0x02129840 kind:arm_call to:0x0212985c module:overlay(46)
 from:0x02129850 kind:load to:0x027e09ac module:dtcm
 from:0x02129908 kind:arm_call to:0x02024a30 module:main
-from:0x02129b5c kind:load to:0x027e0254 module:dtcm
+from:0x02129b5c kind:load to:0x027e0208 add:0x4c module:dtcm
 from:0x02129e30 kind:arm_call to:0x02123630 module:overlay(46)
 from:0x02129e40 kind:arm_call to:0x0203ce74 module:main
 from:0x02129e80 kind:load to:0x0212a840 module:overlay(46)

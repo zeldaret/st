@@ -562,17 +562,17 @@ void ActorRupee::Update() {
 
     func_01fff17c(&sStack_1c, data_027e0ce0, 0);
     func_02018114(&uStack_1a, sStack_1c);
-    this->mUnk_C4.mUnk_08.x = uStack_1a;
-    this->mUnk_C4.mUnk_08.y = uStack_18;
-    this->mUnk_C4.mUnk_08.z = uStack_16;
+    this->mUnk_C4.mUnk_08.vec.x = uStack_1a;
+    this->mUnk_C4.mUnk_08.vec.y = uStack_18;
+    this->mUnk_C4.mUnk_08.vec.z = uStack_16;
 
-    uStack_1a               = 0;
-    uStack_18               = 0x666;
-    uStack_16               = 0;
-    this->mUnk_C4.mUnk_0E.x = 0;
-    this->mUnk_C4.mUnk_0E.y = 0x666;
-    this->mUnk_C4.mUnk_0E.z = 0;
-    sVar1                   = this->mState;
+    uStack_1a                   = 0;
+    uStack_18                   = 0x666;
+    uStack_16                   = 0;
+    this->mUnk_C4.mUnk_0E.vec.x = 0;
+    this->mUnk_C4.mUnk_0E.vec.y = 0x666;
+    this->mUnk_C4.mUnk_0E.vec.z = 0;
+    sVar1                       = this->mState;
 
     test = this->mPos;
 
@@ -776,12 +776,12 @@ bool ActorRupee::func_ov031_020e9e5c() {
 }
 
 ActorRupee_C4::ActorRupee_C4(Actor* param1) :
-    Actor_C4(param1) {
+    Actor_C4(&param1->mRef, false) {
     this->mUnk_20 = param1;
     this->mUnk_04 = 1;
 }
 
-bool ActorRupee_C4::vfunc_00(RefStruct ref, unk32 param2) {
+bool ActorRupee_C4::vfunc_00(RefStruct ref, bool param2) {
     if (param2 != 0) {
         ActorRupee* pRupee = this->GetActorPtr<ActorRupee>();
         pRupee->mUnk_C0    = ref.Get32();
@@ -796,14 +796,14 @@ bool ActorRupee_C4::vfunc_04() {
     return this->Actor_C4::vfunc_04();
 }
 
-void ActorRupee_C4::vfunc_0C(VecFx32* param1) {
+bool ActorRupee_C4::vfunc_0C(VecFx32* param1) {
     this->GetActorPtr<ActorRupee>()->SetState(ActorRupeeState_1);
-    this->Actor_C4::vfunc_0C(param1);
+    return this->Actor_C4::vfunc_0C(param1);
 }
 
-void ActorRupee_C4::vfunc_08() {
+bool ActorRupee_C4::vfunc_08() {
     this->GetActorPtr<ActorRupee>()->func_ov031_020e9068();
-    this->Actor_C4::vfunc_08();
+    return this->Actor_C4::vfunc_08();
 }
 
 ActorRupee::~ActorRupee() {}

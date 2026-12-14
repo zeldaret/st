@@ -392,7 +392,7 @@ from:0x0211cd98 kind:arm_call to:0x01ffad5c module:itcm
 from:0x0211cda8 kind:arm_call to:0x01ff8e58 module:itcm
 from:0x0211cdbc kind:load to:0x027e0964 module:dtcm
 from:0x0211cdc0 kind:load to:0x0203e964 module:main
-from:0x0211cdc4 kind:load to:0x027e0254 module:dtcm
+from:0x0211cdc4 kind:load to:0x027e0208 add:0x4c module:dtcm
 from:0x0211ce08 kind:arm_call to:0x01ff9638 module:itcm
 from:0x0211ce18 kind:arm_call to:0x01ffb6e4 module:itcm
 from:0x0211ce30 kind:arm_call to:0x02057c98 module:overlay(0)

@@ -32,6 +32,14 @@ public:
         this->func_ov000_0206082c(param1, param2);
     }
 
+    const bool UnkCheck1() const {
+        if (this->mUnk_60 & 0x01) {
+            return true;
+        }
+
+        return false;
+    }
+
     void func_ov000_0206082c(s16 param1, unk32 param2);
     void func_ov000_02060950();
     void func_ov000_020609b0();

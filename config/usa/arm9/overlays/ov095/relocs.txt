@@ -898,14 +898,14 @@ from:0x02180c40 kind:arm_call to:0x0200e260 module:main
 from:0x02180c50 kind:arm_call to:0x01ff8e58 module:itcm
 from:0x02180c60 kind:arm_call to:0x01ffad5c module:itcm
 from:0x02180c8c kind:arm_call to:0x02058fa4 module:overlay(0)
-from:0x02180c98 kind:load to:0x027e0254 module:dtcm
+from:0x02180c98 kind:load to:0x027e0208 add:0x4c module:dtcm
 from:0x02180c9c kind:load to:0x027e0964 module:dtcm
 from:0x02180ca0 kind:load to:0x027e0958 module:dtcm
 from:0x02180cac kind:arm_call to:0x02180b50 module:overlay(95)
 from:0x02180cc4 kind:arm_call to:0x01ff8e58 module:itcm
 from:0x02180cc8 kind:arm_call to:0x0205acac module:overlay(0)
 from:0x02180ce8 kind:arm_call to:0x01ff8e58 module:itcm
-from:0x02180cf0 kind:load to:0x027e0254 module:dtcm
+from:0x02180cf0 kind:load to:0x027e0208 add:0x4c module:dtcm
 from:0x02180d88 kind:load to:0x0217a200 module:overlay(95)
 from:0x02180dac kind:load to:0x02179e00 module:overlay(95)
 from:0x02180db0 kind:load to:0x0217a260 module:overlay(95)

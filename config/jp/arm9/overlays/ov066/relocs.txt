@@ -647,7 +647,7 @@ from:0x0215e370 kind:arm_call to:0x0203e690 module:main
 from:0x0215e380 kind:load to:0x0216402c add:0x8 module:overlay(66)
 from:0x0215e384 kind:load to:0x02164008 module:overlay(66)
 from:0x0215e388 kind:load to:0x0215e390 module:overlay(66)
-from:0x0215e38c kind:load to:0x020f91d8 module:overlays(22,23,31)
+from:0x0215e38c kind:load to:0x020f91d8 module:overlay(31)
 from:0x0215e3a4 kind:arm_call to:0x0203e740 module:main
 from:0x0215e3b0 kind:load to:0x0215e3b4 module:overlay(66)
 from:0x0215e3bc kind:arm_call to:0x020a1adc module:overlay(0)

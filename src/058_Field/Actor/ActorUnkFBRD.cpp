@@ -58,9 +58,9 @@ ActorProfileUnkFBRD::ActorProfileUnkFBRD() :
     this->mUnk_04.Init(FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(2.0f));
 }
 
-unk32 ActorUnkFBRD_1CC::vfunc_04(RefStruct param1, unk32 param2, unk32 param3, unk32* param4) {
+bool ActorUnkFBRD_1CC::vfunc_04(RefStruct param1, unk32 param2, unk32 param3, unk32* param4) {
     this->Actor_9C::vfunc_04(param1, param2, param3, param4);
-    return 0x0;
+    return false;
 }
 
 ActorUnkFBRD_1F8::ActorUnkFBRD_1F8(ActorUnkFBRD* actor) :

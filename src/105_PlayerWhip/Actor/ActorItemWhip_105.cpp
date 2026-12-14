@@ -27,7 +27,7 @@ void ActorItemWhip::func_ov105_02189e2c(void) {}
 void ActorItemWhip::func_ov105_02189e90(void) {}
 void ActorItemWhip::func_ov105_02189ec4(void) {}
 void ActorItemWhip::func_ov105_02189ef8(void) {}
-BOOL ActorItemWhip::func_ov105_02189f28(void) {}
+bool ActorItemWhip::func_ov105_02189f28(void) {}
 void ActorItemWhip::func_ov105_02189f80(RefStruct ref) {}
 void ActorItemWhip::func_ov105_02189fc8(RefStruct ref) {}
 void ActorItemWhip::func_ov105_0218a010(void) {}

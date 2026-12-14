@@ -2,6 +2,7 @@
 
 #include "Actor/ActorId.hpp"
 #include "Actor/ActorProfile.hpp"
+#include "Item/Item.hpp"
 #include "Physics/AABB.hpp"
 #include "Physics/Cylinder.hpp"
 #include "Physics/Sphere.hpp"
@@ -111,8 +112,8 @@ public:
     /* 20 */
 
     /* 00 */ virtual void vfunc_00(); // corresponds to func_ov000_02097c14
-    /* 04 */ virtual unk32 vfunc_04(RefStruct param1, unk32 param2, unk32 param3,
-                                    unk32* param4) override; // corresponds to func_ov000_02097c20
+    /* 04 */ virtual bool vfunc_04(RefStruct param1, unk32 param2, unk32 param3,
+                                   unk32* param4) override; // corresponds to func_ov000_02097c20
     /* 08 */
 
     Actor_9C();
@@ -181,7 +182,7 @@ public:
     /* 2A */ unk16 mUnk_2A;
     /* 2C */ unk32 mUnk_2C; // gravity?
     /* 30 */ Sphere* mUnk_30;
-    /* 34 */ Sphere* mUnk_34;
+    /* 34 */ Sphere* mUnk_34;   // used as player bump collider?
     /* 38 */ Actor_38* mUnk_38; // wrong type, points to Actor_Derived1_94
     /* 3C */ Actor_9C* mUnk_3C;
     /* 40 */ Actor_C4* mUnk_40;
@@ -321,7 +322,7 @@ public:
     s32 func_ov000_020985f0(void* param1);
     void func_ov000_0209862c(unk32 param1);
     bool func_ov000_020986fc(unk32 param1);
-    void func_ov000_020989e0();
+    unk32 func_ov000_020989e0();
     void func_ov000_02098a18(Sphere* param1);
     bool func_ov000_02098a60(unk32 param1);
     void func_ov000_02098a88(unk32 param1, unk32 param2);
@@ -381,38 +382,33 @@ public:
     void func_ov071_0215414c();
 };
 
-class Actor_C4_Base {
+class Actor_C4 {
 public:
-    Actor_C4_Base(void* param1, unk32 param2);
-};
-
-class Actor_C4 : public Actor_C4_Base {
-public:
+    /* 00 (base) */
     /* 00 (vtable) */
     /* 04 */ unk32 mUnk_04;
-    /* 08 */ VecFx16 mUnk_08;
-    /* 0E */ VecFx16 mUnk_0E;
-    /* 14 */ unk32 mUnk_14;
+    /* 08 */ VecFx16Cpp mUnk_08;
+    /* 0E */ VecFx16Cpp mUnk_0E;
+    /* 14 */ RefStruct* mUnk_14;
     /* 18 */ bool mUnk_18;
     /* 1C */ unk32 mUnk_1C;
     /* 20 */ Actor* mUnk_20;
     /* 24 */
 
-    /* 00 */ virtual bool vfunc_00(RefStruct ref, BOOL param2);
+    /* 00 */ virtual bool vfunc_00(RefStruct ref, bool param2);
     /* 04 */ virtual bool vfunc_04();
-    /* 08 */ virtual void vfunc_08();
-    /* 0C */ virtual void vfunc_0C(VecFx32* param1);
+    /* 08 */ virtual bool vfunc_08();
+    /* 0C */ virtual bool vfunc_0C(VecFx32* param1);
     /* 10 */
 
     template <typename T> T* GetActorPtr() {
         return (T*) this->mUnk_20;
     }
 
-    Actor_C4(Actor* param1) :
-        Actor_C4_Base(&param1->mRef, 0) {}
+    Actor_C4(RefStruct* param1, bool param2);
 
-    Actor_C4(Actor* param1, unk32 param2) :
-        Actor_C4_Base(&param1->mRef, param2) {}
+#define a(...) Actor_C4_Base(&param1->mRef, false)
+#define b(...) Actor_C4_Base(&param1->mRef, param2)
 };
 
 class Actor_Derived2_A8 {
@@ -450,12 +446,119 @@ public:
     void func_ov000_020997c4(unk32 param1);
 };
 
-extern UnkStruct_ov000_020b539c data_ov000_020b539c_eur;
+// room actor base classes?
+class Actor_Derived4 : public Actor {
+public:
+    /* 00 (base) */
+    /* 94 */
 
-struct UnkActorDataStruct1 {
-    /* 00 */ unk32 unk_00[4];
-    /* 10 */ unk32 unk_10;
-    /* 14 */ unk32 unk_14;
-    /* 18 */
+    Actor_Derived4();
+
+    // data_ov031_02114664
+    /* 18 */ virtual bool Init(unk32 param1) override;
+    /* 1C */ virtual void Setup() override;
 };
-extern "C" void func_ov000_02099ddc(void* thisx, UnkActorDataStruct1 param1, unk32 param2, unk32 param3);
+
+class Actor_Derived5 : public Actor_Derived4 {
+public:
+    /* 00 (base) */
+    /* 94 */ ModelRender mUnk_94;
+    /* F4 */
+
+    Actor_Derived5();
+
+    // data_ov031_02114780
+    /* 18 */ virtual bool Init(unk32 param1) override;
+    /* 2C */ virtual void vfunc_2C(unk32 param1) override;
+    /* 54 */ virtual G3d_Model* vfunc_54();
+};
+
+class Actor_Derived6_94 : public ModelRender_Derived1 {
+public:
+    /* 00 (base) */
+    /* 6C */ unk32 mUnk_6C;
+    /* 70 */
+
+    Actor_Derived6_94(unk32 param2, void* param3);
+
+    // data_ov060_02162180
+};
+
+class Actor_Derived6 : public Actor_Derived4 {
+public:
+    /* 00 (base) */
+    /* 94 */ Actor_Derived6_94 mUnk_94;
+
+    Actor_Derived6() :
+        mUnk_94(0x0C, &this->mUnk_94.mUnk_6C) {}
+
+    // data_ov031_021146c0
+    /* 18 */ virtual bool Init(unk32 param1) override;
+    /* 2C */ virtual void vfunc_2C(unk32 param1) override;
+    /* 54 */ virtual G3d_Model* vfunc_54();
+};
+
+class Actor_Derived7 : public Actor_Derived4 {
+public:
+    /* 00 (base) */
+    /* 94 */ Actor_Derived6_94 mUnk_94;
+
+    Actor_Derived7() :
+        mUnk_94(0x18, &this->mUnk_94.mUnk_6C) {}
+
+    // data_ov031_02114720
+    /* 18 */ virtual bool Init(unk32 param1) override;
+    /* 2C */ virtual void vfunc_2C(unk32 param1) override;
+    /* 54 */ virtual G3d_Model* vfunc_54();
+};
+
+class UnkActorSystem3 {
+public:
+    /* 00 */ ActorBomb_unk mUnk_00[2];
+    /* 18 */
+
+    UnkActorSystem3();
+
+    // overlay 31
+    void func_ov031_020f77fc(VecFx32* param1);
+};
+
+class UnkActorSystem4 : public ModelRender {
+public:
+    /* 00 (base) */
+    /* 60 */ void* mUnk_60;
+    /* 64 */
+
+    UnkActorSystem4();
+
+    // overlay 31
+    void func_ov031_020f7864(ItemId itemId);
+    void func_ov031_020f7a20();
+    void func_ov031_020f7a44();
+};
+
+class ActorShotArrow_140 : public Actor_9C {
+public:
+    /* 00 (vtable) */
+    /* 20 */ Actor* mpActor;
+    /* 24 */ u8 mUnk_24;
+    /* 28 */
+
+    ActorShotArrow_140(Actor* param1);
+
+    // data_ov031_021148b0
+    /* 04 */ virtual bool vfunc_04(RefStruct param1, unk32 param2, unk32 param3, unk32* param4) override;
+};
+
+class UnkActorSystem5 : public Actor_9C {
+public:
+    /* 00 (vtable) */
+    /* 20 */
+
+    UnkActorSystem5() {}
+
+    // data_ov031_021148a0
+    /* 04 */ virtual bool vfunc_04(RefStruct param1, unk32 param2, unk32 param3, unk32* param4) override;
+};
+
+extern UnkStruct_ov000_020b539c data_ov000_020b539c_eur;

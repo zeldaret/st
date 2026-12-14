@@ -11,6 +11,7 @@
 class PlayerLinkActor;
 class PlayerLinkActor_A0;
 class UnkStruct_027e0ce0_40;
+class LinkStateActorPush_60;
 
 class UnkStruct_027e0d34 : public AutoInstance<UnkStruct_027e0d34> {
 public:
@@ -58,7 +59,7 @@ public:
     void func_ov031_020d997c(LinkState state);
     void func_ov031_020d99ac(unk8 param1);
     void func_ov031_020d99bc();
-    unk32 func_ov031_020d99cc();
+    LinkStateActorPush_60* func_ov031_020d99cc();
     void func_ov031_020d99dc(unk32 param1, const VecFx32* param2);
     void func_ov031_020d99ec(unk32 param1, const VecFx32* param2);
     bool func_ov031_020d99fc(unk32 param1, RefStruct ref);

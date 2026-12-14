@@ -128,7 +128,7 @@ func_ov048_02134c54 kind:function(arm,size=0x124) addr:0x02134c34
 func_ov048_02134d78 kind:function(arm,size=0x10) addr:0x02134d58
 func_ov048_02134d88 kind:function(arm,size=0x118) addr:0x02134d68
 func_ov048_02134ea0 kind:function(arm,size=0x220) addr:0x02134e80
-func_ov048_021350c0 kind:function(arm,size=0xb8) addr:0x021350a0
+_ZN21LinkStateActorPush_6019func_ov048_021350c0Ev kind:function(arm,size=0xb8) addr:0x021350a0
 func_ov048_02135178 kind:function(arm,size=0x100) addr:0x02135158
 _ZN19func_ov048_02135278D1Ev kind:function(arm,size=0x40) addr:0x02135258
 _ZN19func_ov048_021352b8D0Ev kind:function(arm,size=0x48) addr:0x02135298
@@ -150,7 +150,7 @@ func_ov048_021363dc kind:function(arm,size=0x900) addr:0x021363bc
 func_ov048_02136cdc kind:function(arm,size=0x178) addr:0x02136cbc
 func_ov048_02136e54 kind:function(arm,size=0x84) addr:0x02136e34
 func_ov048_02136ed8 kind:function(arm,size=0xa0) addr:0x02136eb8
-func_ov048_02136f78 kind:function(arm,size=0x4e0) addr:0x02136f58
+_ZN30AdventureModeManager_168_14_1C19func_ov048_02136f78EP21LinkStateActorPush_60P12TouchControlPiS4_ kind:function(arm,size=0x4e0) addr:0x02136f58
 data_ov048_02137438 kind:data(any) addr:0x02137438
 data_ov048_02137448 kind:data(any) addr:0x02137448
 data_ov048_0213744c kind:data(any) addr:0x0213744c
