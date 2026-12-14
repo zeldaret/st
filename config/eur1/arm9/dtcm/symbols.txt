@@ -54,12 +54,12 @@ data_027e07f0 kind:bss addr:0x027e07f0
 data_027e0818 kind:bss addr:0x027e0818
 data_027e081c kind:bss addr:0x027e081c
 data_027e0820 kind:bss addr:0x027e0820
-OSi_SwitchThreadCallback kind:bss addr:0x027e0848
+OSi_SwitchThreadCallback kind:bss addr:0x027e0848 local
 OS_SchedulerDisableCount kind:bss addr:0x027e084c
-OSi_CurrentThreadPtr kind:bss addr:0x027e0850
-OSi_ThreadInitialized kind:bss addr:0x027e0854
-OSi_ThreadExitStack kind:bss addr:0x027e0858
-OSi_LatestThreadId kind:bss addr:0x027e085c
+OSi_CurrentThreadPtr kind:bss addr:0x027e0850 local
+OSi_ThreadInitialized kind:bss addr:0x027e0854 local
+OSi_ThreadExitStack kind:bss addr:0x027e0858 local
+OSi_LatestThreadId kind:bss addr:0x027e085c local
 OS_ThreadInfo kind:bss addr:0x027e0860
 OS_MainThread kind:bss(size=0xb8) addr:0x027e0870
 data_027e0930 kind:bss addr:0x027e0930
