@@ -659,9 +659,7 @@ data_ov094_02177950 kind:data(any) addr:0x02177950
 _ZTV19ActorProfileUnkFBRG kind:data(any) addr:0x02177958
 _ZTV27ActorProfile_ov094_02177984 kind:data(any) addr:0x0217797c
 data_ov094_021779a0 kind:data(any) addr:0x021779a0
-data_ov094_021779b8 kind:data(any) addr:0x021779b8
 _ZTV15ActorUnkFBRG_F4 kind:data(any) addr:0x021779d0
-data_ov094_021779f4 kind:data(any) addr:0x021779f4 ambiguous
 _ZTV12ActorUnkFBRG kind:data(any) addr:0x02177a18
 _ZTV19ActorProfileUnkKOTA kind:data(any) addr:0x02177a78
 _ZTV12ActorUnkKOTA kind:data(any) addr:0x02177a9c

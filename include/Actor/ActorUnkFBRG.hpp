@@ -14,6 +14,7 @@
 
 struct ActorProfileUnkFBRG;
 
+// Probably inherits a class from SYRN
 class ActorUnkFBRG_F4 : public UnkStruct_ov000_020b31a8 {
 public:
     /* 1C */ UnkSystem5 mUnk_1C;

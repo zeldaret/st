@@ -11,16 +11,15 @@
 #include "profile.hpp"
 #include <string.h>
 
-DECL_PROFILE(ActorProfileUnkFBRG);
-
 extern unk32 data_027e00f0;
 
 extern const char data_ov094_0217611c; // = "Fbridge"
 extern const char data_ov094_0217612c; // = "Fbridge_break"
-extern const char data_ov094_02177948; // = ".zcb"
-extern const char data_ov094_02177950; // = "Npc/"
-extern G3d_AnimTag data_ov094_021779a0;
-extern G3d_AnimTag data_ov094_021779b8;
+
+char data_ov094_02177950[8] = "Npc/";
+char data_ov094_02177948[8] = ".zcb";
+
+DECL_PROFILE(ActorProfileUnkFBRG);
 
 Actor* ActorProfileUnkFBRG::Create() {
     return new(HeapIndex_2) ActorUnkFBRG();
@@ -34,7 +33,10 @@ ActorUnkFBRG::ActorUnkFBRG() :
     mUnk_F4(&mUnk_94, GET_PROFILE(ActorProfileUnkFBRG)->vfunc_04(), &mUnk_130),
     mUnk_190() {}
 
+G3d_AnimTag data_ov094_021779a0[2] = {{0, "Fbridge"}, {1, "Fbridge_break"}};
+
 bool ActorUnkFBRG::Init(unk32 param1) {
+#pragma unused(param1)
     VecFx32 vec;
 
     fx32 x = mPos.x - FX32_HALF;
@@ -71,11 +73,11 @@ bool ActorUnkFBRG::Init(unk32 param1) {
 
     char filename[0x20]; // = "Npc/[...].zcb"
     ((wchar_t*) filename)[0x10] = 0;
-    strncpy(filename, &data_ov094_02177950, ARRAY_LEN(filename));
+    strncpy(&filename[0], data_ov094_02177950, ARRAY_LEN(filename));
     size_t len = strlen(filename);
-    strncpy(filename + len, (char*) idStr, ARRAY_LEN(filename) - len);
+    strncpy(&filename[len], (char*) idStr, ARRAY_LEN(filename) - len);
     len = strlen(filename);
-    strncpy(filename + len, &data_ov094_02177948, ARRAY_LEN(filename) - len);
+    strncpy(&filename[len], data_ov094_02177948, ARRAY_LEN(filename) - len);
 
     GET_PROFILE(ActorProfileUnkFBRG)->mUnk_D8.vfunc_0C();
 
@@ -100,14 +102,14 @@ bool ActorUnkFBRG::Init(unk32 param1) {
     if (data_027e09a4->CurrentSceneIndex() == SceneIndex_f_bridge2) {
         if (this->func_ov000_02098a60(0)) {
             mUnk_94.vfunc_08(G3d_GetUnkPtr(GET_PROFILE(ActorProfileUnkFBRG)->mUnk_3C.mUnk_50, &data_ov094_0217611c));
-            mUnk_F4.func_ov000_02099ff8(data_ov094_021779a0, 0x1000);
+            mUnk_F4.func_ov000_02099ff8(data_ov094_021779a0[0], 0x1000);
         } else {
             mUnk_94.vfunc_08(G3d_GetUnkPtr(GET_PROFILE(ActorProfileUnkFBRG)->mUnk_3C.mUnk_50, &data_ov094_0217612c));
-            mUnk_F4.func_ov000_02099ff8(data_ov094_021779b8, 0x1000);
+            mUnk_F4.func_ov000_02099ff8(data_ov094_021779a0[1], 0x1000);
         }
     } else {
         mUnk_94.vfunc_08(G3d_GetUnkPtr(GET_PROFILE(ActorProfileUnkFBRG)->mUnk_3C.mUnk_50, &data_ov094_0217611c));
-        mUnk_F4.func_ov000_02099ff8(data_ov094_021779a0, 0x1000);
+        mUnk_F4.func_ov000_02099ff8(data_ov094_021779a0[0], 0x1000);
     }
     return true;
 }
