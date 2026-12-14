@@ -100,6 +100,7 @@ typedef struct SqrtParam {
 #define REG_ROM_HEADER (*(RomHeader*) (_BIOS_REG_BASE | 0xE00))
 #define REG_IPC_FIFO_RECV_CALLBACKS (*(u32*) (_BIOS_REG_BASE | 0xF88))
 #define REG_027FFF90 (*(u32*) (_BIOS_REG_BASE | 0xF90))
+#define REG_027FFF94 (*(u16*) (_BIOS_REG_BASE | 0xF94))
 #define REG_027FFF9C_ADDR (_BIOS_REG_BASE | 0xF9C)
 #define REG_027FFF9C (*(u32*) REG_027FFF9C_ADDR)
 #define REG_027FFFA0 (*(u32*) (_BIOS_REG_BASE | 0xFA0))

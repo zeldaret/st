@@ -1810,11 +1810,11 @@ MIC_StartAutoSampling kind:function(arm,size=0x38) addr:0x0202ef7c
 MIC_StopAutoSamplingAsync kind:function(arm,size=0x58) addr:0x0202efb4
 MIC_StopAutoSampling kind:function(arm,size=0x38) addr:0x0202f00c
 MIC_GetLastSamplingAddress kind:function(arm,size=0x10) addr:0x0202f044
-MicCommonCallback kind:function(arm,size=0x108) addr:0x0202f054
-MicStartAutoSampling kind:function(arm,size=0x10c) addr:0x0202f15c
-MicStopAutoSampling kind:function(arm,size=0x2c) addr:0x0202f268
-MicGetResultCallback kind:function(arm,size=0x10) addr:0x0202f294
-MicWaitBusy kind:function(arm,size=0x18) addr:0x0202f2a4
+MicCommonCallback kind:function(arm,size=0x108) addr:0x0202f054 local
+MicStartAutoSampling kind:function(arm,size=0x10c) addr:0x0202f15c local
+MicStopAutoSampling kind:function(arm,size=0x2c) addr:0x0202f268 local
+MicGetResultCallback kind:function(arm,size=0x10) addr:0x0202f294 local
+MicWaitBusy kind:function(arm,size=0x18) addr:0x0202f2a4 local
 PMi_Lock kind:function(arm,size=0x20) addr:0x0202f2bc
 func_0202f2dc kind:function(arm,size=0x38) addr:0x0202f2dc
 PMi_WaitBusy kind:function(arm,size=0x48) addr:0x0202f314
@@ -2839,8 +2839,14 @@ FS_data_0005 kind:bss addr:0x0205055c
 FS_romArchive kind:bss addr:0x02050574
 data_020505d0 kind:bss addr:0x020505d0
 data_020505ec kind:bss addr:0x020505ec
-data_0205060c kind:bss addr:0x0205060c
-data_02050610 kind:bss addr:0x02050610
+MIC_data_021fb4ec kind:bss(size=2) addr:0x0205060c local
+MIC_data_021fb4f0 kind:bss addr:0x02050610 local
+MIC_data_021fb4f4 kind:bss addr:0x02050614 local
+MIC_data_021fb4f8 kind:bss addr:0x02050618 local
+MIC_data_021fb4fc kind:bss addr:0x0205061c local
+MIC_data_021fb500 kind:bss addr:0x02050620 local
+MIC_data_021fb504 kind:bss addr:0x02050624 local
+MIC_data_021fb508 kind:bss addr:0x02050628 local
 data_0205062c kind:bss addr:0x0205062c
 data_02050640 kind:bss addr:0x02050640
 data_02050644 kind:bss addr:0x02050644

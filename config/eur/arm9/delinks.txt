@@ -297,7 +297,9 @@ libs/nitro/src/tp/tp.c:
     .text       start:0x0202e5ac end:0x0202ee0c
 
 libs/nitro/src/mic/mic.c:
+    complete
     .text       start:0x0202ee0c end:0x0202f2bc
+    .bss        start:0x0205060c end:0x0205062c
 
 libs/nitro/src/gx/gx_init.c:
     complete
