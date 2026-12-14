@@ -32,7 +32,12 @@ typedef struct FS_UnkStruct6 {
     /* 10 */
 } FS_UnkStruct6;
 
+#if NITRO_VERSION == 0x04027539
+void FSi_InitRom(s32 dmaCount);
+#else
 BOOL FSi_InitRom(s32 dmaCount);
+#endif
+
 BOOL FSi_GetLengthFromRom(FSFile* file, FSiCmdGetLength* cmd);
 BOOL FSi_GetPositionFromRom(FSFile* file, FSiCmdGetPosition* cmd);
 BOOL FSi_SeekFileFromRom(FSFile* arg0, FS_UnkStruct14 arg1, s32 mode);

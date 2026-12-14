@@ -7,6 +7,9 @@ extern "C" {
 
 #include "nitro/types.h"
 
+// `true` if this is the first byte of a wide character in the Shift JIS character set
+#define STD_CHAR_IS_WIDE(ch) ((((u8) (ch) ^ 0x20) - 0xa1) < 0x3cu)
+
 s32 STD_CompareNString(const char* src, const char* dst, s32 size);
 s32 STD_CompareString(const char* src, const char* dst);
 char* STD_CopyString(char* dst, const char* src);

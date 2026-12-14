@@ -266,3 +266,35 @@ libs/nitro/src/os/os_unk.c:
 libs/nitro/src/cp/cp.c:
     complete
     .text       start:0x0202e530 end:0x0202e5ac
+
+libs/nitro/src/fs/fs_command.c:
+    .text       start:0x0202b87c end:0x0202c920
+
+libs/nitro/src/fs/fs_archive.c:
+    .text       start:0x0202c920 end:0x0202ced0
+
+libs/nitro/src/fs/fs_init.c:
+    complete
+    .text       start:0x0202ced0 end:0x0202cf08
+    .bss        start:0x02050558 end:0x0205055c
+
+libs/nitro/src/fs/fs_file.c:
+    .text       start:0x0202cf08 end:0x0202d3f0
+
+libs/nitro/src/fs/fs_rom.c:
+    complete
+    .text       start:0x0202d3f0 end:0x0202d674
+    .data       start:0x02044548 end:0x0204454c
+    .bss        start:0x0205055c end:0x020505d0
+
+libs/nitro/src/fs/fs_overlay.c:
+    .text       start:0x0202d674 end:0x0202dcb0
+
+libs/nitro/src/dgt/dgt.c:
+    .text       start:0x0202dcb0 end:0x0202e530
+
+libs/nitro/src/tp/tp.c:
+    .text       start:0x0202e5ac end:0x0202ee0c
+
+libs/nitro/src/mic/mic.c:
+    .text       start:0x0202ee0c end:0x0202f2bc

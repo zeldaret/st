@@ -1707,6 +1707,35 @@ config.libs = [
             Object("cp/cp.c"),
         ]
     ),
+    NitroLib(
+        "nitro/fs",
+        [
+            Object("fs/fs_command.c"),
+            Object("fs/fs_archive.c"),
+            Object("fs/fs_init.c"),
+            Object("fs/fs_file.c"),
+            Object("fs/fs_rom.c"),
+            Object("fs/fs_overlay.c"),
+        ]
+    ),
+    NitroLib(
+        "nitro/dgt",
+        [
+            Object("dgt/dgt.c"),
+        ]
+    ),
+    NitroLib(
+        "nitro/tp",
+        [
+            Object("tp/tp.c"),
+        ]
+    ),
+    NitroLib(
+        "nitro/mic",
+        [
+            Object("mic/mic.c"),
+        ]
+    ),
 
     # NNS
     NNSLib(

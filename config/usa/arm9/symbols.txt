@@ -1752,7 +1752,7 @@ FS_ResumeArchive kind:function(arm,size=0x70) addr:0x0202cd94
 FS_SetArchiveProc kind:function(arm,size=0x20) addr:0x0202ce04
 FS_NotifyArchiveAsyncEnd kind:function(arm,size=0x84) addr:0x0202ce24
 FS_Init kind:function(arm,size=0x28) addr:0x0202cea8
-func_0202cef8 kind:function(arm,size=0x10) addr:0x0202ced0
+FS_IsInitialized kind:function(arm,size=0x10) addr:0x0202ced0
 FS_InitFile kind:function(arm,size=0x28) addr:0x0202cee0
 FSi_FindPath kind:function(arm,size=0x13c) addr:0x0202cf08
 FSi_ReadFileCore kind:function(arm,size=0x80) addr:0x0202d044
@@ -2842,7 +2842,7 @@ data_02050558 kind:bss addr:0x02050538
 data_0205055c kind:bss addr:0x0205053c
 data_02050564 kind:bss addr:0x02050544
 data_0205056c kind:bss addr:0x0205054c
-gArchiveList kind:bss addr:0x02050554
+FS_romArchive kind:bss addr:0x02050554
 data_020505d0 kind:bss addr:0x020505b0
 data_020505cc kind:bss addr:0x020505cc
 data_020505ec kind:bss addr:0x020505ec
