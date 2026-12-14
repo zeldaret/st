@@ -21,7 +21,7 @@ data_027e0114 kind:data(any) addr:0x027e0114
 data_027e0120 kind:data(any) addr:0x027e0120
 data_027e0130 kind:data(any) addr:0x027e0130
 data_027e0154 kind:data(any) addr:0x027e0154
-data_027e0184 kind:data(any) addr:0x027e0184
+GX_defaultDma kind:data(any) addr:0x027e0184
 data_027e0188 kind:data(any) addr:0x027e0188
 data_027e0198 kind:data(any) addr:0x027e0198
 data_027e01f0 kind:data(any) addr:0x027e01f0

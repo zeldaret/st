@@ -8,9 +8,9 @@
 
 u16 GX_data_0004 = 1;
 
-DTCM_BEGIN
-u32 GX_defaultDma = 3;
-DTCM_END
+// DTCM_BEGIN
+// u32 GX_defaultDma = 3;
+// DTCM_END
 
 u16 GX_data_0002 = 0;
 u16 GX_lockId    = 0;

@@ -11,6 +11,13 @@ extern "C" {
 
 #define G3OP_TEXCOORD 0x1 // guess
 
+typedef u32 GXSt;
+inline GXSt GX_ST(s32 sizeS, s32 sizeT) {
+    u16 t = sizeT << 8 >> 16;
+    u16 s = sizeS << 8 >> 16;
+    return s | (t << 16);
+}
+
 void G3X_Init(void);
 void G3X_InitTable(void);
 void G3X_InitMtxStack(void);
@@ -188,13 +195,6 @@ inline void G3_LightVector(s32 param1, s32 vecX, s32 vecY, s32 vecZ) {
 //! TODO: figure out params and if the body is correct
 inline void G3_LightColor(s32 param1, s32 param2) {
     REG_GFX_FIFO_LIGHT_COLOR = param1 | (param2 << 0x1E);
-}
-
-typedef u32 GXSt;
-inline GXSt GX_ST(s32 sizeS, s32 sizeT) {
-    u16 t = sizeT << 8 >> 16;
-    u16 s = sizeS << 8 >> 16;
-    return s | (t << 16);
 }
 
 //! TODO: figure out

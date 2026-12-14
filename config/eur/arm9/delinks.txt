@@ -213,7 +213,7 @@ libs/nitro/src/os/os_error.c:
 
 libs/nitro/src/os/os_thread.c:
     .text       start:0x02026834 end:0x020270b4
-    .dtcm       start:0x027e0848 end:0x027e0930
+    .dtcm   start:0x027e0848 end:0x027e0930
     .bss        start:0x0204e6c4 end:0x0204e84c
 
 libs/nitro/src/os/os_context.c:
@@ -298,3 +298,43 @@ libs/nitro/src/tp/tp.c:
 
 libs/nitro/src/mic/mic.c:
     .text       start:0x0202ee0c end:0x0202f2bc
+
+libs/nitro/src/gx/gx_init.c:
+    complete
+    .text       start:0x020233d0 end:0x02023678
+    .data       start:0x0204453c end:0x02044540
+    .bss        start:0x0204e664 end:0x0204e668
+
+libs/nitro/src/gx/gx_state.c:
+    complete
+    .text       start:0x02023678 end:0x020236d8
+    .bss        start:0x0204e668 end:0x0204e684
+
+libs/nitro/src/gx/gx_bank.c:
+    complete
+    .text       start:0x020236d8 end:0x020244c4
+
+libs/nitro/src/gx/gx_bg.c:
+    .text       start:0x020244c4 end:0x020249d4
+
+libs/nitro/src/gx/gx_blend.c:
+    complete
+    .text       start:0x020249d4 end:0x02024a14
+
+libs/nitro/src/gx/g3.c:
+    .text       start:0x02024a14 end:0x02025000
+
+libs/nitro/src/gx/gx_load.c:
+    complete
+    .text       start:0x02025000 end:0x02025bd4
+    .bss        start:0x0204e684 end:0x0204e6a0
+
+libs/nitro/src/gx/gx_load2.c:
+    complete
+    .text       start:0x02025bd4 end:0x02026018
+    .rodata     start:0x02042b6c end:0x02042bdc
+    .bss        start:0x0204e6a0 end:0x0204e6c0
+
+libs/nitro/src/gx/gx_fifo.c:
+    complete
+    .text       start:0x02026018 end:0x02026058

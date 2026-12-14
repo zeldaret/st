@@ -1313,7 +1313,7 @@ GXS_SetGraphicsMode kind:function(arm,size=0x1c) addr:0x020235f4
 GXx_SetMasterBrightness_ kind:function(arm,size=0x28) addr:0x02023610
 GXx_GetMasterBrightness_ kind:function(arm,size=0x40) addr:0x02023638
 GX_InitGXState kind:function(arm,size=0x60) addr:0x02023678
-GX_VRAMCNT_SetLCDC_ kind:function(arm,size=0x98) addr:0x020236d8
+GX_VRAMCNT_SetLCDC_ kind:function(arm,size=0x98) addr:0x020236d8 local
 GX_SetBankForBG kind:function(arm,size=0x204) addr:0x02023770
 GX_SetBankForOBJ kind:function(arm,size=0x130) addr:0x02023974
 GX_TrySetBankForBGExtPltt kind:function(arm,size=0xf8) addr:0x02023aa4
@@ -1326,7 +1326,7 @@ GX_SetBankForSubBG kind:function(arm,size=0x9c) addr:0x02023fb0
 GX_SetBankForSubOBJ kind:function(arm,size=0x70) addr:0x0202404c
 GX_SetBankForSubBGExtPltt kind:function(arm,size=0x80) addr:0x020240bc
 GX_SetBankForSubOBJExtPltt kind:function(arm,size=0x80) addr:0x0202413c
-resetBankForX_ kind:function(arm,size=0x38) addr:0x020241bc
+resetBankForX_ kind:function(arm,size=0x38) addr:0x020241bc local
 GX_ResetBankForBG kind:function(arm,size=0x14) addr:0x020241f4
 GX_ResetBankForObj kind:function(arm,size=0x14) addr:0x02024208
 GX_ResetBankForBGExtPltt kind:function(arm,size=0x24) addr:0x0202421c
@@ -1339,7 +1339,7 @@ GX_ResetBankForSubBG kind:function(arm,size=0x14) addr:0x020242b4
 GX_ResetBankForSubOBJ kind:function(arm,size=0x14) addr:0x020242c8
 GX_ResetBankForSubBGExtPltt kind:function(arm,size=0x28) addr:0x020242dc
 GX_ResetBankForSubOBJExtPltt kind:function(arm,size=0x28) addr:0x02024304
-disableBankForX_ kind:function(arm,size=0xc0) addr:0x0202432c
+disableBankForX_ kind:function(arm,size=0xc0) addr:0x0202432c local
 GX_DisableBankForLCDC kind:function(arm,size=0x14) addr:0x020243ec
 func_02024400 kind:function(arm,size=0x10) addr:0x02024400
 func_02024410 kind:function(arm,size=0x54) addr:0x02024410
@@ -2309,10 +2309,8 @@ data_0203e95e kind:data(any) addr:0x0203e95e
 FX_SinCosTable_ kind:data(any) addr:0x0203e964
 FX_AtanTable_ kind:data(any) addr:0x02042964
 FX_AtanIdxTable_ kind:data(any) addr:0x02042a68
-data_02042b6c kind:data(any) addr:0x02042b6c
-data_02042b7c kind:data(any) addr:0x02042b7c
-data_02042b7e kind:data(any) addr:0x02042b7e
-data_02042b80 kind:data(any) addr:0x02042b80
+data_02042b6c kind:data(any) addr:0x02042b6c local
+data_02042b7c kind:data(any) addr:0x02042b7c local
 data_02042bdc kind:data(any) addr:0x02042bdc
 data_02042be4 kind:data(any) addr:0x02042be4
 data_02042bfc kind:data(any) addr:0x02042bfc
@@ -2593,7 +2591,7 @@ data_02044448 kind:data(any) addr:0x02044448
 data_02044498 kind:data(any) addr:0x02044498
 data_020444e8 kind:data(any) addr:0x020444e8
 data_02044538 kind:data(any) addr:0x02044538
-data_0204453c kind:data(any) addr:0x0204453c
+GX_data_0004 kind:data(byte[2]) addr:0x0204453c
 data_02044540 kind:data(any) addr:0x02044540
 data_02044544 kind:data(any) addr:0x02044544
 @578 kind:data(any) addr:0x02044548 local
@@ -2792,11 +2790,18 @@ data_0204e63c kind:bss addr:0x0204e63c
 data_0204e640 kind:bss addr:0x0204e640
 data_0204e648 kind:bss addr:0x0204e648
 data_0204e64c kind:bss addr:0x0204e64c
-data_0204e664 kind:bss addr:0x0204e664
-data_0204e666 kind:bss addr:0x0204e666
+GX_data_0002 kind:bss addr:0x0204e664
+GX_lockId kind:bss addr:0x0204e666
 GX_banks kind:bss addr:0x0204e668
-data_0204e684 kind:bss addr:0x0204e684
-data_0204e6a0 kind:bss addr:0x0204e6a0
+GX_data_UnkStruct3 kind:bss addr:0x0204e684 local
+GX_data_0204e6a0 kind:bss addr:0x0204e6a0 local
+GX_data_0204e6a4 kind:bss addr:0x0204e6a4 local
+GX_data_0204e6a8 kind:bss addr:0x0204e6a8 local
+GX_data_0204e6ac kind:bss addr:0x0204e6ac local
+GX_data_0204e6b0 kind:bss addr:0x0204e6b0 local
+GX_data_0204e6b4 kind:bss addr:0x0204e6b4 local
+GX_data_0204e6b8 kind:bss addr:0x0204e6b8 local
+GX_data_0204e6bc kind:bss addr:0x0204e6bc local
 data_0204e6c0 kind:bss addr:0x0204e6c0
 OSi_IdleThread kind:bss(size=0xb8) addr:0x0204e6c4 local
 OSi_IdleThreadStack kind:bss addr:0x0204e784 local

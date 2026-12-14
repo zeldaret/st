@@ -5,6 +5,7 @@
 extern "C" {
 #endif
 
+#include "nitro/gx/macros.h"
 #include "nitro/reg.h"
 #include "nitro/types.h"
 

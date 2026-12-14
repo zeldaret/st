@@ -1677,6 +1677,20 @@ config.libs = [
 
     # SDK
     NitroLib(
+        "nitro/gx",
+        [
+            Object("gx/gx_init.c"),
+            Object("gx/gx_state.c"),
+            Object("gx/gx_bank.c"),
+            Object("gx/gx_bg.c"),
+            Object("gx/gx_blend.c"),
+            Object("gx/g3.c"),
+            Object("gx/gx_load.c"),
+            Object("gx/gx_load2.c"),
+            Object("gx/gx_fifo.c"),
+        ]
+    ),
+    NitroLib(
         "nitro/os",
         [
             Object("os/_start.c"),
@@ -1701,13 +1715,6 @@ config.libs = [
             Object("os/os_itcm.c"),
         ]
     ),
-
-    NitroLib(
-        "nitro/cp",
-        [
-            Object("cp/cp.c"),
-        ]
-    ),
     NitroLib(
         "nitro/fs",
         [
@@ -1723,6 +1730,12 @@ config.libs = [
         "nitro/dgt",
         [
             Object("dgt/dgt.c"),
+        ]
+    ),
+    NitroLib(
+        "nitro/cp",
+        [
+            Object("cp/cp.c"),
         ]
     ),
     NitroLib(
