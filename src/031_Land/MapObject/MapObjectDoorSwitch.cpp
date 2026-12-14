@@ -6,7 +6,7 @@
 #include "Unknown/UnkStruct_027e0cec.hpp"
 #include "versions.h"
 
-const UnkStruct_ov031_021150b0 data_ov031_02115254(0x1E66);
+static const s32 data_ov031_02115254 = UnkMapObjDoorInline1();
 
 DECL_PROFILE(MapObjectProfileDoorSwitch);
 
@@ -110,6 +110,8 @@ bool MapObjectDoorSwitch::vfunc_6C(void) {
 }
 
 void MapObjectDoorSwitch::vfunc_14(unk32 param1) {
+#pragma unused(param1)
+
     u16 angle = this->mAngle.angle_s;
     MtxFx33 m;
 
@@ -332,6 +334,3 @@ void MapObjectDoorSwitch::vfunc_4C(void) {
     RefStruct local_c = this->mRef;
     data_027e09a8->func_ov000_02071d34(&local_c, 0x132, &this->mPos, 0);
 }
-
-MapObjectDoorSwitch::~MapObjectDoorSwitch() {}
-MapObjectProfileDoorSwitch::~MapObjectProfileDoorSwitch() {}

@@ -7,8 +7,19 @@
 
 class UnkStruct_027e09e8 {
 public:
-    /* 00 */ unk32 mUnk_00;
-    /* 04 */ PAD(0x04, 0x24);
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u16 mUnk_02;
+    /* 04 */ void* mUnk_04; // ZCBEntryGRDB (grid block entry)
+    /* 08 */ unk32 mUnk_08;
+    /* 0C */ unk32 mUnk_0C;
+    /* 10 */ unk32 mUnk_10;
+    /* 14 */ unk8 mUnk_14;
+    /* 15 */ unk8 mUnk_15;
+    /* 16 */ unk8 mUnk_16;
+    /* 17 */ unk8 mUnk_17;
+    /* 18 */ ZCBEntryTRIB* mpTriangleTable;
+    /* 1C */ ZCBEntryTRIB* mpTriangleTableEnd;
+    /* 20 */ u32 mNumTriangles;
     /* 24 */ ZCBEntryPLCB* mpPolyClassTable;
     /* 28 */ ZCBEntryPLCB* mpPolyClassTableEnd;
     /* 2C */ u32 mNumPolyClasses;

@@ -121,25 +121,25 @@ void MapObjectUnkSTAT::func_ov063_0215f7ac(void) {
         if (30 < counter && counter < 50) {
             u32 randomVal  = gRandom.Next32(0x15);
             s32 gRandomVal = ((u32*) gRandom.mRandomValue)[0];
-            func_02039d60(func_02039f04(randomVal - 10) * 0.004f, 0);
+            func_02039d60((s32) (randomVal - 10) * 0.004f, 0);
 
             fx32 z;
             // if (((s32) gRandom.mRandomValue[0]) >= 0) {
             // bls on gRandomVal (u32)
             if (gRandomVal >= 0) {
-                z = func_0203ab58(0x3F000000, func_02039f04(gRandom.Next32(0x15) - 10) * 0.004f * 4096.0f);
+                z = func_0203ab58(0x3F000000, (s32) (gRandom.Next32(0x15) - 10) * 0.004f * 4096.0f);
             } else {
-                z = func_0203ad88(func_02039f04(gRandom.Next32(0x15) - 10) * 0.004f * 4096.0f, 0x3F000000);
+                z = func_0203ad88((s32) (gRandom.Next32(0x15) - 10) * 0.004f * 4096.0f, 0x3F000000);
             }
 
-            func_02039d60(func_02039f04(gRandom.Next32(0x15) - 10) * 0.004f, 0);
+            func_02039d60((s32) (gRandom.Next32(0x15) - 10) * 0.004f, 0);
             gRandomVal = ((u32*) gRandom.mRandomValue)[0];
 
             fx32 x;
             if (gRandomVal >= 0) {
-                x = func_0203ab58(0x3F000000, func_02039f04(gRandom.Next32(0x15) - 10) * 0.004f * 4096.0f);
+                x = func_0203ab58(0x3F000000, (s32) (gRandom.Next32(0x15) - 10) * 0.004f * 4096.0f);
             } else {
-                x = func_0203ad88(func_02039f04(gRandom.Next32(0x15) - 10) * 0.004f * 4096.0f, 0x3F000000);
+                x = func_0203ad88((s32) (gRandom.Next32(0x15) - 10) * 0.004f * 4096.0f, 0x3F000000);
             }
 
             VecFx32_Init(x, 0, z, (VecFx32*) &mUnk_60);

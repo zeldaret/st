@@ -2015,10 +2015,10 @@ data_ov031_02110bb0 kind:data(any) addr:0x02110ce0 local
 data_ov031_02110bbc kind:data(any) addr:0x02110cec local
 data_ov031_02110bc8 kind:data(any) addr:0x02110cf8 local
 data_ov031_02110bec kind:data(any) addr:0x02110d1c local
-data_ov031_02110d30 kind:data(any) addr:0x02110d30
-data_ov031_02110d4c kind:data(any) addr:0x02110d4c
-data_ov031_02110d58 kind:data(any) addr:0x02110d58
-data_ov031_02110d6c kind:data(any) addr:0x02110d6c
+data_ov031_02110c00 kind:data(any) addr:0x02110d30
+data_ov031_02110c1c kind:data(any) addr:0x02110d4c local
+data_ov031_02110c28 kind:data(any) addr:0x02110d58 local
+data_ov031_02110c3c kind:data(any) addr:0x02110d6c
 data_ov031_02110d74 kind:data(any) addr:0x02110d74
 data_ov031_02110d98 kind:data(any) addr:0x02110d98
 data_ov031_02110db8 kind:data(any) addr:0x02110db8
@@ -2402,28 +2402,22 @@ _ZTV12ActorUnkEFSB kind:data(any) addr:0x02115040
 _ZTV15ActorUnkNFSP_C0 kind:data(any) addr:0x021150a0
 _ZTV19ActorProfileUnkNFSP kind:data(any) addr:0x021150b8
 _ZTV12ActorUnkNFSP kind:data(any) addr:0x021150dc
-data_ov031_0211513c kind:data(any) addr:0x0211513c
+data_ov031_02114ffc kind:data(any) addr:0x0211513c local
 _ZTV17MapObjectDoorBase kind:data(any) addr:0x02115140
-data_ov031_021151e0 kind:data(any) addr:0x021151e0
-data_ov031_021151f0 kind:data(any) addr:0x021151f0
+data_ov031_021150b0 kind:data(any) addr:0x021151f0 local
 _ZTV31MapObjectProfileDoorDangerSpawn kind:data(any) addr:0x021151f4
 _ZTV24MapObjectDoorDangerSpawn kind:data(any) addr:0x02115210
-data_ov031_021152b0 kind:data(any) addr:0x021152b0
-data_ov031_021152c4 kind:data(any) addr:0x021152c4
+data_ov031_02115184 kind:data(any) addr:0x021152c4 local
 _ZTV23MapObjectProfileDoorKey kind:data(any) addr:0x021152c8
 _ZTV16MapObjectDoorKey kind:data(any) addr:0x021152e4
-data_ov031_02115384 kind:data(any) addr:0x02115384
-data_ov031_02115394 kind:data(any) addr:0x02115394
+data_ov031_02115254 kind:data(any) addr:0x02115394 local
 _ZTV26MapObjectProfileDoorSwitch kind:data(any) addr:0x02115398
 _ZTV19MapObjectDoorSwitch kind:data(any) addr:0x021153b4
-data_ov031_02115454 kind:data(any) addr:0x02115454
-data_ov031_02115468 kind:data(any) addr:0x02115468
+data_ov031_02115328 kind:data(any) addr:0x02115468 local
 _ZTV25MapObjectProfileDoorClick kind:data(any) addr:0x0211546c
 _ZTV18MapObjectDoorClick kind:data(any) addr:0x02115494
-data_ov031_02115534 kind:data(any) addr:0x02115534
 _ZTV25MapObjectProfileDoorTouch kind:data(any) addr:0x02115554
 _ZTV18MapObjectDoorTouch kind:data(any) addr:0x0211557c
-data_ov031_0211561c kind:data(any) addr:0x0211561c
 _ZTV19data_ov031_02115504 kind:data(any) addr:0x0211563c
 data_ov031_02115660 kind:data(any) addr:0x02115660
 data_ov031_021156a0 kind:data(any) addr:0x021156a0
@@ -2614,27 +2608,23 @@ _ZN15ProfileInstanceI19ActorProfileUnkEFSBE8sProfileE kind:bss addr:0x02117184
 _ZGVN15ProfileInstanceI19ActorProfileUnkNFSPE8sProfileE kind:bss addr:0x0211725c
 @10938 kind:bss addr:0x02117260 local
 _ZN15ProfileInstanceI19ActorProfileUnkNFSPE8sProfileE kind:bss addr:0x0211726c
-data_ov031_02117344 kind:bss addr:0x02117344
-data_ov031_02117350 kind:bss addr:0x02117350
-data_ov031_02117374 kind:bss addr:0x02117374
-data_ov031_02117398 kind:bss addr:0x02117398
-data_ov031_021173bc kind:bss addr:0x021173bc
-data_ov031_021173c0 kind:bss addr:0x021173c0
-data_ov031_021173cc kind:bss addr:0x021173cc
-data_ov031_021174a0 kind:bss addr:0x021174a0
-data_ov031_021174a4 kind:bss addr:0x021174a4
-data_ov031_021174b0 kind:bss addr:0x021174b0
-data_ov031_02117584 kind:bss addr:0x02117584
-data_ov031_02117588 kind:bss addr:0x02117588
-data_ov031_02117594 kind:bss addr:0x02117594
-data_ov031_02117668 kind:bss addr:0x02117668
-data_ov031_0211766c kind:bss addr:0x0211766c
-data_ov031_02117678 kind:bss addr:0x02117678
-data_ov031_02117698 kind:bss addr:0x02117698
-data_ov031_021176e0 kind:bss addr:0x021176e0
-data_ov031_021176e4 kind:bss addr:0x021176e4
-data_ov031_021176f0 kind:bss addr:0x021176f0
-data_ov031_02117710 kind:bss addr:0x02117710
+data_ov031_02117204 kind:bss addr:0x02117344 local
+data_ov031_02117210 kind:bss addr:0x02117350 local
+_ZGVN15ProfileInstanceI31MapObjectProfileDoorDangerSpawnE8sProfileE kind:bss addr:0x021173bc
+@10933 kind:bss addr:0x021173c0 local
+_ZN15ProfileInstanceI31MapObjectProfileDoorDangerSpawnE8sProfileE kind:bss addr:0x021173cc
+_ZGVN15ProfileInstanceI23MapObjectProfileDoorKeyE8sProfileE kind:bss addr:0x021174a0
+@10939 kind:bss addr:0x021174a4 local
+_ZN15ProfileInstanceI23MapObjectProfileDoorKeyE8sProfileE kind:bss addr:0x021174b0
+_ZGVN15ProfileInstanceI26MapObjectProfileDoorSwitchE8sProfileE kind:bss addr:0x02117584
+@10945 kind:bss addr:0x02117588 local
+_ZN15ProfileInstanceI26MapObjectProfileDoorSwitchE8sProfileE kind:bss addr:0x02117594
+_ZGVN15ProfileInstanceI25MapObjectProfileDoorClickE8sProfileE kind:bss addr:0x02117668
+@10951 kind:bss addr:0x0211766c local
+_ZN15ProfileInstanceI25MapObjectProfileDoorClickE8sProfileE kind:bss addr:0x02117678
+_ZGVN15ProfileInstanceI25MapObjectProfileDoorTouchE8sProfileE kind:bss addr:0x021176e0
+@10957 kind:bss addr:0x021176e4 local
+_ZN15ProfileInstanceI25MapObjectProfileDoorTouchE8sProfileE kind:bss addr:0x021176f0
 data_ov031_02117758 kind:bss addr:0x02117758
 data_ov031_0211775c kind:bss addr:0x0211775c
 data_ov031_02117768 kind:bss addr:0x02117768

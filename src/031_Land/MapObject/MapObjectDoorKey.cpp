@@ -5,7 +5,7 @@
 #include "Unknown/UnkStruct_027e0ce0.hpp"
 #include "Unknown/UnkStruct_027e0cec.hpp"
 
-const UnkStruct_ov031_021150b0 data_ov031_02115184(0x1E66);
+static const s32 data_ov031_02115184 = UnkMapObjDoorInline1();
 
 DECL_PROFILE(MapObjectProfileDoorKey);
 
@@ -44,48 +44,46 @@ void MapObjectDoorKey::vfunc_18(s8* param1) {
     this->MapObjectDoorBase::func_ov031_020fcb78(param1);
 }
 
-// https://decomp.me/scratch/XO3u2
 void MapObjectDoorKey::vfunc_14(unk32 param1) {
-    f32 factor;
-    f32 uVar3;
-    s32 sVar2;
-    s32 sVar2_2;
-    u16 uVar2;
-
-    if (this->mUnk_8B) {
-        uVar3  = func_02039f04(this->mUnk_6C) / 4096.0f;
-        factor = 16384.0f;
-    } else {
-        uVar3  = func_02039f04(this->mUnk_6C) / 4096.0f;
-        factor = -16384.0f;
-    }
-
-    s32 mul   = factor * uVar3;
-    sVar2     = (s16) mul;
-    u16 angle = (u16) sVar2;
-
-    MtxFx33 m;
-    VecFx32 local_48;
+#pragma unused(param1)
+    f32 var_r0;
+    f32 var_r1;
+    s32 temp_r1;
+    fx16 temp_r7;
+    MtxFx33 spC;
+    VecFx32 sp0;
     VecFx32 temp;
 
-    MTX_RotY33_(&m, SIN(angle), COS(angle));
-    temp.x     = this->mPos.x - FX_F32_TO_FX32(1.0f) + this->mUnk_70;
-    temp.z     = this->mPos.z;
-    temp.y     = this->mPos.y;
-    local_48.x = temp.x;
-    local_48.y = temp.y;
-    local_48.z = temp.z;
-    this->mUnk_94.vfunc_14(&m, &local_48);
+    if (this->mUnk_8B) {
+        temp_r7 = 16384.0f * (this->mUnk_6C / 4096.0f);
+    } else {
+        temp_r7 = -16384.0f * (this->mUnk_6C / 4096.0f);
+    }
 
-    u16 var = (-0x8000 - sVar2);
-    MTX_RotY33_(&m, SIN(var), COS(var));
-    temp.x     = this->mPos.x + FX_F32_TO_FX32(1.0f) - this->mUnk_70;
-    temp.z     = this->mPos.z;
-    temp.y     = this->mPos.y;
-    local_48.x = temp.x;
-    local_48.y = temp.y;
-    local_48.z = temp.z;
-    this->mUnk_94.vfunc_14(&m, &local_48);
+    MTX_RotY33_(&spC, SIN(temp_r7), COS(temp_r7));
+
+    temp.z = this->mPos.z;
+    temp.y = this->mPos.y;
+    temp.x = this->mPos.x;
+
+    sp0.x = this->mUnk_70 + (temp.x - FX32_ONE);
+    sp0.y = temp.y;
+    sp0.z = temp.z;
+
+    this->mUnk_94.vfunc_14(&spC, &sp0);
+
+    temp_r1 = -0x8000 - temp_r7;
+    MTX_RotY33_(&spC, SIN(temp_r1), COS(temp_r1));
+
+    temp.z = this->mPos.z;
+    temp.y = this->mPos.y;
+    temp.x = this->mPos.x;
+
+    sp0.x = (temp.x + FX32_ONE) - this->mUnk_70;
+    sp0.y = temp.y;
+    sp0.z = temp.z;
+
+    this->mUnk_94.vfunc_14(&spC, &sp0);
 }
 
 void MapObjectDoorKey::vfunc_5C(MapObjState state, unk32 param2) {
@@ -122,6 +120,8 @@ bool MapObjectDoorKey::func_ov031_020fea88(void) {
 }
 
 unk32 MapObjectDoorKey::vfunc_28(PlayerType playerType, unk32 param2, unk32 param3) {
+#pragma unused(playerType, param2, param3)
+
     if (this->mUnk_A4) {
         return -1;
     }
@@ -193,7 +193,7 @@ void MapObjectDoorKey::vfunc_78(void) {
     local_30.y = temp.y;
     local_30.z = temp.z;
 
-    f32 div   = func_02039f04(this->mUnk_6C) / 4096.0f;
+    f32 div   = this->mUnk_6C / 4096.0f;
     s16 angle = 16384.0f * div;
 
     MtxFx43_InitYRotation(&m, SIN(angle), COS(angle));
@@ -238,6 +238,3 @@ void MapObjectDoorKey::vfunc_44(void) {
 void MapObjectDoorKey::vfunc_48(void) {}
 
 void MapObjectDoorKey::vfunc_4C(void) {}
-
-MapObjectDoorKey::~MapObjectDoorKey() {}
-MapObjectProfileDoorKey::~MapObjectProfileDoorKey() {}

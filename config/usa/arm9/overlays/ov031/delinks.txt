@@ -473,6 +473,7 @@ src/031_Land/Actor/ActorUnkNFSP.cpp:
     .bss        start:0x021170fc end:0x021171e4
 
 src/031_Land/MapObject/MapObjectDoorBase.cpp:
+    complete
     .text       start:0x020fbd4c end:0x020fd0d8
     .init       start:0x02111acc end:0x02111b08
     .ctor       start:0x021127f0 end:0x021127f4
@@ -480,6 +481,7 @@ src/031_Land/MapObject/MapObjectDoorBase.cpp:
     .bss        start:0x021171e4 end:0x0211725c
 
 src/031_Land/MapObject/MapObjectDoorDangerSpawn.cpp:
+    complete
     .text       start:0x020fd0d8 end:0x020fe714
     .init       start:0x02111b08 end:0x02111b6c
     .ctor       start:0x021127f4 end:0x021127f8
@@ -487,6 +489,7 @@ src/031_Land/MapObject/MapObjectDoorDangerSpawn.cpp:
     .bss        start:0x0211725c end:0x02117340
 
 src/031_Land/MapObject/MapObjectDoorKey.cpp:
+    complete
     .text       start:0x020fe714 end:0x020fee4c
     .init       start:0x02111b6c end:0x02111bd0
     .ctor       start:0x021127f8 end:0x021127fc
@@ -494,6 +497,7 @@ src/031_Land/MapObject/MapObjectDoorKey.cpp:
     .bss        start:0x02117340 end:0x02117424
 
 src/031_Land/MapObject/MapObjectDoorSwitch.cpp:
+    complete
     .text       start:0x020fee4c end:0x020ff4f8
     .init       start:0x02111bd0 end:0x02111c34
     .ctor       start:0x021127fc end:0x02112800
@@ -501,7 +505,8 @@ src/031_Land/MapObject/MapObjectDoorSwitch.cpp:
     .bss        start:0x02117424 end:0x02117508
 
 src/031_Land/MapObject/MapObjectDoorClick.cpp:
-    .text       start:0x020ff4f8 end:0x02100210
+    complete
+    .text       start:0x020ff4f8 end:0x0210022c
     .rodata     start:0x02110bfc end:0x02110c1c
     .init       start:0x02111c34 end:0x02111c98
     .ctor       start:0x02112800 end:0x02112804
@@ -509,7 +514,8 @@ src/031_Land/MapObject/MapObjectDoorClick.cpp:
     .bss        start:0x02117508 end:0x02117580
 
 src/031_Land/MapObject/MapObjectDoorTouch.cpp:
-    .text       start:0x0210022c end:0x0210049c
+    complete
+    .text       start:0x0210022c end:0x021004b8
     .init       start:0x02111c98 end:0x02111ce8
     .ctor       start:0x02112804 end:0x02112808
     .data       start:0x021153f4 end:0x021154dc

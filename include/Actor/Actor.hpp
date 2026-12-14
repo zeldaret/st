@@ -182,7 +182,7 @@ public:
     /* 2A */ unk16 mUnk_2A;
     /* 2C */ unk32 mUnk_2C; // gravity?
     /* 30 */ Sphere* mUnk_30;
-    /* 34 */ Sphere* mUnk_34;
+    /* 34 */ Sphere* mUnk_34;   // used as player bump collider?
     /* 38 */ Actor_38* mUnk_38; // wrong type, points to Actor_Derived1_94
     /* 3C */ Actor_9C* mUnk_3C;
     /* 40 */ Actor_C4* mUnk_40;

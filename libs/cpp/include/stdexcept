@@ -8,6 +8,7 @@
 #include <exception>
 #include <new>
 
+#if __MWERKS__
 namespace std {
 
     class logic_error : public exception {
@@ -79,5 +80,7 @@ namespace std {
     };
 
 } // namespace std
+
+#endif
 
 #endif

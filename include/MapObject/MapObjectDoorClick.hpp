@@ -1,21 +1,10 @@
 #pragma once
 
+#include "Actor/ActorUnkSCCN.hpp"
 #include "MapObject/MapObjectDoorBase.hpp"
 #include "MapObject/MapObjectProfile.hpp"
 #include "global.h"
 #include "types.h"
-
-class MapObjectProfileDoorClick : public MapObjectProfile_Derived1 {
-public:
-    /* 00 (base) */
-
-    MapObjectProfileDoorClick();
-    ~MapObjectProfileDoorClick() {}
-
-    /* 0C */ virtual MapObject* Create();
-
-    static MapObjectProfileDoorClick* GetProfile();
-};
 
 enum MapObjDoorClickState_ {
     MapObjDoorClickState_0 = 0,
@@ -36,7 +25,7 @@ public:
     /* 94 */ UnkSystem6_Derived2 mUnk_94;
     /* A0 */ UnkStruct_PlayerGet_ec mUnk_A0;
     /* A0 */ unk32 mUnk_A4;
-    /* A8 */ MapObject_10 mUnk_A8;
+    /* A8 */ MapObject_10_SCCN mUnk_A8;
     /* CC */
 
     MapObjectDoorClick();
@@ -46,7 +35,6 @@ public:
     /* 14 */ virtual void vfunc_14(unk32 param1) override;
     /* 18 */ virtual void vfunc_18(s8* param1) override;
     /* 28 */ virtual unk32 vfunc_28(PlayerType playerType, unk32 param2, unk32 param3) override;
-    /* 30 */ virtual ~MapObjectDoorClick() override {}
     /* 40 */ virtual void vfunc_40() override;
     /* 44 */ virtual void vfunc_44() override;
     /* 48 */ virtual void vfunc_48() override;
@@ -65,4 +53,15 @@ public:
     /* 1C */ virtual u16 vfunc2_1C(unk32 param2);
 
     bool func_ov031_020ffde4();
+};
+
+class MapObjectProfileDoorClick : public MapObjectProfile_Derived1 {
+public:
+    /* 00 (base) */
+
+    MapObjectProfileDoorClick();
+
+    /* 0C */ virtual MapObject* Create();
+
+    static MapObjectProfileDoorClick* GetProfile();
 };
