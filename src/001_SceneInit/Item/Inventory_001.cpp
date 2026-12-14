@@ -11,7 +11,7 @@
 Inventory::Inventory() {
     this->mEquippedItem = ItemFlag_None;
     this->mForcedItem   = ItemFlag_None;
-    MI_CpuFill32(0, this->mFlags, sizeof(this->mFlags));
+    MI_CpuClear32(this->mFlags, sizeof(this->mFlags));
     this->mNumRupees        = 0;
     this->mUnk_12           = 0;
     this->mItemRestrictions = 0;

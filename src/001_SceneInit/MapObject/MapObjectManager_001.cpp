@@ -83,7 +83,7 @@ void MapObjectManager::func_ov001_020bacd8(ZOBHeader* pHeader) {
     this->mMapObjTable    = (MapObject**) ::operator new(allocCount * 4, HeapIndex_1);
     this->mMapObjTableEnd = (MapObject**) ((uintptr_t) this->mMapObjTable + allocCount * 4);
 
-    MI_CpuFill32(0, this->mMapObjTable, (this->mMapObjTableEnd - this->mMapObjTable) * 4);
+    MI_CpuClear32(this->mMapObjTable, (this->mMapObjTableEnd - this->mMapObjTable) * 4);
     this->mUnk_08 = this->mMapObjTable;
     data_0204999c.func_ov001_020ba5ac(aligned08 + iVar5, 0x80);
 }

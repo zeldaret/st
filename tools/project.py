@@ -167,6 +167,9 @@ class ProjectConfig:
         self.game_versions: list[str] = []
         """Versions of the game"""
 
+        self.sdk_versions: dict[str, str] = {}
+        """SDK versions per game versions"""
+
         self.delinks_jsons: dict[str, Optional[Any]] = {}
         """Delinks JSON data from dsd (version: json)"""
 
@@ -661,6 +664,9 @@ def add_mwcc_build(cfg: ProjectConfig, version: str, n: ninja_syntax.Writer, sou
     if cfg.precompiled_headers is not None:
         cc_flags.append(f"-Ibuild/{version}/include")
 
+    assert version in cfg.sdk_versions, f"ERROR: you must define the SDK version for {version}"
+    cc_flags.append(f"-DNITRO_VERSION={cfg.sdk_versions[version]}")
+
     n.build(
         inputs=str(source_file),
         implicit=mwcc_implicit,
@@ -713,7 +719,7 @@ def add_mwld_and_rom_builds(cfg: ProjectConfig, version: str, n: ninja_syntax.Wr
 
         # Only passed to the final arm9.o link
         arm9_ld_flags = " ".join([
-            "-m Entry", # Set entry function
+            "-m _start", # Set entry function
         ])
         n.build(
             inputs=[*objects_to_link, lcf_file, objects_file],

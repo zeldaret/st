@@ -93,7 +93,7 @@ void UnkStruct_027e0cf8_08_00::func_ov024_020d3adc(Vec2s* param1, unk32 param2, 
     s32 temp_r0;
     Vec2s temp_r5;
 
-    MI_CpuFill32(0, &sp10, sizeof(sp10));
+    MI_CpuClear32(&sp10, sizeof(sp10));
 
     temp_r0 = this->func_ov024_020d3bfc(sp10, param2, param3, param5);
 

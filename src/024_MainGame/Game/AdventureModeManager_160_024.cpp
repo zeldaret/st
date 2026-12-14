@@ -10,6 +10,7 @@
 #include "Unknown/UnkStruct_ov024_020d86a0.hpp"
 
 #include <nitro/g2.h>
+#include <nitro/gx.h>
 #include <nitro/reg.h>
 
 //! TODO: this is fake according to GameModeTitleScreen::GameModeTitleScreen()

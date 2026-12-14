@@ -118,7 +118,7 @@ u32 OS_GetConsoleType(void);
 u32 OS_GetLockID(void);
 
 BOOL OS_func_0206d5ac(u16, u32);
-void OS_func_0206d66c(u16, u32);
+void OSi_UnlockVram(u16, u32);
 u32 OS_func_0206d3cc(void);
 u32 OS_GetProcMode(void);
 
@@ -133,10 +133,6 @@ void OS_func_0094(OSAlarm* timer, u64 time, void* callback, void* arg);
 u32 OS_func_0159(void);
 
 void OS_func_0167(void);
-void OS_func_0169(u32, void (*)(u32, u32, u32));
-BOOL OS_func_0170(u32, u32);
-s32 OS_func_0171(u32, u32, u32);
-s32 OS_func_0174(void);
 BOOL OS_IsRunOnEmulator(void);
 
 void OS_GetMacAddress(u8*);

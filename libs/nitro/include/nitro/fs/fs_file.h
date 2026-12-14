@@ -75,7 +75,7 @@ typedef struct FS_UnkStruct11 {
 
 typedef struct FSFile {
     /* 00 */ struct FSFile* next;
-    /* 04 */ void* cursor;
+    /* 04 */ FS_UnkStruct8* cursor;
     /* 08 */ FSArchive* archive;
     /* 0c */ vu32 flags;
     /* 10 */ union {
@@ -130,6 +130,8 @@ typedef struct FS_UnkStruct21 {
 } FS_UnkStruct21;
 
 void FS_Init(u32 dmaCount);
+BOOL FS_IsInitialized();
+
 void FS_InitFile(FSFile* file);
 BOOL FS_OpenFile(FSFile* file, const char* path);
 BOOL FS_OpenFileFast(FSFile* file, FS_UnkStruct21 arg1);
@@ -145,8 +147,13 @@ void FS_func_0055(FSFile* file, FSArchive* archive, s32 arg2, s32 arg3, s32 arg4
 u32 FS_GetPosition(FSFile* file);
 s32 FSi_GetPosition(FSFile* file);
 s32 FS_func_0094(FSFile* file);
+
 inline BOOL FS_IsFile(FSFile* file) {
     return !!(file->flags & FS_FILE_FLAG_FILE);
+}
+
+static inline BOOL FS_AwaitSync(FSFile* file) {
+    return !!(file->flags & FS_FILE_FLAG_AWAIT_SYNC);
 }
 
 extern const u8 FS_data_0001[64];

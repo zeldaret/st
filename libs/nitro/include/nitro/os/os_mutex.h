@@ -16,16 +16,16 @@ typedef struct OSMutexQueue {
     /* 0x04 */ struct OSMutex* tail;
 } OSMutexQueue;
 
-typedef struct OS_Mutex_UnkStruct1 {
-    /* 00 */ PAD(0x00, 0x04);
-    /* 04 */ struct OSThread* unk_04;
-    /* 08 */
-} OS_Mutex_UnkStruct1;
-
 typedef struct OSMutex {
     /* 00 */ OSThreadQueue unk_00;
     /* 08 */ struct OSThread* unk_08;
+
+#if NITRO_VERSION == 0x04027539
+    /* 0c */ u32 unk_0c;
+#else
     /* 0c */ vu32 unk_0c;
+#endif
+
     /* 10 */ OSMutexQueue queue;
     /* 18 */
 } OSMutex;

@@ -117,14 +117,18 @@ typedef union MtxFx44 {
 void FX_Init(void);
 
 fx32 FX_Div(fx32 numer, fx32 denom);
+fx64c FX_DivFx64c(fx32 numer, fx32 denom);
 void FX_DivAsync(fx32 numer, fx32 denom);
 s32 FX_DivS32(s32 numer, s32 denom);
 s32 FX_ModS32(s32 numer, s32 denom);
 fx32 FX_GetDivResult(void);
 fx64c FX_GetDivResultFx64c(void);
 fx32 FX_Inv(fx32 denom);
+fx64c FX_InvFx64c(fx32 denom);
 void FX_InvAsync(fx32 denom);
 fx32 FX_Sqrt(fx32 x);
+fx32 FX_InvSqrt(fx32 x);
+fx32 FX_GetSqrtResult();
 
 s16 FX_Atan2(fx32 y, fx32 x);
 u16 FX_AtanIdx(s32 tan);
@@ -158,7 +162,7 @@ inline fx32 FX_Mul32x64cInline(fx32 v32, fx64c v64c) {
     return (fx32) (((s64) v32 * v64c + 0x80000000) >> FX64C_SHIFT);
 }
 
-#define FX_MUL32x64C(v1, v2) FX_Mul32x64cInline
+#define FX_MUL32x64C(v1, v2) FX_Mul32x64cInline(v1, v2)
 
 extern const fx16 FX_SinCosTable_[];
 

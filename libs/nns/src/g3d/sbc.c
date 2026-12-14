@@ -136,9 +136,9 @@ void G3d_SetRenderObjAnimationMap(u32* arr, const G3d_Animation* anim) {
 // Renders a model by processing the SBC command list
 void NNS_G3dDraw(G3d_RenderObject* renderObj) {
     if ((renderObj->flag & G3D_RENDEROBJ_FLAG_ANIMMAP_OUTDATED) == G3D_RENDEROBJ_FLAG_ANIMMAP_OUTDATED) {
-        MI_CpuFill32(0, &renderObj->matAnimBindMap[0], 8);
-        MI_CpuFill32(0, &renderObj->jntAnimBindMap[0], 8);
-        MI_CpuFill32(0, &renderObj->unkAnimBindMap[0], 8);
+        MI_CpuClear32(&renderObj->matAnimBindMap[0], 8);
+        MI_CpuClear32(&renderObj->jntAnimBindMap[0], 8);
+        MI_CpuClear32(&renderObj->unkAnimBindMap[0], 8);
 
         if (renderObj->matAnim) {
             G3d_SetRenderObjAnimationMap(&renderObj->matAnimBindMap[0], renderObj->matAnim);

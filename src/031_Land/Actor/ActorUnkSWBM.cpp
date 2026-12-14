@@ -108,7 +108,7 @@ ActorUnkSWBM::ActorUnkSWBM() :
     mUnk_0E0(0xE),
     mUnk_108(0x0),
     mUnk_10A(0x0) {
-    MI_CpuFill32(0, this->mUnk_0E4, sizeof(this->mUnk_0E4));
+    MI_CpuClear32(this->mUnk_0E4, sizeof(this->mUnk_0E4));
     this->mState = ActorUnkSWBMState_0;
     this->mTimer.Reset();
 }

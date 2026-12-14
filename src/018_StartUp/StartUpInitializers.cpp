@@ -43,7 +43,7 @@ THUMB_END
 
 UnkStruct_ov000_020b4eec::UnkStruct_ov000_020b4eec() {
     this->mUnk_00 = 0;
-    MI_CpuFill32(0, this->mUnk_04, sizeof(this->mUnk_04));
+    MI_CpuClear32(this->mUnk_04, sizeof(this->mUnk_04));
 }
 
 UnkStruct_ov000_020b4f84::UnkStruct_ov000_020b4f84() {
@@ -63,12 +63,12 @@ UnkStruct_ov000_020b4f84_00::~UnkStruct_ov000_020b4f84_00() {}
 UnkStruct_ov000_020b504c::UnkStruct_ov000_020b504c() :
     mUnk_008(NULL),
     mUnk_030(1) {
-    MI_CpuFill32(0, this->mUnk_05C, sizeof(this->mUnk_05C));
+    MI_CpuClear32(this->mUnk_05C, sizeof(this->mUnk_05C));
 
     this->mUnk_06F = 0;
     this->mUnk_000 = new(HeapIndex_Main) UnkStruct_ov000_020b504c_Sub3(0x21);
 
-    MI_CpuFill32(0, this->mUnk_00C, sizeof(this->mUnk_00C));
+    MI_CpuClear32(this->mUnk_00C, sizeof(this->mUnk_00C));
 
     this->mUnk_000->func_ov000_020676f8("regular", 0);
 
@@ -270,7 +270,7 @@ UnkStruct_0204a110_Sub8::UnkStruct_0204a110_Sub8() {
 }
 
 UnkStruct_02049f04::UnkStruct_02049f04() {
-    MI_CpuFill32(0, this->mUnk_00, sizeof(this->mUnk_00));
+    MI_CpuClear32(this->mUnk_00, sizeof(this->mUnk_00));
     this->mUnk_80 = 0;
 }
 

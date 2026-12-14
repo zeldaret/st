@@ -11,6 +11,7 @@
 #include "Unknown/UnkStruct_ov000_020b5214.hpp"
 
 #include <nitro/g2.h>
+#include <nitro/gx.h>
 
 THUMB_BEGIN
 

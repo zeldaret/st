@@ -112,8 +112,8 @@ struct SaveInventory {
     /* 98 */
 
     SaveInventory() {
-        MI_CpuFill32(0, this->adventureFlags, sizeof(this->adventureFlags));
-        MI_CpuFill32(0, this->data.unk_04, sizeof(this->data.unk_04));
+        MI_CpuClear32(this->adventureFlags, sizeof(this->adventureFlags));
+        MI_CpuClear32(this->data.unk_04, sizeof(this->data.unk_04));
         this->data.unk_0E = 0;
     }
 };
@@ -124,8 +124,8 @@ struct SaveFile_00000_0000_Data_158 {
     /* 2C */
 
     SaveFile_00000_0000_Data_158() {
-        MI_CpuFill32(0, this->unk_00, sizeof(this->unk_00));
-        MI_CpuFill32(0, this->unk_0C, sizeof(this->unk_0C));
+        MI_CpuClear32(this->unk_00, sizeof(this->unk_00));
+        MI_CpuClear32(this->unk_0C, sizeof(this->unk_0C));
     }
 };
 
@@ -134,7 +134,7 @@ struct SaveFile_00000_0000_Data_C84 {
     /* 10 */
 
     SaveFile_00000_0000_Data_C84() {
-        MI_CpuFill32(0, this->unk_00, sizeof(this->unk_00));
+        MI_CpuClear32(this->unk_00, sizeof(this->unk_00));
     }
 };
 
@@ -235,7 +235,7 @@ struct SaveFile_00000_0000_Data_D4C {
     SaveFile_00000_0000_Data_D4C() {}
 
     SaveFile_00000_0000_Data_D4C(unk16 param1) {
-        MI_CpuFill32(0, this->rabbitFlags, sizeof(this->rabbitFlags));
+        MI_CpuClear32(this->rabbitFlags, sizeof(this->rabbitFlags));
         this->unk_28 = param1;
     }
 };

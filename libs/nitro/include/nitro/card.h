@@ -82,7 +82,7 @@ void CARD_TerminateForPulledOut();
 void CARD_LockRom(u16 lock);
 void CARD_UnlockRom(u16 lock);
 BOOL CARD_IsPulledOut(void);
-void CARDi_ReadRom(u32 arg0, void* arg1, void* arg2, void (*callback)(void* param), void* param, u32 arg5);
+void CARDi_ReadRom(u32 arg0, void* arg1, void* arg2, s32 size, void (*callback)(void* param), void* param, u32 arg5);
 
 CARD_UnkStruct2* CARD_func_0058(void);
 CARD_UnkStruct1* CARD_func_0059(void);
