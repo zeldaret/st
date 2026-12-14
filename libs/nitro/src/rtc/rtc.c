@@ -58,9 +58,9 @@ void RTC_Init(void) {
     data_021388c0.unk_0c = NULL;
     data_021388c0.unk_10 = 0;
     OS_func_0167();
-    while (OS_func_0170(5, 1) == 0) {
+    while (PXI_IsCallbackReady(5, 1) == 0) {
     }
-    OS_func_0169(5, RtcCommonCallback);
+    PXI_SetFifoRecvCallback(5, RtcCommonCallback);
 }
 
 static s32 RTC_GetDateAsync(RTCDate* date, void (*arg1)(s32, s32), s32 arg2) {

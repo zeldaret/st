@@ -350,3 +350,6 @@ libs/nitro/src/mi/mi.c:
 
 libs/nitro/src/rtc/rtc.c:
     .text       start:0x0202ff34 end:0x020309f8
+
+libs/nitro/src/snd/snd.c:
+    .text       start:0x0202a2d4 end:0x0202b5e4
