@@ -68,6 +68,16 @@ typedef struct DivParam {
     u64 denom;
 } DivParam;
 
+typedef struct SqrtParam {
+    union {
+        u64 data;
+        struct {
+            u32 unk_00;
+            u32 unk_04;
+        };
+    };
+} SqrtParam;
+
 #define REG_DIV_CNT (*(vu16*) (REG_BASE | 0x280))
 #define REG_DIV (*(DivParam*) (REG_BASE | 0x290))
 #define REG_DIV_NUMER (*(u64*) (REG_BASE | 0x290))
@@ -76,7 +86,7 @@ typedef struct DivParam {
 #define REG_REM_RESULT (*(u64*) (REG_BASE | 0x2a8))
 #define REG_SQRT_CNT (*(vu16*) (REG_BASE | 0x2b0))
 #define REG_SQRT_RESULT (*(vu32*) (REG_BASE | 0x2b4))
-#define REG_SQRT_PARAM (*(u64*) (REG_BASE | 0x2b8))
+#define REG_SQRT_PARAM (*(SqrtParam*) (REG_BASE | 0x2b8))
 
 #define REG_FRAME_COUNTER (*(u32*) (_BIOS_REG_BASE | 0xC3C))
 #define REG_027FFC40 (*(u16*) (_BIOS_REG_BASE | 0xC40))

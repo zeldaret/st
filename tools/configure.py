@@ -1698,6 +1698,7 @@ config.libs = [
             Object("os/os_interrupt.c"),
             Object("os/os_reset.c"),
             Object("os/os_unk.c"),
+            Object("os/os_itcm.c"),
         ]
     ),
 
@@ -1734,6 +1735,23 @@ config.libs = [
         "nitro/mic",
         [
             Object("mic/mic.c"),
+        ]
+    ),
+    NitroLib(
+        "nitro/fx",
+        [
+            Object("fx/fx_mtx22.c"),
+            Object("fx/fx_mtx33.c"),
+            Object("fx/fx_mtx44.c"),
+            Object("fx/fx_div.c"),
+            Object("fx/fx_vec.c"),
+            Object("fx/fx_trig.c"),
+        ]
+    ),
+    NitroLib(
+        "nitro/mi",
+        [
+            Object("mi/mi_itcm.c"),
         ]
     ),
 
