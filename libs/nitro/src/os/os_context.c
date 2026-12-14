@@ -3,7 +3,7 @@
 #include "nitro/types.h"
 
 ASM void OS_InitContext(OSThread* thread, void (*threadFunc)(void* arg), void* sp){
-#if __MWERKS__ // clang-format off
+#if __MWERKS__ && !NITRO_NO_ASM // clang-format off
     add r1, r1, #0x4
     str r1, [r0, #0x40]
     str r2, [r0, #0x44]
@@ -40,7 +40,7 @@ THUMB_DISABLE();
 
 // clang-format off
 ASM u32 OS_SaveContext(OSThread *thread) {
-#if __MWERKS__ // clang-format off
+#if __MWERKS__ && !NITRO_NO_ASM // clang-format off
     stmdb sp!, {r0, lr}
     add r0, r0, 0x48
     lda r1, CP_SaveContext
@@ -65,7 +65,7 @@ ASM u32 OS_SaveContext(OSThread *thread) {
 }
 
 ASM void OS_LoadContext(OSThread* thread){
-#if __MWERKS__ // clang-format off
+#if __MWERKS__ && !NITRO_NO_ASM // clang-format off
     stmdb sp!, {r0, lr}
     add r0, r0, 0x48
     lda r1, CPi_RestoreContext

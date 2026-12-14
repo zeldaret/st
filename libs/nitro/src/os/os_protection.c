@@ -18,7 +18,7 @@ void OS_DisableProtectionUnit() {
 }
 
 ASM void OS_SetDPermissionsForProtectionRegion(s32 arg0, s32 arg1) {
-#if __MWERKS__ // clang-format off
+#if __MWERKS__ && !NITRO_NO_ASM // clang-format off
     mrc p15, 0, r2, c5, c0, 2
     bic r2, r2, r0
     orr r2, r2, r1

@@ -33,7 +33,7 @@
     DC_CLEAN_INVALIDATE_SI(si);
 
 void DC_InvalidateAll(void* ptr, u32 size) {
-#if __MWERKS__ // clang-format off
+#if __MWERKS__ && !NITRO_NO_ASM // clang-format off
     asm {
        mov r0, 0
     }
@@ -46,7 +46,7 @@ void DC_InvalidateAll(void* ptr, u32 size) {
 }
 
 void DC_StoreAll(void) {
-#if __MWERKS__ // clang-format off
+#if __MWERKS__ && !NITRO_NO_ASM // clang-format off
     s32 line;
     s32 bank;
     s32 si;
@@ -86,7 +86,7 @@ void DC_StoreAll(void) {
 }
 
 void DC_FlushAll(void) {
-#if __MWERKS__ // clang-format off
+#if __MWERKS__ && !NITRO_NO_ASM // clang-format off
     s32 line;
     s32 bank;
     s32 si;
@@ -151,7 +151,7 @@ void DC_StoreRange(void* ptr, u32 size) {
 }
 
 void DC_FlushRange(void* ptr, u32 size) {
-#if __MWERKS__ // clang-format off
+#if __MWERKS__ && !NITRO_NO_ASM // clang-format off
     s32 end;
 
     asm {
@@ -180,7 +180,7 @@ void DC_FlushRange(void* ptr, u32 size) {
 }
 
 void DC_WaitWriteBufferEmpty(void) {
-#if __MWERKS__ // clang-format off
+#if __MWERKS__ && !NITRO_NO_ASM // clang-format off
     asm {
         mov r0, 0
     }
@@ -192,7 +192,7 @@ void DC_WaitWriteBufferEmpty(void) {
 }
 
 void IC_InvalidateAll(void) {
-#if __MWERKS__ // clang-format off
+#if __MWERKS__ && !NITRO_NO_ASM // clang-format off
     asm {
         mov r0, 0
     }

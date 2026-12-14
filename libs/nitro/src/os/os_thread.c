@@ -247,9 +247,9 @@ void OS_InitThread(void) {
     if (OS_unk_linker_1 <= 0) {
         stackLo = OS_unk_linker_3 - OS_unk_linker_1;
     } else {
-        stackLo = DTCM_LO + 0x3f80 - OS_unk_linker_2 - OS_unk_linker_1;
+        stackLo = DTCM_LO + 0x4000 - 0x80 - OS_unk_linker_2 - OS_unk_linker_1;
     }
-    OS_MainThread.stackHi = DTCM_LO + 0x3f80 - OS_unk_linker_2;
+    OS_MainThread.stackHi = DTCM_LO + 0x4000 - 0x80 - OS_unk_linker_2;
     OS_MainThread.stackLo = stackLo;
 
 #if NITRO_VERSION == 0x04027539

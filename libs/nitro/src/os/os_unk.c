@@ -6,7 +6,7 @@
 THUMB_DISABLE()
 
 void OS_Halt(void) {
-#if __MWERKS__
+#if __MWERKS__ && !NITRO_NO_ASM
     __asm__("mov r0, 0");
     __asm__(OS_WAIT_FOR_INTERRUPT(r0));
 #else

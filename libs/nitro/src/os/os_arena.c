@@ -164,7 +164,7 @@ void OS_EnableMainExArena(void) {
 THUMB_END
 
 ASM s32 OS_GetDTCMAddress() {
-#if __MWERKS__ // clang-format off
+#if __MWERKS__ && !NITRO_NO_ASM // clang-format off
     mrc p15, 0, r0, c9, c1, 0
     ldconst r1, #0xfffff000
     and r0, r0, r1
