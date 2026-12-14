@@ -991,7 +991,7 @@ from:0x0216e258 kind:arm_call to:0x02099ff8 module:overlay(0)
 from:0x0216e268 kind:load to:0x02178d00 module:overlay(94)
 from:0x0216e26c kind:load to:0x02177950 module:overlay(94)
 from:0x0216e270 kind:load to:0x02177948 module:overlay(94)
-from:0x0216e274 kind:load to:0x02178dd8 module:overlay(94)
+from:0x0216e274 kind:load to:0x02178d00 add:0xd8 module:overlay(94)
 from:0x0216e278 kind:load to:0x027e00f0 module:dtcm
 from:0x0216e27c kind:load to:0x027e09a4 module:dtcm
 from:0x0216e280 kind:load to:0x0217611c module:overlay(94)

@@ -1,10 +1,26 @@
 #include "Actor/ActorUnkFBRG.hpp"
+#include "CommonFuncs.hpp"
+#include "Course/Course.hpp"
+#include "Unknown/UnkStruct_027e09a4.hpp"
+#include "math.hpp"
+#include "nitro/fx.h"
+#include "nitro/fx/consts.h"
+#include "nitro/math.h"
+#include "nitro/types.h"
 #include "nns/g3d/g3d.h"
 #include "profile.hpp"
+#include <string.h>
 
 DECL_PROFILE(ActorProfileUnkFBRG);
 
+extern unk32 data_027e00f0;
+
 extern const char data_ov094_0217611c; // = "Fbridge"
+extern const char data_ov094_0217612c; // = "Fbridge_break"
+extern const char data_ov094_02177948; // = ".zcb"
+extern const char data_ov094_02177950; // = "Npc/"
+extern G3d_AnimTag data_ov094_021779a0;
+extern G3d_AnimTag data_ov094_021779b8;
 
 Actor* ActorProfileUnkFBRG::Create() {
     return new(HeapIndex_2) ActorUnkFBRG();
@@ -18,15 +34,90 @@ ActorUnkFBRG::ActorUnkFBRG() :
     mUnk_F4(&mUnk_94, GET_PROFILE(ActorProfileUnkFBRG)->vfunc_04(), &mUnk_130),
     mUnk_190() {}
 
-void ActorUnkFBRG::func_ov094_0216df94(void) {}
-bool ActorUnkFBRG::Init(unk32 param1) {}
+bool ActorUnkFBRG::Init(unk32 param1) {
+    VecFx32 vec;
+
+    fx32 x = mPos.x - FX32_HALF;
+    fx32 y = 0;
+    fx32 z = mPos.z - FX32_HALF;
+    mPos.z = z;
+    mPos.x = x;
+    mPos.y = y;
+    switch (GET_DIRECTION(mAngle.angle_s)) {
+        case 0:
+            mPos.x += FX32_ONE;
+            mPos.z += FX_F32_TO_FX32(2.5f);
+            break;
+        case 1:
+            mPos.x += FX_F32_TO_FX32(2.0f);
+            mPos.z += FX32_ONE;
+            break;
+        case 2:
+            mPos.x += FX32_ONE;
+            mPos.z += FX_F32_TO_FX32(2.5f);
+            break;
+        case 3:
+            mPos.x += FX_F32_TO_FX32(2.0f);
+            mPos.z += FX32_ONE;
+            break;
+        default:
+            break;
+    }
+
+    wchar_t idStr[3];
+    idStr[0] = L'\0';
+    idStr[2] = L'\0';
+    func_02015ea8(GET_PROFILE(ActorProfileUnkFBRG)->mActorId, idStr);
+
+    char filename[0x20]; // = "Npc/[...].zcb"
+    ((wchar_t*) filename)[0x10] = 0;
+    strncpy(filename, &data_ov094_02177950, ARRAY_LEN(filename));
+    size_t len = strlen(filename);
+    strncpy(filename + len, (char*) idStr, ARRAY_LEN(filename) - len);
+    len = strlen(filename);
+    strncpy(filename + len, &data_ov094_02177948, ARRAY_LEN(filename) - len);
+
+    GET_PROFILE(ActorProfileUnkFBRG)->mUnk_D8.vfunc_0C();
+
+    GET_PROFILE(ActorProfileUnkFBRG)->mUnk_D8.mUnk_04 = filename;
+    if (func_02012fa8(filename)) {
+        GET_PROFILE(ActorProfileUnkFBRG)->mUnk_D8.vfunc_08(0x10);
+    }
+
+    func_ov000_0207f764(&mUnk_174, &GET_PROFILE(ActorProfileUnkFBRG)->mUnk_D8);
+    if (func_ov000_0207f768(&mUnk_174, &data_027e00f0)) {
+        vec              = mPos;
+        vec.y            = 0;
+        mUnk_190.mUnk_00 = &mUnk_174.mUnk_04;
+        VecFx32_Copy(&vec, &mUnk_190.mUnk_04);
+        mUnk_1A0 = mAngle.angle_s;
+        func_ov000_0207e1dc(&mUnk_190);
+    }
+
+    GET_PROFILE(ActorProfileUnkFBRG)->mUnk_D8.vfunc_0C();
+
+    G3d_AnimTag* animTag;
+    if (data_027e09a4->CurrentSceneIndex() == SceneIndex_f_bridge2) {
+        if (this->func_ov000_02098a60(0)) {
+            mUnk_94.vfunc_08(G3d_GetUnkPtr(GET_PROFILE(ActorProfileUnkFBRG)->mUnk_3C.mUnk_50, &data_ov094_0217611c));
+            mUnk_F4.func_ov000_02099ff8(data_ov094_021779a0, 0x1000);
+        } else {
+            mUnk_94.vfunc_08(G3d_GetUnkPtr(GET_PROFILE(ActorProfileUnkFBRG)->mUnk_3C.mUnk_50, &data_ov094_0217612c));
+            mUnk_F4.func_ov000_02099ff8(data_ov094_021779b8, 0x1000);
+        }
+    } else {
+        mUnk_94.vfunc_08(G3d_GetUnkPtr(GET_PROFILE(ActorProfileUnkFBRG)->mUnk_3C.mUnk_50, &data_ov094_0217611c));
+        mUnk_F4.func_ov000_02099ff8(data_ov094_021779a0, 0x1000);
+    }
+    return true;
+}
 
 void ActorUnkFBRG::Update(void) {
     mUnk_F4.vfunc_34();
 }
 
 void ActorUnkFBRG::vfunc_54(unk32 param1) {
-    mUnk_130.mUnk_00[0x10] = param1;
+    mUnk_130.mUnk_40 = param1;
 }
 
 void ActorUnkFBRG::vfunc_2C(unk32 param1) {

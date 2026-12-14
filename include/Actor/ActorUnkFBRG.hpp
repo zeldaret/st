@@ -6,6 +6,7 @@
 #include "Render/ModelRender.hpp"
 #include "Unknown/UnkFileSystem.hpp"
 #include "Unknown/UnkStruct_ov000_0207f47c.hpp"
+#include "Unknown/UnkStruct_ov000_0207f750.hpp"
 #include "Unknown/UnkStruct_ov000_020b31a8.hpp"
 #include "global.h"
 #include "nitro/types.h"
@@ -28,13 +29,8 @@ public:
 };
 
 struct ActorUnkFBRG_130 {
-    /* 00 */ unk32 mUnk_00[0x11];
-};
-
-struct ActorUnkFBRG_174 {
-    /* 00 */ PAD(0x00, 0x1C);
-
-    ActorUnkFBRG_174();
+    /* 00 */ PAD(0x00, 0x40);
+    /* 40 */ unk32 mUnk_40;
 };
 
 class ActorUnkFBRG : public Actor {
@@ -43,9 +39,10 @@ public:
     /* 94 */ ModelRender mUnk_94;
     /* F4 */ ActorUnkFBRG_F4 mUnk_F4;
     /* 130 */ ActorUnkFBRG_130 mUnk_130;
-    /* 174 */ ActorUnkFBRG_174 mUnk_174;
+    /* 174 */ UnkStruct_ov000_0207f750 mUnk_174;
     /* 190 */ UnkStruct_ov000_0207f47c mUnk_190;
-    /* 1A0 */
+    /* 1A0 */ u16 mUnk_1A0;
+    /* 1A4 */ PAD(0x1A4, 0x1A8); // Might belong to mUnk_190, needed to match actor size
 
     ActorUnkFBRG();
 
@@ -53,8 +50,6 @@ public:
     /* 20 */ virtual void Update();
     /* 2C */ virtual void vfunc_2C(unk32 param1);
     /* 54 */ virtual void vfunc_54(unk32 param1);
-
-    void func_ov094_0216df94(void);
 };
 
 class ActorProfile_ov094_02177984 : public ActorProfile_Derived1 {
