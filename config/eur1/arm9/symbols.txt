@@ -2832,7 +2832,7 @@ data_0204fc60 kind:bss addr:0x0204fc60
 data_02050448 kind:bss addr:0x02050448
 data_02050460 kind:bss addr:0x02050460
 data_020504c0 kind:bss addr:0x020504c0
-PXIi_fifoInitialized kind:bss(size=2) addr:0x020504c4
+PXIi_fifoInitialized kind:bss(size=0x2) addr:0x020504c4
 PXIi_FifoRecvCallbacks kind:bss addr:0x020504c8
 data_02050548 kind:bss addr:0x02050548
 data_0205054c kind:bss addr:0x0205054c
@@ -2841,7 +2841,7 @@ FS_data_0005 kind:bss addr:0x0205055c
 FS_romArchive kind:bss addr:0x02050574
 data_020505d0 kind:bss addr:0x020505d0
 data_020505ec kind:bss addr:0x020505ec
-MIC_data_021fb4ec kind:bss(size=2) addr:0x0205060c local
+MIC_data_021fb4ec kind:bss(size=0x2) addr:0x0205060c local
 MIC_data_021fb4f0 kind:bss addr:0x02050610 local
 MIC_data_021fb4f4 kind:bss addr:0x02050614 local
 MIC_data_021fb4f8 kind:bss addr:0x02050618 local

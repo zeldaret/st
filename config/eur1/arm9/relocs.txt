@@ -3552,8 +3552,8 @@ from:0x02025bcc kind:load to:0x027e0184 module:dtcm
 from:0x02025bd0 kind:load to:0x0204e684 module:main
 from:0x02025bd8 kind:arm_call to:0x02024264 module:main
 from:0x02025c20 kind:load to:0x02042b7c module:main
-from:0x02025c24 kind:load to:0x02042b7c add:2 module:main
-from:0x02025c28 kind:load to:0x02042b7c add:4 module:main
+from:0x02025c24 kind:load to:0x02042b7c add:0x2 module:main
+from:0x02025c28 kind:load to:0x02042b7c add:0x4 module:main
 from:0x02025c2c kind:load to:0x0204e6a0 module:main
 from:0x02025cb0 kind:arm_call to:0x020285c8 module:main
 from:0x02025cc4 kind:arm_call to:0x02028c60 module:main
@@ -3672,7 +3672,7 @@ from:0x02026aec kind:load to:0x027e0848 module:dtcm
 from:0x02026b66 kind:thumb_call_arm to:0x02027010 module:main
 from:0x02026b7c kind:thumb_call to:0x02026bcc module:main
 from:0x02026b8c kind:load to:0x027e0854 module:dtcm
-from:0x02026b90 kind:load to:0x027e0860 add:4 module:dtcm
+from:0x02026b90 kind:load to:0x027e0860 add:0x4 module:dtcm
 from:0x02026b94 kind:load to:0x027e0850 module:dtcm
 from:0x02026b98 kind:load to:0x027e0870 module:dtcm
 from:0x02026b9c kind:load to:0x027e0860 module:dtcm
@@ -3848,7 +3848,9 @@ from:0x02027850 kind:thumb_call_arm to:0x020271b8 module:main
 from:0x020278a4 kind:load to:0x0204e84c module:main
 from:0x020278a8 kind:link_time_const(__DTCM_LO)
 from:0x020278ec kind:thumb_call_arm to:0x020271b8 module:main
+from:0x02027914 kind:link_time_const(__CODE_HI)
 from:0x02027918 kind:load to:0x0204e84c module:main
+from:0x02027920 kind:link_time_const(__ITCM_HI)
 from:0x02027950 kind:thumb_call to:0x02027818 module:main
 from:0x02027974 kind:thumb_call to:0x0202780c module:main
 from:0x02027984 kind:thumb_call to:0x0202793c module:main
@@ -4415,7 +4417,7 @@ from:0x0202d858 kind:arm_call to:0x0202d6cc module:main
 from:0x0202d864 kind:arm_call to:0x0202d178 module:main
 from:0x0202d894 kind:arm_call to:0x0202d224 module:main
 from:0x0202d8d4 kind:arm_call to:0x0202d6f4 module:main
-from:0x0202d8e0 kind:load to:0x0205055c add:8 module:main
+from:0x0202d8e0 kind:load to:0x0205055c add:0x8 module:main
 from:0x0202d8e4 kind:load to:0x0205055c add:0x10 module:main
 from:0x0202d8ec kind:load to:0x02050574 module:main
 from:0x0202d904 kind:arm_call to:0x0202cf08 module:main
@@ -6330,5 +6332,3 @@ from:0x02044d5c kind:load to:0x0203d2f8 module:main
 from:0x02044d64 kind:load to:0x02044d34 module:main
 from:0x02044d68 kind:load to:0x0203d2a0 module:main
 from:0x02044d6c kind:load to:0x0203d2b4 module:main
-from:0x02027914 kind:link_time_const(__CODE_HI)
-from:0x02027920 kind:link_time_const(__ITCM_HI)

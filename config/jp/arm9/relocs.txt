@@ -3786,7 +3786,7 @@ from:0x0202801c kind:load to:0x027e0848 module:dtcm
 from:0x02028096 kind:thumb_call_arm to:0x02028540 module:main
 from:0x020280ac kind:thumb_call to:0x020280fc module:main
 from:0x020280bc kind:load to:0x027e0854 module:dtcm
-from:0x020280c0 kind:load to:0x027e0860 add:4 module:dtcm
+from:0x020280c0 kind:load to:0x027e0860 add:0x4 module:dtcm
 from:0x020280c4 kind:load to:0x027e0850 module:dtcm
 from:0x020280c8 kind:load to:0x027e0870 module:dtcm
 from:0x020280cc kind:load to:0x027e0860 module:dtcm

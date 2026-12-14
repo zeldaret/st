@@ -1,12 +1,6 @@
     .text       start:0x01ff8000 end:0x01fffe18 kind:code align:32
     .bss        start:0x01fffe20 end:0x01fffe20 kind:bss align:32
 
-src/ITCM/ITCM_ActorManager.cpp:
-    .text       start:0x01fff350 end:0x01fff440
-
-src/ITCM/ITCM_MapObjectManager.cpp:
-    .text       start:0x01fff498 end:0x01fff5d0
-
 libs/nitro/src/fx/fx_mtx22.c:
     .text       start:0x01ff9f38 end:0x01ffa06c
 
@@ -31,3 +25,9 @@ libs/nitro/src/os/os_itcm.c:
 
 libs/nitro/src/mi/mi_itcm.c:
     .text       start:0x01ffc1b0 end:0x01ffc2e0
+
+src/ITCM/ITCM_ActorManager.cpp:
+    .text       start:0x01fff350 end:0x01fff440
+
+src/ITCM/ITCM_MapObjectManager.cpp:
+    .text       start:0x01fff498 end:0x01fff5d0

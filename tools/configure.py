@@ -1716,6 +1716,19 @@ config.libs = [
         ]
     ),
     NitroLib(
+        "nitro/mi",
+        [
+            Object("mi/mi_itcm.c"),
+            Object("mi/mi.c"),
+        ]
+    ),
+    NitroLib(
+        "nitro/snd",
+        [
+            Object("snd/snd.c"),
+        ]
+    ),
+    NitroLib(
         "nitro/pxi",
         [
             Object("pxi/pxi.c"),
@@ -1757,21 +1770,9 @@ config.libs = [
         ]
     ),
     NitroLib(
-        "nitro/fx",
+        "nitro/pm",
         [
-            Object("fx/fx_mtx22.c"),
-            Object("fx/fx_mtx33.c"),
-            Object("fx/fx_mtx44.c"),
-            Object("fx/fx_div.c"),
-            Object("fx/fx_vec.c"),
-            Object("fx/fx_trig.c"),
-        ]
-    ),
-    NitroLib(
-        "nitro/mi",
-        [
-            Object("mi/mi_itcm.c"),
-            Object("mi/mi.c"),
+            Object("pm/pm.c"),
         ]
     ),
     NitroLib(
@@ -1781,9 +1782,27 @@ config.libs = [
         ]
     ),
     NitroLib(
-        "nitro/snd",
+        "nitro/card",
         [
-            Object("snd/snd.c"),
+            Object("card/card.c"),
+        ]
+    ),
+    NitroLib(
+        "nitro/ctrdg",
+        [
+            Object("ctrdg/ctrdg.c"),
+        ]
+    ),
+    NitroLib(
+        "nitro/math",
+        [
+            Object("math/math.c"),
+        ]
+    ),
+    NitroLib(
+        "nitro/cht",
+        [
+            Object("cht/cht.c"),
         ]
     ),
     NitroLib(
@@ -1791,6 +1810,17 @@ config.libs = [
         [
             Object("std/std_string.c"),
             Object("std/std_io.c"),
+        ]
+    ),
+    NitroLib(
+        "nitro/fx",
+        [
+            Object("fx/fx_mtx22.c"),
+            Object("fx/fx_mtx33.c"),
+            Object("fx/fx_mtx44.c"),
+            Object("fx/fx_div.c"),
+            Object("fx/fx_vec.c"),
+            Object("fx/fx_trig.c"),
         ]
     ),
 

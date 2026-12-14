@@ -3672,7 +3672,7 @@ from:0x02026ac4 kind:load to:0x027e0848 module:dtcm
 from:0x02026b3e kind:thumb_call_arm to:0x02026fe8 module:main
 from:0x02026b54 kind:thumb_call to:0x02026ba4 module:main
 from:0x02026b64 kind:load to:0x027e0854 module:dtcm
-from:0x02026b68 kind:load to:0x027e0860 add:4 module:dtcm
+from:0x02026b68 kind:load to:0x027e0860 add:0x4 module:dtcm
 from:0x02026b6c kind:load to:0x027e0850 module:dtcm
 from:0x02026b70 kind:load to:0x027e0870 module:dtcm
 from:0x02026b74 kind:load to:0x027e0860 module:dtcm
