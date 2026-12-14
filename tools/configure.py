@@ -1774,6 +1774,12 @@ config.libs = [
             Object("mi/mi.c"),
         ]
     ),
+    NitroLib(
+        "nitro/rtc",
+        [
+            Object("rtc/rtc.c"),
+        ]
+    ),
 
     # NNS
     NNSLib(

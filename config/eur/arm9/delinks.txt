@@ -347,3 +347,6 @@ libs/nitro/src/gx/gx_fifo.c:
 
 libs/nitro/src/mi/mi.c:
     .text       start:0x02028538 end:0x02029eec
+
+libs/nitro/src/rtc/rtc.c:
+    .text       start:0x0202ff34 end:0x020309f8
