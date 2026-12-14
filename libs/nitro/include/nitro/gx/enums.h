@@ -7,258 +7,51 @@ extern "C" {
 
 // most enums from Ghost Trick PC, sorted alphabetically
 
-typedef enum GXBegin_ {
+typedef enum GXBegin {
     GX_BEGIN_TRIANGLES      = 0x00,
     GX_BEGIN_QUADS          = 0x01,
     GX_BEGIN_TRIANGLE_STRIP = 0x02,
     GX_BEGIN_QUAD_STRIP     = 0x03,
 } GXBegin;
 
-typedef enum GXBG0As_ {
-    GX_BG0_AS_2D = 0x00,
-    GX_BG0_AS_3D = 0x01,
-} GXBG0As;
-
-typedef enum GXBGAreaOver_ {
-    GX_BG_AREAOVER_XLU    = 0x00,
-    GX_BG_AREAOVER_REPEAT = 0x01,
-} GXBGAreaOver;
-
-typedef enum GXBGBmpScrBase_ {
-    GX_BG_BMPSCRBASE_0x00000 = 0x00,
-    GX_BG_BMPSCRBASE_0x04000 = 0x01,
-    GX_BG_BMPSCRBASE_0x08000 = 0x02,
-    GX_BG_BMPSCRBASE_0x0c000 = 0x03,
-    GX_BG_BMPSCRBASE_0x10000 = 0x04,
-    GX_BG_BMPSCRBASE_0x14000 = 0x05,
-    GX_BG_BMPSCRBASE_0x18000 = 0x06,
-    GX_BG_BMPSCRBASE_0x1c000 = 0x07,
-    GX_BG_BMPSCRBASE_0x20000 = 0x08,
-    GX_BG_BMPSCRBASE_0x24000 = 0x09,
-    GX_BG_BMPSCRBASE_0x28000 = 0x0A,
-    GX_BG_BMPSCRBASE_0x2c000 = 0x0B,
-    GX_BG_BMPSCRBASE_0x30000 = 0x0C,
-    GX_BG_BMPSCRBASE_0x34000 = 0x0D,
-    GX_BG_BMPSCRBASE_0x38000 = 0x0E,
-    GX_BG_BMPSCRBASE_0x3c000 = 0x0F,
-    GX_BG_BMPSCRBASE_0x40000 = 0x10,
-    GX_BG_BMPSCRBASE_0x44000 = 0x11,
-    GX_BG_BMPSCRBASE_0x48000 = 0x12,
-    GX_BG_BMPSCRBASE_0x4c000 = 0x13,
-    GX_BG_BMPSCRBASE_0x50000 = 0x14,
-    GX_BG_BMPSCRBASE_0x54000 = 0x15,
-    GX_BG_BMPSCRBASE_0x58000 = 0x16,
-    GX_BG_BMPSCRBASE_0x5c000 = 0x17,
-    GX_BG_BMPSCRBASE_0x60000 = 0x18,
-    GX_BG_BMPSCRBASE_0x64000 = 0x19,
-    GX_BG_BMPSCRBASE_0x68000 = 0x1A,
-    GX_BG_BMPSCRBASE_0x6c000 = 0x1B,
-    GX_BG_BMPSCRBASE_0x70000 = 0x1C,
-    GX_BG_BMPSCRBASE_0x74000 = 0x1D,
-    GX_BG_BMPSCRBASE_0x78000 = 0x1E,
-    GX_BG_BMPSCRBASE_0x7c000 = 0x1F,
-} GXBGBmpScrBase;
-
-typedef enum GXBGCharBase_ {
-    GX_BG_CHARBASE_0x00000 = 0x00,
-    GX_BG_CHARBASE_0x04000 = 0x01,
-    GX_BG_CHARBASE_0x08000 = 0x02,
-    GX_BG_CHARBASE_0x0c000 = 0x03,
-    GX_BG_CHARBASE_0x10000 = 0x04,
-    GX_BG_CHARBASE_0x14000 = 0x05,
-    GX_BG_CHARBASE_0x18000 = 0x06,
-    GX_BG_CHARBASE_0x1c000 = 0x07,
-    GX_BG_CHARBASE_0x20000 = 0x08,
-    GX_BG_CHARBASE_0x24000 = 0x09,
-    GX_BG_CHARBASE_0x28000 = 0x0A,
-    GX_BG_CHARBASE_0x2c000 = 0x0B,
-    GX_BG_CHARBASE_0x30000 = 0x0C,
-    GX_BG_CHARBASE_0x34000 = 0x0D,
-    GX_BG_CHARBASE_0x38000 = 0x0E,
-    GX_BG_CHARBASE_0x3c000 = 0x0F,
-} GXBGCharBase;
-
-typedef enum GXBGCharOffset_ {
-    GX_BGCHAROFFSET_0x00000 = 0x00,
-    GX_BGCHAROFFSET_0x10000 = 0x01,
-    GX_BGCHAROFFSET_0x20000 = 0x02,
-    GX_BGCHAROFFSET_0x30000 = 0x03,
-    GX_BGCHAROFFSET_0x40000 = 0x04,
-    GX_BGCHAROFFSET_0x50000 = 0x05,
-    GX_BGCHAROFFSET_0x60000 = 0x06,
-    GX_BGCHAROFFSET_0x70000 = 0x07,
-} GXBGCharOffset;
-
-typedef enum GXBGColorMode_ {
-    GX_BG_COLORMODE_16  = 0x00,
-    GX_BG_COLORMODE_256 = 0x01,
-} GXBGColorMode;
-
-typedef enum GXBGExtMode_ {
+typedef enum GXBGExtMode {
     GX_BG_EXTMODE_256x16PLTT = 0x00,
     GX_BG_EXTMODE_256BITMAP  = 0x80,
     GX_BG_EXTMODE_DCBITMAP   = 0x84,
 } GXBGExtMode;
 
-typedef enum GXBGExtPltt_ {
-    GX_BG_EXTPLTT_01 = 0x00,
-    GX_BG_EXTPLTT_23 = 0x01,
-} GXBGExtPltt;
-
-typedef enum GXBGMode_ {
-    GX_BGMODE_0 = 0x00,
-    GX_BGMODE_1 = 0x01,
-    GX_BGMODE_2 = 0x02,
-    GX_BGMODE_3 = 0x03,
-    GX_BGMODE_4 = 0x04,
-    GX_BGMODE_5 = 0x05,
-    GX_BGMODE_6 = 0x06,
-} GXBGMode;
-
-typedef enum GXBGScrBase_ {
-    GX_BG_SCRBASE_0x0000 = 0x00,
-    GX_BG_SCRBASE_0x0800 = 0x01,
-    GX_BG_SCRBASE_0x1000 = 0x02,
-    GX_BG_SCRBASE_0x1800 = 0x03,
-    GX_BG_SCRBASE_0x2000 = 0x04,
-    GX_BG_SCRBASE_0x2800 = 0x05,
-    GX_BG_SCRBASE_0x3000 = 0x06,
-    GX_BG_SCRBASE_0x3800 = 0x07,
-    GX_BG_SCRBASE_0x4000 = 0x08,
-    GX_BG_SCRBASE_0x4800 = 0x09,
-    GX_BG_SCRBASE_0x5000 = 0x0A,
-    GX_BG_SCRBASE_0x5800 = 0x0B,
-    GX_BG_SCRBASE_0x6000 = 0x0C,
-    GX_BG_SCRBASE_0x6800 = 0x0D,
-    GX_BG_SCRBASE_0x7000 = 0x0E,
-    GX_BG_SCRBASE_0x7800 = 0x0F,
-    GX_BG_SCRBASE_0x8000 = 0x10,
-    GX_BG_SCRBASE_0x8800 = 0x11,
-    GX_BG_SCRBASE_0x9000 = 0x12,
-    GX_BG_SCRBASE_0x9800 = 0x13,
-    GX_BG_SCRBASE_0xa000 = 0x14,
-    GX_BG_SCRBASE_0xa800 = 0x15,
-    GX_BG_SCRBASE_0xb000 = 0x16,
-    GX_BG_SCRBASE_0xb800 = 0x17,
-    GX_BG_SCRBASE_0xc000 = 0x18,
-    GX_BG_SCRBASE_0xc800 = 0x19,
-    GX_BG_SCRBASE_0xd000 = 0x1A,
-    GX_BG_SCRBASE_0xd800 = 0x1B,
-    GX_BG_SCRBASE_0xe000 = 0x1C,
-    GX_BG_SCRBASE_0xe800 = 0x1D,
-    GX_BG_SCRBASE_0xf000 = 0x1E,
-    GX_BG_SCRBASE_0xf800 = 0x1F,
-} GXBGScrBase;
-
-typedef enum GXBGScrOffset_ {
-    GX_BGSCROFFSET_0x00000 = 0x00,
-    GX_BGSCROFFSET_0x10000 = 0x01,
-    GX_BGSCROFFSET_0x20000 = 0x02,
-    GX_BGSCROFFSET_0x30000 = 0x03,
-    GX_BGSCROFFSET_0x40000 = 0x04,
-    GX_BGSCROFFSET_0x50000 = 0x05,
-    GX_BGSCROFFSET_0x60000 = 0x06,
-    GX_BGSCROFFSET_0x70000 = 0x07,
-} GXBGScrOffset;
-
-typedef enum GXBGScrSize256Bmp_ {
-    GX_BG_SCRSIZE_256BMP_128x128 = 0x00,
-    GX_BG_SCRSIZE_256BMP_256x256 = 0x01,
-    GX_BG_SCRSIZE_256BMP_512x256 = 0x02,
-    GX_BG_SCRSIZE_256BMP_512x512 = 0x03,
-} GXBGScrSize256Bmp;
-
-typedef enum GXBGScrSize256x16Pltt_ {
+typedef enum GXBGScrSize256x16Pltt {
     GX_BG_SCRSIZE_256x16PLTT_128x128   = 0x00,
     GX_BG_SCRSIZE_256x16PLTT_256x256   = 0x01,
     GX_BG_SCRSIZE_256x16PLTT_512x512   = 0x02,
     GX_BG_SCRSIZE_256x16PLTT_1024x1024 = 0x03,
 } GXBGScrSize256x16Pltt;
 
-typedef enum GXBGScrSizeAffine_ {
+typedef enum GXBGScrSizeAffine {
     GX_BG_SCRSIZE_AFFINE_128x128   = 0x00,
     GX_BG_SCRSIZE_AFFINE_256x256   = 0x01,
     GX_BG_SCRSIZE_AFFINE_512x512   = 0x02,
     GX_BG_SCRSIZE_AFFINE_1024x1024 = 0x03,
 } GXBGScrSizeAffine;
 
-typedef enum GXBGScrSizeDcBmp_ {
-    GX_BG_SCRSIZE_DCBMP_128x128 = 0x00,
-    GX_BG_SCRSIZE_DCBMP_256x256 = 0x01,
-    GX_BG_SCRSIZE_DCBMP_512x256 = 0x02,
-    GX_BG_SCRSIZE_DCBMP_512x512 = 0x03,
-} GXBGScrSizeDcBmp;
-
-typedef enum GXBGScrSizeLargeBmp_ {
+typedef enum GXBGScrSizeLargeBmp {
     GX_BG_SCRSIZE_LARGEBMP_512x1024 = 0x00,
     GX_BG_SCRSIZE_LARGEBMP_1024x512 = 0x01,
 } GXBGScrSizeLargeBmp;
 
-typedef enum GXBGScrSizeText_ {
-    GX_BG_SCRSIZE_TEXT_256x256 = 0x00,
-    GX_BG_SCRSIZE_TEXT_512x256 = 0x01,
-    GX_BG_SCRSIZE_TEXT_256x512 = 0x02,
-    GX_BG_SCRSIZE_TEXT_512x512 = 0x03,
-} GXBGScrSizeText;
-
-typedef enum GXBufferMode_ {
+typedef enum GXBufferMode {
     /* 0 */ GX_BUFFERMODE_Z = 0,
     /* 1 */ GX_BUFFERMODE_1 = 1,
 } GXBufferMode;
 
-typedef enum GXCull_ {
+typedef enum GXCull {
     GX_CULL_ALL   = 0x00,
     GX_CULL_FRONT = 0x01,
     GX_CULL_BACK  = 0x02,
     GX_CULL_NONE  = 0x03,
 } GXCull;
 
-typedef enum GXCaptureDest_ {
-    GX_CAPTURE_DEST_VRAM_A_0x00000 = 0x00,
-    GX_CAPTURE_DEST_VRAM_B_0x00000 = 0x01,
-    GX_CAPTURE_DEST_VRAM_C_0x00000 = 0x02,
-    GX_CAPTURE_DEST_VRAM_D_0x00000 = 0x03,
-    GX_CAPTURE_DEST_VRAM_A_0x08000 = 0x04,
-    GX_CAPTURE_DEST_VRAM_B_0x08000 = 0x05,
-    GX_CAPTURE_DEST_VRAM_C_0x08000 = 0x06,
-    GX_CAPTURE_DEST_VRAM_D_0x08000 = 0x07,
-    GX_CAPTURE_DEST_VRAM_A_0x10000 = 0x08,
-    GX_CAPTURE_DEST_VRAM_B_0x10000 = 0x09,
-    GX_CAPTURE_DEST_VRAM_C_0x10000 = 0x0A,
-    GX_CAPTURE_DEST_VRAM_D_0x10000 = 0x0B,
-    GX_CAPTURE_DEST_VRAM_A_0x18000 = 0x0C,
-    GX_CAPTURE_DEST_VRAM_B_0x18000 = 0x0D,
-    GX_CAPTURE_DEST_VRAM_C_0x18000 = 0x0E,
-    GX_CAPTURE_DEST_VRAM_D_0x18000 = 0x0F,
-} GXCaptureDest;
-
-typedef enum GXCaptureMode_ {
-    GX_CAPTURE_MODE_A  = 0x00,
-    GX_CAPTURE_MODE_B  = 0x01,
-    GX_CAPTURE_MODE_AB = 0x02,
-} GXCaptureMode;
-
-typedef enum GXCaptureSize_ {
-    GX_CAPTURE_SIZE_128x128 = 0x00,
-    GX_CAPTURE_SIZE_256x64  = 0x01,
-    GX_CAPTURE_SIZE_256x128 = 0x02,
-    GX_CAPTURE_SIZE_256x192 = 0x03,
-} GXCaptureSize;
-
-typedef enum GXCaptureSrcA_ {
-    GX_CAPTURE_SRCA_2D3D = 0x00,
-    GX_CAPTURE_SRCA_3D   = 0x01,
-} GXCaptureSrcA;
-
-typedef enum GXCaptureSrcB_ {
-    GX_CAPTURE_SRCB_VRAM_0x00000 = 0x00,
-    GX_CAPTURE_SRCB_MRAM         = 0x01,
-    GX_CAPTURE_SRCB_VRAM_0x08000 = 0x02,
-    GX_CAPTURE_SRCB_VRAM_0x10000 = 0x04,
-    GX_CAPTURE_SRCB_VRAM_0x18000 = 0x06,
-} GXCaptureSrcB;
-
-typedef enum GXDispMode_ {
+typedef enum GXDispMode {
     GX_DISPMODE_GRAPHICS = 0x01,
     GX_DISPMODE_VRAM_A   = 0x02,
     GX_DISPMODE_VRAM_B   = 0x06,
@@ -267,12 +60,12 @@ typedef enum GXDispMode_ {
     GX_DISPMODE_MMEM     = 0x03,
 } GXDispMode;
 
-typedef enum GXDispSelect_ {
+typedef enum GXDispSelect {
     GX_DISP_SELECT_SUB_MAIN = 0x00,
     GX_DISP_SELECT_MAIN_SUB = 0x01,
 } GXDispSelect;
 
-typedef enum GXLightMask_ {
+typedef enum GXLightMask {
     GX_LIGHTMASK_NONE = 0x00,
     GX_LIGHTMASK_0    = 0x01,
     GX_LIGHTMASK_1    = 0x02,
@@ -291,66 +84,21 @@ typedef enum GXLightMask_ {
     GX_LIGHTMASK_0123 = 0x0F,
 } GXLightMask;
 
-typedef enum GXMtxMode_ {
+typedef enum GXMtxMode {
     GX_MTXMODE_PROJECTION      = 0x00,
     GX_MTXMODE_POSITION        = 0x01,
     GX_MTXMODE_POSITION_VECTOR = 0x02,
     GX_MTXMODE_TEXTURE         = 0x03,
 } GXMtxMode;
 
-typedef enum GXOamColorMode_ {
-    GX_OAM_COLORMODE_16  = 0x00,
-    GX_OAM_COLORMODE_256 = 0x01,
-} GXOamColorMode;
-
-typedef enum GXOamEffect_ {
-    GX_OAM_EFFECT_NONE          = 0x00000000,
-    GX_OAM_EFFECT_FLIP_H        = 0x10000000,
-    GX_OAM_EFFECT_FLIP_V        = 0x20000000,
-    GX_OAM_EFFECT_FLIP_HV       = 0x30000000,
-    GX_OAM_EFFECT_AFFINE        = 0x00000100,
-    GX_OAM_EFFECT_NODISPLAY     = 0x00000200,
-    GX_OAM_EFFECT_AFFINE_DOUBLE = 0x00000300,
-} GXOamEffect;
-
-typedef enum GXOamMode_ {
-    GX_OAM_MODE_NORMAL    = 0x00,
-    GX_OAM_MODE_XLU       = 0x01,
-    GX_OAM_MODE_OBJWND    = 0x02,
-    GX_OAM_MODE_BITMAPOBJ = 0x03,
-} GXOamMode;
-
-typedef enum GXOamShape_ {
-    GX_OAM_SHAPE_8x8   = 0x00000000,
-    GX_OAM_SHAPE_16x16 = 0x40000000,
-    GX_OAM_SHAPE_32x32 = 0x80000000,
-    GX_OAM_SHAPE_64x64 = 0xC0000000,
-    GX_OAM_SHAPE_16x8  = 0x00004000,
-    GX_OAM_SHAPE_32x8  = 0x40004000,
-    GX_OAM_SHAPE_32x16 = 0x80004000,
-    GX_OAM_SHAPE_64x32 = 0xC0004000,
-    GX_OAM_SHAPE_8x16  = 0x00008000,
-    GX_OAM_SHAPE_8x32  = 0x40008000,
-    GX_OAM_SHAPE_16x32 = 0x80008000,
-    GX_OAM_SHAPE_32x64 = 0xC0008000,
-} GXOamShape;
-
-typedef enum GXOBJVRamModeBmp_ {
+typedef enum GXOBJVRamModeBmp {
     GX_OBJVRAMMODE_BMP_2D_W128 = 0x00000000,
     GX_OBJVRAMMODE_BMP_2D_W256 = 0x00000020,
     GX_OBJVRAMMODE_BMP_1D_128K = 0x00000040,
     GX_OBJVRAMMODE_BMP_1D_256K = 0x00400040,
 } GXOBJVRamModeBmp;
 
-typedef enum GXOBJVRamModeChar_ {
-    GX_OBJVRAMMODE_CHAR_2D      = 0x00000000,
-    GX_OBJVRAMMODE_CHAR_1D_32K  = 0x00000010,
-    GX_OBJVRAMMODE_CHAR_1D_64K  = 0x00100010,
-    GX_OBJVRAMMODE_CHAR_1D_128K = 0x00200010,
-    GX_OBJVRAMMODE_CHAR_1D_256K = 0x00300010,
-} GXOBJVRamModeChar;
-
-typedef enum GXPlaneMask_ {
+typedef enum GXPlaneMask {
     GX_PLANEMASK_NONE = 0x00,
     GX_PLANEMASK_BG0  = 0x01,
     GX_PLANEMASK_BG1  = 0x02,
@@ -359,7 +107,7 @@ typedef enum GXPlaneMask_ {
     GX_PLANEMASK_OBJ  = 0x10,
 } GXPlaneMask;
 
-typedef enum GXPolygonAttrMisc_ {
+typedef enum GXPolygonAttrMisc {
     GX_POLYGON_ATTR_MISC_NONE             = 0x0000,
     GX_POLYGON_ATTR_MISC_XLU_DEPTH_UPDATE = 0x0800,
     GX_POLYGON_ATTR_MISC_FAR_CLIPPING     = 0x1000,
@@ -368,14 +116,14 @@ typedef enum GXPolygonAttrMisc_ {
     GX_POLYGON_ATTR_MISC_FOG              = 0x8000,
 } GXPolygonAttrMisc;
 
-typedef enum GXPolygonMode_ {
+typedef enum GXPolygonMode {
     GX_POLYGONMODE_MODULATE = 0x00,
     GX_POLYGONMODE_DECAL    = 0x01,
     GX_POLYGONMODE_TOON     = 0x02,
     GX_POLYGONMODE_SHADOW   = 0x03,
 } GXPolygonMode;
 
-typedef enum GXPower_ {
+typedef enum GXPower {
     GX_POWER_OFF = 0x00,
 
     GX_POWER_2D_MAIN = 0x02,
@@ -390,19 +138,19 @@ typedef enum GXPower_ {
     GX_POWER_ALL = 0x0E,
 } GXPower;
 
-typedef enum GXSortMode_ {
+typedef enum GXSortMode {
     /* 0 */ GX_SORTMODE_0      = 0,
     /* 1 */ GX_SORTMODE_MANUAL = 1,
 } GXSortMode;
 
-typedef enum GXTexFlip_ {
+typedef enum GXTexFlip {
     GX_TEXFLIP_NONE = 0x00,
     GX_TEXFLIP_S    = 0x01,
     GX_TEXFLIP_T    = 0x02,
     GX_TEXFLIP_ST   = 0x03,
 } GXTexFlip;
 
-typedef enum GXTexFmt_ {
+typedef enum GXTexFmt {
     GX_TEXFMT_NONE          = 0x00,
     GX_TEXFMT_A3I5          = 0x01,
     GX_TEXFMT_PLTT4         = 0x02,
@@ -415,26 +163,26 @@ typedef enum GXTexFmt_ {
     GX_TEXFMT_WAVE          = 0x09,
 } GXTexFmt;
 
-typedef enum GXTexGen_ {
+typedef enum GXTexGen {
     GX_TEXGEN_NONE     = 0x00,
     GX_TEXGEN_TEXCOORD = 0x01,
     GX_TEXGEN_NORMAL   = 0x02,
     GX_TEXGEN_VERTEX   = 0x03,
 } GXTexGen;
 
-typedef enum GXTexPlttColor0_ {
+typedef enum GXTexPlttColor0 {
     GX_TEXPLTTCOLOR0_USE  = 0x00,
     GX_TEXPLTTCOLOR0_TRNS = 0x01,
 } GXTexPlttColor0;
 
-typedef enum GXTexRepeat_ {
+typedef enum GXTexRepeat {
     GX_TEXREPEAT_NONE = 0x00,
     GX_TEXREPEAT_S    = 0x01,
     GX_TEXREPEAT_T    = 0x02,
     GX_TEXREPEAT_ST   = 0x03,
 } GXTexRepeat;
 
-typedef enum GXTexSizeS_ {
+typedef enum GXTexSizeS {
     GX_TEXSIZE_S8    = 0x00,
     GX_TEXSIZE_S16   = 0x01,
     GX_TEXSIZE_S32   = 0x02,
@@ -445,7 +193,7 @@ typedef enum GXTexSizeS_ {
     GX_TEXSIZE_S1024 = 0x07,
 } GXTexSizeS;
 
-typedef enum GXTexSizeT_ {
+typedef enum GXTexSizeT {
     GX_TEXSIZE_T8    = 0x00,
     GX_TEXSIZE_T16   = 0x01,
     GX_TEXSIZE_T32   = 0x02,
@@ -456,24 +204,7 @@ typedef enum GXTexSizeT_ {
     GX_TEXSIZE_T1024 = 0x07,
 } GXTexSizeT;
 
-typedef enum GXVRamBG_ {
-    GX_VRAM_BG_NONE     = 0x000,
-    GX_VRAM_BG_128_A    = 0x001,
-    GX_VRAM_BG_128_B    = 0x002,
-    GX_VRAM_BG_128_C    = 0x004,
-    GX_VRAM_BG_128_D    = 0x008,
-    GX_VRAM_BG_256_AB   = 0x003,
-    GX_VRAM_BG_384_ABC  = 0x007,
-    GX_VRAM_BG_384_ABD  = 0x00B,
-    GX_VRAM_BG_512_ABCD = 0x00F,
-
-    GX_VRAM_SUB_BG_NONE  = 0x000,
-    GX_VRAM_SUB_BG_32_H  = 0x080,
-    GX_VRAM_SUB_BG_48_HI = 0x180,
-    GX_VRAM_SUB_BG_128_C = 0x004,
-} GXVRamBG;
-
-typedef enum GXVRamOBJ_ {
+typedef enum GXVRamOBJ {
     GX_VRAM_OBJ_NONE  = 0x000,
     GX_VRAM_OBJ_128_A = 0x001,
     GX_VRAM_OBJ_128_B = 0x002,
@@ -488,7 +219,7 @@ typedef enum GXVRamOBJ_ {
     GX_VRAM_SUB_OBJ_128_D = 0x008,
 } GXVRamOBJ;
 
-typedef enum GXWndMask_ {
+typedef enum GXWndMask {
     GX_WNDMASK_NONE = 0x00,
     GX_WNDMASK_W0   = 0x01,
     GX_WNDMASK_W1   = 0x02,
