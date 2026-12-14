@@ -7,9 +7,10 @@
 #include "Unknown/UnkStruct_ov000_020b504c.hpp"
 #include "Unknown/UnkStruct_ov000_020b50c0.hpp"
 #include "global.h"
-#include <nitro/mi.h>
 
 #include <nitro/g2.h>
+#include <nitro/gx.h>
+#include <nitro/mi.h>
 #include <nitro/os.h>
 #include <nitro/reg.h>
 

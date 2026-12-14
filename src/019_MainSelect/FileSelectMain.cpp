@@ -10,6 +10,7 @@
 #include "Unknown/UnkStruct_ov000_020b5214.hpp"
 
 #include <nitro/g2.h>
+#include <nitro/gx.h>
 
 class UnkStruct_ov019_020d24c0 {
 public:

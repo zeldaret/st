@@ -204,21 +204,6 @@ typedef enum GXTexSizeT {
     GX_TEXSIZE_T1024 = 0x07,
 } GXTexSizeT;
 
-typedef enum GXVRamOBJ {
-    GX_VRAM_OBJ_NONE  = 0x000,
-    GX_VRAM_OBJ_128_A = 0x001,
-    GX_VRAM_OBJ_128_B = 0x002,
-    GX_VRAM_OBJ_128_C = 0x004,
-    GX_VRAM_OBJ_128_D = 0x008,
-    GX_VRAM_OBJ_64_E  = 0x010,
-    GX_VRAM_OBJ_16_F  = 0x020,
-    GX_VRAM_OBJ_16_G  = 0x040,
-
-    GX_VRAM_SUB_OBJ_NONE  = 0x000,
-    GX_VRAM_SUB_OBJ_16_I  = 0x100,
-    GX_VRAM_SUB_OBJ_128_D = 0x008,
-} GXVRamOBJ;
-
 typedef enum GXWndMask {
     GX_WNDMASK_NONE = 0x00,
     GX_WNDMASK_W0   = 0x01,

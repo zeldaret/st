@@ -17,6 +17,8 @@
 #include "Unknown/UnkStruct_ov000_020b4f70.hpp"
 #include "Unknown/UnkStruct_ov063_021641c8.hpp"
 
+#include <nitro/gx.h>
+
 void AdventureModeManager_194_14::vfunc_0C(void) {
     data_0204a088->func_ov000_02061224();
 

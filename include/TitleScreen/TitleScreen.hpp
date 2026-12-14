@@ -6,6 +6,7 @@
 #include "types.h"
 
 #include <nitro/g2.h>
+#include <nitro/gx.h>
 #include <nitro/reg.h>
 
 DECL_PTMF(TitleScreenPTMF, Input* pButtons, TouchControl* pTouchControl);

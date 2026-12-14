@@ -5,9 +5,21 @@
 extern "C" {
 #endif
 
-#include "nitro/gx/enums.h"
 #include "nitro/reg.h"
 #include "nitro/types.h"
+
+#include "nitro/gx/enums.h"
+#include "nitro/gx/gx_bank.h"
+#include "nitro/gx/gx_bg.h"
+#include "nitro/gx/gx_blend.h"
+#include "nitro/gx/gx_capture.h"
+#include "nitro/gx/gx_fifo.h"
+#include "nitro/gx/gx_init.h"
+#include "nitro/gx/gx_load.h"
+#include "nitro/gx/gx_obj.h"
+#include "nitro/gx/gx_state.h"
+#include "nitro/gx/gx_vram.h"
+#include "nitro/gx/macros.h"
 
 #define GX_LCD_SIZE_X 256
 #define GX_LCD_SIZE_Y 192
