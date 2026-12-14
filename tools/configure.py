@@ -1786,6 +1786,13 @@ config.libs = [
             Object("snd/snd.c"),
         ]
     ),
+    NitroLib(
+        "nitro/std",
+        [
+            Object("std/std_string.c"),
+            Object("std/std_io.c"),
+        ]
+    ),
 
     # NNS
     NNSLib(

@@ -353,3 +353,10 @@ libs/nitro/src/rtc/rtc.c:
 
 libs/nitro/src/snd/snd.c:
     .text       start:0x0202a2d4 end:0x0202b5e4
+
+libs/nitro/src/std/std_string.c:
+    complete
+    .text       start:0x02032db0 end:0x02032ddc
+
+libs/nitro/src/std/std_io.c:
+    .text       start:0x02032ddc end:0x020336e8
