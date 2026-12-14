@@ -179,7 +179,7 @@ void CourseManager::func_ov001_020b7b38(const CourseListEntry* pEntry, const Unk
         SET_FLAG(ptr->unk_004.unk_00, pEntry->saveCourseIndex);
     } else {
         SaveFile_00000_0000_Data_184 local_1c;
-        MI_CpuFill32(0, &local_1c, sizeof(local_1c));
+        MI_CpuClear32(&local_1c, sizeof(local_1c));
         this->mUnk_04->func_ov000_02081354(pEntry, pUnk1, &local_1c, false);
     }
 
@@ -194,7 +194,7 @@ void CourseManager::func_ov001_020b7b38(const CourseListEntry* pEntry, const Unk
                                                &gSaveManager.mUnk_000->unk_030[pOtherEntry->saveCourseIndex], true);
         } else {
             SaveFile_00000_0000_Data_184 local_1c;
-            MI_CpuFill32(0, &local_1c, sizeof(local_1c));
+            MI_CpuClear32(&local_1c, sizeof(local_1c));
             this->mUnk_08->func_ov000_02081354(pOtherEntry, pOtherUnk1, &local_1c, true);
         }
     }

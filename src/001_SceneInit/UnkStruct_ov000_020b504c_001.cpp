@@ -96,7 +96,7 @@ void UnkStruct_ov000_020b504c::func_ov001_020be6f4(void) {
 }
 
 void UnkStruct_ov000_020b504c::func_ov001_020be79c(SceneIndex sceneIndex) {
-    MI_CpuFill32(0, this->mUnk_05C, sizeof(this->mUnk_05C));
+    MI_CpuClear32(this->mUnk_05C, sizeof(this->mUnk_05C));
 
     if (data_027e09a4->IsCutscene()) {
         this->mUnk_00C[6] = new(HeapIndex_1) UnkStruct_ov000_020b504c_0C_Derived4();
@@ -116,7 +116,7 @@ void UnkStruct_ov000_020b504c::func_ov001_020be79c(SceneIndex sceneIndex) {
 }
 
 void UnkStruct_ov000_020b504c::func_ov001_020be82c(SceneIndex sceneIndex) {
-    MI_CpuFill32(0, this->mUnk_05C, sizeof(this->mUnk_05C));
+    MI_CpuClear32(this->mUnk_05C, sizeof(this->mUnk_05C));
 
     this->mUnk_000->mUnk_10++;
 
@@ -129,7 +129,7 @@ void UnkStruct_ov000_020b504c::func_ov001_020be82c(SceneIndex sceneIndex) {
 }
 
 void UnkStruct_ov000_020b504c::func_ov001_020be880(SceneIndex sceneIndex) {
-    MI_CpuFill32(0, this->mUnk_05C, sizeof(this->mUnk_05C));
+    MI_CpuClear32(this->mUnk_05C, sizeof(this->mUnk_05C));
 
     this->mUnk_000->mUnk_10++;
     this->mUnk_000->func_ov000_02067804("train", gBufferTrainMsg, sizeof(gBufferTrainMsg));

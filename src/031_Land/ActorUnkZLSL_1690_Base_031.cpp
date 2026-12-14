@@ -9,7 +9,7 @@
 
 s32 ActorUnkZLSL_1690_Base::func_ov031_020f638c(G3d_NameList* param1, const char* param2) {
     char sp0[16];
-    MI_CpuFill32(0, sp0, sizeof(sp0));
+    MI_CpuClear32(sp0, sizeof(sp0));
     strncpy(sp0, param2, sizeof(sp0));
     return func_0200f218(param1, sp0);
 }

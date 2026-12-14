@@ -1133,7 +1133,7 @@ struct UnkDataStruct1 {
 
     void Init() {
         this->mUnk_06 = 0x00;
-        MI_CpuFill32(0, this, sizeof(UnkDataStruct1));
+        MI_CpuClear32(this, sizeof(UnkDataStruct1));
         this->mUnk_05 = -1;
     }
 

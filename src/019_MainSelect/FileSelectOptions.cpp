@@ -795,7 +795,7 @@ void UnkStruct_ov019_020d24c8_2C_24::func_ov019_020ce4dc() {
 
     stack_struct sp8;
     sp8.mUnk_06 = 0x00;
-    MI_CpuFill32(0, &sp8, sizeof(sp8));
+    MI_CpuClear32(&sp8, sizeof(sp8));
     sp8.mUnk_05 = -1;
     sp8.mUnk_06 |= 0x04;
 

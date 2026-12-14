@@ -14,9 +14,9 @@ UnkStruct_027e0ce0_1C::UnkStruct_027e0ce0_1C() {
     this->mUnk_D4 = NULL;
     this->mUnk_D8 = NULL;
 
-    MI_CpuFill32(0, this->mUnk_08, sizeof(this->mUnk_08));
-    MI_CpuFill32(0, this->mUnk_5C, sizeof(this->mUnk_5C));
-    MI_CpuFill32(0, this->mUnk_C8, sizeof(this->mUnk_C8));
+    MI_CpuClear32(this->mUnk_08, sizeof(this->mUnk_08));
+    MI_CpuClear32(this->mUnk_5C, sizeof(this->mUnk_5C));
+    MI_CpuClear32(this->mUnk_C8, sizeof(this->mUnk_C8));
 }
 
 UnkStruct_027e0ce0_1C::~UnkStruct_027e0ce0_1C() {}

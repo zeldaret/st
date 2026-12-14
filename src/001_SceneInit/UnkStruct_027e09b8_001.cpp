@@ -18,11 +18,11 @@ UnkStruct_027e09b8* UnkStruct_027e09b8::Create() {
 }
 
 UnkStruct_027e09b8::UnkStruct_027e09b8() {
-    MI_CpuFill32(0, this->mAdventureFlags, sizeof(this->mAdventureFlags));
+    MI_CpuClear32(this->mAdventureFlags, sizeof(this->mAdventureFlags));
     this->mUnk_94 = 0;
     this->mUnk_96 = false;
     this->mUnk_97 = false;
-    MI_CpuFill32(0, this->mUnk_04, sizeof(this->mUnk_04));
+    MI_CpuClear32(this->mUnk_04, sizeof(this->mUnk_04));
 
     this->mUnk_00    = new(HeapIndex_1) UnkStruct_027e09b8_00();
     this->mUnk_04[0] = new(HeapIndex_1) UnkStruct_027e09b8_04();

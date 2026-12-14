@@ -1765,6 +1765,7 @@ config.libs = [
         "nitro/mi",
         [
             Object("mi/mi_itcm.c"),
+            Object("mi/mi.c"),
         ]
     ),
 

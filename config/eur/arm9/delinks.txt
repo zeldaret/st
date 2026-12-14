@@ -338,3 +338,6 @@ libs/nitro/src/gx/gx_load2.c:
 libs/nitro/src/gx/gx_fifo.c:
     complete
     .text       start:0x02026018 end:0x02026058
+
+libs/nitro/src/mi/mi.c:
+    .text       start:0x02028538 end:0x02029eec

@@ -53,7 +53,7 @@ UnkStruct_027e0ce0_30_00::~UnkStruct_027e0ce0_30_00() {}
 UnkStruct_027e0ce0_30::UnkStruct_027e0ce0_30() {
     this->mUnk_00 = NULL;
     this->mUnk_04 = 0;
-    MI_CpuFill32(0, this->mUnk_08, sizeof(this->mUnk_08));
+    MI_CpuClear32(this->mUnk_08, sizeof(this->mUnk_08));
 }
 
 UnkStruct_027e0ce0_30::~UnkStruct_027e0ce0_30() {}
