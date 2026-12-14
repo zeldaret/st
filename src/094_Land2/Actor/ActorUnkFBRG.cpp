@@ -4,7 +4,7 @@
 
 DECL_PROFILE(ActorProfileUnkFBRG);
 
-extern const char* data_ov094_0217611c; // = "Fbridge"
+extern const char data_ov094_0217611c; // = "Fbridge"
 
 Actor* ActorProfileUnkFBRG::Create() {
     return new(HeapIndex_2) ActorUnkFBRG();
@@ -14,9 +14,8 @@ ActorProfileUnkFBRG::ActorProfileUnkFBRG() :
     ActorProfile_ov094_02177984(ActorId_FBRG) {}
 
 ActorUnkFBRG::ActorUnkFBRG() :
-    mUnk_94(G3d_GetUnkPtr(GET_PROFILE(ActorProfileUnkFBRG)->mUnk_3C.mUnk_50, data_ov094_0217611c)),
-    mUnk_F4(&mUnk_110, &mUnk_94, GET_PROFILE(ActorProfileUnkFBRG)->vfunc_04()),
-    mUnk_110(&mUnk_130, NULL),
+    mUnk_94(G3d_GetUnkPtr(GET_PROFILE(ActorProfileUnkFBRG)->mUnk_3C.mUnk_50, &data_ov094_0217611c)),
+    mUnk_F4(&mUnk_94, GET_PROFILE(ActorProfileUnkFBRG)->vfunc_04(), &mUnk_130),
     mUnk_190() {}
 
 void ActorUnkFBRG::func_ov094_0216df94(void) {}
@@ -43,6 +42,3 @@ void ActorProfile_ov094_02177984::vfunc_18() {
 void ActorProfile_ov094_02177984::vfunc_10() {
     ActorProfile_Derived1::vfunc_10();
 }
-
-// ActorUnkFBRG::~ActorUnkFBRG() {}
-// ActorProfileUnkFBRG::~ActorProfileUnkFBRG() {}

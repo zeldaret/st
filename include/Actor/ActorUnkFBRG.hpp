@@ -3,18 +3,28 @@
 #include "Actor/Actor.hpp"
 #include "Actor/ActorId.hpp"
 #include "Actor/ActorProfile.hpp"
+#include "Render/ModelRender.hpp"
 #include "Unknown/UnkFileSystem.hpp"
 #include "Unknown/UnkStruct_ov000_0207f47c.hpp"
 #include "Unknown/UnkStruct_ov000_020b31a8.hpp"
 #include "global.h"
 #include "nitro/types.h"
+#include "profile.hpp"
+
+struct ActorProfileUnkFBRG;
 
 class ActorUnkFBRG_F4 : public UnkStruct_ov000_020b31a8 {
 public:
-    /* 1C */
+    /* 1C */ UnkSystem5 mUnk_1C;
+    /* 3C */
 
-    ActorUnkFBRG_F4(UnkSystem5* param1, ModelRender* param2, MapObjectProfile_Derived2_20_Base* param3) :
-        UnkStruct_ov000_020b31a8(param1, param2, param3) {}
+    ActorUnkFBRG_F4(ModelRender* param2, MapObjectProfile_Derived2_20_Base* param3, void* param4) :
+        UnkStruct_ov000_020b31a8(&mUnk_1C, param2, param3),
+        mUnk_1C(param4, NULL) {
+        if (param3 != NULL) {
+            mUnk_1C.mpModel = mUnk_10;
+        }
+    }
 };
 
 struct ActorUnkFBRG_130 {
@@ -32,10 +42,10 @@ public:
     /* 00 (base) */
     /* 94 */ ModelRender mUnk_94;
     /* F4 */ ActorUnkFBRG_F4 mUnk_F4;
-    /* 110 */ UnkSystem5 mUnk_110;
     /* 130 */ ActorUnkFBRG_130 mUnk_130;
     /* 174 */ ActorUnkFBRG_174 mUnk_174;
     /* 190 */ UnkStruct_ov000_0207f47c mUnk_190;
+    /* 1A0 */
 
     ActorUnkFBRG();
 
@@ -43,8 +53,6 @@ public:
     /* 20 */ virtual void Update();
     /* 2C */ virtual void vfunc_2C(unk32 param1);
     /* 54 */ virtual void vfunc_54(unk32 param1);
-
-    // /* 4C */ virtual ~ActorUnkFBRG() override;
 
     void func_ov094_0216df94(void);
 };
@@ -68,7 +76,6 @@ public:
     /* EC */
 
     ActorProfileUnkFBRG();
-    // ~ActorProfileUnkFBRG();
 
     /* 0C */ virtual Actor* Create();
 
