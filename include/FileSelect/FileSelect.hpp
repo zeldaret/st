@@ -94,12 +94,8 @@ public:
         mUnk_15C(NULL),
         mUnk_160(NULL),
         mUnk_164(NULL) {
-        REG_DISPCNT &= 0xFFCFFFEF;
-        REG_DISPCNT |= 0x00200010;
-
-        REG_DISPCNT_SUB &= 0xFFCFFFEF;
-        REG_DISPCNT_SUB |= 0x00200010;
-
+        GX_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_128K);
+        GXS_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_128K);
         this->mUnk_004.func_ov001_020bd734(data_ov019_020d1bb0);
         UnkStruct_0204a088::Create();
     }

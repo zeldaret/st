@@ -5,6 +5,7 @@
 extern "C" {
 #endif
 
+#include "nitro/gx/macros.h"
 #include "nitro/reg.h"
 #include "nitro/types.h"
 
@@ -63,12 +64,12 @@ typedef enum GXOBJVRamModeChar {
     GX_OBJVRAMMODE_CHAR_1D_256K = 0x00300010,
 } GXOBJVRamModeChar;
 
-static inline void GX_SetOBJVRamModeChar(u32 value) {
-    REG_DISPCNT = (REG_DISPCNT & 0xFFCFFFEF) | (value);
+static inline void GX_SetOBJVRamModeChar(GXOBJVRamModeChar value) {
+    REG_DISPCNT = (REG_DISPCNT & ~(REG_GX_DISPCNT_OBJMAP_CH_MASK | REG_GX_DISPCNT_EXOBJ_CH_MASK)) | (value);
 }
 
-static inline void GXS_SetOBJVRamModeChar(u32 value) {
-    REG_DISPCNT_SUB = (REG_DISPCNT_SUB & 0xFFCFFFEF) | (value);
+static inline void GXS_SetOBJVRamModeChar(GXOBJVRamModeChar value) {
+    REG_DISPCNT_SUB = (REG_DISPCNT_SUB & ~(REG_GX_DISPCNT_OBJMAP_CH_MASK | REG_GX_DISPCNT_EXOBJ_CH_MASK)) | (value);
 }
 
 static inline void GXS_SetOBJVRamModeBmp(u32 mode) {
