@@ -3,6 +3,7 @@
 #include "Actor/Actor.hpp"
 #include "Actor/ActorId.hpp"
 #include "Actor/ActorProfile.hpp"
+#include "Actor/ActorUnkSYRN.hpp"
 #include "Render/ModelRender.hpp"
 #include "Unknown/UnkFileSystem.hpp"
 #include "Unknown/UnkStruct_ov000_0207f47c.hpp"
@@ -14,14 +15,13 @@
 
 struct ActorProfileUnkFBRG;
 
-// Probably inherits a class from SYRN
-class ActorUnkFBRG_F4 : public UnkStruct_ov000_020b31a8 {
+class ActorUnkFBRG_F4 : public UnkStruct_ov094_0217728c {
 public:
     /* 1C */ UnkSystem5 mUnk_1C;
     /* 3C */
 
     ActorUnkFBRG_F4(ModelRender* param2, MapObjectProfile_Derived2_20_Base* param3, void* param4) :
-        UnkStruct_ov000_020b31a8(&mUnk_1C, param2, param3),
+        UnkStruct_ov094_0217728c(&mUnk_1C, param2, param3),
         mUnk_1C(param4, NULL) {
         if (param3 != NULL) {
             mUnk_1C.mpModel = mUnk_10;
