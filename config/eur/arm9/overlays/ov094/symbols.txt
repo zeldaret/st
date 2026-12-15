@@ -591,7 +591,7 @@ __sinit_MapObjectUnkMTWD.cpp kind:function(arm,size=0x50) addr:0x02176e24
 .p__sinit_ActorUnkPCTG.cpp kind:data(word) addr:0x02176e90
 .p__sinit_ActorUnkSPTG.cpp kind:data(word) addr:0x02176e94
 .p__sinit_ActorUnkSNOW.cpp kind:data(word) addr:0x02176e98
-.p__sinit_ActorUnkFBRG.cpp kind:data(word) addr:0x02176e9c
+.p__sinit_ActorUnkFBRG.cpp kind:data(word) addr:0x02176e9c local
 .p__sinit_ActorUnkKOTA.cpp kind:data(word) addr:0x02176ea0
 .p__sinit_ActorUnkEFOC.cpp kind:data(word) addr:0x02176ea4
 .p__sinit_ActorUnkMNCB.cpp kind:data(word) addr:0x02176ea8
@@ -764,7 +764,7 @@ _ZGVN15ProfileInstanceI19ActorProfileUnkSNOWE8sProfileE kind:bss addr:0x02178ca4
 @14569 kind:bss addr:0x02178ca8
 _ZN15ProfileInstanceI19ActorProfileUnkSNOWE8sProfileE kind:bss addr:0x02178cb4
 _ZGVN15ProfileInstanceI19ActorProfileUnkFBRGE8sProfileE kind:bss addr:0x02178cf0
-@14575 kind:bss addr:0x02178cf4
+@9543 kind:bss addr:0x02178cf4 local
 _ZN15ProfileInstanceI19ActorProfileUnkFBRGE8sProfileE kind:bss addr:0x02178d00
 _ZGVN15ProfileInstanceI19ActorProfileUnkKOTAE8sProfileE kind:bss addr:0x02178dec
 @14581 kind:bss addr:0x02178df0

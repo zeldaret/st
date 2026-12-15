@@ -536,8 +536,8 @@ data_ov094_0217625c kind:data(any) addr:0x0217625c
 data_ov094_02176268 kind:data(any) addr:0x02176268
 data_ov094_02176278 kind:data(any) addr:0x02176278
 data_ov094_02176294 kind:data(any) addr:0x02176294
-data_ov094_021762e4 kind:data(any) addr:0x021762e4
-data_ov094_021762f4 kind:data(any) addr:0x021762f4
+data_ov094_0217611c kind:data(any) addr:0x021762e4
+data_ov094_0217612c kind:data(any) addr:0x021762f4
 data_ov094_02176304 kind:data(any) addr:0x02176304
 data_ov094_02176318 kind:data(any) addr:0x02176318
 data_ov094_02176338 kind:data(any) addr:0x02176338
@@ -567,7 +567,7 @@ __sinit_ov094_02176958 kind:function(arm,size=0x50) addr:0x02176958 local
 __sinit_ov094_021769a8 kind:function(arm,size=0x5c) addr:0x021769a8 local
 __sinit_ov094_02176a04 kind:function(arm,size=0x50) addr:0x02176a04 local
 __sinit_ov094_02176a54 kind:function(arm,size=0x50) addr:0x02176a54 local
-__sinit_ov094_02176aa4 kind:function(arm,size=0x50) addr:0x02176aa4 local
+__sinit_ActorUnkFBRG.cpp kind:function(arm,size=0x50) addr:0x02176aa4 local
 __sinit_ActorUnkKOTA.cpp kind:function(arm,size=0x50) addr:0x02176af4 local
 __sinit_ov094_02176b44 kind:function(arm,size=0x60) addr:0x02176b44 local
 __sinit_ov094_02176ba4 kind:function(arm,size=0x50) addr:0x02176ba4 local
@@ -592,7 +592,7 @@ __sinit_ov094_02176fec kind:function(arm,size=0x50) addr:0x02176fec local
 .p__sinit_ov094_021769a8 kind:data(word) addr:0x02177058 local
 .p__sinit_ov094_02176a04 kind:data(word) addr:0x0217705c local
 .p__sinit_ov094_02176a54 kind:data(word) addr:0x02177060 local
-.p__sinit_ov094_02176aa4 kind:data(word) addr:0x02177064 local
+.p__sinit_ActorUnkFBRG.cpp kind:data(word) addr:0x02177064 local
 .p__sinit_ActorUnkKOTA.cpp kind:data(word) addr:0x02177068 local
 .p__sinit_ov094_02176b44 kind:data(word) addr:0x0217706c local
 .p__sinit_ov094_02176ba4 kind:data(word) addr:0x02177070 local
@@ -657,17 +657,14 @@ data_ov094_02177a50 kind:data(any) addr:0x02177a50
 data_ov094_02177aac kind:data(any) addr:0x02177aac
 data_ov094_02177ac8 kind:data(any) addr:0x02177ac8 ambiguous
 data_ov094_02177ad0 kind:data(any) addr:0x02177ad0
-data_ov094_02177b28 kind:data(any) addr:0x02177b28
-data_ov094_02177b30 kind:data(any) addr:0x02177b30
-data_ov094_02177b40 kind:data(any) addr:0x02177b40
-data_ov094_02177b64 kind:data(any) addr:0x02177b64
-data_ov094_02177b74 kind:data(any) addr:0x02177b74 ambiguous
-data_ov094_02177b80 kind:data(any) addr:0x02177b80
-data_ov094_02177b98 kind:data(any) addr:0x02177b98
-data_ov094_02177bb8 kind:data(any) addr:0x02177bb8
-data_ov094_02177c00 kind:data(any) addr:0x02177c00
-data_ov094_02177c20 kind:data(any) addr:0x02177c20 ambiguous
-data_ov094_02177c60 kind:data(any) addr:0x02177c60
+data_ov094_02177948 kind:data(any) addr:0x02177b28
+data_ov094_02177950 kind:data(any) addr:0x02177b30
+_ZTV19ActorProfileUnkFBRG kind:data(any) addr:0x02177b38
+_ZTV27ActorProfile_ov094_02177984 kind:data(any) addr:0x02177b5c
+data_ov094_021779a0 kind:data(any) addr:0x02177b80
+_ZTV15ActorUnkFBRG_F4 kind:data(any) addr:0x02177bb0
+_ZTV12ActorUnkFBRG kind:data(any) addr:0x02177bf8
+data_ov094_02177c60 kind:data(any) addr:0x02177c58
 data_ov094_02177c84 kind:data(any) addr:0x02177c84
 data_ov094_02177cc8 kind:data(any) addr:0x02177cc8 ambiguous
 data_ov094_02177cd8 kind:data(any) addr:0x02177cd8
@@ -770,10 +767,9 @@ data_ov094_02178e00 kind:bss addr:0x02178e00 ambiguous
 data_ov094_02178e84 kind:bss addr:0x02178e84
 data_ov094_02178e88 kind:bss addr:0x02178e88
 data_ov094_02178e94 kind:bss addr:0x02178e94
-data_ov094_02178ed0 kind:bss addr:0x02178ed0
-data_ov094_02178ed4 kind:bss addr:0x02178ed4
-data_ov094_02178ee0 kind:bss addr:0x02178ee0
-data_ov094_02178fb8 kind:bss addr:0x02178fb8
+_ZGVN15ProfileInstanceI19ActorProfileUnkFBRGE8sProfileE kind:bss addr:0x02178ed0
+@9543 kind:bss addr:0x02178ed4 local
+_ZN15ProfileInstanceI19ActorProfileUnkFBRGE8sProfileE kind:bss addr:0x02178ee0
 _ZGVN15ProfileInstanceI19ActorProfileUnkKOTAE8sProfileE kind:bss addr:0x02178fcc
 @8906 kind:bss addr:0x02178fd0 local
 _ZN15ProfileInstanceI19ActorProfileUnkKOTAE8sProfileE kind:bss addr:0x02178fdc
