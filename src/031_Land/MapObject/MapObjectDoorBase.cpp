@@ -526,7 +526,7 @@ void MapObjectDoorBase::func_ov031_020fcb78(s8* param1) {
         func_01ff9fbc(&m, data_027e0998->func_ov000_02061a70(), &m);
 
         sp8.mUnk_06 = 0x00;
-        MI_CpuFill32(0, &sp8, sizeof(sp8));
+        MI_CpuClear32(&sp8, sizeof(sp8));
         sp8.mUnk_05 = -1;
         sp8.mUnk_06 |= 0x01;
         sp8.mUnk_00 = &m;

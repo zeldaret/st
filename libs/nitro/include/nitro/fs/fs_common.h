@@ -17,7 +17,13 @@ extern "C" {
 #define FS_RESULT_INVALID_PARAM ((FSResult) 0x6)
 #define FS_RESULT_0x8 ((FSResult) 0x8)
 #define FS_RESULT_0xB ((FSResult) 0xb)
-#define FS_RESULT_AWAIT_ASYNC ((FSResult) 0x100)
+
+#if NITRO_VERSION == 0x04027539
+    #define FS_RESULT_AWAIT_ASYNC ((FSResult) 0x6)
+#else
+    #define FS_RESULT_AWAIT_ASYNC ((FSResult) 0x100)
+#endif
+
 #define FS_RESULT_0x101 ((FSResult) 0x101)
 #define FS_RESULT_0x102 ((FSResult) 0x102)
 

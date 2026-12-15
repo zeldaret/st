@@ -196,7 +196,7 @@ void MapObjectSwitchStep::vfunc_18(s8* param1) {
 
         if (data_027e0998->vfunc_00(&this->mPos, &sp10, &sp4)) {
             sp8.mUnk_06 = 0x00;
-            MI_CpuFill32(0, &sp8, sizeof(sp8));
+            MI_CpuClear32(&sp8, sizeof(sp8));
             sp8.mUnk_05 = -1;
             sp8.mUnk_06 |= 0x01;
             data_0204af1c.func_0201aa44(&MapObjectSwitchStep_data_020b6118, &sp10, 2, &sp8);

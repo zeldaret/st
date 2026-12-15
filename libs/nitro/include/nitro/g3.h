@@ -11,6 +11,13 @@ extern "C" {
 
 #define G3OP_TEXCOORD 0x1 // guess
 
+typedef u32 GXSt;
+inline GXSt GX_ST(s32 sizeS, s32 sizeT) {
+    u16 t = sizeT << 8 >> 16;
+    u16 s = sizeS << 8 >> 16;
+    return s | (t << 16);
+}
+
 void G3X_Init(void);
 void G3X_InitTable(void);
 void G3X_InitMtxStack(void);
@@ -19,6 +26,8 @@ void G3X_SetClearColor(u32 rgb, u32 a, u32 param3, u32 param4, BOOL param5);
 void G3_RotY(fx16 sin, fx16 cos);
 void G3_MultMtx33(MtxFx33* param1);
 void G3X_SetToonTable(u16* param1);
+s32 G3X_GetMtxStackLevelPV(u32* arg0);
+s32 G3X_GetMtxStackLevelPJ(u32* arg0);
 
 inline void G3_TexImageParam(GXTexFmt texFmt, GXTexGen texGen, GXTexSizeS texSizeS, GXTexSizeT texSizeT,
                              GXTexRepeat texRepeatST, GXTexFlip texFlip, GXTexPlttColor0 color0, u32 textureAddress) {

@@ -27,12 +27,14 @@ config.wibo_tag = "1.1.0"
 config.objdiff_tag = "v3.7.1"
 config.sjiswrap_tag = "v1.2.2"
 
-GAME_VERSIONS = [
-    "eur",
-    "eur1",
-    "jp",
-    "usa",
-]
+config.sdk_versions = {
+    "eur": "0x4027539",
+    "eur1": "0x4027539",
+    "jp": "0x4027539",
+    "usa": "0x4027539",
+}
+
+GAME_VERSIONS = list(config.sdk_versions.keys())
 
 # Only configure versions for which a baserom file exists
 def version_exists(version: str) -> bool:
@@ -1627,6 +1629,8 @@ config.libs = [
             Object("112_PlayerSceneChange/PlayerSceneChange2.cpp"),
         ]
     ),
+
+    # MSL C
     LibC(
         "libc",
         [
@@ -1662,18 +1666,173 @@ config.libs = [
             Object("math/w_pow.c"),
         ]
     ),
+
+    # MSL C++
     LibCPP(
         "libcpp",
         [
             Object("__register_global_object.c"),
         ]
     ),
+
+    # SDK
+    NitroLib(
+        "nitro/gx",
+        [
+            Object("gx/gx_init.c"),
+            Object("gx/gx_state.c"),
+            Object("gx/gx_bank.c"),
+            Object("gx/gx_bg.c"),
+            Object("gx/gx_blend.c"),
+            Object("gx/g3.c"),
+            Object("gx/gx_load.c"),
+            Object("gx/gx_load2.c"),
+            Object("gx/gx_fifo.c"),
+        ]
+    ),
+    NitroLib(
+        "nitro/os",
+        [
+            Object("os/_start.c"),
+            Object("os/os_irq.c"),
+            Object("os/os_lock.c"),
+            Object("os/os_error.c"),
+            Object("os/os_thread.c"),
+            Object("os/os_context.c"),
+            Object("os/os_platform.c"),
+            Object("os/os_message.c"),
+            Object("os/os_mutex.c"),
+            Object("os/os_cache.c"),
+            Object("os/os_init.c"),
+            Object("os/os_arena.c"),
+            Object("os/os_protection.c"),
+            Object("os/os_exception.c"),
+            Object("os/os_time.c"),
+            Object("os/os_alarm.c"),
+            Object("os/os_interrupt.c"),
+            Object("os/os_reset.c"),
+            Object("os/os_unk.c"),
+            Object("os/os_itcm.c"),
+        ]
+    ),
+    NitroLib(
+        "nitro/mi",
+        [
+            Object("mi/mi_itcm.c"),
+            Object("mi/mi.c"),
+        ]
+    ),
+    NitroLib(
+        "nitro/snd",
+        [
+            Object("snd/snd.c"),
+        ]
+    ),
+    NitroLib(
+        "nitro/pxi",
+        [
+            Object("pxi/pxi.c"),
+        ]
+    ),
+    NitroLib(
+        "nitro/fs",
+        [
+            Object("fs/fs_command.c"),
+            Object("fs/fs_archive.c"),
+            Object("fs/fs_init.c"),
+            Object("fs/fs_file.c"),
+            Object("fs/fs_rom.c"),
+            Object("fs/fs_overlay.c"),
+        ]
+    ),
+    NitroLib(
+        "nitro/dgt",
+        [
+            Object("dgt/dgt.c"),
+        ]
+    ),
+    NitroLib(
+        "nitro/cp",
+        [
+            Object("cp/cp.c"),
+        ]
+    ),
+    NitroLib(
+        "nitro/tp",
+        [
+            Object("tp/tp.c"),
+        ]
+    ),
+    NitroLib(
+        "nitro/mic",
+        [
+            Object("mic/mic.c"),
+        ]
+    ),
+    NitroLib(
+        "nitro/pm",
+        [
+            Object("pm/pm.c"),
+        ]
+    ),
+    NitroLib(
+        "nitro/rtc",
+        [
+            Object("rtc/rtc.c"),
+        ]
+    ),
+    NitroLib(
+        "nitro/card",
+        [
+            Object("card/card.c"),
+        ]
+    ),
+    NitroLib(
+        "nitro/ctrdg",
+        [
+            Object("ctrdg/ctrdg.c"),
+        ]
+    ),
+    NitroLib(
+        "nitro/math",
+        [
+            Object("math/math.c"),
+        ]
+    ),
+    NitroLib(
+        "nitro/cht",
+        [
+            Object("cht/cht.c"),
+        ]
+    ),
+    NitroLib(
+        "nitro/std",
+        [
+            Object("std/std_string.c"),
+            Object("std/std_io.c"),
+        ]
+    ),
+    NitroLib(
+        "nitro/fx",
+        [
+            Object("fx/fx_mtx22.c"),
+            Object("fx/fx_mtx33.c"),
+            Object("fx/fx_mtx44.c"),
+            Object("fx/fx_div.c"),
+            Object("fx/fx_vec.c"),
+            Object("fx/fx_trig.c"),
+        ]
+    ),
+
+    # NNS
     NNSLib(
         "nns/g3d",
         [
             Object("g3d/sbc.c"),
         ]
     ),
+
+    # DS Protect
     DSProtLib(
         "dsprot",
         [

@@ -1,6 +1,7 @@
 #ifndef _NITRO_MB_H
 #define _NITRO_MB_H
 
+#include "nitro/reg.h"
 #include "nitro/types.h"
 
 #ifdef __cplusplus

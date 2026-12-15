@@ -26,7 +26,7 @@ CourseInitBinary::CourseInitBinary() {
 UnkStruct_027e09a0::UnkStruct_027e09a0() {
     this->mpCourseTable = (CourseListEntry**) ::operator new(SceneIndex_Max * 4, HeapIndex_1, 4);
     this->mpCourseFile  = new(HeapIndex_1) UnkFileSystem5("Course/courselist.clb", 0x82, 0x01, 0x00);
-    MI_CpuFill32(0, this->mUnk_08, sizeof(this->mUnk_08));
+    MI_CpuClear32(this->mUnk_08, sizeof(this->mUnk_08));
     this->InitCourseTable();
 }
 

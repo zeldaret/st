@@ -3,9 +3,9 @@
 #include "FileSelect/FileSelectOptionsManager.hpp"
 #include "System/Random.hpp"
 #include "Unknown/UnkStruct_0204af1c.hpp"
-#include "global.h"
 
 #include <nitro/g2.h>
+#include <nitro/gx.h>
 #include <nitro/os.h>
 
 FileSelectOptionsManager* gpFSOptionsManager = NULL;

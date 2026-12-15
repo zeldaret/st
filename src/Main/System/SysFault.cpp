@@ -7,9 +7,10 @@
 #include "Unknown/UnkStruct_ov000_020b504c.hpp"
 #include "Unknown/UnkStruct_ov000_020b50c0.hpp"
 #include "global.h"
-#include <nitro/mi.h>
 
 #include <nitro/g2.h>
+#include <nitro/gx.h>
+#include <nitro/mi.h>
 #include <nitro/os.h>
 #include <nitro/reg.h>
 
@@ -121,7 +122,7 @@ void SysFault::func_020127f0(unk32 param1) {
                 struct_aStack_2d8 aStack_2d8;
 
                 GXS_LoadBGPltt(&data_0203e0be, func_ov000_02068504(0) << 1, 6);
-                MI_CpuFill32(0, G2S_GetBG0ScrPtr(), 0x800);
+                MI_CpuClear32(G2S_GetBG0ScrPtr(), 0x800);
                 aStack_2d8.mUnk_20 = &data_ov000_020b4f84.mUnk_00[FontIndex_DSZ2_msg].mUnk_14;
                 aStack_2d8.func_ov000_020628e4(0, 0, 256, 192, 0, 0, 1, 0, 0);
 
@@ -142,7 +143,7 @@ void SysFault::func_020127f0(unk32 param1) {
                 struct_aStack_2d8 aStack_2d8;
 
                 GXS_LoadBGPltt(&data_0203e0be, func_ov000_02068504(0) << 1, 6);
-                MI_CpuFill32(0, G2S_GetBG0ScrPtr(), 0x800);
+                MI_CpuClear32(G2S_GetBG0ScrPtr(), 0x800);
                 aStack_2d8.mUnk_20 = &data_ov000_020b4f84.mUnk_00[FontIndex_DSZ2_msg].mUnk_14;
                 aStack_2d8.func_ov000_020628e4(0, 0, 256, 192, 0, 0, 1, 0, 0);
 

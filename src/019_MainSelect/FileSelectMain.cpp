@@ -10,6 +10,7 @@
 #include "Unknown/UnkStruct_ov000_020b5214.hpp"
 
 #include <nitro/g2.h>
+#include <nitro/gx.h>
 
 class UnkStruct_ov019_020d24c0 {
 public:
@@ -1595,7 +1596,7 @@ void FileSelectMain::func_ov019_020cb324() {
     }
 
     auStack_24.mUnk_06 = 0;
-    MI_CpuFill32(0, &auStack_24, sizeof(auStack_24));
+    MI_CpuClear32(&auStack_24, sizeof(auStack_24));
     auStack_24.mUnk_05 = -1;
     auStack_24.mUnk_06 |= 0x04;
 
