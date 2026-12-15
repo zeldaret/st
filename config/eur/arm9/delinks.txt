@@ -18,6 +18,7 @@ libs/nns/src/g3d/sbc.c:
     .text       start:0x0200c8cc end:0x0200e2ec
 
 src/Main/StartUp.cpp:
+    complete
     .text       start:0x02011da0 end:0x02011e10
 
 src/Main/System/SysNew.cpp:
