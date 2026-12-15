@@ -2859,7 +2859,7 @@ data_020511e0 kind:bss addr:0x020511e0
 data_020519c8 kind:bss addr:0x020519c8
 data_020519e0 kind:bss addr:0x020519e0
 data_02051a40 kind:bss addr:0x02051a40
-PXIi_fifoInitialized kind:bss(size=2) addr:0x02051a44 local
+PXIi_fifoInitialized kind:bss(size=0x2) addr:0x02051a44 local
 PXIi_FifoRecvCallbacks kind:bss addr:0x02051a48 local
 data_02051ac8 kind:bss addr:0x02051ac8
 data_02051acc kind:bss addr:0x02051acc
