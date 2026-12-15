@@ -537,8 +537,8 @@ data_ov094_02178354 kind:data(any) addr:0x02178354
 data_ov094_02178360 kind:data(any) addr:0x02178360
 data_ov094_02178370 kind:data(any) addr:0x02178370
 data_ov094_0217838c kind:data(any) addr:0x0217838c
-data_ov094_021783dc kind:data(any) addr:0x021783dc
-data_ov094_021783ec kind:data(any) addr:0x021783ec
+data_ov094_0217611c kind:data(any) addr:0x021783dc
+data_ov094_0217612c kind:data(any) addr:0x021783ec
 data_ov094_021783fc kind:data(any) addr:0x021783fc
 data_ov094_02178410 kind:data(any) addr:0x02178410
 data_ov094_02178430 kind:data(any) addr:0x02178430
@@ -656,15 +656,13 @@ data_ov094_02179ae8 kind:data(any) addr:0x02179ae8
 _ZTV19data_ov094_02179b28 kind:data(any) addr:0x02179b28
 _ZTV19data_ov094_02179b84 kind:data(any) addr:0x02179b84
 _ZTV19data_ov094_02179ba8 kind:data(any) addr:0x02179ba8
-data_ov094_02179c08 kind:data(any) addr:0x02179c08
-data_ov094_02179c10 kind:data(any) addr:0x02179c10
-_ZTV19data_ov094_02179c18 kind:data(any) addr:0x02179c18
-data_ov094_02179c44 kind:data(any) addr:0x02179c44
-data_ov094_02179c5c kind:data(any) addr:0x02179c5c ambiguous
-data_ov094_02179c60 kind:data(any) addr:0x02179c60
-data_ov094_02179c78 kind:data(any) addr:0x02179c78
-data_ov094_02179c98 kind:data(any) addr:0x02179c98
-_ZTV19data_ov094_02179cd8 kind:data(any) addr:0x02179cd8
+data_ov094_02177948 kind:data(any) addr:0x02179c08
+data_ov094_02177950 kind:data(any) addr:0x02179c10
+_ZTV19ActorProfileUnkFBRG kind:data(any) addr:0x02179c18
+_ZTV27ActorProfile_ov094_02177984 kind:data(any) addr:0x02179c3c
+data_ov094_021779a0 kind:data(any) addr:0x02179c60
+_ZTV15ActorUnkFBRG_F4 kind:data(any) addr:0x02179c90
+_ZTV12ActorUnkFBRG kind:data(any) addr:0x02179cd8
 _ZTV19ActorProfileUnkKOTA kind:data(any) addr:0x02179d38
 _ZTV12ActorUnkKOTA kind:data(any) addr:0x02179d5c
 data_ov094_02179db8 kind:data(any) addr:0x02179db8
@@ -770,8 +768,6 @@ _ZN15ProfileInstanceI19ActorProfileUnkSNOWE8sProfileE kind:bss addr:0x0217af74
 _ZGVN15ProfileInstanceI19ActorProfileUnkFBRGE8sProfileE kind:bss addr:0x0217afb0
 @34586 kind:bss addr:0x0217afb4
 _ZN15ProfileInstanceI19ActorProfileUnkFBRGE8sProfileE kind:bss addr:0x0217afc0
-data_ov094_0217b084 kind:bss addr:0x0217b084 ambiguous
-data_ov094_0217b098 kind:bss addr:0x0217b098
 _ZGVN15ProfileInstanceI19ActorProfileUnkKOTAE8sProfileE kind:bss addr:0x0217b0ac
 @34592 kind:bss addr:0x0217b0b0
 _ZN15ProfileInstanceI19ActorProfileUnkKOTAE8sProfileE kind:bss addr:0x0217b0bc
