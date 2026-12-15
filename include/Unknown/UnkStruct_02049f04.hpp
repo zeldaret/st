@@ -11,6 +11,10 @@ public:
 
     UnkStruct_02049f04();
     ~UnkStruct_02049f04();
+
+    // main
+    void func_020165b0();
+    void func_02016600();
 };
 
 extern UnkStruct_02049f04 data_02049f04;

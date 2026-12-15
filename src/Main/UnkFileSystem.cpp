@@ -97,7 +97,7 @@ UnkFileSystem2::UnkFileSystem2(const char* param1, unk32 param2) :
 UnkFileSystem2::~UnkFileSystem2() {}
 
 void* UnkFileSystem2::vfunc_08(unk32 param1) {
-    this->mpFile = this->mUnk_10.mpFile =
+    this->mpFile = this->mUnk_10.mUnk_00 =
         func_02012ec8(0, func_02015338(), this->mUnk_04, &this->mFileSize, -32, this->mUnk_14);
     return this->mpFile;
 }

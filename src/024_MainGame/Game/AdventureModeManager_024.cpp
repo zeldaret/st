@@ -704,7 +704,7 @@ void AdventureModeManager::func_ov024_020c6840(SceneIndex sceneIndex) {
 
     {
         UnkDataStruct3 uStack_e8(0x1770);
-        uStack_e8.mUnk_04.func_ov024_020d2538(sceneIndex, 0, uStack_e8.mUnk_00.unk_00);
+        uStack_e8.mUnk_04.func_ov024_020d2538(sceneIndex, 0, (UnkDataStruct4_14_2*) uStack_e8.mUnk_00.mUnk_00);
         data_027e0cf8->func_ov024_020c755c(&uStack_e8.mUnk_04);
         uStack_e8.mUnk_04.func_ov024_020d2518();
     }

@@ -27,6 +27,7 @@ public:
     ~UnkStruct_02049b18();
     void func_02013768();
     TouchState* func_020137c8(unk32 param1);
+    void func_020137e4(u16 param1, bool param2);
     void func_02013840(u16 param1, unk32 param2);
     void func_020138f4(unk32 param1);
 };

@@ -35,15 +35,24 @@ inline void* operator new[](size_t length, u32 id, u32 alignment = 4) {
 class UnkStruct_02011e10_2C {
 public:
     /* 00 */ NNSiFndHeapHead* mUnk_00;
-    /* 04 */ PAD(0x04, 0x18);
+    /* 04 */ unk32 mUnk_04;
+    /* 08 */ unk32 mUnk_08;
+    /* 0C */ unk32 mUnk_0C;
+    /* 10 */ unk32 mUnk_10;
+    /* 14 */ unk32 mUnk_14;
     /* 18 */
 
     UnkStruct_02011e10_2C();
+    ~UnkStruct_02011e10_2C();
 
     // main
     void func_020144cc(unk32 param1, unk32 param2, unk32 param3);
     void func_02014538();
+    bool func_0201456c(unk32 param1);
 };
+
+extern UnkStruct_02011e10_2C data_020499c8;
+extern UnkStruct_02011e10_2C data_020499e0;
 
 class UnkStruct_02011e10 {
 public:

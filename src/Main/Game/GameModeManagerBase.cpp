@@ -5,6 +5,7 @@
 #include "Unknown/UnkStruct_027e09b8.hpp"
 #include "Unknown/UnkStruct_ov000_020b504c.hpp"
 #include "Unknown/UnkStruct_ov000_020b50c0.hpp"
+#include "nitro/gx.h"
 
 THUMB_BEGIN
 
@@ -227,4 +228,8 @@ bool GameModeManagerBase::func_02018b90(GameModeManagerBase_104* param1, unk8* p
     }
 
     return true;
+}
+
+void GameModeManagerBase::func_02018bc4(unk32 param1) {
+    GXS_SetVisiblePlane(param1);
 }
