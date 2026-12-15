@@ -959,8 +959,8 @@ from:0x0216de64 kind:arm_call to:0x02011f3c module:main
 from:0x0216de70 kind:arm_call to:0x0216deb4 module:overlay(94)
 from:0x0216de84 kind:arm_call to:0x02097878 module:overlay(0)
 from:0x0216de94 kind:arm_call_thumb to:0x02015510 module:main
-from:0x0216deac kind:load to:0x0217795c module:overlay(94) add:0x8
-from:0x0216deb0 kind:load to:0x02177938 module:overlay(94) add:0x8
+from:0x0216deac kind:load to:0x0217795c add:0x8 module:overlay(94)
+from:0x0216deb0 kind:load to:0x02177938 add:0x8 module:overlay(94)
 from:0x0216debc kind:arm_call to:0x02098368 module:overlay(0)
 from:0x0216dee0 kind:arm_call to:0x0200f05c module:main
 from:0x0216defc kind:arm_call_thumb to:0x02057b50 module:overlay(0)
@@ -968,10 +968,10 @@ from:0x0216df24 kind:arm_call_thumb to:0x02099a08 module:overlay(0)
 from:0x0216df3c kind:arm_call_thumb to:0x0205776c module:overlay(0)
 from:0x0216df50 kind:arm_call_thumb to:0x0207f730 module:overlay(0)
 from:0x0216df58 kind:arm_call to:0x0207f45c module:overlay(0)
-from:0x0216df64 kind:load to:0x021779f8 module:overlay(94) add:0x8
+from:0x0216df64 kind:load to:0x021779f8 add:0x8 module:overlay(94)
 from:0x0216df68 kind:load to:0x02178ce0 module:overlay(94)
 from:0x0216df6c kind:load to:0x021760fc module:overlay(94)
-from:0x0216df70 kind:load to:0x021779b0 module:overlay(94) add:0x8
+from:0x0216df70 kind:load to:0x021779b0 add:0x8 module:overlay(94)
 from:0x0216df7c kind:arm_call_thumb to:0x02099adc module:overlay(0)
 from:0x0216e018 kind:arm_call to:0x02015e80 module:main
 from:0x0216e030 kind:arm_call to:0x02034038 module:main
@@ -1018,7 +1018,7 @@ from:0x0216e38c kind:load to:0x02178ddc module:overlay(94)
 from:0x0216e3a0 kind:arm_call to:0x02011f3c module:main
 from:0x0216e3ac kind:arm_call to:0x0216e3e8 module:overlay(94)
 from:0x0216e3c0 kind:arm_call to:0x0209765c module:overlay(0)
-from:0x0216e3e0 kind:load to:0x02177a58 module:overlay(94) add:0x8
+from:0x0216e3e0 kind:load to:0x02177a58 add:0x8 module:overlay(94)
 from:0x0216e3f0 kind:arm_call to:0x02098368 module:overlay(0)
 from:0x0216e418 kind:load to:0x02177a84 module:overlay(94)
 from:0x0216e430 kind:arm_call to:0x0216ed74 module:overlay(94)
