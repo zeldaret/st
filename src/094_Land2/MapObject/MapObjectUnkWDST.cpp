@@ -17,7 +17,7 @@ MapObject* MapObjectProfileUnkWDST::Create() {
 MapObjectProfileUnkWDST::MapObjectProfileUnkWDST() :
     MapObjectProfileUnkWDST_Base(MapObjectId_WDST) {
     mUnk_D4.mUnk_08 = 0x7007;
-    VecFx32_Init(0, 0, 0, &mUnk_D4.mUnk_0C);
+    VecFx32_Reset(&mUnk_D4.mUnk_0C);
     mUnk_D4.mUnk_18.x = FX32_HALF;
     mUnk_D4.mUnk_18.y = FX_F32_TO_FX32(1.2f);
 

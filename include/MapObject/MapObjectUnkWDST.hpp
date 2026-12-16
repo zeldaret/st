@@ -7,7 +7,7 @@
 
 class MapObjectUnkWDST : public MapObject {
 public:
-    /* 00 (base) */
+    /* 00 (vtable MapObject) */
     /* 40 */ PAD(0x40, 0xB8);
     /* B8 */ unk32 mUnk_B8;
 

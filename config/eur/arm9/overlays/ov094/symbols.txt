@@ -715,7 +715,7 @@ data_ov094_02178260 kind:data(any) addr:0x02178260
 data_ov094_021782bc kind:data(any) addr:0x021782bc
 _ZTV19data_ov094_021782c0 kind:data(any) addr:0x021782c0
 data_ov094_021782f8 kind:data(any) addr:0x021782f8
-data_ov094_0217830c kind:data(any) addr:0x0217830c
+data_ov094_0217830c kind:data(any) addr:0x02178304
 data_ov094_02178328 kind:data(any) addr:0x02178328
 data_ov094_02178344 kind:data(any) addr:0x02178344
 data_ov094_02178388 kind:data(any) addr:0x02178388

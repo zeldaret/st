@@ -124,6 +124,7 @@ src/094_Land2/MapObject/MapObjectUnkWDST.cpp:
     .text       start:0x021719d8 end:0x021738d8
     .init       start:0x02176bbc end:0x02176c44
     .ctor       start:0x02176ec0 end:0x02176ec4
+    .data       start:0x02178218 end:0x02178304
     .bss        start:0x021793e4 end:0x02179538
 
 src/094_Land2/MapObject/MapObjectUnkICEB.cpp:
