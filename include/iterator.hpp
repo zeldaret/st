@@ -3,6 +3,8 @@
 #include "System/SysNew.hpp"
 #include "types.h"
 
+#include <new>
+
 // link list?
 struct stack_struct1 {
     void* param1;

@@ -1,6 +1,8 @@
 #ifndef _STD_MEMORY
 #define _STD_MEMORY
 
+#include "System/SysNew.hpp"
+
 #include <new>
 #include <limits>
 
@@ -31,7 +33,7 @@ namespace std {
         }
 
         pointer allocate(size_type count, const void *hint = 0) {
-            return reinterpret_cast<pointer>(::operator new(count * sizeof(T), 1, 4));
+            return reinterpret_cast<pointer>(::operator new(count * sizeof(T), HeapIndex_Main, 4));
         }
 
         void deallocate(pointer p, size_type n) {

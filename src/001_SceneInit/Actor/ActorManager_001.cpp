@@ -3,6 +3,7 @@
 #include "CommonFuncs.hpp"
 #include "Course/CourseManager.hpp"
 #include "System/OverlayManager.hpp"
+#include "System/SysNew.hpp"
 #include "Unknown/UnkStruct_027e09a0.hpp"
 #include "Unknown/UnkStruct_027e09a4.hpp"
 #include "Unknown/UnkStruct_027e09b8.hpp"
@@ -26,7 +27,7 @@ const u16 data_ov001_020c2624[]     = {0x01AE, 0x01AF, 0x01B0, 0x01B1, 0x01B2};
 const u16 data_ov001_020c262e[]     = {0x01CB, 0x01CC, 0x01CD, 0x01CE, 0x01CF};
 
 ActorManager* ActorManager::Create() {
-    return new(1, 4) ActorManager();
+    return new(HeapIndex_Main) ActorManager();
 }
 
 ActorManager::ActorManager() {

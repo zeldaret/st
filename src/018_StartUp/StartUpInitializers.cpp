@@ -70,7 +70,7 @@ UnkStruct_ov000_020b504c::UnkStruct_ov000_020b504c() :
 
     MI_CpuClear32(this->mUnk_00C, sizeof(this->mUnk_00C));
 
-    this->mUnk_000->func_ov000_020676f8("regular", 0);
+    this->mUnk_000->func_ov000_020676f8("regular", HeapIndex_System);
 
     for (int i = 0; i < ARRAY_LEN(this->mUnk_06C); i++) {
         this->mUnk_06C[i] = 0;

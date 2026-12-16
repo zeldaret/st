@@ -74,9 +74,9 @@ void UnkStruct_02011e10::func_ov018_020c4980() {
 
     this->mUnk_00[HeapIndex_System] = NNS_FndCreateFrmHeapEx(arenaLo, arenaHi - arenaLo, 2);
     unk32 length                    = func_0202d624(NULL, 0);
-    void* ptr                       = ::operator new(length, 0, 4);
+    void* ptr                       = ::operator new(length, HeapIndex_System, 4);
     func_0202d624(ptr, length);
-    ptr         = ::operator new(0xBE000, 0, 4);
+    ptr         = ::operator new(0xBE000, HeapIndex_System, 4);
     void* uVar3 = NNS_SndHeapCreate(ptr, 0xBE000);
 
     this->mUnk_24[0] = (unk32) uVar3;
