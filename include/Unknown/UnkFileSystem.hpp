@@ -1,6 +1,7 @@
 #pragma once
 
 #include "System/SysNew.hpp"
+#include "global.h"
 #include "types.h"
 
 class UnkFileSystem1 {
@@ -45,14 +46,6 @@ public:
     /* 10 */ virtual size_t vfunc_10(unk32 param1) override;
 };
 
-class UnkFileSystem2_10 {
-public:
-    /* 00 */ void* mpFile;
-
-    UnkFileSystem2_10();  // func_02015380
-    ~UnkFileSystem2_10(); // func_020153c4
-};
-
 class UnkFileSystem4 : public UnkFileSystem1 {
 public:
     /* 00 (base) */
@@ -79,6 +72,46 @@ public:
     // data_02043f40
     /* 00 */ virtual ~UnkFileSystem3() override;            // func_0201568c && func_02015698
     /* 08 */ virtual void* vfunc_08(unk32 param1) override; // func_020156ac
+};
+
+class UnkDataStruct2 {
+public:
+    /* 00 */ void* mUnk_00;
+    /* 04 */
+
+    UnkDataStruct2(unk32 param1);
+    UnkDataStruct2(); // func_02015380
+    ~UnkDataStruct2();
+};
+
+class UnkStruct2 : public UnkDataStruct2 {
+public:
+    /* 00 (base) */
+    /* 04 */ const char* mUnk_04;
+    /* 08 */ PAD(0x08, 0x10);
+    /* 10 */
+
+    UnkStruct2(const char* path, unk32 param2);
+    ~UnkStruct2();
+
+    void func_020154ec(const char* param1);
+};
+
+class UnkStruct_StackTitleScreen : public UnkStruct2 {
+public:
+    /* 00 (base) */
+    /* 10 */ UnkDataStruct2 mUnk_10;
+    /* 14 */
+
+    UnkStruct_StackTitleScreen(const char* path, unk32 param1);
+    ~UnkStruct_StackTitleScreen();
+
+    void func_ov000_02059270(unk32 param1, char* param2, unk32 param3);
+    void func_ov000_02059288(unk32 param1, char* param2, unk32 param3);
+};
+
+class UnkFileSystem2_10 : public UnkDataStruct2 {
+public:
 };
 
 class UnkFileSystem2 : public UnkFileSystem1 {

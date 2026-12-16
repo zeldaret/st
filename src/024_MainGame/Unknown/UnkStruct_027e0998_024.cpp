@@ -22,7 +22,7 @@ UnkStruct_027e0998::~UnkStruct_027e0998() {
 UnkStruct_027e0998::UnkStruct_027e0998() {}
 
 UnkStruct_027e0998* UnkStruct_027e0998::Create() {
-    return new(HeapIndex_1) UnkStruct_027e0998();
+    return new(HeapIndex_Main) UnkStruct_027e0998();
 }
 
 bool UnkStruct_027e0998::vfunc_00(VecFx32* pPos, Vec2s* param2, RefStruct* param3) {

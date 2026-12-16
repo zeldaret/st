@@ -9,7 +9,7 @@ void ItemManager::func_ov001_020bc24c() {
     this->mInventory.func_ov001_020bb9f8();
 
     if (!data_027e09a4->IsTrain()) {
-        this->mUnk_20 = new(HeapIndex_1) UnkStruct_ItemManager_20();
+        this->mUnk_20 = new(HeapIndex_Main) UnkStruct_ItemManager_20();
     }
 }
 

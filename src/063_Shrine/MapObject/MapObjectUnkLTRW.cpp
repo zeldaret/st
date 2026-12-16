@@ -34,7 +34,7 @@ const UnkStruct_data_ov063_021639c4 data_ov063_021639c4(0x10002);
 DECL_PROFILE(MapObjectProfileUnkLTRW);
 
 MapObject* MapObjectProfileUnkLTRW::Create() {
-    return new(HeapIndex_ITCM) MapObjectUnkLTRW();
+    return new(HeapIndex_MapObject) MapObjectUnkLTRW();
 }
 
 MapObjectProfileUnkLTRW::MapObjectProfileUnkLTRW() :

@@ -49,7 +49,7 @@ static const SceneIndex data_ov001_020c25d4[10] = {
 };
 
 UnkStruct_027e09a4* UnkStruct_027e09a4::Create(unk32 param1) {
-    return new(HeapIndex_1) UnkStruct_027e09a4(param1);
+    return new(HeapIndex_Main) UnkStruct_027e09a4(param1);
 }
 
 UnkStruct_027e09a4::UnkStruct_027e09a4(SceneMode mode) :
@@ -88,7 +88,7 @@ UnkStruct_027e09a4::UnkStruct_027e09a4(SceneMode mode) :
     this->mUnk_2C.mUnk_04.z   = FX_F32_TO_FX32(0.0f);
     this->mUnk_2C.mUnk_10     = 0x00;
     this->mUnk_40             = this->mUnk_2C;
-    this->mpWarpUnk1          = new(HeapIndex_1) UnkStruct_WarpUnk1();
+    this->mpWarpUnk1          = new(HeapIndex_Main) UnkStruct_WarpUnk1();
 }
 
 void UnkStruct_027e09a4::func_ov001_020b662c() {
@@ -150,22 +150,22 @@ void UnkStruct_027e09a4::func_ov001_020b6758(const EntranceInfo* param1, bool pa
 
     switch (unk_10) {
         case 0:
-            this->mUnk_54 = new(HeapIndex_1) UnkStruct_027e09a4_54_Type1(this);
+            this->mUnk_54 = new(HeapIndex_Main) UnkStruct_027e09a4_54_Type1(this);
             break;
         case 1:
         case 3:
-            this->mUnk_54 = new(HeapIndex_1) UnkStruct_027e09a4_54_Type5(this);
+            this->mUnk_54 = new(HeapIndex_Main) UnkStruct_027e09a4_54_Type5(this);
             break;
         case 6:
-            this->mUnk_54 = new(HeapIndex_1) UnkStruct_027e09a4_54_Type4(this);
+            this->mUnk_54 = new(HeapIndex_Main) UnkStruct_027e09a4_54_Type4(this);
             break;
         case 2:
         case 4:
-            this->mUnk_54         = new(HeapIndex_1) UnkStruct_027e09a4_54_Type2(this);
+            this->mUnk_54         = new(HeapIndex_Main) UnkStruct_027e09a4_54_Type2(this);
             data_0204999c.mUnk_60 = 0xFFDC;
             break;
         case 5:
-            this->mUnk_54 = new(HeapIndex_1) UnkStruct_027e09a4_54_Type3(this);
+            this->mUnk_54 = new(HeapIndex_Main) UnkStruct_027e09a4_54_Type3(this);
             break;
         default:
             break;

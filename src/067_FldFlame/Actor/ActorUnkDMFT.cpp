@@ -6,7 +6,7 @@
 DECL_PROFILE(ActorProfileUnkDMFT);
 
 Actor* ActorProfileUnkDMFT::Create() {
-    return new(HeapIndex_2) ActorUnkDMFT();
+    return new(HeapIndex_Actor) ActorUnkDMFT();
 }
 
 ActorProfileUnkDMFT::ActorProfileUnkDMFT() :

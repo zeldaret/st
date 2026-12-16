@@ -46,7 +46,7 @@ extern Sphere data_ov031_02113478;
 DECL_PROFILE(ActorProfileRupee);
 
 Actor* ActorProfileRupee::Create() {
-    return new(HeapIndex_2) ActorRupee();
+    return new(HeapIndex_Actor) ActorRupee();
 }
 
 ActorProfileRupee::ActorProfileRupee() :

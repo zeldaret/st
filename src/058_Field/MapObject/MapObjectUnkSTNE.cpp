@@ -11,7 +11,7 @@ static MapObject_10_Pot data_ov058_0215775c = MapObject_10_Pot();
 DECL_PROFILE(MapObjectProfileUnkSTNE);
 
 MapObject* MapObjectProfileUnkSTNE::Create() {
-    return new(HeapIndex_ITCM) MapObjectUnkSTNE();
+    return new(HeapIndex_MapObject) MapObjectUnkSTNE();
 }
 
 MapObjectProfileUnkSTNE::MapObjectProfileUnkSTNE() :

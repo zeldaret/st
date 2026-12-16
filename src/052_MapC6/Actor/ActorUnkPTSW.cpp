@@ -9,7 +9,7 @@
 DECL_PROFILE(ActorProfileUnkPTSW);
 
 Actor* ActorProfileUnkPTSW::Create() {
-    return new(HeapIndex_2) ActorUnkPTSW();
+    return new(HeapIndex_Actor) ActorUnkPTSW();
 }
 
 ActorProfileUnkPTSW::ActorProfileUnkPTSW() :

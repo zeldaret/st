@@ -960,7 +960,7 @@ from:0x021700fc kind:arm_call to:0x02011f3c module:main
 from:0x02170108 kind:arm_call to:0x0217014c module:overlay(94)
 from:0x0217011c kind:arm_call to:0x02099040 module:overlay(0)
 from:0x0217012c kind:arm_call_thumb to:0x020154d0 module:main
-from:0x02170144 kind:load to:0x02179c44 module:overlay(94)
+from:0x02170144 kind:load to:0x02179c3c add:0x8 module:overlay(94)
 from:0x02170148 kind:load to:0x02179c18 add:0x8 module:overlay(94)
 from:0x02170154 kind:arm_call to:0x02099b30 module:overlay(0)
 from:0x02170178 kind:arm_call to:0x0200f05c module:main
@@ -972,7 +972,7 @@ from:0x021701f0 kind:arm_call to:0x02080b34 module:overlay(0)
 from:0x021701fc kind:load to:0x02179cd8 add:0x8 module:overlay(94)
 from:0x02170200 kind:load to:0x0217afc0 module:overlay(94)
 from:0x02170204 kind:load to:0x021783dc module:overlay(94)
-from:0x02170208 kind:load to:0x02179c98 module:overlay(94)
+from:0x02170208 kind:load to:0x02179c90 add:0x8 module:overlay(94)
 from:0x02170214 kind:arm_call_thumb to:0x0209b2c8 module:overlay(0)
 from:0x021702b0 kind:arm_call to:0x02015e40 module:main
 from:0x021702c8 kind:arm_call to:0x02035590 module:main
@@ -992,12 +992,12 @@ from:0x021704d0 kind:arm_call to:0x0209b7c4 module:overlay(0)
 from:0x021704e0 kind:load to:0x0217afc0 module:overlay(94)
 from:0x021704e4 kind:load to:0x02179c10 module:overlay(94)
 from:0x021704e8 kind:load to:0x02179c08 module:overlay(94)
-from:0x021704ec kind:load to:0x0217b098 module:overlay(94)
+from:0x021704ec kind:load to:0x0217afc0 add:0xd8 module:overlay(94)
 from:0x021704f0 kind:load to:0x027e00f0 module:dtcm
 from:0x021704f4 kind:load to:0x027e09a4 module:dtcm
 from:0x021704f8 kind:load to:0x021783dc module:overlay(94)
 from:0x021704fc kind:load to:0x021783ec module:overlay(94)
-from:0x02170500 kind:load to:0x02179c78 module:overlay(94)
+from:0x02170500 kind:load to:0x02179c60 add:0x18 module:overlay(94)
 from:0x02170504 kind:load to:0x02179c60 module:overlay(94)
 from:0x02170548 kind:load to:0x01ffc6d4 module:itcm
 from:0x02170554 kind:arm_call to:0x02099140 module:overlay(0)

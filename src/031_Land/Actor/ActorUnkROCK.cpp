@@ -12,7 +12,7 @@ extern MtxFx33 data_027e0130;
 DECL_PROFILE(ActorProfileUnkROCK);
 
 Actor* ActorProfileUnkROCK::Create() {
-    return new(HeapIndex_2) ActorUnkROCK();
+    return new(HeapIndex_Actor) ActorUnkROCK();
 }
 
 // non-matching

@@ -8,7 +8,7 @@
 DECL_PROFILE(ActorProfileUnkMRDA);
 
 Actor* ActorProfileUnkMRDA::Create() {
-    return new(HeapIndex_2) ActorUnkMRDA();
+    return new(HeapIndex_Actor) ActorUnkMRDA();
 }
 
 ActorProfileUnkMRDA::ActorProfileUnkMRDA() :
@@ -21,7 +21,7 @@ ActorUnkMRDA::ActorUnkMRDA() {}
 DECL_PROFILE(ActorProfileUnkMRDO);
 
 Actor* ActorProfileUnkMRDO::Create() {
-    return new(HeapIndex_2) ActorUnkMRDO();
+    return new(HeapIndex_Actor) ActorUnkMRDO();
 }
 
 ActorProfileUnkMRDO::ActorProfileUnkMRDO() :

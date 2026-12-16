@@ -11,7 +11,7 @@
 DECL_PROFILE(ActorProfileUnkSHIT);
 
 Actor* ActorProfileUnkSHIT::Create() {
-    return new(HeapIndex_2) ActorUnkSHIT();
+    return new(HeapIndex_Actor) ActorUnkSHIT();
 }
 
 ActorProfileUnkSHIT::ActorProfileUnkSHIT() :

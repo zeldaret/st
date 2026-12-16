@@ -274,6 +274,8 @@ public:
 
     // itcm
     unk32 func_01ff9b50();
+    unk32 func_01ff9b64();
+    unk32 func_01ff9b78();
 
     // main
     void func_02018be0(unk32 param1);
@@ -282,6 +284,7 @@ public:
     void func_02018c90(unk32 param1);
     void func_02018d34();
     void func_02018d78(unk32 param1);
+    void func_02018f98();
     void func_020195a0(const char* param1, unk32 param2, unk32 param3, unk32 param4);
     void func_0201967c(unk32 param2, unk32 param3, unk32 param4, unk32 param5, unk32 param6);
     void func_02019538(unk32 param1, s16 param2);
@@ -295,8 +298,6 @@ public:
     void func_02019528();
     bool func_02019548();
     UnkStruct_func_02019590* func_02019590(unk16 param1, unk32 param2);
-    unk32 func_01ff9b64();
-    unk32 func_01ff9b78();
 
     // overlay 1
     void func_ov001_020bd514(unk32 param1, GameModeMgrCreateCallback createCallback, bool param3, bool param4);

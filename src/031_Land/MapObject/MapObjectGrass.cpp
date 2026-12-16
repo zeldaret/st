@@ -8,7 +8,7 @@
 DECL_PROFILE(MapObjectProfileGrass);
 
 MapObject* MapObjectProfileGrass::Create() {
-    return new(HeapIndex_ITCM) MapObjectGrass();
+    return new(HeapIndex_MapObject) MapObjectGrass();
 }
 
 // non-matching

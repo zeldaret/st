@@ -6,7 +6,7 @@
 DECL_PROFILE(ActorProfileUnkTCAM);
 
 Actor* ActorProfileUnkTCAM::Create() {
-    return new(HeapIndex_2) ActorUnkTCAM();
+    return new(HeapIndex_Actor) ActorUnkTCAM();
 }
 
 ActorProfileUnkTCAM::ActorProfileUnkTCAM() :

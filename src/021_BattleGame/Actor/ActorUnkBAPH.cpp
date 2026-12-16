@@ -6,7 +6,7 @@
 DECL_PROFILE(ActorProfileUnkBAPH);
 
 Actor* ActorProfileUnkBAPH::Create() {
-    return new(HeapIndex_2) ActorUnkBAPH();
+    return new(HeapIndex_Actor) ActorUnkBAPH();
 }
 
 ActorProfileUnkBAPH::ActorProfileUnkBAPH() :

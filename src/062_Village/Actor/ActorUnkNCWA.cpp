@@ -6,7 +6,7 @@
 DECL_PROFILE(ActorProfileUnkNCWA);
 
 Actor* ActorProfileUnkNCWA::Create() {
-    return new(HeapIndex_2) ActorUnkNCWA();
+    return new(HeapIndex_Actor) ActorUnkNCWA();
 }
 
 ActorProfileUnkNCWA::ActorProfileUnkNCWA() :

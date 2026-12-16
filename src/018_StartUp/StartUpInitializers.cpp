@@ -66,11 +66,11 @@ UnkStruct_ov000_020b504c::UnkStruct_ov000_020b504c() :
     MI_CpuClear32(this->mUnk_05C, sizeof(this->mUnk_05C));
 
     this->mUnk_06F = 0;
-    this->mUnk_000 = new(HeapIndex_Main) UnkStruct_ov000_020b504c_Sub3(0x21);
+    this->mUnk_000 = new(HeapIndex_System) UnkStruct_ov000_020b504c_Sub3(0x21);
 
     MI_CpuClear32(this->mUnk_00C, sizeof(this->mUnk_00C));
 
-    this->mUnk_000->func_ov000_020676f8("regular", 0);
+    this->mUnk_000->func_ov000_020676f8("regular", HeapIndex_System);
 
     for (int i = 0; i < ARRAY_LEN(this->mUnk_06C); i++) {
         this->mUnk_06C[i] = 0;
@@ -258,15 +258,15 @@ UnkStruct_0204a110_Sub7::UnkStruct_0204a110_Sub7() {
     this->mUnk_00 = 0;
     this->mUnk_01 = 0;
     this->mUnk_0C = data_027e0120;
-    this->mUnk_04 = new(HeapIndex_Main) UnkSystem2_UnkSubSystem9();
-    this->mUnk_08 = new(HeapIndex_Main) UnkStruct_0204a110_Sub7_08();
+    this->mUnk_04 = new(HeapIndex_System) UnkSystem2_UnkSubSystem9();
+    this->mUnk_08 = new(HeapIndex_System) UnkStruct_0204a110_Sub7_08();
 }
 
 UnkStruct_0204a110_Sub8::UnkStruct_0204a110_Sub8() {
     this->mUnk_00 = 1;
     this->mUnk_04 = 0;
     this->mUnk_08 = 0;
-    this->mUnk_0C = new(HeapIndex_Main) UnkSystem2_UnkSubSystem9();
+    this->mUnk_0C = new(HeapIndex_System) UnkSystem2_UnkSubSystem9();
 }
 
 UnkStruct_02049f04::UnkStruct_02049f04() {
@@ -393,8 +393,8 @@ UnkStruct_ov000_020b51b8::~UnkStruct_ov000_020b51b8() {
 }
 
 void UnkStruct_ov000_020b51b8::func_ov018_020c5940() {
-    this->mUnk_00 = new(HeapIndex_1) UnkStruct_ov000_020b51b8_00(&this->mUnk_08[0]);
-    this->mUnk_04 = new(HeapIndex_1) UnkStruct_ov000_020b51b8_04(&this->mUnk_08[1]);
+    this->mUnk_00 = new(HeapIndex_Main) UnkStruct_ov000_020b51b8_00(&this->mUnk_08[0]);
+    this->mUnk_04 = new(HeapIndex_Main) UnkStruct_ov000_020b51b8_04(&this->mUnk_08[1]);
 
     this->mUnk_00->vfunc_0C(0);
     this->mUnk_04->vfunc_0C(0);
@@ -449,7 +449,7 @@ UnkStruct_ov018_020c5ac0::UnkStruct_ov018_020c5ac0() {
 }
 
 UnkStruct_ov018_020c5ac0* UnkStruct_ov018_020c5ac0::Create() {
-    return new(HeapIndex_1) UnkStruct_ov018_020c5ac0();
+    return new(HeapIndex_Main) UnkStruct_ov018_020c5ac0();
 }
 
 void UnkStruct_ov018_020c5ac0::SetInstance() {

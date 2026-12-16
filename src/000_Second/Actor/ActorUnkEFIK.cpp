@@ -10,7 +10,7 @@
 DECL_PROFILE(ActorProfileUnkEFIK);
 
 Actor* ActorProfileUnkEFIK::Create() {
-    return new(HeapIndex_2) ActorUnkEFIK();
+    return new(HeapIndex_Actor) ActorUnkEFIK();
 }
 
 ActorProfileUnkEFIK::ActorProfileUnkEFIK() :

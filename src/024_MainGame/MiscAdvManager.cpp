@@ -8,7 +8,7 @@
 MiscAdvManager* gpMiscAdvManager = NULL;
 
 MiscAdvManager* MiscAdvManager::Create() {
-    return new(HeapIndex_1) MiscAdvManager();
+    return new(HeapIndex_Main) MiscAdvManager();
 }
 
 MiscAdvManager::MiscAdvManager() {

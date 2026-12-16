@@ -89,7 +89,7 @@ void UnkDataStruct4::func_ov024_020d26b0(unk32 param1) {
         }
     } else {
         for (UnkDataStruct4_14_2** ptr = this->mUnk_14; ptr != &this->mUnk_14[ARRAY_LEN(this->mUnk_14)]; ptr++) {
-            *ptr = new(HeapIndex_1) UnkDataStruct4_14_2();
+            *ptr = new(HeapIndex_Main) UnkDataStruct4_14_2();
         }
     }
 

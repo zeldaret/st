@@ -8,7 +8,7 @@ static const char data_ov063_021625b8[16] = "RMSF_wall";
 DECL_PROFILE(ActorProfileUnkRMSF);
 
 Actor* ActorProfileUnkRMSF::Create() {
-    return new(HeapIndex_2) ActorUnkRMSF();
+    return new(HeapIndex_Actor) ActorUnkRMSF();
 }
 
 ActorProfileUnkRMSF::ActorProfileUnkRMSF() :

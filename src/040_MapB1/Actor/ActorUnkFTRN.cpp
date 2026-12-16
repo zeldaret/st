@@ -11,7 +11,7 @@ THUMB_BEGIN
 DECL_PROFILE(ActorProfileUnkFTRN);
 
 Actor* ActorProfileUnkFTRN::Create() {
-    return new(HeapIndex_2) ActorUnkFTRN();
+    return new(HeapIndex_Actor) ActorUnkFTRN();
 }
 
 ActorProfileUnkFTRN::ActorProfileUnkFTRN() :

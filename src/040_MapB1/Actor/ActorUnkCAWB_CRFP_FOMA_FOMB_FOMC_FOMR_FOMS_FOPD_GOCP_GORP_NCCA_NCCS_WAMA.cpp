@@ -47,7 +47,7 @@ ActorUnkFOMS::ActorUnkFOMS() {}
 // --- Actor NCCA ---
 
 Actor* ActorProfileUnkNCCA::Create() {
-    return new(HeapIndex_2) ActorUnkNCCA();
+    return new(HeapIndex_Actor) ActorUnkNCCA();
 }
 
 ActorProfileUnkNCCA::ActorProfileUnkNCCA() :
@@ -58,7 +58,7 @@ ActorUnkNCCA::ActorUnkNCCA() {}
 // --- Actor WAMA ---
 
 Actor* ActorProfileUnkWAMA::Create() {
-    return new(HeapIndex_2) ActorUnkWAMA();
+    return new(HeapIndex_Actor) ActorUnkWAMA();
 }
 
 ActorProfileUnkWAMA::ActorProfileUnkWAMA() :
@@ -69,7 +69,7 @@ ActorUnkWAMA::ActorUnkWAMA() {}
 // --- Actor GORP ---
 
 Actor* ActorProfileUnkGORP::Create() {
-    return new(HeapIndex_2) ActorUnkGORP();
+    return new(HeapIndex_Actor) ActorUnkGORP();
 }
 
 ActorProfileUnkGORP::ActorProfileUnkGORP() :
@@ -80,7 +80,7 @@ ActorUnkGORP::ActorUnkGORP() {}
 // --- Actor GOCP ---
 
 Actor* ActorProfileUnkGOCP::Create() {
-    return new(HeapIndex_2) ActorUnkGOCP();
+    return new(HeapIndex_Actor) ActorUnkGOCP();
 }
 
 ActorProfileUnkGOCP::ActorProfileUnkGOCP() :
@@ -91,7 +91,7 @@ ActorUnkGOCP::ActorUnkGOCP() {}
 // --- Actor CAWB ---
 
 Actor* ActorProfileUnkCAWB::Create() {
-    return new(HeapIndex_2) ActorUnkCAWB();
+    return new(HeapIndex_Actor) ActorUnkCAWB();
 }
 
 ActorProfileUnkCAWB::ActorProfileUnkCAWB() :
@@ -102,7 +102,7 @@ ActorUnkCAWB::ActorUnkCAWB() {}
 // --- Actor FOPD ---
 
 Actor* ActorProfileUnkFOPD::Create() {
-    return new(HeapIndex_2) ActorUnkFOPD();
+    return new(HeapIndex_Actor) ActorUnkFOPD();
 }
 
 ActorProfileUnkFOPD::ActorProfileUnkFOPD() :
@@ -113,7 +113,7 @@ ActorUnkFOPD::ActorUnkFOPD() {}
 // --- Actor FOMA ---
 
 Actor* ActorProfileUnkFOMA::Create() {
-    return new(HeapIndex_2) ActorUnkFOMA();
+    return new(HeapIndex_Actor) ActorUnkFOMA();
 }
 
 ActorProfileUnkFOMA::ActorProfileUnkFOMA() :
@@ -124,7 +124,7 @@ ActorUnkFOMA::ActorUnkFOMA() {}
 // --- Actor FOMB ---
 
 Actor* ActorProfileUnkFOMB::Create() {
-    return new(HeapIndex_2) ActorUnkFOMB();
+    return new(HeapIndex_Actor) ActorUnkFOMB();
 }
 
 ActorProfileUnkFOMB::ActorProfileUnkFOMB() :
@@ -135,7 +135,7 @@ ActorUnkFOMB::ActorUnkFOMB() {}
 // --- Actor FOMC ---
 
 Actor* ActorProfileUnkFOMC::Create() {
-    return new(HeapIndex_2) ActorUnkFOMC();
+    return new(HeapIndex_Actor) ActorUnkFOMC();
 }
 
 ActorProfileUnkFOMC::ActorProfileUnkFOMC() :
@@ -146,7 +146,7 @@ ActorUnkFOMC::ActorUnkFOMC() {}
 // --- Actor FOMR ---
 
 Actor* ActorProfileUnkFOMR::Create() {
-    return new(HeapIndex_2) ActorUnkFOMR();
+    return new(HeapIndex_Actor) ActorUnkFOMR();
 }
 
 ActorProfileUnkFOMR::ActorProfileUnkFOMR() :
@@ -157,7 +157,7 @@ ActorUnkFOMR::ActorUnkFOMR() {}
 // --- Actor CRFP ---
 
 Actor* ActorProfileUnkCRFP::Create() {
-    return new(HeapIndex_2) ActorUnkCRFP();
+    return new(HeapIndex_Actor) ActorUnkCRFP();
 }
 
 ActorProfileUnkCRFP::ActorProfileUnkCRFP() :

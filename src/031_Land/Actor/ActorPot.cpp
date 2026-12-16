@@ -31,7 +31,7 @@ static PTMF<ActorPot> data_ov031_02114060[ActorPotState_Max] = {
 DECL_PROFILE(ActorProfilePot);
 
 Actor* ActorProfilePot::Create() {
-    return new(HeapIndex_2) ActorPot();
+    return new(HeapIndex_Actor) ActorPot();
 }
 
 ActorProfilePot::ActorProfilePot() :

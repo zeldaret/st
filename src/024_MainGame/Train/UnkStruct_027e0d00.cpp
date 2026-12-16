@@ -29,7 +29,7 @@ void UnkStruct_027e0d00::func_ov024_020d47c4(unk32* param1, unk32* param2, unk32
 }
 
 UnkStruct_027e0d00* UnkStruct_027e0d00::Create() {
-    return new(HeapIndex_1) UnkStruct_027e0d00();
+    return new(HeapIndex_Main) UnkStruct_027e0d00();
 }
 
 unk32 UnkStruct_027e0d00::func_ov024_020d485c(unk32 param1, unk32 param2) {
@@ -185,7 +185,7 @@ void UnkStruct_027e0d00::func_ov024_020d4d44() {
 void UnkStruct_027e0d00::func_ov024_020d4d6c(unk32 param1) {
     for (int i = 0; i < ARRAY_LEN(this->mUnk_0B0); i++) {
         if (func_ov026_020f4be0(param1, i)) {
-            this->mUnk_0B0[i] = new(HeapIndex_1) MapObjectProfile_Derived5(i);
+            this->mUnk_0B0[i] = new(HeapIndex_Main) MapObjectProfile_Derived5(i);
             this->mUnk_0B0[i]->func_ov000_020586b4(0, 0, 0, 0);
         }
     }

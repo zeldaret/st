@@ -27,7 +27,7 @@ DUMMY_RODATA();
 DUMMY_DATA(1);
 
 Actor* ActorProfileUnkTGTZ::Create() {
-    return new(HeapIndex_2) ActorUnkTGTZ();
+    return new(HeapIndex_Actor) ActorUnkTGTZ();
 }
 
 ActorProfileUnkTGTZ::ActorProfileUnkTGTZ() :

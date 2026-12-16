@@ -17,39 +17,113 @@ src/Main/Main.cpp:
 libs/nns/src/g3d/sbc.c:
     .text       start:0x0200c8cc end:0x0200e2ec
 
+src/Main/StartUp.cpp:
+    complete
+    .text       start:0x02011da0 end:0x02011e10
+
 src/Main/System/SysNew.cpp:
     complete
     .text       start:0x02011e10 end:0x0201200c
     .data       start:0x020434f0 end:0x02043550
 
 src/Main/System/SysFault.cpp:
-    .text       start:0x020127f0 end:0x02012b00
+    .text       start:0x0201200c end:0x02012b00
+    .data       start:0x02043550 end:0x02043684
+
+src/Main/code_02012b00.cpp:
+    .text       start:0x02012b00 end:0x02012fc4
+
+src/Main/UnkStruct_02011e10.cpp:
+    .text       start:0x02012fc4 end:0x02013184
+
+src/Main/code_02013184.cpp:
+    .text       start:0x02013184 end:0x020132c8
 
 src/Main/Game/Game.cpp:
     complete
-    .text       start:0x02013370 end:0x0201373c
+    .text       start:0x020132c8 end:0x02013768
+
+src/Main/UnkStruct_02049b18.cpp:
+    .text       start:0x02013768 end:0x02013a34
+
+src/Main/UnkStruct_02049b74.cpp:
+    .text       start:0x02013a34 end:0x02013b10
+
+src/Main/Input.cpp:
+    .text       start:0x02013b10 end:0x02013c24
+
+src/Main/UnkStruct_ov017_020c3f70_Base.cpp:
+    .text       start:0x02013c24 end:0x02014124
 
 src/Main/Player/TouchControl.cpp:
     complete
     .text       start:0x02014124 end:0x020144a0
 
+src/Main/UnkStruct_02011e10_2C.cpp:
+    .text       start:0x020144a0 end:0x0201472c
+
+src/Main/UnkStruct_02049a2c_1C.cpp:
+    .text       start:0x0201472c end:0x020147a8
+
 src/Main/System/OverlayManager.cpp:
     complete
     .text       start:0x020147a8 end:0x02014a10
+
+src/Main/UnkStruct_02049bac.cpp:
+    .text       start:0x02014a10 end:0x02014b54
+
+src/Main/UnkStruct_02049bd4.cpp:
+    .text       start:0x02014b54 end:0x02014f6c
+
+src/Main/UnkStruct_02049be0.cpp:
+    .text       start:0x02014f6c end:0x02015008
+
+src/Main/UnkStruct_PlayerGet_50.cpp:
+    .text       start:0x02015008 end:0x02015348
+
+src/Main/code_02015348.cpp:
+    .text       start:0x02015348 end:0x02015518
 
 src/Main/UnkFileSystem.cpp:
     .text       start:0x02015518 end:0x02015788
     .data       start:0x02043f00 end:0x02043f8c
 
+src/Main/System/code_02015788.cpp:
+    .text       start:0x02015788 end:0x02016384
+
 src/Main/System/Random.cpp:
     .text       start:0x02016384 end:0x02016404
+
+src/Main/code_02016404.cpp:
+    .text       start:0x02016404 end:0x020165b0
+
+src/Main/MapObjectProfile_Derived2_20_Base_18.cpp:
+    .text       start:0x020165b0 end:0x0201667c
 
 src/Main/LinkList.cpp:
     complete
     .text       start:0x0201667c end:0x02016798
 
+src/Main/UnkStruct_02049f8c.cpp:
+    .text       start:0x02016798 end:0x020167e0
+
+src/Main/code_020167e0.cpp:
+    .text       start:0x020167e0 end:0x02016edc
+
+src/Main/code_02016edc.cpp:
+    .text       start:0x02016edc end:0x020171e4
+
+src/Main/code_020171e4.cpp:
+    .text       start:0x020171e4 end:0x02017660
+
+src/Main/code_02017660.cpp:
+    .text       start:0x02017660 end:0x02017c3c
+
+src/Main/code_02017c3c.cpp:
+    .text       start:0x02017c3c end:0x02017e8c
+
 src/Main/func_02017ea4.cpp:
-    .text       start:0x02017ea4 end:0x02017f38
+    .text       start:0x02017e8c end:0x020182e4
 
 src/Main/Game/GameModeBase.cpp:
     complete
@@ -63,11 +137,77 @@ src/Main/UnkStruct_0204a060.cpp:
 
 src/Main/Game/GameModeManagerBase.cpp:
     complete
-    .text       start:0x0201847c end:0x02018bc4
+    .text       start:0x0201847c end:0x02018be0
     .data       start:0x0204405c end:0x0204409c
 
+src/Main/UnkStruct_0204a110.cpp:
+    .text       start:0x02018be0 end:0x020196fc
+
 src/Main/func_020196fc.cpp:
-    .text       start:0x020196fc end:0x02019934
+    .text       start:0x020196fc end:0x0201a800
+
+src/Main/UnkStruct_0204af1c.cpp:
+    .text       start:0x0201a800 end:0x0201b084
+
+src/Main/DisplayDebug.cpp:
+    .text       start:0x0201b084 end:0x0201b5c8
+
+src/Main/UnkStruct_0204e5f8.cpp:
+    .text       start:0x0201b5c8 end:0x0201ba3c
+
+src/Main/UnkStruct_0204a060_Base2.cpp:
+    .text       start:0x0201ba3c end:0x0201baec
+
+src/Main/UnkStruct_0204a060_Base.cpp:
+    .text       start:0x0201baec end:0x0201bdc0
+
+src/Main/UnkStruct_0204e640.cpp:
+    .text       start:0x0201bdc0 end:0x0201beb8
+
+src/Main/GameModeManagerBase_004.cpp:
+    .text       start:0x0201beb8 end:0x0201c450
+
+src/Main/UnkStruct_0204a110_Sub5.cpp:
+    .text       start:0x0201c450 end:0x0201c6cc
+
+src/Main/UnkStruct_0204a110_Sub3.cpp:
+    .text       start:0x0201c6cc end:0x0201c890
+
+src/Main/UnkStruct_0204a110_Sub2.cpp:
+    .text       start:0x0201c890 end:0x0201cd80
+
+src/Main/UnkStruct_0204a110_Sub4.cpp:
+    .text       start:0x0201cd80 end:0x0201ced8
+
+src/Main/UnkStruct_0204a110_Sub6.cpp:
+    .text       start:0x0201ced8 end:0x0201d628
+
+src/Main/UnkStruct_0204a110_Sub7.cpp:
+    .text       start:0x0201d628 end:0x0201de24
+
+src/Main/UnkStruct_0204a110_Sub8.cpp:
+    .text       start:0x0201de24 end:0x0201e6d0
+
+src/Main/UnkSystem2_UnkSubSystem9.cpp:
+    .text       start:0x0201e6d0 end:0x0201e9b4
+
+src/Main/UnkSubStruct1_Base.cpp:
+    .text       start:0x0201e9b4 end:0x0201eb4c
+
+src/Main/UnkStruct_0204a110_Sub7_08.cpp:
+    .text       start:0x0201eb4c end:0x0201ecd0
+
+src/Main/UnkSubStruct1_Derived1.cpp:
+    .text       start:0x0201ecd0 end:0x0201ee68
+
+src/Main/code_0201ee68.cpp:
+    .text       start:0x0201ee68 end:0x0201f1e8
+
+src/Main/UnkSystem2_UnkSubSystem5_Base.cpp:
+    .text       start:0x0201f1e8 end:0x0201f640
+
+src/Main/UnkSystem2_UnkSubSystem11_Derived2.cpp:
+    .text       start:0x0201f640 end:0x0201fca0
 
 libs/nitro/src/gx/gx_init.c:
     complete

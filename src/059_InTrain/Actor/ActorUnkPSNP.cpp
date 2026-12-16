@@ -8,7 +8,7 @@ THUMB_BEGIN
 DECL_PROFILE(ActorProfileUnkPSNP);
 
 Actor* ActorProfileUnkPSNP::Create() {
-    return new(HeapIndex_2) ActorUnkPSNP();
+    return new(HeapIndex_Actor) ActorUnkPSNP();
 }
 
 ActorProfileUnkPSNP::ActorProfileUnkPSNP() :

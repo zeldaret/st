@@ -6,7 +6,7 @@
 DECL_PROFILE(ActorProfileUnkSSFC);
 
 Actor* ActorProfileUnkSSFC::Create() {
-    return new(HeapIndex_2) ActorUnkSSFC();
+    return new(HeapIndex_Actor) ActorUnkSSFC();
 }
 
 ActorProfileUnkSSFC::ActorProfileUnkSSFC() :

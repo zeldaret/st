@@ -14,7 +14,7 @@ DECL_PROFILE(ActorProfileUnkRCFO);
 char* data_ov033_02121190[] = {"-", "☆", "tri", "sitaboko", "umbrella"};
 
 Actor* ActorProfileUnkRCFO::Create() {
-    return new(HeapIndex_2) ActorUnkRCFO();
+    return new(HeapIndex_Actor) ActorUnkRCFO();
 }
 
 ActorProfileUnkRCFO::ActorProfileUnkRCFO() :

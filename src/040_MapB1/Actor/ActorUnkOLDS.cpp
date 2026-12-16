@@ -12,7 +12,7 @@ THUMB_BEGIN
 DECL_PROFILE(ActorProfileUnkOLDS);
 
 Actor* ActorProfileUnkOLDS::Create() {
-    return new(HeapIndex_2) ActorUnkOLDS();
+    return new(HeapIndex_Actor) ActorUnkOLDS();
 }
 
 ActorProfileUnkOLDS::ActorProfileUnkOLDS() :

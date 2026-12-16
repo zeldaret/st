@@ -66,7 +66,7 @@ static const u32 sBMGSceneMap[] = {
 };
 
 UnkStruct_ov024_020d8694* UnkStruct_ov024_020d8694::Create(GameModeManagerBase_004* param1) {
-    return new(HeapIndex_1) UnkStruct_ov024_020d8694(param1);
+    return new(HeapIndex_Main) UnkStruct_ov024_020d8694(param1);
 }
 
 UnkStruct_ov024_020d8694::UnkStruct_ov024_020d8694(GameModeManagerBase_004* param1) :
@@ -76,8 +76,8 @@ UnkStruct_ov024_020d8694::UnkStruct_ov024_020d8694(GameModeManagerBase_004* para
     mUnk_434(NULL),
     mUnk_438(NULL),
     mUnk_43C(param1) {
-    this->mUnk_434 = new(HeapIndex_1) UnkSystem2_UnkSubSystem11_Derived2();
-    this->mUnk_438 = new(HeapIndex_1) UnkSystem2_UnkSubSystem5_Base_10();
+    this->mUnk_434 = new(HeapIndex_Main) UnkSystem2_UnkSubSystem11_Derived2();
+    this->mUnk_438 = new(HeapIndex_Main) UnkSystem2_UnkSubSystem5_Base_10();
     this->mUnk_438->vfunc_10(this->mUnk_434);
     this->mUnk_01C.func_ov024_020cb274(this->mUnk_434, this->mUnk_438);
     this->mUnk_188.func_ov024_020cb274(this->mUnk_434, this->mUnk_438);

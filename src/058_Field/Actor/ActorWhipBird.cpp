@@ -48,7 +48,7 @@ DECL_PROFILE(ActorProfileWhipBird);
 static UnkStruct_UnkWPBD_bss data_ov058_02157110;
 
 Actor* ActorProfileWhipBird::Create() {
-    return new(HeapIndex_2) ActorWhipBird();
+    return new(HeapIndex_Actor) ActorWhipBird();
 }
 
 ActorProfileWhipBird::ActorProfileWhipBird() :

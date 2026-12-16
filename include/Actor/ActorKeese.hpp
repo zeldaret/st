@@ -36,8 +36,6 @@ public:
 
     // data_ov032_0212251c
     /* 00 */ virtual bool vfunc_00(MapObject* param1) override;
-
-    MapObject* func_020170ac(VecFx32* param1);
 };
 
 class ActorKeese_2AC : public UnkStruct_ov031_Items_00 {

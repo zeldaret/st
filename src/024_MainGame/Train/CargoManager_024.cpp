@@ -6,7 +6,7 @@
 const UnkStruct_ov024_020d86a8 data_ov024_020d78b8 = {0};
 
 CargoManager* CargoManager::Create() {
-    return new(HeapIndex_1) CargoManager();
+    return new(HeapIndex_Main) CargoManager();
 }
 
 void CargoManager::SetCargo(unk32 type, unk32 amount) {

@@ -13,7 +13,7 @@
 DECL_PROFILE(MapObjectProfileUnkWDST);
 
 MapObject* MapObjectProfileUnkWDST::Create() {
-    return new(HeapIndex_ITCM) MapObjectUnkWDST();
+    return new(HeapIndex_MapObject) MapObjectUnkWDST();
 }
 
 MapObjectProfileUnkWDST::MapObjectProfileUnkWDST() :

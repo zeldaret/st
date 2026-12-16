@@ -12,7 +12,7 @@ static G3d_AnimTag data_ov063_021634b0 = {0, "RMSD", 0x00};
 DECL_PROFILE(ActorProfileUnkRMSD);
 
 Actor* ActorProfileUnkRMSD::Create() {
-    return new(HeapIndex_2) ActorUnkRMSD();
+    return new(HeapIndex_Actor) ActorUnkRMSD();
 }
 
 ActorProfileUnkRMSD::ActorProfileUnkRMSD() :

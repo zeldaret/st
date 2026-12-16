@@ -41,13 +41,8 @@ void UnkTitleCardSystem1::func_ov024_020cb284(unk32 param1, unk32 param2) {
     this->mUnk_134 = true;
     this->mUnk_010 = param2;
 
-    EntryINF1* pINF1 = data_ov000_020b504c.mUnk_000->func_ov000_02067a2c(param1);
-    u8 fontIndex     = pINF1->fontIndex;
-    if (fontIndex == FontIndex_04) {
-        fontIndex = FontIndex_DSZ2_msg;
-    }
-
-    this->mUnk_008->mUnk_1C.mUnk_04 = &data_ov000_020b4f84.mUnk_00[fontIndex].mUnk_14;
+    EntryINF1* pINF1                = data_ov000_020b504c.mUnk_000->func_ov000_02067a2c(param1);
+    this->mUnk_008->mUnk_1C.mUnk_04 = data_ov000_020b4f84.GetFontUnkStruct1(pINF1->fontIndex);
     this->vfunc_10();
     this->vfunc_0C();
 
@@ -86,7 +81,7 @@ void UnkTitleCardSystem1::func_ov024_020cb284(unk32 param1, unk32 param2) {
     sp0.x = temp_r6_2;
     sp0.y = temp_r5_3;
     this->mUnk_00C->func_ov000_02068798(&sp0);
-    this->mUnk_008->func_ov000_02062838(sp10.unk_00);
+    this->mUnk_008->func_ov000_02062838(sp10.mUnk_00);
 }
 
 //! TODO: fake match? see UnkStruct_func_02019590
@@ -97,9 +92,9 @@ void UnkTitleCardSystem1::func_ov024_020cb490(UnkDataStruct2* param1, unk32* par
     bool var_r2  = this->mUnk_010 == 1;
 
     if (this->mUnk_004 == 0x63) {
-        this->mUnk_008->func_ov000_020626e4(param1->unk_00, var_r2, param2, 0, 0, 0, arg7_val);
+        this->mUnk_008->func_ov000_020626e4(param1->mUnk_00, var_r2, param2, 0, 0, 0, arg7_val);
     } else {
-        this->mUnk_008->func_ov000_020626e4(param1->unk_00, var_r2, param2, 0, 1, 0, arg7_val);
+        this->mUnk_008->func_ov000_020626e4(param1->mUnk_00, var_r2, param2, 0, 1, 0, arg7_val);
     }
 
     ptr = data_0204a110.func_02019590(this->mUnk_004, this->vfunc_08());

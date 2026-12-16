@@ -74,7 +74,7 @@ static PTMF<ActorBomb> data_ov031_02112c38[ActorBombState_Max] = {
 DECL_PROFILE(ActorProfileBomb);
 
 Actor* ActorProfileBomb::Create() {
-    return new(HeapIndex_2) ActorBomb();
+    return new(HeapIndex_Actor) ActorBomb();
 }
 
 ActorProfileBomb::ActorProfileBomb() :

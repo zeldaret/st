@@ -64,7 +64,7 @@ void ActorItemTornado_17C::vfunc_00(unk32 param1, unk32 param2) {
 DECL_PROFILE(ActorProfileItemTornado);
 
 Actor* ActorProfileItemTornado::Create() {
-    return new(HeapIndex_2) ActorItemTornado();
+    return new(HeapIndex_Actor) ActorItemTornado();
 }
 
 ActorProfileItemTornado::ActorProfileItemTornado() :

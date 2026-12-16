@@ -659,9 +659,12 @@ public:
     /* 48 */ virtual void vfunc_48();
     /* 4C */
 
-    unk32 func_ov000_020691e0(void* param1);
+    void func_ov000_020686a4(void* param1);
+    void func_ov000_0206869c(void* param1);
+    void func_ov000_0206878c();
     void func_ov000_02068798(Vec2s* param1);
-    void func_ov000_02068798(void*, void*);
+    void func_ov000_02068fec();
+    unk32 func_ov000_020691e0(void* param1);
 };
 
 struct Font_UnkStruct1;
@@ -859,18 +862,6 @@ public:
     /* 04 */ virtual void vfunc_04() override;
 };
 
-class UnkStruct2 {
-public:
-    /* 00 */ unk32 mUnk_00;
-    /* 04 */ const char* mUnk_04;
-    /* 08 */ PAD(0x08, 0x10);
-    /* 10 */
-
-    UnkStruct2(const char* path, unk32 param2);
-    ~UnkStruct2();
-    void func_020154ec(const char* param1);
-};
-
 struct UnkResult {
     void* mUnk_00;
     void* mUnk_04;
@@ -885,17 +876,6 @@ struct UnkResult {
     ~UnkResult() {}
 
     void func_02017520(const char* nscrPath, const char* ncgrPath, const char* nclrPath);
-};
-
-struct UnkStruct_StackTitleScreen {
-    /* 00 */ unk32 pad[5];
-    /* 14 */
-
-    UnkStruct_StackTitleScreen(const char* path, unk32 param1);
-    ~UnkStruct_StackTitleScreen();
-
-    void func_ov000_02059270(unk32 param1, char* param2, unk32 param3);
-    void func_ov000_02059288(unk32 param1, char* param2, unk32 param3);
 };
 
 class MapObject;
@@ -1140,15 +1120,6 @@ struct UnkDataStruct1 {
     void SetUnk04(u8 param1) {
         this->mUnk_04 = param1;
     }
-};
-
-struct UnkDataStruct4_14_2;
-struct UnkDataStruct2 {
-    /* 00 */ UnkDataStruct4_14_2* unk_00;
-    /* 04 */
-
-    UnkDataStruct2(unk32 param1);
-    ~UnkDataStruct2();
 };
 
 #define UnkDataStruct4_14_Unk_Max 20

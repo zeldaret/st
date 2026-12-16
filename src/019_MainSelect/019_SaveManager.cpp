@@ -51,7 +51,7 @@ void SaveManager::func_ov019_020d08fc(unk32 param1, PTMF<SaveFile>::PTMFCallback
 }
 
 bool SaveManager::func_ov019_020d0964() {
-    this->mpSaveFile = new(HeapIndex_1) SaveFile();
+    this->mpSaveFile = new(HeapIndex_Main) SaveFile();
     data_02049b80.func_02013ee8(0, 1);
 
     if (this->mUnk_20A == 0) {

@@ -6,7 +6,7 @@
 DECL_PROFILE(ActorProfileUnkEFRP);
 
 Actor* ActorProfileUnkEFRP::Create() {
-    return new(HeapIndex_2) ActorUnkEFRP();
+    return new(HeapIndex_Actor) ActorUnkEFRP();
 }
 
 ActorProfileUnkEFRP::ActorProfileUnkEFRP() :

@@ -6,7 +6,7 @@
 DECL_PROFILE(ActorProfileUnkMAFI);
 
 Actor* ActorProfileUnkMAFI::Create() {
-    return new(HeapIndex_2) ActorUnkMAFI();
+    return new(HeapIndex_Actor) ActorUnkMAFI();
 }
 
 ActorProfileUnkMAFI::ActorProfileUnkMAFI() :

@@ -6,7 +6,7 @@
 DECL_PROFILE(ActorProfileUnkNAVI);
 
 Actor* ActorProfileUnkNAVI::Create() {
-    return new(HeapIndex_2) ActorUnkNAVI();
+    return new(HeapIndex_Actor) ActorUnkNAVI();
 }
 
 ActorProfileUnkNAVI::ActorProfileUnkNAVI() :

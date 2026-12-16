@@ -6,7 +6,7 @@
 DECL_PROFILE(ActorProfileUnkIBSP);
 
 Actor* ActorProfileUnkIBSP::Create() {
-    return new(HeapIndex_2) ActorUnkIBSP();
+    return new(HeapIndex_Actor) ActorUnkIBSP();
 }
 
 ActorProfileUnkIBSP::ActorProfileUnkIBSP() :

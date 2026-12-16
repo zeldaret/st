@@ -155,7 +155,7 @@ ActorProfileUnkZSRS::ActorProfileUnkZSRS() :
 DECL_PROFILE(ActorProfileUnkZLSL);
 
 Actor* ActorProfileUnkZLSL::Create() {
-    return new(HeapIndex_2) ActorUnkZLSL();
+    return new(HeapIndex_Actor) ActorUnkZLSL();
 }
 
 ActorProfileUnkZLSL::ActorProfileUnkZLSL() :

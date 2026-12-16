@@ -6,7 +6,7 @@
 DECL_PROFILE(MapObjectProfileUnkFLSP);
 
 MapObject* MapObjectProfileUnkFLSP::Create() {
-    return new(HeapIndex_2) MapObjectUnkFLSP();
+    return new(HeapIndex_MapObject) MapObjectUnkFLSP();
 }
 
 MapObjectProfileUnkFLSP::MapObjectProfileUnkFLSP() :
