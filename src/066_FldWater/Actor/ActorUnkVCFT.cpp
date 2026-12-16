@@ -975,7 +975,7 @@ static u16 data_ov066_02161d60[] = {0x30D0, 0x30B0, 0x0000, 0x0000};
 DECL_PROFILE(ActorProfileUnkVCFT);
 
 Actor* ActorProfileUnkVCFT::Create() {
-    return new(HeapIndex_2) ActorUnkVCFT();
+    return new(HeapIndex_Actor) ActorUnkVCFT();
 }
 
 ActorProfileUnkVCFT::ActorProfileUnkVCFT() :

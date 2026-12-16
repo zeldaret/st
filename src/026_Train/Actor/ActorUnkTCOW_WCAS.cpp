@@ -8,7 +8,7 @@
 DECL_PROFILE(ActorProfileUnkTCOW);
 
 Actor* ActorProfileUnkTCOW::Create() {
-    return new(HeapIndex_2) ActorUnkTCOW();
+    return new(HeapIndex_Actor) ActorUnkTCOW();
 }
 
 ActorProfileUnkTCOW::ActorProfileUnkTCOW() :
@@ -21,7 +21,7 @@ ActorUnkTCOW::ActorUnkTCOW() {}
 DECL_PROFILE(ActorProfileUnkWCAS);
 
 Actor* ActorProfileUnkWCAS::Create() {
-    return new(HeapIndex_2) ActorUnkWCAS();
+    return new(HeapIndex_Actor) ActorUnkWCAS();
 }
 
 ActorProfileUnkWCAS::ActorProfileUnkWCAS() :

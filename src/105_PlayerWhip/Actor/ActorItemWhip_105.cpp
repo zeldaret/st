@@ -6,7 +6,7 @@
 DECL_PROFILE(ActorProfileItemWhip);
 
 Actor* ActorProfileItemWhip::Create() {
-    return new(HeapIndex_2) ActorItemWhip();
+    return new(HeapIndex_Actor) ActorItemWhip();
 }
 
 ActorProfileItemWhip::ActorProfileItemWhip() :

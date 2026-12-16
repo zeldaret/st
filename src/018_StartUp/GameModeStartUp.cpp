@@ -104,9 +104,9 @@ void UnkStruct_02011e10::func_ov018_020c4a5c() {
     pLo       = (u8*) OS_GetArenaLo(0);
     pLo += allocSize;
 
-    pHi                        = (u8*) OS_GetMainArenaHi();
-    this->mUnk_00[HeapIndex_1] = NNS_FndCreateExpHeapEx(pLo, pHi - pLo, 2);
-    this->mUnk_5C              = func_020011f4(this->mUnk_00[HeapIndex_1]);
+    pHi                           = (u8*) OS_GetMainArenaHi();
+    this->mUnk_00[HeapIndex_Main] = NNS_FndCreateExpHeapEx(pLo, pHi - pLo, 2);
+    this->mUnk_5C                 = func_020011f4(this->mUnk_00[HeapIndex_Main]);
     OS_SetMainArenaLo((void*) pHi);
     this->mUnk_74 = 1;
 }

@@ -19,7 +19,7 @@ static const u32 data_ov000_020af574[] = {
 DECL_PROFILE(MapObjectProfileMiniBlocks);
 
 MapObject* MapObjectProfileMiniBlocks::Create() {
-    return new(HeapIndex_ITCM) MapObjectMiniBlocks();
+    return new(HeapIndex_MapObject) MapObjectMiniBlocks();
 }
 
 MapObjectProfileMiniBlocks::MapObjectProfileMiniBlocks() :

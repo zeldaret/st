@@ -185,7 +185,7 @@ MapObjectProfile_Derived1::~MapObjectProfile_Derived1() {
 
 void MapObjectProfile_Derived1::func_ov000_0209ccd8(unk32 param1, u32 param2) {
     if (this->mUnk_20[param1] == NULL) {
-        MapObjectProfile_Derived2_20* ptr       = new(HeapIndex_1) MapObjectProfile_Derived2_20(param2);
+        MapObjectProfile_Derived2_20* ptr       = new(HeapIndex_Main) MapObjectProfile_Derived2_20(param2);
         MapObjectProfile_Derived2_20** ppUnk_20 = this->mUnk_20;
         ppUnk_20[param1]                        = ptr;
         ppUnk_20[param1]->func_ov000_0209cfdc(0, 0);

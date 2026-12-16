@@ -10,7 +10,7 @@ static G3d_AnimTag data_ov031_02114ed0[0x2] = {
 DECL_PROFILE(ActorProfileUnkEFSB);
 
 Actor* ActorProfileUnkEFSB::Create() {
-    return new(HeapIndex_2) ActorUnkEFSB();
+    return new(HeapIndex_Actor) ActorUnkEFSB();
 }
 
 ActorProfileUnkEFSB::ActorProfileUnkEFSB() :

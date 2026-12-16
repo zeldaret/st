@@ -93,7 +93,7 @@ void ActorUnkSWBM_C8::vfunc_00(unk32 param1, unk32 param2) {
 DECL_PROFILE(ActorProfileUnkSWBM);
 
 Actor* ActorProfileUnkSWBM::Create() {
-    return new(HeapIndex_2) ActorUnkSWBM();
+    return new(HeapIndex_Actor) ActorUnkSWBM();
 }
 
 ActorProfileUnkSWBM::ActorProfileUnkSWBM() :

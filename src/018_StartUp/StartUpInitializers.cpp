@@ -393,8 +393,8 @@ UnkStruct_ov000_020b51b8::~UnkStruct_ov000_020b51b8() {
 }
 
 void UnkStruct_ov000_020b51b8::func_ov018_020c5940() {
-    this->mUnk_00 = new(HeapIndex_1) UnkStruct_ov000_020b51b8_00(&this->mUnk_08[0]);
-    this->mUnk_04 = new(HeapIndex_1) UnkStruct_ov000_020b51b8_04(&this->mUnk_08[1]);
+    this->mUnk_00 = new(HeapIndex_Main) UnkStruct_ov000_020b51b8_00(&this->mUnk_08[0]);
+    this->mUnk_04 = new(HeapIndex_Main) UnkStruct_ov000_020b51b8_04(&this->mUnk_08[1]);
 
     this->mUnk_00->vfunc_0C(0);
     this->mUnk_04->vfunc_0C(0);
@@ -449,7 +449,7 @@ UnkStruct_ov018_020c5ac0::UnkStruct_ov018_020c5ac0() {
 }
 
 UnkStruct_ov018_020c5ac0* UnkStruct_ov018_020c5ac0::Create() {
-    return new(HeapIndex_1) UnkStruct_ov018_020c5ac0();
+    return new(HeapIndex_Main) UnkStruct_ov018_020c5ac0();
 }
 
 void UnkStruct_ov018_020c5ac0::SetInstance() {

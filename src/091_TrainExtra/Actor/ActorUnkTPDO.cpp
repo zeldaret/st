@@ -6,7 +6,7 @@
 DECL_PROFILE(ActorProfileUnkTPDO);
 
 Actor* ActorProfileUnkTPDO::Create() {
-    return new(HeapIndex_2) ActorUnkTPDO();
+    return new(HeapIndex_Actor) ActorUnkTPDO();
 }
 
 ActorProfileUnkTPDO::ActorProfileUnkTPDO() :

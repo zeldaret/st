@@ -6,7 +6,7 @@
 DECL_PROFILE(ActorProfileUnkTMNC);
 
 Actor* ActorProfileUnkTMNC::Create() {
-    return new(HeapIndex_2) ActorUnkTMNC();
+    return new(HeapIndex_Actor) ActorUnkTMNC();
 }
 
 ActorProfileUnkTMNC::ActorProfileUnkTMNC() :

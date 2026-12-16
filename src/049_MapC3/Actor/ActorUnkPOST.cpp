@@ -6,7 +6,7 @@
 DECL_PROFILE(ActorProfileUnkPOST);
 
 Actor* ActorProfileUnkPOST::Create() {
-    return new(HeapIndex_2) ActorUnkPOST();
+    return new(HeapIndex_Actor) ActorUnkPOST();
 }
 
 ActorProfileUnkPOST::ActorProfileUnkPOST() :

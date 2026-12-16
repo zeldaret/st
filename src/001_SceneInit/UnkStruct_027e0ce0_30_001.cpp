@@ -59,23 +59,23 @@ UnkStruct_027e0ce0_30::UnkStruct_027e0ce0_30() {
 UnkStruct_027e0ce0_30::~UnkStruct_027e0ce0_30() {}
 
 void UnkStruct_027e0ce0_30::func_ov001_020bbf00(int index, unk32 param2) {
-    this->mUnk_08[index] = new(HeapIndex_1) UnkStruct_027e0ce0_30_08(param2);
+    this->mUnk_08[index] = new(HeapIndex_Main) UnkStruct_027e0ce0_30_08(param2);
 }
 
 void UnkStruct_027e0ce0_30::func_ov001_020bbf24(UnkStruct_027e0ce0_38* param1) {
-    this->mUnk_00 = new(HeapIndex_1) UnkStruct_027e0ce0_30_00(param1, NULL, 0x00, NULL, 0x00);
+    this->mUnk_00 = new(HeapIndex_Main) UnkStruct_027e0ce0_30_00(param1, NULL, 0x00, NULL, 0x00);
 }
 
 void UnkStruct_027e0ce0_30::func_ov001_020bbf50(UnkStruct_027e0ce0_3C* param1) {
-    this->mUnk_00 = new(HeapIndex_1) UnkStruct_027e0ce0_30_00(NULL, param1, 0x00, NULL, 0x00);
+    this->mUnk_00 = new(HeapIndex_Main) UnkStruct_027e0ce0_30_00(NULL, param1, 0x00, NULL, 0x00);
 }
 
 void UnkStruct_027e0ce0_30::func_ov001_020bbf7c(UnkStruct_027e0ce0_40* param1, PlayerLinkActor* param2,
                                                 PlayerActorBase* param3) {
-    this->mUnk_00 = new(HeapIndex_1) UnkStruct_027e0ce0_30_00(NULL, NULL, param1, param2, param3);
+    this->mUnk_00 = new(HeapIndex_Main) UnkStruct_027e0ce0_30_00(NULL, NULL, param1, param2, param3);
 
     if (gOverlayManager.IsPlayerSub()) {
-        this->mUnk_04 = new(HeapIndex_1) UnkStruct_027e0ce0_30_04();
+        this->mUnk_04 = new(HeapIndex_Main) UnkStruct_027e0ce0_30_04();
     }
 }
 

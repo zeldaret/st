@@ -25,7 +25,7 @@ extern MapObject_10 data_ov063_021649e8;
 DECL_PROFILE(MapObjectProfileUnkSWCR);
 
 MapObject* MapObjectProfileUnkSWCR::Create() {
-    return new(HeapIndex_ITCM) MapObjectUnkSWCR();
+    return new(HeapIndex_MapObject) MapObjectUnkSWCR();
 }
 
 MapObjectProfileUnkSWCR::MapObjectProfileUnkSWCR() :

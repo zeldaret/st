@@ -10,7 +10,7 @@
 DECL_PROFILE(ActorProfileUnkOBPC);
 
 Actor* ActorProfileUnkOBPC::Create() {
-    return new(HeapIndex_2) ActorUnkOBPC();
+    return new(HeapIndex_Actor) ActorUnkOBPC();
 }
 
 ActorProfileUnkOBPC::ActorProfileUnkOBPC() :

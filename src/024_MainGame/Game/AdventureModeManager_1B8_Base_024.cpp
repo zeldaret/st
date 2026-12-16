@@ -31,7 +31,7 @@ AdventureModeManager_1B8_Base::AdventureModeManager_1B8_Base(u8 bgType, bool par
     this->mIsTopScreen = param2;
     this->mUnk_10      = param4;
     this->mUnk_14      = GetUnkValue_ImplS(param3.mUnk_06, param4);
-    this->mUnk_18      = (u8*) ::operator new(this->mUnk_14, HeapIndex_1, 4);
+    this->mUnk_18      = (u8*) ::operator new(this->mUnk_14, HeapIndex_Main, 4);
     MI_CpuCopy16((void*) &param3, &this->mUnk_1C, sizeof(AdventureModeManager_1B8_Base_1C));
     this->func_ov024_020d0698();
 }

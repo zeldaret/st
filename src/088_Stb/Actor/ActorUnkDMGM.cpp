@@ -6,7 +6,7 @@
 DECL_PROFILE(ActorProfileUnkDMGM);
 
 Actor* ActorProfileUnkDMGM::Create() {
-    return new(HeapIndex_2) ActorUnkDMGM();
+    return new(HeapIndex_Actor) ActorUnkDMGM();
 }
 
 ActorProfileUnkDMGM::ActorProfileUnkDMGM() :

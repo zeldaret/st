@@ -6,7 +6,7 @@
 DECL_PROFILE(ActorProfileUnkWPCH);
 
 Actor* ActorProfileUnkWPCH::Create() {
-    return new(HeapIndex_2) ActorUnkWPCH();
+    return new(HeapIndex_Actor) ActorUnkWPCH();
 }
 
 ActorProfileUnkWPCH::ActorProfileUnkWPCH() :

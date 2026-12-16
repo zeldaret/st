@@ -14,7 +14,7 @@ void func_ov001_020bfcc0() {
     }
 
     if (!status) {
-        data_ov020_020e8544 = new(HeapIndex_1) UnkStruct_ov020_020e8544_Derived1();
+        data_ov020_020e8544 = new(HeapIndex_Main) UnkStruct_ov020_020e8544_Derived1();
     }
 }
 
@@ -28,7 +28,7 @@ void func_ov001_020bfcf0() {
     }
 
     if (!status) {
-        data_ov020_020e8544 = new(HeapIndex_1) UnkStruct_ov020_020e8544_Derived1();
+        data_ov020_020e8544 = new(HeapIndex_Main) UnkStruct_ov020_020e8544_Derived1();
     }
 }
 
@@ -42,7 +42,7 @@ void func_ov001_020bfd20() {
     }
 
     if (!status) {
-        data_ov020_020e8544 = new(HeapIndex_1) UnkStruct_ov020_020e8544_Derived2();
+        data_ov020_020e8544 = new(HeapIndex_Main) UnkStruct_ov020_020e8544_Derived2();
     }
 }
 
@@ -56,7 +56,7 @@ void func_ov001_020bfd54() {
     }
 
     if (!status) {
-        data_ov020_020e8544 = new(HeapIndex_1) UnkStruct_ov020_020e8544_Derived1();
+        data_ov020_020e8544 = new(HeapIndex_Main) UnkStruct_ov020_020e8544_Derived1();
     }
 }
 
@@ -69,7 +69,7 @@ void GameModeBattle::func_ov001_020bfd84(unk32 param1) {
             func_ov001_020bfd54();
             break;
         case 1:
-            data_ov020_020e8544 = new(HeapIndex_1) UnkStruct_ov020_020e8544_Derived1();
+            data_ov020_020e8544 = new(HeapIndex_Main) UnkStruct_ov020_020e8544_Derived1();
             break;
         default:
             break;

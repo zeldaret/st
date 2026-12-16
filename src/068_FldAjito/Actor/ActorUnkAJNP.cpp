@@ -8,7 +8,7 @@ THUMB_BEGIN
 DECL_PROFILE(ActorProfileUnkAJNP);
 
 Actor* ActorProfileUnkAJNP::Create() {
-    return new(HeapIndex_2) ActorUnkAJNP();
+    return new(HeapIndex_Actor) ActorUnkAJNP();
 }
 
 ActorProfileUnkAJNP::ActorProfileUnkAJNP() :

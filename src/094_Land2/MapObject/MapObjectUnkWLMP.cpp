@@ -6,7 +6,7 @@
 DECL_PROFILE(MapObjectProfileUnkWLMP);
 
 MapObject* MapObjectProfileUnkWLMP::Create() {
-    return new(HeapIndex_2) MapObjectUnkWLMP();
+    return new(HeapIndex_MapObject) MapObjectUnkWLMP();
 }
 
 MapObjectProfileUnkWLMP::MapObjectProfileUnkWLMP() :

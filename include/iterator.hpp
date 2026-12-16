@@ -76,7 +76,7 @@ public:
 
     // allocate and set pointers
     void Set(size_t arrayLength) {
-        void* ptr   = ::operator new(arrayLength, HeapIndex_1, 4);
+        void* ptr   = ::operator new(arrayLength, HeapIndex_Main, 4);
         this->begin = ptr;
         this->end   = (void*) ((u8*) ptr + arrayLength);
     }

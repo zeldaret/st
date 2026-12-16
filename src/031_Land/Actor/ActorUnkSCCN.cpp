@@ -8,7 +8,7 @@
 DECL_PROFILE(ActorProfileUnkSCCN);
 
 Actor* ActorProfileUnkSCCN::Create() {
-    return new(HeapIndex_2) ActorUnkSCCN();
+    return new(HeapIndex_Actor) ActorUnkSCCN();
 }
 
 ActorProfileUnkSCCN::ActorProfileUnkSCCN() :

@@ -13,7 +13,7 @@
 #include <nitro/mi.h>
 
 UnkStruct_027e09ac* UnkStruct_027e09ac::Create() {
-    return new(HeapIndex_1) UnkStruct_027e09ac();
+    return new(HeapIndex_Main) UnkStruct_027e09ac();
 }
 
 UnkStruct_027e09ac::UnkStruct_027e09ac() {

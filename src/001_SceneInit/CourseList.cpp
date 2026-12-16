@@ -24,8 +24,8 @@ CourseInitBinary::CourseInitBinary() {
 }
 
 UnkStruct_027e09a0::UnkStruct_027e09a0() {
-    this->mpCourseTable = (CourseListEntry**) ::operator new(SceneIndex_Max * 4, HeapIndex_1, 4);
-    this->mpCourseFile  = new(HeapIndex_1) UnkFileSystem5("Course/courselist.clb", 0x82, 0x01, 0x00);
+    this->mpCourseTable = (CourseListEntry**) ::operator new(SceneIndex_Max * 4, HeapIndex_Main, 4);
+    this->mpCourseFile  = new(HeapIndex_Main) UnkFileSystem5("Course/courselist.clb", 0x82, 0x01, 0x00);
     MI_CpuClear32(this->mUnk_08, sizeof(this->mUnk_08));
     this->InitCourseTable();
 }
@@ -39,7 +39,7 @@ UnkStruct_027e09a0::~UnkStruct_027e09a0() {
 }
 
 UnkStruct_027e09a0* UnkStruct_027e09a0::Create() {
-    return new(HeapIndex_1) UnkStruct_027e09a0();
+    return new(HeapIndex_Main) UnkStruct_027e09a0();
 }
 
 void UnkStruct_027e09a0::InitCourseTable() {

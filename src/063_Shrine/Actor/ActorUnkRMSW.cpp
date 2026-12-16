@@ -12,7 +12,7 @@ static G3d_AnimTag data_ov063_02163388 = {0, "RMSW", 0x00};
 DECL_PROFILE(ActorProfileUnkRMSW);
 
 Actor* ActorProfileUnkRMSW::Create() {
-    return new(HeapIndex_2) ActorUnkRMSW();
+    return new(HeapIndex_Actor) ActorUnkRMSW();
 }
 
 ActorProfileUnkRMSW::ActorProfileUnkRMSW() :

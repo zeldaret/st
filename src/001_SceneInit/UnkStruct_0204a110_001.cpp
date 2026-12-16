@@ -76,7 +76,7 @@ void UnkStruct_0204a110::func_ov001_020bd68c(void) {
 }
 
 UnkStruct_0204a088* UnkStruct_0204a088::Create() {
-    return new(HeapIndex_1) UnkStruct_0204a088();
+    return new(HeapIndex_Main) UnkStruct_0204a088();
 }
 
 UnkStruct_0204a088::UnkStruct_0204a088() :
@@ -103,7 +103,7 @@ void GameModeManagerBase_004::func_ov001_020bd734(const s16* param1) {
     unk32 uVar3 = data_0204999c.func_02013014();
 
     for (int i = 0; param1[i] != 0x3C; i++) {
-        this->mUnk_00[param1[i]] = new(HeapIndex_1) GameModeManagerBase_004_00(param1[i]);
+        this->mUnk_00[param1[i]] = new(HeapIndex_Main) GameModeManagerBase_004_00(param1[i]);
     }
 
     data_0204999c.func_020130d4(uVar3);

@@ -9,7 +9,7 @@
 DECL_PROFILE(ActorProfileUnkGORY);
 
 Actor* ActorProfileUnkGORY::Create() {
-    return new(HeapIndex_2) ActorUnkGORY();
+    return new(HeapIndex_Actor) ActorUnkGORY();
 }
 
 ActorProfileUnkGORY::ActorProfileUnkGORY() :

@@ -54,7 +54,7 @@ static PTMF<ActorRollingStone> data_ov031_02114aec[ActorRollingStoneState_Max] =
 DECL_PROFILE(ActorProfileRollingStone);
 
 Actor* ActorProfileRollingStone::Create() {
-    return new(HeapIndex_2) ActorRollingStone();
+    return new(HeapIndex_Actor) ActorRollingStone();
 }
 
 ActorProfileRollingStone::ActorProfileRollingStone() :

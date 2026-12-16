@@ -50,7 +50,7 @@ void SysDelete(void* ptr) {
 }
 
 void* func_02011f10(s32 length) {
-    return SysNew(data_0204999c.mUnk_00[HeapIndex_1], length, 4);
+    return SysNew(data_0204999c.mUnk_00[HeapIndex_Main], length, 4);
 }
 
 void* func_02011f30(s32 length) {
@@ -65,7 +65,7 @@ void* operator new(size_t length, uint id, uint alignment) {
 
     if (ptr == NULL) {
         switch (id) {
-            case HeapIndex_1:
+            case HeapIndex_Main:
                 GAME_ASSERT(ptr != NULL, 183, "%sノメモリガタリマセン.\nサイズ=%d\nノコリ =%d", data_0204372c[id], length,
                             func_020011f4(pHead));
                 break;

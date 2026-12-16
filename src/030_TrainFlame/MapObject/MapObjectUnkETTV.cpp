@@ -6,7 +6,7 @@
 DECL_PROFILE(MapObjectProfileUnkETTV);
 
 MapObject* MapObjectProfileUnkETTV::Create() {
-    return new(HeapIndex_2) MapObjectUnkETTV();
+    return new(HeapIndex_MapObject) MapObjectUnkETTV();
 }
 
 MapObjectProfileUnkETTV::MapObjectProfileUnkETTV() :

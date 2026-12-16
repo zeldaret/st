@@ -20,7 +20,7 @@ UnkFileSystem5::UnkFileSystem5() :
     this->mUnk_04    = NULL;
     this->mpFile     = NULL;
     this->mFileSize  = 0;
-    this->mHeapIndex = HeapIndex_1;
+    this->mHeapIndex = HeapIndex_Main;
     this->mUnk_12    = 0;
 }
 

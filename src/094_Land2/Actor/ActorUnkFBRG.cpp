@@ -22,7 +22,7 @@ char data_ov094_02177948[8] = ".zcb";
 DECL_PROFILE(ActorProfileUnkFBRG);
 
 Actor* ActorProfileUnkFBRG::Create() {
-    return new(HeapIndex_2) ActorUnkFBRG();
+    return new(HeapIndex_Actor) ActorUnkFBRG();
 }
 
 ActorProfileUnkFBRG::ActorProfileUnkFBRG() :

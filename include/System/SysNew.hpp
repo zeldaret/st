@@ -16,9 +16,9 @@ typedef u32 HeapIndex;
 typedef s16 HeapIndex16;
 enum HeapIndex_ {
     HeapIndex_System     = 0, // NNSFndHeapStamp_FRMH - "System Heap" ("システムヒープ")
-    HeapIndex_1          = 1, // NNSFndHeapStamp_EXPH - "Main Heap" ("メインヒープ")
-    HeapIndex_2          = 2, // NNSFndHeapStamp_UNSH - "NPC Heap" ("NPCヒープ")
-    HeapIndex_ITCM       = 3, // NNSFndHeapStamp_UNSH - "Map Object Heap" ("マップオブジェヒープ")
+    HeapIndex_Main       = 1, // NNSFndHeapStamp_EXPH - "Main Heap" ("メインヒープ")
+    HeapIndex_Actor      = 2, // NNSFndHeapStamp_UNSH - "NPC Heap" ("NPCヒープ")
+    HeapIndex_MapObject  = 3, // NNSFndHeapStamp_UNSH - "Map Object Heap" ("マップオブジェヒープ")
     HeapIndex_Event      = 4, // NNSFndHeapStamp_EXPH - "Event Heap" ("イベントヒープ")
     HeapIndex_Effect     = 5, // NNSFndHeapStamp_FRMH - "Effect Heap" ("エフェクトヒープ")
     HeapIndex_ExecWork   = 6, // NNSFndHeapStamp_FRMH - "Exec Work Heap" ("Execワークヒープ")

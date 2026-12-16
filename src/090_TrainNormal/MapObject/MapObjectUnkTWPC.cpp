@@ -6,7 +6,7 @@
 DECL_PROFILE(MapObjectProfileUnkTWPC);
 
 MapObject* MapObjectProfileUnkTWPC::Create() {
-    return new(HeapIndex_2) MapObjectUnkTWPC();
+    return new(HeapIndex_MapObject) MapObjectUnkTWPC();
 }
 
 MapObjectProfileUnkTWPC::MapObjectProfileUnkTWPC() :

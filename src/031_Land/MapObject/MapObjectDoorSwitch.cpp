@@ -11,7 +11,7 @@ static const s32 data_ov031_02115254 = UnkMapObjDoorInline1();
 DECL_PROFILE(MapObjectProfileDoorSwitch);
 
 MapObject* MapObjectProfileDoorSwitch::Create() {
-    return new(HeapIndex_ITCM) MapObjectDoorSwitch();
+    return new(HeapIndex_MapObject) MapObjectDoorSwitch();
 }
 
 MapObjectProfileDoorSwitch::MapObjectProfileDoorSwitch() :

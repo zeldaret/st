@@ -11,11 +11,11 @@ UnkStruct_ItemManager_20_04::UnkStruct_ItemManager_20_04() :
 UnkStruct_ItemManager_20_04::~UnkStruct_ItemManager_20_04() {}
 
 UnkStruct_ItemManager_20::UnkStruct_ItemManager_20() :
-    mUnk_00(new(HeapIndex_1) UnkStruct_ItemManager_20_00()),
-    mUnk_04(new(HeapIndex_1) UnkStruct_ItemManager_20_04()),
-    mUnk_08(new(HeapIndex_1) UnkStruct_ItemManager_20_08()),
-    mUnk_0C(new(HeapIndex_1) UnkStruct_ItemManager_20_0C()),
-    mUnk_10(new(HeapIndex_1) UnkStruct_ItemManager_20_10()) {
+    mUnk_00(new(HeapIndex_Main) UnkStruct_ItemManager_20_00()),
+    mUnk_04(new(HeapIndex_Main) UnkStruct_ItemManager_20_04()),
+    mUnk_08(new(HeapIndex_Main) UnkStruct_ItemManager_20_08()),
+    mUnk_0C(new(HeapIndex_Main) UnkStruct_ItemManager_20_0C()),
+    mUnk_10(new(HeapIndex_Main) UnkStruct_ItemManager_20_10()) {
     UnkStruct_027e0d38::Create(this->mUnk_00);
     UnkStruct_027e0d2c::Create(this->mUnk_04);
     UnkStruct_027e0d30::Create(this->mUnk_08);

@@ -6,7 +6,7 @@
 DECL_PROFILE(MapObjectProfileUnkGATE);
 
 MapObject* MapObjectProfileUnkGATE::Create() {
-    return new(HeapIndex_2) MapObjectUnkGATE();
+    return new(HeapIndex_MapObject) MapObjectUnkGATE();
 }
 
 MapObjectProfileUnkGATE::MapObjectProfileUnkGATE() :

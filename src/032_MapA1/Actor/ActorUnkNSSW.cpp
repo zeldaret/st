@@ -36,7 +36,7 @@ static const char data_ov032_02121ee4[16] = "muchi_sword";
 DECL_PROFILE(ActorProfileUnkNSSW);
 
 Actor* ActorProfileUnkNSSW::Create() {
-    return new(HeapIndex_2) ActorUnkNSSW();
+    return new(HeapIndex_Actor) ActorUnkNSSW();
 }
 
 ActorProfileUnkNSSW::ActorProfileUnkNSSW() :

@@ -99,7 +99,7 @@ void ActorManager::func_ov001_020bb018(ZOBHeader* pHeader) {
         delete this->mActorTable;
     }
 
-    this->mActorTable    = (Actor**) ::operator new(allocCount * 4, HeapIndex_1);
+    this->mActorTable    = (Actor**) ::operator new(allocCount * 4, HeapIndex_Main);
     this->mActorTableEnd = (Actor**) ((uintptr_t) this->mActorTable + allocCount * 4);
 
     MI_CpuClear32(this->mActorTable, (this->mActorTableEnd - this->mActorTable) * 4);

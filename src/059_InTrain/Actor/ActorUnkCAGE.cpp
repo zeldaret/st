@@ -6,7 +6,7 @@
 DECL_PROFILE(ActorProfileUnkCAGE);
 
 Actor* ActorProfileUnkCAGE::Create() {
-    return new(HeapIndex_2) ActorUnkCAGE();
+    return new(HeapIndex_Actor) ActorUnkCAGE();
 }
 
 ActorProfileUnkCAGE::ActorProfileUnkCAGE() :

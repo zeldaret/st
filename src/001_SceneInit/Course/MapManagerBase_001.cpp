@@ -313,11 +313,11 @@ void MapManagerBase::func_ov001_020b8b94(ZMBEntryARAB* pARAB) {
     UnkStruct_027e0cd8_0C_Base_148_00_Base* ptr = NULL;
 
     if (pARAB->unk_0C == 1) {
-        ptr = new(HeapIndex_1) UnkStruct_027e0cd8_0C_Base_148_02(pARAB);
+        ptr = new(HeapIndex_Main) UnkStruct_027e0cd8_0C_Base_148_02(pARAB);
     } else if (pARAB->unk_0D == 1) {
-        ptr = new(HeapIndex_1) UnkStruct_027e0cd8_0C_Base_148_01(pARAB);
+        ptr = new(HeapIndex_Main) UnkStruct_027e0cd8_0C_Base_148_01(pARAB);
     } else {
-        ptr = new(HeapIndex_1) UnkStruct_027e0cd8_0C_Base_148_00(pARAB);
+        ptr = new(HeapIndex_Main) UnkStruct_027e0cd8_0C_Base_148_00(pARAB);
     }
 
     this->mUnk_148.push_back(ptr);
@@ -449,7 +449,7 @@ void MapManagerBase::InitSkybox() {
 
 void MapManagerBase::func_ov001_020b8e24() {
     if (this->mUnk_110 == 7 && this->mUnk_098 == NULL) {
-        this->mUnk_098 = new(HeapIndex_1) UnkStruct_027e0cd8_0C_Base_98();
+        this->mUnk_098 = new(HeapIndex_Main) UnkStruct_027e0cd8_0C_Base_98();
     }
 }
 

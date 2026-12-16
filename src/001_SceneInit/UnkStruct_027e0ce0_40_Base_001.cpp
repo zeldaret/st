@@ -5,8 +5,8 @@ UnkStruct_027e0ce0_40_Base::UnkStruct_027e0ce0_40_Base(unk32 param1, void* param
     mUnk_000(param1),
     mUnk_004(param2),
     mpItemManager(pItemMgr),
-    mUnk_074(param1 == -1 ? new(HeapIndex_1) UnkStruct_027e0ce0_40_Base_74() : NULL),
-    mUnk_078(param1 == -1 ? new(HeapIndex_1) UnkStruct_027e0ce0_40_Base_78() : NULL),
+    mUnk_074(param1 == -1 ? new(HeapIndex_Main) UnkStruct_027e0ce0_40_Base_74() : NULL),
+    mUnk_078(param1 == -1 ? new(HeapIndex_Main) UnkStruct_027e0ce0_40_Base_78() : NULL),
     mUnk_07C(param1),
     mUnk_094(param1),
     mUnk_104(0) {

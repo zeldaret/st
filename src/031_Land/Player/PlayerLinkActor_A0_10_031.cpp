@@ -15,7 +15,7 @@ THUMB_BEGIN
 PlayerLinkActor_A0_10::PlayerLinkActor_A0_10() :
     mUnk_04(0),
     mUnk_08(true),
-    mUnk_14(gOverlayManager.IsPlayerPhantom() ? new(HeapIndex_1) PlayerLinkActor_A0_10_14() : NULL) {
+    mUnk_14(gOverlayManager.IsPlayerPhantom() ? new(HeapIndex_Main) PlayerLinkActor_A0_10_14() : NULL) {
     this->func_ov031_020e076c();
 }
 

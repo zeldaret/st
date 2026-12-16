@@ -67,7 +67,7 @@ static PTMF<ActorKeese> data_ov032_021225dc[ActorKeeseState_Max] = {
 DECL_PROFILE(ActorProfileKeese);
 
 Actor* ActorProfileKeese::Create() {
-    return new(HeapIndex_2) ActorKeese();
+    return new(HeapIndex_Actor) ActorKeese();
 }
 
 ActorProfileKeese::ActorProfileKeese() :

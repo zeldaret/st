@@ -88,7 +88,7 @@ void UnkStruct_027e0ce0_34::func_ov001_020bf2b8(bool param1) {
 
         SceneIndex sceneIndex = func_ov000_0205c984();
         this->mUnk_F0         = func_ov026_020f4c9c(sceneIndex);
-        this->mUnk_20         = new(HeapIndex_1) UnkStruct_027e0ce0_34_20();
+        this->mUnk_20         = new(HeapIndex_Main) UnkStruct_027e0ce0_34_20();
     }
 }
 
