@@ -5,14 +5,14 @@
 const s16 data_ov025_020c5a0c[] = {0x0016, 0x003C};
 
 GameModeManagerBase* TitleScreenManager::Create(UnkStruct_0204a110_Sub2* param1) {
-    return new(HeapIndex_1) TitleScreenManager(param1);
+    return new(HeapIndex_Main) TitleScreenManager(param1);
 }
 
 void TitleScreenManager::vfunc_14() {
     this->mUnk_004.func_ov001_020bd734(data_ov025_020c5a0c);
     this->mUnk_004.func_0201c00c(0x24, 1);
 
-    TitleScreen* pTitleScreen = new(HeapIndex_1) TitleScreen();
+    TitleScreen* pTitleScreen = new(HeapIndex_Main) TitleScreen();
     this->mpGameMode          = (GameModeBase*) pTitleScreen;
     this->mUnk_104.Append(pTitleScreen);
     pTitleScreen->vfunc_18();

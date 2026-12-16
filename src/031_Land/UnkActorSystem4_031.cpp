@@ -54,7 +54,7 @@ void UnkActorSystem4::func_ov031_020f7864(ItemId itemId) {
 }
 
 void UnkActorSystem4::func_ov031_020f7a20() {
-    this->mUnk_60 = ::operator new(0x3F68, HeapIndex_1);
+    this->mUnk_60 = ::operator new(0x3F68, HeapIndex_Main);
 }
 
 void UnkActorSystem4::func_ov031_020f7a44() {

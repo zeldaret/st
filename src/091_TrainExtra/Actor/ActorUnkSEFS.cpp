@@ -6,7 +6,7 @@
 DECL_PROFILE(ActorProfileUnkSEFS);
 
 Actor* ActorProfileUnkSEFS::Create() {
-    return new(HeapIndex_2) ActorUnkSEFS();
+    return new(HeapIndex_Actor) ActorUnkSEFS();
 }
 
 ActorProfileUnkSEFS::ActorProfileUnkSEFS() :

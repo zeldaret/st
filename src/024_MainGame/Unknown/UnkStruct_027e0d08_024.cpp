@@ -26,7 +26,7 @@ UnkStruct_027e0d08::~UnkStruct_027e0d08() {
 }
 
 UnkStruct_027e0d08* UnkStruct_027e0d08::Create() {
-    return new(HeapIndex_1) UnkStruct_027e0d08();
+    return new(HeapIndex_Main) UnkStruct_027e0d08();
 }
 
 void UnkStruct_027e0d08::func_ov024_020d5d10(unk32 param1) {

@@ -6,7 +6,7 @@
 DECL_PROFILE(ActorProfileUnkDSSN);
 
 Actor* ActorProfileUnkDSSN::Create() {
-    return new(HeapIndex_2) ActorUnkDSSN();
+    return new(HeapIndex_Actor) ActorUnkDSSN();
 }
 
 ActorProfileUnkDSSN::ActorProfileUnkDSSN() :

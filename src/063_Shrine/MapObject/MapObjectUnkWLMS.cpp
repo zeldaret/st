@@ -47,7 +47,7 @@ CellAnimObject data_ov063_0216458c;
 DECL_PROFILE(MapObjectProfileUnkWLMS);
 
 MapObject* MapObjectProfileUnkWLMS::Create() {
-    return new(HeapIndex_ITCM) MapObjectUnkWLMS();
+    return new(HeapIndex_MapObject) MapObjectUnkWLMS();
 }
 
 // non-matching (also dtor is non-matching)

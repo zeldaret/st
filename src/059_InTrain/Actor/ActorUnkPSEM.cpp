@@ -6,7 +6,7 @@
 DECL_PROFILE(ActorProfileUnkPSEM);
 
 Actor* ActorProfileUnkPSEM::Create() {
-    return new(HeapIndex_2) ActorUnkPSEM();
+    return new(HeapIndex_Actor) ActorUnkPSEM();
 }
 
 ActorProfileUnkPSEM::ActorProfileUnkPSEM() :

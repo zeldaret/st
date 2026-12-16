@@ -3,6 +3,10 @@
 #include <nitro/os.h>
 #include <stdarg.h>
 
+#define GAME_ASSERT(cond, line, msg, ...)                                                    \
+    (!(cond) ? data_02049984.PrintAssert(__FILE__, (line), (msg), __VA_ARGS__) : ((void) 0))
+#define ASSERT(cond, msg, ...) GAME_ASSERT(cond, __LINE__, msg, __VA_ARGS__)
+
 typedef enum ErrorType {
     /* 0 */ ErrorType_Assert,
     /* 1 */ ErrorType_Exception,

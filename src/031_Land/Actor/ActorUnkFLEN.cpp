@@ -10,7 +10,7 @@ static const ActorId data_ov031_02110b94[] = {ActorId_ChuChu};
 DECL_PROFILE(ActorProfileUnkFLEN);
 
 Actor* ActorProfileUnkFLEN::Create() {
-    return new(HeapIndex_2) ActorUnkFLEN();
+    return new(HeapIndex_Actor) ActorUnkFLEN();
 }
 
 ActorProfileUnkFLEN::ActorProfileUnkFLEN() :

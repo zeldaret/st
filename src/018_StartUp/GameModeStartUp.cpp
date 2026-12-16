@@ -74,9 +74,9 @@ void UnkStruct_02011e10::func_ov018_020c4980() {
 
     this->mUnk_00[HeapIndex_System] = NNS_FndCreateFrmHeapEx(arenaLo, arenaHi - arenaLo, 2);
     unk32 length                    = func_0202d624(NULL, 0);
-    void* ptr                       = ::operator new(length, 0, 4);
+    void* ptr                       = ::operator new(length, HeapIndex_System, 4);
     func_0202d624(ptr, length);
-    ptr         = ::operator new(0xBE000, 0, 4);
+    ptr         = ::operator new(0xBE000, HeapIndex_System, 4);
     void* uVar3 = NNS_SndHeapCreate(ptr, 0xBE000);
 
     this->mUnk_24[0] = (unk32) uVar3;
@@ -104,9 +104,9 @@ void UnkStruct_02011e10::func_ov018_020c4a5c() {
     pLo       = (u8*) OS_GetArenaLo(0);
     pLo += allocSize;
 
-    pHi                        = (u8*) OS_GetMainArenaHi();
-    this->mUnk_00[HeapIndex_1] = NNS_FndCreateExpHeapEx(pLo, pHi - pLo, 2);
-    this->mUnk_5C              = func_020011f4(this->mUnk_00[HeapIndex_1]);
+    pHi                           = (u8*) OS_GetMainArenaHi();
+    this->mUnk_00[HeapIndex_Main] = NNS_FndCreateExpHeapEx(pLo, pHi - pLo, 2);
+    this->mUnk_5C                 = func_020011f4(this->mUnk_00[HeapIndex_Main]);
     OS_SetMainArenaLo((void*) pHi);
     this->mUnk_74 = 1;
 }

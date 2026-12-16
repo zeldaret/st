@@ -10,7 +10,7 @@
 THUMB_BEGIN
 
 GameModeManagerBase* GameModeManagerBase::Create(UnkStruct_0204a110_Sub2* param1) {
-    return new(HeapIndex_1) GameModeManagerBase(param1);
+    return new(HeapIndex_Main) GameModeManagerBase(param1);
 }
 
 GameModeManagerBase::GameModeManagerBase(UnkStruct_0204a110_Sub2* param1) :

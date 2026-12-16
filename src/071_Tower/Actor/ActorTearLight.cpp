@@ -47,7 +47,7 @@ static ActorTearLight_UnkStruct data_ov071_02164d08       = {.fct = &ActorTearLi
 DECL_PROFILE(ActorProfileTearLight);
 
 Actor* ActorProfileTearLight::Create() {
-    return new(HeapIndex_2) ActorTearLight();
+    return new(HeapIndex_Actor) ActorTearLight();
 }
 
 ActorProfileTearLight::ActorProfileTearLight() :

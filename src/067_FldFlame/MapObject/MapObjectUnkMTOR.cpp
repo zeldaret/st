@@ -6,7 +6,7 @@
 DECL_PROFILE(MapObjectProfileUnkMTOR);
 
 MapObject* MapObjectProfileUnkMTOR::Create() {
-    return new(HeapIndex_2) MapObjectUnkMTOR();
+    return new(HeapIndex_MapObject) MapObjectUnkMTOR();
 }
 
 MapObjectProfileUnkMTOR::MapObjectProfileUnkMTOR() :

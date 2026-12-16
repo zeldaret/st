@@ -8,7 +8,7 @@
 DECL_PROFILE(ActorProfileUnkSOLB);
 
 Actor* ActorProfileUnkSOLB::Create() {
-    return new(HeapIndex_2) ActorUnkSOLB();
+    return new(HeapIndex_Actor) ActorUnkSOLB();
 }
 
 ActorProfileUnkSOLB::ActorProfileUnkSOLB() :
@@ -21,7 +21,7 @@ ActorUnkSOLB::ActorUnkSOLB() {}
 DECL_PROFILE(ActorProfileUnkSOLC);
 
 Actor* ActorProfileUnkSOLC::Create() {
-    return new(HeapIndex_2) ActorUnkSOLC();
+    return new(HeapIndex_Actor) ActorUnkSOLC();
 }
 
 ActorProfileUnkSOLC::ActorProfileUnkSOLC() :
@@ -34,7 +34,7 @@ ActorUnkSOLC::ActorUnkSOLC() {}
 DECL_PROFILE(ActorProfileUnkSOLD);
 
 Actor* ActorProfileUnkSOLD::Create() {
-    return new(HeapIndex_2) ActorUnkSOLD();
+    return new(HeapIndex_Actor) ActorUnkSOLD();
 }
 
 ActorProfileUnkSOLD::ActorProfileUnkSOLD() :

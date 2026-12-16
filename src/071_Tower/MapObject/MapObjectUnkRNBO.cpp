@@ -6,7 +6,7 @@
 DECL_PROFILE(MapObjectProfileUnkRNBO);
 
 MapObject* MapObjectProfileUnkRNBO::Create() {
-    return new(HeapIndex_2) MapObjectUnkRNBO();
+    return new(HeapIndex_MapObject) MapObjectUnkRNBO();
 }
 
 MapObjectProfileUnkRNBO::MapObjectProfileUnkRNBO() :

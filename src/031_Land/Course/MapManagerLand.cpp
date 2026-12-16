@@ -120,7 +120,7 @@ void MapManagerLand::func_ov031_020d88c0() {
         }
 
         if (sp10 == var_r8) {
-            this->mUnk_160[var_r8] = new(HeapIndex_1) UnkSystem3(0, 0x9B, 1, 1);
+            this->mUnk_160[var_r8] = new(HeapIndex_Main) UnkSystem3(0, 0x9B, 1, 1);
             this->mUnk_160[var_r8]->Reset((void*) data_ov031_0211298c[temp_r5]);
             this->mUnk_160[var_r8]->func_0201541c(data_ov031_02112948[var_r8], 0x10);
         }
@@ -137,8 +137,8 @@ void MapManagerLand::func_ov031_020d88c0() {
 
                 UnkFileSystem3 sp14((const char*) sp24);
 
-                this->mUnk_170[var_r8][var_r9] =
-                    new(HeapIndex_1) ModelRender_UnkSystem1_Derived2(func_ov000_0205ac34(&sp14, 0), this->mSceneRender.mpModel);
+                this->mUnk_170[var_r8][var_r9] = new(HeapIndex_Main)
+                    ModelRender_UnkSystem1_Derived2(func_ov000_0205ac34(&sp14, 0), this->mSceneRender.mpModel);
                 this->mSceneRender.func_ov000_02057c98(&this->mUnk_170[var_r8][var_r9]->mUnk_00);
             }
         }

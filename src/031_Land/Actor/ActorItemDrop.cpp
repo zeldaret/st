@@ -28,7 +28,7 @@ static const u32 data_ov031_02110bc8[] = {
 DECL_PROFILE(ActorProfileArrowDrop);
 
 Actor* ActorProfileArrowDrop::Create() {
-    return new(HeapIndex_2) ActorItemDrop();
+    return new(HeapIndex_Actor) ActorItemDrop();
 }
 
 ActorProfileArrowDrop::ActorProfileArrowDrop() :
@@ -39,7 +39,7 @@ ActorProfileArrowDrop::ActorProfileArrowDrop() :
 DECL_PROFILE(ActorProfileBombDrop);
 
 Actor* ActorProfileBombDrop::Create() {
-    return new(HeapIndex_2) ActorItemDrop();
+    return new(HeapIndex_Actor) ActorItemDrop();
 }
 
 ActorProfileBombDrop::ActorProfileBombDrop() :
@@ -50,7 +50,7 @@ ActorProfileBombDrop::ActorProfileBombDrop() :
 DECL_PROFILE(ActorProfileRedPotionDrop);
 
 Actor* ActorProfileRedPotionDrop::Create() {
-    return new(HeapIndex_2) ActorItemDrop();
+    return new(HeapIndex_Actor) ActorItemDrop();
 }
 
 ActorProfileRedPotionDrop::ActorProfileRedPotionDrop() :
@@ -61,7 +61,7 @@ ActorProfileRedPotionDrop::ActorProfileRedPotionDrop() :
 DECL_PROFILE(ActorProfileTreasureDrop);
 
 Actor* ActorProfileTreasureDrop::Create() {
-    return new(HeapIndex_2) ActorItemDrop();
+    return new(HeapIndex_Actor) ActorItemDrop();
 }
 
 ActorProfileTreasureDrop::ActorProfileTreasureDrop() :

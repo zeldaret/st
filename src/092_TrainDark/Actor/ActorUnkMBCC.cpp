@@ -6,7 +6,7 @@
 DECL_PROFILE(ActorProfileUnkMBCC);
 
 Actor* ActorProfileUnkMBCC::Create() {
-    return new(HeapIndex_2) ActorUnkMBCC();
+    return new(HeapIndex_Actor) ActorUnkMBCC();
 }
 
 ActorProfileUnkMBCC::ActorProfileUnkMBCC() :

@@ -76,7 +76,7 @@ static PTMF<ActorUnkSTTG> data_ov094_02177624[ActorUnkSTTGState_Max] = {
 };
 
 Actor* ActorProfileUnkSTTG::Create() {
-    return new(HeapIndex_2) ActorUnkSTTG();
+    return new(HeapIndex_Actor) ActorUnkSTTG();
 }
 
 ActorProfileUnkSTTG::ActorProfileUnkSTTG() :

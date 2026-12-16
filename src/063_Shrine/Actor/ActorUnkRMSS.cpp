@@ -8,7 +8,7 @@ static const char data_ov063_021625f8[16] = "RMSS_wall";
 DECL_PROFILE(ActorProfileUnkRMSS);
 
 Actor* ActorProfileUnkRMSS::Create() {
-    return new(HeapIndex_2) ActorUnkRMSS();
+    return new(HeapIndex_Actor) ActorUnkRMSS();
 }
 
 ActorProfileUnkRMSS::ActorProfileUnkRMSS() :

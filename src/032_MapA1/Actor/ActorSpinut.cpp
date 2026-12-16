@@ -55,7 +55,7 @@ static PTMF<ActorSpinut> data_ov032_02122348[ActorSpinutState_Max] = {
 DECL_PROFILE(ActorProfileSpinut);
 
 Actor* ActorProfileSpinut::Create() {
-    return new(HeapIndex_2) ActorSpinut();
+    return new(HeapIndex_Actor) ActorSpinut();
 }
 
 ActorProfileSpinut::ActorProfileSpinut() :

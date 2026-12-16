@@ -6,7 +6,7 @@
 DECL_PROFILE(MapObjectProfileUnkETYG);
 
 MapObject* MapObjectProfileUnkETYG::Create() {
-    return new(HeapIndex_2) MapObjectUnkETYG();
+    return new(HeapIndex_MapObject) MapObjectUnkETYG();
 }
 
 MapObjectProfileUnkETYG::MapObjectProfileUnkETYG() :

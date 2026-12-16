@@ -80,7 +80,7 @@ void MapManagerLand::vfunc_38() {
     }
 
     if (data_027e09a4->IsSceneModeAdventure()) {
-        this->mUnk_1D0 = new(HeapIndex_1) UnkStruct_027e0cd8_0C_1D0();
+        this->mUnk_1D0 = new(HeapIndex_Main) UnkStruct_027e0cd8_0C_1D0();
     }
 }
 

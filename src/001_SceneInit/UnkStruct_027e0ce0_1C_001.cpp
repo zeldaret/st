@@ -39,16 +39,16 @@ void UnkStruct_027e0ce0_1C::func_ov001_020bccec() {
             const UnkStruct_ov000_020ab4dc* ptr = &data_ov000_020ab4dc[var_r5];
 
             if (func_ov000_0208e874(&ptr->mUnk_86[var_r4], var_r5, var_r4, 1)) {
-                this->mUnk_08[var_r5][var_r4] = new(HeapIndex_1) UnkStruct_027e0ce0_1C_08(var_r5, var_r4, 0);
+                this->mUnk_08[var_r5][var_r4] = new(HeapIndex_Main) UnkStruct_027e0ce0_1C_08(var_r5, var_r4, 0);
 
                 switch (var_r4) {
                     case 3:
-                        this->mUnk_D4 = new(HeapIndex_1) UnkStruct_027e0ce0_1C_D4();
+                        this->mUnk_D4 = new(HeapIndex_Main) UnkStruct_027e0ce0_1C_D4();
                         this->mUnk_08[var_r5][var_r4]->func_ov000_020588f0(
                             this->mUnk_D4, offsetof(UnkStruct_027e0ce0_1C_D4, mUnk_6AB0), 0, &this->mUnk_D4->mUnk_6AB0);
                         break;
                     case 4:
-                        this->mUnk_D8 = new(HeapIndex_1) UnkStruct_027e0ce0_1C_D4();
+                        this->mUnk_D8 = new(HeapIndex_Main) UnkStruct_027e0ce0_1C_D4();
                         this->mUnk_08[var_r5][var_r4]->func_ov000_020588f0(
                             this->mUnk_D8, offsetof(UnkStruct_027e0ce0_1C_D4, mUnk_6AB0), 0, &this->mUnk_D8->mUnk_6AB0);
                         break;
@@ -136,7 +136,7 @@ void UnkStruct_027e0ce0_1C::func_ov001_020bccec() {
                 strncpy((char*) path + len, ext, sizeof(path) - 1 - len);
 
                 UnkFileSystem5** target       = &this->mUnk_5C[var_r5][var_r7];
-                this->mUnk_5C[var_r5][var_r7] = new(HeapIndex_1) UnkFileSystem5((char*) path, 0xA1, HeapIndex_1, 0);
+                this->mUnk_5C[var_r5][var_r7] = new(HeapIndex_Main) UnkFileSystem5((char*) path, 0xA1, HeapIndex_Main, 0);
                 this->mUnk_5C[var_r5][var_r7]->vfunc_08(0x10);
             }
         }
@@ -166,7 +166,7 @@ void UnkStruct_027e0ce0_1C::func_ov001_020bccec() {
         if (canCreateC8) {
             const UnkStruct_ov000_020ab4dc* ptr;
             ptr                   = &data_ov000_020ab4dc[var_r5];
-            this->mUnk_C8[var_r5] = new(HeapIndex_1) UnkStruct_027e0ce0_1C_C8(var_r5, ptr->mUnk_98);
+            this->mUnk_C8[var_r5] = new(HeapIndex_Main) UnkStruct_027e0ce0_1C_C8(var_r5, ptr->mUnk_98);
         }
     }
 }
@@ -205,7 +205,7 @@ void UnkStruct_027e0ce0_1C::func_ov001_020bd0a4(bool param1) {
                 }
 
                 if (func_ov000_0208e874(&data_ov000_020ab4dc[i].mUnk_86[j], i, j, 0)) {
-                    this->mUnk_08[i][j] = new(HeapIndex_1) UnkStruct_027e0ce0_1C_08(i, j, 0);
+                    this->mUnk_08[i][j] = new(HeapIndex_Main) UnkStruct_027e0ce0_1C_08(i, j, 0);
                     this->mUnk_08[i][j]->func_ov000_020586b4(0, 0, 0, 0);
 
                     this->mUnk_00[i].mUnk_00 |= (1 << j);
@@ -233,7 +233,7 @@ void UnkStruct_027e0ce0_1C::func_ov001_020bd0a4(bool param1) {
         strncpy((char*) path + len, ext, sizeof(path) - 1 - len);
 
         UnkFileSystem5** target = &this->mUnk_5C[PlayerCharacter_Link][1];
-        (*target)               = new(HeapIndex_1) UnkFileSystem5((char*) path, 0xA1, HeapIndex_1, 0);
+        (*target)               = new(HeapIndex_Main) UnkFileSystem5((char*) path, 0xA1, HeapIndex_Main, 0);
         (*target)->vfunc_08(0x10);
     }
 }
@@ -288,7 +288,7 @@ void PlayerLinkActor_A0::func_ov001_020bd2e0() {
     }
 
     if (gOverlayManager.IsMapC1()) {
-        this->mUnk_28 = new(HeapIndex_1) PlayerLinkActor_A0_28(this->mUnk_10, this->mUnk_14);
+        this->mUnk_28 = new(HeapIndex_Main) PlayerLinkActor_A0_28(this->mUnk_10, this->mUnk_14);
     }
 
     this->mUnk_2C.func_ov000_0208e704();
@@ -386,7 +386,7 @@ void PlayerLinkActor_A0::func_ov001_020bd388(bool param1, bool param2) {
 
 UnkStruct_027e0ce0_40_Base_7C::UnkStruct_027e0ce0_40_Base_7C(unk32 param1) :
     mUnk_00(param1),
-    mUnk_04(param1 == -1 ? new(HeapIndex_1) UnkStruct_027e0ce0_40_Base_7C_04() : NULL),
+    mUnk_04(param1 == -1 ? new(HeapIndex_Main) UnkStruct_027e0ce0_40_Base_7C_04() : NULL),
     mUnk_08(NULL, 0x8FE, 0x41),
     mUnk_14(0) {}
 

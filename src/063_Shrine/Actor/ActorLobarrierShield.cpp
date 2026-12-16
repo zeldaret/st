@@ -63,7 +63,7 @@ static PTMF<ActorLobarrierShield> data_ov063_02163110[ActorLobarrierShieldState_
 DECL_PROFILE(ActorProfileLobarrierShield);
 
 Actor* ActorProfileLobarrierShield::Create() {
-    return new(HeapIndex_2) ActorLobarrierShield();
+    return new(HeapIndex_Actor) ActorLobarrierShield();
 }
 
 ActorProfileLobarrierShield::ActorProfileLobarrierShield() :

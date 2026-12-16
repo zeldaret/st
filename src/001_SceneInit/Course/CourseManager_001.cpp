@@ -34,7 +34,7 @@ struct UnkStruct7 {
 };
 
 CourseManager* CourseManager::Create() {
-    return new(HeapIndex_1) CourseManager();
+    return new(HeapIndex_Main) CourseManager();
 }
 
 CourseManager::CourseManager() :
@@ -95,10 +95,10 @@ void CourseManager::func_ov001_020b7830(const EntranceInfo* param1) {
     Vec2s_Copy(&sp4.unk_02, &this->mUnk_00);
 
     this->mUnk_14 = pEntry->unk_10;
-    this->mUnk_04 = new(HeapIndex_1) UnkStruct_027e0cd8_04();
+    this->mUnk_04 = new(HeapIndex_Main) UnkStruct_027e0cd8_04();
 
     if (pEntry->unk_21 != -1) {
-        this->mUnk_08 = new(HeapIndex_1) UnkStruct_027e0cd8_04();
+        this->mUnk_08 = new(HeapIndex_Main) UnkStruct_027e0cd8_04();
     }
 
     if (DSProt_DetectEmulator(NULL) == 0) {
@@ -106,7 +106,7 @@ void CourseManager::func_ov001_020b7830(const EntranceInfo* param1) {
     }
 
     if (this->mUnk_14 == 0x02 || this->mUnk_14 == 0x04) {
-        this->mUnk_10 = new(HeapIndex_1) UnkStruct_027e0cd8_10();
+        this->mUnk_10 = new(HeapIndex_Main) UnkStruct_027e0cd8_10();
         func_ov026_020e9208();
     } else if (data_027e09a4->IsSceneModeAdventure() && data_ov024_020d8694 != NULL) {
         if (data_027e09a4->CurrentSceneIndex() == SceneIndex_d_main) {
@@ -288,7 +288,7 @@ void CourseManager::func_ov001_020b7d64(const EntranceInfo* param1) {
         case 1:
         case 3:
         case 6:
-            this->mpMapMgr = new(HeapIndex_1) MapManagerLand(this);
+            this->mpMapMgr = new(HeapIndex_Main) MapManagerLand(this);
 
             uVar3   = iVar7->mUnk_0C & 0x0F;
             temp_r1 = iVar7->mUnk_0C;
@@ -314,10 +314,10 @@ void CourseManager::func_ov001_020b7d64(const EntranceInfo* param1) {
             break;
         case 2:
         case 4:
-            this->mpMapMgr = new(HeapIndex_1) MapManagerTrain(this);
+            this->mpMapMgr = new(HeapIndex_Main) MapManagerTrain(this);
             break;
         case 5:
-            this->mpMapMgr = new(HeapIndex_1) MapManagerBattle(this);
+            this->mpMapMgr = new(HeapIndex_Main) MapManagerBattle(this);
             break;
         default:
             break;

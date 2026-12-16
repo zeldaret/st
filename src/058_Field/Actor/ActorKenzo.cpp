@@ -54,7 +54,7 @@ static PTMF<ActorKenzo> data_ov058_02154ee0[ActorKenzoState_Max] = {
 DECL_PROFILE(ActorProfileKenzo);
 
 Actor* ActorProfileKenzo::Create() {
-    return new(HeapIndex_2) ActorKenzo();
+    return new(HeapIndex_Actor) ActorKenzo();
 }
 
 ActorProfileKenzo::ActorProfileKenzo() :

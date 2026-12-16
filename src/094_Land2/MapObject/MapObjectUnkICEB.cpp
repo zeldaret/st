@@ -6,7 +6,7 @@
 DECL_PROFILE(MapObjectProfileUnkICEB);
 
 MapObject* MapObjectProfileUnkICEB::Create() {
-    return new(HeapIndex_2) MapObjectUnkICEB();
+    return new(HeapIndex_MapObject) MapObjectUnkICEB();
 }
 
 MapObjectProfileUnkICEB::MapObjectProfileUnkICEB() :

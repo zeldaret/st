@@ -6,7 +6,7 @@
 DECL_PROFILE(ActorProfileUnkLOCK);
 
 Actor* ActorProfileUnkLOCK::Create() {
-    return new(HeapIndex_2) ActorUnkLOCK();
+    return new(HeapIndex_Actor) ActorUnkLOCK();
 }
 
 ActorProfileUnkLOCK::ActorProfileUnkLOCK() :

@@ -9,7 +9,7 @@
 DECL_PROFILE(ActorProfileUnkATTG);
 
 Actor* ActorProfileUnkATTG::Create() {
-    return new(HeapIndex_2) ActorUnkATTG();
+    return new(HeapIndex_Actor) ActorUnkATTG();
 }
 
 ActorProfileUnkATTG::ActorProfileUnkATTG() :

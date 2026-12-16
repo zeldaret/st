@@ -15,7 +15,7 @@
 static const UnkStruct_ov019_020d1d80 data_ov019_020d1d80(0x00020001);
 
 GameModeFileSelect* GameModeFileSelect::Create() {
-    return new(HeapIndex_1) GameModeFileSelect();
+    return new(HeapIndex_Main) GameModeFileSelect();
 }
 
 GameModeFileSelect::~GameModeFileSelect() {

@@ -127,7 +127,7 @@ AdventureFlag PassengerManager::GetFailFlag(ActorId actorId) {
 }
 
 PassengerManager* PassengerManager::Create() {
-    return new(HeapIndex_1) PassengerManager();
+    return new(HeapIndex_Main) PassengerManager();
 }
 
 void PassengerManager::func_ov024_020d41bc(const UnkStruct_Param1* param1) {

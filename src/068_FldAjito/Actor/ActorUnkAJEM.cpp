@@ -6,7 +6,7 @@
 DECL_PROFILE(ActorProfileUnkAJEM);
 
 Actor* ActorProfileUnkAJEM::Create() {
-    return new(HeapIndex_2) ActorUnkAJEM();
+    return new(HeapIndex_Actor) ActorUnkAJEM();
 }
 
 ActorProfileUnkAJEM::ActorProfileUnkAJEM() :

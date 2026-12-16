@@ -14,7 +14,7 @@ static G3d_AnimTag data_ov063_021632ac[] = {{0, "RMSV", 0x00}, {1, "RMSV", 0x00}
 DECL_PROFILE(ActorProfileUnkRMSV);
 
 Actor* ActorProfileUnkRMSV::Create() {
-    return new(HeapIndex_2) ActorUnkRMSV();
+    return new(HeapIndex_Actor) ActorUnkRMSV();
 }
 
 ActorProfileUnkRMSV::ActorProfileUnkRMSV() :

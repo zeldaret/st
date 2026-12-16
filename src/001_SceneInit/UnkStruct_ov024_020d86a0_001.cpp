@@ -3,7 +3,7 @@
 #include "Unknown/UnkStruct_ov024_020d86a0.hpp"
 
 UnkStruct_ov024_020d86a0::UnkStruct_ov024_020d86a0() {
-    this->mUnk_00                  = new(HeapIndex_1) UnkStruct_ov024_020d86a0_00(this);
+    this->mUnk_00                  = new(HeapIndex_Main) UnkStruct_ov024_020d86a0_00(this);
     this->mUnk_0C                  = false;
     this->mUnk_0D                  = false;
     this->mUnk_0E                  = false;

@@ -86,7 +86,7 @@ extern u16 data_ov000_020afe90;
 extern u16 data_ov000_020afe94;
 
 TreasureManager* TreasureManager::Create() {
-    return new(HeapIndex_1) TreasureManager();
+    return new(HeapIndex_Main) TreasureManager();
 }
 
 TreasureManager::TreasureManager() {

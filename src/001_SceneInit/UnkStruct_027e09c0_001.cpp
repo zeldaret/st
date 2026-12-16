@@ -8,7 +8,7 @@
 #include <nitro/mi.h>
 
 UnkStruct_027e09c0* UnkStruct_027e09c0::Create() {
-    return new(HeapIndex_1) UnkStruct_027e09c0();
+    return new(HeapIndex_Main) UnkStruct_027e09c0();
 }
 
 void UnkStruct_027e09c0::Destroy() {

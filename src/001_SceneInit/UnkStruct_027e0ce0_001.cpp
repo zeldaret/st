@@ -21,7 +21,7 @@ UnkStruct_027e0ce0_40_Base_94::UnkStruct_027e0ce0_40_Base_94(unk32 param1) :
         }
     }
 
-    this->mUnk_50 = var_r0 ? new(HeapIndex_1) UnkStruct_027e0ce0_40_Base_94_50(param1) : NULL;
+    this->mUnk_50 = var_r0 ? new(HeapIndex_Main) UnkStruct_027e0ce0_40_Base_94_50(param1) : NULL;
     this->mUnk_54 = this;
     this->mUnk_58 = this->mUnk_50;
 }
@@ -31,7 +31,7 @@ UnkStruct_027e0ce0_40_Base_94::~UnkStruct_027e0ce0_40_Base_94() {
 }
 
 UnkStruct_027e0ce0* UnkStruct_027e0ce0::Create() {
-    return new(HeapIndex_1) UnkStruct_027e0ce0();
+    return new(HeapIndex_Main) UnkStruct_027e0ce0();
 }
 
 UnkStruct_027e0ce0::UnkStruct_027e0ce0() :
@@ -40,13 +40,13 @@ UnkStruct_027e0ce0::UnkStruct_027e0ce0() :
     mPhantomId(ActorId_None),
     mUnk_08(false),
     mUnk_0C(this),
-    mUnk_1C(new(HeapIndex_1) UnkStruct_027e0ce0_1C()),
-    mUnk_20(new(HeapIndex_1) UnkStruct_027e0ce0_20()),
-    mUnk_24(data_027e09a4->IsSceneModeBattle() ? new(HeapIndex_1) UnkStruct_027e0ce0_24() : NULL),
-    mUnk_28(data_027e09a4->IsSceneAdvOrTitle() ? new(HeapIndex_1) ItemManager() : NULL),
+    mUnk_1C(new(HeapIndex_Main) UnkStruct_027e0ce0_1C()),
+    mUnk_20(new(HeapIndex_Main) UnkStruct_027e0ce0_20()),
+    mUnk_24(data_027e09a4->IsSceneModeBattle() ? new(HeapIndex_Main) UnkStruct_027e0ce0_24() : NULL),
+    mUnk_28(data_027e09a4->IsSceneAdvOrTitle() ? new(HeapIndex_Main) ItemManager() : NULL),
     mUnk_2C(this->mUnk_28),
-    mUnk_30(new(HeapIndex_1) UnkStruct_027e0ce0_30()),
-    mUnk_34(data_027e09a4->IsSceneModeAdventure() ? new(HeapIndex_1) UnkStruct_027e0ce0_34() : NULL),
+    mUnk_30(new(HeapIndex_Main) UnkStruct_027e0ce0_30()),
+    mUnk_34(data_027e09a4->IsSceneModeAdventure() ? new(HeapIndex_Main) UnkStruct_027e0ce0_34() : NULL),
     mUnk_38(NULL),
     mUnk_3C(NULL),
     mUnk_40(NULL) {
@@ -117,7 +117,7 @@ void UnkStruct_027e0ce0::func_ov001_020bc524(bool param1) {
             }
 
             if (data_027e09a4->IsCutscene()) {
-                this->mUnk_3C = new(HeapIndex_1) UnkStruct_027e0ce0_3C();
+                this->mUnk_3C = new(HeapIndex_Main) UnkStruct_027e0ce0_3C();
             } else {
                 this->mUnk_40 = &data_027e0478.land;
                 new(this->mUnk_40) UnkStruct_027e0ce0_40(param1, this->mUnk_20, &this->mPhantomId, this->mUnk_28);

@@ -17,7 +17,7 @@ UnkStruct_ov019_020d24c8_28_258_00 MapObjectSwitchStep_data_020b6118(NULL, 0);
 DECL_PROFILE(MapObjectProfileSwitchStep);
 
 MapObject* MapObjectProfileSwitchStep::Create() {
-    return new(HeapIndex_ITCM) MapObjectSwitchStep();
+    return new(HeapIndex_MapObject) MapObjectSwitchStep();
 }
 
 MapObjectProfileSwitchStep::MapObjectProfileSwitchStep() :

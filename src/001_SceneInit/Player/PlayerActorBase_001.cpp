@@ -55,8 +55,8 @@ PlayerActorBase::PlayerActorBase(PlayerCharacter character, unk32 param2, ItemMa
     this->mUnk_5C.mUnk_10 = &this->mUnk_5C.mUnk_08;
     this->mUnk_5C.func_ov000_02089dc4();
 
-    this->mUnk_70 = new(HeapIndex_1) PlayerActorBase_70(character, param2);
-    this->mUnk_74 = data_027e09a4->IsLand() ? new(HeapIndex_1) PlayerActorBase_74() : NULL;
+    this->mUnk_70 = new(HeapIndex_Main) PlayerActorBase_70(character, param2);
+    this->mUnk_74 = data_027e09a4->IsLand() ? new(HeapIndex_Main) PlayerActorBase_74() : NULL;
 
     const UnkStruct_ov000_020ab4dc* ptr      = &data_ov000_020ab4dc[(u32) this->mCharacter];
     s32 sVar1                                = ptr->mUnk_74;

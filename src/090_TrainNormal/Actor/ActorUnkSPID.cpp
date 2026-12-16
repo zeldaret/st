@@ -6,7 +6,7 @@
 DECL_PROFILE(ActorProfileUnkSPID);
 
 Actor* ActorProfileUnkSPID::Create() {
-    return new(HeapIndex_2) ActorUnkSPID();
+    return new(HeapIndex_Actor) ActorUnkSPID();
 }
 
 ActorProfileUnkSPID::ActorProfileUnkSPID() :

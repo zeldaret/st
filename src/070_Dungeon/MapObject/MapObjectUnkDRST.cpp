@@ -6,7 +6,7 @@
 DECL_PROFILE(MapObjectProfileUnkDRST);
 
 MapObject* MapObjectProfileUnkDRST::Create() {
-    return new(HeapIndex_2) MapObjectUnkDRST();
+    return new(HeapIndex_MapObject) MapObjectUnkDRST();
 }
 
 MapObjectProfileUnkDRST::MapObjectProfileUnkDRST() :

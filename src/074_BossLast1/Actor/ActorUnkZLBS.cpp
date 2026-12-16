@@ -6,7 +6,7 @@
 DECL_PROFILE(ActorProfileUnkZLBS);
 
 Actor* ActorProfileUnkZLBS::Create() {
-    return new(HeapIndex_2) ActorUnkZLBS();
+    return new(HeapIndex_Actor) ActorUnkZLBS();
 }
 
 ActorProfileUnkZLBS::ActorProfileUnkZLBS() :
