@@ -670,7 +670,7 @@ public:
 struct Font_UnkStruct1;
 struct UnkSystem2_UnkSubSystem11_Base_1C {
     /* 00 */ unk32 mUnk_00;
-    /* 04 */ const Font_UnkStruct1* mUnk_04;
+    /* 04 */ Font_UnkStruct1* mUnk_04;
     /* 08 */ unk32 mUnk_08;
     /* 0C */ unk32 mUnk_0C;
     /* 10 */

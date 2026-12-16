@@ -24,7 +24,7 @@
 
 extern vu16 data_0203e0c4[];
 extern int data_0203e0be;
-extern int data_ov020_20e8580;
+extern int data_ov020_020e8580;
 
 class UnkSystem2_UnkSubSystem11_Derived3 : public UnkSystem2_UnkSubSystem11_Base {
 public:
@@ -412,27 +412,32 @@ bool SysFault::ExecutedButtonCombo(ErrorType error) {
     return true;
 }
 
-static inline void PrintReadWriteError(const UnkStruct_ov000_020b4f84* thisx, s32 param1, s32 fontIndex) {
+static inline void PrintReadWriteError(s32 param1, s32 fontIndex) {
     UnkSystem2_UnkSubSystem11_Derived3 sp20;
 
     GXS_LoadBGPltt(&data_0203e0be, func_ov000_02068504(0) << 1, 6);
     MI_CpuClear32(G2S_GetBG0ScrPtr(), 0x800);
 
-    const UnkStruct_ov000_020b4f84_00* ptr = thisx->mUnk_00;
-    sp20.mUnk_1C.mUnk_04                   = thisx->GetFontUnkStruct1(fontIndex);
+    sp20.mUnk_1C.mUnk_04 = data_ov000_020b4f84.GetFontUnkStruct1(fontIndex);
     sp20.func_ov000_020628e4(0, 0, GX_LCD_SIZE_X, GX_LCD_SIZE_Y, 0, 0, 1, 0, 0);
 
     UnkSystem2_UnkSubSystem5_Base_10 sp80;
+    UnkMsgDataStruct1 sp18;
+
+    UnkSystem2_UnkSubSystem5_Base_10* ptr2 = (UnkSystem2_UnkSubSystem5_Base_10*) &sp80;
     sp80.func_ov000_0206869c(&sp20);
 
-    UnkMsgDataStruct1 sp18;
-    sp18.func_ov000_02067a60(data_ov000_020b504c.mUnk_000, param1);
+    UnkMsgDataStruct1* psp18 = (UnkMsgDataStruct1*) &sp18;
+    psp18->func_ov000_02067a60(data_ov000_020b504c.mUnk_000, param1);
 
-    sp80.func_ov000_020686a4(sp18.mUnk_00);
+    sp80.func_ov000_020686a4(psp18->mUnk_00);
     sp80.func_ov000_02068fec();
     sp80.func_ov000_0206878c();
 }
 
+#pragma opt_propagation off
+
+// https://decomp.me/scratch/6MrvD
 void SysFault::ShowError(ErrorType error) {
     bool doDraw = false;
 
@@ -482,11 +487,11 @@ void SysFault::ShowError(ErrorType error) {
                 break;
             case ErrorType_DataRead:
                 // "data could not be read" error
-                PrintReadWriteError(&data_ov000_020b4f84, 0x25, FontIndex_DSZ2_msg);
+                PrintReadWriteError(0x25, FontIndex_DSZ2_msg);
                 break;
             case ErrorType_DataWrite:
                 // "data could not be written" error
-                PrintReadWriteError(&data_ov000_020b4f84, 0x26, FontIndex_DSZ2_msg);
+                PrintReadWriteError(0x26, FontIndex_DSZ2_msg);
                 break;
             default:
                 break;
@@ -496,7 +501,7 @@ void SysFault::ShowError(ErrorType error) {
         GXS_SetMasterBrightness(0);
 
         if (gOverlayManager.mLoadedOverlays[OverlaySlot_4] == OverlayIndex_WirelessCommon) {
-            func_ov020_020c86d8(&data_ov020_20e8580);
+            func_ov020_020c86d8(&data_ov020_020e8580);
         }
 
         if (OverlayManager::func_020147a8()) {
@@ -513,5 +518,7 @@ void SysFault::ShowError(ErrorType error) {
         OS_Panic();
     }
 }
+
+#pragma opt_propagation reset
 
 THUMB_END

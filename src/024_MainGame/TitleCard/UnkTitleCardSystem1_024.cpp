@@ -41,13 +41,8 @@ void UnkTitleCardSystem1::func_ov024_020cb284(unk32 param1, unk32 param2) {
     this->mUnk_134 = true;
     this->mUnk_010 = param2;
 
-    EntryINF1* pINF1 = data_ov000_020b504c.mUnk_000->func_ov000_02067a2c(param1);
-    u8 fontIndex     = pINF1->fontIndex;
-    if (fontIndex == FontIndex_04) {
-        fontIndex = FontIndex_DSZ2_msg;
-    }
-
-    this->mUnk_008->mUnk_1C.mUnk_04 = &data_ov000_020b4f84.mUnk_00[fontIndex].mUnk_14;
+    EntryINF1* pINF1                = data_ov000_020b504c.mUnk_000->func_ov000_02067a2c(param1);
+    this->mUnk_008->mUnk_1C.mUnk_04 = data_ov000_020b4f84.GetFontUnkStruct1(pINF1->fontIndex);
     this->vfunc_10();
     this->vfunc_0C();
 
