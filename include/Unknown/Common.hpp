@@ -659,15 +659,18 @@ public:
     /* 48 */ virtual void vfunc_48();
     /* 4C */
 
-    unk32 func_ov000_020691e0(void* param1);
+    void func_ov000_020686a4(void* param1);
+    void func_ov000_0206869c(void* param1);
+    void func_ov000_0206878c();
     void func_ov000_02068798(Vec2s* param1);
-    void func_ov000_02068798(void*, void*);
+    void func_ov000_02068fec();
+    unk32 func_ov000_020691e0(void* param1);
 };
 
 struct Font_UnkStruct1;
 struct UnkSystem2_UnkSubSystem11_Base_1C {
     /* 00 */ unk32 mUnk_00;
-    /* 04 */ Font_UnkStruct1* mUnk_04;
+    /* 04 */ const Font_UnkStruct1* mUnk_04;
     /* 08 */ unk32 mUnk_08;
     /* 0C */ unk32 mUnk_0C;
     /* 10 */

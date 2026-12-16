@@ -42,7 +42,7 @@ static const char* data_ov001_020c2f28[] = {
 
 UnkStruct_027e0cec* UnkStruct_027e0cec::Create() {
     data_0204999c.func_ov001_020ba620();
-    return new(HeapIndex_5) UnkStruct_027e0cec();
+    return new(HeapIndex_Effect) UnkStruct_027e0cec();
 }
 
 void UnkStruct_027e0cec::func_ov001_020bed34() {
@@ -66,7 +66,7 @@ UnkStruct_027e0cec::UnkStruct_027e0cec() :
         const char* path = "Effect/multiboot.spa";
         pUnkFs2->vfunc_0C();
         pUnkFs2->mUnk_04 = path;
-        this->mUnk_18[0] = new(HeapIndex_5) UnkStruct_027e0cec_18(pUnkFs2, true, 0);
+        this->mUnk_18[0] = new(HeapIndex_Effect) UnkStruct_027e0cec_18(pUnkFs2, true, 0);
         this->mUnk_20    = 0x02;
     } else if (data_027e09a4->IsTrain()) {
         {
@@ -75,7 +75,7 @@ UnkStruct_027e0cec::UnkStruct_027e0cec() :
             const char* path = "Effect/train.spa";
             pUnkFs2->vfunc_0C();
             pUnkFs2->mUnk_04 = path;
-            this->mUnk_18[0] = new(HeapIndex_5) UnkStruct_027e0cec_18(pUnkFs2, true, 0);
+            this->mUnk_18[0] = new(HeapIndex_Effect) UnkStruct_027e0cec_18(pUnkFs2, true, 0);
         }
 
         if (gOverlayManager.IsTrainDark()) {
@@ -84,7 +84,7 @@ UnkStruct_027e0cec::UnkStruct_027e0cec() :
             const char* path = "Effect/train_dark.spa";
             pUnkFs2->vfunc_0C();
             pUnkFs2->mUnk_04 = path;
-            this->mUnk_18[1] = new(HeapIndex_5) UnkStruct_027e0cec_18(pUnkFs2, true, 1);
+            this->mUnk_18[1] = new(HeapIndex_Effect) UnkStruct_027e0cec_18(pUnkFs2, true, 1);
         }
     } else if (data_027e09a4->IsCutscene()) {
         this->mUnk_20      = 0x01;
@@ -109,7 +109,7 @@ UnkStruct_027e0cec::UnkStruct_027e0cec() :
         const char* local_b0 = (char*) aStack_9c;
 
         if (func_02012fa8(local_b0)) {
-            this->mUnk_18[0] = new(HeapIndex_5) UnkStruct_027e0cec_18(pUnkFs2, true, 0);
+            this->mUnk_18[0] = new(HeapIndex_Effect) UnkStruct_027e0cec_18(pUnkFs2, true, 0);
         }
     } else {
         const char* iVar4;
@@ -122,7 +122,7 @@ UnkStruct_027e0cec::UnkStruct_027e0cec() :
                     const char* path = "Effect/land.spa";
                     pUnkFs2->vfunc_0C();
                     pUnkFs2->mUnk_04 = path;
-                    this->mUnk_18[i] = new(HeapIndex_5) UnkStruct_027e0cec_18(pUnkFs2, true, i);
+                    this->mUnk_18[i] = new(HeapIndex_Effect) UnkStruct_027e0cec_18(pUnkFs2, true, i);
                     break;
                 }
                 case 1:
@@ -133,7 +133,7 @@ UnkStruct_027e0cec::UnkStruct_027e0cec() :
                         pUnkFs2 = &local_e4;
                         pUnkFs2->vfunc_0C();
                         pUnkFs2->mUnk_04 = iVar4;
-                        this->mUnk_18[i] = new(HeapIndex_5) UnkStruct_027e0cec_18(pUnkFs2, true, i);
+                        this->mUnk_18[i] = new(HeapIndex_Effect) UnkStruct_027e0cec_18(pUnkFs2, true, i);
                     }
                     break;
                 default:

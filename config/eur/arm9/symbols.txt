@@ -608,18 +608,18 @@ _Z13func_02011f30i kind:function(arm,size=0xc) addr:0x02011f30
 _Znwmjj kind:function(arm,size=0xb8) addr:0x02011f3c
 _ZdlPv kind:function(arm,size=0xc) addr:0x02011ff4
 _ZdaPv kind:function(arm,size=0xc) addr:0x02012000
-func_0201200c kind:function(arm,size=0x15c) addr:0x0201200c
-func_02012168 kind:function(arm,size=0x198) addr:0x02012168
-func_02012300 kind:function(arm,size=0x3c) addr:0x02012300
-func_0201233c kind:function(arm,size=0x120) addr:0x0201233c
-func_0201245c kind:function(thumb,size=0x10) addr:0x0201245c
-func_0201246c kind:function(thumb,size=0x54) addr:0x0201246c
-func_020124c0 kind:function(thumb,size=0x30) addr:0x020124c0
-DisplayAssertError kind:function(thumb,size=0xb4) addr:0x020124f0
-_ZN8SysFault13func_020125a4EPctS0_z kind:function(thumb,size=0x24) addr:0x020125a4
-func_020125c8 kind:function(thumb,size=0xc) addr:0x020125c8
-func_020125d4 kind:function(thumb,size=0x21c) addr:0x020125d4
-_ZN8SysFault13func_020127f0Ei kind:function(thumb,size=0x310) addr:0x020127f0
+_ZN8SysFault16PrintCourseInfosEv kind:function(arm,size=0x15c) addr:0x0201200c
+_ZN8SysFault22PrintLoadedOverlayListEPvS0_ kind:function(arm,size=0x198) addr:0x02012168
+_ZN8SysFault11PrintRegionEv kind:function(arm,size=0x3c) addr:0x02012300
+_ZN8SysFault7PrintSPEPj kind:function(arm,size=0x120) addr:0x0201233c
+_ZN8SysFault13func_0201245cEPv kind:function(thumb,size=0x10) addr:0x0201245c
+_ZN8SysFault13PrintLastFileEv kind:function(thumb,size=0x54) addr:0x0201246c
+_ZN8SysFault20PrintDoubleExceptionEv kind:function(thumb,size=0x30) addr:0x020124c0
+_ZN8SysFault12VPrintAssertEPKciS1_Pc kind:function(thumb,size=0xb4) addr:0x020124f0
+_ZN8SysFault11PrintAssertEPciS0_z kind:function(thumb,size=0x24) addr:0x020125a4
+_ZN8SysFault13func_020125c8Ev kind:function(thumb,size=0xc) addr:0x020125c8
+_ZN8SysFault14PrintExceptionEP12OSUnkContext kind:function(thumb,size=0x21c) addr:0x020125d4
+_ZN8SysFault9ShowErrorE9ErrorType kind:function(thumb,size=0x310) addr:0x020127f0
 func_02012b00 kind:function(thumb,size=0x188) addr:0x02012b00
 func_02012c88 kind:function(thumb,size=0xac) addr:0x02012c88
 func_02012d34 kind:function(thumb,size=0xce) addr:0x02012d34
@@ -684,7 +684,7 @@ _ZN18UnkStruct_02049b8013func_02013eccEiPFvtEi kind:function(arm,size=0x1c) addr
 _ZN18UnkStruct_02049b8013func_02013ee8Eii kind:function(arm,size=0x98) addr:0x02013ee8
 _ZN18UnkStruct_02049b8013func_02013f80Ei kind:function(arm,size=0x6c) addr:0x02013f80
 _ZN18UnkStruct_02049b8013func_02013fecEiPv kind:function(arm,size=0xc) addr:0x02013fec
-func_02013ff8 kind:function(arm,size=0x12c) addr:0x02013ff8
+_ZN18UnkStruct_02049b8013func_02013ff8Ev kind:function(arm,size=0x12c) addr:0x02013ff8
 _ZN12TouchControl11UpdateStateEP10TouchStatePK6TPData kind:function(arm,size=0xb8) addr:0x02014124
 _ZN12TouchControl4InitEv kind:function(thumb,size=0x3c) addr:0x020141dc
 _ZN12TouchControl13IncreaseSpeedEt kind:function(arm,size=0x18) addr:0x02014218
@@ -730,7 +730,7 @@ func_02014c24 kind:function(arm,size=0x18) addr:0x02014c24
 _ZN18UnkStruct_02049bd4C1Ev kind:function(arm,size=0x24) addr:0x02014c3c
 _ZN18UnkStruct_02049bd413func_02014c60Ei kind:function(arm,size=0x7c) addr:0x02014c60
 _ZN18UnkStruct_02049bd413func_02014cdcEi kind:function(arm,size=0x5c) addr:0x02014cdc
-func_02014d38 kind:function(arm,size=0x60) addr:0x02014d38
+_ZN18UnkStruct_02049bd413func_02014d38Ei kind:function(arm,size=0x60) addr:0x02014d38
 _ZN18UnkStruct_02049bd413func_02014d98Ev kind:function(arm,size=0x108) addr:0x02014d98
 func_02014ea0 kind:function(arm,size=0x5c) addr:0x02014ea0
 func_02014efc kind:function(arm,size=0x58) addr:0x02014efc
@@ -2369,32 +2369,32 @@ data_020434d0 kind:data(any) addr:0x020434d0
 @171 kind:data(byte[11]) addr:0x020434f0 local
 @172 kind:data(byte[45]) addr:0x020434fc local
 @173 kind:data(byte[34]) addr:0x0204352c local
-data_02043550 kind:data(any) addr:0x02043550
-data_02043558 kind:data(any) addr:0x02043558
-data_02043560 kind:data(any) addr:0x02043560
-data_02043578 kind:data(any) addr:0x02043578
-data_02043584 kind:data(any) addr:0x02043584
-data_02043588 kind:data(any) addr:0x02043588
-data_02043598 kind:data(any) addr:0x02043598
-data_0204359c kind:data(any) addr:0x0204359c
-data_020435a0 kind:data(any) addr:0x020435a0
-data_020435a4 kind:data(any) addr:0x020435a4
-data_020435ac kind:data(any) addr:0x020435ac
-data_020435b0 kind:data(any) addr:0x020435b0
-data_020435b8 kind:data(any) addr:0x020435b8
-data_020435c4 kind:data(any) addr:0x020435c4
-data_020435dc kind:data(any) addr:0x020435dc
-data_020435f0 kind:data(any) addr:0x020435f0
-data_020435fc kind:data(any) addr:0x020435fc
-data_02043608 kind:data(any) addr:0x02043608
-data_0204361c kind:data(any) addr:0x0204361c
-data_0204362c kind:data(any) addr:0x0204362c
-data_0204363c kind:data(any) addr:0x0204363c
-data_02043644 kind:data(any) addr:0x02043644
-data_0204364c kind:data(any) addr:0x0204364c
-data_02043654 kind:data(any) addr:0x02043654
-data_02043664 kind:data(any) addr:0x02043664
-data_02043674 kind:data(any) addr:0x02043674
+@8149 kind:data(any) addr:0x02043550 local
+@8150 kind:data(any) addr:0x02043558 local
+@8151 kind:data(any) addr:0x02043560 local
+@8152 kind:data(any) addr:0x02043578 local
+@8153 kind:data(any) addr:0x02043584 local
+@8154 kind:data(any) addr:0x02043588 local
+@8155 kind:data(any) addr:0x02043598 local
+@8156 kind:data(any) addr:0x0204359c local
+@8157 kind:data(any) addr:0x020435a0 local
+@8158 kind:data(any) addr:0x020435a4 local
+@8159 kind:data(any) addr:0x020435ac local
+@8160 kind:data(any) addr:0x020435b0 local
+@8161 kind:data(any) addr:0x020435b8 local
+@8162 kind:data(any) addr:0x020435c4 local
+@8163 kind:data(any) addr:0x020435dc local
+@8164 kind:data(any) addr:0x020435f0 local
+@8165 kind:data(any) addr:0x020435fc local
+@8166 kind:data(any) addr:0x02043608 local
+@8167 kind:data(any) addr:0x0204361c local
+@8168 kind:data(any) addr:0x0204362c local
+@8169 kind:data(any) addr:0x0204363c local
+@8170 kind:data(any) addr:0x02043644 local
+@8171 kind:data(any) addr:0x0204364c local
+@8172 kind:data(any) addr:0x02043654 local
+@8173 kind:data(any) addr:0x02043664 local
+@8174 kind:data(any) addr:0x02043674 local
 data_02043684 kind:data(any) addr:0x02043684
 data_02043690 kind:data(any) addr:0x02043690
 data_020436a0 kind:data(any) addr:0x020436a0

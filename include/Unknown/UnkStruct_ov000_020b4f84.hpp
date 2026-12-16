@@ -36,6 +36,14 @@ public:
     /* C0 */ unk16 mUnk_C0;
     /* C2 */ unk16 mUnk_C2;
 
+    const UnkStruct_ov000_020b4f84_00* GetFont(const s32 fontIndex) const {
+        return &this->mUnk_00[fontIndex];
+    }
+
+    const Font_UnkStruct1* GetFontUnkStruct1(const s32 fontIndex) const {
+        return &this->GetFont(fontIndex)->mUnk_14;
+    }
+
     UnkStruct_ov000_020b4f84();
     void func_ov000_0206667c(unk32 param1, unk32 param2);
 };

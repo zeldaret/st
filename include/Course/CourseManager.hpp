@@ -374,7 +374,7 @@ public:
 
 class UnkStruct_027e0cd8_04_0C {
 public:
-    /* 00 */ unk8 mUnk_00;
+    /* 00 */ u8 mUnk_00;
     /* 01 */ u8 mRoomIndex;
     /* 02 */ unk8 mUnk_02;
     /* 03 */ unk8 mUnk_03;

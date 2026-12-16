@@ -177,6 +177,7 @@ inline void OS_SetNdsSlotAccess(u32 processor) {
 }
 
 int OS_SNPrintf(char*, size_t, const char*, ...);
+void OS_VSNPrintf(char*, size_t, const char*, va_list);
 
 #ifdef __cplusplus
 } // extern "C"
