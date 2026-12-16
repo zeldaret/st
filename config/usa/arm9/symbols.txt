@@ -2837,7 +2837,7 @@ FS_data_0005 kind:bss addr:0x0205053c
 FS_romArchive kind:bss addr:0x02050554
 data_020505d0 kind:bss addr:0x020505b0
 data_020505cc kind:bss addr:0x020505cc
-MIC_data_021fb4ec kind:bss(size=2) addr:0x020505ec local
+MIC_data_021fb4ec kind:bss(size=0x2) addr:0x020505ec local
 MIC_data_021fb4f0 kind:bss addr:0x020505f0 local
 MIC_data_021fb4f4 kind:bss addr:0x020505f4 local
 MIC_data_021fb4f8 kind:bss addr:0x020505f8 local

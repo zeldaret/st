@@ -3862,6 +3862,7 @@ from:0x02027ab4 kind:arm_call to:0x02027ac4 module:main
 from:0x02027ab8 kind:arm_call to:0x02027b54 module:main
 from:0x02027b50 kind:load to:0x0204e880 module:main
 from:0x02027b84 kind:arm_call to:0x020279a0 module:main
+from:0x02027ba4 kind:arm_call to:0x020279b0 module:main
 from:0x02027bb8 kind:load to:0x0204e854 module:main
 from:0x02027bc0 kind:load to:0x0204e880 module:main
 from:0x02027bc4 kind:load to:0x0204e858 module:main
@@ -6330,4 +6331,3 @@ from:0x02044d5c kind:load to:0x0203d2f8 module:main
 from:0x02044d64 kind:load to:0x02044d34 module:main
 from:0x02044d68 kind:load to:0x0203d2a0 module:main
 from:0x02044d6c kind:load to:0x0203d2b4 module:main
-from:0x02027ba4 kind:arm_call to:0x020279b0 module:main
