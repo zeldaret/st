@@ -81,16 +81,31 @@ void MapObjectUnkWDST::func_ov094_02172290(void) {
     }
 }
 
-void MapObjectUnkWDST::vfunc_0C(void) {}
+void MapObjectUnkWDST::vfunc_0C(void) {
+    this->vfunc_08();
+}
+
 void MapObjectUnkWDST::func_ov094_021722f4(void) {}
-void MapObjectUnkWDST::func_ov094_021726a0(void) {}
+
+void MapObjectUnkWDST::func_ov094_021726a0(void) {
+    mPos.y = mUnk_118;
+}
+
 void MapObjectUnkWDST::func_ov094_021726ac(void) {}
 void MapObjectUnkWDST::func_ov094_021727d4(void) {}
 void MapObjectUnkWDST::func_ov094_021728a4(void) {}
 void MapObjectUnkWDST::func_ov094_02172930(void) {}
 void MapObjectUnkWDST::vfunc4_00(void) {}
 void MapObjectUnkWDST::vfunc4_04(void) {}
-bool MapObjectUnkWDST::vfunc_1C(RefStruct param1, unk32 param2, VecFx32* param3) {}
+
+bool MapObjectUnkWDST::vfunc_1C(RefStruct param1, unk32 param2, VecFx32* param3) {
+#pragma unused(param1, param3)
+    if (param2 == 4) {
+        return true;
+    }
+    return true;
+}
+
 void MapObjectUnkWDST::vfunc2_00(void) {}
 unk32 MapObjectUnkWDST::vfunc_28(PlayerType playerType, unk32 param2, unk32 param3) {}
 void MapObjectUnkWDST::func_ov094_02172c94(unk32 param1) {}
@@ -99,11 +114,24 @@ void MapObjectUnkWDST::func_ov094_021731e4(void) {}
 void MapObjectUnkWDST::func_ov094_02173464(void) {}
 void MapObjectUnkWDST::func_ov094_02173494(void) {}
 void MapObjectUnkWDST::func_ov094_021734d4(void) {}
-void MapObjectUnkWDST::vfunc2_08(unk32 param1) {}
-void MapObjectUnkWDST::vfunc_58(unk32 param1, unk32 param2) {}
+
+void MapObjectUnkWDST::vfunc2_08(unk32 param1) {
+    mUnk_10C = 1;
+    mUnk_10D = 0;
+    mUnk_10E = 0;
+}
+
+void MapObjectUnkWDST::vfunc_58(unk32 param1, unk32 param2) {
+    mUnk_10D = 1;
+}
+
 void MapObjectUnkWDST::vfunc_5C(unk32 param1) {}
 void MapObjectUnkWDST::vfunc_60() {}
-void MapObjectUnkWDST::func_ov094_02173578(void) {}
+
+void MapObjectUnkWDST::func_ov094_02173578(void) {
+    this->func_ov094_02173620();
+}
+
 unk32 MapObjectUnkWDST::func_ov094_02173584(unk32 param1) {}
 
 unk32 MapObjectUnkWDST::func_ov094_02173618(void) {
