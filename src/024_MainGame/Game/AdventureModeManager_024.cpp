@@ -210,7 +210,7 @@ void AdventureModeManager::vfunc_24() {
                 !data_0204e5f8.mUnk_18) {
                 unk32 temp_r0_2 = data_0204a088->mUnk_00;
                 if ((temp_r0_2 == 1 || temp_r0_2 == 6) && !data_0204a088->mUnk_127 &&
-                    data_0204999c.mUnk_00[HeapIndex_8] != NULL) {
+                    data_0204999c.mUnk_00[HeapIndex_ScreenMode] != NULL) {
                     this->mNextButtonID = -1;
                     this->vfunc_00();
                     this->mUnk_15C->func_ov017_020c3bc0();
@@ -704,7 +704,7 @@ void AdventureModeManager::func_ov024_020c6840(SceneIndex sceneIndex) {
 
     {
         UnkDataStruct3 uStack_e8(0x1770);
-        uStack_e8.mUnk_04.func_ov024_020d2538(sceneIndex, 0, uStack_e8.mUnk_00.unk_00);
+        uStack_e8.mUnk_04.func_ov024_020d2538(sceneIndex, 0, (UnkDataStruct4_14_2*) uStack_e8.mUnk_00.mUnk_00);
         data_027e0cf8->func_ov024_020c755c(&uStack_e8.mUnk_04);
         uStack_e8.mUnk_04.func_ov024_020d2518();
     }

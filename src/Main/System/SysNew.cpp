@@ -2,7 +2,7 @@
 #include "CommonFuncs.hpp"
 #include "nns/fnd.h"
 
-extern char* data_0204372c[];
+extern const char* data_0204372c[];
 
 void* SysNew(NNSiFndHeapHead* param1, uint length, uint alignment) {
     void* ptr = NULL;

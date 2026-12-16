@@ -8,23 +8,23 @@
 #include <nns/fnd.h>
 #include <stddef.h>
 
-#define GAME_ASSERT(cond, line, msg, ...)                                                      \
-    (!(cond) ? data_02049984.func_020125a4(__FILE__, (line), (msg), __VA_ARGS__) : ((void) 0))
+#define GAME_ASSERT(cond, line, msg, ...)                                                    \
+    (!(cond) ? data_02049984.PrintAssert(__FILE__, (line), (msg), __VA_ARGS__) : ((void) 0))
 #define ASSERT(cond, msg, ...) GAME_ASSERT(cond, __LINE__, msg, __VA_ARGS__)
 
 typedef u32 HeapIndex;
 typedef s16 HeapIndex16;
 enum HeapIndex_ {
-    HeapIndex_Main = 0, // NNSFndHeapStamp_FRMH
-    HeapIndex_1    = 1, // NNSFndHeapStamp_EXPH
-    HeapIndex_2    = 2, // NNSFndHeapStamp_UNSH
-    HeapIndex_ITCM = 3, // NNSFndHeapStamp_UNSH
-    HeapIndex_DTCM = 4, // ?
-    HeapIndex_5    = 5, // ?
-    HeapIndex_6    = 6, // NNSFndHeapStamp_FRMH
-    HeapIndex_7    = 7, // ?
-    HeapIndex_8    = 8, // ?
-    HeapIndex_Max  = 9
+    HeapIndex_System     = 0, // NNSFndHeapStamp_FRMH - "System Heap" ("システムヒープ")
+    HeapIndex_1          = 1, // NNSFndHeapStamp_EXPH - "Main Heap" ("メインヒープ")
+    HeapIndex_2          = 2, // NNSFndHeapStamp_UNSH - "NPC Heap" ("NPCヒープ")
+    HeapIndex_ITCM       = 3, // NNSFndHeapStamp_UNSH - "Map Object Heap" ("マップオブジェヒープ")
+    HeapIndex_Event      = 4, // NNSFndHeapStamp_EXPH - "Event Heap" ("イベントヒープ")
+    HeapIndex_Effect     = 5, // NNSFndHeapStamp_FRMH - "Effect Heap" ("エフェクトヒープ")
+    HeapIndex_ExecWork   = 6, // NNSFndHeapStamp_FRMH - "Exec Work Heap" ("Execワークヒープ")
+    HeapIndex_TrainArea  = 7, // NNSFndHeapStamp_FRMH - "Kisha Area Heap" ("キシャエリアヒープ")
+    HeapIndex_ScreenMode = 8, // NNSFndHeapStamp_EXPH - "Screen Mode Heap" ("スクリーンモードヒープ")
+    HeapIndex_Max        = 9
 };
 
 void* operator new(size_t length, u32 id, u32 alignment = 4);
@@ -35,15 +35,24 @@ inline void* operator new[](size_t length, u32 id, u32 alignment = 4) {
 class UnkStruct_02011e10_2C {
 public:
     /* 00 */ NNSiFndHeapHead* mUnk_00;
-    /* 04 */ PAD(0x04, 0x18);
+    /* 04 */ unk32 mUnk_04;
+    /* 08 */ unk32 mUnk_08;
+    /* 0C */ unk32 mUnk_0C;
+    /* 10 */ unk32 mUnk_10;
+    /* 14 */ unk32 mUnk_14;
     /* 18 */
 
     UnkStruct_02011e10_2C();
+    ~UnkStruct_02011e10_2C();
 
     // main
     void func_020144cc(unk32 param1, unk32 param2, unk32 param3);
     void func_02014538();
+    bool func_0201456c(unk32 param1);
 };
+
+extern UnkStruct_02011e10_2C data_020499c8;
+extern UnkStruct_02011e10_2C data_020499e0;
 
 class UnkStruct_02011e10 {
 public:

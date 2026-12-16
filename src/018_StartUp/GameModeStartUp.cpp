@@ -24,8 +24,8 @@ void SysFault::func_ov018_020c4840() {
     this->mUnk_05 = 0;
     func_02027a28((void*) func_0201245c, 0);
     DC_FlushAll();
-    this->mUnk_00 = 0;
-    this->mUnk_04 = 0;
+    this->mpLastFile = 0;
+    this->mUnk_04    = 0;
 }
 
 Game::Game() :
@@ -40,7 +40,7 @@ void Game::func_ov018_020c48a4() {
     OS_SetIrqFunction(1, func_02013184);
     OS_EnableIrqMask(1);
     GX_VBlankIntr(1);
-    OS_WakeupThreadDirect(&this->mUnk_1C.mUnk_04);
+    OS_WakeupThreadDirect(&this->mUnk_1C.mThread);
     CARD_SetPulledOutCallback((void*) func_020131b0);
     this->TrySetCreateCallback((GameModeCreateCallback) Game::func_ov018_020c4ba8);
 }
@@ -72,9 +72,9 @@ void UnkStruct_02011e10::func_ov018_020c4980() {
         this->mUnk_24[i] = 0;
     }
 
-    this->mUnk_00[HeapIndex_Main] = NNS_FndCreateFrmHeapEx(arenaLo, arenaHi - arenaLo, 2);
-    unk32 length                  = func_0202d624(NULL, 0);
-    void* ptr                     = ::operator new(length, 0, 4);
+    this->mUnk_00[HeapIndex_System] = NNS_FndCreateFrmHeapEx(arenaLo, arenaHi - arenaLo, 2);
+    unk32 length                    = func_0202d624(NULL, 0);
+    void* ptr                       = ::operator new(length, 0, 4);
     func_0202d624(ptr, length);
     ptr         = ::operator new(0xBE000, 0, 4);
     void* uVar3 = NNS_SndHeapCreate(ptr, 0xBE000);
@@ -97,16 +97,16 @@ void UnkStruct_02011e10::func_ov018_020c4a5c() {
     u8* pLo;
     u8* pHi;
 
-    func_020013ac(this->mUnk_00[0]);
-    pHead = this->mUnk_00[HeapIndex_Main];
+    func_020013ac(this->mUnk_00[HeapIndex_System]);
+    pHead = this->mUnk_00[HeapIndex_System];
 
     allocSize = ((uintptr_t) pHead->region.end - (uintptr_t) pHead);
     pLo       = (u8*) OS_GetArenaLo(0);
     pLo += allocSize;
 
-    pHi              = (u8*) OS_GetMainArenaHi();
-    this->mUnk_00[1] = NNS_FndCreateExpHeapEx(pLo, pHi - pLo, 2);
-    this->mUnk_5C    = func_020011f4(this->mUnk_00[1]);
+    pHi                        = (u8*) OS_GetMainArenaHi();
+    this->mUnk_00[HeapIndex_1] = NNS_FndCreateExpHeapEx(pLo, pHi - pLo, 2);
+    this->mUnk_5C              = func_020011f4(this->mUnk_00[HeapIndex_1]);
     OS_SetMainArenaLo((void*) pHi);
     this->mUnk_74 = 1;
 }

@@ -10,13 +10,20 @@ extern "C" {
 #define REG_BASE 0x4000000
 
 #define REG_POWER_CNT (*(vu16*) (REG_BASE | 0x304))
-#define REG_IME (*(vu32*) (REG_BASE | 0x208))
+#define REG_IME (*(vu16*) (REG_BASE | 0x208))
 
 #define REG_DISPSTAT (*(vu16*) (REG_BASE | 0x4))
 #define REG_VCOUNT (*(vu16*) (REG_BASE | 0x6))
 #define REG_DISP3DCNT (*(vu16*) (REG_BASE | 0x60))
 #define REG_DISPCAPCNT (*(vu32*) (REG_BASE | 0x64))
 #define REG_GFX_STATUS (*(vu32*) (REG_BASE | 0x600))
+
+typedef struct RamCount {
+    /* 00 */ u16 unk_00;
+    /* 02 */ u16 unk_02;
+} RamCount; // size = 0x04
+
+#define REG_RAM_COUNT ((volatile RamCount*) (REG_BASE | 0x604))
 
 #define REG_DMA ((OSDma*) (REG_BASE | 0xB0))
 #define REG_DMA0SAD (*(vu32*) (REG_BASE | 0xB0))

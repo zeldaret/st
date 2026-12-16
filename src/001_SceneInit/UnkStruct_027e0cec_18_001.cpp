@@ -10,7 +10,7 @@
 extern unk32 data_027e0154;
 
 void* UnkStruct_027e0cec_18::func_ov001_020bf0a0(size_t length) {
-    return NNS_FndAllocFromFrmHeapEx(data_0204999c.mUnk_00[HeapIndex_5], length, 4);
+    return NNS_FndAllocFromFrmHeapEx(data_0204999c.mUnk_00[HeapIndex_Effect], length, 4);
 }
 
 UnkStruct_027e0cec_18::UnkStruct_027e0cec_18(UnkFileSystem1* param1, bool param2, unk32 param3) :
@@ -53,7 +53,7 @@ UnkStruct_027e0cec_18::UnkStruct_027e0cec_18(UnkFileSystem1* param1, bool param2
     }
 
     if (param2) {
-        void* ptr = ::operator new(size, HeapIndex_5);
+        void* ptr = ::operator new(size, HeapIndex_Effect);
         MI_CpuCopy32(param1->mpFile, ptr, size);
         this->mUnk_04->func_ov000_02054998(ptr);
     }

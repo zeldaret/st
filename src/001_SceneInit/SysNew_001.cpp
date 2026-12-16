@@ -23,29 +23,29 @@ void UnkStruct_02011e10::func_ov001_020ba5c0() {
 }
 
 void UnkStruct_02011e10::func_ov001_020ba5d0() {
-    size_t size                   = data_027e09a4->IsSceneModeTitleScreen() ? 0xBB800 : 0x6A400;
-    this->mUnk_64                 = ::operator new(size, HeapIndex_1);
-    this->mUnk_00[HeapIndex_DTCM] = NNS_FndCreateExpHeapEx(this->mUnk_64, size, 0x02);
+    size_t size                    = data_027e09a4->IsSceneModeTitleScreen() ? 0xBB800 : 0x6A400;
+    this->mUnk_64                  = ::operator new(size, HeapIndex_1);
+    this->mUnk_00[HeapIndex_Event] = NNS_FndCreateExpHeapEx(this->mUnk_64, size, 0x02);
 }
 
 void UnkStruct_02011e10::func_ov001_020ba608() {
-    NNS_FndDestroyExpHeap(this->mUnk_00[HeapIndex_DTCM]);
+    NNS_FndDestroyExpHeap(this->mUnk_00[HeapIndex_Event]);
     DELETE(this->mUnk_64);
-    this->mUnk_00[HeapIndex_DTCM] = NULL;
+    this->mUnk_00[HeapIndex_Event] = NULL;
 }
 
 void UnkStruct_02011e10::func_ov001_020ba620() {
-    size_t size                = 0x40000;
-    this->mUnk_68              = ::operator new(size, HeapIndex_1);
-    this->mUnk_00[HeapIndex_5] = NNS_FndCreateFrmHeapEx(this->mUnk_68, size, 0x02);
+    size_t size                     = 0x40000;
+    this->mUnk_68                   = ::operator new(size, HeapIndex_1);
+    this->mUnk_00[HeapIndex_Effect] = NNS_FndCreateFrmHeapEx(this->mUnk_68, size, 0x02);
 }
 
 void UnkStruct_02011e10::func_ov001_020ba640() {
-    func_020010e0(this->mUnk_00[HeapIndex_1], this->mUnk_68, func_020013ac(this->mUnk_00[HeapIndex_5]));
+    func_020010e0(this->mUnk_00[HeapIndex_1], this->mUnk_68, func_020013ac(this->mUnk_00[HeapIndex_Effect]));
 }
 
 void UnkStruct_02011e10::func_ov001_020ba658() {
-    NNS_FndDestroyFrmHeap(this->mUnk_00[HeapIndex_5]);
-    this->mUnk_00[HeapIndex_5] = NULL;
+    NNS_FndDestroyFrmHeap(this->mUnk_00[HeapIndex_Effect]);
+    this->mUnk_00[HeapIndex_Effect] = NULL;
     DELETE(this->mUnk_68);
 }

@@ -13,10 +13,14 @@ public:
     /* 1C */ unk16 mUnk_1C[2];
 
     UnkStruct_02049b80();
+
+    // main
     void func_02013ecc(unk32 param1, UnkCallback param2, unk32 param3);
+    void func_02013e80();
     void func_02013ee8(unk32 param1, unk32 param2);
     void func_02013f80(unk32 param1);
     void func_02013fec(unk32 param1, void* param2);
+    void func_02013ff8();
 };
 
 extern UnkStruct_02049b80 data_02049b80;

@@ -3,6 +3,7 @@
 #include "System/OverlayManager.hpp"
 #include "System/Random.hpp"
 #include "Unknown/UnkStruct_02049b74.hpp"
+#include "Unknown/UnkStruct_02049b80.hpp"
 #include "Unknown/UnkStruct_02049bd4.hpp"
 #include "Unknown/UnkStruct_0204a110.hpp"
 #include "Unknown/UnkStruct_0204e64c.hpp"
@@ -16,6 +17,27 @@
 #include <nitro/reg.h>
 
 extern MtxFx33 gGeomMatrix;
+
+void Game::func_020132c8() {
+    data_02049b80.func_02013e80();
+}
+
+void Game::func_020132dc() {
+    while (REG_RAM_COUNT->unk_02 != 0) {
+    }
+
+    if (gGame.mUnk_14 != NULL) {
+        data_02049b18.func_020137e4(data_0204a110.mUnk_004, true);
+        gGame.mUnk_14(0x01);
+    }
+
+    data_0204a110.func_02018f98();
+    gGame.mpCurrentGameMode->vfunc_14();
+}
+
+void Game::func_02013354() {
+    gGame.mUnk_14(0x00);
+}
 
 void Game::func_02013370(unk32 param1) {
     data_0204a110.func_02018c78(param1);
@@ -32,7 +54,7 @@ void Game::Run() {
 
             {
                 UnkDataStruct2 local_28(sizeof(GameSaveSlot));
-                this->mpSaveSlot = (GameSaveSlot*) local_28.unk_00;
+                this->mpSaveSlot = (GameSaveSlot*) local_28.mUnk_00;
 
                 if (this->mpCurrentGameMode != NULL) {
                     delete this->mpCurrentGameMode;
@@ -128,24 +150,24 @@ void Game::Run() {
         (void) ((f32) REG_FRAME_COUNTER);
         while (this->mFrameCounter + data_0204a110.mUnk_004 - (s32) REG_FRAME_COUNTER > 1) {
             (void) ((f32) REG_FRAME_COUNTER);
-            func_020132c8();
+            Game::func_020132c8();
         }
 
         {
             int enabled = OS_DisableInterrupts();
-            this->mUnk_1C.func_02013e18((void*) func_020132dc, 0);
+            this->mUnk_1C.func_02013e18((void*) Game::func_020132dc, 0);
             G3_SwapBuffers(GX_SORTMODE_MANUAL, GX_BUFFERMODE_1);
             OS_RestoreInterrupts(enabled);
         }
 
-        func_020132c8();
+        Game::func_020132c8();
 
         if (this->mUnk_18 != NULL) {
             while (this->mUnk_18() != 0) {
-                while (this->mUnk_1C.func_02013e18((void*) func_02013354, 0) == 0) {
+                while (this->mUnk_1C.func_02013e18((void*) Game::func_02013354, 0) == 0) {
                 }
 
-                func_020132c8();
+                Game::func_020132c8();
             }
         }
 
@@ -161,3 +183,5 @@ bool Game::TrySetCreateCallback(GameModeCreateCallback createCallback) {
 
     return false;
 }
+
+Game::~Game() {}

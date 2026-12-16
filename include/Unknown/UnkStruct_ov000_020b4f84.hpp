@@ -36,6 +36,18 @@ public:
     /* C0 */ unk16 mUnk_C0;
     /* C2 */ unk16 mUnk_C2;
 
+    UnkStruct_ov000_020b4f84_00* GetFont(s32 fontIndex) {
+        if (fontIndex == FontIndex_04) {
+            fontIndex = FontIndex_DSZ2_msg;
+        }
+
+        return &this->mUnk_00[fontIndex];
+    }
+
+    Font_UnkStruct1* GetFontUnkStruct1(s32 fontIndex) {
+        return &this->GetFont(fontIndex)->mUnk_14;
+    }
+
     UnkStruct_ov000_020b4f84();
     void func_ov000_0206667c(unk32 param1, unk32 param2);
 };
