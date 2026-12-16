@@ -45,7 +45,7 @@ bool ActorUnkFBRG::Init(unk32 param1) {
     mPos.z = z;
     mPos.x = x;
     mPos.y = y;
-    switch (GET_DIRECTION(mAngle.angle_s)) {
+    switch (this->GetDirection()) {
         case 0:
             mPos.x += FX32_ONE;
             mPos.z += FX_F32_TO_FX32(2.5f);
