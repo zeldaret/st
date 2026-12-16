@@ -65,6 +65,7 @@ src/094_Land2/Actor/ActorUnkFBRG.cpp:
     .text       start:0x021700e0 end:0x0217061c
     .init       start:0x02178b9c end:0x02178bec
     .ctor       start:0x0217915c end:0x02179160
+    .data       start:0x02179c08 end:0x02179d38
     .bss        start:0x0217afb0 end:0x0217b0ac
 
 src/094_Land2/Actor/ActorUnkKOTA.cpp:

@@ -6,6 +6,7 @@
 #include "Physics/Capsule.hpp"
 #include "Physics/Cylinder.hpp"
 #include "System/SysNew.hpp"
+#include "Unknown/UnkFileSystem.hpp"
 #include "types.h"
 
 #include <nitro.h>
@@ -67,6 +68,8 @@ struct AdventureModeManager_168_14;
 struct AdventureModeManager_168_1C;
 struct AdventureModeManager_188_0C;
 struct AdventureModeManager_194_0C;
+struct UnkStruct_ov000_0207f47c;
+struct UnkStruct_ov000_0207f750;
 
 union Vec2bCpp;
 union Vec3s;
@@ -251,8 +254,11 @@ unk32 func_ov000_02068504(int);
 void func_ov000_02072344(u16*, UnkStruct_027e09ac_14*);
 void func_ov000_02072fd0(UnkStackStruct1*);
 void func_ov000_02073080(void*);
+void func_ov000_0207e1dc(UnkStruct_ov000_0207f47c*);
 void func_ov000_0207f4e8(void*);
 void func_ov000_0207f4fc(void*, fx32*, unk32, unk32);
+void func_ov000_0207f764(UnkStruct_ov000_0207f750*, UnkFileSystem5*);
+bool func_ov000_0207f768(UnkStruct_ov000_0207f750*, void*);
 unk32 func_ov000_02077480();
 fx32 func_ov000_020775d8(fx32);
 unk32 func_ov000_02078aec();
