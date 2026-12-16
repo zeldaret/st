@@ -1,10 +1,12 @@
-//! TODO: This file was generated automatically and might contain errors
-
 #include "MapObject/MapObjectUnkWDST.hpp"
 #include "Item/Item.hpp"
+#include "MapObject/MapObjectProfile.hpp"
 #include "System/SysNew.hpp"
 #include "Unknown/UnkStruct_027e09b8.hpp"
 #include "Unknown/UnkStruct_027e0d34.hpp"
+#include "nitro/fx.h"
+#include "nitro/fx/consts.h"
+#include "nitro/math.h"
 
 DECL_PROFILE(MapObjectProfileUnkWDST);
 
@@ -13,7 +15,15 @@ MapObject* MapObjectProfileUnkWDST::Create() {
 }
 
 MapObjectProfileUnkWDST::MapObjectProfileUnkWDST() :
-    MapObjectProfile(MapObjectId_WDST) {}
+    MapObjectProfileUnkWDST_Base(MapObjectId_WDST) {
+    mUnk_D4.mUnk_08 = 0x7007;
+    VecFx32_Init(0, 0, 0, &mUnk_D4.mUnk_0C);
+    mUnk_D4.mUnk_18.x = FX32_HALF;
+    mUnk_D4.mUnk_18.y = FX_F32_TO_FX32(1.2f);
+
+    mUnk_06 = 1;
+    mUnk_0C = 0x2000;
+}
 
 MapObjectUnkWDST::MapObjectUnkWDST() {}
 

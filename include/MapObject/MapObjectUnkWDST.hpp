@@ -1,5 +1,3 @@
-//! TODO: This file was generated automatically and might contain errors
-
 #pragma once
 
 #include "MapObject/MapObject.hpp"
@@ -53,9 +51,21 @@ public:
     void func_ov094_021738c0(void);
 };
 
-class MapObjectProfileUnkWDST : public MapObjectProfile {
+class MapObjectProfileUnkWDST_Base : public MapObjectProfile_Derived2 {
 public:
     /* 00 (base) */
+    /* D4 */ MapObject_10 mUnk_D4;
+    /* F8 */
+
+    MapObjectProfileUnkWDST_Base(MapObjectId mapObjectId) :
+        MapObjectProfile_Derived2(mapObjectId, mapObjectId),
+        mUnk_D4() {};
+};
+
+class MapObjectProfileUnkWDST : public MapObjectProfileUnkWDST_Base {
+public:
+    /* 00 (base) */
+    /* F8 */
 
     MapObjectProfileUnkWDST();
     ~MapObjectProfileUnkWDST();
