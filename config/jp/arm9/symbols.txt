@@ -2215,7 +2215,7 @@ func_0204fc68 kind:function(arm,size=0x4c) addr:0x0203ea00
 @EX@0203e960 kind:data(word[3]) addr:0x0203ed48
 __sinit_0203ed54 kind:function(arm,size=0x1c) addr:0x0203ed54
 __sinit_0203ed70 kind:function(arm,size=0x60) addr:0x0203ed70
-__sinit_0203edd0 kind:function(arm,size=0x50) addr:0x0203edd0
+__sinit_Game.cpp kind:function(arm,size=0x50) addr:0x0203edd0 local
 __sinit_0203ee20 kind:function(arm,size=0x34) addr:0x0203ee20
 __sinit_0203ee54 kind:function(arm,size=0x34) addr:0x0203ee54
 __sinit_0203ee88 kind:function(arm,size=0x34) addr:0x0203ee88
@@ -2346,7 +2346,7 @@ dp_l kind:data(any) addr:0x020446f4 local
 data_020431b8 kind:data(any) addr:0x02044704
 .p__sinit_0203ed54 kind:data(word) addr:0x0204470c
 .p__sinit_0203ed70 kind:data(word) addr:0x02044710
-.p__sinit_0203edd0 kind:data(word) addr:0x02044714
+.p__sinit_Game.cpp kind:data(word) addr:0x02044714 local
 .p__sinit_0203ee20 kind:data(word) addr:0x02044718
 .p__sinit_0203ee54 kind:data(word) addr:0x0204471c
 .p__sinit_0203ee88 kind:data(word) addr:0x02044720
@@ -2771,8 +2771,8 @@ data_0204af10 kind:bss addr:0x0204af10
 _ZN14StaticInstanceI11HeapManagerE9sInstanceE kind:bss addr:0x0204af1c
 data_0204af48 kind:bss addr:0x0204af48
 data_020499e0 kind:bss addr:0x0204af60
-data_0204af9c kind:bss addr:0x0204af9c
-data_0204afa0 kind:bss addr:0x0204afa0
+_ZGVN14StaticInstanceI4GameE9sInstanceE kind:bss addr:0x0204af9c
+@7914 kind:bss addr:0x0204afa0 local
 _ZN14StaticInstanceI4GameE9sInstanceE kind:bss addr:0x0204afac
 data_0204b094 kind:bss addr:0x0204b094
 data_02049b18 kind:bss addr:0x0204b098

@@ -28,6 +28,9 @@ src/Main/System/SysFault.cpp:
 src/Main/Game/Game.cpp:
     complete
     .text       start:0x020132c8 end:0x02013768
+    .bss        start:0x020499fc end:0x02049af4
+    .init       start:0x0203d878 end:0x0203d8c8
+    .ctor       start:0x020431a0 end:0x020431a4
 
 src/Main/Player/TouchControl.cpp:
     complete
