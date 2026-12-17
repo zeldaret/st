@@ -37,11 +37,6 @@ public:
     void func_ov000_020628e4(int, int, int, int, int, int, int, int, int);
 };
 
-extern "C" void DisplayDebugTextF(bool doTopScreen, Vec2b* pos, unk32 param3, unk32 param4, const char* format, ...);
-extern "C" void DisplayDebugText(bool doTopScreen, Vec2b* pos, unk32 param3, unk32 param4, const char* string);
-extern "C" const char* func_02014fe8(); // returns the region
-extern "C" void func_0201b2e4();
-
 void SysFault::PrintCourseInfos(void) {
     bool bIsCourse = false;
     char* szCourseName;

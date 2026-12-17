@@ -1,15 +1,9 @@
 #include "RomFS.hpp"
+#include "CommonFuncs.hpp"
 #include "Files/FileLoader.hpp"
 #include "System/SysNew.hpp"
 #include "nitro/hw.h"
 #include "nitro/mi.h"
-
-extern "C" s32 func_0202936c(void*, unk32, unk32);
-extern "C" s32 func_020291e8(void*, unk32, unk32);
-extern "C" void func_020291a4(void*, void*, void*);
-extern "C" BOOL func_02000c10(void* pNARC, const char* name, void* param3);
-extern "C" void func_02000cdc(void* pNARC);
-extern "C" void* func_02000cf8(const char* path);
 
 struct UnkStackStruct1 {
     /* 00 */ void* unk_00;

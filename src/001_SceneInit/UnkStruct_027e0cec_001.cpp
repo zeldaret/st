@@ -41,13 +41,13 @@ static const char* data_ov001_020c2f28[] = {
 };
 
 UnkStruct_027e0cec* UnkStruct_027e0cec::Create() {
-    data_0204999c.func_ov001_020ba620();
+    gHeapManager.CreateEffectHeap();
     return new(HeapIndex_Effect) UnkStruct_027e0cec();
 }
 
 void UnkStruct_027e0cec::func_ov001_020bed34() {
     data_027e0cec->~UnkStruct_027e0cec();
-    data_0204999c.func_ov001_020ba658();
+    gHeapManager.DestroyEffectHeap();
 }
 
 UnkStruct_027e0cec::UnkStruct_027e0cec() :
@@ -142,7 +142,7 @@ UnkStruct_027e0cec::UnkStruct_027e0cec() :
         }
     }
 
-    data_0204999c.func_ov001_020ba640();
+    gHeapManager.func_ov001_020ba640();
 }
 
 const char* UnkStruct_027e0cec::func_ov001_020bef98() {

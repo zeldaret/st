@@ -319,9 +319,9 @@ AdventureModeManager_15C::AdventureModeManager_15C() :
     this->mUnk_46 = false;
     this->mUnk_47 = false;
 
-    unk32 value           = data_0204999c.func_02013014();
+    bool value            = gHeapManager.DestroyExecWorkHeap();
     this->mUnk_20.mUnk_00 = new(HeapIndex_Main) AdventureModeManager_15C_20_00(0);
-    data_0204999c.func_020130d4(value);
+    gHeapManager.SetExecWorkHeap(value);
 }
 
 AdventureModeManager_15C::~AdventureModeManager_15C() {

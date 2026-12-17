@@ -33,7 +33,8 @@ src/Main/System/SysFault.cpp:
 src/Main/Files/RomFS.cpp:
     .text       start:0x02012b00 end:0x02012fc4
 
-src/Main/UnkStruct_02011e10.cpp:
+src/Main/System/HeapManager.cpp:
+    complete
     .text       start:0x02012fc4 end:0x02013184
 
 src/Main/code_02013184.cpp:

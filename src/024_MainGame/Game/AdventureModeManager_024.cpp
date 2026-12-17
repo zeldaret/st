@@ -210,7 +210,7 @@ void AdventureModeManager::vfunc_24() {
                 !data_0204e5f8.mUnk_18) {
                 unk32 temp_r0_2 = data_0204a088->mUnk_00;
                 if ((temp_r0_2 == 1 || temp_r0_2 == 6) && !data_0204a088->mUnk_127 &&
-                    data_0204999c.mHeapList[HeapIndex_ScreenMode] != NULL) {
+                    gHeapManager.mHeapList[HeapIndex_ScreenMode] != NULL) {
                     this->mNextButtonID = -1;
                     this->vfunc_00();
                     this->mUnk_15C->func_ov017_020c3bc0();

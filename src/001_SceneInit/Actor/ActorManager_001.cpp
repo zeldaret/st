@@ -105,7 +105,7 @@ void ActorManager::func_ov001_020bb018(ZOBHeader* pHeader) {
 
     MI_CpuClear32(this->mActorTable, (this->mActorTableEnd - this->mActorTable) * 4);
     this->mUnk_08 = this->mActorTable;
-    data_0204999c.func_ov001_020ba588(aligned08 + iVar5, 0x100);
+    gHeapManager.CreateActorHeap(aligned08 + iVar5, 0x100);
 
     if (!data_027e09a4->IsSceneModeTitleScreen()) {
         if (data_027e09a4->IsLand() != 0) {
@@ -201,7 +201,7 @@ void ActorManager::func_ov001_020bb018(ZOBHeader* pHeader) {
 }
 
 void ActorManager::func_ov001_020bb414() {
-    data_0204999c.func_ov001_020ba59c();
+    gHeapManager.DestroyActorHeap();
 
     if (data_027e09a4->UnkCheck(data_027e09a4->CurrentSceneIndex())) {
         this->func_ov001_020bb844();

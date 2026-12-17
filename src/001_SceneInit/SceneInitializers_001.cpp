@@ -161,8 +161,8 @@ void UnkStruct_027e09a4::func_ov001_020b6758(const EntranceInfo* param1, bool pa
             break;
         case 2:
         case 4:
-            this->mUnk_54         = new(HeapIndex_Main) UnkStruct_027e09a4_54_Type2(this);
-            data_0204999c.mUnk_60 = 0xFFDC;
+            this->mUnk_54              = new(HeapIndex_Main) UnkStruct_027e09a4_54_Type2(this);
+            gHeapManager.mExecWorkSize = 0xFFDC;
             break;
         case 5:
             this->mUnk_54 = new(HeapIndex_Main) UnkStruct_027e09a4_54_Type3(this);

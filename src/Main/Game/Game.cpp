@@ -50,7 +50,7 @@ void Game::Run() {
     do {
         // initialization of the next game mode
         if (this->createCallback != NULL) {
-            data_0204999c.func_02013014();
+            gHeapManager.DestroyExecWorkHeap();
 
             {
                 SimpleWorkBuffer workBuf(sizeof(GameSaveSlot));
@@ -70,7 +70,7 @@ void Game::Run() {
                 this->mpSaveSlot = NULL;
             }
 
-            data_0204999c.func_02013070();
+            gHeapManager.CreateExecWorkHeap();
         }
 
         // update of the current game mode

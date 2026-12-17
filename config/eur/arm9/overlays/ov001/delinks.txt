@@ -44,7 +44,7 @@ src/001_SceneInit/UnkStruct_027e095c_001.cpp:
     complete
     .text       start:0x020ba50c end:0x020ba588
 
-src/001_SceneInit/SysNew_001.cpp:
+src/001_SceneInit/System/HeapManager_001.cpp:
     complete
     .text       start:0x020ba588 end:0x020ba670
 

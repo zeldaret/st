@@ -47,54 +47,61 @@ public:
 extern UnkStruct_02011e10_2C data_020499c8;
 extern UnkStruct_02011e10_2C data_020499e0;
 
-class UnkStruct_02011e10 {
+class HeapManager {
 public:
     /* 00 */ NNSiFndHeapHead* mHeapList[HeapIndex_Max];
-    /* 24 */ unk32 mUnk_24[2];
-    /* 2C */ UnkStruct_02011e10_2C mUnk_2C;
-    /* 44 */ UnkStruct_02011e10_2C mUnk_44;
+    /* 24 */ void* mUnk_24[2];
+    /* 2C */ UnkStruct_02011e10_2C mUnk_2C; // actors
+    /* 44 */ UnkStruct_02011e10_2C mUnk_44; // map object
     /* 5C */ unk32 mUnk_5C;
-    /* 60 */ unk32 mUnk_60;
-    /* 64 */ void* mUnk_64;
-    /* 68 */ void* mUnk_68;
-    /* 6C */ unk32 mUnk_6C;
+    /* 60 */ size_t mExecWorkSize;
+    /* 64 */ void* mpEventAlloc;
+    /* 68 */ void* mpEffectAlloc;
+    /* 6C */ void* mpExecWorkAlloc;
     /* 70 */ unk32 mUnk_70;
-    /* 74 */ HeapIndex mUnk_74; // HeapIndex_Main or HeapIndex_ExecWork
+    /* 74 */ HeapIndex mWorkHeapIndex; // HeapIndex_Main or HeapIndex_ExecWork
     /* 78 */ unk32 mUnk_78;
-    /* 7C */ unk8 mUnk_7C;
-    /* 7C */ unk8 mUnk_7D;
-    /* 7C */ unk8 mUnk_7E;
-    /* 7C */ unk8 mUnk_7F;
+    /* 7C */ bool mExecWorkReady;
+    /* 7D */ unk8 mUnk_7D;
+    /* 7E */ unk8 mUnk_7E;
+    /* 7F */ unk8 mUnk_7F;
     /* 80 */ unk8 mUnk_80;
     /* 81 */ unk8 mUnk_81;
     /* 82 */ unk8 mUnk_82;
     /* 83 */ unk8 mUnk_83;
 
-    UnkStruct_02011e10() {}
-    ~UnkStruct_02011e10();
+    HeapManager() {}
+    ~HeapManager();
 
     // main
-    unk32 func_02013014();
-    bool func_02013070();
-    void func_020130d4(unk32 param1);
+    void CreateScreenModeHeap(NNSiFndHeapHead** ppHeap, void* startAddr, size_t size);
+    void DestroyScreenModeHeap();
+    bool DestroyExecWorkHeap();
+    bool CreateExecWorkHeap();
+    bool SetExecWorkHeap(bool doCreate);
+    void ReserveExecWorkAlloc();
+    void ReleaseExecWorkAlloc();
+    void FreeExecWorkBuffer(void* pBuffer);
+
+    static size_t GetAlignedSize(size_t size);
 
     // overlay 1
-    void func_ov001_020ba588(unk32 param1, unk32 param2);
-    void func_ov001_020ba59c();
-    void func_ov001_020ba5ac(unk32 param1, unk32 param2);
-    void func_ov001_020ba5c0();
-    void func_ov001_020ba5d0();
-    void func_ov001_020ba608();
-    void func_ov001_020ba620();
+    void CreateActorHeap(unk32 param1, unk32 param2);
+    void DestroyActorHeap();
+    void CreateMapObjectHeap(unk32 param1, unk32 param2);
+    void DestroyMapObjectHeap();
+    void CreateEventHeap();
+    void DestroyEventHeap();
+    void CreateEffectHeap();
     void func_ov001_020ba640();
-    void func_ov001_020ba658();
+    void DestroyEffectHeap();
 
     // overlay 18
-    void func_ov018_020c4980();
-    void func_ov018_020c4a5c();
+    void CreateSystemHeap();
+    void CreateMainHeap();
 };
 
-extern UnkStruct_02011e10 data_0204999c;
+extern HeapManager gHeapManager;
 
 void* SysNew(NNSiFndHeapHead* param1, u32 length, u32 alignment);
 void SysDelete(void* ptr);
