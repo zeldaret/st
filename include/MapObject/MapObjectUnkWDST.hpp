@@ -1,11 +1,13 @@
 #pragma once
 
+#include "Actor/ActorUnkMLCK.hpp"
 #include "Actor/ActorUnkVLCR.hpp"
 #include "FileSelect/FileSelectUnkDraw.hpp"
 #include "MapObject/MapObject.hpp"
 #include "MapObject/MapObjectProfile.hpp"
 #include "MapObject/MapObjectUnkWLMP.hpp"
 #include "Player/TouchControl.hpp"
+#include "RefStruct.hpp"
 #include "Unknown/Common.hpp"
 #include "Unknown/UnkStruct_027e09a4.hpp"
 #include "global.h"
@@ -20,13 +22,13 @@ public:
     /* 00 */ virtual void vfunc2_00() = 0;
 };
 
-class MapObjectUnkWDSTBase_4 {
+class MapObjectUnkWDSTBase_4 : public ActorUnkMLCK_A0 {
 public:
     /* 00 (vtable) */
 
-    /* 00 */ virtual void vfunc4_00();
-    /* 04 */ virtual void vfunc4_04();
-    /* 08 */ virtual void vfunc4_08();
+    /* 00 */ virtual void vfunc_00() override;
+    /* 04 */ virtual bool vfunc_04() override;
+    /* 08 */ virtual void vfunc_08() override;
 };
 
 class MapObjectUnkWDST : public MapObject, MapObjectUnkWDSTBase_2, FileSelectManager_UnkDrawBase, MapObjectUnkWDSTBase_4 {
@@ -37,7 +39,7 @@ public:
     /* 050 (vtable MapObjectUnkWDSTBase_4) */
     /* 054 */ ModelRender mUnk_54;
     /* 0B4 */ unk32 mUnk_B4;
-    /* 0B8 */ unk32 mUnk_B8;
+    /* 0B8 */ unk32 mUnk_B8; // Related to song index
     /* 0BC */ unk16 mUnk_BC;
     /* 0BE */ unk16 mUnk_BE;
     /* 0C0 */ TouchControl mUnk_C0;
@@ -53,7 +55,7 @@ public:
     /* 100 */ unk32 mUnk_100;
     /* 104 */ unk32 mUnk_104;
     /* 108 */ unk32 mUnk_108;
-    /* 10C */ unk8 mUnk_10C;
+    /* 10C */ bool mUnk_10C;
     /* 10D */ unk8 mUnk_10D;
     /* 10E */ unk8 mUnk_10E;
     /* 10F */ unk8 mUnk_10F;
@@ -68,7 +70,7 @@ public:
     /* 150 */ unk8 mUnk_150;
     /* 151 */ unk8 mUnk_151;
     /* 154 */ UnkStruct_ov094_02169494 mUnk_154[2];
-    /* 15C */ unk32 mUnk_15C;
+    /* 15C */ RefStruct mUnk_15C;
     /* 160 */ unk32 mUnk_160;
     /* 164 */ unk32 mUnk_164;
     /* 168 */ unk32 mUnk_168;
@@ -95,8 +97,8 @@ public:
     /* 24 */ virtual void vfunc_60() override;
 
     // MapObjectUnkWDSTBase_4
-    /* 00 */ virtual void vfunc4_00() override;
-    /* 04 */ virtual void vfunc4_04() override;
+    /* 00 */ virtual void vfunc_00() override;
+    /* 04 */ virtual bool vfunc_04() override;
 
     // MapObject
 
