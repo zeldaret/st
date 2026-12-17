@@ -40,14 +40,14 @@ void UnkActorSystem4::func_ov031_020f7864(ItemId itemId) {
     l = strlen((char*) modelPath);
     strncpy((char*) modelPath + l, data_ov000_020aa248, sizeof(modelPath) - 1 - l);
 
-    UnkFileSystem4 fs4((char*) modelPath, 0, this->mUnk_60, 0x3F68);
-    fs4.vfunc_08(0x10);
+    FileLoaderBuffer fs4((char*) modelPath, 0, this->mUnk_60, 0x3F68);
+    fs4.Load(0x10);
 
     strncpy((char*) modelPath, (char*) pathBuffer, sizeof(modelPath) - 1);
     l = strlen((char*) modelPath);
     strncpy((char*) modelPath + l, data_ov000_020aa240, sizeof(modelPath) - 1 - l);
 
-    UnkFileSystem2 fs2((char*) modelPath, 0);
+    FileLoaderWorkBuf fs2((char*) modelPath, 0);
     BMDSectionModel* res = func_ov000_0205abcc(&fs4, &fs2, 0x00, 0x01, 0x00);
 
     this->vfunc_08(NNS_G3dGetMdl(res));

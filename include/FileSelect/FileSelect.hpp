@@ -59,11 +59,11 @@ public:
     /* 0ED0 */ SimpleNARCLoader mTapeCLoader;
     /* 0EDC */ SimpleNARCLoader mTapeDLoader;
     /* 0EE8 */ SimpleNARCLoader mTapeELoader;
-    /* 0EF4 */ UnkResult mUnk_0EF4;
-    /* 0F30 */ UnkResult mUnk_0F30;
-    /* 0F6C */ UnkResult mUnk_0F6C;
-    /* 0FA8 */ UnkResult mUnk_0FA8;
-    /* 0FE4 */ UnkResult mUnk_0FE4;
+    /* 0EF4 */ ScreenLoader mUnk_0EF4;
+    /* 0F30 */ ScreenLoader mUnk_0F30;
+    /* 0F6C */ ScreenLoader mUnk_0F6C;
+    /* 0FA8 */ ScreenLoader mUnk_0FA8;
+    /* 0FE4 */ ScreenLoader mUnk_0FE4;
     /* 1020 */
 
     FileSelectSubScreen();

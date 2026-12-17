@@ -65,16 +65,16 @@ void UnkStruct_02011e10::func_ov018_020c4980() {
     u8* arenaHi = (u8*) OS_GetMainArenaHi();
 
     for (int i = 0; i < HeapIndex_Max; i++) {
-        this->mUnk_00[i] = NULL;
+        this->mHeapList[i] = NULL;
     }
 
     for (int i = 0; i < ARRAY_LEN(this->mUnk_24); i++) {
         this->mUnk_24[i] = 0;
     }
 
-    this->mUnk_00[HeapIndex_System] = NNS_FndCreateFrmHeapEx(arenaLo, arenaHi - arenaLo, 2);
-    unk32 length                    = func_0202d624(NULL, 0);
-    void* ptr                       = ::operator new(length, HeapIndex_System, 4);
+    this->mHeapList[HeapIndex_System] = NNS_FndCreateFrmHeapEx(arenaLo, arenaHi - arenaLo, 2);
+    unk32 length                      = func_0202d624(NULL, 0);
+    void* ptr                         = ::operator new(length, HeapIndex_System, 4);
     func_0202d624(ptr, length);
     ptr         = ::operator new(0xBE000, HeapIndex_System, 4);
     void* uVar3 = NNS_SndHeapCreate(ptr, 0xBE000);
@@ -97,16 +97,16 @@ void UnkStruct_02011e10::func_ov018_020c4a5c() {
     u8* pLo;
     u8* pHi;
 
-    func_020013ac(this->mUnk_00[HeapIndex_System]);
-    pHead = this->mUnk_00[HeapIndex_System];
+    func_020013ac(this->mHeapList[HeapIndex_System]);
+    pHead = this->mHeapList[HeapIndex_System];
 
     allocSize = ((uintptr_t) pHead->region.end - (uintptr_t) pHead);
     pLo       = (u8*) OS_GetArenaLo(0);
     pLo += allocSize;
 
-    pHi                           = (u8*) OS_GetMainArenaHi();
-    this->mUnk_00[HeapIndex_Main] = NNS_FndCreateExpHeapEx(pLo, pHi - pLo, 2);
-    this->mUnk_5C                 = func_020011f4(this->mUnk_00[HeapIndex_Main]);
+    pHi                             = (u8*) OS_GetMainArenaHi();
+    this->mHeapList[HeapIndex_Main] = NNS_FndCreateExpHeapEx(pLo, pHi - pLo, 2);
+    this->mUnk_5C                   = func_020011f4(this->mHeapList[HeapIndex_Main]);
     OS_SetMainArenaLo((void*) pHi);
     this->mUnk_74 = HeapIndex_Main;
 }
@@ -161,8 +161,8 @@ GameModeStartUp::GameModeStartUp() {
     if (data_ov018_020c5bc0 == 0) {
         SimpleArchiveMount stack_narc("Screen/Bg/Nlogo.bin", 1);
         stack_narc.func_020154ec("NLG");
-        UnkResult stack_allrights("NLG:AllRights");
-        UnkResult stack_logo("NLG:Nlogo");
+        ScreenLoader stack_allrights("NLG:AllRights");
+        ScreenLoader stack_logo("NLG:Nlogo");
 
         func_0200a7b0(0, stack_allrights.mUnk_00, stack_allrights.mUnk_04, stack_allrights.mUnk_08, 0, 0, 0, 2);
         func_0200a7b0(4, stack_logo.mUnk_00, stack_logo.mUnk_04, stack_logo.mUnk_08, 0, 0, 0, 2);

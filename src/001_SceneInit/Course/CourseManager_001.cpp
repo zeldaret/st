@@ -84,11 +84,11 @@ void CourseManager::func_ov001_020b7830(const EntranceInfo* param1) {
         isCS = false;
     }
 
-    UnkFileSystem3 sp60(isCS ? "MCS:objlist/npctype_1.zob" : "MCS:objlist/npctype.zob");
-    gpActorManager->func_ov001_020bb018((ZOBHeader*) sp60.vfunc_08(sizeof(ZOBHeader)));
+    FileLoaderMounted sp60(isCS ? "MCS:objlist/npctype_1.zob" : "MCS:objlist/npctype.zob");
+    gpActorManager->func_ov001_020bb018((ZOBHeader*) sp60.Load(sizeof(ZOBHeader)));
 
-    UnkFileSystem3 sp50(isCS ? "MCS:objlist/motype_1.zob" : "MCS:objlist/motype.zob");
-    gpMapObjManager->func_ov001_020bacd8((ZOBHeader*) sp50.vfunc_08(sizeof(ZOBHeader)));
+    FileLoaderMounted sp50(isCS ? "MCS:objlist/motype_1.zob" : "MCS:objlist/motype.zob");
+    gpMapObjManager->func_ov001_020bacd8((ZOBHeader*) sp50.Load(sizeof(ZOBHeader)));
 
     UnkStruct7 sp4;
     Vec2s_Copy(&pUnk1->mUnk_10, &sp4.unk_02);

@@ -135,7 +135,7 @@ void MapManagerLand::func_ov031_020d88c0() {
                 OS_SNPrintf((char*) &sp24, 0x20, "%s:/%s.%s", data_ov031_02112948[sp10], data_ov031_0211296c[temp_r5],
                             data_ov031_02112958[var_r9]);
 
-                UnkFileSystem3 sp14((const char*) sp24);
+                FileLoaderMounted sp14((const char*) sp24);
 
                 this->mUnk_170[var_r8][var_r9] = new(HeapIndex_Main)
                     ModelRender_UnkSystem1_Derived2(func_ov000_0205ac34(&sp14, 0), this->mSceneRender.mpModel);

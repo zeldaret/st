@@ -5,10 +5,10 @@
 #include "math.hpp"
 #include "types.h"
 
+#include "Files/FileLoader.hpp"
 #include "Render/ModelRender.hpp"
 #include "Save/SaveFile.hpp"
 #include "Unknown/Common.hpp"
-#include "Unknown/UnkFileSystem.hpp"
 #include "Unknown/UnkStruct_027e09a4.hpp"
 #include "profile.hpp"
 
@@ -182,7 +182,7 @@ public:
     /* 000 (vtable) */
     /* 004 */ SimpleNARCLoader mMapArcLoader;
     /* 010 */ ModelRender mSceneRender;
-    /* 070 */ UnkFileSystem5 mUnk_070;
+    /* 070 */ FileLoaderHeap mUnk_070;
     /* 084 */ union {
         /* 84 */ wchar_t mUnk_084[2];
         struct {

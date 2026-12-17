@@ -135,9 +135,9 @@ void UnkStruct_027e0ce0_1C::func_ov001_020bccec() {
                 len             = strlen((char*) path);
                 strncpy((char*) path + len, ext, sizeof(path) - 1 - len);
 
-                UnkFileSystem5** target       = &this->mUnk_5C[var_r5][var_r7];
-                this->mUnk_5C[var_r5][var_r7] = new(HeapIndex_Main) UnkFileSystem5((char*) path, 0xA1, HeapIndex_Main, 0);
-                this->mUnk_5C[var_r5][var_r7]->vfunc_08(0x10);
+                FileLoaderHeap** target       = &this->mUnk_5C[var_r5][var_r7];
+                this->mUnk_5C[var_r5][var_r7] = new(HeapIndex_Main) FileLoaderHeap((char*) path, 0xA1, HeapIndex_Main, 0);
+                this->mUnk_5C[var_r5][var_r7]->Load(0x10);
             }
         }
 
@@ -232,9 +232,9 @@ void UnkStruct_027e0ce0_1C::func_ov001_020bd0a4(bool param1) {
         len             = strlen((char*) path);
         strncpy((char*) path + len, ext, sizeof(path) - 1 - len);
 
-        UnkFileSystem5** target = &this->mUnk_5C[PlayerCharacter_Link][1];
-        (*target)               = new(HeapIndex_Main) UnkFileSystem5((char*) path, 0xA1, HeapIndex_Main, 0);
-        (*target)->vfunc_08(0x10);
+        FileLoaderHeap** target = &this->mUnk_5C[PlayerCharacter_Link][1];
+        (*target)               = new(HeapIndex_Main) FileLoaderHeap((char*) path, 0xA1, HeapIndex_Main, 0);
+        (*target)->Load(0x10);
     }
 }
 
@@ -243,7 +243,7 @@ void UnkStruct_027e0ce0_1C::func_ov001_020bd1ec() {
         return;
     }
 
-    UnkFileSystem5** target = &this->mUnk_5C[PlayerCharacter_Link][1];
+    FileLoaderHeap** target = &this->mUnk_5C[PlayerCharacter_Link][1];
     if (*target != NULL) {
         DELETE(*target);
     }

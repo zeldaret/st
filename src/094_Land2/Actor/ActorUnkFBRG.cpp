@@ -79,11 +79,11 @@ bool ActorUnkFBRG::Init(unk32 param1) {
     len = strlen(filename);
     strncpy(&filename[len], data_ov094_02177948, ARRAY_LEN(filename) - len);
 
-    GET_PROFILE(ActorProfileUnkFBRG)->mUnk_D8.vfunc_0C();
+    GET_PROFILE(ActorProfileUnkFBRG)->mUnk_D8.Release();
 
     GET_PROFILE(ActorProfileUnkFBRG)->mUnk_D8.mpPath = filename;
     if (RomFS_CheckFileExists(filename)) {
-        GET_PROFILE(ActorProfileUnkFBRG)->mUnk_D8.vfunc_08(0x10);
+        GET_PROFILE(ActorProfileUnkFBRG)->mUnk_D8.Load(0x10);
     }
 
     func_ov000_0207f764(&mUnk_174, &GET_PROFILE(ActorProfileUnkFBRG)->mUnk_D8);
@@ -96,7 +96,7 @@ bool ActorUnkFBRG::Init(unk32 param1) {
         func_ov000_0207e1dc(&mUnk_190);
     }
 
-    GET_PROFILE(ActorProfileUnkFBRG)->mUnk_D8.vfunc_0C();
+    GET_PROFILE(ActorProfileUnkFBRG)->mUnk_D8.Release();
 
     G3d_AnimTag* animTag;
     if (data_027e09a4->CurrentSceneIndex() == SceneIndex_f_bridge2) {
@@ -129,7 +129,7 @@ void ActorUnkFBRG::vfunc_2C(unk32 param1) {
 
 void ActorProfile_ov094_02177984::vfunc_18() {
     ActorProfile_Derived1::vfunc_18();
-    mUnk_D8.vfunc_0C();
+    mUnk_D8.Release();
 }
 
 void ActorProfile_ov094_02177984::vfunc_10() {

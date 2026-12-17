@@ -1,7 +1,7 @@
 #pragma once
 
+#include "Files/FileLoader.hpp"
 #include "RomFS.hpp"
-#include "Unknown/UnkFileSystem.hpp"
 #include "types.h"
 #include <nns/g3d/g3d.h>
 
@@ -57,8 +57,8 @@ public:
     /* 17 */ u8 mUnk_17;
     /* 18 */ MapObjectProfile_Derived2_20_Base_18 mUnk_18;
     /* 20 */ SimpleNARCLoader mUnk_20;
-    /* 2C */ UnkFileSystem3 mUnk_2C;
-    /* 3C */ UnkFileSystem5 mUnk_3C;
+    /* 2C */ FileLoaderMounted mUnk_2C;
+    /* 3C */ FileLoaderHeap mUnk_3C;
     /* 50 */ BMDSectionModel* mUnk_50;
     /* 54 */ MapObjectProfile_Derived2_20_Base_54 mUnk_54[4];
     /* 94 */

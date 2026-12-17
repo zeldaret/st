@@ -49,7 +49,7 @@ extern UnkStruct_02011e10_2C data_020499e0;
 
 class UnkStruct_02011e10 {
 public:
-    /* 00 */ NNSiFndHeapHead* mUnk_00[HeapIndex_Max]; // the pointer seems to match arena lo
+    /* 00 */ NNSiFndHeapHead* mHeapList[HeapIndex_Max];
     /* 24 */ unk32 mUnk_24[2];
     /* 2C */ UnkStruct_02011e10_2C mUnk_2C;
     /* 44 */ UnkStruct_02011e10_2C mUnk_44;

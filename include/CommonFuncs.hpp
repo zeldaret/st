@@ -2,11 +2,11 @@
 
 #include "Actor/ActorId.hpp"
 #include "Course/Course.hpp"
+#include "Files/FileLoader.hpp"
 #include "Map/MapObjectId.hpp"
 #include "Physics/Capsule.hpp"
 #include "Physics/Cylinder.hpp"
 #include "System/SysNew.hpp"
-#include "Unknown/UnkFileSystem.hpp"
 #include "types.h"
 
 #include <nitro.h>
@@ -58,11 +58,11 @@ struct MapObjectUnkWLMS;
 struct stack_ov000_02073578;
 struct UnkStruct_ov031_02118fa4;
 struct UnkStruct_027e0d38;
-struct UnkFileSystem1;
+struct FileLoaderBase;
 struct UnkStruct_ov000_02058a84;
 struct ActorUnkRCFO_910;
 struct Random;
-struct UnkFileSystem4;
+struct FileLoaderBuffer;
 struct UnkStruct_027e0cd8_10;
 struct AdventureModeManager_168_14;
 struct AdventureModeManager_168_1C;
@@ -219,7 +219,7 @@ void func_ov000_02058c74(void*, int, int, int, int);
 BMDSectionModel* func_ov000_0205abcc(void*, void*, unk32, unk32, void*);
 void func_ov000_0205ad90(Vec2bCpp param1, VecFx32* param2);
 void func_ov000_0205ad64(VecFx32*, VecFx32*);
-UnkStruct_ov000_02058a84* func_ov000_0205ac34(UnkFileSystem1*, unk32);
+UnkStruct_ov000_02058a84* func_ov000_0205ac34(FileLoaderBase*, unk32);
 bool func_ov000_0205adfc(VecFx32*, VecFx32*);
 bool func_ov000_0205aeac();
 unk32 func_ov000_0205b090();
@@ -256,7 +256,7 @@ void func_ov000_02073080(void*);
 void func_ov000_0207e1dc(UnkStruct_ov000_0207f47c*);
 void func_ov000_0207f4e8(void*);
 void func_ov000_0207f4fc(void*, fx32*, unk32, unk32);
-void func_ov000_0207f764(UnkStruct_ov000_0207f750*, UnkFileSystem5*);
+void func_ov000_0207f764(UnkStruct_ov000_0207f750*, FileLoaderHeap*);
 bool func_ov000_0207f768(UnkStruct_ov000_0207f750*, void*);
 unk32 func_ov000_02077480();
 fx32 func_ov000_020775d8(fx32);
@@ -312,7 +312,7 @@ unk32 func_ov000_02090154(unk32);
 void func_ov000_0205ca34();
 void func_ov000_02088834(void*, void*, UnkAngleStruct);
 bool func_ov000_0205d478(int /* PlayerType */ playerType, u16 param2);
-unk32 func_ov000_0205ac70(UnkFileSystem4*, const char*);
+unk32 func_ov000_0205ac70(FileLoaderBuffer*, const char*);
 
 // overlay 2
 AdventureModeManager_160_14* func_ov002_020b6520(void*, void*, int);

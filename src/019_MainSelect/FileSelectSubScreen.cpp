@@ -52,12 +52,12 @@ FileSelectSubScreen::FileSelectSubScreen() :
         DC_FlushAll();
 
         {
-            UnkResult stack_tape("CVR:Cover", "CVR:Cover", "CVR:Tape");
+            ScreenLoader stack_tape("CVR:Cover", "CVR:Cover", "CVR:Tape");
             func_0200a7b0(4, stack_tape.mUnk_00, stack_tape.mUnk_04, stack_tape.mUnk_08, 0, 0, 6, 1);
         }
 
         {
-            UnkResult stack_line("CVR:Line", NULL, NULL);
+            ScreenLoader stack_line("CVR:Line", NULL, NULL);
             func_0200a7b0(7, stack_line.mUnk_00, stack_line.mUnk_04, stack_line.mUnk_08, 0, 0, 0, 1);
         }
     }
