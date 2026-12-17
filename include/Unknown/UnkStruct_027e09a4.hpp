@@ -14,7 +14,7 @@
 
 struct GameSaveSlot;
 class UnkStruct_027e09a4;
-class UnkStruct_StackTitleScreen;
+class TextureLoader;
 
 #define ROOM_INDEX_NONE 0xFF
 
@@ -287,7 +287,7 @@ public:
 
     // data_ov101_02183914
     /* 0C */ virtual void vfunc_0C() override;
-    /* 10 */ virtual void vfunc_10(UnkStruct_StackTitleScreen* param1);
+    /* 10 */ virtual void vfunc_10(TextureLoader* param1);
     /* 14 */
 };
 

@@ -248,18 +248,18 @@ void AdventureModeManager_1B8_Base::func_ov024_020d0a64() {
             }
 
             if (var_r6 != 0) {
-                UnkDataStruct2 sp4(var_r6);
-                MI_CpuClearFast(sp4.mUnk_00, var_r6);
-                this->TryLoadBGChar(sp4.mUnk_00, GetUnkValue2(), var_r6);
+                SimpleWorkBuffer workBuf(var_r6);
+                MI_CpuClearFast(workBuf.mpBuffer, var_r6);
+                this->TryLoadBGChar(workBuf.mpBuffer, GetUnkValue2(), var_r6);
             }
 
             var_r6 = this->mUnk_1C.mUnk_02 + this->mUnk_1C.mUnk_06;
             var_r7 = GetUnkValue(0xC0 - var_r6);
 
             if (var_r7 != 0) {
-                UnkDataStruct2 sp0(var_r7);
-                MI_CpuClearFast(sp0.mUnk_00, var_r7);
-                this->TryLoadBGChar(sp0.mUnk_00, GetUnkValue2() + GetUnkValue(var_r6), var_r7);
+                SimpleWorkBuffer workBuf(var_r7);
+                MI_CpuClearFast(workBuf.mpBuffer, var_r7);
+                this->TryLoadBGChar(workBuf.mpBuffer, GetUnkValue2() + GetUnkValue(var_r6), var_r7);
             }
         }
 
@@ -477,10 +477,10 @@ void AdventureModeManager_1B8::func_ov024_020d114c() {
 }
 
 bool AdventureModeManager_1B8::func_ov024_020d1160() {
-    UnkDataStruct2 sp1C(0x4A90);
+    SimpleWorkBuffer workBuf(0x4A90);
 
-    s32* unk_00  = (s32*) sp1C.mUnk_00;
-    void* sp14   = (void*) ((u8*) sp1C.mUnk_00 + 0x1290);
+    s32* unk_00  = (s32*) workBuf.mpBuffer;
+    void* sp14   = (void*) ((u8*) workBuf.mpBuffer + 0x1290);
     void* unk_28 = this->mUnk_28;
 
     this->func_ov024_020d14a8((AdventureModeManager_1B8_Base_1C*) &data_ov024_020d8200, 0x1290, unk_00);
@@ -568,12 +568,12 @@ void AdventureModeManager_1B8::func_ov024_020d13cc(s32 param1) {
     }
 
     if (GET_FLAG(gSaveManager.mUnk_000->unk_B30.unk_00, this->mUnk_24)) {
-        UnkDataStruct2 sp4(0x2290);
-        void* unk_00 = sp4.mUnk_00;
+        SimpleWorkBuffer workBuf(0x1290 + 0x1000);
+        void* pBuffer = workBuf.mpBuffer;
 
-        if (gSaveManager.func_ov000_020a0b70(unk_00, this->mUnk_24)) {
-            s32* ptr = (s32*) ((u8*) sp4.mUnk_00 + 0x1000);
-            func_02029058(unk_00, ptr);
+        if (gSaveManager.func_ov000_020a0b70(pBuffer, this->mUnk_24)) {
+            s32* ptr = (s32*) ((u8*) workBuf.mpBuffer + 0x1000);
+            func_02029058(pBuffer, ptr);
             this->func_ov024_020d1564(&data_ov024_020d8200, 0x1290, ptr, 1);
             return; // this is required
         }

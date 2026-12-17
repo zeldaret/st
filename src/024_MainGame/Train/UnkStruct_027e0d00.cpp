@@ -113,7 +113,7 @@ void UnkStruct_027e0d00::func_ov024_020d4af4() {
         UnkStruct_027e0d00::func_ov024_020d47c4(&local_1c, &local_20, i);
         UnkStruct_027e0d00_20* pUnk20 = this->mUnk_020[local_1c][local_20];
 
-        if (pUnk20 != NULL && pUnk20->mUnk_20.mUnk_04 != NULL) {
+        if (pUnk20 != NULL && pUnk20->mUnk_20.mpFile != NULL) {
 #if IS_JP
             UnkStruct_027e0d00_00* ptr = this->mUnk_000[local_1c];
             func_ov000_02058c74(ptr, ptr->mUnk_1C, ptr->mUnk_20, ptr->mUnk_24, ptr->mUnk_1B);
@@ -152,7 +152,7 @@ unk32 UnkStruct_027e0d00::func_ov024_020d4b9c(unk32 param1) {
 }
 
 void UnkStruct_027e0d00::func_ov024_020d4bf8() {
-    UnkStruct_StackTitleScreen auStack_20("Npc/Tex.bin", 1);
+    TextureLoader auStack_20("Npc/Tex.bin", 1);
     auStack_20.func_ov000_02059270(0x17, "feel_e", 0x2D200000);
     auStack_20.func_ov000_02059270(0x18, "feel0", 0x2D200000);
     auStack_20.func_ov000_02059270(0x19, "feel1", 0x2D200000);
@@ -173,7 +173,7 @@ void UnkStruct_027e0d00::func_ov024_020d4d10() {
 }
 
 void UnkStruct_027e0d00::func_ov024_020d4d44() {
-    if (this->mUnk_0F4 != NULL && this->mUnk_0F4->mUnk_20.mUnk_04 != NULL) {
+    if (this->mUnk_0F4 != NULL && this->mUnk_0F4->mUnk_20.mpFile != NULL) {
 #if IS_JP
         UnkStruct_027e0d00_00* ptr = this->mUnk_0F8;
         func_ov000_02058c74(ptr, ptr->mUnk_1C, ptr->mUnk_20, ptr->mUnk_24, ptr->mUnk_1B);

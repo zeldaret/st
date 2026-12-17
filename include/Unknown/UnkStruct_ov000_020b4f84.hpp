@@ -1,7 +1,7 @@
 #pragma once
 
+#include "Files/FileLoader.hpp"
 #include "System/SysNew.hpp"
-#include "Unknown/UnkFileSystem.hpp"
 #include "types.h"
 #include <nns/font.h>
 
@@ -18,7 +18,7 @@ enum FontIndex_ {
 // FontEntry?
 class UnkStruct_ov000_020b4f84_00 {
 public:
-    /* 00 */ UnkFileSystem5 mUnk_00;
+    /* 00 */ FileLoaderHeap mUnk_00;
     /* 14 */ Font_UnkStruct1 mUnk_14;
     /* 1C */ unk16 mUnk_1C;
     /* 1E */ unk16 mUnk_1E;

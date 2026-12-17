@@ -1,11 +1,11 @@
 #pragma once
 
 #include "Animation/CellAnimObject.hpp"
+#include "Files/FileLoader.hpp"
 #include "Game/GameModeManager.hpp"
 #include "LinkList.hpp"
 #include "RefStruct.hpp"
 #include "Render/ModelRender.hpp"
-#include "Unknown/UnkFileSystem.hpp"
 #include "global.h"
 #include "math.hpp"
 #include "profile.hpp"
@@ -14,7 +14,7 @@
 #include <nitro/mi.h>
 #include <nns/text.h>
 
-class UnkDataStruct2;
+class SimpleWorkBuffer;
 extern "C" void func_0201e8d4(void* param1, void* param2);
 
 //! TODO: make this work with templates?
@@ -718,7 +718,7 @@ public:
     void func_ov000_02062144();
     void func_ov000_0206216c(Vec2s* param1, unk32 param2, unk32 param3);
     void func_ov000_02062228();
-    void func_ov000_02062838(void* param1);
+    void func_ov000_02062838(void* pBuffer);
 };
 
 class UnkSystem2_UnkSubSystem11_Derived2 : public UnkSystem2_UnkSubSystem11_Derived1 {
@@ -732,8 +732,8 @@ public:
 
     // data_020443a8 (vtable)
 
-    void func_ov000_020626e4(void* param1, bool param2, unk32* param3, void* param4);
-    void func_ov000_020626e4(void* param1, bool param2, unk32* param3, unk32 param4, unk32 param5, unk32 param6, unk32 param7);
+    void func_ov000_020626e4(void* pBuffer, bool param2, unk32* param3, void* param4);
+    void func_ov000_020626e4(void* pBuffer, bool param2, unk32* param3, unk32 param4, unk32 param5, unk32 param6, unk32 param7);
 };
 
 class UnkSystem2_UnkSubSystem5_Base {
@@ -860,22 +860,6 @@ public:
     // data_ov000_020b1f8c vtable
     /* 00 */ virtual void vfunc_00() override;
     /* 04 */ virtual void vfunc_04() override;
-};
-
-struct UnkResult {
-    void* mUnk_00;
-    void* mUnk_04;
-    void* mUnk_08;
-    UnkFileSystem3 mUnk_0C;
-    UnkFileSystem3 mUnk_1C;
-    UnkFileSystem3 mUnk_2C;
-
-    UnkResult();
-    UnkResult(const char* path);
-    UnkResult(const char* path, const char* param2, const char* param3);
-    ~UnkResult() {}
-
-    void func_02017520(const char* nscrPath, const char* ncgrPath, const char* nclrPath);
 };
 
 class MapObject;
@@ -1229,12 +1213,12 @@ struct UnkDataStruct4 {
 };
 
 struct UnkDataStruct3 {
-    /* 00 */ UnkDataStruct2 mUnk_00;
+    /* 00 */ SimpleWorkBuffer mWorkBuf;
     /* 04 */ UnkDataStruct4 mUnk_04;
     /* D4 */
 
-    UnkDataStruct3(unk32 param1) :
-        mUnk_00(param1) {}
+    UnkDataStruct3(size_t allocSize) :
+        mWorkBuf(allocSize) {}
 };
 
 class MapObjectProfile_Derived5 : public MapObjectProfile_Derived2_20_Base {

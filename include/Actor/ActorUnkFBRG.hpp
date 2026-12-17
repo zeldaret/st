@@ -4,8 +4,8 @@
 #include "Actor/ActorId.hpp"
 #include "Actor/ActorProfile.hpp"
 #include "Actor/ActorUnkSYRN.hpp"
+#include "Files/FileLoader.hpp"
 #include "Render/ModelRender.hpp"
-#include "Unknown/UnkFileSystem.hpp"
 #include "Unknown/UnkStruct_ov000_0207f47c.hpp"
 #include "Unknown/UnkStruct_ov000_0207f750.hpp"
 #include "Unknown/UnkStruct_ov000_020b31a8.hpp"
@@ -56,7 +56,7 @@ public:
 class ActorProfile_ov094_02177984 : public ActorProfile_Derived1 {
 public:
     /* 00 (base) */
-    /* D8 */ UnkFileSystem5 mUnk_D8;
+    /* D8 */ FileLoaderHeap mUnk_D8;
     /* EC */
 
     ActorProfile_ov094_02177984(ActorId actorId) :

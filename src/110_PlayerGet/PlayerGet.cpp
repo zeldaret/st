@@ -582,14 +582,14 @@ void PlayerGet::vfunc_0C(const UnkStruct_PlayerGet_vfunc_0C_param1* param1) {
                     l = strlen((char*) modelPath);
                     strncpy((char*) modelPath + l, data_ov000_020aa248, 0x3F - l);
 
-                    UnkFileSystem4 fs4((char*) modelPath, 0, &data_ov110_02186240, sizeof(UnkStruct_02186240));
-                    fs4.vfunc_08(0x10);
+                    FileLoaderBuffer fs4((char*) modelPath, 0, &data_ov110_02186240, sizeof(UnkStruct_02186240));
+                    fs4.Load(0x10);
 
                     strncpy((char*) modelPath, (char*) pathBuffer, 0x3F);
                     l = strlen((char*) modelPath);
                     strncpy((char*) modelPath + l, data_ov000_020aa240, 0x3F - l);
 
-                    UnkFileSystem2 fs2((char*) modelPath, 0);
+                    FileLoaderWorkBuf fs2((char*) modelPath, 0);
                     BMDSectionModel* res = func_ov000_0205abcc((void*) &fs4, (void*) &fs2, 0, 1, this->mUnk_30->mUnk_24);
 
                     this->mUnk_8C.vfunc_08(NNS_G3dGetMdl(res));

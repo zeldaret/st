@@ -5,6 +5,7 @@
 #include "Game/GameModeManager.hpp"
 #include "MapObject/MapObjectManager.hpp"
 #include "Physics/AABB.hpp"
+#include "System/SysNew.hpp"
 #include "Unknown/UnkStruct_027e095c.hpp"
 #include "Unknown/UnkStruct_027e09a0.hpp"
 #include "Unknown/UnkStruct_027e09ac.hpp"
@@ -32,7 +33,7 @@ static const EntranceInfo data_ov001_020c2a40[] = {
 
 // https://decomp.me/scratch/JcRNn
 MapManagerBase::MapManagerBase(CourseManager* pCourseMgr) :
-    mUnk_004(NULL, 0x9B, 0x01, 0x01),
+    mMapArcLoader(NULL, 0x9B, HeapIndex_Main, true),
     mSceneRender(NULL),
     mUnk_070(NULL, 0x9B, 0x01, 0x00),
     mUnk_084_00(0),
@@ -117,35 +118,34 @@ void MapManagerBase::vfunc_08() {}
 void MapManagerBase::func_ov001_020b85d0(const EntranceInfo* param1) {
     this->mIsCS = param1->isCS;
 
-    wchar_t local_c8[2];
-    local_c8[0]                        = L'\0';
-    local_c8[sizeof(local_c8) / 2 - 1] = L'\0';
-    OS_SNPrintf((char*) local_c8, sizeof(local_c8), "M%02d", param1->roomIndex);
-    this->mUnk_084[0] = local_c8[0];
-    this->mUnk_084[1] = local_c8[1];
+    wchar_t acDrive[2];
+    acDrive[0]                       = L'\0';
+    acDrive[sizeof(acDrive) / 2 - 1] = L'\0';
+    OS_SNPrintf((char*) acDrive, sizeof(acDrive), "M%02d", param1->roomIndex);
+    this->mUnk_084[0] = acDrive[0];
+    this->mUnk_084[1] = acDrive[1];
 
     CourseListEntry* pEntry = data_027e09a0->GetCourseEntry(param1->sceneIndex);
 
-    wchar_t local_34[16];
-    local_34[0]                        = L'\0';
-    local_34[sizeof(local_34) / 2 - 1] = L'\0';
-    OS_SNPrintf((char*) local_34, sizeof(local_34), "Map/%s/map%02d.bin", pEntry->name, param1->roomIndex);
+    wchar_t acPath[16];
+    acPath[0]                      = L'\0';
+    acPath[sizeof(acPath) / 2 - 1] = L'\0';
+    OS_SNPrintf((char*) acPath, sizeof(acPath), "Map/%s/map%02d.bin", pEntry->name, param1->roomIndex);
 
-    this->mUnk_004.~UnkSystem3();
-    this->mUnk_004.mUnk_00 = local_34;
-    this->mUnk_004.func_0201541c((char*) local_c8, 0x10);
+    this->mMapArcLoader.Reset((char*) acPath);
+    this->mMapArcLoader.LoadArchive((char*) acDrive, 16);
     this->LoadSceneModel(param1);
 
-    OS_SNPrintf((char*) local_34, sizeof(local_34), "%s:zcb/%s_%02d.zcb", local_c8, pEntry->name, param1->roomIndex);
-    UnkFileSystem3 local_44((char*) local_34);
+    OS_SNPrintf((char*) acPath, sizeof(acPath), "%s:zcb/%s_%02d.zcb", acDrive, pEntry->name, param1->roomIndex);
+    FileLoaderMounted local_44((char*) acPath);
     data_027e09c0->func_ov001_020be3dc(&local_44, this);
 
     wchar_t local_64[16];
     local_64[0]                        = L'\0';
     local_64[sizeof(local_64) / 2 - 1] = L'\0';
-    OS_SNPrintf((char*) local_64, sizeof(local_64), "%s:zmb/%s_%02d.zmb", local_c8, pEntry->name, param1->roomIndex);
-    UnkFileSystem3 local_74((char*) local_64);
-    local_74.vfunc_08(0x10);
+    OS_SNPrintf((char*) local_64, sizeof(local_64), "%s:zmb/%s_%02d.zmb", acDrive, pEntry->name, param1->roomIndex);
+    FileLoaderMounted local_74((char*) local_64);
+    local_74.Load(0x10);
 
     ZMBFileInfos zmbFileInfos;
     zmbFileInfos.pFile  = local_74.mpFile;
@@ -166,27 +166,27 @@ void MapManagerBase::func_ov001_020b85d0(const EntranceInfo* param1) {
     data_027e095c->func_ov000_020592a0();
 
     u32 isCs = this->mIsCS;
-    OS_SNPrintf((char*) local_34, sizeof(local_34), "%s:zob/motype_%02d_%1d.zob", local_c8, param1->roomIndex, isCs);
-    UnkFileSystem3 local_94((char*) local_34);
-    this->mUnk_0B4 = (ZeldaObjectList*) local_94.vfunc_08(sizeof(ZOBHeader));
+    OS_SNPrintf((char*) acPath, sizeof(acPath), "%s:zob/motype_%02d_%1d.zob", acDrive, param1->roomIndex, isCs);
+    FileLoaderMounted local_94((char*) acPath);
+    this->mUnk_0B4 = (ZeldaObjectList*) local_94.Load(sizeof(ZOBHeader));
     gpMapObjManager->func_ov001_020bae40(this->mUnk_0B4);
     for (int i = 0; i < ARRAY_LEN(this->mUnk_0B8); i++) {
         // i + 2 because 0 is the default one and 1 is the cutscene one
-        OS_SNPrintf((char*) local_34, sizeof(local_34), "%s:zob/motype_%02d_%1d.zob", local_c8, param1->roomIndex, i + 2);
-        UnkFileSystem3 local_a4((char*) local_34);
-        this->mUnk_0B8[i] = (ZeldaObjectList*) local_a4.vfunc_08(sizeof(ZOBHeader));
+        OS_SNPrintf((char*) acPath, sizeof(acPath), "%s:zob/motype_%02d_%1d.zob", acDrive, param1->roomIndex, i + 2);
+        FileLoaderMounted local_a4((char*) acPath);
+        this->mUnk_0B8[i] = (ZeldaObjectList*) local_a4.Load(sizeof(ZOBHeader));
     }
 
     isCs = this->mIsCS;
-    OS_SNPrintf((char*) local_34, sizeof(local_34), "%s:zob/npctype_%02d_%1d.zob", local_c8, param1->roomIndex, isCs);
-    UnkFileSystem3 local_b4((char*) local_34);
-    this->mUnk_0D8 = (ZeldaObjectList*) local_b4.vfunc_08(sizeof(ZOBHeader));
+    OS_SNPrintf((char*) acPath, sizeof(acPath), "%s:zob/npctype_%02d_%1d.zob", acDrive, param1->roomIndex, isCs);
+    FileLoaderMounted local_b4((char*) acPath);
+    this->mUnk_0D8 = (ZeldaObjectList*) local_b4.Load(sizeof(ZOBHeader));
     gpActorManager->func_ov001_020bb7b0(this->mUnk_0D8);
     for (int i = 0; i < ARRAY_LEN(this->mUnk_0DC); i++) {
         // i + 2 because 0 is the default one and 1 is the cutscene one
-        OS_SNPrintf((char*) local_34, sizeof(local_34), "%s:zob/npctype_%02d_%1d.zob", local_c8, param1->roomIndex, i + 2);
-        UnkFileSystem3 local_c4((char*) local_34);
-        this->mUnk_0DC[i] = (ZeldaObjectList*) local_c4.vfunc_08(sizeof(ZOBHeader));
+        OS_SNPrintf((char*) acPath, sizeof(acPath), "%s:zob/npctype_%02d_%1d.zob", acDrive, param1->roomIndex, i + 2);
+        FileLoaderMounted local_c4((char*) acPath);
+        this->mUnk_0DC[i] = (ZeldaObjectList*) local_c4.Load(sizeof(ZOBHeader));
     }
 
     data_027e09b0->func_ov000_02072cc4(0x0000, 0x7FFF);
@@ -227,7 +227,7 @@ void MapManagerBase::func_ov001_020b88ec() {
     gpActorManager->func_ov001_020bb7f0();
     data_027e095c->func_ov000_020592ec();
     data_027e09c0->func_ov001_020be400();
-    this->mUnk_004.~UnkSystem3();
+    this->mMapArcLoader.Destroy();
 
     if (this->mUnk_128 & 0x200) {
         func_ov089_02165c34(&data_ov089_02171540);
@@ -241,7 +241,7 @@ void MapManagerBase::LoadSceneModel(const EntranceInfo* param1) {
     local_40[0]                        = L'\0';
     local_40[sizeof(local_40) / 2 - 1] = L'\0';
     OS_SNPrintf((char*) local_40, sizeof(local_40), "%s:nsbmd/%s_%02d.nsbmd", this->mUnk_084, pName, param1->roomIndex);
-    UnkFileSystem3 local_50((char*) local_40);
+    FileLoaderMounted local_50((char*) local_40);
 
     wchar_t local_78[20];
     local_78[0]                        = L'\0';
@@ -249,9 +249,9 @@ void MapManagerBase::LoadSceneModel(const EntranceInfo* param1) {
     const char* path                   = "Map/%s/map%02d.nsbtx";
     OS_SNPrintf((char*) local_78, sizeof(local_78), path, pName, param1->roomIndex);
 
-    this->mUnk_070.vfunc_0C();
-    this->mUnk_070.mUnk_04 = (char*) local_78;
-    this->mUnk_070.vfunc_08(0x10);
+    this->mUnk_070.Release();
+    this->mUnk_070.mpPath = (char*) local_78;
+    this->mUnk_070.Load(0x10);
 
     BMDSectionModel* pBMD = func_ov000_0205abcc(&local_50, &this->mUnk_070, 0x01, 0x00, NULL);
     G3d_Model* pModel     = NNS_G3dGetMdl(pBMD);

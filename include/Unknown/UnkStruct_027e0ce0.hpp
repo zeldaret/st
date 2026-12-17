@@ -82,7 +82,7 @@ public:
     /* 00 */ UnkStruct_027e0ce0_1C_00 mUnk_00[PlayerCharacter_Max];
     /* 06 */ unk16 mUnk_06; // pad?
     /* 08 */ UnkStruct_027e0ce0_1C_08* mUnk_08[PlayerCharacter_Max][7];
-    /* 5C */ UnkFileSystem5* mUnk_5C[PlayerCharacter_Max][9];
+    /* 5C */ FileLoaderHeap* mUnk_5C[PlayerCharacter_Max][9];
     /* C8 */ UnkStruct_027e0ce0_1C_C8* mUnk_C8[PlayerCharacter_Max];
     /* D4 */ UnkStruct_027e0ce0_1C_D4* mUnk_D4; //! TODO: array of 2?
     /* D8 */ UnkStruct_027e0ce0_1C_D4* mUnk_D8;

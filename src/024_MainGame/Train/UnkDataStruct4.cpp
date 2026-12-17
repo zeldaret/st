@@ -1,7 +1,7 @@
 #include "CommonFuncs.hpp"
+#include "Files/FileLoader.hpp"
 #include "MainGame/AdventureMode.hpp"
 #include "Unknown/Common.hpp"
-#include "Unknown/UnkFileSystem.hpp"
 #include "Unknown/UnkStruct_027e09a0.hpp"
 #include "Unknown/UnkStruct_027e09a4.hpp"
 #include "files.h"
@@ -60,15 +60,15 @@ void UnkDataStruct4::func_ov024_020d258c(u32 sceneIndex, u8 roomIndex) {
     const char* string = "Map/%s/train%02d.bin";
     OS_SNPrintf((char*) sp34, sizeof(sp34), string, pEntry->name, roomIndex);
 
-    UnkStruct2 sp24(NULL, 1);
-    sp24.mUnk_04 = (char*) sp34;
+    SimpleArchiveMount sp24(NULL, 1);
+    sp24.mpPath = (char*) sp34;
     sp24.func_020154ec((char*) sp10);
 
     pEntry = data_027e09a0->GetCourseEntry(sceneIndex);
     OS_SNPrintf((char*) sp34, sizeof(sp34), "%s:ztb/%s_%02d.ztb", sp10, pEntry->name, roomIndex);
 
-    UnkFileSystem3 sp14((char*) sp34);
-    sp14.vfunc_08(0x10);
+    FileLoaderMounted sp14((char*) sp34);
+    sp14.Load(0x10);
     sp8.pFile = sp14.mpFile;
     sp8.size  = sp14.mFileSize;
     ZTB_ParseFile(&sp8, this);

@@ -479,7 +479,7 @@ extern BOOL ZMB_ParseCMPT(ZMBFileInfos* pFileInfos, ZMBSectionCMPT* pCMPT, MapMa
 
 // .zcb
 struct UnkStruct_027e09e8;
-struct UnkFileSystem1;
+struct FileLoaderBase;
 
 typedef u32 ZCBSectionType;
 enum ZCBSectionType_ {
@@ -491,7 +491,7 @@ enum ZCBSectionType_ {
 };
 
 typedef struct ZCBFileInfos {
-    /* 00 */ UnkFileSystem1* pFile;
+    /* 00 */ FileLoaderBase* pFile;
     /* 04 */ size_t size;
 } ZCBFileInfos;
 

@@ -53,8 +53,8 @@ void Game::Run() {
             data_0204999c.func_02013014();
 
             {
-                UnkDataStruct2 local_28(sizeof(GameSaveSlot));
-                this->mpSaveSlot = (GameSaveSlot*) local_28.mUnk_00;
+                SimpleWorkBuffer workBuf(sizeof(GameSaveSlot));
+                this->mpSaveSlot = (GameSaveSlot*) workBuf.mpBuffer;
 
                 if (this->mpCurrentGameMode != NULL) {
                     delete this->mpCurrentGameMode;

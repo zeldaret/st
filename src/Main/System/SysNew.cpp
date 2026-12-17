@@ -51,7 +51,7 @@ void SysDelete(void* ptr) {
 }
 
 void* func_02011f10(s32 length) {
-    return SysNew(data_0204999c.mUnk_00[HeapIndex_Main], length, 4);
+    return SysNew(data_0204999c.mHeapList[HeapIndex_Main], length, 4);
 }
 
 void* func_02011f30(s32 length) {
@@ -60,7 +60,7 @@ void* func_02011f30(s32 length) {
 
 void* operator new(size_t length, HeapIndex heapIndex, uint alignment) {
     void* ptr;
-    NNSiFndHeapHead* pHead = data_0204999c.mUnk_00[heapIndex];
+    NNSiFndHeapHead* pHead = data_0204999c.mHeapList[heapIndex];
 
     ptr = SysNew(pHead, length, alignment);
 

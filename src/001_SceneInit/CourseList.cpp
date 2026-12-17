@@ -1,5 +1,5 @@
+#include "Files/FileLoader.hpp"
 #include "System/SysNew.hpp"
-#include "Unknown/UnkFileSystem.hpp"
 #include "Unknown/UnkStruct_027e09a0.hpp"
 
 #include <nitro/mi.h>
@@ -7,8 +7,8 @@
 DECL_STATIC_INSTANCE(CourseInitBinary);
 
 CourseInitBinary::CourseInitBinary() {
-    UnkFileSystem2 auStack_30("Course/courseinit.cib", 0);
-    auStack_30.vfunc_08(-0x20);
+    FileLoaderWorkBuf auStack_30("Course/courseinit.cib", 0);
+    auStack_30.Load(-0x20);
 
     CourseInitHeader* pHeader = (CourseInitHeader*) auStack_30.mpFile;
     u32* pEntryStart          = (u32*) ((u8*) auStack_30.mpFile + sizeof(CourseInitHeader));
@@ -25,7 +25,7 @@ CourseInitBinary::CourseInitBinary() {
 
 UnkStruct_027e09a0::UnkStruct_027e09a0() {
     this->mpCourseTable = (CourseListEntry**) ::operator new(SceneIndex_Max * 4, HeapIndex_Main, 4);
-    this->mpCourseFile  = new(HeapIndex_Main) UnkFileSystem5("Course/courselist.clb", 0x82, 0x01, 0x00);
+    this->mpCourseFile  = new(HeapIndex_Main) FileLoaderHeap("Course/courselist.clb", 0x82, 0x01, 0x00);
     MI_CpuClear32(this->mUnk_08, sizeof(this->mUnk_08));
     this->InitCourseTable();
 }
@@ -43,7 +43,7 @@ UnkStruct_027e09a0* UnkStruct_027e09a0::Create() {
 }
 
 void UnkStruct_027e09a0::InitCourseTable() {
-    CourseListHeader* pHeader = (CourseListHeader*) this->mpCourseFile->vfunc_08(sizeof(CourseListHeader));
+    CourseListHeader* pHeader = (CourseListHeader*) this->mpCourseFile->Load(sizeof(CourseListHeader));
     u32* pEntryStart          = (u32*) ((u8*) this->mpCourseFile->mpFile + sizeof(CourseListHeader));
 
     // note: each entry starts with its size followed by the actual data

@@ -2,8 +2,8 @@
 
 #include "Actor/ActorShotArrow.hpp"
 #include "Actor/ActorUnkSCCN.hpp"
+#include "Files/FileLoader.hpp"
 #include "RefStruct.hpp"
-#include "Unknown/UnkFileSystem.hpp"
 #include "global.h"
 #include "types.h"
 
@@ -73,7 +73,7 @@ public:
     // overlay 1
     void func_ov001_020be394();
     void func_ov001_020be3c4();
-    void func_ov001_020be3dc(UnkFileSystem3* param1, MapManagerBase* param2);
+    void func_ov001_020be3dc(FileLoaderMounted* param1, MapManagerBase* param2);
     void func_ov001_020be400();
 
     static UnkStruct_027e09c0* Create();

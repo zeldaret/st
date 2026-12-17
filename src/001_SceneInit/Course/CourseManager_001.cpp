@@ -76,7 +76,7 @@ void CourseManager::func_ov001_020b7830(const EntranceInfo* param1) {
     sp80[ARRAY_LEN(sp80) - 1] = L'\0';
     OS_SNPrintf((char*) sp80, sizeof(sp80), "Map/%s/course.bin", pEntry->name);
 
-    UnkStruct2 sp70((char*) sp80, 0x01);
+    SimpleArchiveMount sp70((char*) sp80, 0x01);
     sp70.func_020154ec("MCS");
 
     bool isCS = true;
@@ -84,11 +84,11 @@ void CourseManager::func_ov001_020b7830(const EntranceInfo* param1) {
         isCS = false;
     }
 
-    UnkFileSystem3 sp60(isCS ? "MCS:objlist/npctype_1.zob" : "MCS:objlist/npctype.zob");
-    gpActorManager->func_ov001_020bb018((ZOBHeader*) sp60.vfunc_08(sizeof(ZOBHeader)));
+    FileLoaderMounted sp60(isCS ? "MCS:objlist/npctype_1.zob" : "MCS:objlist/npctype.zob");
+    gpActorManager->func_ov001_020bb018((ZOBHeader*) sp60.Load(sizeof(ZOBHeader)));
 
-    UnkFileSystem3 sp50(isCS ? "MCS:objlist/motype_1.zob" : "MCS:objlist/motype.zob");
-    gpMapObjManager->func_ov001_020bacd8((ZOBHeader*) sp50.vfunc_08(sizeof(ZOBHeader)));
+    FileLoaderMounted sp50(isCS ? "MCS:objlist/motype_1.zob" : "MCS:objlist/motype.zob");
+    gpMapObjManager->func_ov001_020bacd8((ZOBHeader*) sp50.Load(sizeof(ZOBHeader)));
 
     UnkStruct7 sp4;
     Vec2s_Copy(&pUnk1->mUnk_10, &sp4.unk_02);
@@ -125,7 +125,7 @@ void CourseManager::func_ov001_020b7830(const EntranceInfo* param1) {
 
         OS_SNPrintf((char*) sp30, sizeof(sp30), "Map/%s/course.bin", data_027e09a0->GetCourseEntry(pEntry->unk_21)->name);
 
-        UnkStruct2 sp20((const char*) sp30, 0x01);
+        SimpleArchiveMount sp20((const char*) sp30, 0x01);
         sp20.func_020154ec("MCT");
         this->func_ov001_020b7b38(pEntry, pUnk1);
     } else {

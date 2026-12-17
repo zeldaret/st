@@ -37,7 +37,7 @@ public:
     ~UnkStruct_027e09e8();
 
     // overlay 0
-    void func_ov000_0207ba84(UnkFileSystem1* param1, MapManagerBase* param2); // calls `ZCB_ParseFile`
+    void func_ov000_0207ba84(FileLoaderBase* param1, MapManagerBase* param2); // calls `ZCB_ParseFile`
     void func_ov000_0207baa0();
     void func_ov000_0207bab4(ZCBEntryTRIB* pEntries, u16 nEntries);
     void func_ov000_0207e99c(ZCBSectionGRDB* pSection, MapManagerBase* param2);
