@@ -14,6 +14,9 @@ public:
 
     UnkStruct_02049b80();
 
+    // itcm
+    void func_01ff8f40();
+
     // main
     void func_02013ecc(unk32 param1, UnkCallback param2, unk32 param3);
     void func_02013e80();

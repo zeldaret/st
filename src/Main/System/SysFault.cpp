@@ -1,6 +1,7 @@
 #include "System/SysFault.hpp"
 #include "CommonFuncs.hpp"
 #include "Course/CourseManager.hpp"
+#include "Game/Game.hpp"
 #include "System/OverlayManager.hpp"
 #include "Unknown/Common.hpp"
 #include "Unknown/UnkStruct_02049b18.hpp"
@@ -436,7 +437,7 @@ static inline void PrintReadWriteError(s32 param1, s32 fontIndex) {
 void SysFault::ShowError(ErrorType error) {
     bool doDraw = false;
 
-    func_02013214();
+    Game::func_02013214();
     data_02049bd4.func_02014d38(0);
     data_02049bd4.func_02014d38(1);
     data_02049bd4.func_02014d38(3);
@@ -469,11 +470,11 @@ void SysFault::ShowError(ErrorType error) {
     this->mUnk_04 = 0;
 
     while (!this->ExecutedButtonCombo(error)) {
-        func_020131ec();
+        Game::func_020131ec();
     }
 
     while (true) {
-        func_020131ec();
+        Game::func_020131ec();
 
         switch (error) {
             case ErrorType_Assert:
@@ -505,7 +506,7 @@ void SysFault::ShowError(ErrorType error) {
 
         int waitTimer = 0;
         while (waitTimer <= 1 ? 0x3C : 0x7FFFFFFF) {
-            func_020131ec();
+            Game::func_020131ec();
             waitTimer++;
         }
 

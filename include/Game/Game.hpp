@@ -50,6 +50,11 @@ public:
     void func_02013370(unk32 param1);
     bool TrySetCreateCallback(GameModeCreateCallback createCallback);
 
+    static void func_02013184();
+    static BOOL func_020131b0();
+    static void func_020131ec();
+    static void func_02013214();
+    static bool func_0201328c();
     static void func_020132c8();
     static void func_020132dc();
     static void func_02013354();

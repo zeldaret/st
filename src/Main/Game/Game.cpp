@@ -20,6 +20,50 @@ extern MtxFx33 gGeomMatrix;
 
 DECL_STATIC_INSTANCE(Game);
 
+void Game::func_02013184(void) {
+    data_02049b80.func_01ff8f40();
+    OS_SetIrqCheckFlag();
+}
+
+BOOL Game::func_020131b0(void) {
+    data_02049bd4.func_02014d38(0x00);
+    data_02049bd4.func_02014d38(0x01);
+    data_02049bd4.func_02014d38(0x03);
+    return false;
+}
+
+void Game::func_020131ec(void) {
+    while (REG_DISPSTAT & 0x01) {
+    }
+
+    while (!(REG_DISPSTAT & 0x01)) {
+    }
+}
+
+void Game::func_02013214(void) {
+    NNS_G3dGeFlushBuffer();
+    Game::func_020131ec();
+    GX_SetMasterBrightness(-0x10);
+    GXS_SetMasterBrightness(-0x10);
+    GX_DispOn();
+    GXS_DispOn();
+    func_020196fc();
+    data_02049b18.func_02013768();
+    GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
+    gHeapManager.DestroyExecWorkHeap();
+}
+
+bool Game::func_0201328c(void) {
+    if ((s32) GX_GetVCount() >= 0xBB && !(REG_DISPSTAT & 1)) {
+        while (!(REG_DISPSTAT & 1)) {
+        }
+
+        return true;
+    }
+
+    return false;
+}
+
 void Game::func_020132c8() {
     data_02049b80.func_02013e80();
 }
@@ -146,7 +190,7 @@ void Game::Run() {
 
         (void) ((f32) REG_FRAME_COUNTER); // fixes regalloc
         if (this->mFrameCounter + data_0204a110.mUnk_004 - (s32) REG_FRAME_COUNTER > 1) {
-            func_0201328c();
+            Game::func_0201328c();
         }
 
         (void) ((f32) REG_FRAME_COUNTER);

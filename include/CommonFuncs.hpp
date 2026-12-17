@@ -131,9 +131,6 @@ void func_0200eab0(G3d_Model*, unk32, unk32);
 void func_0200ef5c(G3d_Model*, unk32);
 void func_0200ef9c(G3d_Model*, unk32);
 UnkResourceStruct2* func_0200f05c(G3d_NameList*, char*);
-void func_020131ec();
-void func_02013214();
-void func_0201328c();
 unk32 func_02014fe0();
 void func_02015300(UnkStruct_PlayerGet_50*);
 s32 func_0202936c(void*, unk32, unk32);
@@ -201,8 +198,6 @@ BOOL ZMB_020ba350(ZMBFileInfos* pFileInfos, u8 param2, MapManagerBase* pDst);
 void ZMB_020ba388(CustomVector<EntranceInfo>* pVector, size_t param2);
 void ZMB_020ba408(CustomVector<UnkStruct_027e0cd8_0C_Base_148_00_Base*>* pVector, size_t param2);
 void func_02027a28(void* param1, unk32 param2);
-void func_02013184();
-void func_020131b0();
 unk32 func_0202d624(void* param1, unk32 param2);
 unk32 func_020011f4(void*);
 void func_0200a7b0(unk32 param1, void* param2, void* param3, void* param4, unk32 param5, unk32 param6, unk32 param7,

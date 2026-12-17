@@ -13,6 +13,7 @@ CompileFlags:
     "-Wunused-parameter",
     "-Wunused-but-set-parameter",
     "-Wself-assign",
+    "-Wno-undefined-var-template",
     "-D__CLANGD__",
     "-DNITRO_VERSION=0x04027539",
   ]

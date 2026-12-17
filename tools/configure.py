@@ -228,7 +228,6 @@ config.libs = [
             Object("Main/System/SysFault.cpp"),
             Object("Main/Files/RomFS.cpp", extra_cflags=["-thumb"]),
             Object("Main/System/HeapManager.cpp"),
-            Object("Main/code_02013184.cpp"),
             Object("Main/Game/Game.cpp"),
             Object("Main/UnkStruct_02049b18.cpp"),
             Object("Main/UnkStruct_02049b74.cpp"),
