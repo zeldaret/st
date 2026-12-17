@@ -2775,7 +2775,7 @@ _ZGVN14StaticInstanceI4GameE9sInstanceE kind:bss addr:0x0204af9c
 @7914 kind:bss addr:0x0204afa0 local
 _ZN14StaticInstanceI4GameE9sInstanceE kind:bss addr:0x0204afac
 data_0204b094 kind:bss addr:0x0204b094
-data_02049b18 kind:bss addr:0x0204b098
+_ZN14StaticInstanceI18UnkStruct_02049b18E9sInstanceE kind:bss addr:0x0204b098
 data_0204b0aa kind:bss addr:0x0204b0aa
 data_02049b4c kind:bss addr:0x0204b0cc
 data_0204b0d2 kind:bss addr:0x0204b0d2
