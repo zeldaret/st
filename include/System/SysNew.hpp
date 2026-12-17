@@ -44,9 +44,6 @@ public:
     bool func_0201456c(unk32 param1);
 };
 
-extern UnkStruct_02011e10_2C data_020499c8;
-extern UnkStruct_02011e10_2C data_020499e0;
-
 class HeapManager {
 public:
     /* 00 */ NNSiFndHeapHead* mHeapList[HeapIndex_Max];
@@ -65,12 +62,8 @@ public:
     /* 7D */ unk8 mUnk_7D;
     /* 7E */ unk8 mUnk_7E;
     /* 7F */ unk8 mUnk_7F;
-    /* 80 */ unk8 mUnk_80;
-    /* 81 */ unk8 mUnk_81;
-    /* 82 */ unk8 mUnk_82;
-    /* 83 */ unk8 mUnk_83;
+    /* 80 */
 
-    HeapManager() {}
     ~HeapManager();
 
     // main
@@ -101,7 +94,7 @@ public:
     void CreateMainHeap();
 };
 
-extern HeapManager gHeapManager;
+#define gHeapManager StaticInstance<HeapManager>::sInstance
 
 void* SysNew(NNSiFndHeapHead* param1, u32 length, u32 alignment);
 void SysDelete(void* ptr);

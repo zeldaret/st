@@ -2734,12 +2734,12 @@ data_02049960 kind:bss addr:0x02049960
 data_02049984 kind:bss addr:0x02049964
 data_0204996c kind:bss addr:0x0204996c
 data_02049970 kind:bss addr:0x02049970
-gHeapManager kind:bss addr:0x0204997c
+_ZN14StaticInstanceI11HeapManagerE9sInstanceE kind:bss addr:0x0204997c
 data_020499a8 kind:bss addr:0x020499a8
 data_020499e0 kind:bss addr:0x020499c0
 data_020499fc kind:bss addr:0x020499fc
 data_02049a00 kind:bss addr:0x02049a00
-gGame kind:bss addr:0x02049a0c
+_ZN14StaticInstanceI4GameE9sInstanceE kind:bss addr:0x02049a0c
 data_02049af4 kind:bss addr:0x02049af4
 data_02049b18 kind:bss addr:0x02049af8
 data_02049b0a kind:bss addr:0x02049b0a

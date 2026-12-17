@@ -23,7 +23,7 @@ bool MapObjectManager::func_ov017_020c007c(unk32 param1) {
 
     var_r4 = false;
 
-    if (!(var_ip == temp_r4 || !data_020499e0.func_0201456c(param1))) {
+    if (!(var_ip == temp_r4 || !gHeapManager.mUnk_44.func_0201456c(param1))) {
         var_r4 = true;
     }
 

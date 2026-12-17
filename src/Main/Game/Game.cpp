@@ -18,6 +18,8 @@
 
 extern MtxFx33 gGeomMatrix;
 
+DECL_STATIC_INSTANCE(Game);
+
 void Game::func_020132c8() {
     data_02049b80.func_02013e80();
 }

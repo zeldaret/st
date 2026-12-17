@@ -5698,9 +5698,9 @@ from:0x0203d85c kind:arm_call_thumb to:0x020144a0 module:main
 from:0x0203d864 kind:arm_call_thumb to:0x020144a0 module:main
 from:0x0203d874 kind:arm_call to:0x0203ce74 module:main
 from:0x0203d888 kind:load to:0x0204998c module:main
-from:0x0203d88c kind:load to:0x020499c8 module:main
+from:0x0203d88c kind:load to:0x0204999c add:0x2c module:main
 from:0x0203d890 kind:load to:0x0204999c module:main
-from:0x0203d894 kind:load to:0x020499e0 module:main
+from:0x0203d894 kind:load to:0x0204999c add:0x44 module:main
 from:0x0203d898 kind:load to:0x02013164 module:main
 from:0x0203d89c kind:load to:0x02049990 module:main
 from:0x0203d8bc kind:arm_call to:0x020c4870 module:overlay(18)

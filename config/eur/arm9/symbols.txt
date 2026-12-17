@@ -2193,8 +2193,8 @@ func_0204fc68 kind:function(arm,size=0x4c) addr:0x0203d4d0
 @EX@0203d370 kind:data(word[3]) addr:0x0203d80c
 @EX@0203d430 kind:data(word[3]) addr:0x0203d818
 __sinit_0203d824 kind:function(arm,size=0x1c) addr:0x0203d824
-__sinit_0203d840 kind:function(arm,size=0x60) addr:0x0203d840
-__sinit_0203d8a0 kind:function(arm,size=0x50) addr:0x0203d8a0
+__sinit_HeapManager.cpp kind:function(arm,size=0x60) addr:0x0203d840 local
+__sinit_Game.cpp kind:function(arm,size=0x50) addr:0x0203d8a0 local
 __sinit_0203d8f0 kind:function(arm,size=0x34) addr:0x0203d8f0
 __sinit_0203d924 kind:function(arm,size=0x34) addr:0x0203d924
 __sinit_0203d958 kind:function(arm,size=0x34) addr:0x0203d958
@@ -2323,8 +2323,8 @@ bp kind:data(any) addr:0x02043198 local
 dp_l kind:data(any) addr:0x020431a8 local
 data_020431b8 kind:data(any) addr:0x020431b8
 .p__sinit_0203d824 kind:data(word) addr:0x020431c0
-.p__sinit_0203d840 kind:data(word) addr:0x020431c4
-.p__sinit_0203d8a0 kind:data(word) addr:0x020431c8
+.p__sinit_HeapManager.cpp kind:data(word) addr:0x020431c4 local
+.p__sinit_Game.cpp kind:data(word) addr:0x020431c8 local
 .p__sinit_0203d8f0 kind:data(word) addr:0x020431cc
 .p__sinit_0203d924 kind:data(word) addr:0x020431d0
 .p__sinit_0203d958 kind:data(word) addr:0x020431d4
@@ -2735,14 +2735,12 @@ data_02047a90 kind:bss addr:0x02047a90
 data_02047a94 kind:bss addr:0x02047a94
 data_02049980 kind:bss addr:0x02049980
 data_02049984 kind:bss addr:0x02049984
-data_0204998c kind:bss addr:0x0204998c
-data_02049990 kind:bss addr:0x02049990
-gHeapManager kind:bss addr:0x0204999c
-data_020499c8 kind:bss addr:0x020499c8
-data_020499e0 kind:bss addr:0x020499e0
-data_02049a1c kind:bss addr:0x02049a1c
-data_02049a20 kind:bss addr:0x02049a20
-gGame kind:bss addr:0x02049a2c
+_ZGVN14StaticInstanceI11HeapManagerE9sInstanceE kind:bss addr:0x0204998c
+@4197 kind:bss addr:0x02049990 local
+_ZN14StaticInstanceI11HeapManagerE9sInstanceE kind:bss addr:0x0204999c
+_ZGVN14StaticInstanceI4GameE9sInstanceE kind:bss addr:0x02049a1c
+@7914 kind:bss addr:0x02049a20 local
+_ZN14StaticInstanceI4GameE9sInstanceE kind:bss addr:0x02049a2c
 data_02049b14 kind:bss addr:0x02049b14
 data_02049b18 kind:bss addr:0x02049b18
 data_02049b2a kind:bss addr:0x02049b2a

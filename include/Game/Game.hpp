@@ -65,4 +65,4 @@ public:
     static GameModeStartUp* func_ov018_020c4ba8();
 };
 
-extern Game gGame;
+#define gGame StaticInstance<Game>::sInstance

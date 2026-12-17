@@ -2,6 +2,8 @@
 #include "System/SysNew.hpp"
 #include "global.h"
 
+DECL_STATIC_INSTANCE(HeapManager);
+
 THUMB_BEGIN
 
 size_t HeapManager::GetAlignedSize(size_t size) {

@@ -36,6 +36,9 @@ src/Main/Files/RomFS.cpp:
 src/Main/System/HeapManager.cpp:
     complete
     .text       start:0x02012fc4 end:0x02013184
+    .bss        start:0x0204998c end:0x02049a1c
+    .init       start:0x0203d840 end:0x0203d8a0
+    .ctor       start:0x020431c4 end:0x020431c8
 
 src/Main/code_02013184.cpp:
     .text       start:0x02013184 end:0x020132c8
@@ -43,6 +46,9 @@ src/Main/code_02013184.cpp:
 src/Main/Game/Game.cpp:
     complete
     .text       start:0x020132c8 end:0x02013768
+    .bss        start:0x02049a1c end:0x02049b14
+    .init       start:0x0203d8a0 end:0x0203d8f0
+    .ctor       start:0x020431c8 end:0x020431cc
 
 src/Main/UnkStruct_02049b18.cpp:
     .text       start:0x02013768 end:0x02013a34
