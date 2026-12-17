@@ -2255,7 +2255,7 @@ from:0x0201864c kind:arm_call to:0x02013c08 module:main
 from:0x02018658 kind:arm_call to:0x02013b24 module:main
 from:0x0201866c kind:arm_call to:0x02014478 module:main
 from:0x02018674 kind:load to:0x02049b18 module:main
-from:0x02018678 kind:load to:0x02049b4c module:main
+from:0x02018678 kind:load to:0x02049b18 add:0x34 module:main
 from:0x02018690 kind:load to:0x0201bf24 module:main
 from:0x020186a0 kind:load to:0x0201bf54 module:main
 from:0x02018710 kind:load to:0x0201c22c module:main

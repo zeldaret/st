@@ -294,7 +294,7 @@ bool UnkStruct_027e0ce0_40::func_ov017_020bcde8(bool param1) {
         return this->func_ov017_020bc95c(param1);
     }
 
-    this->mButtons.func_02013b24(this->mButtons.func_02013c08(this->mUnk_000 == -1 ? data_02049b18.mUnk_2A : 0));
+    this->mButtons.func_02013b24(this->mButtons.func_02013c08(this->mUnk_000 == -1 ? data_02049b18.mUnk_28[1] : 0));
     this->func_ov017_020bca40(param1, temp_r6);
 
     var_r7 = true;

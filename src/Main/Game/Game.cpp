@@ -135,7 +135,7 @@ void Game::Run() {
 
             gRandom.UpdateRandomValue();
 
-            unk32 uVar4 = data_0204a110.func_02019300(data_0204a110.mUnk_DF8);
+            bool uVar4 = data_0204a110.func_02019300(data_0204a110.mUnk_DF8);
             data_02049b74.func_02013a44(data_0204a110.mUnk_004);
 
             if (this->mUnk_14 == NULL) {

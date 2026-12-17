@@ -23,5 +23,6 @@ struct Input {
     void Init();
     unk32 func_02013c08(u32 param1);
     unk32 func_02013b24(unk32 param1);
+    void func_02013b88();
     unk32 func_02013bbc();
 };

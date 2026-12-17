@@ -1512,7 +1512,7 @@ from:0x02171f54 kind:arm_call to:0x021726a0 module:overlay(94)
 from:0x02171f60 kind:arm_call to:0x021726ac module:overlay(94)
 from:0x02171f6c kind:arm_call to:0x021727d4 module:overlay(94)
 from:0x02171f78 kind:arm_call to:0x021728a4 module:overlay(94)
-from:0x02171fb0 kind:load to:0x02049b2a module:main
+from:0x02171fb0 kind:load to:0x02049b18 add:0x12 module:main
 from:0x02171fb4 kind:load to:0x020b52e8 module:overlay(0)
 from:0x02171fcc kind:arm_call to:0x0209d274 module:overlay(0)
 from:0x02171fec kind:arm_call to:0x0209d29c module:overlay(0)

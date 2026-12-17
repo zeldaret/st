@@ -53,6 +53,8 @@ void TP_func_02032704(u32 param1);
 void TP_func_0203271c(u32 param1);
 void TP_GetLatestCalibratedPointInAuto(TPData* data);
 
+void TP_RequestSamplingAsync();
+
 inline BOOL TP_RequestRawSampling(TPData* data) {
     func_020711c0();
     return func_02071254(data);

@@ -70,6 +70,7 @@ struct AdventureModeManager_188_0C;
 struct AdventureModeManager_194_0C;
 struct UnkStruct_ov000_0207f47c;
 struct UnkStruct_ov000_0207f750;
+struct TouchState;
 
 union Vec2bCpp;
 union Vec3s;
@@ -375,6 +376,9 @@ unk32 func_ov014_020b6520(void*, int, int);
 
 // overlay 20
 void func_ov020_020c86d8(void*);
+void func_ov020_020c8f2c();
+u16 func_ov020_020c8fa0(unk32);
+void func_ov020_020c8ff4(TouchState*, unk32);
 
 // overlay 21
 const UnkStruct_ov021_02106c5c* func_ov021_020ea868(int index);
