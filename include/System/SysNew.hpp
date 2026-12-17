@@ -7,6 +7,7 @@
 
 typedef s16 HeapIndex16;
 typedef enum HeapIndex {
+    HeapIndex_None       = -1,
     HeapIndex_System     = 0, // NNSFndHeapStamp_FRMH - "System Heap" ("システムヒープ")
     HeapIndex_Main       = 1, // NNSFndHeapStamp_EXPH - "Main Heap" ("メインヒープ")
     HeapIndex_Actor      = 2, // NNSFndHeapStamp_UNSH - "NPC Heap" ("NPCヒープ")
@@ -58,7 +59,7 @@ public:
     /* 68 */ void* mUnk_68;
     /* 6C */ unk32 mUnk_6C;
     /* 70 */ unk32 mUnk_70;
-    /* 74 */ unk32 mUnk_74;
+    /* 74 */ HeapIndex mUnk_74; // HeapIndex_Main or HeapIndex_ExecWork
     /* 78 */ unk32 mUnk_78;
     /* 7C */ unk8 mUnk_7C;
     /* 7C */ unk8 mUnk_7D;

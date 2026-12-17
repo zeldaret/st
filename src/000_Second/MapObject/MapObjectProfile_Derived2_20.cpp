@@ -34,9 +34,9 @@ void MapObjectProfile_Derived2_20::func_ov000_0209cef0() {
     strncpy(&path[curLength], ext, sizeof(path) - 1 - curLength);
 
     this->mUnk_9C.vfunc_0C();
-    this->mUnk_9C.mUnk_04 = path;
+    this->mUnk_9C.mpPath = path;
 
-    if (func_02012fa8(path) != 0) {
+    if (RomFS_CheckFileExists(path)) {
         this->mUnk_9C.vfunc_08(0x10);
         this->mUnk_B0 = true;
     } else {

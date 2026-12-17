@@ -30,7 +30,7 @@ src/Main/System/SysFault.cpp:
     .text       start:0x0201200c end:0x02012b00
     .data       start:0x02043550 end:0x02043684
 
-src/Main/code_02012b00.cpp:
+src/Main/RomFS.cpp:
     .text       start:0x02012b00 end:0x02012fc4
 
 src/Main/UnkStruct_02011e10.cpp:

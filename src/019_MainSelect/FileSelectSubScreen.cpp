@@ -23,17 +23,17 @@ FileSelectSubScreen::FileSelectSubScreen() :
     mUnk_001C(0),
     mUnk_0020(0),
     mUnk_0028(1),
-    mUnk_0EB8("Screen/Bg/Tape_a.bin", 1),
-    mUnk_0EC4("Screen/Bg/Tape_b.bin", 1),
-    mUnk_0ED0("Screen/Bg/Tape_c.bin", 1),
-    mUnk_0EDC("Screen/Bg/Tape_d.bin", 1),
-    mUnk_0EE8("Screen/Bg/Tape_e.bin", 1) {
+    mTapeALoader("Screen/Bg/Tape_a.bin", true),
+    mTapeBLoader("Screen/Bg/Tape_b.bin", true),
+    mTapeCLoader("Screen/Bg/Tape_c.bin", true),
+    mTapeDLoader("Screen/Bg/Tape_d.bin", true),
+    mTapeELoader("Screen/Bg/Tape_e.bin", true) {
 
-    this->mUnk_0EB8.func_02015460("TPA", data_ov019_020fb8cc, sizeof(data_ov019_020fb8cc));
-    this->mUnk_0EC4.func_02015460("TPB", data_ov019_020edccc, sizeof(data_ov019_020edccc));
-    this->mUnk_0ED0.func_02015460("TPC", data_ov019_020d24cc, sizeof(data_ov019_020d24cc));
-    this->mUnk_0EDC.func_02015460("TPD", data_ov019_020e00cc, sizeof(data_ov019_020e00cc));
-    this->mUnk_0EE8.func_02015460("TPE", data_ov019_021094cc, sizeof(data_ov019_021094cc));
+    this->mTapeALoader.LoadArchiveToBuffer("TPA", data_ov019_020fb8cc, sizeof(data_ov019_020fb8cc));
+    this->mTapeBLoader.LoadArchiveToBuffer("TPB", data_ov019_020edccc, sizeof(data_ov019_020edccc));
+    this->mTapeCLoader.LoadArchiveToBuffer("TPC", data_ov019_020d24cc, sizeof(data_ov019_020d24cc));
+    this->mTapeDLoader.LoadArchiveToBuffer("TPD", data_ov019_020e00cc, sizeof(data_ov019_020e00cc));
+    this->mTapeELoader.LoadArchiveToBuffer("TPE", data_ov019_021094cc, sizeof(data_ov019_021094cc));
 
     DC_FlushAll();
 
@@ -47,7 +47,7 @@ FileSelectSubScreen::FileSelectSubScreen() :
     G2S_SetBlendAlpha(1, 30, 8, 10);
 
     {
-        UnkStruct2 stack_narc("Screen/Bg/Cover.bin", 1);
+        SimpleArchiveMount stack_narc("Screen/Bg/Cover.bin", 1);
         stack_narc.func_020154ec("CVR");
         DC_FlushAll();
 

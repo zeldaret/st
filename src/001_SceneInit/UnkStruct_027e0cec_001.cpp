@@ -65,7 +65,7 @@ UnkStruct_027e0cec::UnkStruct_027e0cec() :
         pUnkFs2          = &local_2c;
         const char* path = "Effect/multiboot.spa";
         pUnkFs2->vfunc_0C();
-        pUnkFs2->mUnk_04 = path;
+        pUnkFs2->mpPath  = path;
         this->mUnk_18[0] = new(HeapIndex_Effect) UnkStruct_027e0cec_18(pUnkFs2, true, 0);
         this->mUnk_20    = 0x02;
     } else if (data_027e09a4->IsTrain()) {
@@ -74,7 +74,7 @@ UnkStruct_027e0cec::UnkStruct_027e0cec() :
             pUnkFs2          = &local_44;
             const char* path = "Effect/train.spa";
             pUnkFs2->vfunc_0C();
-            pUnkFs2->mUnk_04 = path;
+            pUnkFs2->mpPath  = path;
             this->mUnk_18[0] = new(HeapIndex_Effect) UnkStruct_027e0cec_18(pUnkFs2, true, 0);
         }
 
@@ -83,7 +83,7 @@ UnkStruct_027e0cec::UnkStruct_027e0cec() :
             pUnkFs2          = &local_5c;
             const char* path = "Effect/train_dark.spa";
             pUnkFs2->vfunc_0C();
-            pUnkFs2->mUnk_04 = path;
+            pUnkFs2->mpPath  = path;
             this->mUnk_18[1] = new(HeapIndex_Effect) UnkStruct_027e0cec_18(pUnkFs2, true, 1);
         }
     } else if (data_027e09a4->IsCutscene()) {
@@ -104,11 +104,11 @@ UnkStruct_027e0cec::UnkStruct_027e0cec() :
         UnkFileSystem2 local_b4(NULL, 0x00);
         pUnkFs2 = &local_b4;
         pUnkFs2->vfunc_0C();
-        pUnkFs2->mUnk_04 = (char*) aStack_9c;
+        pUnkFs2->mpPath = (char*) aStack_9c;
 
         const char* local_b0 = (char*) aStack_9c;
 
-        if (func_02012fa8(local_b0)) {
+        if (RomFS_CheckFileExists(local_b0)) {
             this->mUnk_18[0] = new(HeapIndex_Effect) UnkStruct_027e0cec_18(pUnkFs2, true, 0);
         }
     } else {
@@ -121,7 +121,7 @@ UnkStruct_027e0cec::UnkStruct_027e0cec() :
                     pUnkFs2          = &local_cc;
                     const char* path = "Effect/land.spa";
                     pUnkFs2->vfunc_0C();
-                    pUnkFs2->mUnk_04 = path;
+                    pUnkFs2->mpPath  = path;
                     this->mUnk_18[i] = new(HeapIndex_Effect) UnkStruct_027e0cec_18(pUnkFs2, true, i);
                     break;
                 }
@@ -132,7 +132,7 @@ UnkStruct_027e0cec::UnkStruct_027e0cec() :
                         UnkFileSystem2 local_e4(NULL, 0x00);
                         pUnkFs2 = &local_e4;
                         pUnkFs2->vfunc_0C();
-                        pUnkFs2->mUnk_04 = iVar4;
+                        pUnkFs2->mpPath  = iVar4;
                         this->mUnk_18[i] = new(HeapIndex_Effect) UnkStruct_027e0cec_18(pUnkFs2, true, i);
                     }
                     break;

@@ -81,8 +81,8 @@ bool ActorUnkFBRG::Init(unk32 param1) {
 
     GET_PROFILE(ActorProfileUnkFBRG)->mUnk_D8.vfunc_0C();
 
-    GET_PROFILE(ActorProfileUnkFBRG)->mUnk_D8.mUnk_04 = filename;
-    if (func_02012fa8(filename)) {
+    GET_PROFILE(ActorProfileUnkFBRG)->mUnk_D8.mpPath = filename;
+    if (RomFS_CheckFileExists(filename)) {
         GET_PROFILE(ActorProfileUnkFBRG)->mUnk_D8.vfunc_08(0x10);
     }
 

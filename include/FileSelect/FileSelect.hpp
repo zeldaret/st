@@ -54,11 +54,11 @@ public:
     /* 0028 */ unk8 mUnk_002A;
     /* 0028 */ unk8 mUnk_002B;
     /* 002C */ FileSelect_UnkClass7 mUnk_002C;
-    /* 0EB8 */ UnkSystem3 mUnk_0EB8;
-    /* 0EC4 */ UnkSystem3 mUnk_0EC4;
-    /* 0ED0 */ UnkSystem3 mUnk_0ED0;
-    /* 0EDC */ UnkSystem3 mUnk_0EDC;
-    /* 0EE8 */ UnkSystem3 mUnk_0EE8;
+    /* 0EB8 */ SimpleNARCLoader mTapeALoader;
+    /* 0EC4 */ SimpleNARCLoader mTapeBLoader;
+    /* 0ED0 */ SimpleNARCLoader mTapeCLoader;
+    /* 0EDC */ SimpleNARCLoader mTapeDLoader;
+    /* 0EE8 */ SimpleNARCLoader mTapeELoader;
     /* 0EF4 */ UnkResult mUnk_0EF4;
     /* 0F30 */ UnkResult mUnk_0F30;
     /* 0F6C */ UnkResult mUnk_0F6C;

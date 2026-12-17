@@ -226,7 +226,7 @@ config.libs = [
             Object("Main/StartUp.cpp"),
             Object("Main/System/SysNew.cpp"),
             Object("Main/System/SysFault.cpp"),
-            Object("Main/code_02012b00.cpp"),
+            Object("Main/RomFS.cpp", extra_cflags=["-thumb"]),
             Object("Main/UnkStruct_02011e10.cpp"),
             Object("Main/code_02013184.cpp"),
             Object("Main/Game/Game.cpp"),

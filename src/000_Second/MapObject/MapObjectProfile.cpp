@@ -116,7 +116,7 @@ void MapObjectProfile_Derived2::vfunc_08() {
 }
 
 void MapObjectProfile_Derived2::vfunc_0C() {
-    if (this->mUnk_20.mUnk_20.mUnk_04 != 0) {
+    if (this->mUnk_20.mUnk_20.mpFile != 0) {
         this->mUnk_20.func_ov000_02058914(0);
     }
 }
@@ -143,7 +143,7 @@ MapObjectProfile_Derived4::MapObjectProfile_Derived4(MapObjectId mapObjId1, MapO
     MapObjectProfile_Derived2(mapObjId1, mapObjId2) {}
 
 MapObjectProfile_Derived4::~MapObjectProfile_Derived4() {
-    if (this->mUnk_20.mUnk_20.mUnk_04 != 0) {
+    if (this->mUnk_20.mUnk_20.mpFile != 0) {
         this->mUnk_20.func_ov000_020589e4();
     }
 }
@@ -202,7 +202,7 @@ void MapObjectProfile_Derived1::vfunc_08() {
 
 void MapObjectProfile_Derived1::vfunc_0C() {
     for (MapObjectProfile_Derived2_20** ptr = this->mUnk_20; ptr != &this->mUnk_20[ARRAY_LEN(this->mUnk_20)]; ptr++) {
-        if (*ptr != NULL && (*ptr)->mUnk_20.mUnk_04 != NULL) {
+        if (*ptr != NULL && (*ptr)->mUnk_20.mpFile != NULL) {
             (*ptr)->func_ov000_02058914(0);
         }
     }

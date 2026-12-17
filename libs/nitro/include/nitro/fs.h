@@ -44,6 +44,11 @@ BOOL FSi_SeekFileFromRom(FSFile* arg0, FS_UnkStruct14 arg1, s32 mode);
 
 FSResult FS_func_0037(FSFile* file, FSResult result);
 
+//! TODO: figure out
+s32 FS_func_0028(FSFile* file, s32 param2, s32 param3);
+void FS_WaitAsync(FSFile* file);
+BOOL FS_ConvertPathToFileID(void* param1, const char* path);
+
 #ifdef __cplusplus
 } // extern "C"
 #endif

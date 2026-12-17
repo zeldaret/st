@@ -117,7 +117,7 @@ typedef struct FSFile {
     /* 30 */ FS_UnkStruct8 unk_30;
     /* 3c */ char* unk_3c; // path?
     /* 40 */ u32 unk_40;
-    /* 40 */ FS_UnkStruct8* unk_44;
+    /* 44 */ FS_UnkStruct8* unk_44;
     /* 48 */
 } FSFile;
 

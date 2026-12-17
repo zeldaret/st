@@ -180,7 +180,7 @@ public:
 class MapManagerBase {
 public:
     /* 000 (vtable) */
-    /* 004 */ UnkSystem3 mUnk_004;
+    /* 004 */ SimpleNARCLoader mMapArcLoader;
     /* 010 */ ModelRender mSceneRender;
     /* 070 */ UnkFileSystem5 mUnk_070;
     /* 084 */ union {
@@ -310,7 +310,7 @@ public:
 class MapManagerLand : public MapManagerBase {
 public:
     /* 000 (base) */
-    /* 160 */ UnkSystem3* mUnk_160[4];
+    /* 160 */ SimpleNARCLoader* mUnk_160[4];
     /* 170 */ ModelRender_UnkSystem1* mUnk_170[4][5];
     /* 1C0 */ s32 mUnk_1C0[4];
     /* 1D0 */ UnkStruct_027e0cd8_0C_1D0* mUnk_1D0;

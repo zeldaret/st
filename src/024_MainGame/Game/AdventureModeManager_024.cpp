@@ -606,7 +606,7 @@ void AdventureModeManager::vfunc_38(u32 sceneIndex, u8 roomIndex, unk16 param3, 
 
 void AdventureModeManager::func_ov024_020c6514(SceneIndex sceneIndex, u8 roomIndex, unk16 param3, unk16 param4) {
     if (data_027e09a4->IsDarkRealm()) {
-        UnkStruct2 auStack_34("Screen/Bg/Darea.bin", 1);
+        SimpleArchiveMount auStack_34("Screen/Bg/Darea.bin", 1);
         auStack_34.func_020154ec("DAR");
         DC_FlushAll();
 
@@ -694,7 +694,7 @@ bool AdventureModeManager::func_ov024_020c681c() {
 }
 
 void AdventureModeManager::func_ov024_020c6840(SceneIndex sceneIndex) {
-    if (this->func_ov024_020c6d64() != 0) {
+    if (this->func_ov024_020c6d64()) {
         return;
     }
 
@@ -704,7 +704,7 @@ void AdventureModeManager::func_ov024_020c6840(SceneIndex sceneIndex) {
 
     {
         UnkDataStruct3 uStack_e8(0x1770);
-        uStack_e8.mUnk_04.func_ov024_020d2538(sceneIndex, 0, (UnkDataStruct4_14_2*) uStack_e8.mUnk_00.mUnk_00);
+        uStack_e8.mUnk_04.func_ov024_020d2538(sceneIndex, 0, (UnkDataStruct4_14_2*) uStack_e8.mWorkBuf.mpBuffer);
         data_027e0cf8->func_ov024_020c755c(&uStack_e8.mUnk_04);
         uStack_e8.mUnk_04.func_ov024_020d2518();
     }

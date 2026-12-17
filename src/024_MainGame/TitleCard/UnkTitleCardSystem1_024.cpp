@@ -55,14 +55,14 @@ void UnkTitleCardSystem1::func_ov024_020cb284(unk32 param1, unk32 param2) {
         bitFieldVal1 = 0x100;
     }
 
-    UnkDataStruct2 sp10(((bitFieldVal1 * bitFieldVal2) / 64) * 32);
+    SimpleWorkBuffer workBuf(((bitFieldVal1 * bitFieldVal2) / 64) * 32);
     UnkMsgDataStruct1 spC;
     UnkMsgDataStruct1 sp8;
 
     Vec2s sp4;
     sp4.x = bitFieldVal1;
     sp4.y = bitFieldVal2;
-    this->func_ov024_020cb490(&sp10, (unk32*) &sp4);
+    this->func_ov024_020cb490(&workBuf, (unk32*) &sp4);
     this->mUnk_008->mUnk_1C.mUnk_08 = pINF1->mUnk_07;
 
     spC.func_ov000_02067a60(data_ov000_020b504c.mUnk_000, param1);
@@ -81,20 +81,20 @@ void UnkTitleCardSystem1::func_ov024_020cb284(unk32 param1, unk32 param2) {
     sp0.x = temp_r6_2;
     sp0.y = temp_r5_3;
     this->mUnk_00C->func_ov000_02068798(&sp0);
-    this->mUnk_008->func_ov000_02062838(sp10.mUnk_00);
+    this->mUnk_008->func_ov000_02062838(workBuf.mpBuffer);
 }
 
 //! TODO: fake match? see UnkStruct_func_02019590
-void UnkTitleCardSystem1::func_ov024_020cb490(UnkDataStruct2* param1, unk32* param2) {
+void UnkTitleCardSystem1::func_ov024_020cb490(SimpleWorkBuffer* pWorkBuf, unk32* param2) {
     UnkStruct_func_02019590* ptr = data_0204a110.func_02019590(this->mUnk_004, this->vfunc_08());
 
     u16 arg7_val = ptr->e;
     bool var_r2  = this->mUnk_010 == 1;
 
     if (this->mUnk_004 == 0x63) {
-        this->mUnk_008->func_ov000_020626e4(param1->mUnk_00, var_r2, param2, 0, 0, 0, arg7_val);
+        this->mUnk_008->func_ov000_020626e4(pWorkBuf->mpBuffer, var_r2, param2, 0, 0, 0, arg7_val);
     } else {
-        this->mUnk_008->func_ov000_020626e4(param1->mUnk_00, var_r2, param2, 0, 1, 0, arg7_val);
+        this->mUnk_008->func_ov000_020626e4(pWorkBuf->mpBuffer, var_r2, param2, 0, 1, 0, arg7_val);
     }
 
     ptr = data_0204a110.func_02019590(this->mUnk_004, this->vfunc_08());

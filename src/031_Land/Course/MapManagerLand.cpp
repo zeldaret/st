@@ -113,16 +113,16 @@ void MapManagerLand::func_ov031_020d88c0() {
 
         for (int var_r6 = 0; var_r6 < var_r8; var_r6++) {
             if (this->mUnk_160[var_r6] != NULL &&
-                STD_CompareString(data_ov031_0211298c[temp_r5], (const char*) this->mUnk_160[var_r6]->mUnk_00) == 0) {
+                STD_CompareString(data_ov031_0211298c[temp_r5], (const char*) this->mUnk_160[var_r6]->mpPath) == 0) {
                 sp10 = var_r6;
                 break;
             }
         }
 
         if (sp10 == var_r8) {
-            this->mUnk_160[var_r8] = new(HeapIndex_Main) UnkSystem3(0, 0x9B, 1, 1);
-            this->mUnk_160[var_r8]->Reset((void*) data_ov031_0211298c[temp_r5]);
-            this->mUnk_160[var_r8]->func_0201541c(data_ov031_02112948[var_r8], 0x10);
+            this->mUnk_160[var_r8] = new(HeapIndex_Main) SimpleNARCLoader(0, 0x9B, 1, 1);
+            this->mUnk_160[var_r8]->Reset(data_ov031_0211298c[temp_r5]);
+            this->mUnk_160[var_r8]->LoadArchive(data_ov031_02112948[var_r8], 0x10);
         }
 
         u8* spC = (u8*) data_ov031_02110650.unk_01[temp_r5];

@@ -86,7 +86,7 @@ void UnkStruct_02011e10::func_ov018_020c4980() {
     this->mUnk_68    = 0;
     this->mUnk_6C    = 0;
     this->mUnk_70    = 0;
-    this->mUnk_74    = 0;
+    this->mUnk_74    = HeapIndex_System;
     this->mUnk_78    = 0;
     this->mUnk_7C    = 0;
 }
@@ -108,7 +108,7 @@ void UnkStruct_02011e10::func_ov018_020c4a5c() {
     this->mUnk_00[HeapIndex_Main] = NNS_FndCreateExpHeapEx(pLo, pHi - pLo, 2);
     this->mUnk_5C                 = func_020011f4(this->mUnk_00[HeapIndex_Main]);
     OS_SetMainArenaLo((void*) pHi);
-    this->mUnk_74 = 1;
+    this->mUnk_74 = HeapIndex_Main;
 }
 
 UnkStruct_ov000_020b4ec4::UnkStruct_ov000_020b4ec4() {}
@@ -159,7 +159,7 @@ GameModeStartUp::GameModeStartUp() {
     data_0204a110.func_ov018_020c5300();
 
     if (data_ov018_020c5bc0 == 0) {
-        UnkStruct2 stack_narc("Screen/Bg/Nlogo.bin", 1);
+        SimpleArchiveMount stack_narc("Screen/Bg/Nlogo.bin", 1);
         stack_narc.func_020154ec("NLG");
         UnkResult stack_allrights("NLG:AllRights");
         UnkResult stack_logo("NLG:Nlogo");

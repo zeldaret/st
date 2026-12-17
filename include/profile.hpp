@@ -1,36 +1,15 @@
 #pragma once
 
+#include "RomFS.hpp"
 #include "Unknown/UnkFileSystem.hpp"
 #include "types.h"
 #include <nns/g3d/g3d.h>
 
 class UnkStruct_027e0d00_00;
 
-//! TODO: doesn't belong here but since we don't know what it is...
-class UnkSystem3 {
-public:
-    /* 00 */ void* mUnk_00;
-    /* 04 */ void* mUnk_04;
-    /* 08 */ unk32 mUnk_08;
-    /* 0C */
-
-    void Reset(void* param1) {
-        this->~UnkSystem3();
-        this->mUnk_00 = param1;
-    }
-
-    UnkSystem3(const char* path, unk32 param2);
-    UnkSystem3(const char* path, unk32 param2, unk32 param3, unk32 param4);
-    ~UnkSystem3();
-
-    void func_02015410(const char* path, unk32 param2);
-    void func_0201541c(const char* param1, unk32 param2);
-    void func_02015460(const char* param1, void* param2, unk32 param3);
-};
-
 class MapObjectProfile_Derived2_20_Base_18 {
 public:
-    /* 00 */ const char* mUnk_00;
+    /* 00 */ char mDrive[4];
     /* 04 */ unk32 mUnk_04;
     /* 08 */
 
@@ -77,7 +56,7 @@ public:
     /* 16 */ u8 mUnk_16;
     /* 17 */ u8 mUnk_17;
     /* 18 */ MapObjectProfile_Derived2_20_Base_18 mUnk_18;
-    /* 20 */ UnkSystem3 mUnk_20;
+    /* 20 */ SimpleNARCLoader mUnk_20;
     /* 2C */ UnkFileSystem3 mUnk_2C;
     /* 3C */ UnkFileSystem5 mUnk_3C;
     /* 50 */ BMDSectionModel* mUnk_50;
