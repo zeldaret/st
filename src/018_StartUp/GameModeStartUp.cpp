@@ -22,7 +22,7 @@ static u8 data_ov018_020c5bc0;
 
 void SysFault::func_ov018_020c4840() {
     this->mUnk_05 = 0;
-    func_02027a28((void*) func_0201245c, 0);
+    func_02027a28((void*) SysFault::func_0201245c, 0);
     DC_FlushAll();
     this->mpLastFile = 0;
     this->mUnk_04    = 0;

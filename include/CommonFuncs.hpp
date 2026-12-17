@@ -185,7 +185,6 @@ void func_02098388(void);
 BOOL ZMB_020ba350(ZMBFileInfos* pFileInfos, u8 param2, MapManagerBase* pDst);
 void ZMB_020ba388(CustomVector<EntranceInfo>* pVector, size_t param2);
 void ZMB_020ba408(CustomVector<UnkStruct_027e0cd8_0C_Base_148_00_Base*>* pVector, size_t param2);
-void func_0201245c();
 void func_02027a28(void* param1, unk32 param2);
 void func_02013184();
 void func_020131b0();
