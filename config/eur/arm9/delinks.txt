@@ -85,6 +85,7 @@ src/Main/code_02015348.cpp:
     .text       start:0x02015348 end:0x02015518
 
 src/Main/Files/FileLoader.cpp:
+    complete
     .text       start:0x02015518 end:0x02015788
     .data       start:0x02043f00 end:0x02043f8c
 
