@@ -31,7 +31,7 @@ typedef s32 unk32;
 
 DECL_PTMF(PTMF);
 DECL_PTMF_RET(PTMFBool, bool);
-typedef void (*UnkCallback)(u16 param1);
+typedef void (*UnkCallback)(u32 param1);
 
 template <typename T> class Instance {
 public:

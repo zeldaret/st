@@ -21,7 +21,7 @@ const unk32 data_ov019_020d1be8[] = {
     offsetof(SaveSlot, mUnk_2500), offsetof(SaveSlot, mUnk_2600),
 };
 
-void SaveManager::func_ov019_020d086c(u16 param1) {
+void SaveManager::func_ov019_020d086c(u32 param1) {
     CARD_LockBackup(gSaveManager.mCardId);
 
     STATIC_PTMFCALLBACK(gSaveManager.mUnk_23C, gSaveManager.mpSaveFile);
@@ -52,7 +52,7 @@ void SaveManager::func_ov019_020d08fc(unk32 param1, PTMF<SaveFile>::PTMFCallback
 
 bool SaveManager::func_ov019_020d0964() {
     this->mpSaveFile = new(HeapIndex_Main) SaveFile();
-    data_02049b80.func_02013ee8(0, 1);
+    data_02049b80.func_02013ee8(0, HeapIndex_Main);
 
     if (this->mUnk_20A == 0) {
         this->func_ov019_020d08fc(1, &SaveFile::func_ov019_020d17e0);
@@ -72,7 +72,7 @@ void SaveManager::func_ov019_020d0a04(u16 saveSlotIndex) {
     this->func_ov019_020d08fc(2, &SaveFile::func_ov019_020d1538);
 }
 
-void SaveManager::func_ov019_020d0a2c(u16 saveSlotIndex) {
+void SaveManager::func_ov019_020d0a2c(u32 saveSlotIndex) {
     data_02049bd4.mUnk_04++;
     gSaveManager.mpSaveFile->mSaveSlotIndex = saveSlotIndex;
     CARD_LockBackup(gSaveManager.mCardId);

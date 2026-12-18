@@ -68,7 +68,7 @@ void Game::func_020132c8() {
     data_02049b80.func_02013e80();
 }
 
-void Game::func_020132dc() {
+void Game::func_020132dc(u32 param1) {
     while (REG_RAM_COUNT->unk_02 != 0) {
     }
 
@@ -81,7 +81,7 @@ void Game::func_020132dc() {
     gGame.mpCurrentGameMode->vfunc_14();
 }
 
-void Game::func_02013354() {
+void Game::func_02013354(u32 param1) {
     gGame.mUnk_14(0x00);
 }
 
@@ -201,7 +201,7 @@ void Game::Run() {
 
         {
             int enabled = OS_DisableInterrupts();
-            this->mUnk_1C.func_02013e18((void*) Game::func_020132dc, 0);
+            this->mUnk_1C.func_02013e18(Game::func_020132dc, 0);
             G3_SwapBuffers(GX_SORTMODE_MANUAL, GX_BUFFERMODE_1);
             OS_RestoreInterrupts(enabled);
         }
@@ -210,7 +210,7 @@ void Game::Run() {
 
         if (this->mUnk_18 != NULL) {
             while (this->mUnk_18() != 0) {
-                while (this->mUnk_1C.func_02013e18((void*) Game::func_02013354, 0) == 0) {
+                while (!this->mUnk_1C.func_02013e18(Game::func_02013354, 0)) {
                 }
 
                 Game::func_020132c8();

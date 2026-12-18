@@ -43,6 +43,7 @@ typedef struct OSThread {
 } OSThread;
 
 extern OSThreadInfo OS_ThreadInfo;
+extern OSThread OS_MainThread;
 
 /// MARK: Functions
 
@@ -51,6 +52,7 @@ void OS_UnpauseThread(OSThreadQueue* queue);
 OSMutex* OS_RemoveMutexFromQueue(OSMutexQueue* queue);
 OSThread* OS_SelectThread(void);
 void OS_CreateThread(OSThread* thread, void (*threadFunc)(void* arg), void* arg, void* stackHi, u32 stackSize, u32 prio);
+void OS_DestroyThread(OSThread* thread);
 void OS_WakeupThread(OSThreadQueue*);
 void OS_ExitThread(void);
 void OS_WakeupThreadDirect(OSThread* param1);
@@ -74,6 +76,10 @@ static inline void OS_InitThreadQueue(OSThreadQueue* queue) {
 
 static inline OSThreadInfo* OS_GetThreadInfo(void) {
     return &OS_ThreadInfo;
+}
+
+static inline OSThread* OS_GetMainThread() {
+    return &OS_MainThread;
 }
 
 static inline OSThread* OS_GetCurrentThread(void) {

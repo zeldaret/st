@@ -233,6 +233,7 @@ config.libs = [
             Object("Main/UnkStruct_02049b74.cpp"),
             Object("Main/Input.cpp"),
             Object("Main/UnkStruct_ov017_020c3f70_Base.cpp"),
+            Object("Main/UnkStruct_02049b80.cpp"),
             Object("Main/Player/TouchControl.cpp"),
             Object("Main/UnkStruct_02011e10_2C.cpp"),
             Object("Main/UnkStruct_02049a2c_1C.cpp"),

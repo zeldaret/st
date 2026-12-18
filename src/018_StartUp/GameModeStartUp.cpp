@@ -111,11 +111,11 @@ void HeapManager::CreateMainHeap() {
 UnkStruct_ov000_020b4ec4::UnkStruct_ov000_020b4ec4() {}
 
 UnkStruct_02049b80::UnkStruct_02049b80() {
-    this->mUnk_08 = this;
+    this->mppThread = &this->mUnk_00;
 
     for (int i = 0; i < ARRAY_LEN(this->mUnk_0C); i++) {
-        this->mUnk_0C[i] = 0;
-        this->mUnk_1C[i] = 0;
+        this->mUnk_0C[i] = NULL;
+        this->mUnk_1C[i] = 0x00;
     }
 }
 

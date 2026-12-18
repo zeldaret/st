@@ -84,6 +84,13 @@
     };                                  \
     void _VTABLE_PAD_##name::dummy() {}
 
+#define FREE(ptr)               \
+    {                           \
+        ::operator delete(ptr); \
+        ptr = NULL;             \
+    }                           \
+    (void) 0
+
 #define DELETE(ptr)  \
     {                \
         delete(ptr); \

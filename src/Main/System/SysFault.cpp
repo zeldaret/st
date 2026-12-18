@@ -356,7 +356,7 @@ void SysFault::PrintException(OSUnkContext* pCtx) {
         PrintRegion();
 
         this->mUnk_05++;
-        data_02049b80.func_02013ff8();
+        data_02049b80.PrintThreads();
 
         this->mUnk_05++;
         this->PrintLastFile();

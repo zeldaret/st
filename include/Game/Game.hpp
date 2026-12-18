@@ -56,8 +56,8 @@ public:
     static void func_02013214();
     static bool func_0201328c();
     static void func_020132c8();
-    static void func_020132dc();
-    static void func_02013354();
+    static void func_020132dc(u32 param1);
+    static void func_02013354(u32 param1);
 
     // overlay 0
     void func_ov000_020576d0();

@@ -57,7 +57,7 @@ src/Main/UnkStruct_02049b18.cpp:
 src/Main/UnkStruct_02049b74.cpp:
     complete
     .text       start:0x02013a34 end:0x02013b10
-    .data       start:0x02043750 end:0x0204375c
+    .data       start:0x02043750 end:0x02043754
     .init       start:0x0203d924 end:0x0203d958
     .ctor       start:0x020431d0 end:0x020431d4
     .bss        start:0x02049b74 end:0x02049b7c
@@ -67,7 +67,18 @@ src/Main/Input.cpp:
     .text       start:0x02013b10 end:0x02013c24
 
 src/Main/UnkStruct_ov017_020c3f70_Base.cpp:
-    .text       start:0x02013c24 end:0x02014124
+    complete
+    .text       start:0x02013c24 end:0x02013e80
+    .data       start:0x02043754 end:0x02043768
+
+src/Main/UnkStruct_02049b80.cpp:
+    complete
+    .text       start:0x02013e80 end:0x02014124
+    .data       start:0x02043768 end:0x020437cc
+    .rodata     start:0x0203e0d8 end:0x0203e0e8
+    .bss        start:0x02049b7c end:0x02049ba0
+    .init       start:0x0203d958 end:0x0203d98c
+    .ctor       start:0x020431d4 end:0x020431d8
 
 src/Main/Player/TouchControl.cpp:
     complete
