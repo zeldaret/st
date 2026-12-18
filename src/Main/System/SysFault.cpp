@@ -374,7 +374,7 @@ bool SysFault::ExecutedButtonCombo(ErrorType error) {
     switch (error) {
         case ErrorType_Assert:
         case ErrorType_Exception: {
-            data_02049b18.mButtons.func_02013b24(data_02049b18.mButtons.func_02013bbc());
+            data_02049b18.mButtons.Process(data_02049b18.mButtons.Read());
 
             u16 expected = data_0203e0c4[this->mUnk_04];
             u16 press    = data_02049b18.mButtons.press;

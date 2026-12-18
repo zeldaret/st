@@ -63,6 +63,7 @@ src/Main/UnkStruct_02049b74.cpp:
     .bss        start:0x02049b74 end:0x02049b7c
 
 src/Main/Input.cpp:
+    complete
     .text       start:0x02013b10 end:0x02013c24
 
 src/Main/UnkStruct_ov017_020c3f70_Base.cpp:

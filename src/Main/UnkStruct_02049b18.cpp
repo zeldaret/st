@@ -42,9 +42,9 @@ void UnkStruct_02049b18::func_020137e4(u16 param1, bool param2) {
     }
 
     if (var_r4) {
-        this->mButtons.func_02013b88();
+        this->mButtons.Clear();
     } else {
-        this->mButtons.func_02013b24(this->mButtons.func_02013bbc());
+        this->mButtons.Process(this->mButtons.Read());
     }
 
     this->mUnk_06.mTouchControl.func_02014414(param1, var_r4);
