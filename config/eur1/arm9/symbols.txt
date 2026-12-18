@@ -661,9 +661,9 @@ _ZN18UnkStruct_02049b1813func_020137c8Ei kind:function(arm,size=0x1c) addr:0x020
 _ZN18UnkStruct_02049b1813func_020137e4Etb kind:function(arm,size=0x5c) addr:0x020137e4
 _ZN18UnkStruct_02049b1813func_02013840Etb kind:function(arm,size=0xb4) addr:0x02013840
 _ZN18UnkStruct_02049b1813func_020138f4Eb kind:function(arm,size=0x140) addr:0x020138f4
-func_02013a34 kind:function(arm,size=0x10) addr:0x02013a34
+_ZN18UnkStruct_02049b74C1Ev kind:function(arm,size=0x10) addr:0x02013a34
 _ZN18UnkStruct_02049b7413func_02013a44Ei kind:function(arm,size=0x98) addr:0x02013a44
-func_02013adc kind:function(arm,size=0x34) addr:0x02013adc
+_ZN18UnkStruct_02049b7413func_02013adcEi kind:function(arm,size=0x34) addr:0x02013adc
 _ZN5Input4InitEv kind:function(arm,size=0x14) addr:0x02013b10
 _ZN5Input13func_02013b24Ei kind:function(arm,size=0x64) addr:0x02013b24
 _ZN5Input13func_02013b88Ev kind:function(arm,size=0x10) addr:0x02013b88
@@ -2406,7 +2406,6 @@ data_020436fc kind:data(any) addr:0x020436fc
 data_02043714 kind:data(any) addr:0x02043714
 data_0204372c kind:data(any) addr:0x0204372c
 data_02043750 kind:data(any) addr:0x02043750
-data_02043751 kind:data(any) addr:0x02043751
 data_0204375c kind:data(any) addr:0x0204375c
 data_02043768 kind:data(any) addr:0x02043768
 data_02043770 kind:data(any) addr:0x02043770
@@ -2745,7 +2744,7 @@ _ZGVN14StaticInstanceI4GameE9sInstanceE kind:bss addr:0x02049a1c
 _ZN14StaticInstanceI4GameE9sInstanceE kind:bss addr:0x02049a2c
 data_02049b14 kind:bss addr:0x02049b14
 _ZN14StaticInstanceI18UnkStruct_02049b18E9sInstanceE kind:bss addr:0x02049b18
-data_02049b74 kind:bss addr:0x02049b74
+_ZN14StaticInstanceI18UnkStruct_02049b74E9sInstanceE kind:bss addr:0x02049b74
 data_02049b7c kind:bss addr:0x02049b7c
 data_02049b80 kind:bss addr:0x02049b80
 data_02049ba0 kind:bss addr:0x02049ba0

@@ -2745,7 +2745,7 @@ _ZN14StaticInstanceI18UnkStruct_02049b18E9sInstanceE kind:bss addr:0x02049af8
 data_02049b0a kind:bss addr:0x02049b0a
 data_02049b4c kind:bss addr:0x02049b2c
 data_02049b32 kind:bss addr:0x02049b32
-data_02049b74 kind:bss addr:0x02049b54
+_ZN14StaticInstanceI18UnkStruct_02049b74E9sInstanceE kind:bss addr:0x02049b54
 data_02049b5c kind:bss addr:0x02049b5c
 data_02049b80 kind:bss addr:0x02049b60
 data_02049ba0 kind:bss addr:0x02049b80

@@ -1758,7 +1758,7 @@ from:0x02013974 kind:arm_call to:0x020c8ff4 module:overlay(20)
 from:0x02013a30 kind:load to:0x020e8544 module:overlay(20)
 from:0x02013ad8 kind:load to:0x02049b18 module:main
 from:0x02013b08 kind:load to:0x02043750 module:main
-from:0x02013b0c kind:load to:0x02043751 module:main
+from:0x02013b0c kind:load to:0x02043750 add:1 module:main
 from:0x02013bc0 kind:arm_call to:0x02013b98 module:main
 from:0x02013c10 kind:arm_call to:0x02013b98 module:main
 from:0x02013c64 kind:arm_call_thumb to:0x02026bcc module:main
