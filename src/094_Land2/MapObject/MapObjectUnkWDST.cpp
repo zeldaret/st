@@ -1,19 +1,29 @@
 #include "MapObject/MapObjectUnkWDST.hpp"
+#include "Actor/Actor.hpp"
 #include "Actor/ActorManager.hpp"
+#include "Actor/Actor_Derived1.hpp"
+#include "CommonFuncs.hpp"
 #include "Course/CourseManager.hpp"
 #include "Game/GameModeManager.hpp"
 #include "Item/Item.hpp"
 #include "MainGame/AdventureMode.hpp"
 #include "MainGame/MiscAdvManager.hpp"
 #include "MapObject/MapObject.hpp"
+#include "Player/TouchControl.hpp"
 #include "RefStruct.hpp"
 #include "Unknown/Common.hpp"
 #include "Unknown/UnkStruct_0204a088.hpp"
+#include "Unknown/UnkStruct_027e09a8.hpp"
+#include "Unknown/UnkStruct_027e09b4.hpp"
 #include "Unknown/UnkStruct_027e09b8.hpp"
+#include "Unknown/UnkStruct_027e09bc.hpp"
 #include "Unknown/UnkStruct_027e0ce0.hpp"
+#include "Unknown/UnkStruct_027e0cec.hpp"
 #include "Unknown/UnkStruct_027e0d34.hpp"
+#include "Unknown/UnkStruct_ov000_020b4ec4.hpp"
 #include "Unknown/UnkStruct_ov000_020b51b8.hpp"
 #include "Unknown/UnkStruct_ov000_020b52e8.hpp"
+#include "flags.h"
 #include "nitro/fx.h"
 #include "nitro/fx/consts.h"
 #include "nitro/math.h"
@@ -22,6 +32,7 @@
 #include "profile.hpp"
 
 extern MapObject_10 data_ov094_021794cc;
+extern TouchState data_02049b2a;
 
 DECL_PROFILE(MapObjectProfileUnkWDST);
 
@@ -42,20 +53,16 @@ MapObjectProfileUnkWDST::MapObjectProfileUnkWDST() :
 
 MapObjectUnkWDST::MapObjectUnkWDST() :
     mUnk_54(NNS_G3dGetMdl(GET_PROFILE_20_50(MapObjectProfileUnkWDST))),
-    mUnk_B4(10),
-    mUnk_BC(0),
-    mUnk_BE(0),
+    mUnk_B4(MapObjectUnkWDSTState_Max),
+    mUnk_BC(0, 0),
     mUnk_C0(),
     mUnk_EC(5),
     mUnk_E4(0),
     mUnk_E8(0),
-    mUnk_EE(0),
-    mUnk_F0(0),
+    mUnk_EE(0, 0),
     mUnk_F4(4),
     mUnk_F8(0),
-    mUnk_FC(0),
-    mUnk_100(0),
-    mUnk_104(0),
+    mUnk_FC(0, 0, 0),
     mUnk_108(0),
     mUnk_10C(false),
     mUnk_10D(0),
@@ -65,7 +72,7 @@ MapObjectUnkWDST::MapObjectUnkWDST() :
     mUnk_114(-1),
     mUnk_118(0),
     mUnk_11C(0),
-    mUnk_120(0),
+    mUnk_120(NULL),
     mUnk_124(0),
     mUnk_126(0),
     mUnk_128(),
@@ -121,7 +128,7 @@ bool MapObjectUnkWDST::Init(void) {
 }
 
 void MapObjectUnkWDST::Setup(void) {
-    if (mUnk_B4 != 6) {
+    if (mUnk_B4 != MapObjectUnkWDSTState_6) {
         return;
     }
 
@@ -132,7 +139,51 @@ void MapObjectUnkWDST::Setup(void) {
     pUnkStruct->func_ov031_020d9314(4, this);
 }
 
-void MapObjectUnkWDST::vfunc_08(void) {}
+void MapObjectUnkWDST::vfunc_08(void) {
+    mUnk_C0.func_02014478(&data_02049b2a, 2);
+
+    if (mUnk_B4 <= (u32) MapObjectUnkWDSTState_1) {
+        data_ov000_020b52e8.func_ov000_0206fb00(mUnk_B8, &mPos);
+    }
+
+    switch (mUnk_B4) {
+        case MapObjectUnkWDSTState_0:
+            this->func_ov094_02171fbc();
+            break;
+        case MapObjectUnkWDSTState_1:
+            this->func_ov094_02171fbc();
+            break;
+        case MapObjectUnkWDSTState_3:
+            this->func_ov094_02172030();
+            break;
+        case MapObjectUnkWDSTState_2:
+            this->func_ov094_021722f4();
+            break;
+        case MapObjectUnkWDSTState_4:
+            this->func_ov094_02172290();
+            break;
+        case MapObjectUnkWDSTState_5:
+            this->Kill();
+            break;
+        case MapObjectUnkWDSTState_6:
+            this->func_ov094_021726a0();
+            break;
+        case MapObjectUnkWDSTState_7:
+            this->func_ov094_021726ac();
+            break;
+        case MapObjectUnkWDSTState_8:
+            this->func_ov094_021727d4();
+            break;
+        case MapObjectUnkWDSTState_9:
+            this->func_ov094_021728a4();
+            break;
+        default:
+            break;
+    }
+
+    mUnk_BC.Update();
+    mUnk_EE.Update();
+}
 
 void MapObjectUnkWDST::func_ov094_02171fbc(void) {
     if (this->func_ov000_0209d274(PlayerType_Link) >= FX_F32_TO_FX32(2.5f)) {
@@ -173,13 +224,58 @@ void MapObjectUnkWDST::func_ov094_021726a0(void) {
     mPos.y = mUnk_118;
 }
 
-void MapObjectUnkWDST::func_ov094_021726ac(void) {}
-void MapObjectUnkWDST::func_ov094_021727d4(void) {}
+// non-matching (missing LSLs on timer access)
+void MapObjectUnkWDST::func_ov094_021726ac(void) {
+    if (mUnk_BC.GetValue() >= 0x14U) {
+        mPos.y = func_02015a18(mUnk_BC.value, 0x14000, mUnk_118, 0, mUnk_BC.max, mUnk_11C, 0);
+    }
+
+    VecFx32 vec1, vec2;
+    this->func_ov094_021731e4(&vec2, this, 0x99A);
+    mUnk_FC.CopyOut(&vec2);
+
+    if (mUnk_BC.GetValue() == 0x1E) {
+        vec1   = mPos;
+        vec1.y = mUnk_11C;
+        data_027e0cec->func_ov000_0209ff8c(&mUnk_120, 0x800, &vec1, 4);
+        data_027e09a8->func_ov000_02071b30(0x111, &mPos, 0);
+    }
+
+    if (mUnk_BC.HasReachedMaxU()) {
+        data_027e09a8->func_ov000_020716dc(1);
+        this->func_ov000_0209d2c4(1, true);
+        this->func_ov094_02172c94(0);
+        mUnk_120.func_ov000_020a0334();
+    }
+}
 
 struct UnkStruct_func_ov094_021728a4 {
     /* 000 */ PAD(0x00, 0x2BC);
     /* 2BC */ unk32 mUnk_2BC;
 };
+
+void MapObjectUnkWDST::func_ov094_021727d4(void) {
+    if (mUnk_160 == -1) {
+        return;
+    }
+
+    if (data_027e09b8->func_ov000_020732ec(mUnk_160) == 0) {
+        return;
+    }
+
+    Actor* actor = gpActorManager->func_01fff3b4(mUnk_15C);
+    if (actor == NULL) {
+        return;
+    }
+
+    UnkStruct_027e09bc_0C* pUnkStruct = data_027e09bc->mUnk_04[1][0];
+    pUnkStruct->func_ov000_02078764(&actor->mPos, func_ov000_02077590(1), 5);
+    data_027e0ce0->func_ov000_0208bde4(0, 9, &actor->mPos, 0xCD);
+
+    if (((UnkStruct_func_ov094_021728a4*) actor)->mUnk_2BC == 3) {
+        this->func_ov094_02172c94(9);
+    }
+}
 
 void MapObjectUnkWDST::func_ov094_021728a4(void) {
     if (mUnk_160 == -1) {
@@ -196,22 +292,95 @@ void MapObjectUnkWDST::func_ov094_021728a4(void) {
 }
 
 void MapObjectUnkWDST::func_ov094_02172930(void) {}
-void MapObjectUnkWDST::vfunc_00(void) {}
-bool MapObjectUnkWDST::vfunc_04(void) {}
+
+void MapObjectUnkWDST::vfunc_00(void) {
+    if (this->vfunc_04()) {
+        this->func_ov094_02172c94(7);
+    }
+}
+
+bool MapObjectUnkWDST::vfunc_04(void) {
+    if (mUnk_B8 == 2 && (unk32) GET_FLAG2(gpMiscAdvManager->mSongs, 4) != 0) {
+        VecFx32 vec = mPos;
+        vec.y       = mUnk_11C;
+        if (func_01ffb9cc(&vec, data_027e0ce0->func_01fff148(PlayerType_Link)) < FX_F32_TO_FX32(2.5f) &&
+            mUnk_B4 == MapObjectUnkWDSTState_6) {
+            return true;
+        }
+    }
+    return false;
+}
+#pragma optimization_level 1
 
 bool MapObjectUnkWDST::vfunc_1C(RefStruct param1, unk32 param2, VecFx32* param3) {
 #pragma unused(param1, param3)
+    bool r0 = true;
+
     if (param2 == 4) {
         return true;
     }
+
+    if (r0) {
+        r0 = false;
+    }
+
     return true;
 }
 
+#pragma optimization_level reset
+
 void MapObjectUnkWDST::vfunc2_00(void) {}
-unk32 MapObjectUnkWDST::vfunc_28(PlayerType playerType, unk32 param2, unk32 param3) {}
+
+// non-matching (weird operation on profile guard + store function pointer inside a vecfx32 on the stack?)
+unk32 MapObjectUnkWDST::vfunc_28(PlayerType playerType, unk32 param2, unk32 param3) {
+    ActorUnk_vfunc_B0 actorVfuncB0;
+    actorVfuncB0.mUnk_0C = 0x10023;
+    actorVfuncB0.mUnk_14 = 0;
+    actorVfuncB0.mUnk_28 = (uintptr_t) this;
+    actorVfuncB0.mUnk_32 = 6;
+    VecFx32_Copy(&mPos, &actorVfuncB0.mUnk_34);
+
+    data_027e09b8->func_ov000_02073470(&actorVfuncB0, 0);
+    GET_PROFILE(MapObjectProfileUnkWDST)->mUnk_D4.mUnk_08 = (uintptr_t) this;
+
+    this->func_ov094_02172c94(1);
+
+    return 0;
+}
+
 void MapObjectUnkWDST::func_ov094_02172c94(unk32 param1) {}
-void MapObjectUnkWDST::vfunc_14(unk32 param1) {}
-void MapObjectUnkWDST::func_ov094_021731e4(void) {}
+
+void MapObjectUnkWDST::vfunc_14(unk32 param1) {
+    bool cond = true;
+    if (mUnk_B4 != MapObjectUnkWDSTState_4 && mUnk_B4 != MapObjectUnkWDSTState_5) {
+        cond = false;
+    }
+    if (cond) {
+        return;
+    }
+
+    VecFx32 vec1;
+    fx32 x = mPos.x + mUnk_FC.vec.x;
+    fx32 z = mPos.z + mUnk_FC.vec.z;
+    fx32 y = mPos.y + mUnk_FC.vec.y;
+    vec1.x = x;
+    vec1.y = y;
+    vec1.z = z;
+    mUnk_54.vfunc_18(&vec1);
+
+    u16 ret = data_ov000_020b4ec4.func_01ffc768(3);
+
+    VecFx32 vec2;
+    x      = mPos.x + mUnk_FC.vec.x;
+    z      = mPos.z + mUnk_FC.vec.z;
+    y      = mPos.y + mUnk_FC.vec.y;
+    vec2.x = x;
+    vec2.y = y;
+    vec2.z = z;
+    data_027e09b4->func_ov017_020c0a30(&vec2, 0x800, 0x800, ret, 0xC);
+}
+
+void MapObjectUnkWDST::func_ov094_021731e4(VecFx32* param1, MapObjectUnkWDST* param2, unk32 param3) {}
 void MapObjectUnkWDST::func_ov094_02173464(void) {}
 void MapObjectUnkWDST::func_ov094_02173494(void) {}
 void MapObjectUnkWDST::func_ov094_021734d4(void) {}

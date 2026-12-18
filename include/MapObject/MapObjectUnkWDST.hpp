@@ -11,6 +11,7 @@
 #include "Unknown/Common.hpp"
 #include "Unknown/UnkStruct_027e09a4.hpp"
 #include "global.h"
+#include "math.hpp"
 #include "nitro/math.h"
 #include "types.h"
 
@@ -31,6 +32,20 @@ public:
     /* 08 */ virtual void vfunc_08() override;
 };
 
+typedef enum MapObjectUnkWDSTState_ {
+    MapObjectUnkWDSTState_0,
+    MapObjectUnkWDSTState_1,
+    MapObjectUnkWDSTState_2,
+    MapObjectUnkWDSTState_3,
+    MapObjectUnkWDSTState_4,
+    MapObjectUnkWDSTState_5,
+    MapObjectUnkWDSTState_6,
+    MapObjectUnkWDSTState_7,
+    MapObjectUnkWDSTState_8,
+    MapObjectUnkWDSTState_9,
+    MapObjectUnkWDSTState_Max,
+} MapObjectUnkWDSTState;
+
 class MapObjectUnkWDST : public MapObject, MapObjectUnkWDSTBase_2, FileSelectManager_UnkDrawBase, MapObjectUnkWDSTBase_4 {
 public:
     /* 000 (vtable MapObject) */
@@ -38,22 +53,18 @@ public:
     /* 044 (vtable FileSelectManager_UnkDrawBase) */
     /* 050 (vtable MapObjectUnkWDSTBase_4) */
     /* 054 */ ModelRender mUnk_54;
-    /* 0B4 */ unk32 mUnk_B4;
+    /* 0B4 */ MapObjectUnkWDSTState mUnk_B4;
     /* 0B8 */ unk32 mUnk_B8; // Related to song index
-    /* 0BC */ unk16 mUnk_BC;
-    /* 0BE */ unk16 mUnk_BE;
+    /* 0BC */ Timer mUnk_BC;
     /* 0C0 */ TouchControl mUnk_C0;
     /* 0E2 */
     /* 0E4 */ unk32 mUnk_E4;
     /* 0E8 */ unk32 mUnk_E8;
     /* 0EC */ unk16 mUnk_EC;
-    /* 0EE */ unk16 mUnk_EE;
-    /* 0F0 */ unk16 mUnk_F0;
+    /* 0EE */ Timer mUnk_EE;
     /* 0F4 */ unk32 mUnk_F4;
     /* 0F8 */ unk32 mUnk_F8;
-    /* 0FC */ unk32 mUnk_FC;
-    /* 100 */ unk32 mUnk_100;
-    /* 104 */ unk32 mUnk_104;
+    /* 0FC */ VecFx32Cpp mUnk_FC;
     /* 108 */ unk32 mUnk_108;
     /* 10C */ bool mUnk_10C;
     /* 10D */ unk8 mUnk_10D;
@@ -62,8 +73,8 @@ public:
     /* 110 */ unk32 mUnk_110;
     /* 114 */ unk32 mUnk_114;
     /* 118 */ unk32 mUnk_118;
-    /* 11C */ unk32 mUnk_11C;
-    /* 120 */ unk32 mUnk_120;
+    /* 11C */ fx32 mUnk_11C;
+    /* 120 */ UnkSystem7 mUnk_120;
     /* 124 */ unk16 mUnk_124;
     /* 126 */ unk16 mUnk_126;
     /* 128 */ UnkStruct_WarpUnk1_50 mUnk_128;
@@ -122,7 +133,7 @@ public:
     void func_ov094_02172bfc(void);
     void func_ov094_02172c94(unk32 param1);
     void func_ov094_0217310c(void);
-    void func_ov094_021731e4(void);
+    static void func_ov094_021731e4(VecFx32* param1, MapObjectUnkWDST* param2, unk32 param3);
     void func_ov094_02173464(void);
     void func_ov094_02173494(void);
     void func_ov094_021734d4(void);
