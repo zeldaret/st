@@ -31,7 +31,7 @@ extern "C" {
 
 #define HW_LCDC_VRAM_ADDR 0x06800000
 #define HW_LCDC_VRAM ((void*) HW_LCDC_VRAM_ADDR)
-#define HW_LCDC_VRAM_SIZE 0xA4000
+#define HW_LCDC_VRAM_SIZE 0x000A4000
 
 #define HW_OAM_ADDR 0x07000000
 #define HW_OAM ((void*) HW_OAM_ADDR)

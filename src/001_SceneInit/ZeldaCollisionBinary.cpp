@@ -1,6 +1,6 @@
 #include "CommonFuncs.hpp"
 #include "Course/CourseManager.hpp"
-#include "Unknown/UnkFileSystem.hpp"
+#include "Files/FileLoader.hpp"
 #include "Unknown/UnkStruct_027e09e8.hpp"
 #include "files.h"
 
@@ -9,7 +9,7 @@ BOOL ZCB_ParseFile(ZCBFileInfos* pFileInfos, UnkStruct_027e09e8* pDst, MapManage
     ZCBHeader* pHeader;
     ZCBSectionHeader* pSection;
 
-    pFileInfos->pFile->vfunc_08(0x10);
+    pFileInfos->pFile->Load(0x10);
     pHeader  = (ZCBHeader*) pFileInfos->pFile->mpFile;
     pSection = (ZCBSectionHeader*) ((u8*) pHeader + sizeof(ZCBHeader));
 

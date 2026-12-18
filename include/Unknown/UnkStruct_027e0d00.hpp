@@ -31,7 +31,7 @@ public:
     /* 94 */ unk32 mUnk_94;
     /* 98 */ unk32 mUnk_98;
     /* 9C */ MapObjectProfile_Derived2_20_Base_18 mUnk_9C;
-    /* A4 */ UnkSystem3 mUnk_A4;
+    /* A4 */ SimpleNARCLoader mUnk_A4;
     /* B0 */ unk32 mUnk_B0;
     /* B4 */ unk32 mUnk_B4;
     /* B8 */

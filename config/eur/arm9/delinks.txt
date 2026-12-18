@@ -30,7 +30,7 @@ src/Main/System/SysFault.cpp:
     .text       start:0x0201200c end:0x02012b00
     .data       start:0x02043550 end:0x02043684
 
-src/Main/code_02012b00.cpp:
+src/Main/Files/RomFS.cpp:
     .text       start:0x02012b00 end:0x02012fc4
 
 src/Main/UnkStruct_02011e10.cpp:
@@ -84,7 +84,7 @@ src/Main/UnkStruct_PlayerGet_50.cpp:
 src/Main/code_02015348.cpp:
     .text       start:0x02015348 end:0x02015518
 
-src/Main/UnkFileSystem.cpp:
+src/Main/Files/FileLoader.cpp:
     .text       start:0x02015518 end:0x02015788
     .data       start:0x02043f00 end:0x02043f8c
 

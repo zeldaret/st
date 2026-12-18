@@ -16,7 +16,7 @@ public:
             u16 unk_9A;
         };
     };
-    /* 9C */ UnkFileSystem5 mUnk_9C;
+    /* 9C */ FileLoaderHeap mUnk_9C;
     /* B0 */ bool mUnk_B0;
     /* B1 */ unk8 mUnk_B1; // bool?
     /* B2 */ unk8 mUnk_B2; // pad?

@@ -10,10 +10,10 @@
 extern unk32 data_027e0154;
 
 void* UnkStruct_027e0cec_18::func_ov001_020bf0a0(size_t length) {
-    return NNS_FndAllocFromFrmHeapEx(data_0204999c.mUnk_00[HeapIndex_Effect], length, 4);
+    return NNS_FndAllocFromFrmHeapEx(data_0204999c.mHeapList[HeapIndex_Effect], length, 4);
 }
 
-UnkStruct_027e0cec_18::UnkStruct_027e0cec_18(UnkFileSystem1* param1, bool param2, unk32 param3) :
+UnkStruct_027e0cec_18::UnkStruct_027e0cec_18(FileLoaderBase* param1, bool param2, unk32 param3) :
     mUnk_04(0),
     mUnk_08(0) {
 
@@ -38,7 +38,7 @@ UnkStruct_027e0cec_18::UnkStruct_027e0cec_18(UnkFileSystem1* param1, bool param2
     this->mUnk_04->mUnk_40.SetPrev((LinkListNode*) &data_027e0154);
     this->mUnk_04->mUnk_3C = 0x8000;
 
-    param1->vfunc_08(0x10);
+    param1->Load(0x10);
     size_t size = param1->mFileSize;
     DC_FlushAll();
 
@@ -48,7 +48,7 @@ UnkStruct_027e0cec_18::UnkStruct_027e0cec_18(UnkFileSystem1* param1, bool param2
     this->mUnk_04->func_ov000_02054a88();
 
     if (((SPAHeader*) param1->mpFile)->mUnk_18 < size) {
-        param1->vfunc_10(((SPAHeader*) param1->mpFile)->mUnk_18);
+        param1->GetSize(((SPAHeader*) param1->mpFile)->mUnk_18);
         size = param1->mFileSize;
     }
 

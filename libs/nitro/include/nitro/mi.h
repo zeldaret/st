@@ -32,6 +32,7 @@ void MI_Copy32B(const void* src, void* dst);
 void MI_Copy36B(void*, MtxFx33*);
 
 void MIi_UncompressBackward(void* addr);
+void MI_UncompressLZ8(void* param1, void* param2);
 
 void MIi_CardDmaCopy32(s32 dmaChannel, void* param2, u32 param3, s32 param4);
 void MI_Init(void);

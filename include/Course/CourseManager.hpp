@@ -5,10 +5,10 @@
 #include "math.hpp"
 #include "types.h"
 
+#include "Files/FileLoader.hpp"
 #include "Render/ModelRender.hpp"
 #include "Save/SaveFile.hpp"
 #include "Unknown/Common.hpp"
-#include "Unknown/UnkFileSystem.hpp"
 #include "Unknown/UnkStruct_027e09a4.hpp"
 #include "profile.hpp"
 
@@ -180,9 +180,9 @@ public:
 class MapManagerBase {
 public:
     /* 000 (vtable) */
-    /* 004 */ UnkSystem3 mUnk_004;
+    /* 004 */ SimpleNARCLoader mMapArcLoader;
     /* 010 */ ModelRender mSceneRender;
-    /* 070 */ UnkFileSystem5 mUnk_070;
+    /* 070 */ FileLoaderHeap mUnk_070;
     /* 084 */ union {
         /* 84 */ wchar_t mUnk_084[2];
         struct {
@@ -310,7 +310,7 @@ public:
 class MapManagerLand : public MapManagerBase {
 public:
     /* 000 (base) */
-    /* 160 */ UnkSystem3* mUnk_160[4];
+    /* 160 */ SimpleNARCLoader* mUnk_160[4];
     /* 170 */ ModelRender_UnkSystem1* mUnk_170[4][5];
     /* 1C0 */ s32 mUnk_1C0[4];
     /* 1D0 */ UnkStruct_027e0cd8_0C_1D0* mUnk_1D0;

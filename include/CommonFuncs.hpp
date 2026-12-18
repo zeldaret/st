@@ -2,11 +2,11 @@
 
 #include "Actor/ActorId.hpp"
 #include "Course/Course.hpp"
+#include "Files/FileLoader.hpp"
 #include "Map/MapObjectId.hpp"
 #include "Physics/Capsule.hpp"
 #include "Physics/Cylinder.hpp"
 #include "System/SysNew.hpp"
-#include "Unknown/UnkFileSystem.hpp"
 #include "types.h"
 
 #include <nitro.h>
@@ -58,11 +58,11 @@ struct MapObjectUnkWLMS;
 struct stack_ov000_02073578;
 struct UnkStruct_ov031_02118fa4;
 struct UnkStruct_027e0d38;
-struct UnkFileSystem1;
+struct FileLoaderBase;
 struct UnkStruct_ov000_02058a84;
 struct ActorUnkRCFO_910;
 struct Random;
-struct UnkFileSystem4;
+struct FileLoaderBuffer;
 struct UnkStruct_027e0cd8_10;
 struct AdventureModeManager_168_14;
 struct AdventureModeManager_168_1C;
@@ -131,17 +131,16 @@ void func_0200eab0(G3d_Model*, unk32, unk32);
 void func_0200ef5c(G3d_Model*, unk32);
 void func_0200ef9c(G3d_Model*, unk32);
 UnkResourceStruct2* func_0200f05c(G3d_NameList*, char*);
-void* func_02012ec8(unk32, unk16, const char*, size_t*, unk32, u8);
-void* func_02012ee4(const char* path, void* buffer, size_t size, size_t*, u8);
-void* func_02012f6c(const char*, size_t*);
-BOOL func_02012fa8(const char*);
 unk32 func_02012fc4(unk32);
 void func_020131ec();
 void func_02013214();
 void func_0201328c();
 unk32 func_02014fe0();
 void func_02015300(UnkStruct_PlayerGet_50*);
-HeapIndex16 func_02015338();
+
+// returns Main or ExecWork
+HeapIndex func_02015338();
+
 void func_02015628(char*, char*, unk32, void*, size_t);
 void func_02015644(char*);
 void func_02015664(char*, unk32);
@@ -186,7 +185,6 @@ void func_02098388(void);
 BOOL ZMB_020ba350(ZMBFileInfos* pFileInfos, u8 param2, MapManagerBase* pDst);
 void ZMB_020ba388(CustomVector<EntranceInfo>* pVector, size_t param2);
 void ZMB_020ba408(CustomVector<UnkStruct_027e0cd8_0C_Base_148_00_Base*>* pVector, size_t param2);
-void func_0201245c();
 void func_02027a28(void* param1, unk32 param2);
 void func_02013184();
 void func_020131b0();
@@ -220,7 +218,7 @@ void func_ov000_02058c74(void*, int, int, int, int);
 BMDSectionModel* func_ov000_0205abcc(void*, void*, unk32, unk32, void*);
 void func_ov000_0205ad90(Vec2bCpp param1, VecFx32* param2);
 void func_ov000_0205ad64(VecFx32*, VecFx32*);
-UnkStruct_ov000_02058a84* func_ov000_0205ac34(UnkFileSystem1*, unk32);
+UnkStruct_ov000_02058a84* func_ov000_0205ac34(FileLoaderBase*, unk32);
 bool func_ov000_0205adfc(VecFx32*, VecFx32*);
 bool func_ov000_0205aeac();
 unk32 func_ov000_0205b090();
@@ -257,7 +255,7 @@ void func_ov000_02073080(void*);
 void func_ov000_0207e1dc(UnkStruct_ov000_0207f47c*);
 void func_ov000_0207f4e8(void*);
 void func_ov000_0207f4fc(void*, fx32*, unk32, unk32);
-void func_ov000_0207f764(UnkStruct_ov000_0207f750*, UnkFileSystem5*);
+void func_ov000_0207f764(UnkStruct_ov000_0207f750*, FileLoaderHeap*);
 bool func_ov000_0207f768(UnkStruct_ov000_0207f750*, void*);
 unk32 func_ov000_02077480();
 fx32 func_ov000_020775d8(fx32);
@@ -313,7 +311,7 @@ unk32 func_ov000_02090154(unk32);
 void func_ov000_0205ca34();
 void func_ov000_02088834(void*, void*, UnkAngleStruct);
 bool func_ov000_0205d478(int /* PlayerType */ playerType, u16 param2);
-unk32 func_ov000_0205ac70(UnkFileSystem4*, const char*);
+unk32 func_ov000_0205ac70(FileLoaderBuffer*, const char*);
 
 // overlay 2
 AdventureModeManager_160_14* func_ov002_020b6520(void*, void*, int);
