@@ -1,5 +1,5 @@
 #include "FileSelect/FileSelect.hpp"
-#include "Unknown/UnkStruct_02049bd4.hpp"
+#include "System/SysHWController.hpp"
 #include "Unknown/UnkStruct_ov000_020b5214.hpp"
 
 UnkSystem1_ov019_Derived3::UnkSystem1_ov019_Derived3() :
@@ -36,7 +36,7 @@ unk32 UnkSystem1_ov019_Derived3::vfunc_1C(u32 param1, unk32 param2, unk32 param3
         this->mUnk_14 = 0;
 
         if (this->mUnk_04 <= 0) {
-            data_02049bd4.mUnk_04++;
+            gHWController.mUnk_04++;
             UnkTextStruct1 stack1(-1, 0);
 
             if (this->mUnk_18 == 0) {
@@ -65,7 +65,7 @@ unk32 UnkSystem1_ov019_Derived3::vfunc_1C(u32 param1, unk32 param2, unk32 param3
                             data_ov000_020b5214.func_ov000_0206db44(0x1F);
                             data_ov000_020b504c.func_ov000_02067e60(this->mUnk_13, this->mUnk_10);
                             this->mUnk_20 = 0;
-                            data_02049bd4.mUnk_04--;
+                            gHWController.mUnk_04--;
                             ret = 1;
                             goto cond;
                         }

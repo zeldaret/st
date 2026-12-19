@@ -62,6 +62,8 @@ public:
     void func_ov000_02069c78(void);
     void func_ov000_02069d3c(unk32 param1);
     void func_ov000_02069d7c(unk32 param1);
+    void func_ov000_02069e9c(void);
+    void func_ov000_02069f14(void);
     void func_ov000_02069f58(void);
     void func_ov000_0206a014(void);
     void func_ov000_0206a260(unk32 param1, unk32 param2, unk32 param3);

@@ -240,7 +240,7 @@ config.libs = [
             Object("Main/System/OverlayNames.cpp"),
             Object("Main/System/OverlayManager.cpp"),
             Object("Main/System/SysTime.cpp"),
-            Object("Main/UnkStruct_02049bd4.cpp"),
+            Object("Main/System/SysHWController.cpp"),
             Object("Main/UnkStruct_02049be0.cpp"),
             Object("Main/UnkStruct_PlayerGet_50.cpp"),
             Object("Main/code_02015348.cpp"),

@@ -113,8 +113,13 @@ src/Main/System/SysTime.cpp:
     .init       start:0x0203d9a8 end:0x0203d9dc
     .ctor       start:0x020431dc end:0x020431e0
 
-src/Main/UnkStruct_02049bd4.cpp:
+src/Main/System/SysHWController.cpp:
+    complete
     .text       start:0x02014b54 end:0x02014f6c
+    .data       start:0x02043e98 end:0x02043eb8
+    .init       start:0x0203d9dc end:0x0203da10
+    .ctor       start:0x020431e0 end:0x020431e4
+    .bss        start:0x02049bd0 end:0x02049bdc
 
 src/Main/UnkStruct_02049be0.cpp:
     .text       start:0x02014f6c end:0x02015008

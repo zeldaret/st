@@ -2,9 +2,9 @@
 #include "CommonFuncs.hpp"
 #include "System/OverlayManager.hpp"
 #include "System/Random.hpp"
+#include "System/SysHWController.hpp"
 #include "Unknown/UnkStruct_02049b74.hpp"
 #include "Unknown/UnkStruct_02049b80.hpp"
-#include "Unknown/UnkStruct_02049bd4.hpp"
 #include "Unknown/UnkStruct_0204a110.hpp"
 #include "Unknown/UnkStruct_0204e64c.hpp"
 #include "Unknown/UnkStruct_027e0208.hpp"
@@ -26,9 +26,9 @@ void Game::func_02013184(void) {
 }
 
 BOOL Game::func_020131b0(void) {
-    data_02049bd4.func_02014d38(0x00);
-    data_02049bd4.func_02014d38(0x01);
-    data_02049bd4.func_02014d38(0x03);
+    gHWController.ForceEnableHW(SysHWType_BottomScreen);
+    gHWController.ForceEnableHW(SysHWType_TopScreen);
+    gHWController.ForceEnableHW(SysHWType_LCD);
     return false;
 }
 
@@ -130,7 +130,7 @@ void Game::Run() {
                 CARD_TerminateForPulledOut();
             }
 
-            data_02049bd4.func_02014d98();
+            gHWController.Update();
             data_0204a110.func_02019300(data_0204a110.mUnk_DF8);
 
             gRandom.UpdateRandomValue();

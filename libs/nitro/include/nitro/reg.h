@@ -52,7 +52,7 @@ typedef struct RamCount {
     #define _BIOS_REG_BASE 0x027FF000
 #endif
 
-#define REG_PAD (*(u16*) (_BIOS_REG_BASE | 0xFA8))
+#define REG_PAD (*(vu16*) (_BIOS_REG_BASE | 0xFA8))
 #define REG_KEYINPUT (*(u16*) (REG_BASE | 0x130))
 
 #define REG_CARD_AUX_SPI_CNT_OFFSET 0x1A0

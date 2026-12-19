@@ -727,11 +727,11 @@ func_02014bc0 kind:function(arm,size=0x38) addr:0x02014bc0
 func_02014bf8 kind:function(arm,size=0x20) addr:0x02014bf8
 func_02014c18 kind:function(arm,size=0x10) addr:0x02014c18
 func_02014c28 kind:function(arm,size=0x18) addr:0x02014c28
-_ZN18UnkStruct_02049bd4C1Ev kind:function(arm,size=0x24) addr:0x02014c40
-_ZN18UnkStruct_02049bd413func_02014c60Ei kind:function(arm,size=0x7c) addr:0x02014c64
-_ZN18UnkStruct_02049bd413func_02014cdcEi kind:function(arm,size=0x5c) addr:0x02014ce0
-_ZN18UnkStruct_02049bd413func_02014d38Ei kind:function(arm,size=0x60) addr:0x02014d3c
-_ZN18UnkStruct_02049bd413func_02014d98Ev kind:function(arm,size=0x108) addr:0x02014d9c
+_ZN15SysHWControllerC1Ev kind:function(arm,size=0x24) addr:0x02014c40
+_ZN15SysHWController8EnableHWE9SysHWType kind:function(arm,size=0x7c) addr:0x02014c64
+_ZN15SysHWController9DisableHWE9SysHWType kind:function(arm,size=0x5c) addr:0x02014ce0
+_ZN15SysHWController13ForceEnableHWE9SysHWType kind:function(arm,size=0x60) addr:0x02014d3c
+_ZN15SysHWController6UpdateEv kind:function(arm,size=0x108) addr:0x02014d9c
 func_02014ea4 kind:function(arm,size=0x5c) addr:0x02014ea4
 func_02014f00 kind:function(arm,size=0x58) addr:0x02014f00
 func_02014f58 kind:function(arm,size=0x18) addr:0x02014f58
@@ -2787,7 +2787,7 @@ _ZGVN14StaticInstanceI14OverlayManagerE9sInstanceE kind:bss addr:0x0204b124
 data_0204b128 kind:bss addr:0x0204b128
 _ZN14StaticInstanceI7SysTimeE9sInstanceE kind:bss addr:0x0204b12c
 data_0204b150 kind:bss addr:0x0204b150
-data_02049bd4 kind:bss addr:0x0204b154
+_ZN14StaticInstanceI15SysHWControllerE9sInstanceE kind:bss addr:0x0204b154
 data_02049be0 kind:bss addr:0x0204b15c
 gRandom kind:bss addr:0x0204b164
 data_0204b17c kind:bss addr:0x0204b17c
