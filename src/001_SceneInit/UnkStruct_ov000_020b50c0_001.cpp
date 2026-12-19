@@ -32,7 +32,7 @@ void UnkStruct_ov000_020b50c0::func_ov001_020bd87c(void) {
 }
 
 void UnkStruct_ov000_020b50c0::func_ov001_020bd8ac(void) {
-    unk32 value = data_0204999c.mUnk_24[0];
+    void* value = gHeapManager.mUnk_24[0];
     this->func_ov000_0206a52c(0x02);
     NNS_SndArcLoadBank(0x89, value);
     this->mUnk_A8[2] = -1;

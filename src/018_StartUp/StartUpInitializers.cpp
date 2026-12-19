@@ -29,7 +29,7 @@
 void func_ov018_020c4e8c(void) {
     RTC_Init();
     gRandom.Init();
-    data_0204999c.func_ov018_020c4980();
+    gHeapManager.CreateSystemHeap();
     data_02049984.func_ov018_020c4840();
 }
 
@@ -298,11 +298,11 @@ UnkStruct_ov000_020b50c0::UnkStruct_ov000_020b50c0() {
     }
 
     NNS_SndInit();
-    NNS_SndArcInit(this, "SoundData/final_sound_data.sdat", data_0204999c.mUnk_24[0], 0);
+    NNS_SndArcInit(this, "SoundData/final_sound_data.sdat", gHeapManager.mUnk_24[0], 0);
 }
 
 UnkStruct_ov018_020c5ac0* UnkStruct_ov000_020b50c0::func_ov018_020c5718() {
-    unk32 uVar1 = data_0204999c.mUnk_24[0];
+    void* uVar1 = gHeapManager.mUnk_24[0];
 
     data_ov000_020b51b8.func_ov018_020c5940();
     NNS_SndArcPlayerSetup(uVar1);

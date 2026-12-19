@@ -41,7 +41,7 @@ unk32 UnkStruct_027e0d00::func_ov024_020d485c(unk32 param1, unk32 param2) {
         case 2:
             return data_ov024_020d763c[param1];
         case 3:
-            return func_02012fc4(data_ov024_020d762c[param1]);
+            return HeapManager::GetAlignedSize(data_ov024_020d762c[param1]);
         default:
             break;
     }

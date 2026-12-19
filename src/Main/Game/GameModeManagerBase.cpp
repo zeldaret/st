@@ -58,8 +58,8 @@ void GameModeManagerBase::vfunc_04(unk32 param1) {
 }
 
 void GameModeManagerBase::func_02018634(u16 speed) {
-    this->mButtons.func_02013b24(this->mButtons.func_02013c08(data_02049b18.mUnk_28));
-    this->mTouchControl.func_02014478(&data_02049b4c, speed);
+    this->mButtons.Process(this->mButtons.func_02013c08(data_02049b18.mUnk_28[0]));
+    this->mTouchControl.func_02014478(&data_02049b18.mUnk_34[0], speed);
 }
 
 void GameModeManagerBase::vfunc_24() {

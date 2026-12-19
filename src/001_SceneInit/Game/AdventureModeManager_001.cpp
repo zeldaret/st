@@ -129,7 +129,7 @@ void AdventureModeManager::vfunc_14() {
             AdventureModeManager::func_ov001_020c0104();
         }
     } else {
-        if (gOverlayManager.mLoadedOverlays[OverlaySlot_9] == OverlayIndex_PlayerSub) {
+        if (gLoadedOverlays[OverlaySlot_9] == OverlayIndex_PlayerSub) {
             this->mUnk_1BC = new(HeapIndex_Main) AdventureModeManager_1BC();
         }
 
@@ -141,15 +141,15 @@ void AdventureModeManager::vfunc_14() {
 
         this->mUnk_188 = new(HeapIndex_Main) AdventureModeManager_188(&this->mUnk_104);
 
-        if (gOverlayManager.mLoadedOverlays[OverlaySlot_6] == OverlayIndex_Land) {
+        if (gLoadedOverlays[OverlaySlot_6] == OverlayIndex_Land) {
             this->mUnk_194 = new(HeapIndex_Main) AdventureModeManager_194(&this->mUnk_104);
         }
 
-        if (gOverlayManager.mLoadedOverlays[OverlaySlot_7] == OverlayIndex_Field) {
+        if (gLoadedOverlays[OverlaySlot_7] == OverlayIndex_Field) {
             this->mUnk_198 = new(HeapIndex_Main) AdventureModeManager_198(&this->mUnk_104);
         }
 
-        if (gOverlayManager.mLoadedOverlays[OverlaySlot_8] == OverlayIndex_Village) {
+        if (gLoadedOverlays[OverlaySlot_8] == OverlayIndex_Village) {
             this->mUnk_17C = new(HeapIndex_Main) AdventureModeManager_17C(&this->mUnk_104);
             this->mUnk_1A0 = new(HeapIndex_Main) AdventureModeManager_1A0(&this->mUnk_104);
             this->mUnk_1A4 = new(HeapIndex_Main) AdventureModeManager_1A4(&this->mUnk_104);
@@ -241,7 +241,7 @@ void AdventureModeManager::vfunc_18() {
         DELETE(this->mUnk_198);
         DELETE(this->mUnk_194);
 
-        if (gOverlayManager.mLoadedOverlays[8] == OverlayIndex_Village) {
+        if (gLoadedOverlays[8] == OverlayIndex_Village) {
             DELETE(this->mUnk_1A0);
             DELETE(this->mUnk_1A4);
         }
@@ -319,9 +319,9 @@ AdventureModeManager_15C::AdventureModeManager_15C() :
     this->mUnk_46 = false;
     this->mUnk_47 = false;
 
-    unk32 value           = data_0204999c.func_02013014();
+    bool value            = gHeapManager.DestroyExecWorkHeap();
     this->mUnk_20.mUnk_00 = new(HeapIndex_Main) AdventureModeManager_15C_20_00(0);
-    data_0204999c.func_020130d4(value);
+    gHeapManager.SetExecWorkHeap(value);
 }
 
 AdventureModeManager_15C::~AdventureModeManager_15C() {

@@ -158,7 +158,7 @@ bool Inventory::func_ov110_02184a40(ItemId itemId) {
     gpMiscAdvManager->GiveLetterOrPriceCard(itemId);
 
     if (!GET_FLAG(this->mFlags, ItemFlag_LokomoSword) && itemId == ItemId_TearLight &&
-        this->mTearsAmount == MAX_TEARS_OF_LIGHT && (gOverlayManager.mLoadedOverlays[OverlaySlot_8] == OverlayIndex_Tower)) {
+        this->mTearsAmount == MAX_TEARS_OF_LIGHT && (gLoadedOverlays[OverlaySlot_8] == OverlayIndex_Tower)) {
         return true;
     }
 

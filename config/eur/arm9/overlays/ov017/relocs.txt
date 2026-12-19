@@ -504,7 +504,7 @@ from:0x020c0044 kind:arm_call to:0x02060af8 module:overlay(0)
 from:0x020c006c kind:arm_call to:0x020984d0 module:overlay(0)
 from:0x020c0074 kind:arm_call to:0x020609c4 module:overlay(0)
 from:0x020c00c4 kind:arm_call to:0x0201456c module:main
-from:0x020c00d8 kind:load to:0x020499e0 module:main
+from:0x020c00d8 kind:load to:0x0204999c add:0x44 module:main
 from:0x020c00f0 kind:arm_call to:0x02019300 module:main
 from:0x020c0100 kind:arm_call to:0x02019340 module:main
 from:0x020c01a8 kind:arm_call to:0x0209c444 module:overlay(0)

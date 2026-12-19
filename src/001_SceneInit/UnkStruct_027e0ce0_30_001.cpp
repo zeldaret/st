@@ -74,7 +74,7 @@ void UnkStruct_027e0ce0_30::func_ov001_020bbf7c(UnkStruct_027e0ce0_40* param1, P
                                                 PlayerActorBase* param3) {
     this->mUnk_00 = new(HeapIndex_Main) UnkStruct_027e0ce0_30_00(NULL, NULL, param1, param2, param3);
 
-    if (gOverlayManager.IsPlayerSub()) {
+    if (OverlayManager::IsPlayerSub()) {
         this->mUnk_04 = new(HeapIndex_Main) UnkStruct_027e0ce0_30_04();
     }
 }

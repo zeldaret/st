@@ -70,7 +70,7 @@ void MapObjectManager::func_ov001_020bacd8(ZOBHeader* pHeader) {
         } else {
             allocCount = aligned0A + 0x40;
         }
-    } else if (gOverlayManager.IsBossDesert()) {
+    } else if (OverlayManager::IsBossDesert()) {
         allocCount = aligned0A + 0x40;
     } else {
         allocCount = aligned0A + 0x18;
@@ -85,11 +85,11 @@ void MapObjectManager::func_ov001_020bacd8(ZOBHeader* pHeader) {
 
     MI_CpuClear32(this->mMapObjTable, (this->mMapObjTableEnd - this->mMapObjTable) * 4);
     this->mUnk_08 = this->mMapObjTable;
-    data_0204999c.func_ov001_020ba5ac(aligned08 + iVar5, 0x80);
+    gHeapManager.CreateMapObjectHeap(aligned08 + iVar5, MAPOBJ_BLOCK_SIZE);
 }
 
 void MapObjectManager::func_ov001_020bad80() {
-    data_0204999c.func_ov001_020ba5c0();
+    gHeapManager.DestroyMapObjectHeap();
 
     if (this->mMapObjTable != 0) {
         delete this->mMapObjTable;
@@ -100,12 +100,12 @@ void MapObjectManager::func_ov001_020bad80() {
 }
 
 void MapObjectManager::func_ov001_020bada0() {
-    if (gOverlayManager.IsDungeonForest()) {
+    if (OverlayManager::IsDungeonForest()) {
         ActorUnkPMST::func_ov077_02159db4();
     }
 
 #if IS_JP
-    if (gOverlayManager.IsMapB3()) {
+    if (OverlayManager::IsMapB3()) {
         ActorUnkPMTT::func_ov042_0212d8a4();
     }
 #endif

@@ -633,58 +633,58 @@ _Z25RomFS_LoadLZ8ComprArchivei9HeapIndexPKcS1_j kind:function(thumb,size=0x10) a
 _Z19RomFS_UnloadArchivePv kind:function(thumb,size=0x10) addr:0x02012f5c
 _Z14RomFS_02012f6cPKcPm kind:function(thumb,size=0x3a) addr:0x02012f6c
 _Z21RomFS_CheckFileExistsPKc kind:function(thumb,size=0x1c) addr:0x02012fa8
-func_02012fc4 kind:function(thumb,size=0xa) addr:0x02012fc4
-func_02012fd0 kind:function(arm,size=0x28) addr:0x02012fd0
-func_02012ff8 kind:function(arm,size=0x1c) addr:0x02012ff8
-_ZN18UnkStruct_02011e1013func_02013014Ev kind:function(arm,size=0x5c) addr:0x02013014
-_ZN18UnkStruct_02011e1013func_02013070Ev kind:function(arm,size=0x64) addr:0x02013070
-_ZN18UnkStruct_02011e1013func_020130d4Ei kind:function(arm,size=0x1c) addr:0x020130d4
-func_020130f0 kind:function(arm,size=0x28) addr:0x020130f0
-func_02013118 kind:function(arm,size=0x30) addr:0x02013118
-func_02013148 kind:function(arm,size=0x1c) addr:0x02013148
-_ZN18UnkStruct_02011e10D1Ev kind:function(arm,size=0x20) addr:0x02013164
-func_02013184 kind:function(arm,size=0x2c) addr:0x02013184
-func_020131b0 kind:function(arm,size=0x3c) addr:0x020131b0
-func_020131ec kind:function(arm,size=0x28) addr:0x020131ec
-func_02013214 kind:function(arm,size=0x78) addr:0x02013214
-func_0201328c kind:function(arm,size=0x3c) addr:0x0201328c
+_ZN11HeapManager14GetAlignedSizeEm kind:function(thumb,size=0xa) addr:0x02012fc4
+_ZN11HeapManager20CreateScreenModeHeapEPP16NNSiFndHeapHead_Pvm kind:function(arm,size=0x28) addr:0x02012fd0
+_ZN11HeapManager21DestroyScreenModeHeapEv kind:function(arm,size=0x1c) addr:0x02012ff8
+_ZN11HeapManager19DestroyExecWorkHeapEv kind:function(arm,size=0x5c) addr:0x02013014
+_ZN11HeapManager18CreateExecWorkHeapEv kind:function(arm,size=0x64) addr:0x02013070
+_ZN11HeapManager15SetExecWorkHeapEb kind:function(arm,size=0x1c) addr:0x020130d4
+_ZN11HeapManager20ReserveExecWorkAllocEv kind:function(arm,size=0x28) addr:0x020130f0
+_ZN11HeapManager20ReleaseExecWorkAllocEv kind:function(arm,size=0x30) addr:0x02013118
+_ZN11HeapManager18FreeExecWorkBufferEPv kind:function(arm,size=0x1c) addr:0x02013148
+_ZN11HeapManagerD1Ev kind:function(arm,size=0x20) addr:0x02013164
+_ZN4Game13func_02013184Ev kind:function(arm,size=0x2c) addr:0x02013184
+_ZN4Game13func_020131b0Ev kind:function(arm,size=0x3c) addr:0x020131b0
+_ZN4Game13func_020131ecEv kind:function(arm,size=0x28) addr:0x020131ec
+_ZN4Game13func_02013214Ev kind:function(arm,size=0x78) addr:0x02013214
+_ZN4Game13func_0201328cEv kind:function(arm,size=0x3c) addr:0x0201328c
 _ZN4Game13func_020132c8Ev kind:function(arm,size=0x14) addr:0x020132c8
-_ZN4Game13func_020132dcEv kind:function(arm,size=0x78) addr:0x020132dc
-_ZN4Game13func_02013354Ev kind:function(arm,size=0x1c) addr:0x02013354
+_ZN4Game13func_020132dcEj kind:function(arm,size=0x78) addr:0x020132dc
+_ZN4Game13func_02013354Ej kind:function(arm,size=0x1c) addr:0x02013354
 _ZN4Game13func_02013370Ei kind:function(arm,size=0x24) addr:0x02013370
 _ZN4Game3RunEv kind:function(arm,size=0x390) addr:0x02013394
 _ZN4Game20TrySetCreateCallbackEPFP12GameModeBasevE kind:function(arm,size=0x18) addr:0x02013724
 _ZN4GameD1Ev kind:function(arm,size=0x18) addr:0x0201373c
-_ZN21UnkStruct_02049a2c_1CD1Ev kind:function(arm,size=0x14) addr:0x02013754
+_ZN7Game_1CD1Ev kind:function(arm,size=0x14) addr:0x02013754
 _ZN18UnkStruct_02049b1813func_02013768Ev kind:function(arm,size=0x60) addr:0x02013768
 _ZN18UnkStruct_02049b1813func_020137c8Ei kind:function(arm,size=0x1c) addr:0x020137c8
 _ZN18UnkStruct_02049b1813func_020137e4Etb kind:function(arm,size=0x5c) addr:0x020137e4
-_ZN18UnkStruct_02049b1813func_02013840Eti kind:function(arm,size=0xb4) addr:0x02013840
-_ZN18UnkStruct_02049b1813func_020138f4Ei kind:function(arm,size=0x140) addr:0x020138f4
-func_02013a34 kind:function(arm,size=0x10) addr:0x02013a34
+_ZN18UnkStruct_02049b1813func_02013840Etb kind:function(arm,size=0xb4) addr:0x02013840
+_ZN18UnkStruct_02049b1813func_020138f4Eb kind:function(arm,size=0x140) addr:0x020138f4
+_ZN18UnkStruct_02049b74C1Ev kind:function(arm,size=0x10) addr:0x02013a34
 _ZN18UnkStruct_02049b7413func_02013a44Ei kind:function(arm,size=0x98) addr:0x02013a44
-func_02013adc kind:function(arm,size=0x34) addr:0x02013adc
+_ZN18UnkStruct_02049b7413func_02013adcEi kind:function(arm,size=0x34) addr:0x02013adc
 _ZN5Input4InitEv kind:function(arm,size=0x14) addr:0x02013b10
-_ZN5Input13func_02013b24Ei kind:function(arm,size=0x64) addr:0x02013b24
-func_02013b88 kind:function(arm,size=0x10) addr:0x02013b88
-func_02013b98 kind:function(arm,size=0x24) addr:0x02013b98
-_ZN5Input13func_02013bbcEv kind:function(arm,size=0x4c) addr:0x02013bbc
-_ZN5Input13func_02013c08Ej kind:function(arm,size=0x1c) addr:0x02013c08
-_ZN29UnkStruct_ov017_020c3f70_BaseC2EPvii kind:function(arm,size=0x58) addr:0x02013c24
-func_02013c7c kind:function(arm,size=0x58) addr:0x02013c7c
+_ZN5Input7ProcessEt kind:function(arm,size=0x64) addr:0x02013b24
+_ZN5Input5ClearEv kind:function(arm,size=0x10) addr:0x02013b88
+_ZN5Input8IsFoldedEv kind:function(arm,size=0x24) addr:0x02013b98
+_ZN5Input4ReadEv kind:function(arm,size=0x4c) addr:0x02013bbc
+_ZN5Input13func_02013c08Et kind:function(arm,size=0x1c) addr:0x02013c08
+_ZN29UnkStruct_ov017_020c3f70_BaseC2EPvmj kind:function(arm,size=0x58) addr:0x02013c24
+_ZN29UnkStruct_ov017_020c3f70_BaseC1EPvmj kind:function(arm,size=0x58) addr:0x02013c7c
 _ZN29UnkStruct_ov017_020c3f70_BaseD1Ev kind:function(arm,size=0x5c) addr:0x02013cd4
 _ZN29UnkStruct_ov017_020c3f70_BaseD0Ev kind:function(arm,size=0x64) addr:0x02013d30
 _ZN29UnkStruct_ov017_020c3f70_BaseD2Ev kind:function(arm,size=0x5c) addr:0x02013d94
-func_02013df0 kind:function(arm,size=0x28) addr:0x02013df0
-_ZN29UnkStruct_ov017_020c3f70_Base13func_02013e18EPvi kind:function(arm,size=0x1c) addr:0x02013e18
+_ZN29UnkStruct_ov017_020c3f70_Base13func_02013df0EPFvjEi kind:function(arm,size=0x28) addr:0x02013df0
+_ZN29UnkStruct_ov017_020c3f70_Base13func_02013e18EPFvjEi kind:function(arm,size=0x1c) addr:0x02013e18
 _ZN29UnkStruct_ov017_020c3f70_Base8vfunc_08Ev kind:function(arm,size=0x10) addr:0x02013e34
-func_02013e44 kind:function(arm,size=0x3c) addr:0x02013e44
+_ZN29UnkStruct_ov017_020c3f70_Base13func_02013e44EPv kind:function(arm,size=0x3c) addr:0x02013e44
 _ZN18UnkStruct_02049b8013func_02013e80Ev kind:function(arm,size=0x4c) addr:0x02013e80
-_ZN18UnkStruct_02049b8013func_02013eccEiPFvtEi kind:function(arm,size=0x1c) addr:0x02013ecc
-_ZN18UnkStruct_02049b8013func_02013ee8Eii kind:function(arm,size=0x98) addr:0x02013ee8
+_ZN18UnkStruct_02049b8013func_02013eccEiPFvjEi kind:function(arm,size=0x1c) addr:0x02013ecc
+_ZN18UnkStruct_02049b8013func_02013ee8Ei9HeapIndex kind:function(arm,size=0x98) addr:0x02013ee8
 _ZN18UnkStruct_02049b8013func_02013f80Ei kind:function(arm,size=0x6c) addr:0x02013f80
-_ZN18UnkStruct_02049b8013func_02013fecEiPv kind:function(arm,size=0xc) addr:0x02013fec
-_ZN18UnkStruct_02049b8013func_02013ff8Ev kind:function(arm,size=0x12c) addr:0x02013ff8
+_ZN18UnkStruct_02049b8013func_02013fecEiP29UnkStruct_ov017_020c3f70_Base kind:function(arm,size=0xc) addr:0x02013fec
+_ZN18UnkStruct_02049b8012PrintThreadsEv kind:function(arm,size=0x12c) addr:0x02013ff8
 _ZN12TouchControl11UpdateStateEP10TouchStatePK6TPData kind:function(arm,size=0xb8) addr:0x02014124
 _ZN12TouchControl4InitEv kind:function(thumb,size=0x3c) addr:0x020141dc
 _ZN12TouchControl13IncreaseSpeedEt kind:function(arm,size=0x18) addr:0x02014218
@@ -694,18 +694,18 @@ _ZN12TouchControl6UpdateEPK10TouchStatet kind:function(arm,size=0x50) addr:0x020
 _ZN12TouchControl13func_020143f0Ev kind:function(arm,size=0x24) addr:0x020143f0
 _ZN12TouchControl13func_02014414Etb kind:function(arm,size=0x64) addr:0x02014414
 _ZN12TouchControl13func_02014478EP10TouchStatet kind:function(arm,size=0x28) addr:0x02014478
-_ZN21UnkStruct_02011e10_2CC1Ev kind:function(thumb,size=0x10) addr:0x020144a0
-_ZN21UnkStruct_02011e10_2CD1Ev kind:function(thumb,size=0x1c) addr:0x020144b0
-_ZN21UnkStruct_02011e10_2C13func_020144ccEiii kind:function(thumb,size=0x6c) addr:0x020144cc
-_ZN21UnkStruct_02011e10_2C13func_02014538Ev kind:function(thumb,size=0x34) addr:0x02014538
-_ZN21UnkStruct_02011e10_2C13func_0201456cEi kind:function(arm,size=0x44) addr:0x0201456c
-func_020145b0 kind:function(arm,size=0x80) addr:0x020145b0
-func_02014630 kind:function(arm,size=0x58) addr:0x02014630
-func_02014688 kind:function(arm,size=0x7c) addr:0x02014688
-func_02014704 kind:function(arm,size=0x28) addr:0x02014704
-_ZN21UnkStruct_02049a2c_1CC1Ev kind:function(arm,size=0x4c) addr:0x0201472c
-_ZN21UnkStruct_02049a2c_1C8vfunc_08Ev kind:function(arm,size=0x14) addr:0x02014778
-_ZN21UnkStruct_02049a2c_1CD0Ev kind:function(arm,size=0x1c) addr:0x0201478c
+_ZN13HeapAllocatorC1Ev kind:function(thumb,size=0x10) addr:0x020144a0
+_ZN13HeapAllocatorD1Ev kind:function(thumb,size=0x1c) addr:0x020144b0
+_ZN13HeapAllocator10CreateHeapEjj9HeapIndex kind:function(thumb,size=0x6c) addr:0x020144cc
+_ZN13HeapAllocator11DestroyHeapEv kind:function(thumb,size=0x34) addr:0x02014538
+_ZN13HeapAllocator11CanAllocateEm kind:function(arm,size=0x44) addr:0x0201456c
+_ZN13HeapAllocator8AllocateEj kind:function(arm,size=0x80) addr:0x020145b0
+_ZN13HeapAllocator4FreeEPv kind:function(arm,size=0x58) addr:0x02014630
+_ZN13HeapAllocator19FindFreeBlocksIndexEi kind:function(arm,size=0x7c) addr:0x02014688
+_ZN13HeapAllocator12GetAllocatorEP9HeapAlloc kind:function(arm,size=0x28) addr:0x02014704
+_ZN7Game_1CC1Ev kind:function(arm,size=0x4c) addr:0x0201472c
+_ZN7Game_1C8vfunc_08Ev kind:function(arm,size=0x14) addr:0x02014778
+_ZN7Game_1CD0Ev kind:function(arm,size=0x1c) addr:0x0201478c
 _ZN14OverlayManager13func_020147a8Ev kind:function(arm,size=0x1c) addr:0x020147a8
 _ZN14OverlayManager13func_020147c4Ev kind:function(arm,size=0x1c) addr:0x020147c4
 _ZN14OverlayManager13func_020147e0Ej kind:function(thumb,size=0x1c) addr:0x020147e0
@@ -2193,12 +2193,12 @@ func_0204fc68 kind:function(arm,size=0x4c) addr:0x0203d4d0
 @EX@0203d370 kind:data(word[3]) addr:0x0203d80c
 @EX@0203d430 kind:data(word[3]) addr:0x0203d818
 __sinit_0203d824 kind:function(arm,size=0x1c) addr:0x0203d824
-__sinit_0203d840 kind:function(arm,size=0x60) addr:0x0203d840
-__sinit_0203d8a0 kind:function(arm,size=0x50) addr:0x0203d8a0
-__sinit_0203d8f0 kind:function(arm,size=0x34) addr:0x0203d8f0
-__sinit_0203d924 kind:function(arm,size=0x34) addr:0x0203d924
-__sinit_0203d958 kind:function(arm,size=0x34) addr:0x0203d958
-__sinit_0203d98c kind:function(arm,size=0x1c) addr:0x0203d98c
+__sinit_HeapManager.cpp kind:function(arm,size=0x60) addr:0x0203d840 local
+__sinit_Game.cpp kind:function(arm,size=0x50) addr:0x0203d8a0 local
+__sinit_UnkStruct_02049b18.cpp kind:function(arm,size=0x34) addr:0x0203d8f0 local
+__sinit_UnkStruct_02049b74.cpp kind:function(arm,size=0x34) addr:0x0203d924 local
+__sinit_UnkStruct_02049b80.cpp kind:function(arm,size=0x34) addr:0x0203d958 local
+__sinit_OverlayManager.cpp kind:function(arm,size=0x1c) addr:0x0203d98c local
 __sinit_0203d9a8 kind:function(arm,size=0x34) addr:0x0203d9a8
 __sinit_0203d9dc kind:function(arm,size=0x34) addr:0x0203d9dc
 __sinit_0203da10 kind:function(arm,size=0x30) addr:0x0203da10
@@ -2242,9 +2242,9 @@ data_0203e09a kind:data(any) addr:0x0203e09a
 data_0203e09b kind:data(any) addr:0x0203e09b
 data_0203e0be kind:data(any) addr:0x0203e0be
 data_0203e0c4 kind:data(any) addr:0x0203e0c4
-data_0203e0d8 kind:data(any) addr:0x0203e0d8
-data_0203e0dc kind:data(any) addr:0x0203e0dc
-data_0203e0e8 kind:data(any) addr:0x0203e0e8
+data_0203e0d8 kind:data(any) addr:0x0203e0d8 local
+data_0203e0dc kind:data(any) addr:0x0203e0dc local
+sOverlayIdMap kind:data(any) addr:0x0203e0e8 local
 data_0203e2b0 kind:data(any) addr:0x0203e2b0
 data_0203e330 kind:data(any) addr:0x0203e330
 data_0203e350 kind:data(any) addr:0x0203e350
@@ -2323,12 +2323,12 @@ bp kind:data(any) addr:0x02043198 local
 dp_l kind:data(any) addr:0x020431a8 local
 data_020431b8 kind:data(any) addr:0x020431b8
 .p__sinit_0203d824 kind:data(word) addr:0x020431c0
-.p__sinit_0203d840 kind:data(word) addr:0x020431c4
-.p__sinit_0203d8a0 kind:data(word) addr:0x020431c8
-.p__sinit_0203d8f0 kind:data(word) addr:0x020431cc
-.p__sinit_0203d924 kind:data(word) addr:0x020431d0
-.p__sinit_0203d958 kind:data(word) addr:0x020431d4
-.p__sinit_0203d98c kind:data(word) addr:0x020431d8
+.p__sinit_HeapManager.cpp kind:data(word) addr:0x020431c4 local
+.p__sinit_Game.cpp kind:data(word) addr:0x020431c8 local
+.p__sinit_UnkStruct_02049b18.cpp kind:data(word) addr:0x020431cc local
+.p__sinit_UnkStruct_02049b74.cpp kind:data(word) addr:0x020431d0 local
+.p__sinit_UnkStruct_02049b80.cpp kind:data(word) addr:0x020431d4 local
+.p__sinit_OverlayManager.cpp kind:data(word) addr:0x020431d8 local
 .p__sinit_0203d9a8 kind:data(word) addr:0x020431dc
 .p__sinit_0203d9dc kind:data(word) addr:0x020431e0
 .p__sinit_0203da10 kind:data(word) addr:0x020431e4
@@ -2405,18 +2405,17 @@ data_020436e8 kind:data(any) addr:0x020436e8
 data_020436fc kind:data(any) addr:0x020436fc
 data_02043714 kind:data(any) addr:0x02043714
 data_0204372c kind:data(any) addr:0x0204372c
-data_02043750 kind:data(any) addr:0x02043750
-data_02043751 kind:data(any) addr:0x02043751
-data_0204375c kind:data(any) addr:0x0204375c
-data_02043768 kind:data(any) addr:0x02043768
-data_02043770 kind:data(any) addr:0x02043770
-data_02043778 kind:data(any) addr:0x02043778
-data_02043780 kind:data(any) addr:0x02043780
-data_02043784 kind:data(any) addr:0x02043784
-data_0204379c kind:data(any) addr:0x0204379c
-data_020437b4 kind:data(any) addr:0x020437b4
-data_020437cc kind:data(any) addr:0x020437cc
-data_020437d8 kind:data(any) addr:0x020437d8
+data_02043750 kind:data(any) addr:0x02043750 local
+_ZTV29UnkStruct_ov017_020c3f70_Base kind:data(any) addr:0x02043754
+@4275 kind:data(byte[5]) addr:0x02043768 local
+@4274 kind:data(byte[5]) addr:0x02043770 local
+@4273 kind:data(byte[5]) addr:0x02043778 local
+@4400 kind:data(byte[3]) addr:0x02043780 local
+@4401 kind:data(byte[0x15]) addr:0x02043784 local
+@4402 kind:data(byte[0x15]) addr:0x0204379c local
+@4403 kind:data(any) addr:0x020437b4 local
+data_020437cc kind:data(any) addr:0x020437cc local
+_ZTV7Game_1C kind:data(any) addr:0x020437d0
 data_020437e4 kind:data(any) addr:0x020437e4
 data_020437e8 kind:data(any) addr:0x020437e8
 data_020437ec kind:data(any) addr:0x020437ec
@@ -2531,8 +2530,8 @@ data_02043c44 kind:data(any) addr:0x02043c44
 data_02043c54 kind:data(any) addr:0x02043c54
 data_02043c64 kind:data(any) addr:0x02043c64
 data_02043c74 kind:data(any) addr:0x02043c74
-data_02043c88 kind:data(any) addr:0x02043c88
-gOverlayManager kind:data(any) addr:0x02043e50
+gOverlayNameMap kind:data(any) addr:0x02043c88
+gLoadedOverlays kind:data(any) addr:0x02043e50
 data_02043e98 kind:data(any) addr:0x02043e98
 data_02043ea8 kind:data(any) addr:0x02043ea8
 data_02043eb8 kind:data(any) addr:0x02043eb8
@@ -2735,23 +2734,20 @@ data_02047a90 kind:bss addr:0x02047a90
 data_02047a94 kind:bss addr:0x02047a94
 data_02049980 kind:bss addr:0x02049980
 data_02049984 kind:bss addr:0x02049984
-data_0204998c kind:bss addr:0x0204998c
-data_02049990 kind:bss addr:0x02049990
-data_0204999c kind:bss addr:0x0204999c
-data_020499c8 kind:bss addr:0x020499c8
-data_020499e0 kind:bss addr:0x020499e0
-data_02049a1c kind:bss addr:0x02049a1c
-data_02049a20 kind:bss addr:0x02049a20
-gGame kind:bss addr:0x02049a2c
-data_02049b14 kind:bss addr:0x02049b14
-data_02049b18 kind:bss addr:0x02049b18
-data_02049b2a kind:bss addr:0x02049b2a
-data_02049b4c kind:bss addr:0x02049b4c
-data_02049b52 kind:bss addr:0x02049b52
-data_02049b74 kind:bss addr:0x02049b74
-data_02049b7c kind:bss addr:0x02049b7c
-data_02049b80 kind:bss addr:0x02049b80
-data_02049ba0 kind:bss addr:0x02049ba0
+_ZGVN14StaticInstanceI11HeapManagerE9sInstanceE kind:bss addr:0x0204998c
+@4197 kind:bss addr:0x02049990 local
+_ZN14StaticInstanceI11HeapManagerE9sInstanceE kind:bss addr:0x0204999c
+_ZGVN14StaticInstanceI4GameE9sInstanceE kind:bss addr:0x02049a1c
+@7914 kind:bss addr:0x02049a20 local
+_ZN14StaticInstanceI4GameE9sInstanceE kind:bss addr:0x02049a2c
+_ZGVN14StaticInstanceI18UnkStruct_02049b18E9sInstanceE kind:bss addr:0x02049b14
+_ZN14StaticInstanceI18UnkStruct_02049b18E9sInstanceE kind:bss addr:0x02049b18
+_ZN14StaticInstanceI18UnkStruct_02049b74E9sInstanceE kind:bss addr:0x02049b74
+_ZGVN14StaticInstanceI18UnkStruct_02049b74E9sInstanceE kind:bss addr:0x02049b78
+_ZGVN14StaticInstanceI18UnkStruct_02049b80E9sInstanceE kind:bss addr:0x02049b7c
+_ZN14StaticInstanceI18UnkStruct_02049b80E9sInstanceE kind:bss addr:0x02049b80
+_ZN14StaticInstanceI14OverlayManagerE9sInstanceE kind:bss(size=1) addr:0x02049ba0
+_ZGVN14StaticInstanceI14OverlayManagerE9sInstanceE kind:bss addr:0x02049ba4
 data_02049ba8 kind:bss addr:0x02049ba8
 data_02049bac kind:bss addr:0x02049bac
 data_02049bd0 kind:bss addr:0x02049bd0

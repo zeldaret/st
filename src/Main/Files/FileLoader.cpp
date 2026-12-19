@@ -54,8 +54,8 @@ size_t FileLoaderHeap::GetSize(unk32 param1) {
     size_t prevFileSize = this->mFileSize;
 
     if (this->mpFile2 != NULL && param1 < this->mFileSize) {
-        if (data_0204999c.mHeapList[this->mHeapIndex]->stamp == NNSFndHeapStamp_EXPH) {
-            this->mFileSize = func_020010e0(data_0204999c.mHeapList[this->mHeapIndex], this->mpFile, param1);
+        if (gHeapManager.mHeapList[this->mHeapIndex]->stamp == NNSFndHeapStamp_EXPH) {
+            this->mFileSize = func_020010e0(gHeapManager.mHeapList[this->mHeapIndex], this->mpFile, param1);
         }
     }
 
@@ -109,7 +109,7 @@ size_t FileLoaderWorkBuf::GetSize(unk32 param1) {
     size_t prevFileSize = this->mFileSize;
 
     if (this->mpFile2 != NULL && param1 < this->mFileSize) {
-        this->mFileSize = func_020010e0(data_0204999c.mHeapList[func_02015338()], this->mpFile, param1);
+        this->mFileSize = func_020010e0(gHeapManager.mHeapList[func_02015338()], this->mpFile, param1);
     }
 
     return prevFileSize;

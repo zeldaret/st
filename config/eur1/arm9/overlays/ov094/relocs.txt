@@ -1510,7 +1510,7 @@ from:0x0217211c kind:arm_call to:0x02172868 module:overlay(94)
 from:0x02172128 kind:arm_call to:0x02172874 module:overlay(94)
 from:0x02172134 kind:arm_call to:0x0217299c module:overlay(94)
 from:0x02172140 kind:arm_call to:0x02172a6c module:overlay(94)
-from:0x02172178 kind:load to:0x02049b2a module:main
+from:0x02172178 kind:load to:0x02049b18 add:0x12 module:main
 from:0x0217217c kind:load to:0x020b5328 module:overlay(0)
 from:0x02172194 kind:arm_call to:0x0209d2c8 module:overlay(0)
 from:0x021721b4 kind:arm_call to:0x0209d2f0 module:overlay(0)

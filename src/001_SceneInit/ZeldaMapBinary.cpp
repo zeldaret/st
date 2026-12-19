@@ -521,29 +521,29 @@ BOOL ZMB_ParseROOM(ZMBFileInfos* pFileInfos, ZMBSectionROOM* pSection, MapManage
 
     if (data_027e09a4->IsLand() || data_027e09a4->GetCurrentCourseEntry()->unk_10 == 0x05) {
         if (GET_FLAG2(pDst->mUnk_128, UnkFlags2_4)) {
-            data_02049ba0.Unload(OverlaySlot_12);
+            gOverlayManager.Unload(OverlaySlot_12);
         } else if (GET_FLAG2(pDst->mUnk_128, UnkFlags2_2) || data_027e09a4->CurrentSceneIndex() == SceneIndex_b_flame ||
                    data_027e09a4->CurrentSceneIndex() == SceneIndex_tekiya08 ||
                    data_027e09a4->CurrentSceneIndex() == SceneIndex_battle03 ||
                    data_027e09a4->CurrentSceneIndex() == SceneIndex_battle05 ||
                    data_027e09a4->CurrentSceneIndex() == SceneIndex_battle09 ||
                    data_027e09a4->CurrentSceneIndex() == SceneIndex_battle11) {
-            data_02049ba0.LoadIfNotLoaded(OverlaySlot_12, OverlayIndex_MapLava);
+            gOverlayManager.LoadIfNotLoaded(OverlaySlot_12, OverlayIndex_MapLava);
         } else if (GET_FLAG2(pDst->mUnk_128, UnkFlags2_3)) {
-            data_02049ba0.LoadIfNotLoaded(OverlaySlot_12, OverlayIndex_MapWater);
+            gOverlayManager.LoadIfNotLoaded(OverlaySlot_12, OverlayIndex_MapWater);
         } else {
-            data_02049ba0.Unload(OverlaySlot_12);
+            gOverlayManager.Unload(OverlaySlot_12);
         }
     }
 
     data_027e0ce0->mUnk_1C->func_ov001_020bd0a4(GET_FLAG2(pDst->mUnk_128, UnkFlags2_11));
 
     if (GET_FLAG2(pDst->mUnk_128, UnkFlags2_9) ? true : false) {
-        data_02049ba0.Unload(OverlaySlot_10);
-        data_02049ba0.LoadIfNotLoaded(OverlaySlot_9, OverlayIndex_ASR);
+        gOverlayManager.Unload(OverlaySlot_10);
+        gOverlayManager.LoadIfNotLoaded(OverlaySlot_9, OverlayIndex_ASR);
         func_ov089_02165b18(&data_ov089_02171540);
-    } else if (gOverlayManager.IsASR()) {
-        data_02049ba0.LoadIfNotLoaded(OverlaySlot_9, OverlayIndex_Land2);
+    } else if (OverlayManager::IsASR()) {
+        gOverlayManager.LoadIfNotLoaded(OverlaySlot_9, OverlayIndex_Land2);
     }
 
     return true;

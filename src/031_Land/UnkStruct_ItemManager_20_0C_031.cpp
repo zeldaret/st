@@ -42,7 +42,7 @@ void UnkStruct_ItemManager_20_0C::func_ov031_020db958(bool param1, bool param2) 
 
     this->mUnk_0A += 0x71C;
 
-    if (!param1 && data_027e0ce0->mUnk_2C->GetCurrentItem() == ItemFlag_SandRod && gOverlayManager.IsPlayerSandrock()) {
+    if (!param1 && data_027e0ce0->mUnk_2C->GetCurrentItem() == ItemFlag_SandRod && OverlayManager::IsPlayerSandrock()) {
         this->func_ov107_02184fb8();
     }
 }

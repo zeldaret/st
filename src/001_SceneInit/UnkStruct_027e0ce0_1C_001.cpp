@@ -77,14 +77,14 @@ void UnkStruct_027e0ce0_1C::func_ov001_020bccec() {
                         }
                         break;
                     case 9:
-                        if (gOverlayManager.IsPlayerSub()) {
+                        if (OverlayManager::IsPlayerSub()) {
                             canLoadAnimation = true;
                         } else {
                             canLoadAnimation = false;
                         }
                         break;
                     case 10:
-                        if (gOverlayManager.IsPlayerPhantom()) {
+                        if (OverlayManager::IsPlayerPhantom()) {
                             canLoadAnimation = true;
                         } else {
                             canLoadAnimation = false;
@@ -102,7 +102,7 @@ void UnkStruct_027e0ce0_1C::func_ov001_020bccec() {
                         break;
                 }
             } else if (var_r5 == 1) {
-                if (value == 12 && gOverlayManager.IsBossDeago()) {
+                if (value == 12 && OverlayManager::IsBossDeago()) {
                     canLoadAnimation = true;
                 } else if (value == 13 && data_027e09a4->CurrentSceneIndex() == SceneIndex_b_last1) {
                     canLoadAnimation = true;
@@ -148,7 +148,7 @@ void UnkStruct_027e0ce0_1C::func_ov001_020bccec() {
                 canCreateC8 = true;
                 break;
             case 1:
-                if (gOverlayManager.IsPlayerPhantom()) {
+                if (OverlayManager::IsPlayerPhantom()) {
                     canCreateC8 = true;
                 } else {
                     canCreateC8 = false;
@@ -214,7 +214,7 @@ void UnkStruct_027e0ce0_1C::func_ov001_020bd0a4(bool param1) {
         }
     }
 
-    if (gOverlayManager.IsMapLava() || gOverlayManager.IsDungeonDesert()) {
+    if (OverlayManager::IsMapLava() || OverlayManager::IsDungeonDesert()) {
         wchar_t path[32];
         path[sizeof(path) / 2 - 1] = L'\0';
 
@@ -269,7 +269,7 @@ PlayerLinkActor_A0::~PlayerLinkActor_A0() {
     delete this->mUnk_14;
     delete this->mUnk_10;
 
-    data_02049ba0.Unload(OverlaySlot_17);
+    gOverlayManager.Unload(OverlaySlot_17);
 }
 
 void PlayerLinkActor_A0::func_ov001_020bd2e0() {
@@ -287,7 +287,7 @@ void PlayerLinkActor_A0::func_ov001_020bd2e0() {
         this->mUnk_20->func_ov024_020d19d8();
     }
 
-    if (gOverlayManager.IsMapC1()) {
+    if (OverlayManager::IsMapC1()) {
         this->mUnk_28 = new(HeapIndex_Main) PlayerLinkActor_A0_28(this->mUnk_10, this->mUnk_14);
     }
 

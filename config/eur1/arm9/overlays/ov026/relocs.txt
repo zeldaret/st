@@ -3166,9 +3166,9 @@ from:0x020f4b18 kind:arm_call to:0x020f4c80 module:overlay(26)
 from:0x020f4ba8 kind:arm_call to:0x01ffbbe0 module:itcm
 from:0x020f4bb8 kind:arm_call to:0x01ffbbe0 module:itcm
 from:0x020f4bd4 kind:arm_call to:0x01ff9364 module:itcm
-from:0x020f4c18 kind:load to:0x02049b52 module:main
+from:0x020f4c18 kind:load to:0x02049b18 add:0x3a module:main
 from:0x020f4c1c kind:load to:0x02049b18 module:main
-from:0x020f4c20 kind:load to:0x02049b2a module:main
+from:0x020f4c20 kind:load to:0x02049b18 add:0x12 module:main
 from:0x020f4c24 kind:load to:0x0204a110 module:main
 from:0x020f4cb4 kind:load to:0x0213f698 module:overlay(26)
 from:0x020f4cc8 kind:load to:0x0213f698 module:overlay(26)

@@ -14,7 +14,7 @@ UnkStruct_027e0ce0_40_Base_94::UnkStruct_027e0ce0_40_Base_94(unk32 param1) :
     }
 
     if (var_r0) {
-        if (gOverlayManager.IsPlayerSub()) {
+        if (OverlayManager::IsPlayerSub()) {
             var_r0 = true;
         } else {
             var_r0 = false;
