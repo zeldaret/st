@@ -149,7 +149,7 @@ void func_020156f4(char*);
 unk32 func_02015788(u16 param1);
 u8 func_020157c0(unk32 param1, unk32 param2);
 u8 func_020157f0(unk32 param1, unk32 param2);
-fx32 func_02015a18(u16, unk32, unk32, unk32, u16, unk32, unk32);
+fx32 func_02015a18(unk32, unk32, unk32, unk32, unk32, unk32, unk32); // unk32 instead of u16 gives better matching
 void func_02015ea8(u32 resourceId, void*);
 void func_0201659c();
 unk16 func_02016958(VecFx32*, VecFx32*);
@@ -247,6 +247,7 @@ void func_ov000_0205f6e4(VecFx32*, VecFx32*);
 bool func_ov000_0205f7d4(VecFx32*, VecFx32*, VecFx32*);
 void func_ov000_0205f8e8(Sphere*, MtxFx33*);
 void func_ov000_02062e44(Vec2s* param1, void* param2);
+void func_ov000_02065f14(void*, unk32, unk32);
 void* func_ov000_02066294();
 unk32 func_ov000_02068504(int);
 void func_ov000_02072344(u16*, UnkStruct_027e09ac_14*);

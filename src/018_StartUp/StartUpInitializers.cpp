@@ -433,7 +433,7 @@ UnkStruct_ov000_020b52e8::UnkStruct_ov000_020b52e8() :
     mUnk_12(0),
     mUnk_13(0) {
     NNS_SndHandleInit(this);
-    this->mUnk_04 = 0;
+    this->mUnk_04 = NULL;
     this->mUnk_08 = 0;
 }
 
