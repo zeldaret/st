@@ -46,11 +46,11 @@ void Game::func_ov018_020c48a4() {
 }
 
 void Game::func_ov018_020c48f8() {
-    if (gOverlayManager.mLoadedOverlays[OverlaySlot_Second] != OverlayIndex_Second) {
-        data_02049ba0.LoadIfNotLoaded(OverlaySlot_Second, OverlayIndex_Second);
+    if (gLoadedOverlays[OverlaySlot_Second] != OverlayIndex_Second) {
+        gOverlayManager.LoadIfNotLoaded(OverlaySlot_Second, OverlayIndex_Second);
         gHeapManager.CreateMainHeap();
         data_ov000_020b50c0.func_ov018_020c5718();
-        data_02049ba0.func_02014994(OverlayIndex_SceneInit);
+        gOverlayManager.func_02014994(OverlayIndex_SceneInit);
     }
 }
 

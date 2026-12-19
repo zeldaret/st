@@ -99,8 +99,8 @@ void UnkStruct_027e09a4::func_ov001_020b662c() {
 }
 
 void UnkStruct_027e09a4::func_ov001_020b66dc() {
-    data_02049ba0.Unload(OverlaySlot_10);
-    data_02049ba0.Unload(OverlaySlot_9);
+    gOverlayManager.Unload(OverlaySlot_10);
+    gOverlayManager.Unload(OverlaySlot_9);
 
     //! TODO: ???
     UnkStruct_WarpUnk1* ptr = this->mpWarpUnk1;
@@ -140,12 +140,12 @@ void UnkStruct_027e09a4::func_ov001_020b6758(const EntranceInfo* param1, bool pa
 
     index = data_ov000_020b21c4[unk_10];
     if (index != OverlayIndex_None) {
-        data_02049ba0.func_02014918(index);
+        gOverlayManager.func_02014918(index);
     }
 
     index = data_ov000_020b21e0[unk_10];
     if (index != OverlayIndex_None) {
-        data_02049ba0.LoadIfNotLoaded(OverlaySlot_7, index);
+        gOverlayManager.LoadIfNotLoaded(OverlaySlot_7, index);
     }
 
     switch (unk_10) {
@@ -187,22 +187,22 @@ void UnkStruct_027e09a4::func_ov001_020b68a4(bool param1, bool param2, bool para
     DELETE(this->mUnk_54);
 
     if (param3) {
-        data_02049ba0.Unload(OverlaySlot_8);
-        data_02049ba0.Unload(OverlaySlot_11);
+        gOverlayManager.Unload(OverlaySlot_8);
+        gOverlayManager.Unload(OverlaySlot_11);
     }
 
     if (param2) {
-        data_02049ba0.Unload(OverlaySlot_7);
+        gOverlayManager.Unload(OverlaySlot_7);
     }
 
     if (param1) {
-        if (gOverlayManager.mLoadedOverlays[9] != OverlayIndex_Land2) {
-            data_02049ba0.Unload(OverlaySlot_10);
-            data_02049ba0.Unload(OverlaySlot_9);
+        if (gLoadedOverlays[9] != OverlayIndex_Land2) {
+            gOverlayManager.Unload(OverlaySlot_10);
+            gOverlayManager.Unload(OverlaySlot_9);
         }
 
-        data_02049ba0.Unload(OverlaySlot_6);
-        data_02049ba0.Unload(OverlaySlot_3);
+        gOverlayManager.Unload(OverlaySlot_6);
+        gOverlayManager.Unload(OverlaySlot_3);
     }
 
     UnkStruct_027e095c::Destroy();

@@ -2198,7 +2198,7 @@ __sinit_Game.cpp kind:function(arm,size=0x50) addr:0x0203d8a0 local
 __sinit_UnkStruct_02049b18.cpp kind:function(arm,size=0x34) addr:0x0203d8f0 local
 __sinit_UnkStruct_02049b74.cpp kind:function(arm,size=0x34) addr:0x0203d924 local
 __sinit_UnkStruct_02049b80.cpp kind:function(arm,size=0x34) addr:0x0203d958 local
-__sinit_0203d98c kind:function(arm,size=0x1c) addr:0x0203d98c
+__sinit_OverlayManager.cpp kind:function(arm,size=0x1c) addr:0x0203d98c local
 __sinit_0203d9a8 kind:function(arm,size=0x34) addr:0x0203d9a8
 __sinit_0203d9dc kind:function(arm,size=0x34) addr:0x0203d9dc
 __sinit_0203da10 kind:function(arm,size=0x30) addr:0x0203da10
@@ -2244,7 +2244,7 @@ data_0203e0be kind:data(any) addr:0x0203e0be
 data_0203e0c4 kind:data(any) addr:0x0203e0c4
 data_0203e0d8 kind:data(any) addr:0x0203e0d8 local
 data_0203e0dc kind:data(any) addr:0x0203e0dc local
-data_0203e0e8 kind:data(any) addr:0x0203e0e8
+sOverlayIdMap kind:data(any) addr:0x0203e0e8 local
 data_0203e2b0 kind:data(any) addr:0x0203e2b0
 data_0203e330 kind:data(any) addr:0x0203e330
 data_0203e350 kind:data(any) addr:0x0203e350
@@ -2328,7 +2328,7 @@ data_020431b8 kind:data(any) addr:0x020431b8
 .p__sinit_UnkStruct_02049b18.cpp kind:data(word) addr:0x020431cc local
 .p__sinit_UnkStruct_02049b74.cpp kind:data(word) addr:0x020431d0 local
 .p__sinit_UnkStruct_02049b80.cpp kind:data(word) addr:0x020431d4 local
-.p__sinit_0203d98c kind:data(word) addr:0x020431d8
+.p__sinit_OverlayManager.cpp kind:data(word) addr:0x020431d8 local
 .p__sinit_0203d9a8 kind:data(word) addr:0x020431dc
 .p__sinit_0203d9dc kind:data(word) addr:0x020431e0
 .p__sinit_0203da10 kind:data(word) addr:0x020431e4
@@ -2530,8 +2530,8 @@ data_02043c44 kind:data(any) addr:0x02043c44
 data_02043c54 kind:data(any) addr:0x02043c54
 data_02043c64 kind:data(any) addr:0x02043c64
 data_02043c74 kind:data(any) addr:0x02043c74
-data_02043c88 kind:data(any) addr:0x02043c88
-gOverlayManager kind:data(any) addr:0x02043e50
+gOverlayNameMap kind:data(any) addr:0x02043c88
+gLoadedOverlays kind:data(any) addr:0x02043e50
 data_02043e98 kind:data(any) addr:0x02043e98
 data_02043ea8 kind:data(any) addr:0x02043ea8
 data_02043eb8 kind:data(any) addr:0x02043eb8
@@ -2746,7 +2746,8 @@ _ZN14StaticInstanceI18UnkStruct_02049b74E9sInstanceE kind:bss addr:0x02049b74
 _ZGVN14StaticInstanceI18UnkStruct_02049b74E9sInstanceE kind:bss addr:0x02049b78
 _ZGVN14StaticInstanceI18UnkStruct_02049b80E9sInstanceE kind:bss addr:0x02049b7c
 _ZN14StaticInstanceI18UnkStruct_02049b80E9sInstanceE kind:bss addr:0x02049b80
-data_02049ba0 kind:bss addr:0x02049ba0
+_ZN14StaticInstanceI14OverlayManagerE9sInstanceE kind:bss(size=1) addr:0x02049ba0
+_ZGVN14StaticInstanceI14OverlayManagerE9sInstanceE kind:bss addr:0x02049ba4
 data_02049ba8 kind:bss addr:0x02049ba8
 data_02049bac kind:bss addr:0x02049bac
 data_02049bd0 kind:bss addr:0x02049bd0

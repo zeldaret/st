@@ -2219,7 +2219,7 @@ __sinit_Game.cpp kind:function(arm,size=0x50) addr:0x0203edd0 local
 __sinit_0203ee20 kind:function(arm,size=0x34) addr:0x0203ee20
 __sinit_0203ee54 kind:function(arm,size=0x34) addr:0x0203ee54
 __sinit_0203ee88 kind:function(arm,size=0x34) addr:0x0203ee88
-__sinit_0203eebc kind:function(arm,size=0x1c) addr:0x0203eebc
+__sinit_OverlayManager.cpp kind:function(arm,size=0x1c) addr:0x0203eebc local
 __sinit_0203eed8 kind:function(arm,size=0x34) addr:0x0203eed8
 __sinit_0203ef0c kind:function(arm,size=0x34) addr:0x0203ef0c
 __sinit_0203ef40 kind:function(arm,size=0x30) addr:0x0203ef40
@@ -2266,7 +2266,7 @@ data_0203f60a kind:data(any) addr:0x0203f60a
 data_0203f610 kind:data(any) addr:0x0203f610
 data_0203f624 kind:data(any) addr:0x0203f624
 data_0203f628 kind:data(any) addr:0x0203f628
-data_0203e0e8 kind:data(any) addr:0x0203f634
+sOverlayIdMap kind:data(any) addr:0x0203f634 local
 data_0203f7fc kind:data(any) addr:0x0203f7fc
 data_0203f87c kind:data(any) addr:0x0203f87c
 data_0203f89c kind:data(any) addr:0x0203f89c
@@ -2350,7 +2350,7 @@ data_020431b8 kind:data(any) addr:0x02044704
 .p__sinit_0203ee20 kind:data(word) addr:0x02044718
 .p__sinit_0203ee54 kind:data(word) addr:0x0204471c
 .p__sinit_0203ee88 kind:data(word) addr:0x02044720
-.p__sinit_0203eebc kind:data(word) addr:0x02044724
+.p__sinit_OverlayManager.cpp kind:data(word) addr:0x02044724 local
 .p__sinit_0203eed8 kind:data(word) addr:0x02044728
 .p__sinit_0203ef0c kind:data(word) addr:0x0204472c
 .p__sinit_0203ef40 kind:data(word) addr:0x02044730
@@ -2563,7 +2563,7 @@ data_020451b4 kind:data(any) addr:0x020451b4
 data_020451c4 kind:data(any) addr:0x020451c4
 data_020451d4 kind:data(any) addr:0x020451d4
 data_020451e8 kind:data(any) addr:0x020451e8
-gOverlayManager kind:data(any) addr:0x020453b0
+gLoadedOverlays kind:data(any) addr:0x020453b0
 data_020453f8 kind:data(any) addr:0x020453f8
 data_02045408 kind:data(any) addr:0x02045408
 data_02045418 kind:data(any) addr:0x02045418
@@ -2782,7 +2782,8 @@ data_0204b0d2 kind:bss addr:0x0204b0d2
 _ZN14StaticInstanceI18UnkStruct_02049b74E9sInstanceE kind:bss addr:0x0204b0f4
 data_0204b0fc kind:bss addr:0x0204b0fc
 _ZN14StaticInstanceI18UnkStruct_02049b80E9sInstanceE kind:bss addr:0x0204b100
-data_02049ba0 kind:bss addr:0x0204b120
+_ZN14StaticInstanceI14OverlayManagerE9sInstanceE kind:bss(size=1) addr:0x0204b120
+_ZGVN14StaticInstanceI14OverlayManagerE9sInstanceE kind:bss addr:0x0204b124
 data_0204b128 kind:bss addr:0x0204b128
 data_02049bac kind:bss addr:0x0204b12c
 data_0204b150 kind:bss addr:0x0204b150

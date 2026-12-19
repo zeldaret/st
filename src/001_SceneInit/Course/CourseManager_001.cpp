@@ -148,11 +148,11 @@ void CourseManager::func_ov001_020b7a7c() {
     this->func_ov001_020b818c();
     this->func_ov001_020b803c();
 
-    data_02049ba0.Unload(OverlaySlot_12);
-    data_02049ba0.Unload(OverlaySlot_16);
-    data_02049ba0.Unload(OverlaySlot_15);
-    data_02049ba0.Unload(OverlaySlot_14);
-    data_02049ba0.Unload(OverlaySlot_13);
+    gOverlayManager.Unload(OverlaySlot_12);
+    gOverlayManager.Unload(OverlaySlot_16);
+    gOverlayManager.Unload(OverlaySlot_15);
+    gOverlayManager.Unload(OverlaySlot_14);
+    gOverlayManager.Unload(OverlaySlot_13);
 
     this->func_ov001_020b7e50();
     this->mUnk_30 = -1;
@@ -297,19 +297,19 @@ void CourseManager::func_ov001_020b7d64(const EntranceInfo* param1) {
             uVar4   = (temp_r1 >> 12) & 0x0F;
 
             if (uVar3 != 0) {
-                data_02049ba0.LoadIfNotLoaded(OverlaySlot_13, uVar3 - 1 + OverlayIndex_MapA1);
+                gOverlayManager.LoadIfNotLoaded(OverlaySlot_13, uVar3 - 1 + OverlayIndex_MapA1);
             }
 
             if (uVar5 != 0) {
-                data_02049ba0.LoadIfNotLoaded(OverlaySlot_14, uVar5 - 1 + OverlayIndex_MapB1);
+                gOverlayManager.LoadIfNotLoaded(OverlaySlot_14, uVar5 - 1 + OverlayIndex_MapB1);
             }
 
             if (uVar6 != 0) {
-                data_02049ba0.LoadIfNotLoaded(OverlaySlot_15, uVar6 - 1 + OverlayIndex_MapC1);
+                gOverlayManager.LoadIfNotLoaded(OverlaySlot_15, uVar6 - 1 + OverlayIndex_MapC1);
             }
 
             if (uVar4 != 0) {
-                data_02049ba0.LoadIfNotLoaded(OverlaySlot_16, uVar4 - 1 + OverlayIndex_MapD1);
+                gOverlayManager.LoadIfNotLoaded(OverlaySlot_16, uVar4 - 1 + OverlayIndex_MapD1);
             }
             break;
         case 2:

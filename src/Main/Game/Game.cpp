@@ -182,7 +182,7 @@ void Game::Run() {
             data_0204a110.func_02019454();
             this->mpCurrentGameMode->vfunc_20();
 
-            if (gOverlayManager.mLoadedOverlays[OverlaySlot_Second] == OverlayIndex_Second) {
+            if (gLoadedOverlays[OverlaySlot_Second] == OverlayIndex_Second) {
                 this->func_ov000_020576d0();
                 this->func_ov000_0205770c();
             }

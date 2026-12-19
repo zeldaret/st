@@ -70,7 +70,7 @@ void MapObjectManager::func_ov001_020bacd8(ZOBHeader* pHeader) {
         } else {
             allocCount = aligned0A + 0x40;
         }
-    } else if (gOverlayManager.IsBossDesert()) {
+    } else if (OverlayManager::IsBossDesert()) {
         allocCount = aligned0A + 0x40;
     } else {
         allocCount = aligned0A + 0x18;
@@ -100,12 +100,12 @@ void MapObjectManager::func_ov001_020bad80() {
 }
 
 void MapObjectManager::func_ov001_020bada0() {
-    if (gOverlayManager.IsDungeonForest()) {
+    if (OverlayManager::IsDungeonForest()) {
         ActorUnkPMST::func_ov077_02159db4();
     }
 
 #if IS_JP
-    if (gOverlayManager.IsMapB3()) {
+    if (OverlayManager::IsMapB3()) {
         ActorUnkPMTT::func_ov042_0212d8a4();
     }
 #endif

@@ -78,7 +78,7 @@ UnkStruct_027e0cec::UnkStruct_027e0cec() :
             this->mUnk_18[0] = new(HeapIndex_Effect) UnkStruct_027e0cec_18(pUnkFs2, true, 0);
         }
 
-        if (gOverlayManager.IsTrainDark()) {
+        if (OverlayManager::IsTrainDark()) {
             FileLoaderWorkBuf local_5c(NULL, 0x00);
             pUnkFs2          = &local_5c;
             const char* path = "Effect/train_dark.spa";
@@ -151,11 +151,11 @@ const char* UnkStruct_027e0cec::func_ov001_020bef98() {
         return data_ov001_020c2f28[EffectPathIndex_BossLast2];
     }
 
-    if (gOverlayManager.IsField()) {
+    if (OverlayManager::IsField()) {
         return data_ov001_020c2f28[EffectPathIndex_Field];
     }
 
-    switch (gOverlayManager.mLoadedOverlays[OverlaySlot_8]) {
+    switch (gLoadedOverlays[OverlaySlot_8]) {
         case OverlayIndex_BossForest:
             return data_ov001_020c2f28[EffectPathIndex_BossForest];
         case OverlayIndex_BossSnow:

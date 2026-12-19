@@ -94,12 +94,12 @@ void SysFault::PrintLoadedOverlayList(void* param1, void* param2) {
     sp8.y = 3;
     DisplayDebugText(false, &sp8, 2, 0, "オーバーレイ:"); // "overlay:"
 
-    OverlaySlot temp_r11 = data_02049ba0.func_02014878(param1);
-    OverlaySlot temp_r6  = data_02049ba0.func_02014878(param2);
+    OverlaySlot temp_r11 = gOverlayManager.func_02014878(param1);
+    OverlaySlot temp_r6  = gOverlayManager.func_02014878(param2);
     s8 nY                = 4;
 
     for (OverlaySlot iSlot = 0; (s32) iSlot < OverlaySlot_COUNT; iSlot++, nY++) {
-        OverlayIndex iOverlay = gOverlayManager.mLoadedOverlays[iSlot];
+        OverlayIndex iOverlay = gLoadedOverlays[iSlot];
 
         if (iOverlay != OverlayIndex_None) {
             wchar_t acOverlayName[16];
@@ -122,7 +122,7 @@ void SysFault::PrintLoadedOverlayList(void* param1, void* param2) {
             }
 
             size_t curLen = strlen((char*) acOverlayName);
-            strncpy((char*) acOverlayName + curLen, data_02043c88[iOverlay], sizeof(acOverlayName) - 1 - curLen);
+            strncpy((char*) acOverlayName + curLen, gOverlayNameMap[iOverlay], sizeof(acOverlayName) - 1 - curLen);
 
             Vec2b sp6;
             sp6.x = 31;
@@ -496,7 +496,7 @@ void SysFault::ShowError(ErrorType error) {
         GX_SetMasterBrightness(0);
         GXS_SetMasterBrightness(0);
 
-        if (gOverlayManager.mLoadedOverlays[OverlaySlot_4] == OverlayIndex_WirelessCommon) {
+        if (gLoadedOverlays[OverlaySlot_4] == OverlayIndex_WirelessCommon) {
             func_ov020_020c86d8(&data_ov020_020e8580);
         }
 

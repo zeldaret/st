@@ -98,7 +98,7 @@ void Inventory::func_ov001_020bb8bc(const InvImportData* pSrc) {
 }
 
 void Inventory::func_ov001_020bb9f8() {
-    if (data_027e09a4->IsNotCutscene() && gOverlayManager.mLoadedOverlays[OverlaySlot_10] != OverlayIndex_PlayerPhantom) {
+    if (data_027e09a4->IsNotCutscene() && gLoadedOverlays[OverlaySlot_10] != OverlayIndex_PlayerPhantom) {
         this->mTearsAmount = 0;
     }
 
@@ -118,7 +118,7 @@ void Inventory::func_ov001_020bb9f8() {
 void Inventory::func_ov001_020bba54() {
     this->mItemRestrictions = 0;
 
-    if (gOverlayManager.IsPlayerZelda()) {
+    if (OverlayManager::IsPlayerZelda()) {
         this->func_ov096_02179b20();
     }
 }

@@ -35,7 +35,7 @@ void UnkStruct_027e09a4::func_ov017_020bb660(unk32 param1) {
             gpMapObjManager->func_ov017_020c00dc(param1);
             gpActorManager->func_ov017_020becd8(param1);
 
-            if (gOverlayManager.IsRabbitCapture()) {
+            if (OverlayManager::IsRabbitCapture()) {
                 UnkStruct_ov016_020b8310* ptr = &data_ov016_020b8310;
                 ptr->vfunc_08();
             }
@@ -77,7 +77,7 @@ void UnkStruct_027e09a4::func_ov017_020bb7f8(void* param1) {
         }
     }
 
-    if (gOverlayManager.IsRabbitCapture()) {
+    if (OverlayManager::IsRabbitCapture()) {
         UnkStruct_ov016_020b8310* ptr = &data_ov016_020b8310;
         ptr->vfunc_10(param1);
     }
@@ -98,7 +98,7 @@ void UnkStruct_027e09a4::func_ov017_020bb994(s8* param1) {
     gpMapObjManager->func_ov017_020c023c(param1);
     gpActorManager->func_01fff2fc(ActorManager::func_ov017_020beecc, param1);
 
-    if (gOverlayManager.IsRabbitCapture()) {
+    if (OverlayManager::IsRabbitCapture()) {
         UnkStruct_ov016_020b8310* ptr = &data_ov016_020b8310;
         ptr->vfunc_0C(param1);
     }
