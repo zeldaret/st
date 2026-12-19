@@ -276,7 +276,7 @@ void MapObjectUnkSWSW::vfunc_08() {
                 this->vfunc_3C(0x0);
             } else {
                 fx32 z = this->mPos.z + this->mUnk_0EC.vec.z +
-                         func_02015a18(this->mUnk_100.max << 0xC, 0, -0x1000, 0, this->mUnk_100.value << 0xC, 0, 0);
+                         func_02015a18(this->mUnk_100.value << 0xC, 0, -0x1000, 0, this->mUnk_100.max << 0xC, 0, 0);
                 VecFx32_Init(this->mPos.x + this->mUnk_0EC.vec.x, this->mPos.y + this->mUnk_0EC.vec.y, z, &sp24);
 
                 sp0C = sp24;
