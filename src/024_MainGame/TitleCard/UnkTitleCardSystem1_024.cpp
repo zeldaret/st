@@ -2,7 +2,7 @@
 #include "Course/CourseManager.hpp"
 #include "Game/GameModeManager.hpp"
 #include "System/OverlayManager.hpp"
-#include "Unknown/UnkStruct_02049be0.hpp"
+#include "System/SysLang.hpp"
 #include "Unknown/UnkStruct_0204a088.hpp"
 #include "Unknown/UnkStruct_0204a110.hpp"
 #include "Unknown/UnkStruct_0204af1c.hpp"
@@ -404,9 +404,11 @@ void UnkTitleCardSystem1_Derived1::func_ov024_020cbf98() {
         this->mUnk_00C->mUnk_054 = -unk_08;
         msgId                    = BMG_ID(BMGGroup_maingame, MsgIndex_Floor3);
     } else if (unk_08 > 1) {
-        unk32 value = func_02014fe0();
-        if ((data_02049be0.mUnk_00 == 5 || data_02049be0.mUnk_00 == 4 || data_02049be0.mUnk_00 == 2) ||
-            (data_02049be0.mUnk_00 == 3 && value == 2)) {
+        RegionId regionId = SysLang::GetRegionId();
+
+        if ((data_02049be0.mLanguage == Language_Spanish || data_02049be0.mLanguage == Language_Italian ||
+             data_02049be0.mLanguage == Language_Deutsch) ||
+            (data_02049be0.mLanguage == Language_French && regionId == RegionId_EU)) {
             unk_08--;
         }
 

@@ -735,10 +735,10 @@ _ZN15SysHWController6UpdateEv kind:function(arm,size=0x108) addr:0x02014d98
 _ZN15SysHWController6WakeUpEv kind:function(arm,size=0x5c) addr:0x02014ea0
 _ZN15SysHWController5SleepEv kind:function(arm,size=0x58) addr:0x02014efc
 _ZN15SysHWController15ToggleSleepModeEv kind:function(arm,size=0x18) addr:0x02014f54
-func_02014f6c kind:function(arm,size=0x74) addr:0x02014f6c
-func_02014fe0 kind:function(arm,size=0x8) addr:0x02014fe0
-func_02014fe8 kind:function(arm,size=0xc) addr:0x02014fe8
-_ZN18UnkStruct_02049be013func_02014ff4Ev kind:function(arm,size=0x14) addr:0x02014ff4
+_ZN7SysLang11GetLanguageEv kind:function(arm,size=0x74) addr:0x02014f6c
+_ZN7SysLang11GetRegionIdEv kind:function(arm,size=0x8) addr:0x02014fe0
+_ZN7SysLang13GetRegionNameEv kind:function(arm,size=0xc) addr:0x02014fe8
+_ZN7SysLang15GetLanguageNameEv kind:function(arm,size=0x14) addr:0x02014ff4
 func_02015008 kind:function(arm,size=0x28) addr:0x02015008
 func_02015030 kind:function(arm,size=0x24) addr:0x02015030
 _ZN22UnkStruct_PlayerGet_5013func_02015054Eii kind:function(arm,size=0x2c) addr:0x02015054
@@ -2201,7 +2201,7 @@ __sinit_UnkStruct_02049b80.cpp kind:function(arm,size=0x34) addr:0x0203d958 loca
 __sinit_OverlayManager.cpp kind:function(arm,size=0x1c) addr:0x0203d98c local
 __sinit_SysTime.cpp kind:function(arm,size=0x34) addr:0x0203d9a8 local
 __sinit_SysHWController.cpp kind:function(arm,size=0x34) addr:0x0203d9dc local
-__sinit_0203da10 kind:function(arm,size=0x30) addr:0x0203da10
+__sinit_SysLang.cpp kind:function(arm,size=0x30) addr:0x0203da10 local
 __sinit_0203da40 kind:function(arm,size=0x4) addr:0x0203da40
 __sinit_0203da44 kind:function(arm,size=0x34) addr:0x0203da44
 __sinit_0203da78 kind:function(arm,size=0x34) addr:0x0203da78
@@ -2331,7 +2331,7 @@ data_020431b8 kind:data(any) addr:0x020431b8
 .p__sinit_OverlayManager.cpp kind:data(word) addr:0x020431d8 local
 .p__sinit_SysTime.cpp kind:data(word) addr:0x020431dc local
 .p__sinit_SysHWController.cpp kind:data(word) addr:0x020431e0 local
-.p__sinit_0203da10 kind:data(word) addr:0x020431e4
+.p__sinit_SysLang.cpp kind:data(word) addr:0x020431e4 local
 .p__sinit_0203da40 kind:data(word) addr:0x020431e8
 .p__sinit_0203da44 kind:data(word) addr:0x020431ec
 .p__sinit_0203da78 kind:data(word) addr:0x020431f0
@@ -2534,13 +2534,13 @@ gOverlayNameMap kind:data(any) addr:0x02043c88
 gLoadedOverlays kind:data(any) addr:0x02043e50
 sHWEnableCallbacks kind:data(any) addr:0x02043e98 local
 sHWDisableCallbacks kind:data(any) addr:0x02043ea8 local
-data_02043eb8 kind:data(any) addr:0x02043eb8
-data_02043ec0 kind:data(any) addr:0x02043ec0
-data_02043ec8 kind:data(any) addr:0x02043ec8
-data_02043ed0 kind:data(any) addr:0x02043ed0
-data_02043ed8 kind:data(any) addr:0x02043ed8
-data_02043ee0 kind:data(any) addr:0x02043ee0
-data_02043efc kind:data(any) addr:0x02043efc
+@215 kind:data(byte[7]) addr:0x02043eb8 local
+@216 kind:data(byte[7]) addr:0x02043ec0 local
+@217 kind:data(any) addr:0x02043ec8 local
+@218 kind:data(any) addr:0x02043ed0 local
+@219 kind:data(any) addr:0x02043ed8 local
+sLanguageNames kind:data(any) addr:0x02043ee0 local
+@253 kind:data(byte[3]) addr:0x02043efc local
 _ZTV14FileLoaderHeap kind:data(any) addr:0x02043f00
 _ZTV16FileLoaderBuffer kind:data(any) addr:0x02043f1c
 _ZTV17FileLoaderMounted kind:data(any) addr:0x02043f38
@@ -2752,8 +2752,8 @@ _ZGVN14StaticInstanceI7SysTimeE9sInstanceE kind:bss addr:0x02049ba8
 _ZN14StaticInstanceI7SysTimeE9sInstanceE kind:bss addr:0x02049bac
 _ZGVN14StaticInstanceI15SysHWControllerE9sInstanceE kind:bss addr:0x02049bd0
 _ZN14StaticInstanceI15SysHWControllerE9sInstanceE kind:bss addr:0x02049bd4
-data_02049bdc kind:bss addr:0x02049bdc
-data_02049be0 kind:bss addr:0x02049be0
+_ZGVN14StaticInstanceI7SysLangE9sInstanceE kind:bss addr:0x02049bdc
+_ZN14StaticInstanceI7SysLangE9sInstanceE kind:bss addr:0x02049be0
 gRandom kind:bss addr:0x02049be4
 data_02049bfc kind:bss addr:0x02049bfc
 data_02049f00 kind:bss addr:0x02049f00

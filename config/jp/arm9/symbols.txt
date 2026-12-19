@@ -736,9 +736,9 @@ func_02014ea4 kind:function(arm,size=0x5c) addr:0x02014ea4
 func_02014f00 kind:function(arm,size=0x58) addr:0x02014f00
 func_02014f58 kind:function(arm,size=0x18) addr:0x02014f58
 func_02014f70 kind:function(arm,size=0x8) addr:0x02014f70
-func_02014fe0 kind:function(arm,size=0x8) addr:0x02014f78
+_ZN7SysLang11GetRegionIdEv kind:function(arm,size=0x8) addr:0x02014f78
 func_02014f80 kind:function(arm,size=0xc) addr:0x02014f80
-_ZN18UnkStruct_02049be013func_02014ff4Ev kind:function(arm,size=0x14) addr:0x02014f8c
+_ZN7SysLang15GetLanguageNameEv kind:function(arm,size=0x14) addr:0x02014f8c
 func_02014fa0 kind:function(arm,size=0x28) addr:0x02014fa0
 func_02014fc8 kind:function(arm,size=0x24) addr:0x02014fc8
 _ZN22UnkStruct_PlayerGet_5013func_02015054Eii kind:function(arm,size=0x2c) addr:0x02014fec
@@ -2788,7 +2788,7 @@ data_0204b128 kind:bss addr:0x0204b128
 _ZN14StaticInstanceI7SysTimeE9sInstanceE kind:bss addr:0x0204b12c
 data_0204b150 kind:bss addr:0x0204b150
 _ZN14StaticInstanceI15SysHWControllerE9sInstanceE kind:bss addr:0x0204b154
-data_02049be0 kind:bss addr:0x0204b15c
+_ZN14StaticInstanceI7SysLangE9sInstanceE kind:bss addr:0x0204b15c
 gRandom kind:bss addr:0x0204b164
 data_0204b17c kind:bss addr:0x0204b17c
 data_0204b480 kind:bss addr:0x0204b480

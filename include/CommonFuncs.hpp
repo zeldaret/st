@@ -132,7 +132,6 @@ void func_0200eab0(G3d_Model*, unk32, unk32);
 void func_0200ef5c(G3d_Model*, unk32);
 void func_0200ef9c(G3d_Model*, unk32);
 UnkResourceStruct2* func_0200f05c(G3d_NameList*, char*);
-unk32 func_02014fe0();
 void func_02015300(UnkStruct_PlayerGet_50*);
 s32 func_0202936c(void*, unk32, unk32);
 s32 func_020291e8(void*, unk32, unk32);
@@ -142,7 +141,6 @@ void func_02000cdc(void* pNARC);
 void* func_02000cf8(const char* path);
 void DisplayDebugTextF(bool doTopScreen, Vec2b* pos, unk32 param3, unk32 param4, const char* format, ...);
 void DisplayDebugText(bool doTopScreen, Vec2b* pos, unk32 param3, unk32 param4, const char* string);
-const char* func_02014fe8(); // returns the region
 void func_0201b2e4();
 
 // push to frm heap

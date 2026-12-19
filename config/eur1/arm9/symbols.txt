@@ -735,10 +735,10 @@ _ZN15SysHWController6UpdateEv kind:function(arm,size=0x108) addr:0x02014d98
 _ZN15SysHWController6WakeUpEv kind:function(arm,size=0x5c) addr:0x02014ea0
 _ZN15SysHWController5SleepEv kind:function(arm,size=0x58) addr:0x02014efc
 _ZN15SysHWController15ToggleSleepModeEv kind:function(arm,size=0x18) addr:0x02014f54
-func_02014f6c kind:function(arm,size=0x74) addr:0x02014f6c
-func_02014fe0 kind:function(arm,size=0x8) addr:0x02014fe0
-func_02014fe8 kind:function(arm,size=0xc) addr:0x02014fe8
-_ZN18UnkStruct_02049be013func_02014ff4Ev kind:function(arm,size=0x14) addr:0x02014ff4
+_ZN7SysLang11GetLanguageEv kind:function(arm,size=0x74) addr:0x02014f6c
+_ZN7SysLang11GetRegionIdEv kind:function(arm,size=0x8) addr:0x02014fe0
+_ZN7SysLang13GetRegionNameEv kind:function(arm,size=0xc) addr:0x02014fe8
+_ZN7SysLang15GetLanguageNameEv kind:function(arm,size=0x14) addr:0x02014ff4
 func_02015008 kind:function(arm,size=0x28) addr:0x02015008
 func_02015030 kind:function(arm,size=0x24) addr:0x02015030
 _ZN22UnkStruct_PlayerGet_5013func_02015054Eii kind:function(arm,size=0x2c) addr:0x02015054
@@ -2539,7 +2539,7 @@ data_02043ec0 kind:data(any) addr:0x02043ec0
 data_02043ec8 kind:data(any) addr:0x02043ec8
 data_02043ed0 kind:data(any) addr:0x02043ed0
 data_02043ed8 kind:data(any) addr:0x02043ed8
-data_02043ee0 kind:data(any) addr:0x02043ee0
+sLanguageNames kind:data(any) addr:0x02043ee0
 data_02043efc kind:data(any) addr:0x02043efc
 _ZTV14FileLoaderHeap kind:data(any) addr:0x02043f00
 _ZTV16FileLoaderBuffer kind:data(any) addr:0x02043f1c
@@ -2754,7 +2754,7 @@ _ZN14StaticInstanceI7SysTimeE9sInstanceE kind:bss addr:0x02049bac
 data_02049bd0 kind:bss addr:0x02049bd0
 _ZN14StaticInstanceI15SysHWControllerE9sInstanceE kind:bss addr:0x02049bd4
 data_02049bdc kind:bss addr:0x02049bdc
-data_02049be0 kind:bss addr:0x02049be0
+_ZN14StaticInstanceI7SysLangE9sInstanceE kind:bss addr:0x02049be0
 gRandom kind:bss addr:0x02049be4
 data_02049bfc kind:bss addr:0x02049bfc
 data_02049f00 kind:bss addr:0x02049f00

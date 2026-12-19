@@ -121,8 +121,13 @@ src/Main/System/SysHWController.cpp:
     .ctor       start:0x020431e0 end:0x020431e4
     .bss        start:0x02049bd0 end:0x02049bdc
 
-src/Main/UnkStruct_02049be0.cpp:
+src/Main/System/SysLang.cpp:
+    complete
     .text       start:0x02014f6c end:0x02015008
+    .data       start:0x02043eb8 end:0x02043f00
+    .init       start:0x0203da10 end:0x0203da40
+    .ctor       start:0x020431e4 end:0x020431e8
+    .bss        start:0x02049bdc end:0x02049be4
 
 src/Main/UnkStruct_PlayerGet_50.cpp:
     .text       start:0x02015008 end:0x02015348

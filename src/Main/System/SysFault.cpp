@@ -4,6 +4,7 @@
 #include "Game/Game.hpp"
 #include "System/OverlayManager.hpp"
 #include "System/SysHWController.hpp"
+#include "System/SysLang.hpp"
 #include "Unknown/Common.hpp"
 #include "Unknown/UnkStruct_02049b18.hpp"
 #include "Unknown/UnkStruct_02049b80.hpp"
@@ -141,7 +142,7 @@ void SysFault::PrintRegion(void) {
     Vec2b sp4;
     sp4.x = 31;
     sp4.y = 23;
-    DisplayDebugText(false, &sp4, 2, 0, func_02014fe8());
+    DisplayDebugText(false, &sp4, 2, 0, SysLang::GetRegionName());
 }
 
 void SysFault::PrintSP(u32* pAddr) {

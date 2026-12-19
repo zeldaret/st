@@ -34,6 +34,13 @@ config.sdk_versions = {
     "usa": "0x4027539",
 }
 
+config.game_regions = {
+    "eur": "EU",
+    "eur1": "EU",
+    "jp": "JP",
+    "usa": "US",
+}
+
 GAME_VERSIONS = list(config.sdk_versions.keys())
 
 # Only configure versions for which a baserom file exists
@@ -241,7 +248,7 @@ config.libs = [
             Object("Main/System/OverlayManager.cpp"),
             Object("Main/System/SysTime.cpp"),
             Object("Main/System/SysHWController.cpp"),
-            Object("Main/UnkStruct_02049be0.cpp"),
+            Object("Main/System/SysLang.cpp"),
             Object("Main/UnkStruct_PlayerGet_50.cpp"),
             Object("Main/code_02015348.cpp"),
             Object("Main/Files/FileLoader.cpp"),

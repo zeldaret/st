@@ -2,6 +2,7 @@
 #include "Save/SaveManager.hpp"
 #include "System/Random.hpp"
 #include "System/SysFault.hpp"
+#include "System/SysLang.hpp"
 #include "System/SysNew.hpp"
 #include "Unknown/UnkStruct_02049f04.hpp"
 #include "Unknown/UnkStruct_0204a060.hpp"
@@ -53,7 +54,7 @@ UnkStruct_ov000_020b4f84::UnkStruct_ov000_020b4f84() {
 
     this->func_ov000_0206667c(FontIndex_DSZ2_msg, 0);
 
-    if (func_02014fe0() == 0) {
+    if (SysLang::GetRegionId() == RegionId_JP) {
         this->func_ov000_0206667c(FontIndex_LC_Font_s, 0);
     }
 }
