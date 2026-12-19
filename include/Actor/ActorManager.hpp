@@ -8,6 +8,8 @@
 #include "files.h"
 #include "types.h"
 
+#define ACTOR_BLOCK_SIZE 256
+
 class EntranceInfo;
 
 class ActorManager : public AutoInstance<ActorManager> {

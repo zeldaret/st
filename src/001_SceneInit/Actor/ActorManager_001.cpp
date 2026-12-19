@@ -105,7 +105,7 @@ void ActorManager::func_ov001_020bb018(ZOBHeader* pHeader) {
 
     MI_CpuClear32(this->mActorTable, (this->mActorTableEnd - this->mActorTable) * 4);
     this->mUnk_08 = this->mActorTable;
-    gHeapManager.CreateActorHeap(aligned08 + iVar5, 0x100);
+    gHeapManager.CreateActorHeap(aligned08 + iVar5, ACTOR_BLOCK_SIZE);
 
     if (!data_027e09a4->IsSceneModeTitleScreen()) {
         if (data_027e09a4->IsLand() != 0) {

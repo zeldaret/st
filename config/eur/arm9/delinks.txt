@@ -84,7 +84,8 @@ src/Main/Player/TouchControl.cpp:
     complete
     .text       start:0x02014124 end:0x020144a0
 
-src/Main/UnkStruct_02011e10_2C.cpp:
+src/Main/System/HeapAllocator.cpp:
+    complete
     .text       start:0x020144a0 end:0x0201472c
 
 src/Main/UnkStruct_02049a2c_1C.cpp:

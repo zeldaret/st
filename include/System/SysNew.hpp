@@ -25,31 +25,54 @@ inline void* operator new[](size_t length, HeapIndex heapIndex, u32 alignment = 
     return ::operator new(length, heapIndex, alignment);
 }
 
-class UnkStruct_02011e10_2C {
+class HeapAllocator;
+
+//! TODO: unsure if this is an NNS struct or not
+struct HeapAlloc {
+    /* 00 */ NNSiFndHeapHead head;
+    /* 24 */ HeapAllocator* pAllocator;
+    /* 28 */ u32 blockSize;
+    /* 2C */
+};
+
+class HeapAllocator {
 public:
-    /* 00 */ NNSiFndHeapHead* mUnk_00;
-    /* 04 */ unk32 mUnk_04;
-    /* 08 */ unk32 mUnk_08;
-    /* 0C */ unk32 mUnk_0C;
-    /* 10 */ unk32 mUnk_10;
-    /* 14 */ unk32 mUnk_14;
+    /* 00 */ HeapAlloc* mpHeap;
+    /* 04 */ void* mpAlloc;
+    /* 08 */ unk32 mNumBlocks;
+    /* 0C */ u32 mBlockSize;
+    /* 10 */ u8* mpBlockTable;
+    /* 14 */ u8* mpBlockTableEnd;
     /* 18 */
 
-    UnkStruct_02011e10_2C();
-    ~UnkStruct_02011e10_2C();
+    u8* GetBlockTableStart() const {
+        return this->mpBlockTable;
+    }
+
+    const size_t GetBlockTableSize() const {
+        return this->mpBlockTableEnd - this->mpBlockTable;
+    }
+
+    HeapAllocator();
+    ~HeapAllocator();
 
     // main
-    void func_020144cc(unk32 param1, unk32 param2, unk32 param3);
-    void func_02014538();
-    bool func_0201456c(unk32 param1);
+    void CreateHeap(u32 blockNum, u32 blockSize, HeapIndex allocHeapIndex);
+    void DestroyHeap();
+    bool CanAllocate(size_t requiredSize);
+    void* Allocate(uint length);
+    void Free(void* ptr);
+    s32 FindFreeBlocksIndex(s32 numRequiredBlocks);
+
+    static HeapAllocator* GetAllocator(HeapAlloc* thisx);
 };
 
 class HeapManager {
 public:
     /* 00 */ NNSiFndHeapHead* mHeapList[HeapIndex_Max];
     /* 24 */ void* mUnk_24[2];
-    /* 2C */ UnkStruct_02011e10_2C mUnk_2C; // actors
-    /* 44 */ UnkStruct_02011e10_2C mUnk_44; // map object
+    /* 2C */ HeapAllocator mActorAllocator;
+    /* 44 */ HeapAllocator mMapObjAllocator;
     /* 5C */ unk32 mUnk_5C;
     /* 60 */ size_t mExecWorkSize;
     /* 64 */ void* mpEventAlloc;
@@ -79,9 +102,9 @@ public:
     static size_t GetAlignedSize(size_t size);
 
     // overlay 1
-    void CreateActorHeap(unk32 param1, unk32 param2);
+    void CreateActorHeap(u32 blockNum, u32 blockSize);
     void DestroyActorHeap();
-    void CreateMapObjectHeap(unk32 param1, unk32 param2);
+    void CreateMapObjectHeap(u32 blockNum, u32 blockSize);
     void DestroyMapObjectHeap();
     void CreateEventHeap();
     void DestroyEventHeap();

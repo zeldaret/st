@@ -4,7 +4,6 @@
 #include <nitro/mi.h>
 #include <nitro/pad.h>
 
-// non-matching
 void TouchControl::UpdateState(TouchState* state, const TPData* data) {
     if (data->touch == 1) {
         if (data->validity == TP_VALIDITY_VALID) {

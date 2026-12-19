@@ -85,7 +85,7 @@ void MapObjectManager::func_ov001_020bacd8(ZOBHeader* pHeader) {
 
     MI_CpuClear32(this->mMapObjTable, (this->mMapObjTableEnd - this->mMapObjTable) * 4);
     this->mUnk_08 = this->mMapObjTable;
-    gHeapManager.CreateMapObjectHeap(aligned08 + iVar5, 0x80);
+    gHeapManager.CreateMapObjectHeap(aligned08 + iVar5, MAPOBJ_BLOCK_SIZE);
 }
 
 void MapObjectManager::func_ov001_020bad80() {

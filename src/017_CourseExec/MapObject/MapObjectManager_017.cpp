@@ -12,22 +12,23 @@
 
 extern AABB data_027e0c90;
 
-bool MapObjectManager::func_ov017_020c007c(unk32 param1) {
-    bool var_r4;
-    MapObject** temp_r4 = this->mMapObjTableEnd;
-    MapObject** var_ip  = this->mMapObjTable;
+bool MapObjectManager::CanAllocate(size_t requiredSize) {
+    bool canAllocate;
+    MapObject** pEnd   = this->mMapObjTableEnd;
+    MapObject** pStart = this->mMapObjTable;
 
-    while (var_ip != temp_r4 && *var_ip != NULL ? true : false) {
-        var_ip++;
+    // find free spot
+    while ((pStart != pEnd && *pStart != NULL) ? true : false) {
+        pStart++;
     }
 
-    var_r4 = false;
+    canAllocate = false;
 
-    if (!(var_ip == temp_r4 || !gHeapManager.mUnk_44.func_0201456c(param1))) {
-        var_r4 = true;
+    if (!(pStart == pEnd || !gHeapManager.mMapObjAllocator.CanAllocate(requiredSize))) {
+        canAllocate = true;
     }
 
-    return var_r4;
+    return canAllocate;
 }
 
 void MapObjectManager::func_ov017_020c00dc(unk32 param1) {

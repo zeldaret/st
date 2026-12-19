@@ -7,6 +7,8 @@
 
 #include "math.hpp"
 
+#define MAPOBJ_BLOCK_SIZE 128
+
 struct MapObject;
 
 typedef void (*UnkCallback_func_01fff4cc)(void*, void*);
@@ -73,7 +75,7 @@ public:
     void func_ov005_020b6570(unk32 param1);
 
     // overlay 17
-    bool func_ov017_020c007c(unk32 param1);
+    bool CanAllocate(size_t param1);
     void func_ov017_020c00dc(unk32 param1);
     void func_ov017_020c01c8(void* param1);
     void func_ov017_020c01cc(unk32 param1);

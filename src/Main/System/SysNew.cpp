@@ -19,7 +19,7 @@ void* SysNew(NNSiFndHeapHead* param1, uint length, uint alignment) {
             ptr = NNS_FndAllocFromUnitHeap(param1);
             break;
         case NNSFndHeapStamp_UNSH:
-            ptr = func_020145b0(func_02014704(), length);
+            ptr = HeapAllocator::GetAllocator((HeapAlloc*) param1)->Allocate(length);
             break;
         default:
             break;
@@ -42,7 +42,7 @@ void SysDelete(void* ptr) {
                 NNS_FndFreeToUnitHeap(pHead, ptr);
                 break;
             case NNSFndHeapStamp_UNSH:
-                func_02014630(func_02014704(), ptr);
+                HeapAllocator::GetAllocator((HeapAlloc*) pHead)->Free(ptr);
                 break;
             default:
                 break;
