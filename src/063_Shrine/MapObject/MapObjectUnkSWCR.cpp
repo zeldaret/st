@@ -56,7 +56,7 @@ void MapObjectUnkSWCR_160::vfunc_08(void) {
 }
 
 void MapObjectUnkSWCR::func_ov063_0216153c(void) {
-    if ((unk32) GET_FLAG2(gpMiscAdvManager->mSongs, 3) == 0) {
+    if ((unk32) GET_FLAG2(gpMiscAdvManager->mSongs, SongFlag_Light) == 0) {
         return;
     }
 
@@ -72,7 +72,7 @@ void MapObjectUnkSWCR::func_ov063_0216153c(void) {
 }
 
 bool MapObjectUnkSWCR::func_ov063_021615c4(void) {
-    unk32 has_flag = GET_FLAG2(gpMiscAdvManager->mSongs, 3);
+    unk32 has_flag = GET_FLAG2(gpMiscAdvManager->mSongs, SongFlag_Light);
     if (has_flag == 0) {
         return false;
     }
@@ -111,7 +111,7 @@ bool MapObjectUnkSWCR::Init(void) {
         profile->vfunc_08();
     }
 
-    mUnk_178 = (unk32) GET_FLAG2(gpMiscAdvManager->mSongs, 3) != 0;
+    mUnk_178 = (unk32) GET_FLAG2(gpMiscAdvManager->mSongs, SongFlag_Light) != 0;
 
     mUnk_40.func_ov000_02057cb0();
     mUnk_A0.mpModel = mUnk_40.mpModel;
@@ -202,7 +202,7 @@ void MapObjectUnkSWCR::vfunc_08(void) {
     }
 
     mUnk_170.Update();
-    mUnk_178 = (unk32) GET_FLAG2(gpMiscAdvManager->mSongs, 3) != 0;
+    mUnk_178 = (unk32) GET_FLAG2(gpMiscAdvManager->mSongs, SongFlag_Light) != 0;
 }
 
 void MapObjectUnkSWCR::vfunc_0C(void) {

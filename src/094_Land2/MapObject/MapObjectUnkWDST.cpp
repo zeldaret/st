@@ -300,7 +300,7 @@ void MapObjectUnkWDST::vfunc_00(void) {
 }
 
 bool MapObjectUnkWDST::vfunc_04(void) {
-    if (mUnk_B8 == 2 && (unk32) GET_FLAG2(gpMiscAdvManager->mSongs, 4) != 0) {
+    if (mUnk_B8 == 2 && (unk32) GET_FLAG2(gpMiscAdvManager->mSongs, SongFlag_Discovery) != 0) {
         VecFx32 vec = mPos;
         vec.y       = mUnk_11C;
         if (func_01ffb9cc(&vec, data_027e0ce0->func_01fff148(PlayerType_Link)) < FX_F32_TO_FX32(2.5f) &&
