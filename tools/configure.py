@@ -236,7 +236,7 @@ config.libs = [
             Object("Main/UnkStruct_02049b80.cpp"),
             Object("Main/Player/TouchControl.cpp"),
             Object("Main/System/HeapAllocator.cpp"),
-            Object("Main/UnkStruct_02049a2c_1C.cpp"),
+            Object("Main/Game_1C.cpp"),
             Object("Main/System/OverlayManager.cpp"),
             Object("Main/UnkStruct_02049bac.cpp"),
             Object("Main/UnkStruct_02049bd4.cpp"),

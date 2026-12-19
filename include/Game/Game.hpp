@@ -15,12 +15,12 @@ typedef unk32 (*GameUnkCallback3)(void);
 
 class GameModeFileSelect;
 
-class UnkStruct_02049a2c_1C : public UnkStruct_ov017_020c3f70_Base {
+class Game_1C : public UnkStruct_ov017_020c3f70_Base {
 public:
     /* 00 (base) */
     /* CC */
 
-    UnkStruct_02049a2c_1C();
+    Game_1C();
 
     // data_020437d8 vtable
     /* 08 */ virtual void vfunc_08() override;
@@ -35,7 +35,7 @@ public:
     /* 10 */ GameSaveSlot* mpSaveSlot;
     /* 14 */ GameUnkCallback2 mUnk_14; // only set for wireless stuff?
     /* 18 */ GameUnkCallback3 mUnk_18; // same as above
-    /* 1C */ UnkStruct_02049a2c_1C mUnk_1C;
+    /* 1C */ Game_1C mUnk_1C;
     /* E8 */
 
     GameModeFileSelect* GetGameModeFileSelect() {

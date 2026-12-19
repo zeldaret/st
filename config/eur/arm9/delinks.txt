@@ -88,8 +88,10 @@ src/Main/System/HeapAllocator.cpp:
     complete
     .text       start:0x020144a0 end:0x0201472c
 
-src/Main/UnkStruct_02049a2c_1C.cpp:
+src/Main/Game_1C.cpp:
+    complete
     .text       start:0x0201472c end:0x020147a8
+    .data       start:0x020437cc end:0x020437e4
 
 src/Main/System/OverlayManager.cpp:
     complete

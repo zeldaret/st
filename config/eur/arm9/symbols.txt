@@ -655,7 +655,7 @@ _ZN4Game13func_02013370Ei kind:function(arm,size=0x24) addr:0x02013370
 _ZN4Game3RunEv kind:function(arm,size=0x390) addr:0x02013394
 _ZN4Game20TrySetCreateCallbackEPFP12GameModeBasevE kind:function(arm,size=0x18) addr:0x02013724
 _ZN4GameD1Ev kind:function(arm,size=0x18) addr:0x0201373c
-_ZN21UnkStruct_02049a2c_1CD1Ev kind:function(arm,size=0x14) addr:0x02013754
+_ZN7Game_1CD1Ev kind:function(arm,size=0x14) addr:0x02013754
 _ZN18UnkStruct_02049b1813func_02013768Ev kind:function(arm,size=0x60) addr:0x02013768
 _ZN18UnkStruct_02049b1813func_020137c8Ei kind:function(arm,size=0x1c) addr:0x020137c8
 _ZN18UnkStruct_02049b1813func_020137e4Etb kind:function(arm,size=0x5c) addr:0x020137e4
@@ -703,9 +703,9 @@ _ZN13HeapAllocator8AllocateEj kind:function(arm,size=0x80) addr:0x020145b0
 _ZN13HeapAllocator4FreeEPv kind:function(arm,size=0x58) addr:0x02014630
 _ZN13HeapAllocator19FindFreeBlocksIndexEi kind:function(arm,size=0x7c) addr:0x02014688
 _ZN13HeapAllocator12GetAllocatorEP9HeapAlloc kind:function(arm,size=0x28) addr:0x02014704
-_ZN21UnkStruct_02049a2c_1CC1Ev kind:function(arm,size=0x4c) addr:0x0201472c
-_ZN21UnkStruct_02049a2c_1C8vfunc_08Ev kind:function(arm,size=0x14) addr:0x02014778
-_ZN21UnkStruct_02049a2c_1CD0Ev kind:function(arm,size=0x1c) addr:0x0201478c
+_ZN7Game_1CC1Ev kind:function(arm,size=0x4c) addr:0x0201472c
+_ZN7Game_1C8vfunc_08Ev kind:function(arm,size=0x14) addr:0x02014778
+_ZN7Game_1CD0Ev kind:function(arm,size=0x1c) addr:0x0201478c
 _ZN14OverlayManager13func_020147a8Ev kind:function(arm,size=0x1c) addr:0x020147a8
 _ZN14OverlayManager13func_020147c4Ev kind:function(arm,size=0x1c) addr:0x020147c4
 _ZN14OverlayManager13func_020147e0Ej kind:function(thumb,size=0x1c) addr:0x020147e0
@@ -2414,8 +2414,8 @@ _ZTV29UnkStruct_ov017_020c3f70_Base kind:data(any) addr:0x02043754
 @4401 kind:data(byte[0x15]) addr:0x02043784 local
 @4402 kind:data(byte[0x15]) addr:0x0204379c local
 @4403 kind:data(any) addr:0x020437b4 local
-data_020437cc kind:data(any) addr:0x020437cc
-data_020437d8 kind:data(any) addr:0x020437d8
+data_020437cc kind:data(any) addr:0x020437cc local
+_ZTV7Game_1C kind:data(any) addr:0x020437d0
 data_020437e4 kind:data(any) addr:0x020437e4
 data_020437e8 kind:data(any) addr:0x020437e8
 data_020437ec kind:data(any) addr:0x020437ec
