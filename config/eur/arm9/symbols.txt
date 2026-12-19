@@ -717,9 +717,9 @@ _ZN14OverlayManager13func_020148d0Ej kind:function(thumb,size=0x46) addr:0x02014
 _ZN14OverlayManager13func_02014918Ej kind:function(thumb,size=0x2c) addr:0x02014918
 _ZN14OverlayManager13func_02014944Ej kind:function(thumb,size=0x50) addr:0x02014944
 _ZN14OverlayManager13func_02014994Ej kind:function(thumb,size=0x7c) addr:0x02014994
-_ZN18UnkStruct_02049bacC1Ev kind:function(arm,size=0x24) addr:0x02014a10
-_ZN18UnkStruct_02049bac13func_02014a34EP4Date kind:function(arm,size=0xcc) addr:0x02014a34
-_ZN18UnkStruct_02049bac13func_02014b00Ev kind:function(arm,size=0x54) addr:0x02014b00
+_ZN7SysTimeC1Ev kind:function(arm,size=0x24) addr:0x02014a10
+_ZN7SysTime7GetDateEP4Date kind:function(arm,size=0xcc) addr:0x02014a34
+_ZN7SysTime13func_02014b00Ev kind:function(arm,size=0x54) addr:0x02014b00
 func_02014b54 kind:function(arm,size=0x10) addr:0x02014b54
 func_02014b64 kind:function(arm,size=0x1c) addr:0x02014b64
 func_02014b80 kind:function(arm,size=0x3c) addr:0x02014b80
@@ -2199,7 +2199,7 @@ __sinit_UnkStruct_02049b18.cpp kind:function(arm,size=0x34) addr:0x0203d8f0 loca
 __sinit_UnkStruct_02049b74.cpp kind:function(arm,size=0x34) addr:0x0203d924 local
 __sinit_UnkStruct_02049b80.cpp kind:function(arm,size=0x34) addr:0x0203d958 local
 __sinit_OverlayManager.cpp kind:function(arm,size=0x1c) addr:0x0203d98c local
-__sinit_0203d9a8 kind:function(arm,size=0x34) addr:0x0203d9a8
+__sinit_SysTime.cpp kind:function(arm,size=0x34) addr:0x0203d9a8 local
 __sinit_0203d9dc kind:function(arm,size=0x34) addr:0x0203d9dc
 __sinit_0203da10 kind:function(arm,size=0x30) addr:0x0203da10
 __sinit_0203da40 kind:function(arm,size=0x4) addr:0x0203da40
@@ -2329,7 +2329,7 @@ data_020431b8 kind:data(any) addr:0x020431b8
 .p__sinit_UnkStruct_02049b74.cpp kind:data(word) addr:0x020431d0 local
 .p__sinit_UnkStruct_02049b80.cpp kind:data(word) addr:0x020431d4 local
 .p__sinit_OverlayManager.cpp kind:data(word) addr:0x020431d8 local
-.p__sinit_0203d9a8 kind:data(word) addr:0x020431dc
+.p__sinit_SysTime.cpp kind:data(word) addr:0x020431dc local
 .p__sinit_0203d9dc kind:data(word) addr:0x020431e0
 .p__sinit_0203da10 kind:data(word) addr:0x020431e4
 .p__sinit_0203da40 kind:data(word) addr:0x020431e8
@@ -2748,8 +2748,8 @@ _ZGVN14StaticInstanceI18UnkStruct_02049b80E9sInstanceE kind:bss addr:0x02049b7c
 _ZN14StaticInstanceI18UnkStruct_02049b80E9sInstanceE kind:bss addr:0x02049b80
 _ZN14StaticInstanceI14OverlayManagerE9sInstanceE kind:bss(size=1) addr:0x02049ba0
 _ZGVN14StaticInstanceI14OverlayManagerE9sInstanceE kind:bss addr:0x02049ba4
-data_02049ba8 kind:bss addr:0x02049ba8
-data_02049bac kind:bss addr:0x02049bac
+_ZGVN14StaticInstanceI7SysTimeE9sInstanceE kind:bss addr:0x02049ba8
+_ZN14StaticInstanceI7SysTimeE9sInstanceE kind:bss addr:0x02049bac
 data_02049bd0 kind:bss addr:0x02049bd0
 data_02049bd4 kind:bss addr:0x02049bd4
 data_02049bdc kind:bss addr:0x02049bdc

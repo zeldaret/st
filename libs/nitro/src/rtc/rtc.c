@@ -30,7 +30,7 @@ typedef struct RTC_UnkStruct1 {
 } RTC_UnkStruct1;
 
 static s32 RTC_GetDateAsync(RTCDate* date, void (*arg1)(s32, s32), s32 arg2);
-static s32 RTC_GetTimeAsync(RTCTime* time, void (*arg1)(s32, s32), s32 arg2);
+static s32 RTC_GetTimeAsync(RTCDate* date, RTCTime* time, void (*arg1)(s32, s32), s32 arg2);
 static void RtcCommonCallback(u32 arg0, u32 arg1, u32 arg2);
 static s32 RtcBCD2HEX(u32 arg0);
 static void RtcGetResultCallback(s32 arg0, s32 arg1);
@@ -94,7 +94,7 @@ s32 RTC_GetDate(RTCDate* date) {
     return data_021388c0.unk_24;
 }
 
-s32 RTC_GetTimeAsync(RTCTime* time, void (*arg1)(s32, s32), s32 arg2) {
+s32 RTC_GetTimeAsync(RTCDate* date, RTCTime* time, void (*arg1)(s32, s32), s32 arg2) {
     OSIntrMode irq = OS_DisableInterrupts();
     if (data_021388c0.unk_04 != 0) {
         OS_RestoreInterrupts(irq);
@@ -114,10 +114,10 @@ s32 RTC_GetTimeAsync(RTCTime* time, void (*arg1)(s32, s32), s32 arg2) {
     return 3;
 }
 
-s32 RTC_GetTime(RTCTime* time) {
+s32 RTC_GetTime(RTCDate* date, RTCTime* time) {
     s32 temp_r0;
 
-    temp_r0              = RTC_GetTimeAsync(time, RtcGetResultCallback, 0);
+    temp_r0              = RTC_GetTimeAsync(date, time, RtcGetResultCallback, 0);
     data_021388c0.unk_24 = temp_r0;
     if (temp_r0 == 0) {
         RtcWaitBusy();

@@ -717,9 +717,9 @@ _ZN14OverlayManager13func_020148d0Ej kind:function(thumb,size=0x46) addr:0x02014
 _ZN14OverlayManager13func_02014918Ej kind:function(thumb,size=0x2c) addr:0x0201491c
 _ZN14OverlayManager13func_02014944Ej kind:function(thumb,size=0x50) addr:0x02014948
 _ZN14OverlayManager13func_02014994Ej kind:function(thumb,size=0x7c) addr:0x02014998
-_ZN18UnkStruct_02049bacC1Ev kind:function(arm,size=0x24) addr:0x02014a14
-_ZN18UnkStruct_02049bac13func_02014a34EP4Date kind:function(arm,size=0xcc) addr:0x02014a38
-_ZN18UnkStruct_02049bac13func_02014b00Ev kind:function(arm,size=0x54) addr:0x02014b04
+_ZN7SysTimeC1Ev kind:function(arm,size=0x24) addr:0x02014a14
+_ZN7SysTime7GetDateEP4Date kind:function(arm,size=0xcc) addr:0x02014a38
+_ZN7SysTime13func_02014b00Ev kind:function(arm,size=0x54) addr:0x02014b04
 func_02014b58 kind:function(arm,size=0x10) addr:0x02014b58
 func_02014b68 kind:function(arm,size=0x1c) addr:0x02014b68
 func_02014b84 kind:function(arm,size=0x3c) addr:0x02014b84
@@ -2785,7 +2785,7 @@ _ZN14StaticInstanceI18UnkStruct_02049b80E9sInstanceE kind:bss addr:0x0204b100
 _ZN14StaticInstanceI14OverlayManagerE9sInstanceE kind:bss(size=1) addr:0x0204b120
 _ZGVN14StaticInstanceI14OverlayManagerE9sInstanceE kind:bss addr:0x0204b124
 data_0204b128 kind:bss addr:0x0204b128
-data_02049bac kind:bss addr:0x0204b12c
+_ZN14StaticInstanceI7SysTimeE9sInstanceE kind:bss addr:0x0204b12c
 data_0204b150 kind:bss addr:0x0204b150
 data_02049bd4 kind:bss addr:0x0204b154
 data_02049be0 kind:bss addr:0x0204b15c

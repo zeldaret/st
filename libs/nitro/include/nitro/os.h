@@ -161,6 +161,8 @@ inline OSTime OS_TicksToMilliSeconds(OSTime ticks) {
     return (ticks * 64) / 33514;
 }
 
+#define OS_TicksToSeconds(ticks) (((ticks) * 64) / (33514 * 1000))
+
 inline BOOL OS_IsRunOnTwl(void) {
 #ifndef IS_TWL
     return false;

@@ -1877,7 +1877,7 @@ s16 ActorUnkVCFT::vfunc_80(unk32 param1, unk32 param2, unk32 param3) {
 
     if (param3 == 3) {
         this->mUnk_3D4 = gRandom.Next32(20);
-        return (data_02049bac.mUnk_08 + this->mUnk_328.mUnk_38) % 5;
+        return (gTime.mDate.day + this->mUnk_328.mUnk_38) % 5;
     }
 
     if (this->mUnk_3E0.max != 0) {

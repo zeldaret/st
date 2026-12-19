@@ -5,8 +5,8 @@
 #include "Save/SaveManager.hpp"
 #include "System/OverlayManager.hpp"
 #include "System/SysNew.hpp"
+#include "System/SysTime.hpp"
 #include "Unknown/Common.hpp"
-#include "Unknown/UnkStruct_02049bac.hpp"
 #include "Unknown/UnkStruct_027e09a0.hpp"
 #include "Unknown/UnkStruct_027e09a4.hpp"
 #include "Unknown/UnkStruct_027e09b8.hpp"
@@ -458,7 +458,7 @@ void CourseManager::func_ov001_020b8120(SceneIndex sceneIndex) {
     }
 
     if (index != 2) {
-        s64 value = data_02049bac.func_02014b00();
+        s64 value = gTime.func_02014b00();
 
         if (value > (this->mUnk_38[index] + 600) || value < this->mUnk_38[index]) {
             this->mUnk_48[index] = ((u32) value / 300) & 1;
@@ -482,7 +482,7 @@ void CourseManager::func_ov001_020b818c() {
     }
 
     if (index != 2) {
-        this->mUnk_38[index] = data_02049bac.func_02014b00();
+        this->mUnk_38[index] = gTime.func_02014b00();
     }
 }
 

@@ -239,7 +239,7 @@ config.libs = [
             Object("Main/Game_1C.cpp"),
             Object("Main/System/OverlayNames.cpp"),
             Object("Main/System/OverlayManager.cpp"),
-            Object("Main/UnkStruct_02049bac.cpp"),
+            Object("Main/System/SysTime.cpp"),
             Object("Main/UnkStruct_02049bd4.cpp"),
             Object("Main/UnkStruct_02049be0.cpp"),
             Object("Main/UnkStruct_PlayerGet_50.cpp"),
