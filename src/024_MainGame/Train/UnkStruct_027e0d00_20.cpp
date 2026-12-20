@@ -78,6 +78,6 @@ void UnkStruct_027e0d00_20::func_ov024_020d4fa0(void* param1, unk32 param2) {
 
 void UnkStruct_027e0d00_20::func_ov024_020d5174() {
     if (this->mUnk_A4.mpFile != NULL) {
-        this->mUnk_A4.Destroy();
+        this->mUnk_A4.UnloadArchive();
     }
 }

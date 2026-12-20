@@ -2,7 +2,7 @@
 #include "CommonFuncs.hpp"
 #include "System/Random.hpp"
 #include "System/SysNew.hpp"
-#include "Unknown/UnkStruct_02049bac.hpp"
+#include "System/SysTime.hpp"
 #include "Unknown/UnkStruct_027e09b8.hpp"
 
 const s16 data_ov024_020d7598[] = {0x29, 0x2F, 0x2B, 0x2C, 0x2E};
@@ -319,7 +319,7 @@ bool PassengerManager::IsDateUnset() {
 
 s16 PassengerManager::GetDate() {
     Date date;
-    data_02049bac.func_02014a34(&date);
+    gTime.GetDate(&date);
     return date.data[0];
 }
 

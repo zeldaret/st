@@ -132,8 +132,6 @@ void func_0200eab0(G3d_Model*, unk32, unk32);
 void func_0200ef5c(G3d_Model*, unk32);
 void func_0200ef9c(G3d_Model*, unk32);
 UnkResourceStruct2* func_0200f05c(G3d_NameList*, char*);
-unk32 func_02014fe0();
-void func_02015300(UnkStruct_PlayerGet_50*);
 s32 func_0202936c(void*, unk32, unk32);
 s32 func_020291e8(void*, unk32, unk32);
 void func_020291a4(void*, void*, void*);
@@ -142,7 +140,6 @@ void func_02000cdc(void* pNARC);
 void* func_02000cf8(const char* path);
 void DisplayDebugTextF(bool doTopScreen, Vec2b* pos, unk32 param3, unk32 param4, const char* format, ...);
 void DisplayDebugText(bool doTopScreen, Vec2b* pos, unk32 param3, unk32 param4, const char* string);
-const char* func_02014fe8(); // returns the region
 void func_0201b2e4();
 
 // push to frm heap
@@ -151,20 +148,6 @@ void func_0200137c(NNSiFndHeapHead*, unk32);
 // pop to frm heap
 void func_0200134c(NNSiFndHeapHead*, unk32);
 
-// returns Main or ExecWork
-HeapIndex func_02015338();
-
-void func_02015628(char*, char*, unk32, void*, size_t);
-void func_02015644(char*);
-void func_02015664(char*, unk32);
-void func_020156c8(char*, char*, unk32);
-void func_020156f4(char*);
-unk32 func_02015788(u16 param1);
-u8 func_020157c0(unk32 param1, unk32 param2);
-u8 func_020157f0(unk32 param1, unk32 param2);
-fx32 func_02015a18(u16, unk32, unk32, unk32, u16, unk32, unk32);
-void func_02015ea8(u32 resourceId, void*);
-void func_0201659c();
 unk16 func_02016958(VecFx32*, VecFx32*);
 void func_020169d4(VecFx32*, VecFx32*, unk16*, void*);
 bool func_02016ae0(VecFx32*, VecFx32*, UnkAngleStruct, unk32, unk32);
@@ -211,7 +194,6 @@ void func_02004d2c(unk32 param1, void* param2);
 void func_02001778(unk32 param1);
 void func_02003f98(unk32 param1, void* param2);
 void func_02005030(void* param1);
-void func_020158e8(unk32*, unk16*, unk16*, const VecFx32*, const VecFx32*);
 unk32 func_0200f428(void*, const char*);
 void func_02007430(unk32, unk32, u16*, unk32);
 

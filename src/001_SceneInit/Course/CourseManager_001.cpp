@@ -5,8 +5,8 @@
 #include "Save/SaveManager.hpp"
 #include "System/OverlayManager.hpp"
 #include "System/SysNew.hpp"
+#include "System/SysTime.hpp"
 #include "Unknown/Common.hpp"
-#include "Unknown/UnkStruct_02049bac.hpp"
 #include "Unknown/UnkStruct_027e09a0.hpp"
 #include "Unknown/UnkStruct_027e09a4.hpp"
 #include "Unknown/UnkStruct_027e09b8.hpp"
@@ -76,7 +76,7 @@ void CourseManager::func_ov001_020b7830(const EntranceInfo* param1) {
     sp80[ARRAY_LEN(sp80) - 1] = L'\0';
     OS_SNPrintf((char*) sp80, sizeof(sp80), "Map/%s/course.bin", pEntry->name);
 
-    SimpleArchiveMount sp70((char*) sp80, 0x01);
+    SimpleArchiveMount sp70((char*) sp80, true);
     sp70.func_020154ec("MCS");
 
     bool isCS = true;
@@ -125,7 +125,7 @@ void CourseManager::func_ov001_020b7830(const EntranceInfo* param1) {
 
         OS_SNPrintf((char*) sp30, sizeof(sp30), "Map/%s/course.bin", data_027e09a0->GetCourseEntry(pEntry->unk_21)->name);
 
-        SimpleArchiveMount sp20((const char*) sp30, 0x01);
+        SimpleArchiveMount sp20((const char*) sp30, true);
         sp20.func_020154ec("MCT");
         this->func_ov001_020b7b38(pEntry, pUnk1);
     } else {
@@ -458,7 +458,7 @@ void CourseManager::func_ov001_020b8120(SceneIndex sceneIndex) {
     }
 
     if (index != 2) {
-        s64 value = data_02049bac.func_02014b00();
+        s64 value = gTime.func_02014b00();
 
         if (value > (this->mUnk_38[index] + 600) || value < this->mUnk_38[index]) {
             this->mUnk_48[index] = ((u32) value / 300) & 1;
@@ -482,7 +482,7 @@ void CourseManager::func_ov001_020b818c() {
     }
 
     if (index != 2) {
-        this->mUnk_38[index] = data_02049bac.func_02014b00();
+        this->mUnk_38[index] = gTime.func_02014b00();
     }
 }
 

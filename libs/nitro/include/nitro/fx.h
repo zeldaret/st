@@ -119,8 +119,8 @@ void FX_Init(void);
 fx32 FX_Div(fx32 numer, fx32 denom);
 fx64c FX_DivFx64c(fx32 numer, fx32 denom);
 void FX_DivAsync(fx32 numer, fx32 denom);
-s32 FX_DivS32(s32 numer, s32 denom);
-s32 FX_ModS32(s32 numer, s32 denom);
+fx32 FX_DivS32(s32 numer, s32 denom);
+fx32 FX_ModS32(s32 numer, s32 denom);
 fx32 FX_GetDivResult(void);
 fx64c FX_GetDivResultFx64c(void);
 fx32 FX_Inv(fx32 denom);
@@ -129,6 +129,7 @@ void FX_InvAsync(fx32 denom);
 fx32 FX_Sqrt(fx32 x);
 fx32 FX_InvSqrt(fx32 x);
 fx32 FX_GetSqrtResult();
+void func_01ffb5f0(fx32 x);
 
 s16 FX_Atan2(fx32 y, fx32 x);
 u16 FX_AtanIdx(s32 tan);

@@ -60,7 +60,7 @@ void UnkDataStruct4::func_ov024_020d258c(u32 sceneIndex, u8 roomIndex) {
     const char* string = "Map/%s/train%02d.bin";
     OS_SNPrintf((char*) sp34, sizeof(sp34), string, pEntry->name, roomIndex);
 
-    SimpleArchiveMount sp24(NULL, 1);
+    SimpleArchiveMount sp24(NULL, true);
     sp24.mpPath = (char*) sp34;
     sp24.func_020154ec((char*) sp10);
 

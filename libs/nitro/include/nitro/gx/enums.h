@@ -5,6 +5,8 @@
 extern "C" {
 #endif
 
+#include "nitro/gx/macros.h"
+
 // most enums from Ghost Trick PC, sorted alphabetically
 
 typedef enum GXBegin {
@@ -124,18 +126,15 @@ typedef enum GXPolygonMode {
 } GXPolygonMode;
 
 typedef enum GXPower {
-    GX_POWER_OFF = 0x00,
+    GX_POWER_OFF     = 0x00,
+    GX_POWER_2D_MAIN = (1 << REG_GX_POWCNT_E2DG_SHIFT),
+    GX_POWER_2D_SUB  = (1 << REG_GX_POWCNT_E2DGB_SHIFT),
+    GX_POWER_RE      = (1 << REG_GX_POWCNT_RE_SHIFT),
+    GX_POWER_GE      = (1 << REG_GX_POWCNT_GE_SHIFT),
 
-    GX_POWER_2D_MAIN = 0x02,
-    GX_POWER_2D_SUB  = 0x00,
-
-    GX_POWER_RE = 0x04,
-    GX_POWER_GE = 0x08,
-
-    GX_POWER_2D = 0x02,
-    GX_POWER_3D = 0x0C,
-
-    GX_POWER_ALL = 0x0E,
+    GX_POWER_2D  = (GX_POWER_2D_MAIN | GX_POWER_2D_SUB),
+    GX_POWER_3D  = (GX_POWER_RE | GX_POWER_GE),
+    GX_POWER_ALL = (GX_POWER_2D | GX_POWER_3D),
 } GXPower;
 
 typedef enum GXSortMode {

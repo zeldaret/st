@@ -34,6 +34,13 @@ config.sdk_versions = {
     "usa": "0x4027539",
 }
 
+config.game_regions = {
+    "eur": "EU",
+    "eur1": "EU",
+    "jp": "JP",
+    "usa": "US",
+}
+
 GAME_VERSIONS = list(config.sdk_versions.keys())
 
 # Only configure versions for which a baserom file exists
@@ -239,13 +246,15 @@ config.libs = [
             Object("Main/Game_1C.cpp"),
             Object("Main/System/OverlayNames.cpp"),
             Object("Main/System/OverlayManager.cpp"),
-            Object("Main/UnkStruct_02049bac.cpp"),
-            Object("Main/UnkStruct_02049bd4.cpp"),
-            Object("Main/UnkStruct_02049be0.cpp"),
+            Object("Main/System/SysTime.cpp"),
+            Object("Main/System/SysHWController.cpp"),
+            Object("Main/System/SysLang.cpp"),
             Object("Main/UnkStruct_PlayerGet_50.cpp"),
-            Object("Main/code_02015348.cpp"),
+            Object("Main/SimpleWorkBuffer.cpp"),
+            Object("Main/SimpleNARCLoader.cpp"),
+            Object("Main/SimpleArchiveMount.cpp"),
             Object("Main/Files/FileLoader.cpp"),
-            Object("Main/System/code_02015788.cpp"),
+            Object("Main/code_02015788.cpp"),
             Object("Main/System/Random.cpp"),
             Object("Main/code_02016404.cpp"),
             Object("Main/MapObjectProfile_Derived2_20_Base_18.cpp"),

@@ -3,10 +3,11 @@
 #include "Course/CourseManager.hpp"
 #include "Game/Game.hpp"
 #include "System/OverlayManager.hpp"
+#include "System/SysHWController.hpp"
+#include "System/SysLang.hpp"
 #include "Unknown/Common.hpp"
 #include "Unknown/UnkStruct_02049b18.hpp"
 #include "Unknown/UnkStruct_02049b80.hpp"
-#include "Unknown/UnkStruct_02049bd4.hpp"
 #include "Unknown/UnkStruct_027e09a4.hpp"
 #include "Unknown/UnkStruct_ov000_020b4f84.hpp"
 #include "Unknown/UnkStruct_ov000_020b504c.hpp"
@@ -141,7 +142,7 @@ void SysFault::PrintRegion(void) {
     Vec2b sp4;
     sp4.x = 31;
     sp4.y = 23;
-    DisplayDebugText(false, &sp4, 2, 0, func_02014fe8());
+    DisplayDebugText(false, &sp4, 2, 0, SysLang::GetRegionName());
 }
 
 void SysFault::PrintSP(u32* pAddr) {
@@ -438,9 +439,9 @@ void SysFault::ShowError(ErrorType error) {
     bool doDraw = false;
 
     Game::func_02013214();
-    data_02049bd4.func_02014d38(0);
-    data_02049bd4.func_02014d38(1);
-    data_02049bd4.func_02014d38(3);
+    gHWController.ForceEnableHW(SysHWType_BottomScreen);
+    gHWController.ForceEnableHW(SysHWType_TopScreen);
+    gHWController.ForceEnableHW(SysHWType_LCD);
     func_020196fc();
     GX_SetBankForBG(2);
     GX_SetBankForSubBG(4);

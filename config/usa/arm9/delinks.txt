@@ -51,7 +51,9 @@ src/Main/Files/FileLoader.cpp:
     .data       start:0x02043ed0 end:0x02043f5c
 
 src/Main/System/Random.cpp:
+    complete
     .text       start:0x0201635c end:0x020163dc
+    .bss        start:0x02049bc4 end:0x02049bdc
 
 src/Main/LinkList.cpp:
     complete

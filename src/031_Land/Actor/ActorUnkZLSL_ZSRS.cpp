@@ -612,7 +612,7 @@ void ActorUnkZLSL::func_ov031_020eb188() {
     this->mUnk_2900 |= 0x40;
     this->vfunc_98(0xF);
 
-    func_02015300(&this->mUnk_094.mUnk_0C->vfunc_10()->mUnk_04);
+    this->mUnk_094.mUnk_0C->vfunc_10()->mUnk_04.func_02015300();
     this->mUnk_4A[0] = 0x0;
     this->mUnk_2888  = FX_F32_TO_FX32(0.3f);
     this->mVel.x     = FX_F32_TO_FX32(0.0f);

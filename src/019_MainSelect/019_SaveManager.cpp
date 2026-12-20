@@ -1,8 +1,8 @@
 #include "CommonFuncs.hpp"
 #include "Save/SaveManager.hpp"
 
+#include "System/SysHWController.hpp"
 #include "Unknown/UnkStruct_02049b80.hpp"
-#include "Unknown/UnkStruct_02049bd4.hpp"
 
 #include <cstddef>
 #include <nitro/card.h>
@@ -73,7 +73,7 @@ void SaveManager::func_ov019_020d0a04(u16 saveSlotIndex) {
 }
 
 void SaveManager::func_ov019_020d0a2c(u32 saveSlotIndex) {
-    data_02049bd4.mUnk_04++;
+    gHWController.mUnk_04++;
     gSaveManager.mpSaveFile->mSaveSlotIndex = saveSlotIndex;
     CARD_LockBackup(gSaveManager.mCardId);
     gSaveManager.mUnk_210 = 1;
@@ -95,7 +95,7 @@ void SaveManager::func_ov019_020d0a2c(u32 saveSlotIndex) {
 
     CARD_UnlockBackup(gSaveManager.mCardId);
     gSaveManager.mUnk_210 = 0;
-    data_02049bd4.mUnk_04--;
+    gHWController.mUnk_04--;
 }
 
 void SaveManager::func_ov019_020d0ae0(unk32 param1) {
