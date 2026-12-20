@@ -2794,7 +2794,7 @@ data_0204b17c kind:bss addr:0x0204b17c
 data_0204b480 kind:bss addr:0x0204b480
 data_0204b484 kind:bss addr:0x0204b484
 data_0204b508 kind:bss addr:0x0204b508
-data_02049f8c kind:bss addr:0x0204b50c
+_ZN14StaticInstanceI18UnkStruct_02049f8cE9sInstanceE kind:bss addr:0x0204b50c
 data_0204b5d0 kind:bss addr:0x0204b5d0
 data_0204b5d4 kind:bss addr:0x0204b5d4
 data_0204a060 kind:bss addr:0x0204b5e0

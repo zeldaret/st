@@ -832,8 +832,8 @@ _ZN12LinkListImpl7PrependEP12LinkListNode kind:function(arm,size=0x2c) addr:0x02
 _ZN12LinkListImpl6ExtendEP12LinkListNode kind:function(arm,size=0x1c) addr:0x020166f8
 _ZN12LinkListImpl13GetListLengthEv kind:function(arm,size=0x28) addr:0x02016714
 _ZN12LinkListImpl8ContainsEP12LinkListNode kind:function(arm,size=0x34) addr:0x0201673c
-func_02016798 kind:function(arm,size=0x10) addr:0x02016770
-func_020167a8 kind:function(arm,size=0x4) addr:0x02016780
+_ZN21UnkStruct_02049f8c_10C1Ev kind:function(arm,size=0x10) addr:0x02016770
+_ZN21UnkStruct_02049f8c_58C1Ev kind:function(arm,size=0x4) addr:0x02016780
 _ZN18UnkStruct_02049f8cC1Ev kind:function(arm,size=0x34) addr:0x02016784
 func_020167e0 kind:function(arm,size=0xd0) addr:0x020167b8
 func_020168b0 kind:function(arm,size=0xa8) addr:0x02016888
@@ -2760,7 +2760,7 @@ data_02049bdc kind:bss addr:0x02049bdc
 data_02049ee0 kind:bss addr:0x02049ee0
 _ZN14StaticInstanceI18UnkStruct_02049f04E9sInstanceE kind:bss addr:0x02049ee4
 data_02049f68 kind:bss addr:0x02049f68
-data_02049f8c kind:bss addr:0x02049f6c
+_ZN14StaticInstanceI18UnkStruct_02049f8cE9sInstanceE kind:bss addr:0x02049f6c
 data_0204a030 kind:bss addr:0x0204a030
 data_0204a034 kind:bss addr:0x0204a034
 data_0204a060 kind:bss addr:0x0204a040
