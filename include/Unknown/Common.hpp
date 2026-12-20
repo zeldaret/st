@@ -11,6 +11,7 @@
 #include "profile.hpp"
 #include "types.h"
 
+#include <nitro/gx.h>
 #include <nitro/mi.h>
 #include <nns/text.h>
 
@@ -1429,3 +1430,26 @@ public:
     ActorUnkZLSL_2700_1C() :
         mUnk_00(&mUnk_20, NULL) {}
 };
+
+//! TODO: find where those belongs to
+u16 func_02015788(u16 param1);
+u8 func_020157c0(u8 param1, s32 param2);
+u8 func_020157f0(u8 param1, s32 param2);
+void func_02015820(VecFx32* param1, const VecFx32* param2, fx32 param3, fx16 param4, fx16 param5);
+void func_020158e8(fx32* param1, fx16* param2, fx16* param3, const VecFx32* param4, const VecFx32* param5);
+fx32 func_0201599c(fx32 param1, fx32 param2, fx32 param3, fx32 param4, fx32 param5);
+fx32 func_02015a18(fx32 param1, fx32 param2, fx32 param3, fx32 param4, fx32 param5, fx32 param6, fx32 param7);
+wchar_t func_02015af4(wchar_t c);
+bool func_02015b38(wchar_t c);
+bool func_02015c1c(wchar_t c);
+bool func_02015c84(u16 value, char* pDst, size_t size);
+bool func_02015d18(unk32 param1, wchar_t* param2, unk32 param3);
+bool func_02015dec(unk32 param1, wchar_t* param2, unk32 param3);
+void func_02015ea8(u32 resourceId, char* param2);
+fx32 func_02015ef8(GXOBJVRamModeChar mode);
+void func_02015f74(bool doSub, GXOamAttr* oam, unk32 param2, unk32 param3);
+bool func_02016004(const Vec2s* pPos, s32 param2);
+bool func_02016028(GXOamShape shape, const Vec2s* param2);
+void func_0201615c(Vec2s* param1, unk16 param2, unk32 param3);
+void func_02016250(void* pDst, const char* narcPath, const char* filename);
+void func_02016330(void* pDst, const char* pPath);

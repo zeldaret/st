@@ -1,6 +1,7 @@
 #include "Actor/ActorUnkFBRG.hpp"
 #include "CommonFuncs.hpp"
 #include "Course/Course.hpp"
+#include "Unknown/Common.hpp"
 #include "Unknown/UnkStruct_027e09a4.hpp"
 #include "math.hpp"
 #include "nitro/fx.h"
@@ -69,7 +70,7 @@ bool ActorUnkFBRG::Init(unk32 param1) {
     wchar_t idStr[3];
     idStr[0] = L'\0';
     idStr[2] = L'\0';
-    func_02015ea8(GET_PROFILE(ActorProfileUnkFBRG)->mActorId, idStr);
+    func_02015ea8(GET_PROFILE(ActorProfileUnkFBRG)->mActorId, (char*) idStr);
 
     char filename[0x20]; // = "Npc/[...].zcb"
     ((wchar_t*) filename)[0x10] = 0;

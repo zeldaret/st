@@ -304,6 +304,12 @@ static inline void* NNS_G3dGetTexDataByIdx(void* param1, u32 index) {
     return NULL;
 }
 
+// related to palettes
+typedef struct UnkG3DStruct3 {
+    /* 00 */ PAD(0x00, 0x0C);
+    /* 0C */ void* mUnk_0C;
+} UnkG3DStruct3;
+
 void NNS_G3dGeFlushBuffer();
 void NNS_G3dRenderObjSetCallBack(G3d_RenderObject*, G3d_CallbackFunction, s32, s32, s32);
 

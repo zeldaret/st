@@ -10,7 +10,7 @@ class UnkStruct_027e0d00_00;
 class MapObjectProfile_Derived2_20_Base_18 {
 public:
     /* 00 */ char mDrive[4];
-    /* 04 */ unk32 mUnk_04;
+    /* 04 */ unk16 mUnk_04;
     /* 08 */
 
     MapObjectProfile_Derived2_20_Base_18(); // func_02016620

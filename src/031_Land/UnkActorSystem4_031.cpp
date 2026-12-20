@@ -2,6 +2,7 @@
 #include "CommonFuncs.hpp"
 #include "Player/PlayerGet.hpp"
 #include "Render/ModelRender.hpp"
+#include "Unknown/Common.hpp"
 #include "nitro/types.h"
 
 #include <string.h>
@@ -27,7 +28,7 @@ void UnkActorSystem4::func_ov031_020f7864(ItemId itemId) {
     if (temp_r0 == 0x00) {
         strncpy((char*) idStr, "test", 4);
     } else {
-        func_02015ea8(temp_r0, idStr);
+        func_02015ea8(temp_r0, (char*) idStr);
     }
 
     pathBuffer[ARRAY_LEN(pathBuffer) - 1] = L'\0';

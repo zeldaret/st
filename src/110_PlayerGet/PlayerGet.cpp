@@ -570,7 +570,7 @@ void PlayerGet::vfunc_0C(const UnkStruct_PlayerGet_vfunc_0C_param1* param1) {
 
                     idStr[0] = L'\0';
                     idStr[2] = L'\0';
-                    func_02015ea8(niVar10, idStr);
+                    func_02015ea8(niVar10, (char*) idStr);
 
                     pathBuffer[ARRAY_LEN(pathBuffer) - 1] = '\0';
                     strncpy((char*) pathBuffer, "Player/get/", sizeof(pathBuffer) - 1);

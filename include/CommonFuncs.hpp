@@ -148,19 +148,11 @@ void func_0200137c(NNSiFndHeapHead*, unk32);
 // pop to frm heap
 void func_0200134c(NNSiFndHeapHead*, unk32);
 
-// returns Main or ExecWork
-HeapIndex func_02015338();
-
 void func_02015628(char*, char*, unk32, void*, size_t);
 void func_02015644(char*);
 void func_02015664(char*, unk32);
 void func_020156c8(char*, char*, unk32);
 void func_020156f4(char*);
-unk32 func_02015788(u16 param1);
-u8 func_020157c0(unk32 param1, unk32 param2);
-u8 func_020157f0(unk32 param1, unk32 param2);
-fx32 func_02015a18(u16, unk32, unk32, unk32, u16, unk32, unk32);
-void func_02015ea8(u32 resourceId, void*);
 void func_0201659c();
 unk16 func_02016958(VecFx32*, VecFx32*);
 void func_020169d4(VecFx32*, VecFx32*, unk16*, void*);
@@ -208,9 +200,9 @@ void func_02004d2c(unk32 param1, void* param2);
 void func_02001778(unk32 param1);
 void func_02003f98(unk32 param1, void* param2);
 void func_02005030(void* param1);
-void func_020158e8(unk32*, unk16*, unk16*, const VecFx32*, const VecFx32*);
 unk32 func_0200f428(void*, const char*);
 void func_02007430(unk32, unk32, u16*, unk32);
+UnkG3DStruct3* func_020164a0(void*);
 
 // overlay 0
 void func_ov000_02052238(void*, void*);

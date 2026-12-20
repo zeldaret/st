@@ -17,8 +17,8 @@ public:
     /* 0C */ size_t mFileSize;
     /* 10 */
 
-    FileLoaderBase(const char* param1) :
-        mpPath(param1),
+    FileLoaderBase(const char* pPath) :
+        mpPath(pPath),
         mpFile(NULL),
         mFileSize(0) {}
 
@@ -71,8 +71,8 @@ public:
     /* 00 (base) */
     /* 10 */
 
-    FileLoaderMounted(const char* param1) :
-        FileLoaderBase(param1) {}
+    FileLoaderMounted(const char* pPath) :
+        FileLoaderBase(pPath) {}
 
     // data_02043f40
     /* 00 */ virtual ~FileLoaderMounted() override;     // func_0201568c && func_02015698

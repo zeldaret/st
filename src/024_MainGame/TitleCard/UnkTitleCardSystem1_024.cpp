@@ -48,8 +48,8 @@ void UnkTitleCardSystem1::func_ov024_020cb284(unk32 param1, unk32 param2) {
 
     UnkStruct_func_02019590* puVar5 = data_0204a110.func_02019590(this->mUnk_004, this->vfunc_08());
 
-    s16 bitFieldVal2 = puVar5->c_b2;
-    s16 bitFieldVal1 = puVar5->c_b1;
+    s16 bitFieldVal2 = puVar5->unk_04_a_08;
+    s16 bitFieldVal1 = puVar5->unk_04_a_00;
 
     if (bitFieldVal1 == 0) {
         bitFieldVal1 = 0x100;
@@ -88,7 +88,7 @@ void UnkTitleCardSystem1::func_ov024_020cb284(unk32 param1, unk32 param2) {
 void UnkTitleCardSystem1::func_ov024_020cb490(SimpleWorkBuffer* pWorkBuf, unk32* param2) {
     UnkStruct_func_02019590* ptr = data_0204a110.func_02019590(this->mUnk_004, this->vfunc_08());
 
-    u16 arg7_val = ptr->e;
+    u16 arg7_val = ptr->unk_08_08;
     bool var_r2  = this->mUnk_010 == 1;
 
     if (this->mUnk_004 == 0x63) {
@@ -100,14 +100,14 @@ void UnkTitleCardSystem1::func_ov024_020cb490(SimpleWorkBuffer* pWorkBuf, unk32*
     ptr = data_0204a110.func_02019590(this->mUnk_004, this->vfunc_08());
 
     int x_div        = (this->mUnk_008->mUnk_04.unk_04 * 8) / 2;
-    int x            = (ptr->a - this->mUnk_018.mPos.x - x_div);
+    int x            = (ptr->unk_00_00 - this->mUnk_018.mPos.x - x_div);
     this->mUnk_060.x = x;
 
     int y_div        = (this->mUnk_008->mUnk_04.unk_08 * 8) / 2;
-    int y            = (ptr->b - this->mUnk_018.mPos.y - y_div);
+    int y            = (ptr->unk_02_00 - this->mUnk_018.mPos.y - y_div);
     this->mUnk_060.y = y;
 
-    this->mUnk_00C->mUnk_016 = ptr->d;
+    this->mUnk_00C->mUnk_016 = ptr->unk_08_00;
 }
 
 unk32 UnkTitleCardSystem1::vfunc_08() {

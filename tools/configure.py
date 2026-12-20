@@ -254,7 +254,7 @@ config.libs = [
             Object("Main/SimpleNARCLoader.cpp"),
             Object("Main/SimpleArchiveMount.cpp"),
             Object("Main/Files/FileLoader.cpp"),
-            Object("Main/System/code_02015788.cpp"),
+            Object("Main/code_02015788.cpp"),
             Object("Main/System/Random.cpp"),
             Object("Main/code_02016404.cpp"),
             Object("Main/MapObjectProfile_Derived2_20_Base_18.cpp"),

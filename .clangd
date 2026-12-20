@@ -28,6 +28,7 @@ Diagnostics:
     - "init_list_bad_dest_type"
     - "c99-designator"
     - "initializer_string_for_char_array_too_long"
+    - "character_too_large"
 Documentation:
   CommentFormat: Doxygen
 ---

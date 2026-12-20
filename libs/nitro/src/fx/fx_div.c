@@ -106,7 +106,7 @@ void FX_DivAsync(fx32 numer, fx32 denom) {
     REG_DIV.denom = (u32) denom;
 }
 
-s32 FX_DivS32(s32 numer, s32 denom) {
+fx32 FX_DivS32(s32 numer, s32 denom) {
     REG_DIV_CNT     = 0;
     REG_DIV.numerLo = numer;
     REG_DIV.denom   = (u32) denom;
@@ -115,7 +115,7 @@ s32 FX_DivS32(s32 numer, s32 denom) {
     return REG_DIV_RESULT;
 }
 
-s32 FX_ModS32(s32 numer, s32 denom) {
+fx32 FX_ModS32(s32 numer, s32 denom) {
     REG_DIV_CNT     = 0;
     REG_DIV.numerLo = numer;
     REG_DIV.denom   = (u32) denom;

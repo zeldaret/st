@@ -150,8 +150,10 @@ src/Main/Files/FileLoader.cpp:
     .text       start:0x02015518 end:0x02015788
     .data       start:0x02043f00 end:0x02043f8c
 
-src/Main/System/code_02015788.cpp:
+src/Main/code_02015788.cpp:
     .text       start:0x02015788 end:0x02016384
+    .rodata     start:0x0203e2b0 end:0x0203e330
+    .data       start:0x02043f8c end:0x02043f98
 
 src/Main/System/Random.cpp:
     .text       start:0x02016384 end:0x02016404

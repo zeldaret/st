@@ -212,17 +212,26 @@ public:
 
 //! TODO: is this real?
 struct UnkStruct_func_02019590 {
-    s16 a : 12;
-    s16 b : 12;
+    s16 unk_00_00 : 12;
+    u16 unk_00_12 : 2;
+    s16 unk_02_00 : 12;
+    u16 unk_02_12 : 2;
     union {
-        unk32 c_raw;
+        u16 unk_04;
         struct {
-            u16 c_b1 : 8;
-            u16 c_b2 : 8;
+            u16 unk_04_a_00 : 8;
+            u16 unk_04_a_08 : 8;
+        };
+        struct {
+            u16 unk_04_b_00 : 1;
+            u16 unk_04_b_07 : 7;
+            u16 unk_04_b_08 : 1;
+            u16 unk_04_b_09 : 7;
         };
     };
-    u16 d : 8;
-    u16 e : 4;
+    u16 unk_06;
+    u16 unk_08_00 : 8;
+    u16 unk_08_08 : 4;
 };
 
 class UnkStruct_0204a110 {
