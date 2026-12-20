@@ -819,8 +819,8 @@ _ZN17FileLoaderMounted13func_020164d4Ev kind:function(thumb,size=0x34) addr:0x02
 _ZN17FileLoaderMounted13func_02016508Ev kind:function(thumb,size=0x34) addr:0x02016508
 _ZN17FileLoaderMounted13func_0201653cEibb kind:function(thumb,size=0x60) addr:0x0201653c
 _Z13func_0201659cv kind:function(arm,size=0x14) addr:0x0201659c
-func_020165b0 kind:function(arm,size=0x50) addr:0x020165b0
-func_02016600 kind:function(arm,size=0x20) addr:0x02016600
+_ZN18UnkStruct_02049f0413func_020165b0Ev kind:function(arm,size=0x50) addr:0x020165b0
+_ZN18UnkStruct_02049f0413func_02016600Ej kind:function(arm,size=0x20) addr:0x02016600
 _ZN36MapObjectProfile_Derived2_20_Base_18C1Ev kind:function(arm,size=0x3c) addr:0x02016620
 _ZN36MapObjectProfile_Derived2_20_Base_18D1Ev kind:function(arm,size=0x20) addr:0x0201665c
 _ZN12LinkListImplC2Ev kind:function(arm,size=0xc) addr:0x0201667c
@@ -2203,7 +2203,7 @@ __sinit_SysTime.cpp kind:function(arm,size=0x34) addr:0x0203d9a8 local
 __sinit_SysHWController.cpp kind:function(arm,size=0x34) addr:0x0203d9dc local
 __sinit_SysLang.cpp kind:function(arm,size=0x30) addr:0x0203da10 local
 __sinit_0203da40 kind:function(arm,size=0x4) addr:0x0203da40
-__sinit_0203da44 kind:function(arm,size=0x34) addr:0x0203da44
+__sinit_MapObjectProfile_Derived2_20_Base_18.cpp kind:function(arm,size=0x34) addr:0x0203da44 local
 __sinit_0203da78 kind:function(arm,size=0x34) addr:0x0203da78
 __sinit_0203daac kind:function(arm,size=0x50) addr:0x0203daac
 __sinit_0203dafc kind:function(arm,size=0x50) addr:0x0203dafc
@@ -2333,7 +2333,7 @@ data_020431b8 kind:data(any) addr:0x020431b8
 .p__sinit_SysHWController.cpp kind:data(word) addr:0x020431e0 local
 .p__sinit_SysLang.cpp kind:data(word) addr:0x020431e4 local
 .p__sinit_0203da40 kind:data(word) addr:0x020431e8
-.p__sinit_0203da44 kind:data(word) addr:0x020431ec
+.p__sinit_MapObjectProfile_Derived2_20_Base_18.cpp kind:data(word) addr:0x020431ec local
 .p__sinit_0203da78 kind:data(word) addr:0x020431f0
 .p__sinit_0203daac kind:data(word) addr:0x020431f4
 .p__sinit_0203dafc kind:data(word) addr:0x020431f8
@@ -2756,8 +2756,8 @@ _ZGVN14StaticInstanceI7SysLangE9sInstanceE kind:bss addr:0x02049bdc
 _ZN14StaticInstanceI7SysLangE9sInstanceE kind:bss addr:0x02049be0
 gRandom kind:bss addr:0x02049be4
 data_02049bfc kind:bss addr:0x02049bfc local
-data_02049f00 kind:bss addr:0x02049f00
-data_02049f04 kind:bss addr:0x02049f04
+_ZGVN14StaticInstanceI18UnkStruct_02049f04E9sInstanceE kind:bss addr:0x02049f00
+_ZN14StaticInstanceI18UnkStruct_02049f04E9sInstanceE kind:bss addr:0x02049f04
 data_02049f88 kind:bss addr:0x02049f88
 data_02049f8c kind:bss addr:0x02049f8c
 data_0204a050 kind:bss addr:0x0204a050

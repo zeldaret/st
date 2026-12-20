@@ -819,8 +819,8 @@ _ZN17FileLoaderMounted13func_020164d4Ev kind:function(thumb,size=0x34) addr:0x02
 _ZN17FileLoaderMounted13func_02016508Ev kind:function(thumb,size=0x34) addr:0x02016508
 _ZN17FileLoaderMounted13func_0201653cEibb kind:function(thumb,size=0x60) addr:0x0201653c
 _Z13func_0201659cv kind:function(arm,size=0x14) addr:0x0201659c
-func_020165b0 kind:function(arm,size=0x50) addr:0x020165b0
-func_02016600 kind:function(arm,size=0x20) addr:0x02016600
+_ZN18UnkStruct_02049f0413func_020165b0Ev kind:function(arm,size=0x50) addr:0x020165b0
+_ZN18UnkStruct_02049f0413func_02016600Ej kind:function(arm,size=0x20) addr:0x02016600
 _ZN36MapObjectProfile_Derived2_20_Base_18C1Ev kind:function(arm,size=0x3c) addr:0x02016620
 _ZN36MapObjectProfile_Derived2_20_Base_18D1Ev kind:function(arm,size=0x20) addr:0x0201665c
 _ZN12LinkListImplC2Ev kind:function(arm,size=0xc) addr:0x0201667c
@@ -2758,7 +2758,7 @@ _ZN14StaticInstanceI7SysLangE9sInstanceE kind:bss addr:0x02049be0
 gRandom kind:bss addr:0x02049be4
 data_02049bfc kind:bss addr:0x02049bfc
 data_02049f00 kind:bss addr:0x02049f00
-data_02049f04 kind:bss addr:0x02049f04
+_ZN14StaticInstanceI18UnkStruct_02049f04E9sInstanceE kind:bss addr:0x02049f04
 data_02049f88 kind:bss addr:0x02049f88
 data_02049f8c kind:bss addr:0x02049f8c
 data_0204a050 kind:bss addr:0x0204a050

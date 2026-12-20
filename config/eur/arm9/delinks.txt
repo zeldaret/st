@@ -167,7 +167,11 @@ src/Main/code_02016404.cpp:
     .bss        start:0x02049bfc end:0x02049f00
 
 src/Main/MapObjectProfile_Derived2_20_Base_18.cpp:
+    complete
     .text       start:0x020165b0 end:0x0201667c
+    .bss        start:0x02049f00 end:0x02049f88
+    .init       start:0x0203da44 end:0x0203da78
+    .ctor       start:0x020431ec end:0x020431f0
 
 src/Main/LinkList.cpp:
     complete
