@@ -132,7 +132,6 @@ void func_0200eab0(G3d_Model*, unk32, unk32);
 void func_0200ef5c(G3d_Model*, unk32);
 void func_0200ef9c(G3d_Model*, unk32);
 UnkResourceStruct2* func_0200f05c(G3d_NameList*, char*);
-void func_02015300(UnkStruct_PlayerGet_50*);
 s32 func_0202936c(void*, unk32, unk32);
 s32 func_020291e8(void*, unk32, unk32);
 void func_020291a4(void*, void*, void*);

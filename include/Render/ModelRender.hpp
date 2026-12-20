@@ -139,10 +139,11 @@ public:
     unk32 func_ov000_02057ef4();
 };
 
+// this seems to be some kind of animation player?
 class UnkStruct_PlayerGet_50 {
 public:
-    /* 00 */ unk16 mUnk_00;
-    /* 02 */ unk16 mUnk_02;
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u16 mUnk_02;
     /* 04 */ fx32 mUnk_04;
     /* 08 */ fx32 mUnk_08;
     /* 0C */ fx32 mUnk_0C;
@@ -150,10 +151,18 @@ public:
     /* 14 */ unk32 mUnk_14;
     /* 18 */
 
+    // itcm
     bool func_01ff8fa8();
-    unk32 func_02015054(unk32 param1, unk32 param2);
-    unk32 func_02015080(unk32 param1);
-    unk32 func_02015244();
+
+    // main
+    void func_02015030();
+    void func_02015054(unk32 param1, unk32 param2);
+    bool func_02015080(unk32 param1) const;
+    bool func_02015244();
+    void func_02015284();
+    void func_02015300();
+
+    static void func_02015008(u32* param1, u32 param2);
 };
 
 class UnkSystem5 {

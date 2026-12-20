@@ -130,10 +130,11 @@ src/Main/System/SysLang.cpp:
     .bss        start:0x02049bdc end:0x02049be4
 
 src/Main/UnkStruct_PlayerGet_50.cpp:
-    .text       start:0x02015008 end:0x02015348
+    complete
+    .text       start:0x02015008 end:0x02015338
 
 src/Main/code_02015348.cpp:
-    .text       start:0x02015348 end:0x02015518
+    .text       start:0x02015338 end:0x02015518
 
 src/Main/Files/FileLoader.cpp:
     complete
