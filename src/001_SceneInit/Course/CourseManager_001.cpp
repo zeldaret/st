@@ -76,7 +76,7 @@ void CourseManager::func_ov001_020b7830(const EntranceInfo* param1) {
     sp80[ARRAY_LEN(sp80) - 1] = L'\0';
     OS_SNPrintf((char*) sp80, sizeof(sp80), "Map/%s/course.bin", pEntry->name);
 
-    SimpleArchiveMount sp70((char*) sp80, 0x01);
+    SimpleArchiveMount sp70((char*) sp80, true);
     sp70.func_020154ec("MCS");
 
     bool isCS = true;
@@ -125,7 +125,7 @@ void CourseManager::func_ov001_020b7830(const EntranceInfo* param1) {
 
         OS_SNPrintf((char*) sp30, sizeof(sp30), "Map/%s/course.bin", data_027e09a0->GetCourseEntry(pEntry->unk_21)->name);
 
-        SimpleArchiveMount sp20((const char*) sp30, 0x01);
+        SimpleArchiveMount sp20((const char*) sp30, true);
         sp20.func_020154ec("MCT");
         this->func_ov001_020b7b38(pEntry, pUnk1);
     } else {

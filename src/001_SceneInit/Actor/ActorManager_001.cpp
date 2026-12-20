@@ -119,7 +119,7 @@ void ActorManager::func_ov001_020bb018(ZOBHeader* pHeader) {
             this->mUnk_14.func_ov000_0205fc20(0x5D, 0x22, NULL, 0);
 
             {
-                TextureLoader auStack_28("Npc/Tex.bin", 1);
+                TextureLoader auStack_28("Npc/Tex.bin", true);
                 auStack_28.func_ov000_02059270(0x07, "zdf_sw_trace", 0x39200000);
                 auStack_28.func_ov000_02059270(0x08, "zdf_sword02", 0x19150000);
                 auStack_28.func_ov000_02059270(0x0A, "whip", 0x28000000);
@@ -163,25 +163,25 @@ void ActorManager::func_ov001_020bb018(ZOBHeader* pHeader) {
             }
 
             if (pLoadedOverlays[OverlaySlot_8] == OverlayIndex_Tower) {
-                TextureLoader auStack_3c("Screen/tex2d.bin", 1);
+                TextureLoader auStack_3c("Screen/tex2d.bin", true);
                 auStack_3c.func_ov000_02059270(0x34, "baloon", 0x28A00000);
                 auStack_3c.func_ov000_02059270(0x35, "dot", 0x28000000);
             }
 
             if (pLoadedOverlays[OverlaySlot_8] == OverlayIndex_BossDeago) {
-                TextureLoader auStack_50("Screen/tex2d.bin", 1);
+                TextureLoader auStack_50("Screen/tex2d.bin", true);
                 auStack_50.func_ov000_02059270(0x30, "deagohit", 0x29200000);
                 auStack_50.func_ov000_02059270(0x31, "deagotarget", 0x29200000);
             }
 
             if (pLoadedOverlays[OverlaySlot_8] == OverlayIndex_BossLast2) {
-                TextureLoader auStack_64("Screen/tex2d.bin", 1);
+                TextureLoader auStack_64("Screen/tex2d.bin", true);
                 auStack_64.func_ov000_02059270(0x32, "zeldahit", 0x29200000);
                 char* str = "zeldatarget";
                 auStack_64.func_ov000_02059270(0x33, str, 0x2D200000);
             }
         } else if (data_027e09a4->IsTrain()) {
-            TextureLoader auStack_78("Npc/Tex.bin", 1);
+            TextureLoader auStack_78("Npc/Tex.bin", true);
             auStack_78.func_ov000_02059270(0x12, "rupy0", 0x2D200000);
             auStack_78.func_ov000_02059288(0x13, "rupy1", 0x12);
             auStack_78.func_ov000_02059288(0x14, "rupy2", 0x12);

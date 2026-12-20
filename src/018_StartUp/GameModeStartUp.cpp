@@ -156,7 +156,7 @@ GameModeStartUp::GameModeStartUp() {
     data_0204a110.func_ov018_020c5300();
 
     if (data_ov018_020c5bc0 == 0) {
-        SimpleArchiveMount stack_narc("Screen/Bg/Nlogo.bin", 1);
+        SimpleArchiveMount stack_narc("Screen/Bg/Nlogo.bin", true);
         stack_narc.func_020154ec("NLG");
         ScreenLoader stack_allrights("NLG:AllRights");
         ScreenLoader stack_logo("NLG:Nlogo");

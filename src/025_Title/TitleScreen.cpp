@@ -53,7 +53,7 @@ TitleScreen::TitleScreen() :
     strncpy((char*) acStack_54 + len, path, sizeof(acStack_54) - len - 1);
 
     {
-        TextureLoader auStack_68((char*) acStack_54, 1);
+        TextureLoader auStack_68((char*) acStack_54, true);
         auStack_68.func_ov000_02059270(0x3E, "title", 0x32500000);
     }
 

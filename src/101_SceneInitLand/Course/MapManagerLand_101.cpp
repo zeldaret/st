@@ -36,7 +36,7 @@ MapManagerLand::MapManagerLand(CourseManager* pCourseMgr) :
 MapManagerLand::~MapManagerLand() {
     for (int i = 0; i < this->mUnk_1D4; i++) {
         if (this->mUnk_160[i] != NULL) {
-            this->mUnk_160[i]->Destroy();
+            this->mUnk_160[i]->UnloadArchive();
             DELETE(this->mUnk_160[i]);
         }
 
