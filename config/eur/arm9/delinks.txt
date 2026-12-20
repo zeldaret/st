@@ -156,7 +156,9 @@ src/Main/code_02015788.cpp:
     .data       start:0x02043f8c end:0x02043f98
 
 src/Main/System/Random.cpp:
+    complete
     .text       start:0x02016384 end:0x02016404
+    .bss        start:0x02049be4 end:0x02049bfc
 
 src/Main/code_02016404.cpp:
     .text       start:0x02016404 end:0x020165b0
