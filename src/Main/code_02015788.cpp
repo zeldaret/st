@@ -6,6 +6,7 @@
 #include "nitro/gx/gx_obj.h"
 #include "nitro/gx/gx_vram.h"
 #include "nitro/types.h"
+#include "nns/g2d/g2d.h"
 
 #include <string.h>
 
@@ -111,34 +112,22 @@ fx32 func_0201599c(fx32 param1, fx32 param2, fx32 param3, fx32 param4, fx32 para
 }
 
 fx32 func_02015a18(fx32 param1, fx32 param2, fx32 param3, fx32 param4, fx32 param5, fx32 param6, fx32 param7) {
-    fx32 temp_r0_2;
-    fx32 temp_r1;
-    fx32 temp_r3_2;
-    fx32 temp_r4;
-    fx32 temp_r5;
-    fx32 temp_r7;
-    fx32 mul1;
-    fx32 mul2;
-    fx32 mul3;
-    fx32 mul4;
-    fx32 mul5;
+    fx32 temp_r4   = param1 - param2;
+    fx32 temp_r0_2 = FX_Div(temp_r4, param5 - param2);
+    fx32 value1    = FX_MUL(temp_r0_2, temp_r0_2);
+    fx32 temp_r7   = value1 - temp_r0_2;
 
-    temp_r4   = param1 - param2;
-    temp_r0_2 = FX_Div(temp_r4, param5 - param2);
+    param5 = temp_r0_2 * 2;
+    (void) ((f32) param5);
 
-    mul5      = FX_MUL(temp_r0_2, temp_r0_2);
-    temp_r3_2 = temp_r0_2 * 2;
-    temp_r7   = mul5 - temp_r0_2;
+    fx32 temp_r1 = FX_MUL(param5, temp_r7);
+    temp_r1 -= value1;
 
-    mul3    = FX_MUL(param4, temp_r7);
-    mul4    = FX_MUL(param7, temp_r7);
-    temp_r1 = FX_MUL(temp_r3_2, temp_r7);
-    temp_r5 = FX_MUL(temp_r0_2, param4) - (param4 + mul3 + mul4);
+    fx32 temp_r5 = param4 + FX_MUL(param4, temp_r7) + FX_MUL(param7, temp_r7);
+    param4       = FX_MUL(temp_r0_2, param4);
+    param4 -= temp_r5;
 
-    mul2 = FX_MUL(temp_r4, temp_r5);
-    mul1 = FX_MUL(temp_r1, param3 - param6);
-
-    return param3 + mul1 - mul2;
+    return param3 + FX_MUL(temp_r1, param3 - param6) - FX_MUL(temp_r4, param4);
 }
 
 static const wchar_t data_0203e2b0[] = {
@@ -461,5 +450,5 @@ void func_02016250(void* pDst, const char* narcPath, const char* filename) {
 
 void func_02016330(void* pDst, const char* pPath) {
     FileLoaderMounted loader(pPath);
-    MI_CpuCopy16(func_020164a0(&loader)->mUnk_0C, pDst, 0x200);
+    MI_CpuCopy16(loader.func_020164a0()->unk_0C, pDst, 0x200);
 }

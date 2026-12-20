@@ -4,6 +4,7 @@
 #include "System/SysNew.hpp"
 #include "WorkBuffer.hpp"
 #include "global.h"
+#include "nns/g2d/g2d.h"
 #include "types.h"
 
 class FileLoaderBase {
@@ -77,6 +78,17 @@ public:
     // data_02043f40
     /* 00 */ virtual ~FileLoaderMounted() override;     // func_0201568c && func_02015698
     /* 08 */ virtual void* Load(unk32 param1) override; // func_020156ac
+
+    // main
+    bool func_02016404();
+    UnkG2DStruct2* func_0201641c(UnkG2DCallback1 callback);
+    UnkG2DStruct2* func_0201644c();
+    UnkG2DStruct2* func_02016480();
+    UnkG2DStruct2* func_02016490();
+    UnkG2DStruct2* func_020164a0();
+    UnkG2DStruct2* func_020164d4();
+    UnkG2DStruct2* func_02016508();
+    s32 func_0201653c(s32 param1, bool doSub, bool param3);
 };
 
 // file loader that can only allocate on Main or ExecWork

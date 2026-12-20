@@ -148,12 +148,6 @@ void func_0200137c(NNSiFndHeapHead*, unk32);
 // pop to frm heap
 void func_0200134c(NNSiFndHeapHead*, unk32);
 
-void func_02015628(char*, char*, unk32, void*, size_t);
-void func_02015644(char*);
-void func_02015664(char*, unk32);
-void func_020156c8(char*, char*, unk32);
-void func_020156f4(char*);
-void func_0201659c();
 unk16 func_02016958(VecFx32*, VecFx32*);
 void func_020169d4(VecFx32*, VecFx32*, unk16*, void*);
 bool func_02016ae0(VecFx32*, VecFx32*, UnkAngleStruct, unk32, unk32);
@@ -202,7 +196,6 @@ void func_02003f98(unk32 param1, void* param2);
 void func_02005030(void* param1);
 unk32 func_0200f428(void*, const char*);
 void func_02007430(unk32, unk32, u16*, unk32);
-UnkG3DStruct3* func_020164a0(void*);
 
 // overlay 0
 void func_ov000_02052238(void*, void*);

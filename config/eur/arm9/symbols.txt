@@ -809,16 +809,16 @@ _Z13func_0201615cP5Vec2ssi kind:function(arm,size=0xf4) addr:0x0201615c
 _Z13func_02016250PvPKcS1_ kind:function(arm,size=0xe0) addr:0x02016250
 _Z13func_02016330PvPKc kind:function(arm,size=0x54) addr:0x02016330
 _ZN6Random4InitEv kind:function(arm,size=0x80) addr:0x02016384
-func_02016404 kind:function(thumb,size=0x18) addr:0x02016404
-func_0201641c kind:function(thumb,size=0x30) addr:0x0201641c
-func_0201644c kind:function(thumb,size=0x34) addr:0x0201644c
-func_02016480 kind:function(thumb,size=0x10) addr:0x02016480
-func_02016490 kind:function(thumb,size=0x10) addr:0x02016490
-func_020164a0 kind:function(thumb,size=0x34) addr:0x020164a0
-func_020164d4 kind:function(thumb,size=0x34) addr:0x020164d4
-func_02016508 kind:function(thumb,size=0x34) addr:0x02016508
-func_0201653c kind:function(thumb,size=0x60) addr:0x0201653c
-func_0201659c kind:function(arm,size=0x14) addr:0x0201659c
+_ZN17FileLoaderMounted13func_02016404Ev kind:function(thumb,size=0x18) addr:0x02016404
+_ZN17FileLoaderMounted13func_0201641cEPFvPvPP13UnkG2DStruct2E kind:function(thumb,size=0x30) addr:0x0201641c
+_ZN17FileLoaderMounted13func_0201644cEv kind:function(thumb,size=0x34) addr:0x0201644c
+_ZN17FileLoaderMounted13func_02016480Ev kind:function(thumb,size=0x10) addr:0x02016480
+_ZN17FileLoaderMounted13func_02016490Ev kind:function(thumb,size=0x10) addr:0x02016490
+_ZN17FileLoaderMounted13func_020164a0Ev kind:function(thumb,size=0x34) addr:0x020164a0
+_ZN17FileLoaderMounted13func_020164d4Ev kind:function(thumb,size=0x34) addr:0x020164d4
+_ZN17FileLoaderMounted13func_02016508Ev kind:function(thumb,size=0x34) addr:0x02016508
+_ZN17FileLoaderMounted13func_0201653cEibb kind:function(thumb,size=0x60) addr:0x0201653c
+_Z13func_0201659cv kind:function(arm,size=0x14) addr:0x0201659c
 func_020165b0 kind:function(arm,size=0x50) addr:0x020165b0
 func_02016600 kind:function(arm,size=0x20) addr:0x02016600
 _ZN36MapObjectProfile_Derived2_20_Base_18C1Ev kind:function(arm,size=0x3c) addr:0x02016620
@@ -2755,7 +2755,7 @@ _ZN14StaticInstanceI15SysHWControllerE9sInstanceE kind:bss addr:0x02049bd4
 _ZGVN14StaticInstanceI7SysLangE9sInstanceE kind:bss addr:0x02049bdc
 _ZN14StaticInstanceI7SysLangE9sInstanceE kind:bss addr:0x02049be0
 gRandom kind:bss addr:0x02049be4
-data_02049bfc kind:bss addr:0x02049bfc
+data_02049bfc kind:bss addr:0x02049bfc local
 data_02049f00 kind:bss addr:0x02049f00
 data_02049f04 kind:bss addr:0x02049f04
 data_02049f88 kind:bss addr:0x02049f88

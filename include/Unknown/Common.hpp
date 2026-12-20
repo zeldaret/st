@@ -1453,3 +1453,4 @@ bool func_02016028(GXOamShape shape, const Vec2s* param2);
 void func_0201615c(Vec2s* param1, unk16 param2, unk32 param3);
 void func_02016250(void* pDst, const char* narcPath, const char* filename);
 void func_02016330(void* pDst, const char* pPath);
+void func_0201659c(void);

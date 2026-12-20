@@ -151,6 +151,7 @@ src/Main/Files/FileLoader.cpp:
     .data       start:0x02043f00 end:0x02043f8c
 
 src/Main/code_02015788.cpp:
+    complete
     .text       start:0x02015788 end:0x02016384
     .rodata     start:0x0203e2b0 end:0x0203e330
     .data       start:0x02043f8c end:0x02043f98
@@ -161,7 +162,9 @@ src/Main/System/Random.cpp:
     .bss        start:0x02049be4 end:0x02049bfc
 
 src/Main/code_02016404.cpp:
+    complete
     .text       start:0x02016404 end:0x020165b0
+    .bss        start:0x02049bfc end:0x02049f00
 
 src/Main/MapObjectProfile_Derived2_20_Base_18.cpp:
     .text       start:0x020165b0 end:0x0201667c
