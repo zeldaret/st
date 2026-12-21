@@ -2149,13 +2149,13 @@ from:0x02017644 kind:arm_call_thumb to:0x020164a0 module:main
 from:0x02017654 kind:load to:0x02043f98 module:main
 from:0x02017658 kind:load to:0x02043fa0 module:main
 from:0x0201765c kind:load to:0x02043fa8 module:main
-from:0x02017678 kind:load to:0x02043fd4 module:main
-from:0x02017694 kind:load to:0x02043fd4 module:main
+from:0x02017678 kind:load to:0x02043fcc module:main add:0x8
+from:0x02017694 kind:load to:0x02043fcc module:main add:0x8
 from:0x020176e0 kind:arm_call to:0x01ffb714 module:itcm
 from:0x020176ec kind:arm_call to:0x01ff9258 module:itcm
 from:0x0201775c kind:arm_call to:0x01ffb714 module:itcm
 from:0x02017768 kind:arm_call to:0x01ff9258 module:itcm
-from:0x020177ac kind:load to:0x02043ff0 module:main
+from:0x020177ac kind:load to:0x02043fe8 module:main add:0x8
 from:0x020177bc kind:arm_call to:0x02011ff4 module:main
 from:0x020178ac kind:arm_call to:0x01ff9258 module:itcm
 from:0x02017904 kind:arm_call to:0x01ff9258 module:itcm

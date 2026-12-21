@@ -292,6 +292,7 @@ void func_ov000_0205ca34();
 void func_ov000_02088834(void*, void*, UnkAngleStruct);
 bool func_ov000_0205d478(int /* PlayerType */ playerType, u16 param2);
 unk32 func_ov000_0205ac70(FileLoaderBuffer*, const char*);
+bool func_ov000_0205ae38(VecFx32*, VecFx32*);
 
 // overlay 1
 BOOL ZMB_020ba350(ZMBFileInfos* pFileInfos, u8 param2, MapManagerBase* pDst);

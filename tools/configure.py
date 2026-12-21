@@ -264,7 +264,6 @@ config.libs = [
             Object("Main/code_02016edc.cpp"),
             Object("Main/ScreenLoader.cpp"),
             Object("Main/code_02017660.cpp"),
-            Object("Main/code_02017c3c.cpp"),
             Object("Main/func_02017ea4.cpp"),
             Object("Main/Game/GameModeBase.cpp"),
             Object("Main/UnkStruct_0204a060.cpp"),
