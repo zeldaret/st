@@ -526,7 +526,7 @@ data_ov094_02176140 kind:data(any) addr:0x02176140
 data_ov094_0217614c kind:data(any) addr:0x0217614c
 data_ov094_0217617c kind:data(any) addr:0x0217617c
 data_ov094_02176184 kind:data(any) addr:0x02176184
-data_ov094_02176190 kind:data(any) addr:0x02176190
+data_ov094_02176190_eur1 kind:data(any) addr:0x02176190
 data_ov094_021761c0 kind:data(any) addr:0x021761c0
 data_ov094_02176200 kind:data(any) addr:0x02176200
 data_ov094_02176248 kind:data(any) addr:0x02176248 ambiguous
@@ -714,9 +714,6 @@ data_ov094_021783f8 kind:data(any) addr:0x021783f8
 _ZTV22MapObjectUnkWDSTBase_2 kind:data(any) addr:0x02178410
 _ZTV23MapObjectProfileUnkWDST kind:data(any) addr:0x0217841c
 _ZTV16MapObjectUnkWDST kind:data(any) addr:0x02178438
-_ZTV16MapObjectUnkWDST kind:data(any) addr:0x02178494
-_ZTV16MapObjectUnkWDST kind:data(any) addr:0x021784a0
-_ZTV16MapObjectUnkWDST kind:data(any) addr:0x021784d0
 data_ov094_021784ec kind:data(any) addr:0x021784ec
 data_ov094_02178508 kind:data(any) addr:0x02178508
 data_ov094_02178524 kind:data(any) addr:0x02178524

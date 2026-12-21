@@ -707,9 +707,6 @@ data_ov094_0217a4d8 kind:data(any) addr:0x0217a4d8
 _ZTV22MapObjectUnkWDSTBase_2 kind:data(any) addr:0x0217a4f0
 _ZTV23MapObjectProfileUnkWDST kind:data(any) addr:0x0217a4fc
 _ZTV16MapObjectUnkWDST kind:data(any) addr:0x0217a518
-_ZTV16MapObjectUnkWDST kind:data(any) addr:0x0217a574
-_ZTV16MapObjectUnkWDST kind:data(any) addr:0x0217a580
-_ZTV16MapObjectUnkWDST kind:data(any) addr:0x0217a5b0
 data_ov094_0217a5cc kind:data(any) addr:0x0217a5cc
 data_ov094_0217a5e8 kind:data(any) addr:0x0217a5e8
 data_ov094_0217a604 kind:data(any) addr:0x0217a604

@@ -713,9 +713,6 @@ data_ov094_021781f8 kind:data(any) addr:0x021781f8
 _ZTV22MapObjectUnkWDSTBase_2 kind:data(any) addr:0x02178210
 _ZTV23MapObjectProfileUnkWDST kind:data(any) addr:0x0217821c
 _ZTV16MapObjectUnkWDST kind:data(any) addr:0x02178238
-_ZTV16MapObjectUnkWDST kind:data(any) addr:0x02178294
-_ZTV16MapObjectUnkWDST kind:data(any) addr:0x021782a0
-_ZTV16MapObjectUnkWDST kind:data(any) addr:0x021782d0
 data_ov094_021782ec kind:data(any) addr:0x021782ec
 data_ov094_02178308 kind:data(any) addr:0x02178308
 data_ov094_02178324 kind:data(any) addr:0x02178324
@@ -804,7 +801,7 @@ data_ov094_021793e8 kind:bss addr:0x021793c4
 data_ov094_021793cc kind:bss addr:0x021793cc
 _ZN15ProfileInstanceI23MapObjectProfileUnkWDSTE8sProfileE kind:bss addr:0x021793d8
 data_ov094_021794cc kind:bss addr:0x021794ac
-data_ov094_021794cc kind:bss addr:0x021794cc
+data_ov094_021794cc_usa kind:bss addr:0x021794cc
 data_ov094_021794d0 kind:bss addr:0x021794d0
 data_ov094_021794dc kind:bss addr:0x021794dc
 data_ov094_021794e8 kind:bss addr:0x021794e8
