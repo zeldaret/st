@@ -116,7 +116,7 @@ src/094_Land2/MapObject/MapObjectUnkCLMN.cpp:
     .bss        start:0x021792c0 end:0x021793c4
 
 src/094_Land2/MapObject/MapObjectUnkWDST.cpp:
-    .text       start:0x021719b8 end:0x021738b8
+    .text       start:0x021719b8 end:0x02173948
     .init       start:0x02176b9c end:0x02176c24
     .ctor       start:0x02176ea0 end:0x02176ea4
     .bss        start:0x021793c4 end:0x02179518
