@@ -322,7 +322,7 @@ from:0x02157904 kind:arm_call to:0x02154e50 module:overlay(86)
 from:0x02157944 kind:arm_call to:0x02098b08 module:overlay(0)
 from:0x02157950 kind:load to:0x027e0cd8 module:dtcm
 from:0x02157954 kind:load to:0x027e0ce0 module:dtcm
-from:0x02157958 kind:load to:0x02049b52 module:main
+from:0x02157958 kind:load to:0x02049b18 add:0x3a module:main
 from:0x0215795c kind:load to:0x027e09bc module:dtcm
 from:0x02157968 kind:load to:0x0215f83c module:overlay(86)
 from:0x0215796c kind:load to:0x0215f824 module:overlay(86)

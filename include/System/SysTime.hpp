@@ -1,7 +1,7 @@
 #pragma once
 
-#include "global.h"
-#include "types.h"
+#include <nitro/os.h>
+#include <nitro/rtc.h>
 
 union Date {
     struct {
@@ -40,18 +40,18 @@ union Date {
     }
 };
 
-class UnkStruct_02049bac {
+class SysTime {
 public:
-    /* 00 */ unk32 mUnk_00;
-    /* 04 */ unk32 mUnk_04;
-    /* 08 */ unk32 mUnk_08;
+    /* 00 */ RTCDate mDate;
+    /* 10 */ RTCTime mTime;
+    /* 1C */ OSTime mTick;
+    /* 24 */
 
-    UnkStruct_02049bac();
-    ~UnkStruct_02049bac();
+    SysTime();
 
-    void func_02014a34(Date* param1);
+    void GetDate(Date* param1);
     u64 func_02014b00();
 };
 
 // some time system?
-extern UnkStruct_02049bac data_02049bac;
+#define gTime StaticInstance<SysTime>::sInstance

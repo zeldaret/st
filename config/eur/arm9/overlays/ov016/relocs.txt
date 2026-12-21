@@ -52,7 +52,7 @@ from:0x020b6960 kind:arm_call to:0x020b6998 module:overlay(16)
 from:0x020b696c kind:arm_call to:0x020b6998 module:overlay(16)
 from:0x020b697c kind:arm_call to:0x02014478 module:main
 from:0x020b6990 kind:load to:0x020b51b8 module:overlay(0)
-from:0x020b6994 kind:load to:0x02049b52 module:main
+from:0x020b6994 kind:load to:0x02049b18 add:0x3a module:main
 from:0x020b69bc kind:arm_call to:0x0206c608 module:overlay(0)
 from:0x020b69c4 kind:load to:0x020b51b8 module:overlay(0)
 from:0x020b6a00 kind:arm_call to:0x02076b00 module:overlay(0)

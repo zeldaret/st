@@ -40,7 +40,7 @@ bool UnkStruct_0204a060::func_020183d4(bool param1, GameModeCreateCallback creat
 }
 
 GameModeFileSelect* UnkStruct_0204a060::func_02018424(void) {
-    data_02049ba0.func_020148d0(OverlayIndex_MainSelect);
+    gOverlayManager.func_020148d0(OverlayIndex_MainSelect);
     return GameModeFileSelect::Create();
 }
 

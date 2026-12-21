@@ -107,8 +107,8 @@ public:
     bool func_ov017_020c2f88(GameSaveSlot* param1);
     bool func_ov017_020c3040(GameSaveSlot* param1, unk32 param2);
 
-    static void func_ov017_020c2b68(u16 param1);
-    static void func_ov017_020c2fc4(u16 param1);
+    static void func_ov017_020c2b68(u32 param1);
+    static void func_ov017_020c2fc4(u32 param1);
 
     // overlay 19
     void func_ov019_020d08fc(unk32 param1, PTMF<SaveFile>::PTMFCallback param2);
@@ -118,8 +118,8 @@ public:
     void func_ov019_020d0ae0(unk32 param1);
     void func_ov001_020ba858(void);
 
-    static void func_ov019_020d086c(u16 param1);
-    static void func_ov019_020d0a2c(u16 param1);
+    static void func_ov019_020d086c(u32 param1);
+    static void func_ov019_020d0a2c(u32 param1);
 };
 
 extern SaveManager gSaveManager;

@@ -227,7 +227,7 @@ void MapManagerBase::func_ov001_020b88ec() {
     gpActorManager->func_ov001_020bb7f0();
     data_027e095c->func_ov000_020592ec();
     data_027e09c0->func_ov001_020be400();
-    this->mMapArcLoader.Destroy();
+    this->mMapArcLoader.UnloadArchive();
 
     if (this->mUnk_128 & 0x200) {
         func_ov089_02165c34(&data_ov089_02171540);

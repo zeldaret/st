@@ -15,6 +15,6 @@ extern "C" void NitroStartUp() {
     OS_EnableIrq();
     OS_EnableInterrupts();
     FS_Init(1);
-    data_02049ba0.Load(OverlaySlot_4, OverlayIndex_StartUp);
+    gOverlayManager.Load(OverlaySlot_4, OverlayIndex_StartUp);
     func_ov018_020c4e8c();
 }

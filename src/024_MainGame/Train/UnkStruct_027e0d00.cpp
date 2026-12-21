@@ -41,7 +41,7 @@ unk32 UnkStruct_027e0d00::func_ov024_020d485c(unk32 param1, unk32 param2) {
         case 2:
             return data_ov024_020d763c[param1];
         case 3:
-            return func_02012fc4(data_ov024_020d762c[param1]);
+            return HeapManager::GetAlignedSize(data_ov024_020d762c[param1]);
         default:
             break;
     }
@@ -152,7 +152,7 @@ unk32 UnkStruct_027e0d00::func_ov024_020d4b9c(unk32 param1) {
 }
 
 void UnkStruct_027e0d00::func_ov024_020d4bf8() {
-    TextureLoader auStack_20("Npc/Tex.bin", 1);
+    TextureLoader auStack_20("Npc/Tex.bin", true);
     auStack_20.func_ov000_02059270(0x17, "feel_e", 0x2D200000);
     auStack_20.func_ov000_02059270(0x18, "feel0", 0x2D200000);
     auStack_20.func_ov000_02059270(0x19, "feel1", 0x2D200000);

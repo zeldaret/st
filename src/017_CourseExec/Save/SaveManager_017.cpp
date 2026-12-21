@@ -8,7 +8,7 @@
 #include "nitro/math.h"
 #include "nitro/types.h"
 
-void SaveManager::func_ov017_020c2b68(u16 param1) {
+void SaveManager::func_ov017_020c2b68(u32 param1) {
     CARD_LockBackup(gSaveManager.mCardId);
 
     u32 temp_r5 = gSaveManager.GetOffset();
@@ -113,7 +113,7 @@ bool SaveManager::func_ov017_020c2f88(GameSaveSlot* param1) {
     return true;
 }
 
-void SaveManager::func_ov017_020c2fc4(u16 param1) {
+void SaveManager::func_ov017_020c2fc4(u32 param1) {
     CARD_LockBackup(gSaveManager.mCardId);
 
     u32 offset = gSaveManager.GetOffset();

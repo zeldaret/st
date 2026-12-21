@@ -12,11 +12,11 @@ void* RomFS_PrepareFile(FSFile* pFile, unk32 param1, HeapIndex heapIndex, u32 al
 
 // open and load the file to the buffer
 void* RomFS_LoadFileImpl(s32 param0, HeapIndex heapIndex, const char* path, size_t* pSize, u32 alignment, bool param5,
-                         void* param6, u32 param7);
+                         void* pDestBuf, u32 param7);
 
 // open and load the LZ10-compressed NARC file to the buffer
 void* RomFS_LoadArchiveImpl(s32 param0, HeapIndex heapIndex, const char* drive, const char* path, u32 alignment, bool param5,
-                            void* param6, u32 param7);
+                            void* pDestBuf, u32 param7);
 
 // open and load the LZ8-compressed NARC file to the buffer
 void* RomFS_LoadLZ8ComprArchiveImpl(unk32 param0, HeapIndex heapIndex, const char* drive, const char* path, u32 alignment);
@@ -28,13 +28,13 @@ size_t RomFS_GetSize(const char* name);
 void* RomFS_LoadFile(s32 param0, HeapIndex heapIndex, const char* path, size_t* pSize, u32 alignment, bool param5);
 
 // load the file to the existing buffer
-void* RomFS_LoadFileToBuffer(const char* path, void* param1, u32 param2, size_t* pSize, bool param4);
+void* RomFS_LoadFileToBuffer(const char* path, void* pDestBuf, u32 param2, size_t* pSize, bool param4);
 
 // allocate and load the LZ10-compressed NARC file to the new location
 void* RomFS_LoadArchive(s32 param0, HeapIndex heapIndex, const char* drive, const char* path, u32 alignment, bool param5);
 
 // load the LZ10-compressed NARC file to the existing buffer
-void* RomFS_LoadArchiveToBuffer(const char* drive, const char* path, void* param2, u32 param3, bool param4);
+void* RomFS_LoadArchiveToBuffer(const char* drive, const char* path, void* pDestBuf, u32 param3, bool param4);
 
 // allocate and load the LZ8-compressed NARC file to the new location
 void* RomFS_LoadLZ8ComprArchive(unk32 param0, HeapIndex heapIndex, const char* drive, const char* path, u32 alignment);
@@ -55,21 +55,25 @@ public:
     /* 0B */ bool mIsNotFRMH;
     /* 0C */
 
-    void Destroy() {
-        this->~SimpleNARCLoader();
+    void Reset(const char* path) {
+        this->UnloadArchive();
+        this->mpPath = path;
     }
 
-    void Reset(const char* path) {
-        this->Destroy();
-        this->mpPath = path;
+    HeapIndex GetHeapIndex() const {
+        return (HeapIndex) this->mHeapIndex;
     }
 
     SimpleNARCLoader(const char* path, bool param2);
     SimpleNARCLoader(const char* path, unk32 param2, HeapIndex16 heapIndex, bool param4);
-    ~SimpleNARCLoader();
 
-    void LoadArchive(const char* param1, u32 alignment);
-    void LoadArchiveToBuffer(const char* drive, void* buffer, u32 alignment);
+    ~SimpleNARCLoader() {
+        this->UnloadArchive();
+    }
+
+    void* LoadArchive(const char* drive, u32 alignment);
+    void* LoadArchiveToBuffer(const char* drive, void* buffer, u32 alignment);
+    void UnloadArchive();
 };
 
 class SimpleArchiveMount : public SimpleWorkBuffer {
@@ -81,8 +85,8 @@ public:
     /* 0D */ PAD(0x0D, 0x10);
     /* 10 */
 
-    SimpleArchiveMount(const char* path, unk32 param2);
+    SimpleArchiveMount(const char* path, bool param2);
     ~SimpleArchiveMount();
 
-    void func_020154ec(const char* param1);
+    void func_020154ec(const char* drive);
 };

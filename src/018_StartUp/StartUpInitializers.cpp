@@ -2,6 +2,7 @@
 #include "Save/SaveManager.hpp"
 #include "System/Random.hpp"
 #include "System/SysFault.hpp"
+#include "System/SysLang.hpp"
 #include "System/SysNew.hpp"
 #include "Unknown/UnkStruct_02049f04.hpp"
 #include "Unknown/UnkStruct_0204a060.hpp"
@@ -29,7 +30,7 @@
 void func_ov018_020c4e8c(void) {
     RTC_Init();
     gRandom.Init();
-    data_0204999c.func_ov018_020c4980();
+    gHeapManager.CreateSystemHeap();
     data_02049984.func_ov018_020c4840();
 }
 
@@ -53,7 +54,7 @@ UnkStruct_ov000_020b4f84::UnkStruct_ov000_020b4f84() {
 
     this->func_ov000_0206667c(FontIndex_DSZ2_msg, 0);
 
-    if (func_02014fe0() == 0) {
+    if (SysLang::GetRegionId() == RegionId_JP) {
         this->func_ov000_0206667c(FontIndex_LC_Font_s, 0);
     }
 }
@@ -298,11 +299,11 @@ UnkStruct_ov000_020b50c0::UnkStruct_ov000_020b50c0() {
     }
 
     NNS_SndInit();
-    NNS_SndArcInit(this, "SoundData/final_sound_data.sdat", data_0204999c.mUnk_24[0], 0);
+    NNS_SndArcInit(this, "SoundData/final_sound_data.sdat", gHeapManager.mUnk_24[0], 0);
 }
 
 UnkStruct_ov018_020c5ac0* UnkStruct_ov000_020b50c0::func_ov018_020c5718() {
-    unk32 uVar1 = data_0204999c.mUnk_24[0];
+    void* uVar1 = gHeapManager.mUnk_24[0];
 
     data_ov000_020b51b8.func_ov018_020c5940();
     NNS_SndArcPlayerSetup(uVar1);

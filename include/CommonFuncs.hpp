@@ -70,6 +70,7 @@ struct AdventureModeManager_188_0C;
 struct AdventureModeManager_194_0C;
 struct UnkStruct_ov000_0207f47c;
 struct UnkStruct_ov000_0207f750;
+struct TouchState;
 
 union Vec2bCpp;
 union Vec3s;
@@ -131,27 +132,22 @@ void func_0200eab0(G3d_Model*, unk32, unk32);
 void func_0200ef5c(G3d_Model*, unk32);
 void func_0200ef9c(G3d_Model*, unk32);
 UnkResourceStruct2* func_0200f05c(G3d_NameList*, char*);
-unk32 func_02012fc4(unk32);
-void func_020131ec();
-void func_02013214();
-void func_0201328c();
-unk32 func_02014fe0();
-void func_02015300(UnkStruct_PlayerGet_50*);
+s32 func_0202936c(void*, unk32, unk32);
+s32 func_020291e8(void*, unk32, unk32);
+void func_020291a4(void*, void*, void*);
+BOOL func_02000c10(void* pNARC, const char* name, void* param3);
+void func_02000cdc(void* pNARC);
+void* func_02000cf8(const char* path);
+void DisplayDebugTextF(bool doTopScreen, Vec2b* pos, unk32 param3, unk32 param4, const char* format, ...);
+void DisplayDebugText(bool doTopScreen, Vec2b* pos, unk32 param3, unk32 param4, const char* string);
+void func_0201b2e4();
 
-// returns Main or ExecWork
-HeapIndex func_02015338();
+// push to frm heap
+void func_0200137c(NNSiFndHeapHead*, unk32);
 
-void func_02015628(char*, char*, unk32, void*, size_t);
-void func_02015644(char*);
-void func_02015664(char*, unk32);
-void func_020156c8(char*, char*, unk32);
-void func_020156f4(char*);
-unk32 func_02015788(u16 param1);
-u8 func_020157c0(unk32 param1, unk32 param2);
-u8 func_020157f0(unk32 param1, unk32 param2);
-fx32 func_02015a18(unk32, unk32, unk32, unk32, unk32, unk32, unk32); // unk32 instead of u16 gives better matching
-void func_02015ea8(u32 resourceId, void*);
-void func_0201659c();
+// pop to frm heap
+void func_0200134c(NNSiFndHeapHead*, unk32);
+
 unk16 func_02016958(VecFx32*, VecFx32*);
 void func_020169d4(VecFx32*, VecFx32*, unk16*, void*);
 bool func_02016ae0(VecFx32*, VecFx32*, UnkAngleStruct, unk32, unk32);
@@ -186,8 +182,6 @@ BOOL ZMB_020ba350(ZMBFileInfos* pFileInfos, u8 param2, MapManagerBase* pDst);
 void ZMB_020ba388(CustomVector<EntranceInfo>* pVector, size_t param2);
 void ZMB_020ba408(CustomVector<UnkStruct_027e0cd8_0C_Base_148_00_Base*>* pVector, size_t param2);
 void func_02027a28(void* param1, unk32 param2);
-void func_02013184();
-void func_020131b0();
 unk32 func_0202d624(void* param1, unk32 param2);
 unk32 func_020011f4(void*);
 void func_0200a7b0(unk32 param1, void* param2, void* param3, void* param4, unk32 param5, unk32 param6, unk32 param7,
@@ -195,15 +189,11 @@ void func_0200a7b0(unk32 param1, void* param2, void* param3, void* param4, unk32
 unk32 func_0200e234();
 void func_02029058(void*, void*);
 u32 func_0202955c(void*, int, void*, int, void*);
-void* func_020145b0(NNSiFndHeapHead* heap, s32 param2);
-NNSiFndHeapHead* func_02014704();
-NNSiFndHeapHead* func_02014630(NNSiFndHeapHead* heap, void* param2);
 void func_0201bdd0();
-void func_02004d2c(unk32 param1, unk32 param2);
+void func_02004d2c(unk32 param1, void* param2);
 void func_02001778(unk32 param1);
-void func_02003f98(unk32 param1, unk32 param2);
+void func_02003f98(unk32 param1, void* param2);
 void func_02005030(void* param1);
-void func_020158e8(unk32*, unk16*, unk16*, const VecFx32*, const VecFx32*);
 unk32 func_0200f428(void*, const char*);
 void func_02007430(unk32, unk32, u16*, unk32);
 
@@ -366,6 +356,9 @@ unk32 func_ov014_020b6520(void*, int, int);
 
 // overlay 20
 void func_ov020_020c86d8(void*);
+void func_ov020_020c8f2c();
+u16 func_ov020_020c8fa0(unk32);
+void func_ov020_020c8ff4(TouchState*, unk32);
 
 // overlay 21
 const UnkStruct_ov021_02106c5c* func_ov021_020ea868(int index);

@@ -66,5 +66,3 @@ public:
     static bool func_020143f0();
     static void UpdateState(TouchState* state, const TPData* stateFlags);
 };
-
-extern TouchState data_02049b4c;

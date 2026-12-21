@@ -47,7 +47,7 @@ FileSelectSubScreen::FileSelectSubScreen() :
     G2S_SetBlendAlpha(1, 30, 8, 10);
 
     {
-        SimpleArchiveMount stack_narc("Screen/Bg/Cover.bin", 1);
+        SimpleArchiveMount stack_narc("Screen/Bg/Cover.bin", true);
         stack_narc.func_020154ec("CVR");
         DC_FlushAll();
 

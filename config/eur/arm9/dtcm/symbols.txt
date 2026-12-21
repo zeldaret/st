@@ -61,7 +61,7 @@ OSi_ThreadInitialized kind:bss addr:0x027e0854 local
 OSi_ThreadExitStack kind:bss addr:0x027e0858 local
 OSi_LatestThreadId kind:bss addr:0x027e085c local
 OS_ThreadInfo kind:bss addr:0x027e0860
-OSi_MainThread kind:bss(size=0xb8) addr:0x027e0870
+OS_MainThread kind:bss(size=0xb8) addr:0x027e0870
 data_027e0930 kind:bss addr:0x027e0930
 data_027e0950 kind:bss addr:0x027e0950
 data_027e0954 kind:bss addr:0x027e0954

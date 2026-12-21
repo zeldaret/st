@@ -1,5 +1,5 @@
 #include "MapObject/MapObjectProfile_Derived2_20.hpp"
-#include "CommonFuncs.hpp"
+#include "Unknown/Common.hpp"
 
 #include <string.h>
 
@@ -9,7 +9,7 @@ MapObjectProfile_Derived2_20::MapObjectProfile_Derived2_20(MapObjectId mapObjId2
     unk_98(L'\0'),
     mUnk_B0(false),
     mUnk_B1(0) {
-    func_02015ea8(mapObjId2, &this->mUnk_94);
+    func_02015ea8(mapObjId2, (char*) this->mUnk_94);
 }
 
 MapObjectProfile_Derived2_20::~MapObjectProfile_Derived2_20() {

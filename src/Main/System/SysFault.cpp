@@ -1,11 +1,13 @@
 #include "System/SysFault.hpp"
 #include "CommonFuncs.hpp"
 #include "Course/CourseManager.hpp"
+#include "Game/Game.hpp"
 #include "System/OverlayManager.hpp"
+#include "System/SysHWController.hpp"
+#include "System/SysLang.hpp"
 #include "Unknown/Common.hpp"
 #include "Unknown/UnkStruct_02049b18.hpp"
 #include "Unknown/UnkStruct_02049b80.hpp"
-#include "Unknown/UnkStruct_02049bd4.hpp"
 #include "Unknown/UnkStruct_027e09a4.hpp"
 #include "Unknown/UnkStruct_ov000_020b4f84.hpp"
 #include "Unknown/UnkStruct_ov000_020b504c.hpp"
@@ -36,11 +38,6 @@ public:
     void func_ov000_020685cc();
     void func_ov000_020628e4(int, int, int, int, int, int, int, int, int);
 };
-
-extern "C" void DisplayDebugTextF(bool doTopScreen, Vec2b* pos, unk32 param3, unk32 param4, const char* format, ...);
-extern "C" void DisplayDebugText(bool doTopScreen, Vec2b* pos, unk32 param3, unk32 param4, const char* string);
-extern "C" const char* func_02014fe8(); // returns the region
-extern "C" void func_0201b2e4();
 
 void SysFault::PrintCourseInfos(void) {
     bool bIsCourse = false;
@@ -98,12 +95,12 @@ void SysFault::PrintLoadedOverlayList(void* param1, void* param2) {
     sp8.y = 3;
     DisplayDebugText(false, &sp8, 2, 0, "オーバーレイ:"); // "overlay:"
 
-    OverlaySlot temp_r11 = data_02049ba0.func_02014878(param1);
-    OverlaySlot temp_r6  = data_02049ba0.func_02014878(param2);
+    OverlaySlot temp_r11 = gOverlayManager.func_02014878(param1);
+    OverlaySlot temp_r6  = gOverlayManager.func_02014878(param2);
     s8 nY                = 4;
 
     for (OverlaySlot iSlot = 0; (s32) iSlot < OverlaySlot_COUNT; iSlot++, nY++) {
-        OverlayIndex iOverlay = gOverlayManager.mLoadedOverlays[iSlot];
+        OverlayIndex iOverlay = gLoadedOverlays[iSlot];
 
         if (iOverlay != OverlayIndex_None) {
             wchar_t acOverlayName[16];
@@ -126,7 +123,7 @@ void SysFault::PrintLoadedOverlayList(void* param1, void* param2) {
             }
 
             size_t curLen = strlen((char*) acOverlayName);
-            strncpy((char*) acOverlayName + curLen, data_02043c88[iOverlay], sizeof(acOverlayName) - 1 - curLen);
+            strncpy((char*) acOverlayName + curLen, gOverlayNameMap[iOverlay], sizeof(acOverlayName) - 1 - curLen);
 
             Vec2b sp6;
             sp6.x = 31;
@@ -145,7 +142,7 @@ void SysFault::PrintRegion(void) {
     Vec2b sp4;
     sp4.x = 31;
     sp4.y = 23;
-    DisplayDebugText(false, &sp4, 2, 0, func_02014fe8());
+    DisplayDebugText(false, &sp4, 2, 0, SysLang::GetRegionName());
 }
 
 void SysFault::PrintSP(u32* pAddr) {
@@ -360,7 +357,7 @@ void SysFault::PrintException(OSUnkContext* pCtx) {
         PrintRegion();
 
         this->mUnk_05++;
-        data_02049b80.func_02013ff8();
+        data_02049b80.PrintThreads();
 
         this->mUnk_05++;
         this->PrintLastFile();
@@ -378,7 +375,7 @@ bool SysFault::ExecutedButtonCombo(ErrorType error) {
     switch (error) {
         case ErrorType_Assert:
         case ErrorType_Exception: {
-            data_02049b18.mButtons.func_02013b24(data_02049b18.mButtons.func_02013bbc());
+            data_02049b18.mButtons.Process(data_02049b18.mButtons.Read());
 
             u16 expected = data_0203e0c4[this->mUnk_04];
             u16 press    = data_02049b18.mButtons.press;
@@ -441,10 +438,10 @@ static inline void PrintReadWriteError(s32 param1, s32 fontIndex) {
 void SysFault::ShowError(ErrorType error) {
     bool doDraw = false;
 
-    func_02013214();
-    data_02049bd4.func_02014d38(0);
-    data_02049bd4.func_02014d38(1);
-    data_02049bd4.func_02014d38(3);
+    Game::func_02013214();
+    gHWController.ForceEnableHW(SysHWType_BottomScreen);
+    gHWController.ForceEnableHW(SysHWType_TopScreen);
+    gHWController.ForceEnableHW(SysHWType_LCD);
     func_020196fc();
     GX_SetBankForBG(2);
     GX_SetBankForSubBG(4);
@@ -474,11 +471,11 @@ void SysFault::ShowError(ErrorType error) {
     this->mUnk_04 = 0;
 
     while (!this->ExecutedButtonCombo(error)) {
-        func_020131ec();
+        Game::func_020131ec();
     }
 
     while (true) {
-        func_020131ec();
+        Game::func_020131ec();
 
         switch (error) {
             case ErrorType_Assert:
@@ -500,7 +497,7 @@ void SysFault::ShowError(ErrorType error) {
         GX_SetMasterBrightness(0);
         GXS_SetMasterBrightness(0);
 
-        if (gOverlayManager.mLoadedOverlays[OverlaySlot_4] == OverlayIndex_WirelessCommon) {
+        if (gLoadedOverlays[OverlaySlot_4] == OverlayIndex_WirelessCommon) {
             func_ov020_020c86d8(&data_ov020_020e8580);
         }
 
@@ -510,7 +507,7 @@ void SysFault::ShowError(ErrorType error) {
 
         int waitTimer = 0;
         while (waitTimer <= 1 ? 0x3C : 0x7FFFFFFF) {
-            func_020131ec();
+            Game::func_020131ec();
             waitTimer++;
         }
 

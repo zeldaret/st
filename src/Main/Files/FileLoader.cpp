@@ -54,8 +54,8 @@ size_t FileLoaderHeap::GetSize(unk32 param1) {
     size_t prevFileSize = this->mFileSize;
 
     if (this->mpFile2 != NULL && param1 < this->mFileSize) {
-        if (data_0204999c.mHeapList[this->mHeapIndex]->stamp == NNSFndHeapStamp_EXPH) {
-            this->mFileSize = func_020010e0(data_0204999c.mHeapList[this->mHeapIndex], this->mpFile, param1);
+        if (gHeapManager.mHeapList[this->mHeapIndex]->stamp == NNSFndHeapStamp_EXPH) {
+            this->mFileSize = func_020010e0(gHeapManager.mHeapList[this->mHeapIndex], this->mpFile, param1);
         }
     }
 
@@ -97,7 +97,8 @@ FileLoaderWorkBuf::FileLoaderWorkBuf(const char* param1, bool param2) :
 FileLoaderWorkBuf::~FileLoaderWorkBuf() {}
 
 void* FileLoaderWorkBuf::Load(unk32 param1) {
-    this->mpFile = this->mpBuffer = RomFS_LoadFile(0, func_02015338(), this->mpPath, &this->mFileSize, -32, this->mUnk_14);
+    this->mpFile = this->mpBuffer =
+        RomFS_LoadFile(0, SimpleWorkBuffer::func_02015338(), this->mpPath, &this->mFileSize, -32, this->mUnk_14);
     return this->mpFile;
 }
 
@@ -109,7 +110,7 @@ size_t FileLoaderWorkBuf::GetSize(unk32 param1) {
     size_t prevFileSize = this->mFileSize;
 
     if (this->mpFile2 != NULL && param1 < this->mFileSize) {
-        this->mFileSize = func_020010e0(data_0204999c.mHeapList[func_02015338()], this->mpFile, param1);
+        this->mFileSize = func_020010e0(gHeapManager.mHeapList[SimpleWorkBuffer::func_02015338()], this->mpFile, param1);
     }
 
     return prevFileSize;

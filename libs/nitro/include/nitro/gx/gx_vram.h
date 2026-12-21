@@ -64,6 +64,14 @@ typedef enum GXOBJVRamModeChar {
     GX_OBJVRAMMODE_CHAR_1D_256K = 0x00300010,
 } GXOBJVRamModeChar;
 
+static inline GXOBJVRamModeChar GX_GetOBJVRamModeChar() {
+    return (GXOBJVRamModeChar) (REG_DISPCNT & (REG_GX_DISPCNT_OBJMAP_CH_MASK | REG_GX_DISPCNT_EXOBJ_CH_MASK));
+}
+
+static inline GXOBJVRamModeChar GXS_GetOBJVRamModeChar() {
+    return (GXOBJVRamModeChar) (REG_DISPCNT_SUB & (REG_GX_DISPCNT_OBJMAP_CH_MASK | REG_GX_DISPCNT_EXOBJ_CH_MASK));
+}
+
 static inline void GX_SetOBJVRamModeChar(GXOBJVRamModeChar value) {
     REG_DISPCNT = (REG_DISPCNT & ~(REG_GX_DISPCNT_OBJMAP_CH_MASK | REG_GX_DISPCNT_EXOBJ_CH_MASK)) | (value);
 }

@@ -146,7 +146,7 @@ from:0x02185a10 kind:arm_call to:0x020732fc module:overlay(0)
 from:0x02185a2c kind:arm_call to:0x021852e4 module:overlay(111)
 from:0x02185a4c kind:arm_call to:0x021852e4 module:overlay(111)
 from:0x02185a58 kind:load to:0x02049b18 module:main
-from:0x02185a5c kind:load to:0x02049b2a module:main
+from:0x02185a5c kind:load to:0x02049b18 add:0x12 module:main
 from:0x02185a60 kind:load to:0x020b51b8 module:overlay(0)
 from:0x02185a64 kind:load to:0x020b5214 module:overlay(0)
 from:0x02185a68 kind:load to:0x027e09b8 module:dtcm

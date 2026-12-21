@@ -37,20 +37,20 @@ Game::Game() :
     mUnk_18(NULL) {}
 
 void Game::func_ov018_020c48a4() {
-    OS_SetIrqFunction(1, func_02013184);
+    OS_SetIrqFunction(1, Game::func_02013184);
     OS_EnableIrqMask(1);
     GX_VBlankIntr(1);
     OS_WakeupThreadDirect(&this->mUnk_1C.mThread);
-    CARD_SetPulledOutCallback((void*) func_020131b0);
+    CARD_SetPulledOutCallback((void*) Game::func_020131b0);
     this->TrySetCreateCallback((GameModeCreateCallback) Game::func_ov018_020c4ba8);
 }
 
 void Game::func_ov018_020c48f8() {
-    if (gOverlayManager.mLoadedOverlays[OverlaySlot_Second] != OverlayIndex_Second) {
-        data_02049ba0.LoadIfNotLoaded(OverlaySlot_Second, OverlayIndex_Second);
-        data_0204999c.func_ov018_020c4a5c();
+    if (gLoadedOverlays[OverlaySlot_Second] != OverlayIndex_Second) {
+        gOverlayManager.LoadIfNotLoaded(OverlaySlot_Second, OverlayIndex_Second);
+        gHeapManager.CreateMainHeap();
         data_ov000_020b50c0.func_ov018_020c5718();
-        data_02049ba0.func_02014994(OverlayIndex_SceneInit);
+        gOverlayManager.func_02014994(OverlayIndex_SceneInit);
     }
 }
 
@@ -60,7 +60,7 @@ UnkStruct_02049b18::UnkStruct_02049b18() {
     this->func_02013768();
 }
 
-void UnkStruct_02011e10::func_ov018_020c4980() {
+void HeapManager::CreateSystemHeap() {
     u8* arenaLo = (u8*) OS_GetMainArenaLo();
     u8* arenaHi = (u8*) OS_GetMainArenaHi();
 
@@ -69,29 +69,26 @@ void UnkStruct_02011e10::func_ov018_020c4980() {
     }
 
     for (int i = 0; i < ARRAY_LEN(this->mUnk_24); i++) {
-        this->mUnk_24[i] = 0;
+        this->mUnk_24[i] = NULL;
     }
 
     this->mHeapList[HeapIndex_System] = NNS_FndCreateFrmHeapEx(arenaLo, arenaHi - arenaLo, 2);
     unk32 length                      = func_0202d624(NULL, 0);
-    void* ptr                         = ::operator new(length, HeapIndex_System, 4);
-    func_0202d624(ptr, length);
-    ptr         = ::operator new(0xBE000, HeapIndex_System, 4);
-    void* uVar3 = NNS_SndHeapCreate(ptr, 0xBE000);
+    func_0202d624(::operator new(length, HeapIndex_System), length);
 
-    this->mUnk_24[0] = (unk32) uVar3;
-    this->mUnk_5C    = 0;
-    this->mUnk_60    = 0xD2F0;
-    this->mUnk_64    = 0;
-    this->mUnk_68    = 0;
-    this->mUnk_6C    = 0;
-    this->mUnk_70    = 0;
-    this->mUnk_74    = HeapIndex_System;
-    this->mUnk_78    = 0;
-    this->mUnk_7C    = 0;
+    this->mUnk_24[0]      = NNS_SndHeapCreate(::operator new(0xBE000, HeapIndex_System), 0xBE000);
+    this->mUnk_5C         = 0;
+    this->mExecWorkSize   = 0xD2F0;
+    this->mpEventAlloc    = NULL;
+    this->mpEffectAlloc   = NULL;
+    this->mpExecWorkAlloc = NULL;
+    this->mUnk_70         = 0;
+    this->mWorkHeapIndex  = HeapIndex_System;
+    this->mUnk_78         = 0;
+    this->mExecWorkReady  = false;
 }
 
-void UnkStruct_02011e10::func_ov018_020c4a5c() {
+void HeapManager::CreateMainHeap() {
     NNSiFndHeapHead* pHead;
     uintptr_t allocSize;
     u8* pLo;
@@ -108,17 +105,17 @@ void UnkStruct_02011e10::func_ov018_020c4a5c() {
     this->mHeapList[HeapIndex_Main] = NNS_FndCreateExpHeapEx(pLo, pHi - pLo, 2);
     this->mUnk_5C                   = func_020011f4(this->mHeapList[HeapIndex_Main]);
     OS_SetMainArenaLo((void*) pHi);
-    this->mUnk_74 = HeapIndex_Main;
+    this->mWorkHeapIndex = HeapIndex_Main;
 }
 
 UnkStruct_ov000_020b4ec4::UnkStruct_ov000_020b4ec4() {}
 
 UnkStruct_02049b80::UnkStruct_02049b80() {
-    this->mUnk_08 = this;
+    this->mppThread = &this->mUnk_00;
 
     for (int i = 0; i < ARRAY_LEN(this->mUnk_0C); i++) {
-        this->mUnk_0C[i] = 0;
-        this->mUnk_1C[i] = 0;
+        this->mUnk_0C[i] = NULL;
+        this->mUnk_1C[i] = 0x00;
     }
 }
 
@@ -159,7 +156,7 @@ GameModeStartUp::GameModeStartUp() {
     data_0204a110.func_ov018_020c5300();
 
     if (data_ov018_020c5bc0 == 0) {
-        SimpleArchiveMount stack_narc("Screen/Bg/Nlogo.bin", 1);
+        SimpleArchiveMount stack_narc("Screen/Bg/Nlogo.bin", true);
         stack_narc.func_020154ec("NLG");
         ScreenLoader stack_allrights("NLG:AllRights");
         ScreenLoader stack_logo("NLG:Nlogo");

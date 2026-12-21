@@ -167,6 +167,9 @@ class ProjectConfig:
         self.game_versions: list[str] = []
         """Versions of the game"""
 
+        self.game_regions: dict[str, str] = {}
+        """Regions of the game per game versions"""
+
         self.sdk_versions: dict[str, str] = {}
         """SDK versions per game versions"""
 
@@ -666,6 +669,9 @@ def add_mwcc_build(cfg: ProjectConfig, version: str, n: ninja_syntax.Writer, sou
 
     assert version in cfg.sdk_versions, f"ERROR: you must define the SDK version for {version}"
     cc_flags.append(f"-DNITRO_VERSION={cfg.sdk_versions[version]}")
+
+    assert version in cfg.game_regions, f"ERROR: you must define the game region for {version}"
+    cc_flags.append(f'-DREGION=\'"{cfg.game_regions[version]}"\'')
 
     n.build(
         inputs=str(source_file),

@@ -1796,7 +1796,7 @@ from:0x021770fc kind:arm_call to:0x020609c4 module:overlay(0)
 from:0x02177114 kind:arm_call to:0x02176f98 module:overlay(93)
 from:0x0217711c kind:load to:0x027e09b8 module:dtcm
 from:0x02177120 kind:load to:0x02049b18 module:main
-from:0x02177124 kind:load to:0x02049b2a module:main
+from:0x02177124 kind:load to:0x02049b18 add:0x12 module:main
 from:0x02177164 kind:arm_call to:0x02073310 module:overlay(0)
 from:0x021771b4 kind:arm_call to:0x01fff148 module:itcm
 from:0x021771c8 kind:arm_call to:0x01ffd43c module:itcm

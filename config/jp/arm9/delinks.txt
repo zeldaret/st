@@ -27,7 +27,10 @@ src/Main/System/SysFault.cpp:
 
 src/Main/Game/Game.cpp:
     complete
-    .text       start:0x020132c8 end:0x0201376c
+    .text       start:0x02013184 end:0x0201376c
+    .bss        start:0x0204af9c end:0x0204b094
+    .init       start:0x0203edd0 end:0x0203ee20
+    .ctor       start:0x02044714 end:0x02044718
 
 src/Main/Player/TouchControl.cpp:
     complete
@@ -36,13 +39,21 @@ src/Main/Player/TouchControl.cpp:
 src/Main/System/OverlayManager.cpp:
     complete
     .text       start:0x020147ac end:0x02014a14
+    .data       start:0x020453b0 end:0x020453f8
+    .bss        start:0x0204b120 end:0x0204b128
+    .ctor       start:0x02044724 end:0x02044728
+    .init       start:0x0203eebc end:0x0203eed8
+    .rodata     start:0x0203f634 end:0x0203f7fc
 
 src/Main/Files/FileLoader.cpp:
+    complete
     .text       start:0x020154b0 end:0x02015720
     .data       start:0x02045444 end:0x020454d0
 
 src/Main/System/Random.cpp:
+    complete
     .text       start:0x0201631c end:0x0201639c
+    .bss        start:0x0204b164 end:0x0204b17c
 
 src/Main/LinkList.cpp:
     complete

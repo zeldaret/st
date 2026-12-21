@@ -54,7 +54,7 @@ void AdventureModeManager::func_ov024_020c52a0() {
 void AdventureModeManager::func_ov024_020c52b8() {
     this->func_ov024_020c52f4();
 
-    if (gOverlayManager.IsPlayerSub()) {
+    if (OverlayManager::IsPlayerSub()) {
         this->func_ov024_020c6d2c(0);
         this->func_ov024_020c6db8(0x1E);
     }
@@ -210,7 +210,7 @@ void AdventureModeManager::vfunc_24() {
                 !data_0204e5f8.mUnk_18) {
                 unk32 temp_r0_2 = data_0204a088->mUnk_00;
                 if ((temp_r0_2 == 1 || temp_r0_2 == 6) && !data_0204a088->mUnk_127 &&
-                    data_0204999c.mHeapList[HeapIndex_ScreenMode] != NULL) {
+                    gHeapManager.mHeapList[HeapIndex_ScreenMode] != NULL) {
                     this->mNextButtonID = -1;
                     this->vfunc_00();
                     this->mUnk_15C->func_ov017_020c3bc0();
@@ -425,7 +425,7 @@ void AdventureModeManager::func_ov024_020c5cec() {
     if (!data_027e09a4->IsTrain()) {
         gpUICounterManager->func_ov024_020cd458(data_027e0ce0->mUnk_2C->GetCurrentItem(), true);
 
-        if (gOverlayManager.IsPlayerSub() && data_0204a088->mUnk_00 == OverlayIndex_SceneInit) {
+        if (OverlayManager::IsPlayerSub() && data_0204a088->mUnk_00 == OverlayIndex_SceneInit) {
             this->mUnk_168->func_ov031_0210df60(1);
         }
     }
@@ -516,7 +516,7 @@ bool AdventureModeManager::func_ov024_020c60f4() {
 bool AdventureModeManager::func_ov024_020c623c() {
     u32 scene = data_027e09a4->mUnk_00.sceneIndex;
 
-    if ((gOverlayManager.IsMapA6() && ActorUnkTUTO::func_ov037_02120a64() != 0) ||
+    if ((OverlayManager::IsMapA6() && ActorUnkTUTO::func_ov037_02120a64() != 0) ||
         (data_027e09a4->GetCurrentCourseEntry()->unk_10 == 6 && scene == SceneIndex_f_trnnpc) ||
         (data_ov024_020d8660 != NULL && data_ov024_020d8660->mUnk_00 != NULL) || (scene - SceneIndex_b_last1 <= 3)) {
         return false;
@@ -606,7 +606,7 @@ void AdventureModeManager::vfunc_38(u32 sceneIndex, u8 roomIndex, unk16 param3, 
 
 void AdventureModeManager::func_ov024_020c6514(SceneIndex sceneIndex, u8 roomIndex, unk16 param3, unk16 param4) {
     if (data_027e09a4->IsDarkRealm()) {
-        SimpleArchiveMount auStack_34("Screen/Bg/Darea.bin", 1);
+        SimpleArchiveMount auStack_34("Screen/Bg/Darea.bin", true);
         auStack_34.func_020154ec("DAR");
         DC_FlushAll();
 

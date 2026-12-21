@@ -1,5 +1,5 @@
 #include "FileSelect/FileSelect.hpp"
-#include "Unknown/UnkStruct_02049bd4.hpp"
+#include "System/SysHWController.hpp"
 #include "Unknown/UnkStruct_ov000_020b5214.hpp"
 
 extern u8 data_ov000_020b64b0[8]; // bool?
@@ -52,7 +52,7 @@ unk32 UnkSystem1_ov019_Derived1::vfunc_1C(u32 param1, unk32 param2, unk32 param3
                                     data_ov000_020b5214.func_ov000_0206db44(0x1F);
                                     data_ov000_020b504c.func_ov000_02067e60(this->mUnk_1A, this->mUnk_10);
                                     this->mUnk_1B = 0;
-                                    data_02049bd4.mUnk_04--;
+                                    gHWController.mUnk_04--;
                                     return 1;
                                 }
                             } else {
@@ -125,7 +125,7 @@ unk32 UnkSystem1_ov019_Derived1::func_ov019_020c5540(bool param1, unk16 param2) 
 }
 
 void UnkSystem1_ov019_Derived1::func_ov019_020c5590(unk32 param1, unk32 param2, unk32 param3) {
-    data_02049bd4.mUnk_04++;
+    gHWController.mUnk_04++;
     UnkTextStruct1 auStack_20(-1, param3);
     this->mUnk_1A = data_ov000_020b504c.func_ov000_02067cf8(param1, this->mUnk_10, &auStack_20);
     data_ov000_020b504c.func_ov000_02067bc4(this->mUnk_10)->func_02021bec(1);

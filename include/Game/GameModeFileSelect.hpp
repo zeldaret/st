@@ -3,7 +3,7 @@
 #include "FileSelect/FileSelect.hpp"
 #include "Game/Game.hpp"
 #include "Game/GameModeManager.hpp"
-#include "Unknown/UnkStruct_02049bd4.hpp"
+#include "System/SysHWController.hpp"
 #include "Unknown/UnkStruct_0204a110.hpp"
 
 class GameModeFileSelect : public GameModeBase {
@@ -16,10 +16,10 @@ public:
 
     GameModeFileSelect() NO_INLINE {
         this->mSaveSlotIndex = 0;
-        data_02049bd4.func_02014cdc(2);
-        data_02049bd4.mUnk_02 &= 0xFFFB;
+        gHWController.DisableHW(SysHWType_RenderingEngine);
+        gHWController.mUnk_02 &= ~SysHWFlag_RenderingEngine;
         gGame.func_02013370(1);
-        data_0204999c.mUnk_60 = 0xD6D8;
+        gHeapManager.mExecWorkSize = 0xD6D8;
         data_ov000_020b504c.func_ov001_020be668();
         data_0204a110.func_ov001_020bd514(2, FileSelectManager::Create, 0, 1);
     }

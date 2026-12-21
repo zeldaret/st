@@ -10,7 +10,7 @@
 extern unk32 data_027e0154;
 
 void* UnkStruct_027e0cec_18::func_ov001_020bf0a0(size_t length) {
-    return NNS_FndAllocFromFrmHeapEx(data_0204999c.mHeapList[HeapIndex_Effect], length, 4);
+    return NNS_FndAllocFromFrmHeapEx(gHeapManager.mHeapList[HeapIndex_Effect], length, 4);
 }
 
 UnkStruct_027e0cec_18::UnkStruct_027e0cec_18(FileLoaderBase* param1, bool param2, unk32 param3) :

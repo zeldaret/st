@@ -1,15 +1,9 @@
 #include "RomFS.hpp"
+#include "CommonFuncs.hpp"
 #include "Files/FileLoader.hpp"
 #include "System/SysNew.hpp"
 #include "nitro/hw.h"
 #include "nitro/mi.h"
-
-extern "C" s32 func_0202936c(void*, unk32, unk32);
-extern "C" s32 func_020291e8(void*, unk32, unk32);
-extern "C" void func_020291a4(void*, void*, void*);
-extern "C" BOOL func_02000c10(void* pNARC, const char* name, void* param3);
-extern "C" void func_02000cdc(void* pNARC);
-extern "C" void* func_02000cf8(const char* path);
 
 struct UnkStackStruct1 {
     /* 00 */ void* unk_00;
@@ -23,18 +17,18 @@ struct UnkStackStruct1 {
     /* 12 */ unk8 unk_12;
 };
 
-static inline void* RomFS_Allocate(void* pBuffer, size_t allocSize, HeapIndex heapIndex, u32 alignment, size_t param5,
+static inline void* RomFS_Allocate(void* pDestBuf, size_t allocSize, HeapIndex heapIndex, u32 alignment, size_t param5,
                                    bool* pIsInVRAM) {
     void* pAlloc = NULL;
 
-    if (pBuffer == NULL) {
+    if (pDestBuf == NULL) {
         pAlloc = ::operator new(allocSize, heapIndex, alignment);
     } else if (allocSize <= param5) {
-        if (pBuffer >= HW_LCDC_VRAM && pBuffer < (void*) ((uintptr_t) HW_LCDC_VRAM + HW_LCDC_VRAM_SIZE)) {
+        if (pDestBuf >= HW_LCDC_VRAM && pDestBuf < (void*) ((uintptr_t) HW_LCDC_VRAM + HW_LCDC_VRAM_SIZE)) {
             *pIsInVRAM = true;
         }
 
-        pAlloc = pBuffer;
+        pAlloc = pDestBuf;
     }
 
     return pAlloc;
@@ -49,7 +43,7 @@ static inline s32 UnkInline2(UnkStackStruct1* thisx, bool param1, s32* param2, s
 }
 
 void* RomFS_PrepareFile(FSFile* pFile, unk32 param1, HeapIndex heapIndex, u32 alignment, bool param4, s32 param5,
-                        size_t* param6, void* pBuffer, u32 param8) {
+                        size_t* param6, void* pDestBuf, u32 param8) {
 #pragma unused(param1)
 
     u32 sp2C;
@@ -74,7 +68,7 @@ void* RomFS_PrepareFile(FSFile* pFile, unk32 param1, HeapIndex heapIndex, u32 al
 
         bIsInVRAM = false;
         sp0       = allocSize;
-        sp8       = RomFS_Allocate(pBuffer, allocSize, heapIndex, alignment, param8, &bIsInVRAM);
+        sp8       = RomFS_Allocate(pDestBuf, allocSize, heapIndex, alignment, param8, &bIsInVRAM);
 
         if (sp8 != NULL) {
             UnkStackStruct1 sp30;
@@ -96,7 +90,7 @@ void* RomFS_PrepareFile(FSFile* pFile, unk32 param1, HeapIndex heapIndex, u32 al
             sp18[0] = FS_func_0028(pFile, (s32) sp28.mpBuffer, 0x200 - 4);
 
             if (sp18[0] == -1) {
-                if (pBuffer == NULL) {
+                if (pDestBuf == NULL) {
                     ::operator delete(sp8);
                 }
             } else {
@@ -120,7 +114,7 @@ void* RomFS_PrepareFile(FSFile* pFile, unk32 param1, HeapIndex heapIndex, u32 al
                     }
 
                     if (sp18[var_r5] == -1) {
-                        if (pBuffer == NULL) {
+                        if (pDestBuf == NULL) {
                             ::operator delete(sp8);
                         }
                     } else if (UnkInline2(&sp30, bIsInVRAM, sp18, sp20, var_r5) == 0) {
@@ -144,7 +138,7 @@ void* RomFS_PrepareFile(FSFile* pFile, unk32 param1, HeapIndex heapIndex, u32 al
 
 // opens a file and returns the pointer to where it's been allocated (if applicable)
 void* RomFS_LoadFileImpl(s32 param0, HeapIndex heapIndex, const char* path, size_t* pSize, u32 alignment, bool param5,
-                         void* param6, u32 param7) {
+                         void* pDestBuf, u32 param7) {
     FSFile sp1C;
     void* sp18 = NULL;
 
@@ -159,19 +153,19 @@ void* RomFS_LoadFileImpl(s32 param0, HeapIndex heapIndex, const char* path, size
 
         if (size != 0) {
             if (param5) {
-                sp18 = RomFS_PrepareFile(&sp1C, param0, heapIndex, alignment, false, size, pSize, param6, param7);
+                sp18 = RomFS_PrepareFile(&sp1C, param0, heapIndex, alignment, false, size, pSize, pDestBuf, param7);
             } else {
                 void* var_r7 = NULL;
 
-                if (param6 == NULL) {
+                if (pDestBuf == NULL) {
                     var_r7 = ::operator new(size, heapIndex, alignment);
                 } else if (size <= param7) {
-                    var_r7 = param6;
+                    var_r7 = pDestBuf;
                 }
 
                 if (var_r7 != NULL) {
                     if (FS_ReadFile(&sp1C, var_r7, size) == -1) {
-                        if (param6 == 0) {
+                        if (pDestBuf == 0) {
                             ::operator delete(var_r7);
                         }
                     } else {
@@ -192,7 +186,7 @@ void* RomFS_LoadFileImpl(s32 param0, HeapIndex heapIndex, const char* path, size
 }
 
 void* RomFS_LoadArchiveImpl(s32 param0, HeapIndex heapIndex, const char* drive, const char* path, u32 alignment, bool param5,
-                            void* param6, u32 param7) {
+                            void* pDestBuf, u32 param7) {
     FSFile sp24;
     void* sp20;
     size_t sp1C;
@@ -212,14 +206,14 @@ void* RomFS_LoadArchiveImpl(s32 param0, HeapIndex heapIndex, const char* drive, 
             void* var_r7 = NULL;
 
             if (param5) {
-                var_r7 = RomFS_PrepareFile(&sp24, param0, heapIndex, alignment, true, sp1C, NULL, param6, param7);
+                var_r7 = RomFS_PrepareFile(&sp24, param0, heapIndex, alignment, true, sp1C, NULL, pDestBuf, param7);
             } else {
                 size_t temp_r0_2 = ((sp1C + 0xF) & ~0xF) + 0x70;
 
-                if (param6 == 0) {
+                if (pDestBuf == 0) {
                     var_r7 = ::operator new(temp_r0_2, heapIndex, alignment);
                 } else if (temp_r0_2 <= param7) {
-                    var_r7 = param6;
+                    var_r7 = pDestBuf;
                 }
             }
 
@@ -237,7 +231,7 @@ void* RomFS_LoadArchiveImpl(s32 param0, HeapIndex heapIndex, const char* drive, 
                 if (var_r4 && func_02000c10(var_r7, drive, sp20)) {
                     var_r6 = var_r7;
                 }
-                if ((var_r6 == 0) && (param6 == 0)) {
+                if ((var_r6 == 0) && (pDestBuf == 0)) {
                     ::operator delete(var_r7);
                 }
             }
@@ -307,18 +301,18 @@ void* RomFS_LoadFile(s32 param0, HeapIndex heapIndex, const char* path, size_t* 
     return RomFS_LoadFileImpl(param0, heapIndex, path, pSize, alignment, param5, 0, NULL);
 }
 
-void* RomFS_LoadFileToBuffer(const char* path, void* param1, u32 param2, size_t* pSize, bool param4) {
+void* RomFS_LoadFileToBuffer(const char* path, void* pDestBuf, u32 param2, size_t* pSize, bool param4) {
     // note: it's passing -1 as the heap index since the destination buffer already exists
-    return RomFS_LoadFileImpl(0, HeapIndex_None, path, pSize, 16, param4, param1, param2);
+    return RomFS_LoadFileImpl(0, HeapIndex_None, path, pSize, 16, param4, pDestBuf, param2);
 }
 
 void* RomFS_LoadArchive(s32 param0, HeapIndex heapIndex, const char* drive, const char* path, u32 alignment, bool param5) {
     return RomFS_LoadArchiveImpl(param0, heapIndex, drive, path, alignment, param5, 0, 0);
 }
 
-void* RomFS_LoadArchiveToBuffer(const char* drive, const char* path, void* param2, u32 param3, bool param4) {
+void* RomFS_LoadArchiveToBuffer(const char* drive, const char* path, void* pDestBuf, u32 param3, bool param4) {
     // note: it's passing -1 as the heap index since the destination buffer already exists
-    return RomFS_LoadArchiveImpl(0, HeapIndex_None, drive, path, 16, param4, param2, param3);
+    return RomFS_LoadArchiveImpl(0, HeapIndex_None, drive, path, 16, param4, pDestBuf, param3);
 }
 
 void* RomFS_LoadLZ8ComprArchive(unk32 param0, HeapIndex heapIndex, const char* drive, const char* path, u32 alignment) {

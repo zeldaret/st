@@ -15,12 +15,12 @@ typedef unk32 (*GameUnkCallback3)(void);
 
 class GameModeFileSelect;
 
-class UnkStruct_02049a2c_1C : public UnkStruct_ov017_020c3f70_Base {
+class Game_1C : public UnkStruct_ov017_020c3f70_Base {
 public:
     /* 00 (base) */
     /* CC */
 
-    UnkStruct_02049a2c_1C();
+    Game_1C();
 
     // data_020437d8 vtable
     /* 08 */ virtual void vfunc_08() override;
@@ -35,7 +35,7 @@ public:
     /* 10 */ GameSaveSlot* mpSaveSlot;
     /* 14 */ GameUnkCallback2 mUnk_14; // only set for wireless stuff?
     /* 18 */ GameUnkCallback3 mUnk_18; // same as above
-    /* 1C */ UnkStruct_02049a2c_1C mUnk_1C;
+    /* 1C */ Game_1C mUnk_1C;
     /* E8 */
 
     GameModeFileSelect* GetGameModeFileSelect() {
@@ -50,9 +50,14 @@ public:
     void func_02013370(unk32 param1);
     bool TrySetCreateCallback(GameModeCreateCallback createCallback);
 
+    static void func_02013184();
+    static BOOL func_020131b0();
+    static void func_020131ec();
+    static void func_02013214();
+    static bool func_0201328c();
     static void func_020132c8();
-    static void func_020132dc();
-    static void func_02013354();
+    static void func_020132dc(u32 param1);
+    static void func_02013354(u32 param1);
 
     // overlay 0
     void func_ov000_020576d0();
@@ -65,4 +70,4 @@ public:
     static GameModeStartUp* func_ov018_020c4ba8();
 };
 
-extern Game gGame;
+#define gGame StaticInstance<Game>::sInstance

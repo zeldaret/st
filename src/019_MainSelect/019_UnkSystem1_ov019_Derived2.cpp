@@ -1,5 +1,5 @@
 #include "FileSelect/FileSelect.hpp"
-#include "Unknown/UnkStruct_02049bd4.hpp"
+#include "System/SysHWController.hpp"
 #include "Unknown/UnkStruct_ov000_020b5214.hpp"
 #include "Unknown/UnkStruct_ov003_020ba740.hpp"
 
@@ -28,7 +28,7 @@ unk32 UnkSystem1_ov019_Derived2::vfunc_1C(u32 param1, unk32 param2, unk32 param3
         this->mUnk_14 = 0;
 
         if (this->mUnk_04 <= 0) {
-            data_02049bd4.mUnk_04++;
+            gHWController.mUnk_04++;
             UnkTextStruct1 stack1(-1, 0);
             this->mUnk_13 = data_ov000_020b504c.func_ov000_02067cf8(BMG_ID(BMGGroup_select, 0x32), 0, &stack1);
             data_ov000_020b504c.func_ov000_02067bc4(0)->func_02021bec(1);
@@ -47,7 +47,7 @@ unk32 UnkSystem1_ov019_Derived2::vfunc_1C(u32 param1, unk32 param2, unk32 param3
                             data_ov000_020b5214.func_ov000_0206db44(0x1F);
                             data_ov000_020b504c.func_ov000_02067e60(this->mUnk_13, this->mUnk_10);
                             this->mUnk_15 = 0;
-                            data_02049bd4.mUnk_04--;
+                            gHWController.mUnk_04--;
                             this->mUnk_04++;
                             ret = 1;
                             goto end;

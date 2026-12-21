@@ -158,7 +158,7 @@ bool Inventory::func_ov110_02184a40(ItemId itemId) {
     gpMiscAdvManager->GiveLetterOrPriceCard(itemId);
 
     if (!GET_FLAG(this->mFlags, ItemFlag_LokomoSword) && itemId == ItemId_TearLight &&
-        this->mTearsAmount == MAX_TEARS_OF_LIGHT && (gOverlayManager.mLoadedOverlays[OverlaySlot_8] == OverlayIndex_Tower)) {
+        this->mTearsAmount == MAX_TEARS_OF_LIGHT && (gLoadedOverlays[OverlaySlot_8] == OverlayIndex_Tower)) {
         return true;
     }
 
@@ -570,7 +570,7 @@ void PlayerGet::vfunc_0C(const UnkStruct_PlayerGet_vfunc_0C_param1* param1) {
 
                     idStr[0] = L'\0';
                     idStr[2] = L'\0';
-                    func_02015ea8(niVar10, idStr);
+                    func_02015ea8(niVar10, (char*) idStr);
 
                     pathBuffer[ARRAY_LEN(pathBuffer) - 1] = '\0';
                     strncpy((char*) pathBuffer, "Player/get/", sizeof(pathBuffer) - 1);

@@ -52,12 +52,17 @@ inline void GXS_DispOn(void) {
     REG_DISPCNT_SUB |= 0x10000;
 }
 
-inline void GX_SetPower(u32 value) {
-    REG_POWER_CNT = (REG_POWER_CNT & 0xFFFFFDF1) | (value);
+//! TODO: assumption
+inline u32 GX_GetPower() {
+    return REG_POWER_CNT & GX_POWER_ALL;
 }
 
-inline void GX_SetDispSelect(GXDispSelect sel) {
-    REG_POWER_CNT = (REG_POWER_CNT & ~0x8000) | (sel << 15);
+inline void GX_SetPower(u32 value) {
+    REG_POWER_CNT = (REG_POWER_CNT & ~GX_POWER_ALL) | (value);
+}
+
+static inline void GX_SetDispSelect(GXDispSelect sel) {
+    REG_POWER_CNT = (REG_POWER_CNT & ~REG_GX_POWCNT_DSEL_MASK) | (sel << REG_GX_POWCNT_DSEL_SHIFT);
 }
 
 inline u16 GX_GetVCount(void) {

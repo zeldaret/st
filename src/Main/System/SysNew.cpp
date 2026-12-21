@@ -19,7 +19,7 @@ void* SysNew(NNSiFndHeapHead* param1, uint length, uint alignment) {
             ptr = NNS_FndAllocFromUnitHeap(param1);
             break;
         case NNSFndHeapStamp_UNSH:
-            ptr = func_020145b0(func_02014704(), length);
+            ptr = HeapAllocator::GetAllocator((HeapAlloc*) param1)->Allocate(length);
             break;
         default:
             break;
@@ -42,7 +42,7 @@ void SysDelete(void* ptr) {
                 NNS_FndFreeToUnitHeap(pHead, ptr);
                 break;
             case NNSFndHeapStamp_UNSH:
-                func_02014630(func_02014704(), ptr);
+                HeapAllocator::GetAllocator((HeapAlloc*) pHead)->Free(ptr);
                 break;
             default:
                 break;
@@ -51,7 +51,7 @@ void SysDelete(void* ptr) {
 }
 
 void* func_02011f10(s32 length) {
-    return SysNew(data_0204999c.mHeapList[HeapIndex_Main], length, 4);
+    return SysNew(gHeapManager.mHeapList[HeapIndex_Main], length, 4);
 }
 
 void* func_02011f30(s32 length) {
@@ -60,7 +60,7 @@ void* func_02011f30(s32 length) {
 
 void* operator new(size_t length, HeapIndex heapIndex, uint alignment) {
     void* ptr;
-    NNSiFndHeapHead* pHead = data_0204999c.mHeapList[heapIndex];
+    NNSiFndHeapHead* pHead = gHeapManager.mHeapList[heapIndex];
 
     ptr = SysNew(pHead, length, alignment);
 

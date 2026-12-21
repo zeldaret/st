@@ -191,7 +191,7 @@ from:0x0211a864 kind:arm_call to:0x0211aa0c module:overlay(33)
 from:0x0211a874 kind:arm_call to:0x020732fc module:overlay(0)
 from:0x0211a8a8 kind:arm_call to:0x020732ec module:overlay(0)
 from:0x0211a8bc kind:arm_call to:0x0211aa0c module:overlay(33)
-from:0x0211a8e0 kind:load to:0x02049b2a module:main
+from:0x0211a8e0 kind:load to:0x02049b18 add:0x12 module:main
 from:0x0211a8e8 kind:load to:0x027e09b8 module:dtcm
 from:0x0211a8ec kind:load to:0x027e09a8 module:dtcm
 from:0x0211a8f8 kind:load to:0x0203e964 module:main
