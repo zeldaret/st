@@ -299,7 +299,88 @@ void MapObjectUnkWDST::vfunc_0C(void) {
     this->vfunc_08();
 }
 
-void MapObjectUnkWDST::func_ov094_021722f4(void) {}
+void MapObjectUnkWDST::func_ov094_021722f4(void) {
+    if (data_027e09b8->func_ov000_020732ec(mUnk_110) == 0) {
+        mUnk_BC.Set(0, 0x5A);
+        return;
+    }
+
+    if (mUnk_BC.HasReachedMaxU()) {
+        mUnk_110 = -1;
+        this->func_ov094_02172c94(4);
+        return;
+    }
+
+    VecFx32 vec1, vec2;
+    this->func_ov094_021731e4(&vec2, this, 0x99A);
+    mUnk_FC.CopyOut(&vec2);
+
+    switch (mUnk_F4) {
+        case 0:
+            if (mUnk_BC.GetValueU() > 0x14) {
+                mUnk_F8 += 0xC;
+                mPos.y += mUnk_F8;
+                mUnk_108 += mUnk_F8;
+                for (UnkStruct_ov094_02169494* var = &mUnk_154[0]; var != (UnkStruct_ov094_02169494*) &mUnk_15C; var++) {
+                    UnkSystem7_UnkStruct_00* pUnk = var->mUnk_00;
+                    if (pUnk != NULL) {
+                        pUnk->mUnk_28.x = mPos.x + pUnk->mUnk_20->mUnk_00->mUnk_04.x;
+                        pUnk->mUnk_28.y = mPos.y + pUnk->mUnk_20->mUnk_00->mUnk_04.y;
+                        pUnk->mUnk_28.z = mPos.z + pUnk->mUnk_20->mUnk_00->mUnk_04.z;
+                    }
+                }
+            } else if (mUnk_BC.GetValue() == 0x14) {
+                vec1 = mPos;
+                vec1.y += FX_F32_TO_FX32(0.2f);
+                data_027e0cec->func_ov000_0209feac(0x822, &vec1, 4, 0, 0);
+                data_027e09a8->func_ov000_02071b30(0x110, &mPos, 0);
+                data_027e0cec->func_ov000_0209ff8c(&mUnk_154[0], 0x915, &mPos, 4);
+                data_027e0cec->func_ov000_0209ff8c(&mUnk_154[1], 0x916, &mPos, 4);
+            }
+            break;
+        case 1:
+            if (mUnk_BC.GetValueU() > 0x28) {
+                MapManagerBase* mapMngr = gpCourseManager->mpMapMgr;
+                mUnk_F8 -= 0x30;
+                mPos.y += mUnk_F8;
+                if (mPos.y < mapMngr->vfunc_28(&mPos, 1, 0)) {
+                    data_027e0cec->func_ov000_0209feac(0x8FF, &mPos, 4, 0, 0);
+                    data_027e0cec->func_ov000_0209feac(0x900, &mPos, 4, 0, 0);
+                    data_027e0cec->func_ov000_0209feac(0x822, &mPos, 4, 0, 0);
+                    this->func_ov094_02172c94(4);
+                }
+            } else if (mUnk_BC.GetValueU() > 0x14) {
+                mUnk_F8 += 0x18;
+                mPos.y += mUnk_F8;
+            } else if (mUnk_BC.GetValueU() == 0x14) {
+                data_027e0cec->func_ov000_0209feac(0x8FF, &mPos, 4, 0, 0);
+                data_027e0cec->func_ov000_0209feac(0x900, &mPos, 4, 0, 0);
+                data_027e0cec->func_ov000_0209feac(0x822, &mPos, 4, 0, 0);
+            }
+            break;
+        case 2:
+            if (mUnk_BC.GetValueU() > 0x14) {
+                mPos.y -= 0x60;
+            } else if (mUnk_BC.GetValueU() == 0x14) {
+                data_027e0cec->func_ov000_0209feac(0x8FF, &mPos, 4, 0, 0);
+                data_027e0cec->func_ov000_0209feac(0x900, &mPos, 4, 0, 0);
+                data_027e0cec->func_ov000_0209feac(0x822, &mPos, 4, 0, 0);
+            }
+            break;
+        case 3:
+            if (mUnk_BC.GetValueU() != 0x14) {
+                break;
+            }
+            data_027e0cec->func_ov000_0209feac(0x8FF, &mPos, 4, 0, 0);
+            data_027e0cec->func_ov000_0209feac(0x900, &mPos, 4, 0, 0);
+            data_027e0cec->func_ov000_0209feac(0x822, &mPos, 4, 0, 0);
+            this->func_ov094_02172c94(4);
+            break;
+        default:
+            break;
+    }
+    data_027e0ce0->func_ov000_0208bde4(0, 9, &mPos, 0xCD);
+}
 
 void MapObjectUnkWDST::func_ov094_021726a0(void) {
     mPos.y = mUnk_118;
