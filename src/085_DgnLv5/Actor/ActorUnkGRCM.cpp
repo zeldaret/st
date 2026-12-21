@@ -6,7 +6,7 @@
 DECL_PROFILE(ActorProfileUnkGRCM);
 
 Actor* ActorProfileUnkGRCM::Create() {
-    return new(HeapIndex_2) ActorUnkGRCM();
+    return new(HeapIndex_Actor) ActorUnkGRCM();
 }
 
 ActorProfileUnkGRCM::ActorProfileUnkGRCM() :

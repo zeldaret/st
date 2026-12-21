@@ -46,8 +46,8 @@ void FileSelectManager_164::vfunc2_0C(unk32 param1) {
 void FileSelectManager_164::vfunc2_14(unk32 param1) {}
 
 void FileSelectManager_164::vfunc_54(unk32 param1, unk32 param2) {
-    data_0204999c.func_02013014();
-    data_0204999c.mUnk_60 = 0xD6D8;
+    gHeapManager.DestroyExecWorkHeap();
+    gHeapManager.mExecWorkSize = 0xD6D8;
     data_ov000_020b50c0.func_ov000_0206a758();
     this->mUnk_10->Detach();
     this->mUnk_10->func_ov019_020cb664();
@@ -58,7 +58,7 @@ void FileSelectManager_164::vfunc_54(unk32 param1, unk32 param2) {
     this->mUnk_14->Append(pVar1);
     pVar1->vfunc_18();
 
-    data_0204999c.func_02013070();
+    gHeapManager.CreateExecWorkHeap();
 }
 
 void FileSelectManager_164::vfunc2_18(unk32 param1) {
@@ -90,8 +90,8 @@ void FileSelectManager_164::vfunc_5C(unk32 param1) {
 }
 
 void FileSelectManager_164::vfunc_58(unk32 param1, unk32 param2) {
-    data_0204999c.func_02013014();
-    data_0204999c.mUnk_60 = 0xD6D8;
+    gHeapManager.DestroyExecWorkHeap();
+    gHeapManager.mExecWorkSize = 0xD6D8;
     FileSelectManager_164::func_ov019_020d02f4();
     data_0204a110.func_02019538(0x25, 1);
 
@@ -102,7 +102,7 @@ void FileSelectManager_164::vfunc_58(unk32 param1, unk32 param2) {
     this->mUnk_10->func_ov019_020cb5dc();
     this->mUnk_10->func_ov019_020cb718();
     data_ov000_020b50c0.func_ov000_0206a77c();
-    data_0204999c.func_02013070();
+    gHeapManager.CreateExecWorkHeap();
 }
 
 void FileSelectManager_164::func_ov019_020d02f4() {

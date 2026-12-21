@@ -6,7 +6,7 @@
 DECL_PROFILE(ActorProfileUnkMARG);
 
 Actor* ActorProfileUnkMARG::Create() {
-    return new(HeapIndex_2) ActorUnkMARG();
+    return new(HeapIndex_Actor) ActorUnkMARG();
 }
 
 ActorProfileUnkMARG::ActorProfileUnkMARG() :

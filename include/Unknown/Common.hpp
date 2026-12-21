@@ -1,20 +1,21 @@
 #pragma once
 
 #include "Animation/CellAnimObject.hpp"
+#include "Files/FileLoader.hpp"
 #include "Game/GameModeManager.hpp"
 #include "LinkList.hpp"
 #include "RefStruct.hpp"
 #include "Render/ModelRender.hpp"
-#include "Unknown/UnkFileSystem.hpp"
 #include "global.h"
 #include "math.hpp"
 #include "profile.hpp"
 #include "types.h"
 
+#include <nitro/gx.h>
 #include <nitro/mi.h>
 #include <nns/text.h>
 
-class UnkDataStruct2;
+class SimpleWorkBuffer;
 extern "C" void func_0201e8d4(void* param1, void* param2);
 
 //! TODO: make this work with templates?
@@ -659,9 +660,12 @@ public:
     /* 48 */ virtual void vfunc_48();
     /* 4C */
 
-    unk32 func_ov000_020691e0(void* param1);
+    void func_ov000_020686a4(void* param1);
+    void func_ov000_0206869c(void* param1);
+    void func_ov000_0206878c();
     void func_ov000_02068798(Vec2s* param1);
-    void func_ov000_02068798(void*, void*);
+    void func_ov000_02068fec();
+    unk32 func_ov000_020691e0(void* param1);
 };
 
 struct Font_UnkStruct1;
@@ -715,7 +719,7 @@ public:
     void func_ov000_02062144();
     void func_ov000_0206216c(Vec2s* param1, unk32 param2, unk32 param3);
     void func_ov000_02062228();
-    void func_ov000_02062838(void* param1);
+    void func_ov000_02062838(void* pBuffer);
 };
 
 class UnkSystem2_UnkSubSystem11_Derived2 : public UnkSystem2_UnkSubSystem11_Derived1 {
@@ -729,8 +733,8 @@ public:
 
     // data_020443a8 (vtable)
 
-    void func_ov000_020626e4(void* param1, bool param2, unk32* param3, void* param4);
-    void func_ov000_020626e4(void* param1, bool param2, unk32* param3, unk32 param4, unk32 param5, unk32 param6, unk32 param7);
+    void func_ov000_020626e4(void* pBuffer, bool param2, unk32* param3, void* param4);
+    void func_ov000_020626e4(void* pBuffer, bool param2, unk32* param3, unk32 param4, unk32 param5, unk32 param6, unk32 param7);
 };
 
 class UnkSystem2_UnkSubSystem5_Base {
@@ -857,45 +861,6 @@ public:
     // data_ov000_020b1f8c vtable
     /* 00 */ virtual void vfunc_00() override;
     /* 04 */ virtual void vfunc_04() override;
-};
-
-class UnkStruct2 {
-public:
-    /* 00 */ unk32 mUnk_00;
-    /* 04 */ const char* mUnk_04;
-    /* 08 */ PAD(0x08, 0x10);
-    /* 10 */
-
-    UnkStruct2(const char* path, unk32 param2);
-    ~UnkStruct2();
-    void func_020154ec(const char* param1);
-};
-
-struct UnkResult {
-    void* mUnk_00;
-    void* mUnk_04;
-    void* mUnk_08;
-    UnkFileSystem3 mUnk_0C;
-    UnkFileSystem3 mUnk_1C;
-    UnkFileSystem3 mUnk_2C;
-
-    UnkResult();
-    UnkResult(const char* path);
-    UnkResult(const char* path, const char* param2, const char* param3);
-    ~UnkResult() {}
-
-    void func_02017520(const char* nscrPath, const char* ncgrPath, const char* nclrPath);
-};
-
-struct UnkStruct_StackTitleScreen {
-    /* 00 */ unk32 pad[5];
-    /* 14 */
-
-    UnkStruct_StackTitleScreen(const char* path, unk32 param1);
-    ~UnkStruct_StackTitleScreen();
-
-    void func_ov000_02059270(unk32 param1, char* param2, unk32 param3);
-    void func_ov000_02059288(unk32 param1, char* param2, unk32 param3);
 };
 
 class MapObject;
@@ -1133,22 +1098,13 @@ struct UnkDataStruct1 {
 
     void Init() {
         this->mUnk_06 = 0x00;
-        MI_CpuFill32(0, this, sizeof(UnkDataStruct1));
+        MI_CpuClear32(this, sizeof(UnkDataStruct1));
         this->mUnk_05 = -1;
     }
 
     void SetUnk04(u8 param1) {
         this->mUnk_04 = param1;
     }
-};
-
-struct UnkDataStruct4_14_2;
-struct UnkDataStruct2 {
-    /* 00 */ UnkDataStruct4_14_2* unk_00;
-    /* 04 */
-
-    UnkDataStruct2(unk32 param1);
-    ~UnkDataStruct2();
 };
 
 #define UnkDataStruct4_14_Unk_Max 20
@@ -1258,12 +1214,12 @@ struct UnkDataStruct4 {
 };
 
 struct UnkDataStruct3 {
-    /* 00 */ UnkDataStruct2 mUnk_00;
+    /* 00 */ SimpleWorkBuffer mWorkBuf;
     /* 04 */ UnkDataStruct4 mUnk_04;
     /* D4 */
 
-    UnkDataStruct3(unk32 param1) :
-        mUnk_00(param1) {}
+    UnkDataStruct3(size_t allocSize) :
+        mWorkBuf(allocSize) {}
 };
 
 class MapObjectProfile_Derived5 : public MapObjectProfile_Derived2_20_Base {
@@ -1474,3 +1430,27 @@ public:
     ActorUnkZLSL_2700_1C() :
         mUnk_00(&mUnk_20, NULL) {}
 };
+
+//! TODO: find where those belongs to
+u16 func_02015788(u16 param1);
+u8 func_020157c0(u8 param1, s32 param2);
+u8 func_020157f0(u8 param1, s32 param2);
+void func_02015820(VecFx32* param1, const VecFx32* param2, fx32 param3, fx16 param4, fx16 param5);
+void func_020158e8(fx32* param1, fx16* param2, fx16* param3, const VecFx32* param4, const VecFx32* param5);
+fx32 func_0201599c(fx32 param1, fx32 param2, fx32 param3, fx32 param4, fx32 param5);
+fx32 func_02015a18(fx32 param1, fx32 param2, fx32 param3, fx32 param4, fx32 param5, fx32 param6, fx32 param7);
+wchar_t func_02015af4(wchar_t c);
+bool func_02015b38(wchar_t c);
+bool func_02015c1c(wchar_t c);
+bool func_02015c84(u16 value, char* pDst, size_t size);
+bool func_02015d18(unk32 param1, wchar_t* param2, unk32 param3);
+bool func_02015dec(unk32 param1, wchar_t* param2, unk32 param3);
+void func_02015ea8(u32 resourceId, char* param2);
+fx32 func_02015ef8(GXOBJVRamModeChar mode);
+void func_02015f74(bool doSub, GXOamAttr* oam, unk32 param2, unk32 param3);
+bool func_02016004(const Vec2s* pPos, s32 param2);
+bool func_02016028(GXOamShape shape, const Vec2s* param2);
+void func_0201615c(Vec2s* param1, unk16 param2, unk32 param3);
+void func_02016250(void* pDst, const char* narcPath, const char* filename);
+void func_02016330(void* pDst, const char* pPath);
+void func_0201659c(void);

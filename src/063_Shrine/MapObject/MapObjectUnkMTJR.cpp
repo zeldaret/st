@@ -14,7 +14,7 @@
 DECL_PROFILE(MapObjectProfileUnkMTJR);
 
 MapObject* MapObjectProfileUnkMTJR::Create() {
-    return new(HeapIndex_ITCM) MapObjectUnkMTJR();
+    return new(HeapIndex_MapObject) MapObjectUnkMTJR();
 }
 
 // non-matching

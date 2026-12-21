@@ -6,7 +6,7 @@
 DECL_PROFILE(ActorProfileUnkAJMN);
 
 Actor* ActorProfileUnkAJMN::Create() {
-    return new(HeapIndex_2) ActorUnkAJMN();
+    return new(HeapIndex_Actor) ActorUnkAJMN();
 }
 
 ActorProfileUnkAJMN::ActorProfileUnkAJMN() :

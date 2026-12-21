@@ -16,7 +16,7 @@
 DECL_PROFILE(MapObjectProfileUnkSTAT);
 
 MapObject* MapObjectProfileUnkSTAT::Create() {
-    return new(HeapIndex_ITCM) MapObjectUnkSTAT();
+    return new(HeapIndex_MapObject) MapObjectUnkSTAT();
 }
 
 // non-matching

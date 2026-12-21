@@ -1,6 +1,31 @@
     .text       start:0x01ff8000 end:0x01fffe18 kind:code align:32
     .bss        start:0x01fffe20 end:0x01fffe20 kind:bss align:32
 
+libs/nitro/src/fx/fx_mtx22.c:
+    .text       start:0x01ff9f38 end:0x01ffa06c
+
+libs/nitro/src/fx/fx_mtx33.c:
+    .text       start:0x01ffa06c end:0x01ffb00c
+
+libs/nitro/src/fx/fx_mtx44.c:
+    .text       start:0x01ffb00c end:0x01ffb428
+
+libs/nitro/src/fx/fx_div.c:
+    .text       start:0x01ffb428 end:0x01ffb6e4
+
+libs/nitro/src/fx/fx_vec.c:
+    .text       start:0x01ffb6e4 end:0x01ffba48
+
+libs/nitro/src/fx/fx_trig.c:
+    complete
+    .text       start:0x01ffba48 end:0x01ffbd70
+
+libs/nitro/src/os/os_itcm.c:
+    .text       start:0x01ffbd70 end:0x01ffc1b0
+
+libs/nitro/src/mi/mi_itcm.c:
+    .text       start:0x01ffc1b0 end:0x01ffc2e0
+
 src/ITCM/ITCM_ActorManager.cpp:
     .text       start:0x01fff350 end:0x01fff440
 

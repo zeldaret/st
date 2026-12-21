@@ -11,7 +11,7 @@ extern G3d_AnimTag data_ov026_02137edc;
 DECL_PROFILE(ActorProfileUnkRB1T);
 
 Actor* ActorProfileUnkRB1T::Create() {
-    return new(HeapIndex_2) ActorUnkRB1T();
+    return new(HeapIndex_Actor) ActorUnkRB1T();
 }
 
 ActorProfileUnkRB1T::ActorProfileUnkRB1T() :

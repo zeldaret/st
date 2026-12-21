@@ -6,7 +6,7 @@
 DECL_PROFILE(MapObjectProfileUnkETMW);
 
 MapObject* MapObjectProfileUnkETMW::Create() {
-    return new(HeapIndex_2) MapObjectUnkETMW();
+    return new(HeapIndex_MapObject) MapObjectUnkETMW();
 }
 
 MapObjectProfileUnkETMW::MapObjectProfileUnkETMW() :

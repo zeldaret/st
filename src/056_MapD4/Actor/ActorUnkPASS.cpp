@@ -6,7 +6,7 @@
 DECL_PROFILE(ActorProfileUnkPASS);
 
 Actor* ActorProfileUnkPASS::Create() {
-    return new(HeapIndex_2) ActorUnkPASS();
+    return new(HeapIndex_Actor) ActorUnkPASS();
 }
 
 ActorProfileUnkPASS::ActorProfileUnkPASS() :

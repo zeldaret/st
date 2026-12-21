@@ -2,6 +2,7 @@
 #include "Save/SaveManager.hpp"
 #include "System/Random.hpp"
 #include "System/SysFault.hpp"
+#include "System/SysLang.hpp"
 #include "System/SysNew.hpp"
 #include "Unknown/UnkStruct_02049f04.hpp"
 #include "Unknown/UnkStruct_0204a060.hpp"
@@ -29,7 +30,7 @@
 void func_ov018_020c4e8c(void) {
     RTC_Init();
     gRandom.Init();
-    data_0204999c.func_ov018_020c4980();
+    gHeapManager.CreateSystemHeap();
     data_02049984.func_ov018_020c4840();
 }
 
@@ -43,7 +44,7 @@ THUMB_END
 
 UnkStruct_ov000_020b4eec::UnkStruct_ov000_020b4eec() {
     this->mUnk_00 = 0;
-    MI_CpuFill32(0, this->mUnk_04, sizeof(this->mUnk_04));
+    MI_CpuClear32(this->mUnk_04, sizeof(this->mUnk_04));
 }
 
 UnkStruct_ov000_020b4f84::UnkStruct_ov000_020b4f84() {
@@ -53,7 +54,7 @@ UnkStruct_ov000_020b4f84::UnkStruct_ov000_020b4f84() {
 
     this->func_ov000_0206667c(FontIndex_DSZ2_msg, 0);
 
-    if (func_02014fe0() == 0) {
+    if (SysLang::GetRegionId() == RegionId_JP) {
         this->func_ov000_0206667c(FontIndex_LC_Font_s, 0);
     }
 }
@@ -63,14 +64,14 @@ UnkStruct_ov000_020b4f84_00::~UnkStruct_ov000_020b4f84_00() {}
 UnkStruct_ov000_020b504c::UnkStruct_ov000_020b504c() :
     mUnk_008(NULL),
     mUnk_030(1) {
-    MI_CpuFill32(0, this->mUnk_05C, sizeof(this->mUnk_05C));
+    MI_CpuClear32(this->mUnk_05C, sizeof(this->mUnk_05C));
 
     this->mUnk_06F = 0;
-    this->mUnk_000 = new(HeapIndex_Main) UnkStruct_ov000_020b504c_Sub3(0x21);
+    this->mUnk_000 = new(HeapIndex_System) UnkStruct_ov000_020b504c_Sub3(0x21);
 
-    MI_CpuFill32(0, this->mUnk_00C, sizeof(this->mUnk_00C));
+    MI_CpuClear32(this->mUnk_00C, sizeof(this->mUnk_00C));
 
-    this->mUnk_000->func_ov000_020676f8("regular", 0);
+    this->mUnk_000->func_ov000_020676f8("regular", HeapIndex_System);
 
     for (int i = 0; i < ARRAY_LEN(this->mUnk_06C); i++) {
         this->mUnk_06C[i] = 0;
@@ -258,19 +259,19 @@ UnkStruct_0204a110_Sub7::UnkStruct_0204a110_Sub7() {
     this->mUnk_00 = 0;
     this->mUnk_01 = 0;
     this->mUnk_0C = data_027e0120;
-    this->mUnk_04 = new(HeapIndex_Main) UnkSystem2_UnkSubSystem9();
-    this->mUnk_08 = new(HeapIndex_Main) UnkStruct_0204a110_Sub7_08();
+    this->mUnk_04 = new(HeapIndex_System) UnkSystem2_UnkSubSystem9();
+    this->mUnk_08 = new(HeapIndex_System) UnkStruct_0204a110_Sub7_08();
 }
 
 UnkStruct_0204a110_Sub8::UnkStruct_0204a110_Sub8() {
     this->mUnk_00 = 1;
     this->mUnk_04 = 0;
     this->mUnk_08 = 0;
-    this->mUnk_0C = new(HeapIndex_Main) UnkSystem2_UnkSubSystem9();
+    this->mUnk_0C = new(HeapIndex_System) UnkSystem2_UnkSubSystem9();
 }
 
 UnkStruct_02049f04::UnkStruct_02049f04() {
-    MI_CpuFill32(0, this->mUnk_00, sizeof(this->mUnk_00));
+    MI_CpuClear32(this->mUnk_00, sizeof(this->mUnk_00));
     this->mUnk_80 = 0;
 }
 
@@ -298,11 +299,11 @@ UnkStruct_ov000_020b50c0::UnkStruct_ov000_020b50c0() {
     }
 
     NNS_SndInit();
-    NNS_SndArcInit(this, "SoundData/final_sound_data.sdat", data_0204999c.mUnk_24[0], 0);
+    NNS_SndArcInit(this, "SoundData/final_sound_data.sdat", gHeapManager.mUnk_24[0], 0);
 }
 
 UnkStruct_ov018_020c5ac0* UnkStruct_ov000_020b50c0::func_ov018_020c5718() {
-    unk32 uVar1 = data_0204999c.mUnk_24[0];
+    void* uVar1 = gHeapManager.mUnk_24[0];
 
     data_ov000_020b51b8.func_ov018_020c5940();
     NNS_SndArcPlayerSetup(uVar1);
@@ -393,8 +394,8 @@ UnkStruct_ov000_020b51b8::~UnkStruct_ov000_020b51b8() {
 }
 
 void UnkStruct_ov000_020b51b8::func_ov018_020c5940() {
-    this->mUnk_00 = new(HeapIndex_1) UnkStruct_ov000_020b51b8_00(&this->mUnk_08[0]);
-    this->mUnk_04 = new(HeapIndex_1) UnkStruct_ov000_020b51b8_04(&this->mUnk_08[1]);
+    this->mUnk_00 = new(HeapIndex_Main) UnkStruct_ov000_020b51b8_00(&this->mUnk_08[0]);
+    this->mUnk_04 = new(HeapIndex_Main) UnkStruct_ov000_020b51b8_04(&this->mUnk_08[1]);
 
     this->mUnk_00->vfunc_0C(0);
     this->mUnk_04->vfunc_0C(0);
@@ -449,7 +450,7 @@ UnkStruct_ov018_020c5ac0::UnkStruct_ov018_020c5ac0() {
 }
 
 UnkStruct_ov018_020c5ac0* UnkStruct_ov018_020c5ac0::Create() {
-    return new(HeapIndex_1) UnkStruct_ov018_020c5ac0();
+    return new(HeapIndex_Main) UnkStruct_ov018_020c5ac0();
 }
 
 void UnkStruct_ov018_020c5ac0::SetInstance() {

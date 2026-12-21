@@ -17,7 +17,7 @@
 DECL_PROFILE(ActorProfileUnkKOTA);
 
 Actor* ActorProfileUnkKOTA::Create() {
-    return new(HeapIndex_2) ActorUnkKOTA();
+    return new(HeapIndex_Actor) ActorUnkKOTA();
 }
 
 ActorProfileUnkKOTA::ActorProfileUnkKOTA() :

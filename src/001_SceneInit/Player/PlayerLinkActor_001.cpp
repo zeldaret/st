@@ -11,8 +11,8 @@ PlayerLinkActor::PlayerLinkActor(unk32 param1, ItemManager* pItemMgr, UnkStruct_
     PlayerActorBase(PlayerCharacter_Link, param1, pItemMgr, param3),
     mUnk_094(param4),
     mpZelda(NULL),
-    mUnk_09C(new(HeapIndex_1) PlayerLinkActor_9C(param3, *(u32*) &this->mUnk_50, this->mCharacter)),
-    mUnk_0A0(new(HeapIndex_1) PlayerLinkActor_A0(pItemMgr, param3, this, this->mUnk_09C)),
+    mUnk_09C(new(HeapIndex_Main) PlayerLinkActor_9C(param3, *(u32*) &this->mUnk_50, this->mCharacter)),
+    mUnk_0A0(new(HeapIndex_Main) PlayerLinkActor_A0(pItemMgr, param3, this, this->mUnk_09C)),
     mUnk_0A4(this, this->mUnk_0A0),
     mUnk_0B0(-1),
     mUnk_0B4(false),
@@ -23,7 +23,7 @@ PlayerLinkActor::PlayerLinkActor(unk32 param1, ItemManager* pItemMgr, UnkStruct_
     mUnk_0B9(false),
     mUnk_0BA(false),
     mUnk_0BB(false),
-    mUnk_134(param1 == -1 ? new(HeapIndex_1) PlayerLinkActor_134() : NULL) {
+    mUnk_134(param1 == -1 ? new(HeapIndex_Main) PlayerLinkActor_134() : NULL) {
     this->mUnk_90 = this->mUnk_09C;
 
     //! TODO: dark magic

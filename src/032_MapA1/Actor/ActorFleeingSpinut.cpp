@@ -28,7 +28,7 @@ static G3d_AnimTag data_ov032_021223cc = {.index = 1, .name = "discover", .unkno
 DECL_PROFILE(ActorProfileFleeingSpinut);
 
 Actor* ActorProfileFleeingSpinut::Create() {
-    return new(HeapIndex_2) ActorFleeingSpinut();
+    return new(HeapIndex_Actor) ActorFleeingSpinut();
 }
 
 ActorProfileFleeingSpinut::ActorProfileFleeingSpinut() :

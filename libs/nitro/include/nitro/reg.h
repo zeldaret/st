@@ -10,13 +10,20 @@ extern "C" {
 #define REG_BASE 0x4000000
 
 #define REG_POWER_CNT (*(vu16*) (REG_BASE | 0x304))
-#define REG_IME (*(vu32*) (REG_BASE | 0x208))
+#define REG_IME (*(vu16*) (REG_BASE | 0x208))
 
 #define REG_DISPSTAT (*(vu16*) (REG_BASE | 0x4))
 #define REG_VCOUNT (*(vu16*) (REG_BASE | 0x6))
 #define REG_DISP3DCNT (*(vu16*) (REG_BASE | 0x60))
 #define REG_DISPCAPCNT (*(vu32*) (REG_BASE | 0x64))
 #define REG_GFX_STATUS (*(vu32*) (REG_BASE | 0x600))
+
+typedef struct RamCount {
+    /* 00 */ u16 unk_00;
+    /* 02 */ u16 unk_02;
+} RamCount; // size = 0x04
+
+#define REG_RAM_COUNT ((volatile RamCount*) (REG_BASE | 0x604))
 
 #define REG_DMA ((OSDma*) (REG_BASE | 0xB0))
 #define REG_DMA0SAD (*(vu32*) (REG_BASE | 0xB0))
@@ -45,7 +52,7 @@ extern "C" {
     #define _BIOS_REG_BASE 0x027FF000
 #endif
 
-#define REG_PAD (*(u16*) (_BIOS_REG_BASE | 0xFA8))
+#define REG_PAD (*(vu16*) (_BIOS_REG_BASE | 0xFA8))
 #define REG_KEYINPUT (*(u16*) (REG_BASE | 0x130))
 
 #define REG_CARD_AUX_SPI_CNT_OFFSET 0x1A0
@@ -68,6 +75,16 @@ typedef struct DivParam {
     u64 denom;
 } DivParam;
 
+typedef struct SqrtParam {
+    union {
+        u64 data;
+        struct {
+            u32 unk_00;
+            u32 unk_04;
+        };
+    };
+} SqrtParam;
+
 #define REG_DIV_CNT (*(vu16*) (REG_BASE | 0x280))
 #define REG_DIV (*(DivParam*) (REG_BASE | 0x290))
 #define REG_DIV_NUMER (*(u64*) (REG_BASE | 0x290))
@@ -76,7 +93,13 @@ typedef struct DivParam {
 #define REG_REM_RESULT (*(u64*) (REG_BASE | 0x2a8))
 #define REG_SQRT_CNT (*(vu16*) (REG_BASE | 0x2b0))
 #define REG_SQRT_RESULT (*(vu32*) (REG_BASE | 0x2b4))
-#define REG_SQRT_PARAM (*(u64*) (REG_BASE | 0x2b8))
+#define REG_SQRT_PARAM (*(SqrtParam*) (REG_BASE | 0x2b8))
+
+typedef struct UnkStruct_027ffc00 {
+    /* 000 */ u8 unk_00[0x388];
+    /* 388 */ s32 fifoRecvCallback[];
+} UnkStruct_027ffc00;
+#define REG_027FFC00 ((UnkStruct_027ffc00*) (_BIOS_REG_BASE | 0xC00))
 
 #define REG_FRAME_COUNTER (*(u32*) (_BIOS_REG_BASE | 0xC3C))
 #define REG_027FFC40 (*(u16*) (_BIOS_REG_BASE | 0xC40))
@@ -90,6 +113,7 @@ typedef struct DivParam {
 #define REG_ROM_HEADER (*(RomHeader*) (_BIOS_REG_BASE | 0xE00))
 #define REG_IPC_FIFO_RECV_CALLBACKS (*(u32*) (_BIOS_REG_BASE | 0xF88))
 #define REG_027FFF90 (*(u32*) (_BIOS_REG_BASE | 0xF90))
+#define REG_027FFF94 (*(u16*) (_BIOS_REG_BASE | 0xF94))
 #define REG_027FFF9C_ADDR (_BIOS_REG_BASE | 0xF9C)
 #define REG_027FFF9C (*(u32*) REG_027FFF9C_ADDR)
 #define REG_027FFFA0 (*(u32*) (_BIOS_REG_BASE | 0xFA0))
@@ -101,6 +125,7 @@ typedef struct DivParam {
 #define REG_GFX_FIFO_MATRIX_STORE (*(vu32*) (REG_BASE | 0x44C))
 #define REG_GFX_FIFO_MATRIX_RESTORE (*(vu32*) (REG_BASE | 0x450))
 #define REG_GFX_FIFO_MATRIX_IDENTITY (*(vu32*) (REG_BASE | 0x454))
+#define REG_GFX_FIFO_MATRIX_MULT_3x3 (*(vu32*) (REG_BASE | 0x468))
 #define REG_GFX_FIFO_MATRIX_SCALE (*(vu32*) (REG_BASE | 0x46C))
 #define REG_GFX_FIFO_MATRIX_TRANSLATE (*(vu32*) (REG_BASE | 0x470))
 #define REG_GFX_FIFO_VERTEX_COLOR (*(vu32*) (REG_BASE | 0x480))
@@ -120,6 +145,15 @@ typedef struct DivParam {
 #define REG_GFX_FIFO_SWAP_BUFFERS (*(vu32*) (REG_BASE | 0x540))
 #define REG_GFX_FIFO_VIEWPORT (*(vu32*) (REG_BASE | 0x580))
 
+#define REG_GFX_EDGE_TABLE (*(vu16*) (REG_BASE | 0x330))
+
+#define REG_GFX_FOG_CLEAR_COLOR (*(vu32*) (REG_BASE | 0x350))
+#define REG_GFX_FOG_CLEAR_DEPTH (*(vu16*) (REG_BASE | 0x354))
+
+#define REG_GFX_FOG_COLOR (*(vu16*) (REG_BASE | 0x358))
+#define REG_GFX_FOG_OFFSET (*(vu16*) (REG_BASE | 0x35C))
+#define REG_GFX_FOG_TABLE (*(vu16*) (REG_BASE | 0x360))
+
 #define REG_IPC_SYNC (*(vu16*) (REG_BASE | 0x180))
 #define REG_IPC_FIFO_CNT (*(vu16*) (REG_BASE | 0x184))
 #define REG_IPC_FIFO_SEND (*(PXI_UnkStruct1*) (REG_BASE | 0x188))
@@ -130,7 +164,7 @@ extern u32 __DTCM_HI;
 extern u32 __ITCM_HI;
 extern u32 __CODE_HI;
 #define DTCM_LO ((u8*) &__DTCM_LO)
-#define DTCM_HI ((u8*) &__DTCM_HI)
+#define DTCM_HI ((u8*) 0x027E0DA0) //! TODO: dsd don't support `((u8*) &__DTCM_HI)` yet
 #define ITCM_HI ((u8*) &__ITCM_HI)
 #define CODE_HI ((u8*) (&__CODE_HI))
 
@@ -139,7 +173,7 @@ extern u32 __CODE_HI;
 #define _MAIN_REG_BASE REG_BASE
 #define _SUB_REG_BASE (REG_BASE | 0x1000)
 
-#define _REG_DISPCNT(base) (*(u32*) ((base) | 0x0))
+#define _REG_DISPCNT(base) (*(vu32*) ((base) | 0x0))
 #define _REG_BG0CNT(base) (*(vu16*) ((base) | 0x8))
 #define _REG_BG1CNT(base) (*(vu16*) ((base) | 0xA))
 #define _REG_BG2CNT(base) (*(vu16*) ((base) | 0xC))
@@ -164,6 +198,7 @@ extern u32 __CODE_HI;
 #define _REG_WINOUT(base) (*(u16*) ((base) | 0x4A))
 #define _REG_MOSAIC(base) (*(u8*) ((base) | 0x4C))
 #define _REG_OBJMOSAIC(base) (*(u8*) ((base) | 0x4D))
+#define _REG_BLD(base) (*(REGBlend*) ((base) | 0x50))
 #define _REG_BLDCNT(base) (*(u16*) ((base) | 0x50))
 #define _REG_BLDALPHA(base) (*(u16*) ((base) | 0x52))
 #define _REG_MASTER_BRIGHT(base) (*(u16*) ((base) | 0x6C))
@@ -193,6 +228,7 @@ extern u32 __CODE_HI;
 #define REG_WINOUT _REG_WINOUT(_MAIN_REG_BASE)
 #define REG_MOSAIC _REG_MOSAIC(_MAIN_REG_BASE)
 #define REG_OBJMOSAIC _REG_OBJMOSAIC(_MAIN_REG_BASE)
+#define REG_BLD _REG_BLD(_MAIN_REG_BASE)
 #define REG_BLDCNT _REG_BLDCNT(_MAIN_REG_BASE)
 #define REG_BLDALPHA _REG_BLDALPHA(_MAIN_REG_BASE)
 #define REG_MASTER_BRIGHT _REG_MASTER_BRIGHT(_MAIN_REG_BASE)
@@ -222,6 +258,7 @@ extern u32 __CODE_HI;
 #define REG_WINOUT_SUB _REG_WINOUT(_SUB_REG_BASE)
 #define REG_MOSAIC_SUB _REG_MOSAIC(_SUB_REG_BASE)
 #define REG_OBJMOSAIC_SUB _REG_OBJMOSAIC(_SUB_REG_BASE)
+#define REG_BLD_SUB _REG_BLD(_SUB_REG_BASE)
 #define REG_BLDCNT_SUB _REG_BLDCNT(_SUB_REG_BASE)
 #define REG_BLDALPHA_SUB _REG_BLDALPHA(_SUB_REG_BASE)
 #define REG_MASTER_BRIGHT_SUB _REG_MASTER_BRIGHT(_SUB_REG_BASE)
@@ -290,6 +327,12 @@ typedef struct RomHeader {
     /* 16c */ PAD(0x16c, 0x170);
     /* 170 */
 } RomHeader;
+
+typedef struct REGBlend {
+    u16 cnt;
+    u16 alpha;
+    u16 brightness;
+} REGBlend;
 
 #ifdef __cplusplus
 } // extern "C"

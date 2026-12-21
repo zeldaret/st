@@ -76,7 +76,7 @@ void UnkStruct_0204a110::func_ov001_020bd68c(void) {
 }
 
 UnkStruct_0204a088* UnkStruct_0204a088::Create() {
-    return new(HeapIndex_1) UnkStruct_0204a088();
+    return new(HeapIndex_Main) UnkStruct_0204a088();
 }
 
 UnkStruct_0204a088::UnkStruct_0204a088() :
@@ -100,17 +100,17 @@ void UnkStruct_0204a088::func_ov001_020bd6f8() {
 DECL_INSTANCE_CTOR(UnkStruct_0204a088, data_0204a088);
 
 void GameModeManagerBase_004::func_ov001_020bd734(const s16* param1) {
-    unk32 uVar3 = data_0204999c.func_02013014();
+    bool uVar3 = gHeapManager.DestroyExecWorkHeap();
 
     for (int i = 0; param1[i] != 0x3C; i++) {
-        this->mUnk_00[param1[i]] = new(HeapIndex_1) GameModeManagerBase_004_00(param1[i]);
+        this->mUnk_00[param1[i]] = new(HeapIndex_Main) GameModeManagerBase_004_00(param1[i]);
     }
 
-    data_0204999c.func_020130d4(uVar3);
+    gHeapManager.SetExecWorkHeap(uVar3);
 }
 
 void GameModeManagerBase_004::func_ov001_020bd784() {
-    unk32 uVar3 = data_0204999c.func_02013014();
+    bool uVar3 = gHeapManager.DestroyExecWorkHeap();
 
     for (u32 i = 0; i < 0x3C; i++) {
         if (this->mUnk_00[i] != NULL) {
@@ -118,7 +118,7 @@ void GameModeManagerBase_004::func_ov001_020bd784() {
         }
     }
 
-    data_0204999c.func_020130d4(uVar3);
+    gHeapManager.SetExecWorkHeap(uVar3);
 }
 
 void UnkStruct_0204a110_Sub2::func_ov001_020bd7c0() {

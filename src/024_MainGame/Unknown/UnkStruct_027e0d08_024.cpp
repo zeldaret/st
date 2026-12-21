@@ -26,7 +26,7 @@ UnkStruct_027e0d08::~UnkStruct_027e0d08() {
 }
 
 UnkStruct_027e0d08* UnkStruct_027e0d08::Create() {
-    return new(HeapIndex_1) UnkStruct_027e0d08();
+    return new(HeapIndex_Main) UnkStruct_027e0d08();
 }
 
 void UnkStruct_027e0d08::func_ov024_020d5d10(unk32 param1) {
@@ -87,8 +87,8 @@ void UnkStruct_027e0d08::func_ov024_020d5e20() {
         SND_SetOutputSelector(0, 0, 0, 0);
         MI_CpuClearFast(this->mUnk_04, 0x2000);
         MI_CpuClearFast(this->mUnk_08, 0x2000);
-        MI_CpuFill32(0, this->mUnk_0C, 0x10);
-        MI_CpuFill32(0, this->mUnk_10, 0x10);
+        MI_CpuClear32(this->mUnk_0C, 0x10);
+        MI_CpuClear32(this->mUnk_10, 0x10);
     }
 }
 

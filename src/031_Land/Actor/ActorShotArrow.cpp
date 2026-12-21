@@ -54,7 +54,7 @@ extern ActorUnkMRD2* data_ov075_02163518;
 DECL_PROFILE(ActorProfileShotArrow);
 
 Actor* ActorProfileShotArrow::Create() {
-    return new(HeapIndex_2) ActorShotArrow();
+    return new(HeapIndex_Actor) ActorShotArrow();
 }
 
 ActorProfileShotArrow::ActorProfileShotArrow() :
@@ -100,7 +100,7 @@ ActorShotArrow::ActorShotArrow() :
         this->func_ov031_020f2794(0);
     }
 
-    if (gOverlayManager.IsPirateHideout() && data_ov073_02163fe0) {
+    if (OverlayManager::IsPirateHideout() && data_ov073_02163fe0) {
         this->mUnk_25C = true;
     }
 }

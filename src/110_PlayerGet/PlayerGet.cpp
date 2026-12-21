@@ -158,7 +158,7 @@ bool Inventory::func_ov110_02184a40(ItemId itemId) {
     gpMiscAdvManager->GiveLetterOrPriceCard(itemId);
 
     if (!GET_FLAG(this->mFlags, ItemFlag_LokomoSword) && itemId == ItemId_TearLight &&
-        this->mTearsAmount == MAX_TEARS_OF_LIGHT && (gOverlayManager.mLoadedOverlays[OverlaySlot_8] == OverlayIndex_Tower)) {
+        this->mTearsAmount == MAX_TEARS_OF_LIGHT && (gLoadedOverlays[OverlaySlot_8] == OverlayIndex_Tower)) {
         return true;
     }
 
@@ -570,7 +570,7 @@ void PlayerGet::vfunc_0C(const UnkStruct_PlayerGet_vfunc_0C_param1* param1) {
 
                     idStr[0] = L'\0';
                     idStr[2] = L'\0';
-                    func_02015ea8(niVar10, idStr);
+                    func_02015ea8(niVar10, (char*) idStr);
 
                     pathBuffer[ARRAY_LEN(pathBuffer) - 1] = '\0';
                     strncpy((char*) pathBuffer, "Player/get/", sizeof(pathBuffer) - 1);
@@ -582,14 +582,14 @@ void PlayerGet::vfunc_0C(const UnkStruct_PlayerGet_vfunc_0C_param1* param1) {
                     l = strlen((char*) modelPath);
                     strncpy((char*) modelPath + l, data_ov000_020aa248, 0x3F - l);
 
-                    UnkFileSystem4 fs4((char*) modelPath, 0, &data_ov110_02186240, sizeof(UnkStruct_02186240));
-                    fs4.vfunc_08(0x10);
+                    FileLoaderBuffer fs4((char*) modelPath, 0, &data_ov110_02186240, sizeof(UnkStruct_02186240));
+                    fs4.Load(0x10);
 
                     strncpy((char*) modelPath, (char*) pathBuffer, 0x3F);
                     l = strlen((char*) modelPath);
                     strncpy((char*) modelPath + l, data_ov000_020aa240, 0x3F - l);
 
-                    UnkFileSystem2 fs2((char*) modelPath, 0);
+                    FileLoaderWorkBuf fs2((char*) modelPath, 0);
                     BMDSectionModel* res = func_ov000_0205abcc((void*) &fs4, (void*) &fs2, 0, 1, this->mUnk_30->mUnk_24);
 
                     this->mUnk_8C.vfunc_08(NNS_G3dGetMdl(res));

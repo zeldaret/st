@@ -19,7 +19,7 @@
 DECL_PROFILE(ActorProfileItemBoomerang);
 
 Actor* ActorProfileItemBoomerang::Create() {
-    return new(HeapIndex_2) ActorItemBoomerang();
+    return new(HeapIndex_Actor) ActorItemBoomerang();
 }
 
 ActorProfileItemBoomerang::ActorProfileItemBoomerang() :

@@ -13,7 +13,7 @@
 #include <nitro/mi.h>
 
 UnkStruct_027e09ac* UnkStruct_027e09ac::Create() {
-    return new(HeapIndex_1) UnkStruct_027e09ac();
+    return new(HeapIndex_Main) UnkStruct_027e09ac();
 }
 
 UnkStruct_027e09ac::UnkStruct_027e09ac() {
@@ -49,7 +49,7 @@ UnkStruct_027e09ac::~UnkStruct_027e09ac() {
 }
 
 void UnkStruct_027e09ac::func_ov001_020bebb8() {
-    UnkStruct_StackTitleScreen auStack_28("Environment/tex.bin", 0x01);
+    TextureLoader auStack_28("Environment/tex.bin", 0x01);
     auStack_28.func_ov000_02059270(0x00, "shadow", 0x192F0000);
     auStack_28.func_ov000_02059270(0x01, "shadow2", 0x192F0000);
     auStack_28.func_ov000_02059270(0x02, "wipeA", 0x39BF0000);

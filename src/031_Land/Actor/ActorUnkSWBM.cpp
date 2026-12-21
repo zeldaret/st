@@ -93,7 +93,7 @@ void ActorUnkSWBM_C8::vfunc_00(unk32 param1, unk32 param2) {
 DECL_PROFILE(ActorProfileUnkSWBM);
 
 Actor* ActorProfileUnkSWBM::Create() {
-    return new(HeapIndex_2) ActorUnkSWBM();
+    return new(HeapIndex_Actor) ActorUnkSWBM();
 }
 
 ActorProfileUnkSWBM::ActorProfileUnkSWBM() :
@@ -108,7 +108,7 @@ ActorUnkSWBM::ActorUnkSWBM() :
     mUnk_0E0(0xE),
     mUnk_108(0x0),
     mUnk_10A(0x0) {
-    MI_CpuFill32(0, this->mUnk_0E4, sizeof(this->mUnk_0E4));
+    MI_CpuClear32(this->mUnk_0E4, sizeof(this->mUnk_0E4));
     this->mState = ActorUnkSWBMState_0;
     this->mTimer.Reset();
 }

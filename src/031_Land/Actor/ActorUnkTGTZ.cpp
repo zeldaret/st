@@ -27,7 +27,7 @@ DUMMY_RODATA();
 DUMMY_DATA(1);
 
 Actor* ActorProfileUnkTGTZ::Create() {
-    return new(HeapIndex_2) ActorUnkTGTZ();
+    return new(HeapIndex_Actor) ActorUnkTGTZ();
 }
 
 ActorProfileUnkTGTZ::ActorProfileUnkTGTZ() :
@@ -354,7 +354,7 @@ void ActorUnkTGTZ::vfunc_30(Actor_vfunc_30* param1) {
     }
 
     sp8.unk_06 = 0;
-    MI_CpuFill32(0, &sp8, sizeof(sp8));
+    MI_CpuClear32(&sp8, sizeof(sp8));
     sp8.unk_05 = -1;
     sp8.unk_00 = data_027e0998->func_ov000_02061a70();
     sp8.unk_06 |= 0x01;

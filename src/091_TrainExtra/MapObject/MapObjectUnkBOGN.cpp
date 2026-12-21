@@ -6,7 +6,7 @@
 DECL_PROFILE(MapObjectProfileUnkBOGN);
 
 MapObject* MapObjectProfileUnkBOGN::Create() {
-    return new(HeapIndex_2) MapObjectUnkBOGN();
+    return new(HeapIndex_MapObject) MapObjectUnkBOGN();
 }
 
 MapObjectProfileUnkBOGN::MapObjectProfileUnkBOGN() :

@@ -13,7 +13,7 @@ void func_ov001_020bfdd0() {
     }
 
     if (data_ov001_020c46f4 == NULL) {
-        data_ov001_020c46f4 = new(HeapIndex_1) UnkStruct_ov001_020c46f4_Derived1();
+        data_ov001_020c46f4 = new(HeapIndex_Main) UnkStruct_ov001_020c46f4_Derived1();
     }
 }
 
@@ -23,7 +23,7 @@ void func_ov001_020bfe0c() {
     }
 
     if (data_ov001_020c46f4 == NULL) {
-        data_ov001_020c46f4 = new(HeapIndex_1) UnkStruct_ov001_020c46f4_Derived1();
+        data_ov001_020c46f4 = new(HeapIndex_Main) UnkStruct_ov001_020c46f4_Derived1();
     }
 }
 
@@ -33,13 +33,13 @@ void func_ov001_020bfe48() {
     }
 
     if (data_ov001_020c46f4 == NULL) {
-        data_ov001_020c46f4 = new(HeapIndex_1) UnkStruct_ov001_020c46f4_Derived1();
+        data_ov001_020c46f4 = new(HeapIndex_Main) UnkStruct_ov001_020c46f4_Derived1();
     }
 }
 
 void func_ov001_020bfe84() {
     if (data_ov001_020c46f4 == NULL) {
-        data_ov001_020c46f4 = new(HeapIndex_1) UnkStruct_ov001_020c46f4_Derived2();
+        data_ov001_020c46f4 = new(HeapIndex_Main) UnkStruct_ov001_020c46f4_Derived2();
     }
 }
 

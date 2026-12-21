@@ -6,7 +6,7 @@
 DECL_PROFILE(MapObjectProfileUnkMTFS);
 
 MapObject* MapObjectProfileUnkMTFS::Create() {
-    return new(HeapIndex_2) MapObjectUnkMTFS();
+    return new(HeapIndex_MapObject) MapObjectUnkMTFS();
 }
 
 MapObjectProfileUnkMTFS::MapObjectProfileUnkMTFS() :

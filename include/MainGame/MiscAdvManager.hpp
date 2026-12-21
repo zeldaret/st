@@ -2,7 +2,7 @@
 
 #include "Item/Item.hpp"
 #include "Save/AdventureFlags.hpp"
-#include "Unknown/UnkStruct_02049bac.hpp"
+#include "System/SysTime.hpp"
 #include "global.h"
 #include "types.h"
 

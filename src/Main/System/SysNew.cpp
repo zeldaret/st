@@ -1,8 +1,9 @@
 #include "System/SysNew.hpp"
 #include "CommonFuncs.hpp"
+#include "System/SysFault.hpp"
 #include "nns/fnd.h"
 
-extern char* data_0204372c[];
+extern const char* data_0204372c[];
 
 void* SysNew(NNSiFndHeapHead* param1, uint length, uint alignment) {
     void* ptr = NULL;
@@ -18,7 +19,7 @@ void* SysNew(NNSiFndHeapHead* param1, uint length, uint alignment) {
             ptr = NNS_FndAllocFromUnitHeap(param1);
             break;
         case NNSFndHeapStamp_UNSH:
-            ptr = func_020145b0(func_02014704(), length);
+            ptr = HeapAllocator::GetAllocator((HeapAlloc*) param1)->Allocate(length);
             break;
         default:
             break;
@@ -41,7 +42,7 @@ void SysDelete(void* ptr) {
                 NNS_FndFreeToUnitHeap(pHead, ptr);
                 break;
             case NNSFndHeapStamp_UNSH:
-                func_02014630(func_02014704(), ptr);
+                HeapAllocator::GetAllocator((HeapAlloc*) pHead)->Free(ptr);
                 break;
             default:
                 break;
@@ -50,27 +51,29 @@ void SysDelete(void* ptr) {
 }
 
 void* func_02011f10(s32 length) {
-    return SysNew(data_0204999c.mUnk_00[HeapIndex_1], length, 4);
+    return SysNew(gHeapManager.mHeapList[HeapIndex_Main], length, 4);
 }
 
 void* func_02011f30(s32 length) {
     return func_02011f10(length);
 }
 
-void* operator new(size_t length, uint id, uint alignment) {
+void* operator new(size_t length, HeapIndex heapIndex, uint alignment) {
     void* ptr;
-    NNSiFndHeapHead* pHead = data_0204999c.mUnk_00[id];
+    NNSiFndHeapHead* pHead = gHeapManager.mHeapList[heapIndex];
 
     ptr = SysNew(pHead, length, alignment);
 
     if (ptr == NULL) {
-        switch (id) {
-            case HeapIndex_1:
-                GAME_ASSERT(ptr != NULL, 183, "%sノメモリガタリマセン.\nサイズ=%d\nノコリ =%d", data_0204372c[id], length,
-                            func_020011f4(pHead));
+        switch (heapIndex) {
+            case HeapIndex_Main:
+                // "Not enough memory for %s.\nSize=%d\nRemaining=%d"
+                GAME_ASSERT(ptr != NULL, 183, "%sノメモリガタリマセン.\nサイズ=%d\nノコリ =%d", data_0204372c[heapIndex],
+                            length, func_020011f4(pHead));
                 break;
             default:
-                GAME_ASSERT(ptr != NULL, 187, "%sノメモリガタリマセン.\nサイズ=%d", data_0204372c[id], length);
+                // "Not enough memory for %s.\nSize=%d"
+                GAME_ASSERT(ptr != NULL, 187, "%sノメモリガタリマセン.\nサイズ=%d", data_0204372c[heapIndex], length);
                 break;
         }
     }

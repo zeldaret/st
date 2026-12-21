@@ -49,7 +49,7 @@ static const SceneIndex data_ov001_020c25d4[10] = {
 };
 
 UnkStruct_027e09a4* UnkStruct_027e09a4::Create(unk32 param1) {
-    return new(HeapIndex_1) UnkStruct_027e09a4(param1);
+    return new(HeapIndex_Main) UnkStruct_027e09a4(param1);
 }
 
 UnkStruct_027e09a4::UnkStruct_027e09a4(SceneMode mode) :
@@ -88,7 +88,7 @@ UnkStruct_027e09a4::UnkStruct_027e09a4(SceneMode mode) :
     this->mUnk_2C.mUnk_04.z   = FX_F32_TO_FX32(0.0f);
     this->mUnk_2C.mUnk_10     = 0x00;
     this->mUnk_40             = this->mUnk_2C;
-    this->mpWarpUnk1          = new(HeapIndex_1) UnkStruct_WarpUnk1();
+    this->mpWarpUnk1          = new(HeapIndex_Main) UnkStruct_WarpUnk1();
 }
 
 void UnkStruct_027e09a4::func_ov001_020b662c() {
@@ -99,8 +99,8 @@ void UnkStruct_027e09a4::func_ov001_020b662c() {
 }
 
 void UnkStruct_027e09a4::func_ov001_020b66dc() {
-    data_02049ba0.Unload(OverlaySlot_10);
-    data_02049ba0.Unload(OverlaySlot_9);
+    gOverlayManager.Unload(OverlaySlot_10);
+    gOverlayManager.Unload(OverlaySlot_9);
 
     //! TODO: ???
     UnkStruct_WarpUnk1* ptr = this->mpWarpUnk1;
@@ -140,32 +140,32 @@ void UnkStruct_027e09a4::func_ov001_020b6758(const EntranceInfo* param1, bool pa
 
     index = data_ov000_020b21c4[unk_10];
     if (index != OverlayIndex_None) {
-        data_02049ba0.func_02014918(index);
+        gOverlayManager.func_02014918(index);
     }
 
     index = data_ov000_020b21e0[unk_10];
     if (index != OverlayIndex_None) {
-        data_02049ba0.LoadIfNotLoaded(OverlaySlot_7, index);
+        gOverlayManager.LoadIfNotLoaded(OverlaySlot_7, index);
     }
 
     switch (unk_10) {
         case 0:
-            this->mUnk_54 = new(HeapIndex_1) UnkStruct_027e09a4_54_Type1(this);
+            this->mUnk_54 = new(HeapIndex_Main) UnkStruct_027e09a4_54_Type1(this);
             break;
         case 1:
         case 3:
-            this->mUnk_54 = new(HeapIndex_1) UnkStruct_027e09a4_54_Type5(this);
+            this->mUnk_54 = new(HeapIndex_Main) UnkStruct_027e09a4_54_Type5(this);
             break;
         case 6:
-            this->mUnk_54 = new(HeapIndex_1) UnkStruct_027e09a4_54_Type4(this);
+            this->mUnk_54 = new(HeapIndex_Main) UnkStruct_027e09a4_54_Type4(this);
             break;
         case 2:
         case 4:
-            this->mUnk_54         = new(HeapIndex_1) UnkStruct_027e09a4_54_Type2(this);
-            data_0204999c.mUnk_60 = 0xFFDC;
+            this->mUnk_54              = new(HeapIndex_Main) UnkStruct_027e09a4_54_Type2(this);
+            gHeapManager.mExecWorkSize = 0xFFDC;
             break;
         case 5:
-            this->mUnk_54 = new(HeapIndex_1) UnkStruct_027e09a4_54_Type3(this);
+            this->mUnk_54 = new(HeapIndex_Main) UnkStruct_027e09a4_54_Type3(this);
             break;
         default:
             break;
@@ -187,22 +187,22 @@ void UnkStruct_027e09a4::func_ov001_020b68a4(bool param1, bool param2, bool para
     DELETE(this->mUnk_54);
 
     if (param3) {
-        data_02049ba0.Unload(OverlaySlot_8);
-        data_02049ba0.Unload(OverlaySlot_11);
+        gOverlayManager.Unload(OverlaySlot_8);
+        gOverlayManager.Unload(OverlaySlot_11);
     }
 
     if (param2) {
-        data_02049ba0.Unload(OverlaySlot_7);
+        gOverlayManager.Unload(OverlaySlot_7);
     }
 
     if (param1) {
-        if (gOverlayManager.mLoadedOverlays[9] != OverlayIndex_Land2) {
-            data_02049ba0.Unload(OverlaySlot_10);
-            data_02049ba0.Unload(OverlaySlot_9);
+        if (gLoadedOverlays[9] != OverlayIndex_Land2) {
+            gOverlayManager.Unload(OverlaySlot_10);
+            gOverlayManager.Unload(OverlaySlot_9);
         }
 
-        data_02049ba0.Unload(OverlaySlot_6);
-        data_02049ba0.Unload(OverlaySlot_3);
+        gOverlayManager.Unload(OverlaySlot_6);
+        gOverlayManager.Unload(OverlaySlot_3);
     }
 
     UnkStruct_027e095c::Destroy();

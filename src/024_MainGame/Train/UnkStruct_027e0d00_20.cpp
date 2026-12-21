@@ -1,6 +1,7 @@
 // clang-format off
 // ModelRender must be placed before the other one for vtable ordering purposes
 #include "Render/ModelRender.hpp"
+#include "System/SysNew.hpp"
 #include "Unknown/UnkStruct_027e0d00.hpp"
 // clang-format on
 
@@ -37,7 +38,7 @@ UnkStruct_027e0d00_20::UnkStruct_027e0d00_20(unk32 param1, unk32 param2) :
     MapObjectProfile_Derived2_20_Base(data_ov024_020d8474[param1], data_ov024_020d8484[param2], "model", "anm", 1, 0),
     mUnk_94(param1),
     mUnk_98(param2),
-    mUnk_A4(NULL, 0, 1, 1),
+    mUnk_A4(NULL, 0, HeapIndex_Main, true),
     mUnk_B0(0),
     mUnk_B4(0) {}
 
@@ -61,12 +62,11 @@ void UnkStruct_027e0d00_20::func_ov024_020d4fa0(void* param1, unk32 param2) {
     if (*(volatile unk32*) &this->mUnk_94 != 0) {
         wchar_t local_160[32];
         UnkStruct_027e0d00_20::func_ov024_020d4e9c(local_160, this->mUnk_94, true);
-        this->mUnk_A4.~UnkSystem3();
-        this->mUnk_A4.mUnk_00 = local_160;
-        this->mUnk_A4.func_02015460((const char*) &this->mUnk_9C.mUnk_00, param1, param2);
+        this->mUnk_A4.Reset((char*) local_160);
+        this->mUnk_A4.LoadArchiveToBuffer(this->mUnk_9C.mDrive, param1, param2);
 
         for (int i = 0; i < ARRAY_LEN(data_ov000_020aa250); i++) {
-            UnkStruct_027e0d00_20::func_ov024_020d4edc(local_160, (wchar_t*) &this->mUnk_9C.mUnk_00, i);
+            UnkStruct_027e0d00_20::func_ov024_020d4edc(local_160, (wchar_t*) &this->mUnk_9C.mDrive, i);
 
             MapObjectProfile_Derived2_20_Base_54* ptr = &this->mUnk_54[i];
             ptr->vfunc_0C();
@@ -77,7 +77,7 @@ void UnkStruct_027e0d00_20::func_ov024_020d4fa0(void* param1, unk32 param2) {
 }
 
 void UnkStruct_027e0d00_20::func_ov024_020d5174() {
-    if (this->mUnk_A4.mUnk_04 != NULL) {
-        this->mUnk_A4.~UnkSystem3();
+    if (this->mUnk_A4.mpFile != NULL) {
+        this->mUnk_A4.UnloadArchive();
     }
 }

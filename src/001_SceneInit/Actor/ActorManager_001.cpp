@@ -3,6 +3,7 @@
 #include "CommonFuncs.hpp"
 #include "Course/CourseManager.hpp"
 #include "System/OverlayManager.hpp"
+#include "System/SysNew.hpp"
 #include "Unknown/UnkStruct_027e09a0.hpp"
 #include "Unknown/UnkStruct_027e09a4.hpp"
 #include "Unknown/UnkStruct_027e09b8.hpp"
@@ -26,7 +27,7 @@ const u16 data_ov001_020c2624[]     = {0x01AE, 0x01AF, 0x01B0, 0x01B1, 0x01B2};
 const u16 data_ov001_020c262e[]     = {0x01CB, 0x01CC, 0x01CD, 0x01CE, 0x01CF};
 
 ActorManager* ActorManager::Create() {
-    return new(1, 4) ActorManager();
+    return new(HeapIndex_Main) ActorManager();
 }
 
 ActorManager::ActorManager() {
@@ -99,17 +100,17 @@ void ActorManager::func_ov001_020bb018(ZOBHeader* pHeader) {
         delete this->mActorTable;
     }
 
-    this->mActorTable    = (Actor**) ::operator new(allocCount * 4, HeapIndex_1);
+    this->mActorTable    = (Actor**) ::operator new(allocCount * 4, HeapIndex_Main);
     this->mActorTableEnd = (Actor**) ((uintptr_t) this->mActorTable + allocCount * 4);
 
-    MI_CpuFill32(0, this->mActorTable, (this->mActorTableEnd - this->mActorTable) * 4);
+    MI_CpuClear32(this->mActorTable, (this->mActorTableEnd - this->mActorTable) * 4);
     this->mUnk_08 = this->mActorTable;
-    data_0204999c.func_ov001_020ba588(aligned08 + iVar5, 0x100);
+    gHeapManager.CreateActorHeap(aligned08 + iVar5, ACTOR_BLOCK_SIZE);
 
     if (!data_027e09a4->IsSceneModeTitleScreen()) {
         if (data_027e09a4->IsLand() != 0) {
             unk32 iVar5 = data_027e09a4->CurrentSceneIndex();
-            OverlayManager* pMgr;
+            OverlayIndex* pLoadedOverlays;
 
             if (iVar5 == SceneIndex_f_rabbit) {
                 this->mUnk_34 = 0xFFFFECCD; // ~0x1332
@@ -118,7 +119,7 @@ void ActorManager::func_ov001_020bb018(ZOBHeader* pHeader) {
             this->mUnk_14.func_ov000_0205fc20(0x5D, 0x22, NULL, 0);
 
             {
-                UnkStruct_StackTitleScreen auStack_28("Npc/Tex.bin", 1);
+                TextureLoader auStack_28("Npc/Tex.bin", true);
                 auStack_28.func_ov000_02059270(0x07, "zdf_sw_trace", 0x39200000);
                 auStack_28.func_ov000_02059270(0x08, "zdf_sword02", 0x19150000);
                 auStack_28.func_ov000_02059270(0x0A, "whip", 0x28000000);
@@ -132,7 +133,7 @@ void ActorManager::func_ov001_020bb018(ZOBHeader* pHeader) {
                 auStack_28.func_ov000_02059270(0x10, "life0", 0x2D200000);
                 auStack_28.func_ov000_02059270(0x1D, "arrow", 0x2D200000);
 
-                pMgr = &gOverlayManager;
+                pLoadedOverlays = gLoadedOverlays;
 
                 auStack_28.func_ov000_02059270(0x1E, "bomb", 0x2D200000);
                 auStack_28.func_ov000_02059270(0x1F, "drug", 0x2D200000);
@@ -152,35 +153,35 @@ void ActorManager::func_ov001_020bb018(ZOBHeader* pHeader) {
                     auStack_28.func_ov000_02059270(0x3C, "mic_ng", 0x35B00000);
                 }
 
-                if (pMgr->IsBossDeago()) {
+                if (pLoadedOverlays[OverlaySlot_8] == OverlayIndex_BossDeago) {
                     auStack_28.func_ov000_02059270(0x09, "bdga_chain", 0x28000000);
                 }
 
-                if (pMgr->IsBossLast1()) {
+                if (pLoadedOverlays[OverlaySlot_8] == OverlayIndex_BossLast1) {
                     auStack_28.func_ov000_02059270(0x0B, "kimrat", 0x28000000);
                 }
             }
 
-            if (pMgr->IsTower()) {
-                UnkStruct_StackTitleScreen auStack_3c("Screen/tex2d.bin", 1);
+            if (pLoadedOverlays[OverlaySlot_8] == OverlayIndex_Tower) {
+                TextureLoader auStack_3c("Screen/tex2d.bin", true);
                 auStack_3c.func_ov000_02059270(0x34, "baloon", 0x28A00000);
                 auStack_3c.func_ov000_02059270(0x35, "dot", 0x28000000);
             }
 
-            if (pMgr->IsBossDeago()) {
-                UnkStruct_StackTitleScreen auStack_50("Screen/tex2d.bin", 1);
+            if (pLoadedOverlays[OverlaySlot_8] == OverlayIndex_BossDeago) {
+                TextureLoader auStack_50("Screen/tex2d.bin", true);
                 auStack_50.func_ov000_02059270(0x30, "deagohit", 0x29200000);
                 auStack_50.func_ov000_02059270(0x31, "deagotarget", 0x29200000);
             }
 
-            if (pMgr->IsBossLast2()) {
-                UnkStruct_StackTitleScreen auStack_64("Screen/tex2d.bin", 1);
+            if (pLoadedOverlays[OverlaySlot_8] == OverlayIndex_BossLast2) {
+                TextureLoader auStack_64("Screen/tex2d.bin", true);
                 auStack_64.func_ov000_02059270(0x32, "zeldahit", 0x29200000);
                 char* str = "zeldatarget";
                 auStack_64.func_ov000_02059270(0x33, str, 0x2D200000);
             }
         } else if (data_027e09a4->IsTrain()) {
-            UnkStruct_StackTitleScreen auStack_78("Npc/Tex.bin", 1);
+            TextureLoader auStack_78("Npc/Tex.bin", true);
             auStack_78.func_ov000_02059270(0x12, "rupy0", 0x2D200000);
             auStack_78.func_ov000_02059288(0x13, "rupy1", 0x12);
             auStack_78.func_ov000_02059288(0x14, "rupy2", 0x12);
@@ -200,7 +201,7 @@ void ActorManager::func_ov001_020bb018(ZOBHeader* pHeader) {
 }
 
 void ActorManager::func_ov001_020bb414() {
-    data_0204999c.func_ov001_020ba59c();
+    gHeapManager.DestroyActorHeap();
 
     if (data_027e09a4->UnkCheck(data_027e09a4->CurrentSceneIndex())) {
         this->func_ov001_020bb844();

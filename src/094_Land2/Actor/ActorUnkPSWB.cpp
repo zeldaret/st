@@ -53,7 +53,7 @@ PTMF<ActorUnkPSWB> data_ov094_02177064[ActorUnkPSWBState_Max] = {
 };
 
 Actor* ActorProfileUnkPSWB::Create() {
-    return new(HeapIndex_2) ActorUnkPSWB();
+    return new(HeapIndex_Actor) ActorUnkPSWB();
 }
 
 // non-matching (weird bic/orr operations)

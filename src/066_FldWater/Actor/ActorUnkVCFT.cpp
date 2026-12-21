@@ -9,8 +9,8 @@
 #include "Render/ModelRender.hpp"
 #include "Save/SaveManager.hpp"
 #include "System/Random.hpp"
+#include "System/SysLang.hpp"
 #include "System/SysNew.hpp"
-#include "Unknown/UnkStruct_02049be0.hpp"
 #include "Unknown/UnkStruct_027e0954.hpp"
 #include "Unknown/UnkStruct_027e09bc.hpp"
 #include "Unknown/UnkStruct_ov000_020b504c.hpp"
@@ -975,7 +975,7 @@ static u16 data_ov066_02161d60[] = {0x30D0, 0x30B0, 0x0000, 0x0000};
 DECL_PROFILE(ActorProfileUnkVCFT);
 
 Actor* ActorProfileUnkVCFT::Create() {
-    return new(HeapIndex_2) ActorUnkVCFT();
+    return new(HeapIndex_Actor) ActorUnkVCFT();
 }
 
 ActorProfileUnkVCFT::ActorProfileUnkVCFT() :
@@ -1007,7 +1007,7 @@ bool ActorUnkVCFT_328::vfunc_08(void) {
     this->func_ov089_021658ec();
 
     if (this->func_ov089_02165a28(0) >= -0x3E8) {
-        switch (data_02049be0.mUnk_00) {
+        switch (data_02049be0.mLanguage) {
             case 0:
                 switch (this->mUnk_34->mUnk_3D0) {
                     case 0:
@@ -1188,7 +1188,7 @@ bool ActorUnkVCFT_328::vfunc_08(void) {
                 }
                 break;
             case 3:
-                if (func_02014fe0() == 2) {
+                if (SysLang::GetRegionId() == RegionId_EU) {
                     switch (this->mUnk_34->mUnk_3D0) {
                         case 0:
                             if (this->func_ov089_02165a18(0) <= 4) {
@@ -1378,7 +1378,7 @@ bool ActorUnkVCFT_328::vfunc_08(void) {
                 }
                 break;
             case 5:
-                if (func_02014fe0() == 2) {
+                if (SysLang::GetRegionId() == RegionId_EU) {
                     switch (this->mUnk_34->mUnk_3D0) {
                         case 0:
                             if (this->func_ov089_02165a18(0) <= 2) {
@@ -1506,7 +1506,7 @@ bool ActorUnkVCFT_328::vfunc_08(void) {
                 break;
             case 1:
             default:
-                if (func_02014fe0() == 2) {
+                if (SysLang::GetRegionId() == RegionId_EU) {
                     switch (this->mUnk_34->mUnk_3D0) {
                         case 0:
                             if (this->func_ov089_02165a18(0) <= 4) {
@@ -1675,7 +1675,7 @@ unk32 ActorUnkVCFT::vfunc_7C(unk32 param1) {
             this->mUnk_3D8.Set(0, 300);
             this->mUnk_328.func_ov066_02158eb4();
 
-            switch (data_02049be0.mUnk_00) {
+            switch (data_02049be0.mLanguage) {
                 case 0:
                     this->mUnk_328.func_ov066_0215ac68(&data_ov066_0216080c[this->mUnk_3D0]);
                     data_ov089_02171540.func_ov089_02165c80(&data_ov066_0216080c[this->mUnk_3D0], &this->mUnk_328);
@@ -1685,7 +1685,7 @@ unk32 ActorUnkVCFT::vfunc_7C(unk32 param1) {
                     data_ov089_02171540.func_ov089_02165c80(&data_ov066_02160500[this->mUnk_3D0], &this->mUnk_328);
                     break;
                 case 3:
-                    if (func_02014fe0() == 2) {
+                    if (SysLang::GetRegionId() == RegionId_EU) {
                         this->mUnk_328.func_ov066_0215ac68(&data_ov066_02161130[this->mUnk_3D0]);
                         data_ov089_02171540.func_ov089_02165c80(&data_ov066_02161130[this->mUnk_3D0], &this->mUnk_328);
                     } else {
@@ -1694,7 +1694,7 @@ unk32 ActorUnkVCFT::vfunc_7C(unk32 param1) {
                     }
                     break;
                 case 5:
-                    if (func_02014fe0() == 2) {
+                    if (SysLang::GetRegionId() == RegionId_EU) {
                         this->mUnk_328.func_ov066_0215ac68(&data_ov066_021601f4[this->mUnk_3D0]);
                         data_ov089_02171540.func_ov089_02165c80(&data_ov066_021601f4[this->mUnk_3D0], &this->mUnk_328);
                     } else {
@@ -1708,7 +1708,7 @@ unk32 ActorUnkVCFT::vfunc_7C(unk32 param1) {
                     break;
                 case 1:
                 default:
-                    if (func_02014fe0() == 2) {
+                    if (SysLang::GetRegionId() == RegionId_EU) {
                         this->mUnk_328.func_ov066_0215ac68(&data_ov066_02160e24[this->mUnk_3D0]);
                         data_ov089_02171540.func_ov089_02165c80(&data_ov066_02160e24[this->mUnk_3D0], &this->mUnk_328);
                     } else {
@@ -1726,7 +1726,7 @@ unk32 ActorUnkVCFT::vfunc_7C(unk32 param1) {
             this->mUnk_3D8.Set(0, 300);
             this->mUnk_328.func_ov066_02158eb4();
 
-            switch (data_02049be0.mUnk_00) {
+            switch (data_02049be0.mLanguage) {
                 case 0:
                     this->mUnk_328.func_ov066_0215ac68(&data_ov066_0216080c[this->mUnk_3D0]);
                     data_ov089_02171540.func_ov089_02165c80(&data_ov066_0216080c[this->mUnk_3D0], &this->mUnk_328);
@@ -1736,7 +1736,7 @@ unk32 ActorUnkVCFT::vfunc_7C(unk32 param1) {
                     data_ov089_02171540.func_ov089_02165c80(&data_ov066_02160500[this->mUnk_3D0], &this->mUnk_328);
                     break;
                 case 3:
-                    if (func_02014fe0() == 2) {
+                    if (SysLang::GetRegionId() == RegionId_EU) {
                         this->mUnk_328.func_ov066_0215ac68(&data_ov066_02161130[this->mUnk_3D0]);
                         data_ov089_02171540.func_ov089_02165c80(&data_ov066_02161130[this->mUnk_3D0], &this->mUnk_328);
                     } else {
@@ -1745,7 +1745,7 @@ unk32 ActorUnkVCFT::vfunc_7C(unk32 param1) {
                     }
                     break;
                 case 5:
-                    if (func_02014fe0() == 2) {
+                    if (SysLang::GetRegionId() == RegionId_EU) {
                         this->mUnk_328.func_ov066_0215ac68(&data_ov066_021601f4[this->mUnk_3D0]);
                         data_ov089_02171540.func_ov089_02165c80(&data_ov066_021601f4[this->mUnk_3D0], &this->mUnk_328);
                     } else {
@@ -1759,7 +1759,7 @@ unk32 ActorUnkVCFT::vfunc_7C(unk32 param1) {
                     break;
                 case 1:
                 default:
-                    if (func_02014fe0() == 2) {
+                    if (SysLang::GetRegionId() == RegionId_EU) {
                         this->mUnk_328.func_ov066_0215ac68(&data_ov066_02160e24[this->mUnk_3D0]);
                         data_ov089_02171540.func_ov089_02165c80(&data_ov066_02160e24[this->mUnk_3D0], &this->mUnk_328);
                     } else {
@@ -1854,7 +1854,7 @@ void UnkMsgDataStruct1::func_ov066_0215b2f4(UnkMsgDataStruct1* thisx, s32 param2
             thisx->func_ov000_02067a60(ptr, data_ov066_0215d7d8[var_r3->mUnk_328.mUnk_3C]);
             break;
         case 1:
-            if (data_02049be0.mUnk_00 == 0) {
+            if (data_02049be0.mLanguage == 0) {
                 thisx->func_ov000_02067a60(ptr, data_ov066_0215d7f0[var_r3->mUnk_328.mUnk_3C]);
             } else {
                 thisx->func_ov000_02067a60(ptr, data_ov066_0215d7e0[var_r3->mUnk_328.mUnk_3C]);
@@ -1877,7 +1877,7 @@ s16 ActorUnkVCFT::vfunc_80(unk32 param1, unk32 param2, unk32 param3) {
 
     if (param3 == 3) {
         this->mUnk_3D4 = gRandom.Next32(20);
-        return (data_02049bac.mUnk_08 + this->mUnk_328.mUnk_38) % 5;
+        return (gTime.mDate.day + this->mUnk_328.mUnk_38) % 5;
     }
 
     if (this->mUnk_3E0.max != 0) {

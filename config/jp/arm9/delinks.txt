@@ -7,8 +7,12 @@
     .data       start:0x02044780 end:0x02046340 kind:data align:32
     .bss        start:0x02046340 end:0x02053060 kind:bss align:32
 
+libs/nitro/src/os/_start.c:
+    .text       start:0x02000800 end:0x02000bc8
+
 src/Main/Main.cpp:
-    .text       start:0x02000800 end:0x02000bdc
+    complete
+    .text       start:0x02000bc8 end:0x02000bdc
 
 libs/nns/src/g3d/sbc.c:
     .text       start:0x0200c8cc end:0x0200e2ec
@@ -23,7 +27,10 @@ src/Main/System/SysFault.cpp:
 
 src/Main/Game/Game.cpp:
     complete
-    .text       start:0x02013370 end:0x02013740
+    .text       start:0x02013184 end:0x0201376c
+    .bss        start:0x0204af9c end:0x0204b094
+    .init       start:0x0203edd0 end:0x0203ee20
+    .ctor       start:0x02044714 end:0x02044718
 
 src/Main/Player/TouchControl.cpp:
     complete
@@ -32,13 +39,21 @@ src/Main/Player/TouchControl.cpp:
 src/Main/System/OverlayManager.cpp:
     complete
     .text       start:0x020147ac end:0x02014a14
+    .data       start:0x020453b0 end:0x020453f8
+    .bss        start:0x0204b120 end:0x0204b128
+    .ctor       start:0x02044724 end:0x02044728
+    .init       start:0x0203eebc end:0x0203eed8
+    .rodata     start:0x0203f634 end:0x0203f7fc
 
-src/Main/UnkFileSystem.cpp:
+src/Main/Files/FileLoader.cpp:
+    complete
     .text       start:0x020154b0 end:0x02015720
     .data       start:0x02045444 end:0x020454d0
 
 src/Main/System/Random.cpp:
+    complete
     .text       start:0x0201631c end:0x0201639c
+    .bss        start:0x0204b164 end:0x0204b17c
 
 src/Main/LinkList.cpp:
     complete
@@ -59,11 +74,185 @@ src/Main/UnkStruct_0204a060.cpp:
 
 src/Main/Game/GameModeManagerBase.cpp:
     complete
-    .text       start:0x02018414 end:0x02018b5c
+    .text       start:0x02018414 end:0x02018b78
     .data       start:0x020455a0 end:0x020455e0
 
 src/Main/func_020196fc.cpp:
     .text       start:0x02019694 end:0x020198cc
+
+libs/nitro/src/gx/gx_init.c:
+    complete
+    .text       start:0x02024900 end:0x02024ba8
+    .data       start:0x02045ab0 end:0x02045ab4
+    .bss        start:0x0204fbe4 end:0x0204fbe8
+
+libs/nitro/src/gx/gx_state.c:
+    complete
+    .text       start:0x02024ba8 end:0x02024c08
+    .bss        start:0x0204fbe8 end:0x0204fc04
+
+libs/nitro/src/gx/gx_bank.c:
+    complete
+    .text       start:0x02024c08 end:0x020259f4
+
+libs/nitro/src/gx/gx_bg.c:
+    .text       start:0x020259f4 end:0x02025f04
+
+libs/nitro/src/gx/gx_blend.c:
+    complete
+    .text       start:0x02025f04 end:0x02025f44
+
+libs/nitro/src/gx/g3.c:
+    .text       start:0x02025f44 end:0x02026530
+
+libs/nitro/src/gx/gx_load.c:
+    complete
+    .text       start:0x02026530 end:0x02027104
+    .bss        start:0x0204fc04 end:0x0204fc20
+
+libs/nitro/src/gx/gx_load2.c:
+    complete
+    .text       start:0x02027104 end:0x02027548
+    .rodata     start:0x020440b8 end:0x02044128
+    .bss        start:0x0204fc20 end:0x0204fc40
+
+libs/nitro/src/gx/gx_fifo.c:
+    complete
+    .text       start:0x02027548 end:0x02027588
+
+libs/nitro/src/os/os_irq.c:
+    .text       start:0x02027588 end:0x020279ac
+
+libs/nitro/src/os/os_lock.c:
+    .text       start:0x020279ac end:0x02027cf0
+
+libs/nitro/src/os/os_error.c:
+    .text       start:0x02027cf0 end:0x02027d64
+
+libs/nitro/src/os/os_thread.c:
+    .text       start:0x02027d64 end:0x020285e4
+    .bss        start:0x0204fc44 end:0x0204fdcc
+    .dtcm       start:0x027e0848 end:0x027e0930
+
+libs/nitro/src/os/os_context.c:
+    complete
+    .text       start:0x020285e4 end:0x020286e0
+
+libs/nitro/src/os/os_platform.c:
+    .text       start:0x020286e0 end:0x02028700
+
+libs/nitro/src/os/os_message.c:
+    .text       start:0x02028700 end:0x020288f8
+
+libs/nitro/src/os/os_mutex.c:
+    complete
+    .text       start:0x020288f8 end:0x02028ae0
+
+libs/nitro/src/os/os_cache.c:
+    complete
+    .text       start:0x02028ae0 end:0x02028bdc
+
+libs/nitro/src/os/os_init.c:
+    .text       start:0x02028bdc end:0x02028c40
+
+libs/nitro/src/os/os_arena.c:
+    .text       start:0x02028c40 end:0x02028ed0
+    .bss        start:0x0204fdcc end:0x0204fdd4
+
+libs/nitro/src/os/os_protection.c:
+    complete
+    .text       start:0x02028ed0 end:0x02028f14
+
+libs/nitro/src/os/os_exception.c:
+    .text       start:0x02028f14 end:0x02029100
+
+libs/nitro/src/os/os_time.c:
+    .text       start:0x02029100 end:0x02029318
+
+libs/nitro/src/os/os_alarm.c:
+    .text       start:0x02029318 end:0x02029608
+
+libs/nitro/src/os/os_interrupt.c:
+    .text       start:0x02029608 end:0x020296b8
+
+libs/nitro/src/os/os_reset.c:
+    .text       start:0x020296b8 end:0x02029824
+
+libs/nitro/src/os/os_unk.c:
+    .text       start:0x02029824 end:0x02029a68
+
+libs/nitro/src/mi/mi.c:
+    .text       start:0x02029a68 end:0x0202b41c
+
+libs/nitro/src/snd/snd.c:
+    .text       start:0x0202b804 end:0x0202cb14
+
+libs/nitro/src/pxi/pxi.c:
+    .text       start:0x0202cb14 end:0x0202cdac
+    .bss        start:0x02051a44 end:0x02051ac8
+
+libs/nitro/src/fs/fs_command.c:
+    .text       start:0x0202cdac end:0x0202de50
+
+libs/nitro/src/fs/fs_archive.c:
+    .text       start:0x0202de50 end:0x0202e400
+
+libs/nitro/src/fs/fs_init.c:
+    complete
+    .text       start:0x0202e400 end:0x0202e438
+    .bss        start:0x02051ad8 end:0x02051adc
+
+libs/nitro/src/fs/fs_file.c:
+    .text       start:0x0202e438 end:0x0202e920
+
+libs/nitro/src/fs/fs_rom.c:
+    complete
+    .text       start:0x0202e920 end:0x0202eba4
+    .data       start:0x02045abc end:0x02045ac0
+    .bss        start:0x02051adc end:0x02051b50
+
+libs/nitro/src/fs/fs_overlay.c:
+    .text       start:0x0202eba4 end:0x0202f1e0
+
+libs/nitro/src/dgt/dgt.c:
+    .text       start:0x0202f1e0 end:0x0202fa60
+
+libs/nitro/src/cp/cp.c:
+    complete
+    .text       start:0x0202fa60 end:0x0202fadc
+
+libs/nitro/src/tp/tp.c:
+    .text       start:0x0202fadc end:0x0203033c
+
+libs/nitro/src/mic/mic.c:
+    complete
+    .text       start:0x0203033c end:0x020307ec
+    .bss        start:0x02051b8c end:0x02051bac
+
+libs/nitro/src/pm/pm.c:
+    .text       start:0x020307ec end:0x02031464
+
+libs/nitro/src/rtc/rtc.c:
+    .text       start:0x02031464 end:0x02031f28
+
+libs/nitro/src/card/card.c:
+    .text       start:0x02031f28 end:0x020334d4
+
+libs/nitro/src/ctrdg/ctrdg.c:
+    .text       start:0x020334d4 end:0x02033cb4
+
+libs/nitro/src/math/math.c:
+    .text       start:0x02033cb4 end:0x02034248
+
+libs/nitro/src/cht/cht.c:
+    .text       start:0x02034248 end:0x020342e0
+
+libs/nitro/src/std/std_string.c:
+    complete
+    .text       start:0x020342e0 end:0x0203430c
+
+libs/nitro/src/std/std_io.c:
+    .text       start:0x0203430c end:0x02034c18
 
 libs/c/src/abort_exit_arm_eabi.c:
     complete

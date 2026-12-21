@@ -26,7 +26,7 @@ public:
 DECL_PROFILE(ActorProfileUnkNFSP);
 
 Actor* ActorProfileUnkNFSP::Create() {
-    return new(HeapIndex_2) ActorUnkNFSP();
+    return new(HeapIndex_Actor) ActorUnkNFSP();
 }
 
 ActorProfileUnkNFSP::ActorProfileUnkNFSP() :

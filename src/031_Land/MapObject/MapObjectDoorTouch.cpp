@@ -7,7 +7,7 @@ extern u32 data_ov031_02110c3c[];
 DECL_PROFILE(MapObjectProfileDoorTouch);
 
 MapObject* MapObjectProfileDoorTouch::Create() {
-    return new(HeapIndex_ITCM) MapObjectDoorTouch();
+    return new(HeapIndex_MapObject) MapObjectDoorTouch();
 }
 
 MapObjectProfileDoorTouch::MapObjectProfileDoorTouch() :

@@ -13,7 +13,10 @@ CompileFlags:
     "-Wunused-parameter",
     "-Wunused-but-set-parameter",
     "-Wself-assign",
+    "-Wno-undefined-var-template",
     "-D__CLANGD__",
+    "-DNITRO_VERSION=0x04027539",
+    '-DREGION="EU"',
   ]
 Diagnostics:
   Suppress:
@@ -25,6 +28,7 @@ Diagnostics:
     - "init_list_bad_dest_type"
     - "c99-designator"
     - "initializer_string_for_char_array_too_long"
+    - "character_too_large"
 Documentation:
   CommentFormat: Doxygen
 ---

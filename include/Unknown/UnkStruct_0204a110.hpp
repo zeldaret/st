@@ -212,17 +212,26 @@ public:
 
 //! TODO: is this real?
 struct UnkStruct_func_02019590 {
-    s16 a : 12;
-    s16 b : 12;
+    s16 unk_00_00 : 12;
+    u16 unk_00_12 : 2;
+    s16 unk_02_00 : 12;
+    u16 unk_02_12 : 2;
     union {
-        unk32 c_raw;
+        u16 unk_04;
         struct {
-            u16 c_b1 : 8;
-            u16 c_b2 : 8;
+            u16 unk_04_a_00 : 8;
+            u16 unk_04_a_08 : 8;
+        };
+        struct {
+            u16 unk_04_b_00 : 1;
+            u16 unk_04_b_07 : 7;
+            u16 unk_04_b_08 : 1;
+            u16 unk_04_b_09 : 7;
         };
     };
-    u16 d : 8;
-    u16 e : 4;
+    u16 unk_06;
+    u16 unk_08_00 : 8;
+    u16 unk_08_08 : 4;
 };
 
 class UnkStruct_0204a110 {
@@ -274,6 +283,8 @@ public:
 
     // itcm
     unk32 func_01ff9b50();
+    unk32 func_01ff9b64();
+    unk32 func_01ff9b78();
 
     // main
     void func_02018be0(unk32 param1);
@@ -282,10 +293,11 @@ public:
     void func_02018c90(unk32 param1);
     void func_02018d34();
     void func_02018d78(unk32 param1);
+    void func_02018f98();
     void func_020195a0(const char* param1, unk32 param2, unk32 param3, unk32 param4);
     void func_0201967c(unk32 param2, unk32 param3, unk32 param4, unk32 param5, unk32 param6);
     void func_02019538(unk32 param1, s16 param2);
-    unk32 func_02019300(unk32 param1);
+    bool func_02019300(unk32 param1);
     bool func_02019340(unk32 param1);
     void func_02019350();
     void func_020194dc();
@@ -295,8 +307,6 @@ public:
     void func_02019528();
     bool func_02019548();
     UnkStruct_func_02019590* func_02019590(unk16 param1, unk32 param2);
-    unk32 func_01ff9b64();
-    unk32 func_01ff9b78();
 
     // overlay 1
     void func_ov001_020bd514(unk32 param1, GameModeMgrCreateCallback createCallback, bool param3, bool param4);

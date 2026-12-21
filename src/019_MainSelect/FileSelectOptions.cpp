@@ -90,7 +90,7 @@ static PTMF<FileSelectOptions> data_ov019_020d2188[FSOptionsState_Max] = {
 };
 
 GameModeManagerBase_104* FileSelectOptionsManager::Create(void* param1, s32 saveSlotIndex) {
-    return new(HeapIndex_1) FileSelectOptionsManager(param1, saveSlotIndex);
+    return new(HeapIndex_Main) FileSelectOptionsManager(param1, saveSlotIndex);
 }
 
 //! TODO: move to class
@@ -98,9 +98,9 @@ FileSelectOptionsManager::FileSelectOptionsManager(void* param1, s32 saveSlotInd
     this->mUnk_24   = (GameModeManagerBase_104*) param1;
     this->mUnk_1C   = 0;
     this->mUnk_20   = 0;
-    this->mpMicTest = new(HeapIndex_1) FileSelectMicTest();
+    this->mpMicTest = new(HeapIndex_Main) FileSelectMicTest();
 
-    FileSelectOptions* var_r5 = new(HeapIndex_1) FileSelectOptions(saveSlotIndex);
+    FileSelectOptions* var_r5 = new(HeapIndex_Main) FileSelectOptions(saveSlotIndex);
     this->mpOptions           = var_r5;
     this->mUnk_24->Append(var_r5);
     var_r5->vfunc_18();
@@ -664,7 +664,7 @@ UnkStruct_ov019_020d24c8_2C_24::UnkStruct_ov019_020d24c8_2C_24(GameModeManagerBa
         delete this->mUnk_FB0;
     }
 
-    this->mUnk_FB0             = new(HeapIndex_1) UnkStruct_ov019_020d24c8_2C_24_FB0();
+    this->mUnk_FB0             = new(HeapIndex_Main) UnkStruct_ov019_020d24c8_2C_24_FB0();
     this->mUnk_FB4             = this->mUnk_FB0 + 1;
     this->mUnk_FB0->mUnk_00[0] = &this->mUnk_020;
     this->mUnk_FB0->mUnk_00[1] = &this->mUnk_258;
@@ -677,7 +677,7 @@ UnkStruct_ov019_020d24c8_2C_24::UnkStruct_ov019_020d24c8_2C_24(GameModeManagerBa
         delete this->mUnk_FB8;
     }
 
-    this->mUnk_FB8             = new(HeapIndex_1) UnkStruct_ov019_020d24c8_2C_24_FB8();
+    this->mUnk_FB8             = new(HeapIndex_Main) UnkStruct_ov019_020d24c8_2C_24_FB8();
     this->mUnk_FBC             = this->mUnk_FB8 + 1;
     this->mUnk_FB8->mUnk_00[0] = &this->mUnk_490;
     this->mUnk_FB8->mUnk_00[1] = &this->mUnk_4F0;
@@ -795,7 +795,7 @@ void UnkStruct_ov019_020d24c8_2C_24::func_ov019_020ce4dc() {
 
     stack_struct sp8;
     sp8.mUnk_06 = 0x00;
-    MI_CpuFill32(0, &sp8, sizeof(sp8));
+    MI_CpuClear32(&sp8, sizeof(sp8));
     sp8.mUnk_05 = -1;
     sp8.mUnk_06 |= 0x04;
 

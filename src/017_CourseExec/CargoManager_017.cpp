@@ -172,7 +172,7 @@ void CargoManager::RemoveAmount(unk32 decr) {
 }
 
 //! TODO: figure this out
-extern "C" bool func_ov026_02106aa8(UnkSystem3*);
+extern "C" bool func_ov026_02106aa8(SimpleNARCLoader*);
 
 bool CargoManager::func_ov017_020bec9c() {
     if (data_027e09a4->IsTrain()) {

@@ -2,6 +2,7 @@
 
 #include "Actor/ActorId.hpp"
 #include "Course/Course.hpp"
+#include "Files/FileLoader.hpp"
 #include "Map/MapObjectId.hpp"
 #include "Physics/Capsule.hpp"
 #include "Physics/Cylinder.hpp"
@@ -57,16 +58,19 @@ struct MapObjectUnkWLMS;
 struct stack_ov000_02073578;
 struct UnkStruct_ov031_02118fa4;
 struct UnkStruct_027e0d38;
-struct UnkFileSystem1;
+struct FileLoaderBase;
 struct UnkStruct_ov000_02058a84;
 struct ActorUnkRCFO_910;
 struct Random;
-struct UnkFileSystem4;
+struct FileLoaderBuffer;
 struct UnkStruct_027e0cd8_10;
 struct AdventureModeManager_168_14;
 struct AdventureModeManager_168_1C;
 struct AdventureModeManager_188_0C;
 struct AdventureModeManager_194_0C;
+struct UnkStruct_ov000_0207f47c;
+struct UnkStruct_ov000_0207f750;
+struct TouchState;
 
 union Vec2bCpp;
 union Vec3s;
@@ -128,33 +132,22 @@ void func_0200eab0(G3d_Model*, unk32, unk32);
 void func_0200ef5c(G3d_Model*, unk32);
 void func_0200ef9c(G3d_Model*, unk32);
 UnkResourceStruct2* func_0200f05c(G3d_NameList*, char*);
-void* func_02012ec8(unk32, unk16, const char*, size_t*, unk32, u8);
-void* func_02012ee4(const char* path, void* buffer, size_t size, size_t*, u8);
-void* func_02012f6c(const char*, size_t*);
-BOOL func_02012fa8(const char*);
-unk32 func_02012fc4(unk32);
-void func_020131ec();
-void func_02013214();
-void func_0201328c();
-void func_020132c8();
-void func_020132dc();
-void func_02013354();
-unk32 func_020147a8();
-void func_02014d38(void*, int);
-unk32 func_02014fe0();
-void func_02015300(UnkStruct_PlayerGet_50*);
-HeapIndex16 func_02015338();
-void func_02015628(char*, char*, unk32, void*, size_t);
-void func_02015644(char*);
-void func_02015664(char*, unk32);
-void func_020156c8(char*, char*, unk32);
-void func_020156f4(char*);
-unk32 func_02015788(u16 param1);
-u8 func_020157c0(unk32 param1, unk32 param2);
-u8 func_020157f0(unk32 param1, unk32 param2);
-fx32 func_02015a18(u16, unk32, unk32, unk32, u16, unk32, unk32);
-void func_02015ea8(u32 resourceId, void*);
-void func_0201659c();
+s32 func_0202936c(void*, unk32, unk32);
+s32 func_020291e8(void*, unk32, unk32);
+void func_020291a4(void*, void*, void*);
+BOOL func_02000c10(void* pNARC, const char* name, void* param3);
+void func_02000cdc(void* pNARC);
+void* func_02000cf8(const char* path);
+void DisplayDebugTextF(bool doTopScreen, Vec2b* pos, unk32 param3, unk32 param4, const char* format, ...);
+void DisplayDebugText(bool doTopScreen, Vec2b* pos, unk32 param3, unk32 param4, const char* string);
+void func_0201b2e4();
+
+// push to frm heap
+void func_0200137c(NNSiFndHeapHead*, unk32);
+
+// pop to frm heap
+void func_0200134c(NNSiFndHeapHead*, unk32);
+
 unk16 func_02016958(VecFx32*, VecFx32*);
 void func_020169d4(VecFx32*, VecFx32*, unk16*, void*);
 bool func_02016ae0(VecFx32*, VecFx32*, UnkAngleStruct, unk32, unk32);
@@ -188,10 +181,7 @@ void func_02098388(void);
 BOOL ZMB_020ba350(ZMBFileInfos* pFileInfos, u8 param2, MapManagerBase* pDst);
 void ZMB_020ba388(CustomVector<EntranceInfo>* pVector, size_t param2);
 void ZMB_020ba408(CustomVector<UnkStruct_027e0cd8_0C_Base_148_00_Base*>* pVector, size_t param2);
-void func_0201245c();
 void func_02027a28(void* param1, unk32 param2);
-void func_02013184();
-void func_020131b0();
 unk32 func_0202d624(void* param1, unk32 param2);
 unk32 func_020011f4(void*);
 void func_0200a7b0(unk32 param1, void* param2, void* param3, void* param4, unk32 param5, unk32 param6, unk32 param7,
@@ -199,15 +189,11 @@ void func_0200a7b0(unk32 param1, void* param2, void* param3, void* param4, unk32
 unk32 func_0200e234();
 void func_02029058(void*, void*);
 u32 func_0202955c(void*, int, void*, int, void*);
-void* func_020145b0(NNSiFndHeapHead* heap, s32 param2);
-NNSiFndHeapHead* func_02014704();
-NNSiFndHeapHead* func_02014630(NNSiFndHeapHead* heap, void* param2);
 void func_0201bdd0();
-void func_02004d2c(unk32 param1, unk32 param2);
+void func_02004d2c(unk32 param1, void* param2);
 void func_02001778(unk32 param1);
-void func_02003f98(unk32 param1, unk32 param2);
+void func_02003f98(unk32 param1, void* param2);
 void func_02005030(void* param1);
-void func_020158e8(unk32*, unk16*, unk16*, const VecFx32*, const VecFx32*);
 unk32 func_0200f428(void*, const char*);
 void func_02007430(unk32, unk32, u16*, unk32);
 
@@ -222,7 +208,7 @@ void func_ov000_02058c74(void*, int, int, int, int);
 BMDSectionModel* func_ov000_0205abcc(void*, void*, unk32, unk32, void*);
 void func_ov000_0205ad90(Vec2bCpp param1, VecFx32* param2);
 void func_ov000_0205ad64(VecFx32*, VecFx32*);
-UnkStruct_ov000_02058a84* func_ov000_0205ac34(UnkFileSystem1*, unk32);
+UnkStruct_ov000_02058a84* func_ov000_0205ac34(FileLoaderBase*, unk32);
 bool func_ov000_0205adfc(VecFx32*, VecFx32*);
 bool func_ov000_0205aeac();
 unk32 func_ov000_0205b090();
@@ -256,8 +242,11 @@ unk32 func_ov000_02068504(int);
 void func_ov000_02072344(u16*, UnkStruct_027e09ac_14*);
 void func_ov000_02072fd0(UnkStackStruct1*);
 void func_ov000_02073080(void*);
+void func_ov000_0207e1dc(UnkStruct_ov000_0207f47c*);
 void func_ov000_0207f4e8(void*);
 void func_ov000_0207f4fc(void*, fx32*, unk32, unk32);
+void func_ov000_0207f764(UnkStruct_ov000_0207f750*, FileLoaderHeap*);
+bool func_ov000_0207f768(UnkStruct_ov000_0207f750*, void*);
 unk32 func_ov000_02077480();
 fx32 func_ov000_020775d8(fx32);
 unk32 func_ov000_02078aec();
@@ -312,7 +301,7 @@ unk32 func_ov000_02090154(unk32);
 void func_ov000_0205ca34();
 void func_ov000_02088834(void*, void*, UnkAngleStruct);
 bool func_ov000_0205d478(int /* PlayerType */ playerType, u16 param2);
-unk32 func_ov000_0205ac70(UnkFileSystem4*, const char*);
+unk32 func_ov000_0205ac70(FileLoaderBuffer*, const char*);
 
 // overlay 2
 AdventureModeManager_160_14* func_ov002_020b6520(void*, void*, int);
@@ -366,6 +355,9 @@ unk32 func_ov014_020b6520(void*, int, int);
 
 // overlay 20
 void func_ov020_020c86d8(void*);
+void func_ov020_020c8f2c();
+u16 func_ov020_020c8fa0(unk32);
+void func_ov020_020c8ff4(TouchState*, unk32);
 
 // overlay 21
 const UnkStruct_ov021_02106c5c* func_ov021_020ea868(int index);

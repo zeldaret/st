@@ -83,21 +83,20 @@ typedef struct FsArchiveFns {
 } FSArchiveFns;
 
 typedef struct FSArchive {
-    union {
-        /* 00 */ char name[4];
-        /* 00 */ char* pName;
+    /* 00 */ union {
+        char name[4];
+        char* pName;
     };
     /* 04 */ struct FSArchive* next;
     /* 08 */ struct FSFile* currentFile;
     /* 0c */ OSThreadQueue unk_0c;
-    /* 10 */ vu32 flags;
+    /* 14 */ vu32 flags;
     /* 18 */ u32 unk_18;
     /* 1c */ u32 unk_1c;
     /* 20 */ FS_UnkStruct7* unk_20;
     /* 24 */ const struct FsArchiveFns* fns;
     /* 28 */ FS_UnkStruct7 unk_28;
-    /* 5c */
-} FSArchive;
+} FSArchive; // size = 0x5C
 
 void FS_InitArchive(FSArchive* archive);
 s32 FS_RegisterArchiveName(FSArchive* archive, const char* name, u32 length);

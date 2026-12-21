@@ -150,7 +150,7 @@ ActorProfileUnkSYDL::ActorProfileUnkSYDL() :
 DECL_PROFILE(ActorProfileUnkSYFO);
 
 Actor* ActorProfileUnkSYFO::Create() {
-    return new(HeapIndex_2) ActorLokomo();
+    return new(HeapIndex_Actor) ActorLokomo();
 }
 
 inline ActorId GetGageModelId() {
@@ -172,7 +172,7 @@ ActorProfileUnkSYFO::ActorProfileUnkSYFO() :
 DECL_PROFILE(ActorProfileUnkSYSN);
 
 Actor* ActorProfileUnkSYSN::Create() {
-    return new(HeapIndex_2) ActorLokomo();
+    return new(HeapIndex_Actor) ActorLokomo();
 }
 
 inline ActorId GetSteemModelId() {
@@ -194,7 +194,7 @@ ActorProfileUnkSYSN::ActorProfileUnkSYSN() :
 DECL_PROFILE(ActorProfileUnkSYWA);
 
 Actor* ActorProfileUnkSYWA::Create() {
-    return new(HeapIndex_2) ActorLokomo();
+    return new(HeapIndex_Actor) ActorLokomo();
 }
 
 inline ActorId GetCarbenModelId() {
@@ -216,7 +216,7 @@ ActorProfileUnkSYWA::ActorProfileUnkSYWA() :
 DECL_PROFILE(ActorProfileUnkSYFI);
 
 Actor* ActorProfileUnkSYFI::Create() {
-    return new(HeapIndex_2) ActorLokomo();
+    return new(HeapIndex_Actor) ActorLokomo();
 }
 
 inline ActorId GetEmbroseModelId() {
@@ -238,7 +238,7 @@ ActorProfileUnkSYFI::ActorProfileUnkSYFI() :
 DECL_PROFILE(ActorProfileUnkSYDE);
 
 Actor* ActorProfileUnkSYDE::Create() {
-    return new(HeapIndex_2) ActorLokomo();
+    return new(HeapIndex_Actor) ActorLokomo();
 }
 
 inline ActorId GetRaelModelId() {

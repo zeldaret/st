@@ -3,10 +3,10 @@ Below is a list of all the overlays and what they called them. These can also be
 contribute to this list!
 
 Each overlay is tied to an index which is used to access the overlay in two different arrays:
-- `data_0203e0e8`: maps the overlay index to the original ID.
-- `data_02043c88`: maps the overlay index to its internal name (which is how we know how their names).
+- `sOverlayIdMap`: maps the overlay index to the original ID.
+- `gOverlayNameMap`: maps the overlay index to its internal name (which is how we know how their names).
 
- ID   | Internal Name     | Index   | Slot | Description
+ Index| Internal Name     | ID   | Slot | Description
 ------|-------------------|---------|------|-------------
 `000` | Second            | `000`   | `0`  | Core game engine
 `001` | SceneInit         | `001`   | `1`  |

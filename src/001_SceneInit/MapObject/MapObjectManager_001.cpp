@@ -11,7 +11,7 @@
 #include <nitro/mi.h>
 
 MapObjectManager* MapObjectManager::Create() {
-    return new(HeapIndex_1) MapObjectManager();
+    return new(HeapIndex_Main) MapObjectManager();
 }
 
 MapObjectManager::MapObjectManager() {
@@ -70,7 +70,7 @@ void MapObjectManager::func_ov001_020bacd8(ZOBHeader* pHeader) {
         } else {
             allocCount = aligned0A + 0x40;
         }
-    } else if (gOverlayManager.IsBossDesert()) {
+    } else if (OverlayManager::IsBossDesert()) {
         allocCount = aligned0A + 0x40;
     } else {
         allocCount = aligned0A + 0x18;
@@ -80,16 +80,16 @@ void MapObjectManager::func_ov001_020bacd8(ZOBHeader* pHeader) {
         delete this->mMapObjTable;
     }
 
-    this->mMapObjTable    = (MapObject**) ::operator new(allocCount * 4, HeapIndex_1);
+    this->mMapObjTable    = (MapObject**) ::operator new(allocCount * 4, HeapIndex_Main);
     this->mMapObjTableEnd = (MapObject**) ((uintptr_t) this->mMapObjTable + allocCount * 4);
 
-    MI_CpuFill32(0, this->mMapObjTable, (this->mMapObjTableEnd - this->mMapObjTable) * 4);
+    MI_CpuClear32(this->mMapObjTable, (this->mMapObjTableEnd - this->mMapObjTable) * 4);
     this->mUnk_08 = this->mMapObjTable;
-    data_0204999c.func_ov001_020ba5ac(aligned08 + iVar5, 0x80);
+    gHeapManager.CreateMapObjectHeap(aligned08 + iVar5, MAPOBJ_BLOCK_SIZE);
 }
 
 void MapObjectManager::func_ov001_020bad80() {
-    data_0204999c.func_ov001_020ba5c0();
+    gHeapManager.DestroyMapObjectHeap();
 
     if (this->mMapObjTable != 0) {
         delete this->mMapObjTable;
@@ -100,12 +100,12 @@ void MapObjectManager::func_ov001_020bad80() {
 }
 
 void MapObjectManager::func_ov001_020bada0() {
-    if (gOverlayManager.IsDungeonForest()) {
+    if (OverlayManager::IsDungeonForest()) {
         ActorUnkPMST::func_ov077_02159db4();
     }
 
 #if IS_JP
-    if (gOverlayManager.IsMapB3()) {
+    if (OverlayManager::IsMapB3()) {
         ActorUnkPMTT::func_ov042_0212d8a4();
     }
 #endif
@@ -173,7 +173,7 @@ void MapObjectManager::func_ov001_020bae6c() {
 }
 
 void MapObjectManager::func_ov001_020baea0(u16* param1) {
-    this->mUnk_14 = (s16*) ::operator new(param1[0] * param1[1] * sizeof(s16), HeapIndex_1);
+    this->mUnk_14 = (s16*) ::operator new(param1[0] * param1[1] * sizeof(s16), HeapIndex_Main);
     MI_CpuFill16(0xFFFF, this->mUnk_14, param1[0] * param1[1] * 2);
 
     u16 param1_1 = param1[1];
@@ -182,7 +182,7 @@ void MapObjectManager::func_ov001_020baea0(u16* param1) {
         delete this->mUnk_0C;
     }
 
-    this->mUnk_0C = (s16**) ::operator new(param1_1 * 4, HeapIndex_1);
+    this->mUnk_0C = (s16**) ::operator new(param1_1 * 4, HeapIndex_Main);
     this->mUnk_10 = (s16**) ((uintptr_t) this->mUnk_0C + param1_1 * 4);
 
     for (u32 i = 0; i < this->mUnk_10 - this->mUnk_0C; i++) {

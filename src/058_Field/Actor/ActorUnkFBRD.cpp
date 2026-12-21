@@ -50,7 +50,7 @@ static PTMF<ActorUnkFBRD> data_ov058_021551c8[ActorUnkFBRDState_Max][2] = {
 DECL_PROFILE(ActorProfileUnkFBRD);
 
 Actor* ActorProfileUnkFBRD::Create() {
-    return new(HeapIndex_2) ActorUnkFBRD();
+    return new(HeapIndex_Actor) ActorUnkFBRD();
 }
 
 ActorProfileUnkFBRD::ActorProfileUnkFBRD() :

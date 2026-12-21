@@ -7,8 +7,21 @@ extern "C" {
 
 #include "nitro/types.h"
 
+//! TODO: assumption
+typedef enum OSLanguage {
+    /* 0 */ OS_LANG_JP = 0,
+    /* 1 */ OS_LANG_EN = 1,
+    /* 3 */ OS_LANG_FR = 2,
+    /* 2 */ OS_LANG_DE = 3,
+    /* 4 */ OS_LANG_IT = 4,
+    /* 5 */ OS_LANG_SP = 5,
+    /* 6 */ OS_LANG_ZH = 6, //! TODO: complete guess, most likely for iQue DS
+    /* 7 */ OS_LANG_MAX,
+} OSLanguage;
+
 typedef struct OSOwnerInfo {
-    /* 00 */ u8 unk_00[0x2];
+    /* 00 */ u8 language;
+    /* 01 */ u8 unk_01;
     struct {
         /* 02 */ u8 month;
         /* 03 */ u8 day;

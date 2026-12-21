@@ -6,7 +6,7 @@
 DECL_PROFILE(MapObjectProfileUnkBAPL);
 
 MapObject* MapObjectProfileUnkBAPL::Create() {
-    return new(HeapIndex_2) MapObjectUnkBAPL();
+    return new(HeapIndex_MapObject) MapObjectUnkBAPL();
 }
 
 MapObjectProfileUnkBAPL::MapObjectProfileUnkBAPL() :

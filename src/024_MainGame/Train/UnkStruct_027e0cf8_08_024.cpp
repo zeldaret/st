@@ -48,7 +48,7 @@ u8 UnkStruct_027e0cf8_08::func_ov024_020d3158(SceneIndex sceneIndex) {
 }
 
 UnkStruct_027e0cf8_08::UnkStruct_027e0cf8_08() {
-    UnkStruct_027e0cf8_08_00* ptr = new(HeapIndex_1) UnkStruct_027e0cf8_08_00(1);
+    UnkStruct_027e0cf8_08_00* ptr = new(HeapIndex_Main) UnkStruct_027e0cf8_08_00(1);
     this->mUnk_000                = ptr;
     this->mUnk_004                = -1;
     this->mUnk_008                = 0;

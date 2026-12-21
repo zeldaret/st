@@ -17,6 +17,8 @@
 #include "Unknown/UnkStruct_ov000_020b4f70.hpp"
 #include "Unknown/UnkStruct_ov063_021641c8.hpp"
 
+#include <nitro/gx.h>
+
 void AdventureModeManager_194_14::vfunc_0C(void) {
     data_0204a088->func_ov000_02061224();
 
@@ -53,7 +55,7 @@ void AdventureModeManager_194::vfunc2_08(unk32 param1) {
     if (param1 == 0x01 || param1 == 0x06) {
         this->func_ov031_0210e9b4(true, true);
 
-        if (gOverlayManager.IsShrine() && param1 == 1) {
+        if (OverlayManager::IsShrine() && param1 == 1) {
             data_ov063_021641c8.func_ov063_0215ca4c(0x14);
         }
     }
@@ -75,7 +77,7 @@ void AdventureModeManager_194::vfunc2_0C(unk32 param1) {
         this->mUnk_0C = func_ov012_020b6520(&this->mUnk_10);
         G2S_SetBG2Priority(0x01);
 
-        if (param1 == 1 && gOverlayManager.IsShrine()) {
+        if (param1 == 1 && OverlayManager::IsShrine()) {
             data_ov063_021641c8.func_ov063_0215c81c(this->mUnk_0C);
             data_ov063_021641c8.func_ov063_0215d8ec();
             data_ov063_021641c8.func_ov063_0215c868();
@@ -121,7 +123,7 @@ void AdventureModeManager_194::vfunc_54(unk32 param1, unk32 param2) {
     data_0204a110.mUnk_D9C.func_0201c494(0x02);
     AdventureModeManager_194::func_ov031_0210e9f4();
 
-    if (param1 == 1 && gOverlayManager.IsShrine()) {
+    if (param1 == 1 && OverlayManager::IsShrine()) {
         data_ov063_021641c8.func_ov063_0215c8d0();
     }
 
@@ -141,7 +143,7 @@ void AdventureModeManager_194::vfunc2_18(unk32 param1) {
             break;
         case 1:
             this->func_ov031_0210e9b4(true, true);
-            if (gOverlayManager.IsShrine() && data_ov063_021641c8.func_ov063_0215c884()) {
+            if (OverlayManager::IsShrine() && data_ov063_021641c8.func_ov063_0215c884()) {
                 data_ov063_021641c8.func_ov063_0215cb78();
             }
             break;
@@ -205,7 +207,7 @@ void AdventureModeManager_194::vfunc_58(unk32 param1, unk32 param2) {
         data_0204a110.func_02018c2c();
     }
 
-    if (param1 == 1 && gOverlayManager.IsShrine() && data_ov063_021641c8.func_ov063_0215c884()) {
+    if (param1 == 1 && OverlayManager::IsShrine() && data_ov063_021641c8.func_ov063_0215c884()) {
         data_ov063_021641c8.func_ov063_0215ca60(0x14);
     }
 

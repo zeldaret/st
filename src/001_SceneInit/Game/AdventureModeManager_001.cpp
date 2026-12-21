@@ -28,13 +28,13 @@ static const s16 data_ov001_020c276c[] = {
 };
 
 GameModeManagerBase* AdventureModeManager::Create(UnkStruct_0204a110_Sub2* param1) {
-    return new(HeapIndex_1) AdventureModeManager(param1);
+    return new(HeapIndex_Main) AdventureModeManager(param1);
 }
 
 AdventureModeManager::AdventureModeManager(UnkStruct_0204a110_Sub2* param1) {
     this->mUnk_154       = 0;
     this->mUnk_158       = &this->mUnk_104;
-    this->mUnk_15C       = new(HeapIndex_1) AdventureModeManager_15C();
+    this->mUnk_15C       = new(HeapIndex_Main) AdventureModeManager_15C();
     this->mUnk_160       = NULL;
     this->mUnk_164       = NULL;
     this->mUnk_168       = NULL;
@@ -53,7 +53,7 @@ AdventureModeManager::AdventureModeManager(UnkStruct_0204a110_Sub2* param1) {
     this->mUnk_1A0       = NULL;
     this->mUnk_1A4       = NULL;
     this->mUnk_1A8       = NULL;
-    this->mUnk_1AC       = new(HeapIndex_1) AdventureModeManager_1AC();
+    this->mUnk_1AC       = new(HeapIndex_Main) AdventureModeManager_1AC();
     this->mUnk_1B0       = NULL;
     this->mUnk_1B4       = false;
     this->mUnk_1B5       = false;
@@ -65,7 +65,7 @@ AdventureModeManager::AdventureModeManager(UnkStruct_0204a110_Sub2* param1) {
     UnkStruct_027e0998::Create();
     UnkStruct_ov024_020d86a0::Create();
 
-    this->mUnk_170 = new(HeapIndex_1) AdventureModeManager_170(&this->mUnk_104);
+    this->mUnk_170 = new(HeapIndex_Main) AdventureModeManager_170(&this->mUnk_104);
 
     GX_SetGraphicsMode(1, 0, 1);
     GXS_SetGraphicsMode(5);
@@ -80,15 +80,15 @@ void AdventureModeManager::vfunc_10(unk32 param1, unk32 param2, unk32 param3) {
 }
 
 void AdventureModeManager::func_ov001_020c00d4() {
-    GetAdventureModeManager()->mUnk_16C = new(HeapIndex_1) AdventureModeManager_16C(&GetAdventureModeManager()->mUnk_104);
+    GetAdventureModeManager()->mUnk_16C = new(HeapIndex_Main) AdventureModeManager_16C(&GetAdventureModeManager()->mUnk_104);
 }
 
 void AdventureModeManager::func_ov001_020c0104() {
-    GetAdventureModeManager()->mUnk_1B8          = new(HeapIndex_1) AdventureModeManager_1B8(2, 1, 1);
+    GetAdventureModeManager()->mUnk_1B8          = new(HeapIndex_Main) AdventureModeManager_1B8(2, 1, 1);
     GetAdventureModeManager()->mUnk_1B8->mUnk_08 = 1;
-    GetAdventureModeManager()->mUnk_164 =
-        new(HeapIndex_1) AdventureModeManager_164(&GetAdventureModeManager()->mUnk_104, &GetAdventureModeManager()->mUnk_004);
-    GetAdventureModeManager()->mUnk_19C = new(HeapIndex_1) AdventureModeManager_19C(&GetAdventureModeManager()->mUnk_104);
+    GetAdventureModeManager()->mUnk_164          = new(HeapIndex_Main)
+        AdventureModeManager_164(&GetAdventureModeManager()->mUnk_104, &GetAdventureModeManager()->mUnk_004);
+    GetAdventureModeManager()->mUnk_19C = new(HeapIndex_Main) AdventureModeManager_19C(&GetAdventureModeManager()->mUnk_104);
 
     if (DSProt_DetectNotDummy(NULL) != 0) {
         DSProt_DetectNotFlashcart(AdventureModeManager::func_ov001_020c00d4);
@@ -96,11 +96,11 @@ void AdventureModeManager::func_ov001_020c0104() {
 }
 
 void AdventureModeManager::func_ov001_020c0194() {
-    GetAdventureModeManager()->mUnk_1B8          = new(HeapIndex_1) AdventureModeManager_1B8(2, 1, 1);
+    GetAdventureModeManager()->mUnk_1B8          = new(HeapIndex_Main) AdventureModeManager_1B8(2, 1, 1);
     GetAdventureModeManager()->mUnk_1B8->mUnk_08 = 1;
-    GetAdventureModeManager()->mUnk_164 =
-        new(HeapIndex_1) AdventureModeManager_164(&GetAdventureModeManager()->mUnk_104, &GetAdventureModeManager()->mUnk_004);
-    GetAdventureModeManager()->mUnk_19C = new(HeapIndex_1) AdventureModeManager_19C(&GetAdventureModeManager()->mUnk_104);
+    GetAdventureModeManager()->mUnk_164          = new(HeapIndex_Main)
+        AdventureModeManager_164(&GetAdventureModeManager()->mUnk_104, &GetAdventureModeManager()->mUnk_004);
+    GetAdventureModeManager()->mUnk_19C = new(HeapIndex_Main) AdventureModeManager_19C(&GetAdventureModeManager()->mUnk_104);
 }
 
 void AdventureModeManager::vfunc_14() {
@@ -129,37 +129,37 @@ void AdventureModeManager::vfunc_14() {
             AdventureModeManager::func_ov001_020c0104();
         }
     } else {
-        if (gOverlayManager.mLoadedOverlays[OverlaySlot_9] == OverlayIndex_PlayerSub) {
-            this->mUnk_1BC = new(HeapIndex_1) AdventureModeManager_1BC();
+        if (gLoadedOverlays[OverlaySlot_9] == OverlayIndex_PlayerSub) {
+            this->mUnk_1BC = new(HeapIndex_Main) AdventureModeManager_1BC();
         }
 
-        this->mUnk_1B8 = new(HeapIndex_1) AdventureModeManager_1B8(2, 1, 0);
+        this->mUnk_1B8 = new(HeapIndex_Main) AdventureModeManager_1B8(2, 1, 0);
 
         if (data_027e09a4->IsNotCutscene()) {
-            this->mUnk_168 = new(HeapIndex_1) AdventureModeManager_168(&this->mUnk_104);
+            this->mUnk_168 = new(HeapIndex_Main) AdventureModeManager_168(&this->mUnk_104);
         }
 
-        this->mUnk_188 = new(HeapIndex_1) AdventureModeManager_188(&this->mUnk_104);
+        this->mUnk_188 = new(HeapIndex_Main) AdventureModeManager_188(&this->mUnk_104);
 
-        if (gOverlayManager.mLoadedOverlays[OverlaySlot_6] == OverlayIndex_Land) {
-            this->mUnk_194 = new(HeapIndex_1) AdventureModeManager_194(&this->mUnk_104);
+        if (gLoadedOverlays[OverlaySlot_6] == OverlayIndex_Land) {
+            this->mUnk_194 = new(HeapIndex_Main) AdventureModeManager_194(&this->mUnk_104);
         }
 
-        if (gOverlayManager.mLoadedOverlays[OverlaySlot_7] == OverlayIndex_Field) {
-            this->mUnk_198 = new(HeapIndex_1) AdventureModeManager_198(&this->mUnk_104);
+        if (gLoadedOverlays[OverlaySlot_7] == OverlayIndex_Field) {
+            this->mUnk_198 = new(HeapIndex_Main) AdventureModeManager_198(&this->mUnk_104);
         }
 
-        if (gOverlayManager.mLoadedOverlays[OverlaySlot_8] == OverlayIndex_Village) {
-            this->mUnk_17C = new(HeapIndex_1) AdventureModeManager_17C(&this->mUnk_104);
-            this->mUnk_1A0 = new(HeapIndex_1) AdventureModeManager_1A0(&this->mUnk_104);
-            this->mUnk_1A4 = new(HeapIndex_1) AdventureModeManager_1A4(&this->mUnk_104);
+        if (gLoadedOverlays[OverlaySlot_8] == OverlayIndex_Village) {
+            this->mUnk_17C = new(HeapIndex_Main) AdventureModeManager_17C(&this->mUnk_104);
+            this->mUnk_1A0 = new(HeapIndex_Main) AdventureModeManager_1A0(&this->mUnk_104);
+            this->mUnk_1A4 = new(HeapIndex_Main) AdventureModeManager_1A4(&this->mUnk_104);
         }
 
         if (data_027e09a4->IsCutscene()) {
-            this->mUnk_1A8 = new(HeapIndex_1) AdventureModeManager_1A8(&this->mUnk_104);
+            this->mUnk_1A8 = new(HeapIndex_Main) AdventureModeManager_1A8(&this->mUnk_104);
         }
 
-        AdventureModeManager_1B0* var_r5 = new(HeapIndex_1) AdventureModeManager_1B0();
+        AdventureModeManager_1B0* var_r5 = new(HeapIndex_Main) AdventureModeManager_1B0();
         this->mUnk_1B0                   = var_r5;
 
         if (data_027e09a4->IsNotCutscene()) {
@@ -188,13 +188,13 @@ void AdventureModeManager::vfunc_14() {
         this->mUnk_1B4 = true;
     }
 
-    this->mUnk_160 = new(HeapIndex_1) AdventureModeManager_160(&this->mUnk_104, this->mUnk_1B8);
-    this->mUnk_184 = new(HeapIndex_1) AdventureModeManager_184(&this->mUnk_104);
-    this->mUnk_174 = new(HeapIndex_1) AdventureModeManager_174(&this->mUnk_104);
-    this->mUnk_178 = new(HeapIndex_1) AdventureModeManager_178(&this->mUnk_104);
-    this->mUnk_180 = new(HeapIndex_1) AdventureModeManager_180(&this->mUnk_104);
-    this->mUnk_18C = new(HeapIndex_1) AdventureModeManager_18C(&this->mUnk_104);
-    this->mUnk_190 = new(HeapIndex_1) AdventureModeManager_190(&this->mUnk_104);
+    this->mUnk_160 = new(HeapIndex_Main) AdventureModeManager_160(&this->mUnk_104, this->mUnk_1B8);
+    this->mUnk_184 = new(HeapIndex_Main) AdventureModeManager_184(&this->mUnk_104);
+    this->mUnk_174 = new(HeapIndex_Main) AdventureModeManager_174(&this->mUnk_104);
+    this->mUnk_178 = new(HeapIndex_Main) AdventureModeManager_178(&this->mUnk_104);
+    this->mUnk_180 = new(HeapIndex_Main) AdventureModeManager_180(&this->mUnk_104);
+    this->mUnk_18C = new(HeapIndex_Main) AdventureModeManager_18C(&this->mUnk_104);
+    this->mUnk_190 = new(HeapIndex_Main) AdventureModeManager_190(&this->mUnk_104);
 
     UnkStruct_ov024_020d8694::Create(&this->mUnk_004);
     data_ov024_020d86a0->func_ov001_020bd818();
@@ -241,7 +241,7 @@ void AdventureModeManager::vfunc_18() {
         DELETE(this->mUnk_198);
         DELETE(this->mUnk_194);
 
-        if (gOverlayManager.mLoadedOverlays[8] == OverlayIndex_Village) {
+        if (gLoadedOverlays[8] == OverlayIndex_Village) {
             DELETE(this->mUnk_1A0);
             DELETE(this->mUnk_1A4);
         }
@@ -319,9 +319,9 @@ AdventureModeManager_15C::AdventureModeManager_15C() :
     this->mUnk_46 = false;
     this->mUnk_47 = false;
 
-    unk32 value           = data_0204999c.func_02013014();
-    this->mUnk_20.mUnk_00 = new(HeapIndex_1) AdventureModeManager_15C_20_00(0);
-    data_0204999c.func_020130d4(value);
+    bool value            = gHeapManager.DestroyExecWorkHeap();
+    this->mUnk_20.mUnk_00 = new(HeapIndex_Main) AdventureModeManager_15C_20_00(0);
+    gHeapManager.SetExecWorkHeap(value);
 }
 
 AdventureModeManager_15C::~AdventureModeManager_15C() {

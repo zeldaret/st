@@ -18,7 +18,7 @@ struct UnkStruct_ov031_02102728 {
 DECL_PROFILE(MapObjectProfileBombFlower);
 
 MapObject* MapObjectProfileBombFlower::Create() {
-    return new(HeapIndex_ITCM) MapObjectBombFlower();
+    return new(HeapIndex_MapObject) MapObjectBombFlower();
 }
 
 MapObjectProfileBombFlower::MapObjectProfileBombFlower() :

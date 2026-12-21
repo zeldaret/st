@@ -8,7 +8,7 @@
 MiscAdvManager* gpMiscAdvManager = NULL;
 
 MiscAdvManager* MiscAdvManager::Create() {
-    return new(HeapIndex_1) MiscAdvManager();
+    return new(HeapIndex_Main) MiscAdvManager();
 }
 
 MiscAdvManager::MiscAdvManager() {
@@ -23,7 +23,7 @@ void MiscAdvManager::func_ov024_020d6310(MiscAdvManager* pSrc) {
     Date local_10;
 
     MI_CpuCopyFast(pSrc, this, sizeof(MiscAdvManager));
-    data_02049bac.func_02014a34(&local_10);
+    gTime.GetDate(&local_10);
 
     if (local_10 == this->mUnk_28) {
         return;
@@ -129,7 +129,7 @@ void MiscAdvManager::func_ov024_020d64b4(s8 param1, unk32 param2, const u16* par
     }
 
     Date local_18;
-    data_02049bac.func_02014a34(&local_18);
+    gTime.GetDate(&local_18);
 
     this->mObtainedStamps[param2] = param1;
 
@@ -151,7 +151,7 @@ void MiscAdvManager::func_ov024_020d64b4(s8 param1, unk32 param2, const u16* par
 void MiscAdvManager::func_ov024_020d6530() {
     this->mLastRandomNum = this->mRandomNum;
     this->mRandomNum     = func_ov000_020a9a50();
-    data_02049bac.func_02014a34(&this->mUnk_28);
+    gTime.GetDate(&this->mUnk_28);
 }
 
 unk32 MiscAdvManager::GetNumPostcards() {
@@ -190,7 +190,7 @@ void MiscAdvManager::PostPriceCard(unk32 amount, unk32 param2) {
     }
 
     Date date;
-    data_02049bac.func_02014a34(&date);
+    gTime.GetDate(&date);
     this->mPostDate = date;
 
     if (this->mUnk_80 == -1 || param2 < this->mUnk_80) {

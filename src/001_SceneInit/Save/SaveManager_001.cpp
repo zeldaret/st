@@ -5,7 +5,7 @@
 #include "Unknown/UnkStruct_ov000_020b50c0.hpp"
 
 void SaveManager::func_ov001_020ba670() {
-    this->mUnk_000 = new(HeapIndex_1) SaveManager_00(0);
+    this->mUnk_000 = new(HeapIndex_Main) SaveManager_00(0);
 
     GameSaveSlot* pGameSlot = gGame.mpSaveSlot;
     this->mUnk_000->unk_00  = pGameSlot->mInfoData.unk_000;
@@ -52,7 +52,7 @@ void SaveManager::func_ov001_020ba858(void) {
         return;
     }
 
-    this->mUnk_244 = new(HeapIndex_1) SaveManager_244[2];
+    this->mUnk_244 = new(HeapIndex_Main) SaveManager_244[2];
     MI_CpuClearFast(&this->mUnk_244[0], sizeof(this->mUnk_244[0]));
     MI_CpuClearFast(&this->mUnk_244[1], sizeof(this->mUnk_244[1]));
 

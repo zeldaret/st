@@ -22,7 +22,7 @@ static const s32 data_ov031_021150b0 = UnkMapObjDoorInline1();
 DECL_PROFILE(MapObjectProfileDoorDangerSpawn);
 
 MapObject* MapObjectProfileDoorDangerSpawn::Create() {
-    return new(HeapIndex_ITCM) MapObjectDoorDangerSpawn();
+    return new(HeapIndex_MapObject) MapObjectDoorDangerSpawn();
 }
 
 MapObjectProfileDoorDangerSpawn::MapObjectProfileDoorDangerSpawn() :

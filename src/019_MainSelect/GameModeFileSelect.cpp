@@ -5,7 +5,7 @@
 #include "Game/GameModeContactMode.hpp"
 #include "Game/GameModeDownloadPlay.hpp"
 #include "Save/AdventureFlags.hpp"
-#include "Unknown/UnkStruct_02049bd4.hpp"
+#include "System/SysHWController.hpp"
 #include "Unknown/UnkStruct_0204a060.hpp"
 #include "Unknown/UnkStruct_0204a088.hpp"
 #include "Unknown/UnkStruct_0204a110.hpp"
@@ -15,14 +15,14 @@
 static const UnkStruct_ov019_020d1d80 data_ov019_020d1d80(0x00020001);
 
 GameModeFileSelect* GameModeFileSelect::Create() {
-    return new(HeapIndex_1) GameModeFileSelect();
+    return new(HeapIndex_Main) GameModeFileSelect();
 }
 
 GameModeFileSelect::~GameModeFileSelect() {
     data_0204a088->func_ov000_02061098();
     gSaveManager.func_ov001_020ba7c8(this->mSaveSlotIndex);
     data_ov000_020b504c.func_ov001_020be6f4();
-    data_02049bd4.func_02014c60(2);
+    gHWController.EnableHW(SysHWType_RenderingEngine);
     data_ov000_020b51b8.func_ov000_0206d0bc(1);
     data_ov000_020b50c0.func_ov001_020bd8dc();
 }

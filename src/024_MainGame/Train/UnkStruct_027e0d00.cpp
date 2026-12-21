@@ -29,7 +29,7 @@ void UnkStruct_027e0d00::func_ov024_020d47c4(unk32* param1, unk32* param2, unk32
 }
 
 UnkStruct_027e0d00* UnkStruct_027e0d00::Create() {
-    return new(HeapIndex_1) UnkStruct_027e0d00();
+    return new(HeapIndex_Main) UnkStruct_027e0d00();
 }
 
 unk32 UnkStruct_027e0d00::func_ov024_020d485c(unk32 param1, unk32 param2) {
@@ -41,7 +41,7 @@ unk32 UnkStruct_027e0d00::func_ov024_020d485c(unk32 param1, unk32 param2) {
         case 2:
             return data_ov024_020d763c[param1];
         case 3:
-            return func_02012fc4(data_ov024_020d762c[param1]);
+            return HeapManager::GetAlignedSize(data_ov024_020d762c[param1]);
         default:
             break;
     }
@@ -113,7 +113,7 @@ void UnkStruct_027e0d00::func_ov024_020d4af4() {
         UnkStruct_027e0d00::func_ov024_020d47c4(&local_1c, &local_20, i);
         UnkStruct_027e0d00_20* pUnk20 = this->mUnk_020[local_1c][local_20];
 
-        if (pUnk20 != NULL && pUnk20->mUnk_20.mUnk_04 != NULL) {
+        if (pUnk20 != NULL && pUnk20->mUnk_20.mpFile != NULL) {
 #if IS_JP
             UnkStruct_027e0d00_00* ptr = this->mUnk_000[local_1c];
             func_ov000_02058c74(ptr, ptr->mUnk_1C, ptr->mUnk_20, ptr->mUnk_24, ptr->mUnk_1B);
@@ -152,7 +152,7 @@ unk32 UnkStruct_027e0d00::func_ov024_020d4b9c(unk32 param1) {
 }
 
 void UnkStruct_027e0d00::func_ov024_020d4bf8() {
-    UnkStruct_StackTitleScreen auStack_20("Npc/Tex.bin", 1);
+    TextureLoader auStack_20("Npc/Tex.bin", true);
     auStack_20.func_ov000_02059270(0x17, "feel_e", 0x2D200000);
     auStack_20.func_ov000_02059270(0x18, "feel0", 0x2D200000);
     auStack_20.func_ov000_02059270(0x19, "feel1", 0x2D200000);
@@ -173,7 +173,7 @@ void UnkStruct_027e0d00::func_ov024_020d4d10() {
 }
 
 void UnkStruct_027e0d00::func_ov024_020d4d44() {
-    if (this->mUnk_0F4 != NULL && this->mUnk_0F4->mUnk_20.mUnk_04 != NULL) {
+    if (this->mUnk_0F4 != NULL && this->mUnk_0F4->mUnk_20.mpFile != NULL) {
 #if IS_JP
         UnkStruct_027e0d00_00* ptr = this->mUnk_0F8;
         func_ov000_02058c74(ptr, ptr->mUnk_1C, ptr->mUnk_20, ptr->mUnk_24, ptr->mUnk_1B);
@@ -185,7 +185,7 @@ void UnkStruct_027e0d00::func_ov024_020d4d44() {
 void UnkStruct_027e0d00::func_ov024_020d4d6c(unk32 param1) {
     for (int i = 0; i < ARRAY_LEN(this->mUnk_0B0); i++) {
         if (func_ov026_020f4be0(param1, i)) {
-            this->mUnk_0B0[i] = new(HeapIndex_1) MapObjectProfile_Derived5(i);
+            this->mUnk_0B0[i] = new(HeapIndex_Main) MapObjectProfile_Derived5(i);
             this->mUnk_0B0[i]->func_ov000_020586b4(0, 0, 0, 0);
         }
     }

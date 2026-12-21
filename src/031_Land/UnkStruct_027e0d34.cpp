@@ -9,7 +9,7 @@ THUMB_BEGIN
 
 UnkStruct_027e0d34* UnkStruct_027e0d34::Create(PlayerLinkActor* pPlayer, PlayerLinkActor_A0* param2,
                                                UnkStruct_027e0ce0_40* param3) {
-    return new(HeapIndex_1) UnkStruct_027e0d34(pPlayer, param2, param3);
+    return new(HeapIndex_Main) UnkStruct_027e0d34(pPlayer, param2, param3);
 }
 
 UnkStruct_027e0d34::UnkStruct_027e0d34(PlayerLinkActor* pPlayer, PlayerLinkActor_A0* param2, UnkStruct_027e0ce0_40* param3) {

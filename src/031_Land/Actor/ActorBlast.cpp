@@ -18,7 +18,7 @@ extern VecFx32 data_027e07d4;
 DECL_PROFILE(ActorProfileBlast);
 
 Actor* ActorProfileBlast::Create() {
-    return new(HeapIndex_2) ActorBlast();
+    return new(HeapIndex_Actor) ActorBlast();
 }
 
 ActorProfileBlast::ActorProfileBlast() :

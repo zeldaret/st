@@ -1,7 +1,7 @@
 #pragma once
 
+#include "Files/FileLoader.hpp"
 #include "LinkList.hpp"
-#include "Unknown/UnkFileSystem.hpp"
 #include "global.h"
 #include "math.hpp"
 #include "nitro/fx.h"
@@ -92,7 +92,7 @@ public:
     /* 0A */ unk16 mUnk_0A; // pad?
     /* 0C */
 
-    UnkStruct_027e0cec_18(UnkFileSystem1* param1, bool param2, unk32 param3);
+    UnkStruct_027e0cec_18(FileLoaderBase* param1, bool param2, unk32 param3);
 
     // data_ov001_020c2fcc
     /* 00 */ virtual ~UnkStruct_027e0cec_18();

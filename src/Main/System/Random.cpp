@@ -1,6 +1,8 @@
 #include "System/Random.hpp"
 #include "CommonFuncs.hpp"
 
+Random gRandom;
+
 void Random::Init() {
     u64 auStack_38[4];
     u16 randomValue[4];

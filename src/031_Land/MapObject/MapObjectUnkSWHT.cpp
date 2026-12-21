@@ -20,7 +20,7 @@ static MapObject_10 data_ov031_02117a9c                 = MapObject_10();
 static MapObjectProfile_Derived2_20 data_ov031_021179e8 = MapObjectProfile_Derived2_20();
 
 MapObject* MapObjectProfileUnkSWHT::Create() {
-    return new(HeapIndex_ITCM) MapObjectUnkSWHT();
+    return new(HeapIndex_MapObject) MapObjectUnkSWHT();
 }
 
 // non-matching (regalloc)

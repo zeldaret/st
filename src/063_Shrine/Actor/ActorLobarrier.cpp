@@ -83,7 +83,7 @@ static PTMF<ActorLobarrier> data_ov063_02162fb0[ActorLobarrierState_Max] = {
 };
 
 Actor* ActorProfileLobarrier::Create() {
-    return new(HeapIndex_2) ActorLobarrier();
+    return new(HeapIndex_Actor) ActorLobarrier();
 }
 
 ActorProfileLobarrier::ActorProfileLobarrier() :

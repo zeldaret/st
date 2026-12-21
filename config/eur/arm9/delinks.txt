@@ -7,11 +7,19 @@
     .data       start:0x02043220 end:0x02044dc0 kind:data align:32
     .bss        start:0x02044dc0 end:0x02051ae0 kind:bss align:32
 
+libs/nitro/src/os/_start.c:
+    .text       start:0x02000800 end:0x02000bc8
+
 src/Main/Main.cpp:
-    .text       start:0x02000800 end:0x02000bdc
+    complete
+    .text       start:0x02000bc8 end:0x02000bdc
 
 libs/nns/src/g3d/sbc.c:
     .text       start:0x0200c8cc end:0x0200e2ec
+
+src/Main/StartUp.cpp:
+    complete
+    .text       start:0x02011da0 end:0x02011e10
 
 src/Main/System/SysNew.cpp:
     complete
@@ -19,33 +27,176 @@ src/Main/System/SysNew.cpp:
     .data       start:0x020434f0 end:0x02043550
 
 src/Main/System/SysFault.cpp:
-    .text       start:0x020127f0 end:0x02012b00
+    .text       start:0x0201200c end:0x02012b00
+    .data       start:0x02043550 end:0x02043684
+
+src/Main/Files/RomFS.cpp:
+    .text       start:0x02012b00 end:0x02012fc4
+
+src/Main/System/HeapManager.cpp:
+    complete
+    .text       start:0x02012fc4 end:0x02013184
+    .bss        start:0x0204998c end:0x02049a1c
+    .init       start:0x0203d840 end:0x0203d8a0
+    .ctor       start:0x020431c4 end:0x020431c8
 
 src/Main/Game/Game.cpp:
     complete
-    .text       start:0x02013370 end:0x0201373c
+    .text       start:0x02013184 end:0x02013768
+    .bss        start:0x02049a1c end:0x02049b14
+    .init       start:0x0203d8a0 end:0x0203d8f0
+    .ctor       start:0x020431c8 end:0x020431cc
+
+src/Main/UnkStruct_02049b18.cpp:
+    complete
+    .text       start:0x02013768 end:0x02013a34
+    .bss        start:0x02049b14 end:0x02049b74
+    .init       start:0x0203d8f0 end:0x0203d924
+    .ctor       start:0x020431cc end:0x020431d0
+
+src/Main/UnkStruct_02049b74.cpp:
+    complete
+    .text       start:0x02013a34 end:0x02013b10
+    .data       start:0x02043750 end:0x02043754
+    .init       start:0x0203d924 end:0x0203d958
+    .ctor       start:0x020431d0 end:0x020431d4
+    .bss        start:0x02049b74 end:0x02049b7c
+
+src/Main/Input.cpp:
+    complete
+    .text       start:0x02013b10 end:0x02013c24
+
+src/Main/UnkStruct_ov017_020c3f70_Base.cpp:
+    complete
+    .text       start:0x02013c24 end:0x02013e80
+    .data       start:0x02043754 end:0x02043768
+
+src/Main/UnkStruct_02049b80.cpp:
+    complete
+    .text       start:0x02013e80 end:0x02014124
+    .data       start:0x02043768 end:0x020437cc
+    .rodata     start:0x0203e0d8 end:0x0203e0e8
+    .bss        start:0x02049b7c end:0x02049ba0
+    .init       start:0x0203d958 end:0x0203d98c
+    .ctor       start:0x020431d4 end:0x020431d8
 
 src/Main/Player/TouchControl.cpp:
     complete
     .text       start:0x02014124 end:0x020144a0
 
+src/Main/System/HeapAllocator.cpp:
+    complete
+    .text       start:0x020144a0 end:0x0201472c
+
+src/Main/Game_1C.cpp:
+    complete
+    .text       start:0x0201472c end:0x020147a8
+    .data       start:0x020437cc end:0x020437e4
+
+src/Main/System/OverlayNames.cpp:
+    complete
+    .data       start:0x020437e4 end:0x02043e50
+
 src/Main/System/OverlayManager.cpp:
     complete
     .text       start:0x020147a8 end:0x02014a10
+    .data       start:0x02043e50 end:0x02043e98
+    .rodata     start:0x0203e0e8 end:0x0203e2b0
+    .init       start:0x0203d98c end:0x0203d9a8
+    .ctor       start:0x020431d8 end:0x020431dc
+    .bss        start:0x02049ba0 end:0x02049ba8
 
-src/Main/UnkFileSystem.cpp:
+src/Main/System/SysTime.cpp:
+    complete
+    .text       start:0x02014a10 end:0x02014b54
+    .bss        start:0x02049ba8 end:0x02049bd0
+    .init       start:0x0203d9a8 end:0x0203d9dc
+    .ctor       start:0x020431dc end:0x020431e0
+
+src/Main/System/SysHWController.cpp:
+    complete
+    .text       start:0x02014b54 end:0x02014f6c
+    .data       start:0x02043e98 end:0x02043eb8
+    .init       start:0x0203d9dc end:0x0203da10
+    .ctor       start:0x020431e0 end:0x020431e4
+    .bss        start:0x02049bd0 end:0x02049bdc
+
+src/Main/System/SysLang.cpp:
+    complete
+    .text       start:0x02014f6c end:0x02015008
+    .data       start:0x02043eb8 end:0x02043f00
+    .init       start:0x0203da10 end:0x0203da40
+    .ctor       start:0x020431e4 end:0x020431e8
+    .bss        start:0x02049bdc end:0x02049be4
+
+src/Main/UnkStruct_PlayerGet_50.cpp:
+    complete
+    .text       start:0x02015008 end:0x02015338
+
+src/Main/SimpleWorkBuffer.cpp:
+    complete
+    .text       start:0x02015338 end:0x020153fc
+
+src/Main/SimpleNARCLoader.cpp:
+    complete
+    .text       start:0x020153fc end:0x0201549c
+
+src/Main/SimpleArchiveMount.cpp:
+    complete
+    .text       start:0x0201549c end:0x02015518
+
+src/Main/Files/FileLoader.cpp:
+    complete
     .text       start:0x02015518 end:0x02015788
     .data       start:0x02043f00 end:0x02043f8c
 
+src/Main/code_02015788.cpp:
+    complete
+    .text       start:0x02015788 end:0x02016384
+    .rodata     start:0x0203e2b0 end:0x0203e330
+    .data       start:0x02043f8c end:0x02043f98
+
 src/Main/System/Random.cpp:
+    complete
     .text       start:0x02016384 end:0x02016404
+    .bss        start:0x02049be4 end:0x02049bfc
+
+src/Main/code_02016404.cpp:
+    complete
+    .text       start:0x02016404 end:0x020165b0
+    .bss        start:0x02049bfc end:0x02049f00
+
+src/Main/MapObjectProfile_Derived2_20_Base_18.cpp:
+    complete
+    .text       start:0x020165b0 end:0x0201667c
+    .bss        start:0x02049f00 end:0x02049f88
+    .init       start:0x0203da44 end:0x0203da78
+    .ctor       start:0x020431ec end:0x020431f0
 
 src/Main/LinkList.cpp:
     complete
     .text       start:0x0201667c end:0x02016798
 
+src/Main/UnkStruct_02049f8c.cpp:
+    .text       start:0x02016798 end:0x020167e0
+
+src/Main/code_020167e0.cpp:
+    .text       start:0x020167e0 end:0x02016edc
+
+src/Main/code_02016edc.cpp:
+    .text       start:0x02016edc end:0x020171e4
+
+src/Main/code_020171e4.cpp:
+    .text       start:0x020171e4 end:0x02017660
+
+src/Main/code_02017660.cpp:
+    .text       start:0x02017660 end:0x02017c3c
+
+src/Main/code_02017c3c.cpp:
+    .text       start:0x02017c3c end:0x02017e8c
+
 src/Main/func_02017ea4.cpp:
-    .text       start:0x02017ea4 end:0x02017f38
+    .text       start:0x02017e8c end:0x020182e4
 
 src/Main/Game/GameModeBase.cpp:
     complete
@@ -59,11 +210,251 @@ src/Main/UnkStruct_0204a060.cpp:
 
 src/Main/Game/GameModeManagerBase.cpp:
     complete
-    .text       start:0x0201847c end:0x02018bc4
+    .text       start:0x0201847c end:0x02018be0
     .data       start:0x0204405c end:0x0204409c
 
+src/Main/UnkStruct_0204a110.cpp:
+    .text       start:0x02018be0 end:0x020196fc
+
 src/Main/func_020196fc.cpp:
-    .text       start:0x020196fc end:0x02019934
+    .text       start:0x020196fc end:0x0201a800
+
+src/Main/UnkStruct_0204af1c.cpp:
+    .text       start:0x0201a800 end:0x0201b084
+
+src/Main/DisplayDebug.cpp:
+    .text       start:0x0201b084 end:0x0201b5c8
+
+src/Main/UnkStruct_0204e5f8.cpp:
+    .text       start:0x0201b5c8 end:0x0201ba3c
+
+src/Main/UnkStruct_0204a060_Base2.cpp:
+    .text       start:0x0201ba3c end:0x0201baec
+
+src/Main/UnkStruct_0204a060_Base.cpp:
+    .text       start:0x0201baec end:0x0201bdc0
+
+src/Main/UnkStruct_0204e640.cpp:
+    .text       start:0x0201bdc0 end:0x0201beb8
+
+src/Main/GameModeManagerBase_004.cpp:
+    .text       start:0x0201beb8 end:0x0201c450
+
+src/Main/UnkStruct_0204a110_Sub5.cpp:
+    .text       start:0x0201c450 end:0x0201c6cc
+
+src/Main/UnkStruct_0204a110_Sub3.cpp:
+    .text       start:0x0201c6cc end:0x0201c890
+
+src/Main/UnkStruct_0204a110_Sub2.cpp:
+    .text       start:0x0201c890 end:0x0201cd80
+
+src/Main/UnkStruct_0204a110_Sub4.cpp:
+    .text       start:0x0201cd80 end:0x0201ced8
+
+src/Main/UnkStruct_0204a110_Sub6.cpp:
+    .text       start:0x0201ced8 end:0x0201d628
+
+src/Main/UnkStruct_0204a110_Sub7.cpp:
+    .text       start:0x0201d628 end:0x0201de24
+
+src/Main/UnkStruct_0204a110_Sub8.cpp:
+    .text       start:0x0201de24 end:0x0201e6d0
+
+src/Main/UnkSystem2_UnkSubSystem9.cpp:
+    .text       start:0x0201e6d0 end:0x0201e9b4
+
+src/Main/UnkSubStruct1_Base.cpp:
+    .text       start:0x0201e9b4 end:0x0201eb4c
+
+src/Main/UnkStruct_0204a110_Sub7_08.cpp:
+    .text       start:0x0201eb4c end:0x0201ecd0
+
+src/Main/UnkSubStruct1_Derived1.cpp:
+    .text       start:0x0201ecd0 end:0x0201ee68
+
+src/Main/code_0201ee68.cpp:
+    .text       start:0x0201ee68 end:0x0201f1e8
+
+src/Main/UnkSystem2_UnkSubSystem5_Base.cpp:
+    .text       start:0x0201f1e8 end:0x0201f640
+
+src/Main/UnkSystem2_UnkSubSystem11_Derived2.cpp:
+    .text       start:0x0201f640 end:0x0201fca0
+
+libs/nitro/src/gx/gx_init.c:
+    complete
+    .text       start:0x020233d0 end:0x02023678
+    .data       start:0x0204453c end:0x02044540
+    .bss        start:0x0204e664 end:0x0204e668
+
+libs/nitro/src/gx/gx_state.c:
+    complete
+    .text       start:0x02023678 end:0x020236d8
+    .bss        start:0x0204e668 end:0x0204e684
+
+libs/nitro/src/gx/gx_bank.c:
+    complete
+    .text       start:0x020236d8 end:0x020244c4
+
+libs/nitro/src/gx/gx_bg.c:
+    .text       start:0x020244c4 end:0x020249d4
+
+libs/nitro/src/gx/gx_blend.c:
+    complete
+    .text       start:0x020249d4 end:0x02024a14
+
+libs/nitro/src/gx/g3.c:
+    .text       start:0x02024a14 end:0x02025000
+
+libs/nitro/src/gx/gx_load.c:
+    complete
+    .text       start:0x02025000 end:0x02025bd4
+    .bss        start:0x0204e684 end:0x0204e6a0
+
+libs/nitro/src/gx/gx_load2.c:
+    complete
+    .text       start:0x02025bd4 end:0x02026018
+    .rodata     start:0x02042b6c end:0x02042bdc
+    .bss        start:0x0204e6a0 end:0x0204e6c0
+
+libs/nitro/src/gx/gx_fifo.c:
+    complete
+    .text       start:0x02026018 end:0x02026058
+
+libs/nitro/src/os/os_irq.c:
+    .text       start:0x02026058 end:0x0202647c
+
+libs/nitro/src/os/os_lock.c:
+    .text       start:0x0202647c end:0x020267c0
+
+libs/nitro/src/os/os_error.c:
+    .text       start:0x020267c0 end:0x02026834
+
+libs/nitro/src/os/os_thread.c:
+    .text       start:0x02026834 end:0x020270b4
+    .bss        start:0x0204e6c4 end:0x0204e84c
+    .dtcm       start:0x027e0848 end:0x027e0930
+
+libs/nitro/src/os/os_context.c:
+    complete
+    .text       start:0x020270b4 end:0x020271b0
+
+libs/nitro/src/os/os_platform.c:
+    .text       start:0x020271b0 end:0x020271d0
+
+libs/nitro/src/os/os_message.c:
+    .text       start:0x020271d0 end:0x020273c8
+
+libs/nitro/src/os/os_mutex.c:
+    complete
+    .text       start:0x020273c8 end:0x020275b0
+
+libs/nitro/src/os/os_cache.c:
+    complete
+    .text       start:0x020275b0 end:0x020276ac
+
+libs/nitro/src/os/os_init.c:
+    .text       start:0x020276ac end:0x02027710
+
+libs/nitro/src/os/os_arena.c:
+    .text       start:0x02027710 end:0x020279a0
+    .bss        start:0x0204e84c end:0x0204e854
+
+libs/nitro/src/os/os_protection.c:
+    complete
+    .text       start:0x020279a0 end:0x020279e4
+
+libs/nitro/src/os/os_exception.c:
+    .text       start:0x020279e4 end:0x02027bd0
+
+libs/nitro/src/os/os_time.c:
+    .text       start:0x02027bd0 end:0x02027de8
+
+libs/nitro/src/os/os_alarm.c:
+    .text       start:0x02027de8 end:0x020280d8
+
+libs/nitro/src/os/os_interrupt.c:
+    .text       start:0x020280d8 end:0x02028188
+
+libs/nitro/src/os/os_reset.c:
+    .text       start:0x02028188 end:0x020282f4
+
+libs/nitro/src/os/os_unk.c:
+    .text       start:0x020282f4 end:0x02028538
+
+libs/nitro/src/mi/mi.c:
+    .text       start:0x02028538 end:0x02029eec
+
+libs/nitro/src/snd/snd.c:
+    .text       start:0x0202a2d4 end:0x0202b5e4
+
+libs/nitro/src/pxi/pxi.c:
+    .text       start:0x0202b5e4 end:0x0202b87c
+    .bss        start:0x020504c4 end:0x02050548
+
+libs/nitro/src/fs/fs_command.c:
+    .text       start:0x0202b87c end:0x0202c920
+
+libs/nitro/src/fs/fs_archive.c:
+    .text       start:0x0202c920 end:0x0202ced0
+
+libs/nitro/src/fs/fs_init.c:
+    complete
+    .text       start:0x0202ced0 end:0x0202cf08
+    .bss        start:0x02050558 end:0x0205055c
+
+libs/nitro/src/fs/fs_file.c:
+    .text       start:0x0202cf08 end:0x0202d3f0
+
+libs/nitro/src/fs/fs_rom.c:
+    complete
+    .text       start:0x0202d3f0 end:0x0202d674
+    .data       start:0x02044548 end:0x0204454c
+    .bss        start:0x0205055c end:0x020505d0
+
+libs/nitro/src/fs/fs_overlay.c:
+    .text       start:0x0202d674 end:0x0202dcb0
+
+libs/nitro/src/dgt/dgt.c:
+    .text       start:0x0202dcb0 end:0x0202e530
+
+libs/nitro/src/cp/cp.c:
+    complete
+    .text       start:0x0202e530 end:0x0202e5ac
+
+libs/nitro/src/tp/tp.c:
+    .text       start:0x0202e5ac end:0x0202ee0c
+
+libs/nitro/src/mic/mic.c:
+    complete
+    .text       start:0x0202ee0c end:0x0202f2bc
+    .bss        start:0x0205060c end:0x0205062c
+
+libs/nitro/src/pm/pm.c:
+    .text       start:0x0202f2bc end:0x0202ff34
+
+libs/nitro/src/rtc/rtc.c:
+    .text       start:0x0202ff34 end:0x020309f8
+
+libs/nitro/src/card/card.c:
+    .text       start:0x020309f8 end:0x02031fa4
+
+libs/nitro/src/ctrdg/ctrdg.c:
+    .text       start:0x02031fa4 end:0x02032784
+
+libs/nitro/src/math/math.c:
+    .text       start:0x02032784 end:0x02032d18
+
+libs/nitro/src/cht/cht.c:
+    .text       start:0x02032d18 end:0x02032db0
+
+libs/nitro/src/std/std_string.c:
+    complete
+    .text       start:0x02032db0 end:0x02032ddc
+
+libs/nitro/src/std/std_io.c:
+    .text       start:0x02032ddc end:0x020336e8
 
 libs/c/src/abort_exit_arm_eabi.c:
     complete

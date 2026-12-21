@@ -1,5 +1,5 @@
+#include "System/SysLang.hpp"
 #include "Unknown/Common.hpp"
-#include "Unknown/UnkStruct_02049be0.hpp"
 #include "Unknown/UnkStruct_027e09a0.hpp"
 #include "Unknown/UnkStruct_027e09a4.hpp"
 
@@ -16,7 +16,7 @@ void UnkStruct_027e09a4_54_Derived1::vfunc_0C() {
     bool unk_1B_and_0x40 = data_027e09a0->GetCourseEntry(this->mUnk_1C.sceneIndex)->unk_1B & 0x40;
 
     {
-        UnkStruct_StackTitleScreen auStack_2c("Screen/tex2d.bin", 0x01);
+        TextureLoader auStack_2c("Screen/tex2d.bin", true);
 
         if (unk_1B_and_0x40) {
             auStack_2c.func_ov000_02059270(0x28, "scratchBalloon", 0x35B00000);
@@ -33,7 +33,7 @@ void UnkStruct_027e09a4_54_Derived1::vfunc_0C() {
     }
 
     if (unk_1B_and_0x40) {
-        const char* pcVar2 = data_02049be0.func_02014ff4();
+        const char* pcVar2 = data_02049be0.GetLanguageName();
 
         wchar_t acStack_6c[32];
         acStack_6c[ARRAY_LEN(acStack_6c) - 1] = L'\0';
@@ -44,9 +44,9 @@ void UnkStruct_027e09a4_54_Derived1::vfunc_0C() {
         size_t length       = strlen((char*) acStack_6c);
         strncpy((char*) acStack_6c + length, pathEnd, sizeof(acStack_6c) - 1 - length);
 
-        UnkStruct_StackTitleScreen austack_80((char*) acStack_6c, 0x01);
+        TextureLoader austack_80((char*) acStack_6c, true);
         austack_80.func_ov000_02059270(0x2D, "scratchText", 0x34B00000);
     }
 }
 
-void UnkStruct_027e09a4_54_Derived1::vfunc_10(UnkStruct_StackTitleScreen* param1) {}
+void UnkStruct_027e09a4_54_Derived1::vfunc_10(TextureLoader* param1) {}

@@ -8,7 +8,7 @@ static const Vec2pCpp data_ov031_021157b0(0x96B, 0x99A);
 DECL_PROFILE(MapObjectProfileTreasureSpawned);
 
 MapObject* MapObjectProfileTreasureSpawned::Create() {
-    return new(HeapIndex_ITCM) MapObjectTreasureSpawned();
+    return new(HeapIndex_MapObject) MapObjectTreasureSpawned();
 }
 
 MapObjectProfileTreasureSpawned::MapObjectProfileTreasureSpawned() :

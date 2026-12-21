@@ -247,9 +247,9 @@ public:
             pModel = mpModel1;
 
             if (!PlayerCharacter_IsNotLink2(character)) {
-                unk_08 = new(HeapIndex_1) ModelRender_Derived4(character, param2, pModel, NULL);
+                unk_08 = new(HeapIndex_Main) ModelRender_Derived4(character, param2, pModel, NULL);
             } else {
-                unk_08 = new(HeapIndex_1) ModelRender_Derived5(character, pModel, NULL);
+                unk_08 = new(HeapIndex_Main) ModelRender_Derived5(character, pModel, NULL);
             }
 
             this->mUnk_08 = unk_08;
@@ -259,9 +259,9 @@ public:
             pModel = mpModel2;
 
             if (!PlayerCharacter_IsNotLink(character)) {
-                unk_0C = new(HeapIndex_1) ModelRender_Derived4(character, param2, pModel, unk_08->mRenderObj.cacheJntAnm);
+                unk_0C = new(HeapIndex_Main) ModelRender_Derived4(character, param2, pModel, unk_08->mRenderObj.cacheJntAnm);
             } else {
-                unk_0C = new(HeapIndex_1) ModelRender_Derived5(character, pModel, unk_08->mRenderObj.cacheJntAnm);
+                unk_0C = new(HeapIndex_Main) ModelRender_Derived5(character, pModel, unk_08->mRenderObj.cacheJntAnm);
             }
 
             this->mUnk_0C = unk_0C;

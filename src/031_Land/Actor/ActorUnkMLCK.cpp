@@ -26,7 +26,7 @@ static const unk32 data_ov031_02110bec[] = {0x90, 0x92, 0x94, 0x96, 0x98};
 DECL_PROFILE(ActorProfileUnkMLCK);
 
 Actor* ActorProfileUnkMLCK::Create() {
-    return new(HeapIndex_2) ActorUnkMLCK();
+    return new(HeapIndex_Actor) ActorUnkMLCK();
 }
 
 ActorProfileUnkMLCK::ActorProfileUnkMLCK() :

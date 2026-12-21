@@ -2,7 +2,7 @@
 #include "Course/CourseManager.hpp"
 #include "Game/GameModeManager.hpp"
 #include "System/OverlayManager.hpp"
-#include "Unknown/UnkStruct_02049be0.hpp"
+#include "System/SysLang.hpp"
 #include "Unknown/UnkStruct_0204a088.hpp"
 #include "Unknown/UnkStruct_0204a110.hpp"
 #include "Unknown/UnkStruct_0204af1c.hpp"
@@ -41,33 +41,28 @@ void UnkTitleCardSystem1::func_ov024_020cb284(unk32 param1, unk32 param2) {
     this->mUnk_134 = true;
     this->mUnk_010 = param2;
 
-    EntryINF1* pINF1 = data_ov000_020b504c.mUnk_000->func_ov000_02067a2c(param1);
-    u8 fontIndex     = pINF1->fontIndex;
-    if (fontIndex == FontIndex_04) {
-        fontIndex = FontIndex_DSZ2_msg;
-    }
-
-    this->mUnk_008->mUnk_1C.mUnk_04 = &data_ov000_020b4f84.mUnk_00[fontIndex].mUnk_14;
+    EntryINF1* pINF1                = data_ov000_020b504c.mUnk_000->func_ov000_02067a2c(param1);
+    this->mUnk_008->mUnk_1C.mUnk_04 = data_ov000_020b4f84.GetFontUnkStruct1(pINF1->fontIndex);
     this->vfunc_10();
     this->vfunc_0C();
 
     UnkStruct_func_02019590* puVar5 = data_0204a110.func_02019590(this->mUnk_004, this->vfunc_08());
 
-    s16 bitFieldVal2 = puVar5->c_b2;
-    s16 bitFieldVal1 = puVar5->c_b1;
+    s16 bitFieldVal2 = puVar5->unk_04_a_08;
+    s16 bitFieldVal1 = puVar5->unk_04_a_00;
 
     if (bitFieldVal1 == 0) {
         bitFieldVal1 = 0x100;
     }
 
-    UnkDataStruct2 sp10(((bitFieldVal1 * bitFieldVal2) / 64) * 32);
+    SimpleWorkBuffer workBuf(((bitFieldVal1 * bitFieldVal2) / 64) * 32);
     UnkMsgDataStruct1 spC;
     UnkMsgDataStruct1 sp8;
 
     Vec2s sp4;
     sp4.x = bitFieldVal1;
     sp4.y = bitFieldVal2;
-    this->func_ov024_020cb490(&sp10, (unk32*) &sp4);
+    this->func_ov024_020cb490(&workBuf, (unk32*) &sp4);
     this->mUnk_008->mUnk_1C.mUnk_08 = pINF1->mUnk_07;
 
     spC.func_ov000_02067a60(data_ov000_020b504c.mUnk_000, param1);
@@ -86,33 +81,33 @@ void UnkTitleCardSystem1::func_ov024_020cb284(unk32 param1, unk32 param2) {
     sp0.x = temp_r6_2;
     sp0.y = temp_r5_3;
     this->mUnk_00C->func_ov000_02068798(&sp0);
-    this->mUnk_008->func_ov000_02062838(sp10.unk_00);
+    this->mUnk_008->func_ov000_02062838(workBuf.mpBuffer);
 }
 
 //! TODO: fake match? see UnkStruct_func_02019590
-void UnkTitleCardSystem1::func_ov024_020cb490(UnkDataStruct2* param1, unk32* param2) {
+void UnkTitleCardSystem1::func_ov024_020cb490(SimpleWorkBuffer* pWorkBuf, unk32* param2) {
     UnkStruct_func_02019590* ptr = data_0204a110.func_02019590(this->mUnk_004, this->vfunc_08());
 
-    u16 arg7_val = ptr->e;
+    u16 arg7_val = ptr->unk_08_08;
     bool var_r2  = this->mUnk_010 == 1;
 
     if (this->mUnk_004 == 0x63) {
-        this->mUnk_008->func_ov000_020626e4(param1->unk_00, var_r2, param2, 0, 0, 0, arg7_val);
+        this->mUnk_008->func_ov000_020626e4(pWorkBuf->mpBuffer, var_r2, param2, 0, 0, 0, arg7_val);
     } else {
-        this->mUnk_008->func_ov000_020626e4(param1->unk_00, var_r2, param2, 0, 1, 0, arg7_val);
+        this->mUnk_008->func_ov000_020626e4(pWorkBuf->mpBuffer, var_r2, param2, 0, 1, 0, arg7_val);
     }
 
     ptr = data_0204a110.func_02019590(this->mUnk_004, this->vfunc_08());
 
     int x_div        = (this->mUnk_008->mUnk_04.unk_04 * 8) / 2;
-    int x            = (ptr->a - this->mUnk_018.mPos.x - x_div);
+    int x            = (ptr->unk_00_00 - this->mUnk_018.mPos.x - x_div);
     this->mUnk_060.x = x;
 
     int y_div        = (this->mUnk_008->mUnk_04.unk_08 * 8) / 2;
-    int y            = (ptr->b - this->mUnk_018.mPos.y - y_div);
+    int y            = (ptr->unk_02_00 - this->mUnk_018.mPos.y - y_div);
     this->mUnk_060.y = y;
 
-    this->mUnk_00C->mUnk_016 = ptr->d;
+    this->mUnk_00C->mUnk_016 = ptr->unk_08_00;
 }
 
 unk32 UnkTitleCardSystem1::vfunc_08() {
@@ -409,9 +404,11 @@ void UnkTitleCardSystem1_Derived1::func_ov024_020cbf98() {
         this->mUnk_00C->mUnk_054 = -unk_08;
         msgId                    = BMG_ID(BMGGroup_maingame, MsgIndex_Floor3);
     } else if (unk_08 > 1) {
-        unk32 value = func_02014fe0();
-        if ((data_02049be0.mUnk_00 == 5 || data_02049be0.mUnk_00 == 4 || data_02049be0.mUnk_00 == 2) ||
-            (data_02049be0.mUnk_00 == 3 && value == 2)) {
+        RegionId regionId = SysLang::GetRegionId();
+
+        if ((data_02049be0.mLanguage == Language_Spanish || data_02049be0.mLanguage == Language_Italian ||
+             data_02049be0.mLanguage == Language_Deutsch) ||
+            (data_02049be0.mLanguage == Language_French && regionId == RegionId_EU)) {
             unk_08--;
         }
 

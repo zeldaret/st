@@ -10,8 +10,8 @@ ModelRender_UnkSystem1* func_ov001_020bbac4(BOOL isNotLink, G3d_Model* pModel, u
         return NULL;
     }
 
-    return isNotLink == true ? new(HeapIndex_1) ModelRender_UnkSystem1(pModel, 0x3C)
-                             : new(HeapIndex_1) ModelRender_UnkSystem1_Derived1(pModel, 0);
+    return isNotLink == true ? new(HeapIndex_Main) ModelRender_UnkSystem1(pModel, 0x3C)
+                             : new(HeapIndex_Main) ModelRender_UnkSystem1_Derived1(pModel, 0);
 }
 
 PlayerActorBase_70::PlayerActorBase_70(PlayerCharacter character, unk32 param2) :
@@ -19,7 +19,7 @@ PlayerActorBase_70::PlayerActorBase_70(PlayerCharacter character, unk32 param2) 
     mCharacter(character),
     mUnk_008(param2),
     mUnk_00C(character, param2),
-    mUnk_01C(new(HeapIndex_1) PlayerActorBase_70_1C(this)),
+    mUnk_01C(new(HeapIndex_Main) PlayerActorBase_70_1C(this)),
     mUnk_020(func_ov001_020bbac4(this->mIsNotLink, this->mUnk_00C.GetModel1(), 0x01, false)),
     mUnk_024(func_ov001_020bbac4(this->mIsNotLink, this->mUnk_00C.GetModel1(), 0x01, true)),
     mUnk_028(func_ov001_020bbac4(this->mIsNotLink, this->mUnk_00C.GetModel1(), 0x00, false)),
@@ -29,10 +29,10 @@ PlayerActorBase_70::PlayerActorBase_70(PlayerCharacter character, unk32 param2) 
     mUnk_068(0x400),
     mUnk_06A(0x400),
     mUnk_06C(character, func_ov000_0208ea70(character, param2, true), this->mUnk_00C.GetUnk08()->mpModel),
-    mUnk_0DC(this->mIsNotLink == true ? new(HeapIndex_1) PlayerActorBase_70_DC(character, this->mUnk_00C.GetUnk08()->mpModel)
+    mUnk_0DC(this->mIsNotLink == true ? new(HeapIndex_Main) PlayerActorBase_70_DC(character, this->mUnk_00C.GetUnk08()->mpModel)
                                       : NULL),
     mUnk_0E0(this->mUnk_00C.GetUnk08(), character),
-    mUnk_114(param2 == -1 && character == PlayerCharacter_Link ? new(HeapIndex_1) MtxFx43[PlayerCharacter_Max] : NULL),
+    mUnk_114(param2 == -1 && character == PlayerCharacter_Link ? new(HeapIndex_Main) MtxFx43[PlayerCharacter_Max] : NULL),
     mUnk_118(FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.0f)),
     mUnk_124(false),
     mUnk_126(0),

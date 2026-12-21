@@ -5,8 +5,8 @@
 #include "Save/SaveManager.hpp"
 #include "System/OverlayManager.hpp"
 #include "System/SysNew.hpp"
+#include "System/SysTime.hpp"
 #include "Unknown/Common.hpp"
-#include "Unknown/UnkStruct_02049bac.hpp"
 #include "Unknown/UnkStruct_027e09a0.hpp"
 #include "Unknown/UnkStruct_027e09a4.hpp"
 #include "Unknown/UnkStruct_027e09b8.hpp"
@@ -34,7 +34,7 @@ struct UnkStruct7 {
 };
 
 CourseManager* CourseManager::Create() {
-    return new(HeapIndex_1) CourseManager();
+    return new(HeapIndex_Main) CourseManager();
 }
 
 CourseManager::CourseManager() :
@@ -76,7 +76,7 @@ void CourseManager::func_ov001_020b7830(const EntranceInfo* param1) {
     sp80[ARRAY_LEN(sp80) - 1] = L'\0';
     OS_SNPrintf((char*) sp80, sizeof(sp80), "Map/%s/course.bin", pEntry->name);
 
-    UnkStruct2 sp70((char*) sp80, 0x01);
+    SimpleArchiveMount sp70((char*) sp80, true);
     sp70.func_020154ec("MCS");
 
     bool isCS = true;
@@ -84,21 +84,21 @@ void CourseManager::func_ov001_020b7830(const EntranceInfo* param1) {
         isCS = false;
     }
 
-    UnkFileSystem3 sp60(isCS ? "MCS:objlist/npctype_1.zob" : "MCS:objlist/npctype.zob");
-    gpActorManager->func_ov001_020bb018((ZOBHeader*) sp60.vfunc_08(sizeof(ZOBHeader)));
+    FileLoaderMounted sp60(isCS ? "MCS:objlist/npctype_1.zob" : "MCS:objlist/npctype.zob");
+    gpActorManager->func_ov001_020bb018((ZOBHeader*) sp60.Load(sizeof(ZOBHeader)));
 
-    UnkFileSystem3 sp50(isCS ? "MCS:objlist/motype_1.zob" : "MCS:objlist/motype.zob");
-    gpMapObjManager->func_ov001_020bacd8((ZOBHeader*) sp50.vfunc_08(sizeof(ZOBHeader)));
+    FileLoaderMounted sp50(isCS ? "MCS:objlist/motype_1.zob" : "MCS:objlist/motype.zob");
+    gpMapObjManager->func_ov001_020bacd8((ZOBHeader*) sp50.Load(sizeof(ZOBHeader)));
 
     UnkStruct7 sp4;
     Vec2s_Copy(&pUnk1->mUnk_10, &sp4.unk_02);
     Vec2s_Copy(&sp4.unk_02, &this->mUnk_00);
 
     this->mUnk_14 = pEntry->unk_10;
-    this->mUnk_04 = new(HeapIndex_1) UnkStruct_027e0cd8_04();
+    this->mUnk_04 = new(HeapIndex_Main) UnkStruct_027e0cd8_04();
 
     if (pEntry->unk_21 != -1) {
-        this->mUnk_08 = new(HeapIndex_1) UnkStruct_027e0cd8_04();
+        this->mUnk_08 = new(HeapIndex_Main) UnkStruct_027e0cd8_04();
     }
 
     if (DSProt_DetectEmulator(NULL) == 0) {
@@ -106,7 +106,7 @@ void CourseManager::func_ov001_020b7830(const EntranceInfo* param1) {
     }
 
     if (this->mUnk_14 == 0x02 || this->mUnk_14 == 0x04) {
-        this->mUnk_10 = new(HeapIndex_1) UnkStruct_027e0cd8_10();
+        this->mUnk_10 = new(HeapIndex_Main) UnkStruct_027e0cd8_10();
         func_ov026_020e9208();
     } else if (data_027e09a4->IsSceneModeAdventure() && data_ov024_020d8694 != NULL) {
         if (data_027e09a4->CurrentSceneIndex() == SceneIndex_d_main) {
@@ -125,7 +125,7 @@ void CourseManager::func_ov001_020b7830(const EntranceInfo* param1) {
 
         OS_SNPrintf((char*) sp30, sizeof(sp30), "Map/%s/course.bin", data_027e09a0->GetCourseEntry(pEntry->unk_21)->name);
 
-        UnkStruct2 sp20((const char*) sp30, 0x01);
+        SimpleArchiveMount sp20((const char*) sp30, true);
         sp20.func_020154ec("MCT");
         this->func_ov001_020b7b38(pEntry, pUnk1);
     } else {
@@ -148,11 +148,11 @@ void CourseManager::func_ov001_020b7a7c() {
     this->func_ov001_020b818c();
     this->func_ov001_020b803c();
 
-    data_02049ba0.Unload(OverlaySlot_12);
-    data_02049ba0.Unload(OverlaySlot_16);
-    data_02049ba0.Unload(OverlaySlot_15);
-    data_02049ba0.Unload(OverlaySlot_14);
-    data_02049ba0.Unload(OverlaySlot_13);
+    gOverlayManager.Unload(OverlaySlot_12);
+    gOverlayManager.Unload(OverlaySlot_16);
+    gOverlayManager.Unload(OverlaySlot_15);
+    gOverlayManager.Unload(OverlaySlot_14);
+    gOverlayManager.Unload(OverlaySlot_13);
 
     this->func_ov001_020b7e50();
     this->mUnk_30 = -1;
@@ -179,7 +179,7 @@ void CourseManager::func_ov001_020b7b38(const CourseListEntry* pEntry, const Unk
         SET_FLAG(ptr->unk_004.unk_00, pEntry->saveCourseIndex);
     } else {
         SaveFile_00000_0000_Data_184 local_1c;
-        MI_CpuFill32(0, &local_1c, sizeof(local_1c));
+        MI_CpuClear32(&local_1c, sizeof(local_1c));
         this->mUnk_04->func_ov000_02081354(pEntry, pUnk1, &local_1c, false);
     }
 
@@ -194,7 +194,7 @@ void CourseManager::func_ov001_020b7b38(const CourseListEntry* pEntry, const Unk
                                                &gSaveManager.mUnk_000->unk_030[pOtherEntry->saveCourseIndex], true);
         } else {
             SaveFile_00000_0000_Data_184 local_1c;
-            MI_CpuFill32(0, &local_1c, sizeof(local_1c));
+            MI_CpuClear32(&local_1c, sizeof(local_1c));
             this->mUnk_08->func_ov000_02081354(pOtherEntry, pOtherUnk1, &local_1c, true);
         }
     }
@@ -288,7 +288,7 @@ void CourseManager::func_ov001_020b7d64(const EntranceInfo* param1) {
         case 1:
         case 3:
         case 6:
-            this->mpMapMgr = new(HeapIndex_1) MapManagerLand(this);
+            this->mpMapMgr = new(HeapIndex_Main) MapManagerLand(this);
 
             uVar3   = iVar7->mUnk_0C & 0x0F;
             temp_r1 = iVar7->mUnk_0C;
@@ -297,27 +297,27 @@ void CourseManager::func_ov001_020b7d64(const EntranceInfo* param1) {
             uVar4   = (temp_r1 >> 12) & 0x0F;
 
             if (uVar3 != 0) {
-                data_02049ba0.LoadIfNotLoaded(OverlaySlot_13, uVar3 - 1 + OverlayIndex_MapA1);
+                gOverlayManager.LoadIfNotLoaded(OverlaySlot_13, uVar3 - 1 + OverlayIndex_MapA1);
             }
 
             if (uVar5 != 0) {
-                data_02049ba0.LoadIfNotLoaded(OverlaySlot_14, uVar5 - 1 + OverlayIndex_MapB1);
+                gOverlayManager.LoadIfNotLoaded(OverlaySlot_14, uVar5 - 1 + OverlayIndex_MapB1);
             }
 
             if (uVar6 != 0) {
-                data_02049ba0.LoadIfNotLoaded(OverlaySlot_15, uVar6 - 1 + OverlayIndex_MapC1);
+                gOverlayManager.LoadIfNotLoaded(OverlaySlot_15, uVar6 - 1 + OverlayIndex_MapC1);
             }
 
             if (uVar4 != 0) {
-                data_02049ba0.LoadIfNotLoaded(OverlaySlot_16, uVar4 - 1 + OverlayIndex_MapD1);
+                gOverlayManager.LoadIfNotLoaded(OverlaySlot_16, uVar4 - 1 + OverlayIndex_MapD1);
             }
             break;
         case 2:
         case 4:
-            this->mpMapMgr = new(HeapIndex_1) MapManagerTrain(this);
+            this->mpMapMgr = new(HeapIndex_Main) MapManagerTrain(this);
             break;
         case 5:
-            this->mpMapMgr = new(HeapIndex_1) MapManagerBattle(this);
+            this->mpMapMgr = new(HeapIndex_Main) MapManagerBattle(this);
             break;
         default:
             break;
@@ -458,7 +458,7 @@ void CourseManager::func_ov001_020b8120(SceneIndex sceneIndex) {
     }
 
     if (index != 2) {
-        s64 value = data_02049bac.func_02014b00();
+        s64 value = gTime.func_02014b00();
 
         if (value > (this->mUnk_38[index] + 600) || value < this->mUnk_38[index]) {
             this->mUnk_48[index] = ((u32) value / 300) & 1;
@@ -482,7 +482,7 @@ void CourseManager::func_ov001_020b818c() {
     }
 
     if (index != 2) {
-        this->mUnk_38[index] = data_02049bac.func_02014b00();
+        this->mUnk_38[index] = gTime.func_02014b00();
     }
 }
 

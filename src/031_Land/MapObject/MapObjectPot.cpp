@@ -17,7 +17,7 @@ extern MapObject_10_Pot data_ov031_02118010;
 DECL_PROFILE(MapObjectProfilePot);
 
 MapObject* MapObjectProfilePot::Create() {
-    return new(HeapIndex_ITCM) MapObjectPot();
+    return new(HeapIndex_MapObject) MapObjectPot();
 }
 
 // non-matchhing

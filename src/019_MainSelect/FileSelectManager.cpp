@@ -10,7 +10,7 @@ const s16 data_ov019_020d1bb0[] = {0x01, 0x37, 0x38, 0x39, 0x3C, 0x00};
 static const UnkStruct_ov019_020d1d80 data_ov019_020d1db4(0x00020002);
 
 GameModeManagerBase* FileSelectManager::Create(UnkStruct_0204a110_Sub2* param1) {
-    return new(HeapIndex_1) FileSelectManager(param1);
+    return new(HeapIndex_Main) FileSelectManager(param1);
 }
 
 FileSelectManager::~FileSelectManager() {
@@ -27,18 +27,18 @@ FileSelectManager::~FileSelectManager() {
 void FileSelectManager::vfunc_10(unk32 param1, unk32 param2, unk32 param3) {
     this->mUnk_004.func_0201c00c(0x25, 1);
 
-    FileSelectMain* newSub3 = new(HeapIndex_1) FileSelectMain();
+    FileSelectMain* newSub3 = new(HeapIndex_Main) FileSelectMain();
     this->mUnk_158          = newSub3;
     this->mUnk_154->Append(newSub3);
     newSub3->vfunc_18();
 
-    FileSelectSubScreen* newSub4 = new(HeapIndex_1) FileSelectSubScreen();
+    FileSelectSubScreen* newSub4 = new(HeapIndex_Main) FileSelectSubScreen();
     this->mUnk_15C               = newSub4;
     this->mUnk_154->Append(newSub4);
     newSub4->vfunc_18();
 
-    this->mUnk_160 = new(HeapIndex_1) FileSelectManager_160(&this->mUnk_104, this->mUnk_158);
-    this->mUnk_164 = new(HeapIndex_1) FileSelectManager_164(&this->mUnk_104, this->mUnk_158);
+    this->mUnk_160 = new(HeapIndex_Main) FileSelectManager_160(&this->mUnk_104, this->mUnk_158);
+    this->mUnk_164 = new(HeapIndex_Main) FileSelectManager_164(&this->mUnk_104, this->mUnk_158);
 
     data_0204a110.mUnk_DA4 = 0;
 }

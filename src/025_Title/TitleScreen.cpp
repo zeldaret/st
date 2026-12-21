@@ -1,7 +1,7 @@
 #include "TitleScreen/TitleScreen.hpp"
 #include "CommonFuncs.hpp"
 #include "Game/GameMode.hpp"
-#include "Unknown/UnkStruct_02049be0.hpp"
+#include "System/SysLang.hpp"
 #include "Unknown/UnkStruct_0204a060.hpp"
 #include "Unknown/UnkStruct_0204a110.hpp"
 #include "Unknown/UnkStruct_0204af1c.hpp"
@@ -44,16 +44,16 @@ TitleScreen::TitleScreen() :
     this->mUnk_1A = 1;
 
     wchar_t acStack_54[32];
-    char* pcVar1                          = data_02049be0.func_02014ff4();
+    const char* languageName              = data_02049be0.GetLanguageName();
     acStack_54[ARRAY_LEN(acStack_54) - 1] = '\0';
-    strncpy((char*) acStack_54, pcVar1, sizeof(acStack_54) - 1);
+    strncpy((char*) acStack_54, languageName, sizeof(acStack_54) - 1);
 
     char* path = "/Screen/tex2d.bin";
     size_t len = strlen((char*) acStack_54);
     strncpy((char*) acStack_54 + len, path, sizeof(acStack_54) - len - 1);
 
     {
-        UnkStruct_StackTitleScreen auStack_68((char*) acStack_54, 1);
+        TextureLoader auStack_68((char*) acStack_54, true);
         auStack_68.func_ov000_02059270(0x3E, "title", 0x32500000);
     }
 

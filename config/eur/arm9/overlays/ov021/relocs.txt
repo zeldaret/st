@@ -139,7 +139,7 @@ from:0x020ea344 kind:arm_call to:0x020ea4b8 module:overlay(21)
 from:0x020ea3c0 kind:arm_call to:0x02061764 module:overlay(0)
 from:0x020ea3c8 kind:load to:0x0204a110 module:main
 from:0x020ea3cc kind:load to:0x02049b18 module:main
-from:0x020ea3d0 kind:load to:0x02049b4c module:main
+from:0x020ea3d0 kind:load to:0x02049b18 add:0x34 module:main
 from:0x020ea3d4 kind:load to:0x020e8544 module:overlay(20)
 from:0x020ea3d8 kind:load to:0x027e0998 module:dtcm
 from:0x020ea3e8 kind:arm_call to:0x02018694 module:main

@@ -14,7 +14,7 @@
 // different function order
 #if IS_JP
 GameModeBase* GameModeTitleScreen::Create() {
-    data_02049ba0.func_020148d0(OverlayIndex_Title);
+    gOverlayManager.func_020148d0(OverlayIndex_Title);
 
     SaveSlot::func_ov000_020a1028(&gGame.mpSaveSlot->mInfoData);
 
@@ -27,21 +27,21 @@ GameModeBase* GameModeTitleScreen::Create() {
 
     SaveSlot::func_ov000_020a10f4(&gGame.mpSaveSlot->mUnk_2600);
 
-    return new(HeapIndex_1) GameModeTitleScreen();
+    return new(HeapIndex_Main) GameModeTitleScreen();
 }
 
 GameModeBase* GameModeAdventure::Create() {
-    data_02049ba0.func_020148d0(OverlayIndex_MainGame);
-    return new(HeapIndex_1) GameModeAdventure();
+    gOverlayManager.func_020148d0(OverlayIndex_MainGame);
+    return new(HeapIndex_Main) GameModeAdventure();
 }
 #else
 GameModeBase* GameModeAdventure::Create() {
-    data_02049ba0.func_020148d0(OverlayIndex_MainGame);
-    return new(HeapIndex_1) GameModeAdventure();
+    gOverlayManager.func_020148d0(OverlayIndex_MainGame);
+    return new(HeapIndex_Main) GameModeAdventure();
 }
 
 GameModeBase* GameModeTitleScreen::Create() {
-    data_02049ba0.func_020148d0(OverlayIndex_Title);
+    gOverlayManager.func_020148d0(OverlayIndex_Title);
 
     SaveSlot::func_ov000_020a1028(&gGame.mpSaveSlot->mInfoData);
 
@@ -54,23 +54,23 @@ GameModeBase* GameModeTitleScreen::Create() {
 
     SaveSlot::func_ov000_020a10f4(&gGame.mpSaveSlot->mUnk_2600);
 
-    return new(HeapIndex_1) GameModeTitleScreen();
+    return new(HeapIndex_Main) GameModeTitleScreen();
 }
 #endif
 
 GameModeBase* GameModeContactMode::Create() {
-    data_02049ba0.func_020148d0(OverlayIndex_Wxc);
+    gOverlayManager.func_020148d0(OverlayIndex_Wxc);
     return GameModeContactMode::CreateInstance();
 }
 
 GameModeBase* GameModeDownloadPlay::Create() {
-    data_02049ba0.func_020148d0(OverlayIndex_Download);
+    gOverlayManager.func_020148d0(OverlayIndex_Download);
     return GameModeDownloadPlay::CreateInstance();
 }
 
 GameModeBase* GameModeBattle::Create() {
-    data_02049ba0.func_020148d0(OverlayIndex_BattleGame);
-    return new(HeapIndex_1) GameModeBattle(data_ov000_020b4eec.mUnk_00);
+    gOverlayManager.func_020148d0(OverlayIndex_BattleGame);
+    return new(HeapIndex_Main) GameModeBattle(data_ov000_020b4eec.mUnk_00);
 }
 
 GameSaveSlot* UnkStruct_ov000_020b4eec::func_ov001_020be12c() {

@@ -951,7 +951,7 @@ from:0x0215f0ec kind:arm_call to:0x0215ecfc module:overlay(63)
 from:0x0215f0f8 kind:arm_call to:0x0215ed30 module:overlay(63)
 from:0x0215f108 kind:arm_call to:0x0215ed64 module:overlay(63)
 from:0x0215f180 kind:load to:0x021641c8 module:overlay(63)
-from:0x0215f184 kind:load to:0x02049b4c module:main
+from:0x0215f184 kind:load to:0x02049b18 add:0x34 module:main
 from:0x0215f1a8 kind:arm_call to:0x0215ef78 module:overlay(63)
 from:0x0215f1bc kind:load to:0x02163704 module:overlay(63)
 from:0x0215f1c8 kind:arm_call to:0x02067344 module:overlay(0)

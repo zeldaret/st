@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Course/Course.hpp"
-#include "Unknown/UnkFileSystem.hpp"
+#include "Files/FileLoader.hpp"
 #include "files.h"
 #include "global.h"
 #include "math.hpp"
@@ -31,7 +31,7 @@ public:
 class UnkStruct_027e09a0 : public AutoInstance<UnkStruct_027e09a0> {
 public:
     /* 00 */ CourseListEntry** mpCourseTable; // elements from courselist.clb
-    /* 04 */ UnkFileSystem5* mpCourseFile;
+    /* 04 */ FileLoaderHeap* mpCourseFile;
     /* 08 */ unk8 mUnk_08[0x10];
     /* 18 */
 

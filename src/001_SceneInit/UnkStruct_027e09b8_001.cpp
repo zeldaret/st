@@ -14,25 +14,25 @@ struct UnkStruct_ov000_02073080 {
 };
 
 UnkStruct_027e09b8* UnkStruct_027e09b8::Create() {
-    return new(HeapIndex_1) UnkStruct_027e09b8();
+    return new(HeapIndex_Main) UnkStruct_027e09b8();
 }
 
 UnkStruct_027e09b8::UnkStruct_027e09b8() {
-    MI_CpuFill32(0, this->mAdventureFlags, sizeof(this->mAdventureFlags));
+    MI_CpuClear32(this->mAdventureFlags, sizeof(this->mAdventureFlags));
     this->mUnk_94 = 0;
     this->mUnk_96 = false;
     this->mUnk_97 = false;
-    MI_CpuFill32(0, this->mUnk_04, sizeof(this->mUnk_04));
+    MI_CpuClear32(this->mUnk_04, sizeof(this->mUnk_04));
 
-    this->mUnk_00    = new(HeapIndex_1) UnkStruct_027e09b8_00();
-    this->mUnk_04[0] = new(HeapIndex_1) UnkStruct_027e09b8_04();
-    this->mUnk_04[2] = new(HeapIndex_1) UnkStruct_027e09b8_0C();
+    this->mUnk_00    = new(HeapIndex_Main) UnkStruct_027e09b8_00();
+    this->mUnk_04[0] = new(HeapIndex_Main) UnkStruct_027e09b8_04();
+    this->mUnk_04[2] = new(HeapIndex_Main) UnkStruct_027e09b8_0C();
 
     if (data_0204a088 != NULL) {
-        this->mUnk_04[3] = new(HeapIndex_1) UnkStruct_027e09b8_10();
+        this->mUnk_04[3] = new(HeapIndex_Main) UnkStruct_027e09b8_10();
     }
 
-    this->mUnk_98 = new(HeapIndex_1) UnkStruct_027e09b8_98();
+    this->mUnk_98 = new(HeapIndex_Main) UnkStruct_027e09b8_98();
 }
 
 UnkStruct_027e09b8::~UnkStruct_027e09b8() {
@@ -57,7 +57,7 @@ void UnkStruct_027e09b8::func_ov001_020b76c0(CutsceneIndex csIndex) {
     func_ov000_02073080(&auStack_30);
     auStack_30.csIndex = csIndex;
 
-    this->mUnk_04[1] = new(HeapIndex_1) UnkStruct_027e09b8_08(&auStack_30);
+    this->mUnk_04[1] = new(HeapIndex_Main) UnkStruct_027e09b8_08(&auStack_30);
 
     this->func_ov000_02073610(&auStack_30, 0);
     data_ov000_020b504c.func_ov001_020be998();

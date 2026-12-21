@@ -4,14 +4,14 @@
 #include "Unknown/UnkStruct_027e0cf8.hpp"
 
 UnkStruct_027e0cf8* UnkStruct_027e0cf8::Create() {
-    return new(HeapIndex_1) UnkStruct_027e0cf8();
+    return new(HeapIndex_Main) UnkStruct_027e0cf8();
 }
 
 UnkStruct_027e0cf8::UnkStruct_027e0cf8() {
-    this->mUnk_00   = new(HeapIndex_1) UnkStruct_027e0cf8_00();
+    this->mUnk_00   = new(HeapIndex_Main) UnkStruct_027e0cf8_00();
     this->mUnk_04   = NULL;
-    this->mUnk_08   = new(HeapIndex_1) UnkStruct_027e0cf8_08();
-    this->mUnk_0C   = new(HeapIndex_1) UnkStruct_027e0cf8_0C();
+    this->mUnk_08   = new(HeapIndex_Main) UnkStruct_027e0cf8_08();
+    this->mUnk_0C   = new(HeapIndex_Main) UnkStruct_027e0cf8_0C();
     this->mUnk_10.x = 0;
     this->mUnk_10.y = 0;
     this->mUnk_14.x = 0;
@@ -24,7 +24,7 @@ UnkStruct_027e0cf8::UnkStruct_027e0cf8() {
     this->mUnk_2A   = 0;
 
     if (data_027e09a4->IsDarkRealm()) {
-        this->mUnk_04 = new(HeapIndex_1) UnkStruct_027e0cf8_04();
+        this->mUnk_04 = new(HeapIndex_Main) UnkStruct_027e0cf8_04();
     }
 }
 

@@ -65,7 +65,7 @@ void AdventureModeManager_1B0::vfunc_10(unk8* param1) {
     }
 
     sp8.mUnk_06 = 0x00;
-    MI_CpuFill32(0, &sp8, sizeof(sp8));
+    MI_CpuClear32(&sp8, sizeof(sp8));
     sp8.mUnk_05 = -1;
     sp8.mUnk_04 = 0x01;
 

@@ -1,6 +1,6 @@
 #include "CommonFuncs.hpp"
 #include "MainGame/PassengerManager.hpp"
-#include "Unknown/UnkStruct_02049bac.hpp"
+#include "System/SysTime.hpp"
 #include "Unknown/UnkStruct_027e09b8.hpp"
 
 bool PassengerManager::func_ov001_020bf870() {

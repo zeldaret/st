@@ -138,7 +138,7 @@ from:0x01ffbf50 kind:load to:0x0204e914 module:main
 from:0x01ffbfa4 kind:arm_call to:0x01ffc024 module:itcm
 from:0x01ffbfb4 kind:arm_call to:0x01ffc024 module:itcm
 from:0x01ffbfc8 kind:arm_call to:0x01ffc024 module:itcm
-from:0x01ffc004 kind:load to:0x027e0000 module:dtcm
+from:0x01ffc004 kind:link_time_const(__DTCM_LO)
 from:0x01ffc058 kind:arm_call to:0x01ffc0dc module:itcm
 from:0x01ffc078 kind:arm_call to:0x020280c4 module:main
 from:0x01ffc080 kind:arm_call to:0x02027594 module:main

@@ -17,4 +17,7 @@ public:
 
     // data_ov000_020b34c4
     /* 00 */ virtual bool vfunc_00(MapObject* param1);
+
+    // main
+    MapObject* func_020170ac(VecFx32* param1);
 };

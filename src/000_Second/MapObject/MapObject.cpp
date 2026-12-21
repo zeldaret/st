@@ -211,7 +211,7 @@ void MapObject::func_ov000_0209d434(s8* param1, UnkStruct_ov019_020d24c8_28_258_
 
     if (data_027e0998->vfunc_00(&this->mPos, &sp10, (RefStruct*) &this->mRef)) { //! TODO: ref conflicts
         spC.mUnk_06 = 0x00;
-        MI_CpuFill32(0, &spC, sizeof(spC));
+        MI_CpuClear32(&spC, sizeof(spC));
         spC.mUnk_05            = -1;
         *(unk32*) &spC.mUnk_00 = data_027e0998->func_ov000_02061a70();
         spC.mUnk_06 |= 0x01;

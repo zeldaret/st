@@ -17,7 +17,7 @@ static const UnkStruct_ov001_020c2fd4 data_ov001_020c2fd4;
 static UnkStruct_ov001_020c46fc* data_ov001_020c46fc = NULL;
 
 void func_ov001_020c099c(void) {
-    data_ov001_020c46fc = new(HeapIndex_1) UnkStruct_ov001_020c46fc();
+    data_ov001_020c46fc = new(HeapIndex_Main) UnkStruct_ov001_020c46fc();
 }
 
 void func_ov001_020c09c0(void) {

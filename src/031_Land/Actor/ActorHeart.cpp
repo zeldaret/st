@@ -33,7 +33,7 @@ static PTMF<ActorHeart> data_ov031_02113d74[ActorHeartState_Max] = {
 DECL_PROFILE(ActorProfileHeart);
 
 Actor* ActorProfileHeart::Create() {
-    return new(HeapIndex_2) ActorHeart();
+    return new(HeapIndex_Actor) ActorHeart();
 }
 
 ActorProfileHeart::ActorProfileHeart() :

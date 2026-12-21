@@ -78,7 +78,7 @@ void AdventureModeManager_174_Base::func_ov024_020c88f0() {
     this->mUnk_AA           = ptr->mUnk_152;
 
     ptr->func_ov000_020726f0(0x21, 0, 0);
-    data_02049ba0.Unload(OverlaySlot_17);
+    gOverlayManager.Unload(OverlaySlot_17);
     data_ov000_020b504c.func_ov000_02067b20();
 }
 

@@ -97,8 +97,7 @@ public:
     void func_ov024_020cb274(UnkSystem2_UnkSubSystem11_Derived2* param1, UnkSystem2_UnkSubSystem5_Base_10* param2);
     void func_ov024_020cb280();
     void func_ov024_020cb284(unk32 param1, unk32 param2);
-    void func_ov024_020cb490(UnkDataStruct2* param1, unk32* param2);
-    void func_ov024_020cb490(UnkDataStruct2* param1, unk32* param2, void*);
+    void func_ov024_020cb490(SimpleWorkBuffer* pWorkBuf, unk32* param2);
     void func_ov024_020cb5bc();
     void func_ov024_020cb654(unk8* param1, UnkDataStruct1* param2);
 };

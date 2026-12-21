@@ -7,7 +7,7 @@
 THUMB_BEGIN
 
 void UnkStruct_027e0d38::Create(UnkStruct_ItemManager_20_00* param1) {
-    new(HeapIndex_1) UnkStruct_027e0d38(param1);
+    new(HeapIndex_Main) UnkStruct_027e0d38(param1);
 }
 
 THUMB_END

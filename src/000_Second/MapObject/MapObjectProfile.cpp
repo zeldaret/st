@@ -21,7 +21,7 @@ void MapObject_20::func_ov000_0209c7ac(MapObjectId mapObjId) {
 void MapObject_20::Init() {
     this->mUnk_16 = 0;
     this->mUnk_10 = 0;
-    MI_CpuFill32(0, this->mParams, sizeof(this->mParams));
+    MI_CpuClear32(this->mParams, sizeof(this->mParams));
     MI_CpuFill16(0, this->mUnk_08, sizeof(this->mUnk_08));
     MI_CpuFill16(0, this->mUnk_0A, sizeof(this->mUnk_0A));
     this->mUnk_14 = -1;
@@ -116,7 +116,7 @@ void MapObjectProfile_Derived2::vfunc_08() {
 }
 
 void MapObjectProfile_Derived2::vfunc_0C() {
-    if (this->mUnk_20.mUnk_20.mUnk_04 != 0) {
+    if (this->mUnk_20.mUnk_20.mpFile != 0) {
         this->mUnk_20.func_ov000_02058914(0);
     }
 }
@@ -143,7 +143,7 @@ MapObjectProfile_Derived4::MapObjectProfile_Derived4(MapObjectId mapObjId1, MapO
     MapObjectProfile_Derived2(mapObjId1, mapObjId2) {}
 
 MapObjectProfile_Derived4::~MapObjectProfile_Derived4() {
-    if (this->mUnk_20.mUnk_20.mUnk_04 != 0) {
+    if (this->mUnk_20.mUnk_20.mpFile != 0) {
         this->mUnk_20.func_ov000_020589e4();
     }
 }
@@ -185,7 +185,7 @@ MapObjectProfile_Derived1::~MapObjectProfile_Derived1() {
 
 void MapObjectProfile_Derived1::func_ov000_0209ccd8(unk32 param1, u32 param2) {
     if (this->mUnk_20[param1] == NULL) {
-        MapObjectProfile_Derived2_20* ptr       = new(HeapIndex_1) MapObjectProfile_Derived2_20(param2);
+        MapObjectProfile_Derived2_20* ptr       = new(HeapIndex_Main) MapObjectProfile_Derived2_20(param2);
         MapObjectProfile_Derived2_20** ppUnk_20 = this->mUnk_20;
         ppUnk_20[param1]                        = ptr;
         ppUnk_20[param1]->func_ov000_0209cfdc(0, 0);
@@ -202,7 +202,7 @@ void MapObjectProfile_Derived1::vfunc_08() {
 
 void MapObjectProfile_Derived1::vfunc_0C() {
     for (MapObjectProfile_Derived2_20** ptr = this->mUnk_20; ptr != &this->mUnk_20[ARRAY_LEN(this->mUnk_20)]; ptr++) {
-        if (*ptr != NULL && (*ptr)->mUnk_20.mUnk_04 != NULL) {
+        if (*ptr != NULL && (*ptr)->mUnk_20.mpFile != NULL) {
             (*ptr)->func_ov000_02058914(0);
         }
     }

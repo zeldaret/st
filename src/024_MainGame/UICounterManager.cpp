@@ -45,7 +45,7 @@ static const u16 data_ov024_020d7432[] = {
 };
 
 UICounterManager* UICounterManager::Create() {
-    return new(HeapIndex_1) UICounterManager();
+    return new(HeapIndex_Main) UICounterManager();
 }
 
 UICounterManager::UICounterManager() :
@@ -63,13 +63,13 @@ UICounterManager::UICounterManager() :
     mUnk_048(true) {
     this->mUnk_18  = true;
     this->mUnk_19  = true;
-    this->mpHealth = new(HeapIndex_1) UICounter_Health();
-    this->mpRupees = new(HeapIndex_1) UICounter_Rupees();
-    this->mpCargo  = new(HeapIndex_1) UICounter_Cargo();
+    this->mpHealth = new(HeapIndex_Main) UICounter_Health();
+    this->mpRupees = new(HeapIndex_Main) UICounter_Rupees();
+    this->mpCargo  = new(HeapIndex_Main) UICounter_Cargo();
 
     if (!data_027e09a4->IsTrain()) {
-        this->mpKeys  = new(HeapIndex_1) UICounter_SmallKeys();
-        this->mpItems = new(HeapIndex_1) UICounter_Items();
+        this->mpKeys  = new(HeapIndex_Main) UICounter_SmallKeys();
+        this->mpItems = new(HeapIndex_Main) UICounter_Items();
 
         if (this->mUnk_048) {
             this->mUnk_0C.Append(this->mpItems);
@@ -77,7 +77,7 @@ UICounterManager::UICounterManager() :
     }
 
     if (data_027e09a4->IsDungeonTower() && !data_027e0ce0->mUnk_2C->HasItem(ItemFlag_LokomoSword)) {
-        this->mpTears = new(HeapIndex_1) UICounter_TearsOfLight();
+        this->mpTears = new(HeapIndex_Main) UICounter_TearsOfLight();
     }
 
     this->mpHealth->func_ov024_020cdec8();

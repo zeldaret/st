@@ -12,7 +12,7 @@
 DECL_PROFILE(MapObjectProfileUnkSKDI);
 
 MapObject* MapObjectProfileUnkSKDI::Create() {
-    return new(HeapIndex_ITCM) MapObjectUnkSKDI();
+    return new(HeapIndex_MapObject) MapObjectUnkSKDI();
 }
 
 MapObjectProfileUnkSKDI::MapObjectProfileUnkSKDI() :

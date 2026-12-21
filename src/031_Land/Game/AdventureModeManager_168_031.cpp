@@ -202,7 +202,7 @@ void AdventureModeManager_168::func_ov031_0210dd64(unk32 param1) {
         }
     }
 
-    if (gOverlayManager.IsTower() && GET_FLAG2(gpCourseManager->mpMapMgr->mUnk_128, UnkFlags2_11)) {
+    if (OverlayManager::IsTower() && GET_FLAG2(gpCourseManager->mpMapMgr->mUnk_128, UnkFlags2_11)) {
         this->mUnk_18 = func_ov005_020b78dc(&this->mUnk_10);
     }
 

@@ -11,10 +11,10 @@
 UnkStruct_027e0ce0_40::UnkStruct_027e0ce0_40(bool param1, UnkStruct_027e0ce0_20* param2, ActorId* pPhantomId,
                                              ItemManager* pItemMgr) :
     UnkStruct_027e0ce0_40_Base(-1, param2, pItemMgr),
-    mUnk_14C(gOverlayManager.IsPlayerSub() ? new(HeapIndex_1) UnkStruct_027e0ce0_40_14C() : NULL),
-    mUnk_150(data_027e09a4->IsCastleOrTown() ? new(HeapIndex_1) UnkStruct_027e0ce0_40_150() : NULL),
+    mUnk_14C(OverlayManager::IsPlayerSub() ? new(HeapIndex_Main) UnkStruct_027e0ce0_40_14C() : NULL),
+    mUnk_150(data_027e09a4->IsCastleOrTown() ? new(HeapIndex_Main) UnkStruct_027e0ce0_40_150() : NULL),
     mPlayer(-1, pItemMgr, this, this->mUnk_150),
-    mpZelda(gOverlayManager.IsPlayerSub() ? new(HeapIndex_1) PlayerZeldaActor(pItemMgr, this, this->mUnk_150, pPhantomId)
+    mpZelda(OverlayManager::IsPlayerSub() ? new(HeapIndex_Main) PlayerZeldaActor(pItemMgr, this, this->mUnk_150, pPhantomId)
                                           : NULL),
     mPhantomId(*pPhantomId),
     mIsSceneTowerInsideStairs(data_027e09a4->IsTowerInsideStairs()),

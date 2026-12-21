@@ -9,7 +9,7 @@ extern const char data_ov031_02110ad0;
 DECL_PROFILE(ActorProfileUnkRMTG);
 
 Actor* ActorProfileUnkRMTG::Create() {
-    return new(HeapIndex_2) ActorUnkRMTG();
+    return new(HeapIndex_Actor) ActorUnkRMTG();
 }
 
 ActorProfileUnkRMTG::ActorProfileUnkRMTG() :

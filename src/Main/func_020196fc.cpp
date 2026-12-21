@@ -1,10 +1,10 @@
 #include "CommonFuncs.hpp"
 #include "Unknown/UnkStruct_0204a110.hpp"
-#include "types.h"
-#include <nitro/mi.h>
 
 #include <nitro/g2.h>
+#include <nitro/gx.h>
 #include <nitro/hw.h>
+#include <nitro/mi.h>
 #include <nitro/reg.h>
 
 extern "C" void func_020196fc() {

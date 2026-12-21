@@ -27,12 +27,21 @@ config.wibo_tag = "1.1.0"
 config.objdiff_tag = "v3.7.1"
 config.sjiswrap_tag = "v1.2.2"
 
-GAME_VERSIONS = [
-    "eur",
-    "eur1",
-    "jp",
-    "usa",
-]
+config.sdk_versions = {
+    "eur": "0x4027539",
+    "eur1": "0x4027539",
+    "jp": "0x4027539",
+    "usa": "0x4027539",
+}
+
+config.game_regions = {
+    "eur": "EU",
+    "eur1": "EU",
+    "jp": "JP",
+    "usa": "US",
+}
+
+GAME_VERSIONS = list(config.sdk_versions.keys())
 
 # Only configure versions for which a baserom file exists
 def version_exists(version: str) -> bool:
@@ -221,19 +230,68 @@ config.libs = [
         "Main",
         [
             Object("Main/Main.cpp"),
+            Object("Main/StartUp.cpp"),
             Object("Main/System/SysNew.cpp"),
             Object("Main/System/SysFault.cpp"),
+            Object("Main/Files/RomFS.cpp", extra_cflags=["-thumb"]),
+            Object("Main/System/HeapManager.cpp"),
             Object("Main/Game/Game.cpp"),
+            Object("Main/UnkStruct_02049b18.cpp"),
+            Object("Main/UnkStruct_02049b74.cpp"),
+            Object("Main/Input.cpp"),
+            Object("Main/UnkStruct_ov017_020c3f70_Base.cpp"),
+            Object("Main/UnkStruct_02049b80.cpp"),
             Object("Main/Player/TouchControl.cpp"),
+            Object("Main/System/HeapAllocator.cpp"),
+            Object("Main/Game_1C.cpp"),
+            Object("Main/System/OverlayNames.cpp"),
             Object("Main/System/OverlayManager.cpp"),
-            Object("Main/UnkFileSystem.cpp"),
+            Object("Main/System/SysTime.cpp"),
+            Object("Main/System/SysHWController.cpp"),
+            Object("Main/System/SysLang.cpp"),
+            Object("Main/UnkStruct_PlayerGet_50.cpp"),
+            Object("Main/SimpleWorkBuffer.cpp"),
+            Object("Main/SimpleNARCLoader.cpp"),
+            Object("Main/SimpleArchiveMount.cpp"),
+            Object("Main/Files/FileLoader.cpp"),
+            Object("Main/code_02015788.cpp"),
             Object("Main/System/Random.cpp"),
+            Object("Main/code_02016404.cpp"),
+            Object("Main/MapObjectProfile_Derived2_20_Base_18.cpp"),
             Object("Main/LinkList.cpp"),
+            Object("Main/UnkStruct_02049f8c.cpp"),
+            Object("Main/code_020167e0.cpp"),
+            Object("Main/code_02016edc.cpp"),
+            Object("Main/code_020171e4.cpp"),
+            Object("Main/code_02017660.cpp"),
+            Object("Main/code_02017c3c.cpp"),
             Object("Main/func_02017ea4.cpp"),
             Object("Main/Game/GameModeBase.cpp"),
             Object("Main/UnkStruct_0204a060.cpp"),
             Object("Main/Game/GameModeManagerBase.cpp"),
+            Object("Main/UnkStruct_0204a110.cpp"),
             Object("Main/func_020196fc.cpp"),
+            Object("Main/UnkStruct_0204af1c.cpp"),
+            Object("Main/DisplayDebug.cpp"),
+            Object("Main/UnkStruct_0204e5f8.cpp"),
+            Object("Main/UnkStruct_0204a060_Base2.cpp"),
+            Object("Main/UnkStruct_0204a060_Base.cpp"),
+            Object("Main/UnkStruct_0204e640.cpp"),
+            Object("Main/GameModeManagerBase_004.cpp"),
+            Object("Main/UnkStruct_0204a110_Sub5.cpp"),
+            Object("Main/UnkStruct_0204a110_Sub3.cpp"),
+            Object("Main/UnkStruct_0204a110_Sub2.cpp"),
+            Object("Main/UnkStruct_0204a110_Sub4.cpp"),
+            Object("Main/UnkStruct_0204a110_Sub6.cpp"),
+            Object("Main/UnkStruct_0204a110_Sub7.cpp"),
+            Object("Main/UnkStruct_0204a110_Sub8.cpp"),
+            Object("Main/UnkSystem2_UnkSubSystem9.cpp"),
+            Object("Main/UnkSubStruct1_Base.cpp"),
+            Object("Main/UnkStruct_0204a110_Sub7_08.cpp"),
+            Object("Main/UnkSubStruct1_Derived1.cpp"),
+            Object("Main/code_0201ee68.cpp"),
+            Object("Main/UnkSystem2_UnkSubSystem5_Base.cpp"),
+            Object("Main/UnkSystem2_UnkSubSystem11_Derived2.cpp"),
         ]
     ),
     GameLib(
@@ -280,7 +338,7 @@ config.libs = [
             Object("001_SceneInit/ZeldaArrangeBinary.cpp"),
             Object("001_SceneInit/ZeldaMapBinary.cpp"),
             Object("001_SceneInit/UnkStruct_027e095c_001.cpp"),
-            Object("001_SceneInit/SysNew_001.cpp"),
+            Object("001_SceneInit/System/HeapManager_001.cpp"),
             Object("001_SceneInit/Save/SaveManager_001.cpp"),
             Object("001_SceneInit/UnkStruct_027e09bc_001.cpp"),
             Object("001_SceneInit/MapObject/MapObjectManager_001.cpp"),
@@ -1627,6 +1685,8 @@ config.libs = [
             Object("112_PlayerSceneChange/PlayerSceneChange2.cpp"),
         ]
     ),
+
+    # MSL C
     LibC(
         "libc",
         [
@@ -1662,18 +1722,173 @@ config.libs = [
             Object("math/w_pow.c"),
         ]
     ),
+
+    # MSL C++
     LibCPP(
         "libcpp",
         [
             Object("__register_global_object.c"),
         ]
     ),
+
+    # SDK
+    NitroLib(
+        "nitro/gx",
+        [
+            Object("gx/gx_init.c"),
+            Object("gx/gx_state.c"),
+            Object("gx/gx_bank.c"),
+            Object("gx/gx_bg.c"),
+            Object("gx/gx_blend.c"),
+            Object("gx/g3.c"),
+            Object("gx/gx_load.c"),
+            Object("gx/gx_load2.c"),
+            Object("gx/gx_fifo.c"),
+        ]
+    ),
+    NitroLib(
+        "nitro/os",
+        [
+            Object("os/_start.c"),
+            Object("os/os_irq.c"),
+            Object("os/os_lock.c"),
+            Object("os/os_error.c"),
+            Object("os/os_thread.c"),
+            Object("os/os_context.c"),
+            Object("os/os_platform.c"),
+            Object("os/os_message.c"),
+            Object("os/os_mutex.c"),
+            Object("os/os_cache.c"),
+            Object("os/os_init.c"),
+            Object("os/os_arena.c"),
+            Object("os/os_protection.c"),
+            Object("os/os_exception.c"),
+            Object("os/os_time.c"),
+            Object("os/os_alarm.c"),
+            Object("os/os_interrupt.c"),
+            Object("os/os_reset.c"),
+            Object("os/os_unk.c"),
+            Object("os/os_itcm.c"),
+        ]
+    ),
+    NitroLib(
+        "nitro/mi",
+        [
+            Object("mi/mi_itcm.c"),
+            Object("mi/mi.c"),
+        ]
+    ),
+    NitroLib(
+        "nitro/snd",
+        [
+            Object("snd/snd.c"),
+        ]
+    ),
+    NitroLib(
+        "nitro/pxi",
+        [
+            Object("pxi/pxi.c"),
+        ]
+    ),
+    NitroLib(
+        "nitro/fs",
+        [
+            Object("fs/fs_command.c"),
+            Object("fs/fs_archive.c"),
+            Object("fs/fs_init.c"),
+            Object("fs/fs_file.c"),
+            Object("fs/fs_rom.c"),
+            Object("fs/fs_overlay.c"),
+        ]
+    ),
+    NitroLib(
+        "nitro/dgt",
+        [
+            Object("dgt/dgt.c"),
+        ]
+    ),
+    NitroLib(
+        "nitro/cp",
+        [
+            Object("cp/cp.c"),
+        ]
+    ),
+    NitroLib(
+        "nitro/tp",
+        [
+            Object("tp/tp.c"),
+        ]
+    ),
+    NitroLib(
+        "nitro/mic",
+        [
+            Object("mic/mic.c"),
+        ]
+    ),
+    NitroLib(
+        "nitro/pm",
+        [
+            Object("pm/pm.c"),
+        ]
+    ),
+    NitroLib(
+        "nitro/rtc",
+        [
+            Object("rtc/rtc.c"),
+        ]
+    ),
+    NitroLib(
+        "nitro/card",
+        [
+            Object("card/card.c"),
+        ]
+    ),
+    NitroLib(
+        "nitro/ctrdg",
+        [
+            Object("ctrdg/ctrdg.c"),
+        ]
+    ),
+    NitroLib(
+        "nitro/math",
+        [
+            Object("math/math.c"),
+        ]
+    ),
+    NitroLib(
+        "nitro/cht",
+        [
+            Object("cht/cht.c"),
+        ]
+    ),
+    NitroLib(
+        "nitro/std",
+        [
+            Object("std/std_string.c"),
+            Object("std/std_io.c"),
+        ]
+    ),
+    NitroLib(
+        "nitro/fx",
+        [
+            Object("fx/fx_mtx22.c"),
+            Object("fx/fx_mtx33.c"),
+            Object("fx/fx_mtx44.c"),
+            Object("fx/fx_div.c"),
+            Object("fx/fx_vec.c"),
+            Object("fx/fx_trig.c"),
+        ]
+    ),
+
+    # NNS
     NNSLib(
         "nns/g3d",
         [
             Object("g3d/sbc.c"),
         ]
     ),
+
+    # DS Protect
     DSProtLib(
         "dsprot",
         [

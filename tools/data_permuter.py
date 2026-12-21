@@ -9,6 +9,7 @@
 
 import itertools
 import json
+import random
 import subprocess
 import sys
 from pathlib import Path
@@ -95,6 +96,8 @@ def get_next_filedata(filelines: list[str], perm: tuple) -> str:
 
 
 def main():
+    FULL_RANDOM_MODE = False
+
     # parse the source and find the symbols to permute
     filedata = SRC_PATH.read_text()
 
@@ -109,33 +112,95 @@ def main():
         if line.startswith("/* DATA_PERM"):
             sym_list.append(line.split(" */ ")[-1])
 
-    # create permutations list
-    perm_list = list(itertools.permutations(sym_list))
-    num_possible = len(perm_list)
+    if not FULL_RANDOM_MODE:
+        # create permutations list
+        perm_list = list(itertools.permutations(sym_list))
+        num_possible = len(perm_list)
 
-    # test each permutation and save the match percent per tested perm
-    print(num_possible, "permutations")
-    result_map: dict = {}
-    for i, perm in enumerate(perm_list):
-        print("permutation no.", i + 1)
-        SRC_PATH.write_text(get_next_filedata(filelines, perm))
-        result_map[f"{find_data0(get_diff_json(), False)}"] = list(perm)
+        # test each permutation and save the match percent per tested perm
+        print(num_possible, "permutations")
+        result_map: dict = {}
+        for i, perm in enumerate(perm_list):
+            print("permutation no.", i + 1)
+            SRC_PATH.write_text(get_next_filedata(filelines, perm))
+            result_map[f"{find_data0(get_diff_json(), False)}"] = list(perm)
 
-    # find which permutation was the best one
-    print("processing results...")
-    best_percent = 0.0
-    best_perm = None
-    for percent, perm in result_map.items():
-        if float(percent) > best_percent:
-            best_perm = perm
-            best_percent = float(percent)
+        # find which permutation was the best one
+        print("processing results...")
+        best_percent = 0.0
+        best_perm = None
+        for percent, perm in result_map.items():
+            if float(percent) > best_percent:
+                best_perm = perm
+                best_percent = float(percent)
 
-    print("the best match is:")
-    assert best_perm is not None
-    print("\n".join(list(best_perm)))
+        assert best_perm is not None
 
-    out = Path("data_perm_results.json").resolve()
-    out.write_text(json.dumps(result_map))
+        if int(best_percent) >= 90:
+            print(f"the best match ({best_percent}) is:")
+            print("\n".join(list(best_perm)))
+        else:
+            print(f"no match over 90% ({best_percent}), adjust the source then try again")
+
+        out = Path("data_perm_results.json").resolve()
+        out.write_text(json.dumps(result_map))
+    else:
+        def get_next_full_random_filedata(filelines: list[str], sym_list: list[str]) -> str:
+            start = []
+            end = []
+
+            for line in filelines:
+                if line.startswith("/* DATA_PERM"):
+                    break
+                else:
+                    start.append(line)
+
+            found_perms = False
+            found_end = False
+            for line in filelines:
+                if not found_perms and line.startswith("/* DATA_PERM"):
+                    found_perms = True
+                elif found_perms and not found_end and not line.startswith("/* DATA_PERM"):
+                    found_end = True
+                elif found_end:
+                    end.append(line)
+
+            return "\n".join(start) + "\n" + "\n".join(sym_list) + "\n\n" + "\n".join(end)
+
+        percent = 0.0
+        i = 0
+        best_percent = 0.0
+        prev_lists = []
+        best_list = ""
+        while int(percent) < 100:
+            # shuffle the list
+            random.shuffle(sym_list)
+
+            # make sure we didn't have that list before
+            cur_list = "\n".join(sym_list)
+
+            if cur_list in prev_lists:
+                continue
+
+            prev_lists.append(cur_list)
+
+            print(f"permutation no. {i + 1} ({best_percent})")
+            SRC_PATH.write_text(get_next_full_random_filedata(filelines, sym_list))
+
+            percent = find_data0(get_diff_json(), False)
+            assert percent is not None
+
+            if percent > best_percent:
+                best_list = cur_list
+                best_percent = percent
+
+                print("new best found!")
+                Path("data_permuter_new_best.txt").resolve().write_text(best_list)
+
+            i += 1
+            assert i < 1000000, "exceeded permutation limit"
+
+        print("matched with:\n", best_list)
 
 
 if __name__ == "__main__":

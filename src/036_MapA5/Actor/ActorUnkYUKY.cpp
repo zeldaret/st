@@ -6,7 +6,7 @@
 DECL_PROFILE(ActorProfileUnkYUKY);
 
 Actor* ActorProfileUnkYUKY::Create() {
-    return new(HeapIndex_2) ActorUnkYUKY();
+    return new(HeapIndex_Actor) ActorUnkYUKY();
 }
 
 ActorProfileUnkYUKY::ActorProfileUnkYUKY() :

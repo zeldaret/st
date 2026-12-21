@@ -58,24 +58,24 @@ void UnkStruct_027e0d00::func_ov001_020bf590() {
         unk32 uVar3 = this->func_ov024_020d485c(i, 2);
 
         const u8* ptr     = data_ov024_020d7624.unk_01;
-        this->mUnk_000[i] = new(HeapIndex_1) UnkStruct_027e0d00_00(uVar1, uVar2, uVar3, ptr[i]);
+        this->mUnk_000[i] = new(HeapIndex_Main) UnkStruct_027e0d00_00(uVar1, uVar2, uVar3, ptr[i]);
     }
 
     for (int i = 0; i < MAX_TRAIN_PARTS; i++) {
-        this->mUnk_010[i] = (UnkStruct_027e0d00_10*) ::operator new(this->func_ov024_020d485c(i, 3), HeapIndex_1);
+        this->mUnk_010[i] = (UnkStruct_027e0d00_10*) ::operator new(this->func_ov024_020d485c(i, 3), HeapIndex_Main);
     }
 
     for (int i = 0; i < MAX_TRAIN_PARTS; i++) {
-        this->mUnk_0E4[i] = (UnkStruct_027e0d00_20*) ::operator new(sizeof(UnkStruct_027e0d00_20), HeapIndex_1);
+        this->mUnk_0E4[i] = (UnkStruct_027e0d00_20*) ::operator new(sizeof(UnkStruct_027e0d00_20), HeapIndex_Main);
     }
 
     for (int i = 0; i < MAX_TRAIN_PARTS; i++) {
-        this->mUnk_0A0[i] = ::operator new(data_ov024_020d766c[i], HeapIndex_1);
+        this->mUnk_0A0[i] = ::operator new(data_ov024_020d766c[i], HeapIndex_Main);
     }
 
-    this->mUnk_0F8 = new(HeapIndex_1) UnkStruct_027e0d00_00(0x00, GX_LCD_SIZE_X, GX_LCD_SIZE_Y, 0x00);
-    this->mUnk_0FC = (UnkStruct_027e0d00_FC*) ::operator new(sizeof(UnkStruct_027e0d00_FC), HeapIndex_1);
-    this->mUnk_100 = (MapObjectProfile_Derived5*) ::operator new(sizeof(MapObjectProfile_Derived5), HeapIndex_1);
+    this->mUnk_0F8 = new(HeapIndex_Main) UnkStruct_027e0d00_00(0x00, GX_LCD_SIZE_X, GX_LCD_SIZE_Y, 0x00);
+    this->mUnk_0FC = (UnkStruct_027e0d00_FC*) ::operator new(sizeof(UnkStruct_027e0d00_FC), HeapIndex_Main);
+    this->mUnk_100 = (MapObjectProfile_Derived5*) ::operator new(sizeof(MapObjectProfile_Derived5), HeapIndex_Main);
     this->mUnk_104 = true;
 }
 
@@ -122,7 +122,7 @@ void UnkStruct_027e0d00::func_ov001_020bf768() {
         hasRecruitUniform = true;
     }
 
-    this->mUnk_0E0 = new(HeapIndex_1) UnkStruct_027e0d00_E0(hasRecruitUniform);
+    this->mUnk_0E0 = new(HeapIndex_Main) UnkStruct_027e0d00_E0(hasRecruitUniform);
     this->mUnk_0E0->func_ov000_020586b4(0x0, 0x00, 0x00, 0x00);
     this->mUnk_0E0->func_ov026_020fb964();
 }
