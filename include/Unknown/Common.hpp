@@ -1373,6 +1373,10 @@ struct UnkStruct_ov031_020e5d18_00 {
     // itcm
     void func_01ffe6c4(RefStruct ref, const VecFx32* param2, const VecFx32* param3, s16 param4, VecFx32* param5,
                        UnkStruct_ov031_Items_00_Base* param6);
+
+    // overlay 0
+    unk32 func_ov000_0207e3ac();
+    unk32 func_ov000_0207e060(unk32 param1);
 };
 
 class ActorBomb_unk : public UnkSystem7 {
@@ -1454,3 +1458,20 @@ void func_0201615c(Vec2s* param1, unk16 param2, unk32 param3);
 void func_02016250(void* pDst, const char* narcPath, const char* filename);
 void func_02016330(void* pDst, const char* pPath);
 void func_0201659c(void);
+bool func_020167e0(s16* param1, s16 param2, s16* param3, s16 param4, s16 param5);
+bool func_020168b0(s32* param1, s32 param2, s32* param3, s32 param4, s32 param5);
+s16 func_02016958(const VecFx32* param1, const VecFx32* param2);
+s16 func_02016990(const VecFx32* param1, const VecFx32* param2);
+void func_020169d4(VecFx32* param1, const VecFx32* param2, s16* param3, s32* param4);
+void func_02016a70(VecFx32* param1, VecFx32* param2, s16* param3, VecFx32* param4);
+bool func_02016ae0(const VecFx32* param1, const VecFx32* param2, const UnkAngleStruct param3, u16 param4, bool param5);
+bool func_02016b8c(const VecFx32* param1, const VecFx32* param2, fx32 param3, const UnkAngleStruct param4, u16 param5,
+                   bool param6);
+bool func_02016c68(const VecFx32* param1, const VecFx32* param2, RefStruct ref, s16 param4,
+                   UnkStruct_ov031_Items_00_Base* param5);
+bool func_02016cf0(const VecFx32* param1, const VecFx32* param2, RefStruct ref, s16 param4,
+                   UnkStruct_ov031_Items_00_Base* param5);
+s32 func_02016d7c(const VecFx32* param1, const VecFx32* param2, unk32 param3);
+s16 func_02016e74(const VecFx32* param1, const VecFx32* param2, s32* param3);
+
+void func_02017ea4(u16* param1);

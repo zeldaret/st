@@ -35,6 +35,8 @@
 #include "nns/g3d/g3d.h"
 #include "profile.hpp"
 
+//! TODO: every call to `func_020169d4` has casts on the last parameter
+
 extern UnkActorSystem1_Derived1 data_ov060_02163ff4;
 
 //! TODO: move to proper header once decompiled
@@ -547,14 +549,14 @@ void ActorUnkZLSL::func_ov031_020ead7c() {
     }
 
     sp6 = spA + this->mUnk_28E4;
-    func_020169d4(&sp18, &sp24, &sp6, (void*) &data_ov031_02110acc);
+    func_020169d4(&sp18, &sp24, &sp6, (s32*) &data_ov031_02110acc);
 
     if (func_02016c68(&sp24, &sp18, this->mRef, 4, 0) || func_02016cf0(&sp24, &sp18, this->mRef, 8, 0)) {
         this->mUnk_28E4 = -this->mUnk_28E4;
     }
 
     sp4 = spA + this->mUnk_28E4;
-    func_020169d4(&this->mUnk_2878.vec, &sp24, &sp4, (void*) &data_ov031_02110acc);
+    func_020169d4(&this->mUnk_2878.vec, &sp24, &sp4, (s32*) &data_ov031_02110acc);
 
     this->func_ov031_020ec6d8(true);
     VecFx32_Reset(&this->mUnk_28A4.vec);
@@ -583,7 +585,7 @@ void ActorUnkZLSL::func_ov031_020eafe0() {
     func_01fff17c(&sp8, data_027e0ce0, 0x00);
 
     spA = sp8 + this->mUnk_28E4;
-    func_020169d4(&spC, this->func_ov000_0209853c(PlayerType_Link), &spA, (void*) &data_ov031_02110acc);
+    func_020169d4(&spC, this->func_ov000_0209853c(PlayerType_Link), &spA, (s32*) &data_ov031_02110acc);
 
     if (func_02016c68(this->func_ov000_0209853c(PlayerType_Link), &spC, this->mRef, 4, 0) ||
         func_02016cf0(this->func_ov000_0209853c(PlayerType_Link), &spC, this->mRef, 8, 0)) {
@@ -592,7 +594,7 @@ void ActorUnkZLSL::func_ov031_020eafe0() {
 
     func_01fff17c(&sp4, data_027e0ce0, 0);
     sp6 = sp4 + this->mUnk_28E4;
-    func_020169d4(&this->mUnk_2878.vec, this->func_ov000_0209853c(PlayerType_Link), &sp6, (void*) &data_ov031_02110acc);
+    func_020169d4(&this->mUnk_2878.vec, this->func_ov000_0209853c(PlayerType_Link), &sp6, (s32*) &data_ov031_02110acc);
 
     this->func_ov031_020ec6d8(true);
     VecFx32_Init(FX_F32_TO_FX32(0.5f), FX_F32_TO_FX32(0.5f), FX_F32_TO_FX32(0.5f), &this->mUnk_28A4.vec);
@@ -1386,7 +1388,7 @@ void ActorUnkZLSL::func_ov031_020ecbe0() {
     func_01fff17c(psp0, data_027e0ce0, 0x0);
 
     sp2 = *psp0 + FX_F32_TO_FX32(2.6668f);
-    func_020169d4(&this->mPos, this->func_ov000_0209853c(PlayerType_Link), &sp2, data_ov031_021135f4);
+    func_020169d4(&this->mPos, this->func_ov000_0209853c(PlayerType_Link), &sp2, (s32*) data_ov031_021135f4);
     this->mPos.y += FX_F32_TO_FX32(0.5f);
 
     this->UpdatePrevPos();
@@ -1478,11 +1480,11 @@ void ActorUnkZLSL::func_ov031_020ecea8(UnkAngleStruct param1, unk32 param2, unk3
 
     s16 angle = FX_Atan2Idx(sp1C.x, sp1C.z);
     sp2       = param1.angle_s + angle;
-    func_020169d4(&sp34, &sp40, &sp2, (char*) &param2);
+    func_020169d4(&sp34, &sp40, &sp2, &param2);
 
     angle = FX_Atan2Idx(sp1C.x, sp1C.z);
     sp0   = angle - param1.angle_s;
-    func_020169d4(&sp28, &sp40, &sp0, (char*) &param2);
+    func_020169d4(&sp28, &sp40, &sp0, &param2);
 
     if (sp34.z < sp28.z) {
         VecFx32_Copy(&sp28, &sp34);
@@ -1544,7 +1546,7 @@ void ActorUnkZLSL::func_ov031_020ed0b0() {
     this->mUnk_28BC.vec.y += FX_F32_TO_FX32(1.0f);
 
     this->func_ov031_020edd14(&spC);
-    func_020169d4(&this->mUnk_28E8.vec, &sp24, (unk16*) &data_ov031_02110ac0, (void*) &data_ov031_02110ac4);
+    func_020169d4(&this->mUnk_28E8.vec, &sp24, (unk16*) &data_ov031_02110ac0, (s32*) &data_ov031_02110ac4);
     this->mUnk_28E8.vec.y += 0x4800;
 
     VecFx32_Copy(&sp24, &this->mUnk_28F4.vec);
@@ -1609,14 +1611,14 @@ bool ActorUnkZLSL::func_ov031_020ed55c(unk32 param1) {
         func_01fff17c(psp8, data_027e0ce0, 0);
         spA = *psp8 + 0xE39;
 
-        func_020169d4(&this->mUnk_28B0.vec, this->func_ov000_0209853c(PlayerType_Link), &spA, data_ov031_021135f0);
+        func_020169d4(&this->mUnk_28B0.vec, this->func_ov000_0209853c(PlayerType_Link), &spA, (s32*) data_ov031_021135f0);
 
         if (func_02016c68(&this->mPos, &this->mUnk_28B0.vec, this->mRef, 4, 0)) {
             unk16* psp4 = (unk16*) &sp4;
             func_01fff17c(psp4, data_027e0ce0, 0);
             sp6 = *psp4 + 0xFFFF8E39;
 
-            func_020169d4(&this->mUnk_28B0.vec, this->func_ov000_0209853c(PlayerType_Link), &sp6, data_ov031_021135f8);
+            func_020169d4(&this->mUnk_28B0.vec, this->func_ov000_0209853c(PlayerType_Link), &sp6, (s32*) data_ov031_021135f8);
         }
 
         return true;
@@ -1710,7 +1712,7 @@ bool ActorUnkZLSL::func_ov031_020ed8ac(fx32 param1) {
     if (VecFx32_IsCleared(&this->mUnk_28BC.vec)) {
         func_01fff17c(&sp8, data_027e0ce0, 0);
         spA = sp8 + this->mUnk_28E4;
-        func_020169d4(&sp28, &sp1C, &spA, (void*) &data_ov031_02110acc);
+        func_020169d4(&sp28, &sp1C, &spA, (s32*) &data_ov031_02110acc);
     } else {
         sp28.x = this->mUnk_28BC.vec.x;
         sp28.y = this->mUnk_28BC.vec.y;
@@ -1954,12 +1956,12 @@ unk16 ActorUnkZLSL::func_ov031_020ee2c8() {
 
     func_01fff17c(&sp4, data_027e0ce0, 0);
     sp6 = sp4 + 0x2AAB;
-    func_020169d4(&sp14, this->func_ov000_0209853c(PlayerType_Link), &sp6, (void*) &data_ov031_02110acc);
+    func_020169d4(&sp14, this->func_ov000_0209853c(PlayerType_Link), &sp6, (s32*) &data_ov031_02110acc);
 
     func_01fff17c(&sp0, data_027e0ce0, 0);
     var_r6 = 0xD555;
     sp2    = sp0 + var_r6;
-    func_020169d4(&sp20, this->func_ov000_0209853c(PlayerType_Link), &sp2, (void*) &data_ov031_02110acc);
+    func_020169d4(&sp20, this->func_ov000_0209853c(PlayerType_Link), &sp2, (s32*) &data_ov031_02110acc);
 
     sp8.x = data_027e0208.mUnk_240.x;
     sp8.y = data_027e0208.mUnk_240.y;

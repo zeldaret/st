@@ -185,6 +185,7 @@ src/Main/UnkStruct_02049f8c.cpp:
     .ctor       start:0x020431f0 end:0x020431f4
 
 src/Main/code_020167e0.cpp:
+    complete
     .text       start:0x020167e0 end:0x02016edc
 
 src/Main/code_02016edc.cpp:

@@ -544,7 +544,7 @@ void ActorWhipBird::func_ov058_0214c394() {
 
     this->mUnk_288 += 0x100;
     sp18 = this->mUnk_288;
-    func_020169d4(&sp28.vec, &sp34.vec, &sp18, &data_ov058_02155300);
+    func_020169d4(&sp28.vec, &sp34.vec, &sp18, &data_ov058_02155300.x);
 
     if (!this->mUnk_294) {
         if (this->mUnk_100.vfunc_30() == 0x0 && func_01ff916c(&this->mUnk_280, this->mUnk_284, 0x1)) {
