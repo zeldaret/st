@@ -249,8 +249,7 @@ void MapManagerBase::LoadSceneModel(const EntranceInfo* param1) {
     const char* path                   = "Map/%s/map%02d.nsbtx";
     OS_SNPrintf((char*) local_78, sizeof(local_78), path, pName, param1->roomIndex);
 
-    this->mUnk_070.Release();
-    this->mUnk_070.mpPath = (char*) local_78;
+    this->mUnk_070.Reset((char*) local_78);
     this->mUnk_070.Load(0x10);
 
     BMDSectionModel* pBMD = func_ov000_0205abcc(&local_50, &this->mUnk_070, 0x01, 0x00, NULL);

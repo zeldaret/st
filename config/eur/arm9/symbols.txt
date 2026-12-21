@@ -855,7 +855,7 @@ _ZN5Actor9IsPhantomEj kind:function(arm,size=0x54) addr:0x02017190
 _ZN12ScreenLoaderC1Ev kind:function(arm,size=0x4c) addr:0x020171e4
 _ZN12ScreenLoaderC1EPKc kind:function(arm,size=0x16c) addr:0x02017230
 _ZN12ScreenLoaderC1EPKcS1_S1_ kind:function(arm,size=0x184) addr:0x0201739c
-_ZN12ScreenLoader13func_02017520EPKcS1_S1_ kind:function(arm,size=0x140) addr:0x02017520
+_ZN12ScreenLoader8SetPathsEPKcS1_S1_ kind:function(arm,size=0x140) addr:0x02017520
 func_02017660 kind:function(arm,size=0x1c) addr:0x02017660
 func_0201767c kind:function(arm,size=0x1c) addr:0x0201767c
 func_02017698 kind:function(arm,size=0x60) addr:0x02017698
@@ -2548,10 +2548,10 @@ _ZTV17FileLoaderWorkBuf kind:data(any) addr:0x02043f54
 _ZTV14FileLoaderBase kind:data(any) addr:0x02043f70
 @4843 kind:data(byte[2]) addr:0x02043f8c local
 @4844 kind:data(byte[6]) addr:0x02043f90 local
-data_02043f98 kind:data(any) addr:0x02043f98
-data_02043fa0 kind:data(any) addr:0x02043fa0
-data_02043fa8 kind:data(any) addr:0x02043fa8
-data_02043fb8 kind:data(any) addr:0x02043fb8
+@1100 kind:data(byte[6]) addr:0x02043f98 local
+@1101 kind:data(byte[6]) addr:0x02043fa0 local
+@1102 kind:data(byte[6]) addr:0x02043fa8 local
+_ZTV13data_02043fb8 kind:data(any) addr:0x02043fb0
 data_02043fd4 kind:data(any) addr:0x02043fd4
 data_02043ff0 kind:data(any) addr:0x02043ff0
 _ZTV12GameModeBase kind:data(any) addr:0x02044010

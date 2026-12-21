@@ -193,8 +193,10 @@ src/Main/code_02016edc.cpp:
     .text       start:0x02016edc end:0x020171e4
     .rodata     start:0x0203e330 end:0x0203e350
 
-src/Main/code_020171e4.cpp:
+src/Main/ScreenLoader.cpp:
+    complete
     .text       start:0x020171e4 end:0x02017660
+    .data       start:0x02043f98 end:0x02043fb0
 
 src/Main/code_02017660.cpp:
     .text       start:0x02017660 end:0x02017c3c

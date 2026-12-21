@@ -262,7 +262,7 @@ config.libs = [
             Object("Main/UnkStruct_02049f8c.cpp"),
             Object("Main/code_020167e0.cpp"),
             Object("Main/code_02016edc.cpp"),
-            Object("Main/code_020171e4.cpp"),
+            Object("Main/ScreenLoader.cpp"),
             Object("Main/code_02017660.cpp"),
             Object("Main/code_02017c3c.cpp"),
             Object("Main/func_02017ea4.cpp"),
