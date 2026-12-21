@@ -73,9 +73,9 @@ public:
     /* 10D */ bool mUnk_10D;
     /* 10E */ bool mUnk_10E;
     /* 10F */ unk8 mUnk_10F;
-    /* 110 */ unk32 mUnk_110;
+    /* 110 */ PlayerType mUnk_110;
     /* 114 */ PlayerType mUnk_114;
-    /* 118 */ unk32 mUnk_118;
+    /* 118 */ fx32 mUnk_118;
     /* 11C */ fx32 mUnk_11C;
     /* 120 */ UnkSystem7 mUnk_120;
     /* 124 */ Timer mUnk_124;
@@ -84,7 +84,7 @@ public:
     /* 151 */ unk8 mUnk_151;
     /* 154 */ UnkStruct_ov094_02169494 mUnk_154[2];
     /* 15C */ RefStruct mUnk_15C;
-    /* 160 */ unk32 mUnk_160;
+    /* 160 */ PlayerType mUnk_160;
     /* 164 */ MapObjectUnkTRWS* mUnk_164;
     /* 168 */ MapObjectUnkGSST* mUnk_168;
     /* 16C */ MapObjectUnkSWCB* mUnk_16C;
@@ -133,7 +133,7 @@ public:
     void func_ov094_02172ae0(void);
     void func_ov094_02172af4(void);
     void func_ov094_02172bfc(void);
-    void func_ov094_02172c94(unk32 param1);
+    void func_ov094_02172c94(MapObjectUnkWDSTState param1);
     void func_ov094_0217310c(void);
     static void func_ov094_021731e4(VecFx32* param1, MapObjectUnkWDST* param2, unk32 param3);
     unk32 func_ov094_02173464(void);

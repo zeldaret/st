@@ -4,7 +4,9 @@
 
 #include "Actor/Actor.hpp"
 #include "Actor/ActorProfile.hpp"
+#include "MapObject/MapObject.hpp"
 #include "global.h"
+#include "nitro/types.h"
 #include "types.h"
 
 class ActorUnkNAVI_C4 : public Actor_C4 {
@@ -19,8 +21,9 @@ public:
 
 class ActorUnkNAVI : public Actor {
 public:
-    /* 00 (base) */
-    /* 94 */
+    /* 000 (base) */
+    /* 094 */ PAD(0x94, 0x324);
+    /* 324 */ MapObject* mUnk_324; // from MapObjectUnkWDST
 
     ActorUnkNAVI();
 
