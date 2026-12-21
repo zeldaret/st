@@ -240,7 +240,7 @@ void ActorUnkFBRD::vfunc_24() {
 }
 
 void ActorUnkFBRD::Update() {
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
+    this->UpdatePrevPos();
 
     if (this->mUnk_100.vfunc_30() != -0x1) {
         this->mUnk_100.vfunc_34();
@@ -327,7 +327,28 @@ void ActorUnkFBRD::func_ov058_02149bcc() {
 }
 
 // non-matching
-void ActorUnkFBRD::func_ov058_02149c5c() {}
+void ActorUnkFBRD::func_ov058_02149c5c() {
+    UnkStruct_ov031_020e5d18_00 stack;
+    stack.mUnk_00.Reset();
+    stack.func_01ffe6c4(this->mRef, &this->mPos, &this->mPrevPos, (s16) this->mUnk_44, &this->mPos, NULL);
+
+    Sphere sp00;
+    sp00.Init(FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.4f));
+    Actor::func_ov000_0207e294(&stack, &sp00);
+
+    func_01ff9318(&this->mAngle, func_02016958(&this->mUnk_1CC.mUnk_238, &this->mPos), 0x280);
+
+    this->mVel.x = ROUND_FX32(SIN(this->mAngle.angle_u) * 0x266);
+    this->mVel.z = ROUND_FX32(COS(this->mAngle.angle_u) * 0x266);
+    func_01ff9218(&this->mVel.y, FX_F32_TO_FX32(0.2f), FX_F32_TO_FX32(0.2f));
+    this->mUnk_250 = FX_Atan2Idx(-(this->mVel.y / 4), 0x266);
+
+    this->ApplyVelocity();
+
+    if (!this->func_ov017_020beeec(0x1800)) {
+        UNSET_FLAG(this->mFlags, ActorFlag_Alive);
+    }
+}
 
 void ActorUnkFBRD::func_ov058_02149d84() {
     this->mUnk_244 = 0x0;
@@ -365,7 +386,7 @@ void ActorUnkFBRD::func_ov058_02149d98() {
                     val);
             }
 
-            VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+            this->ApplyVelocity();
             break;
         }
 
@@ -374,7 +395,7 @@ void ActorUnkFBRD::func_ov058_02149d98() {
 
         case 0x03:
             this->Actor::func_ov000_02098838();
-            VEC_Add(&this->mPos, &this->mVel, &this->mPos);
+            this->ApplyVelocity();
             break;
 
         default:
