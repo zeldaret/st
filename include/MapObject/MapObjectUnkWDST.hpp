@@ -5,6 +5,9 @@
 #include "FileSelect/FileSelectUnkDraw.hpp"
 #include "MapObject/MapObject.hpp"
 #include "MapObject/MapObjectProfile.hpp"
+#include "MapObject/MapObjectUnkGSST.hpp"
+#include "MapObject/MapObjectUnkSWCB.hpp"
+#include "MapObject/MapObjectUnkTRWS.hpp"
 #include "MapObject/MapObjectUnkWLMP.hpp"
 #include "Player/TouchControl.hpp"
 #include "RefStruct.hpp"
@@ -54,7 +57,7 @@ public:
     /* 050 (vtable MapObjectUnkWDSTBase_4) */
     /* 054 */ ModelRender mUnk_54;
     /* 0B4 */ MapObjectUnkWDSTState mUnk_B4;
-    /* 0B8 */ unk32 mUnk_B8; // Related to song index
+    /* 0B8 */ unk32 mUnk_B8; // Related to song index, probably an enum
     /* 0BC */ Timer mUnk_BC;
     /* 0C0 */ TouchControl mUnk_C0;
     /* 0E2 */
@@ -71,20 +74,20 @@ public:
     /* 10E */ bool mUnk_10E;
     /* 10F */ unk8 mUnk_10F;
     /* 110 */ unk32 mUnk_110;
-    /* 114 */ unk32 mUnk_114;
+    /* 114 */ PlayerType mUnk_114;
     /* 118 */ unk32 mUnk_118;
     /* 11C */ fx32 mUnk_11C;
     /* 120 */ UnkSystem7 mUnk_120;
     /* 124 */ Timer mUnk_124;
     /* 128 */ UnkStruct_WarpUnk1_50 mUnk_128;
-    /* 150 */ unk8 mUnk_150;
+    /* 150 */ bool mUnk_150;
     /* 151 */ unk8 mUnk_151;
     /* 154 */ UnkStruct_ov094_02169494 mUnk_154[2];
     /* 15C */ RefStruct mUnk_15C;
     /* 160 */ unk32 mUnk_160;
-    /* 164 */ unk32 mUnk_164;
-    /* 168 */ unk32 mUnk_168;
-    /* 16C */ unk32 mUnk_16C;
+    /* 164 */ MapObjectUnkTRWS* mUnk_164;
+    /* 168 */ MapObjectUnkGSST* mUnk_168;
+    /* 16C */ MapObjectUnkSWCB* mUnk_16C;
 
     MapObjectUnkWDST();
 

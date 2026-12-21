@@ -9,6 +9,9 @@
 #include "MainGame/AdventureMode.hpp"
 #include "MainGame/MiscAdvManager.hpp"
 #include "MapObject/MapObject.hpp"
+#include "MapObject/MapObjectUnkGSST.hpp"
+#include "MapObject/MapObjectUnkSWCB.hpp"
+#include "MapObject/MapObjectUnkTRWS.hpp"
 #include "Player/TouchControl.hpp"
 #include "RefStruct.hpp"
 #include "Unknown/Common.hpp"
@@ -75,7 +78,7 @@ MapObjectUnkWDST::MapObjectUnkWDST() :
     mUnk_10E(false),
     mUnk_10F(0),
     mUnk_110(-1),
-    mUnk_114(-1),
+    mUnk_114(PlayerType_None),
     mUnk_118(0),
     mUnk_11C(0),
     mUnk_120(NULL),
@@ -207,7 +210,80 @@ void MapObjectUnkWDST::func_ov094_02171fbc(void) {
     this->func_ov094_02172c94(3);
 }
 
-void MapObjectUnkWDST::func_ov094_02172030(void) {}
+// non-matching (instruction order mainly)
+void MapObjectUnkWDST::func_ov094_02172030(void) {
+    if (mUnk_BC.GetValue() == 0xF && !mUnk_10E) {
+        unk32 songIndex = mUnk_B8;
+        SET_FLAG2(gpMiscAdvManager->mSongs, songIndex);
+
+        data_0204a088->func_ov000_020611fc(1);
+        mUnk_10E = true;
+
+        UnkStackStruct1 unkStackStruct;
+        func_ov000_02072fd0(&unkStackStruct);
+        unkStackStruct.mUnk_00 = -0x80;
+        unkStackStruct.mUnk_3A = 2;
+        unkStackStruct.mUnk_3B = 2;
+        unkStackStruct.mUnk_18.Copy(0x3C);
+
+        fx32 dataX = data_ov094_02178218[1].x;
+        fx32 dataZ = data_ov094_02178218[1].z;
+        fx32 dataY = data_ov094_02178218[1].y;
+
+        fx32 z = dataZ + mPos.z;
+        fx32 y = dataY + mPos.y;
+        fx32 x = dataX + mPos.x;
+
+        unkStackStruct.mUnk_0C.x = x;
+        unkStackStruct.mUnk_0C.y = y;
+        unkStackStruct.mUnk_0C.z = z;
+        SET_FLAG2(unkStackStruct.mUnk_38, 7);
+        mUnk_114 = data_027e09b8->func_ov000_02073388(&unkStackStruct, 0);
+        data_ov000_020b52e8.func_ov000_0206fbcc(3);
+        return;
+    }
+
+    if (mUnk_114 != PlayerType_None) {
+        unk32 cond;
+        if (data_ov000_020b51b8.mUnk_08[2] != NULL) {
+            cond = 1;
+        } else {
+            cond = 0;
+        }
+        if (cond == 0 && data_027e09b8->func_ov000_020732fc(mUnk_114)) {
+            mUnk_114 = PlayerType_None;
+            data_027e0d34->func_ov031_020d996c();
+
+            if (mUnk_B8 == 1) {
+                this->func_ov094_02172c94(8);
+            } else {
+                if (mUnk_B8 == 4) {
+                    if (mUnk_164 != NULL) {
+                        mUnk_164->func_ov031_02104a24();
+                    }
+                    this->func_ov094_02172c94(2);
+                } else if (mUnk_B8 == 0) {
+                    if (mUnk_168 != NULL) {
+                        mUnk_168->func_ov031_0210c15c();
+                    }
+                    this->func_ov094_02172c94(2);
+                } else if (mUnk_B8 == 3) {
+                    if (mUnk_16C != NULL) {
+                        mUnk_16C->func_ov058_02152564();
+                    }
+                    this->func_ov094_02172c94(2);
+                } else {
+                    this->func_ov094_02172c94(2);
+                }
+            }
+            func_ov000_02065f44(&mUnk_128, 0, 0);
+            return;
+        }
+    }
+    if (mUnk_150) {
+        this->func_ov094_02173680();
+    }
+}
 
 void MapObjectUnkWDST::func_ov094_02172290(void) {
     if (!data_027e09b8->func_01ffd420()) {
