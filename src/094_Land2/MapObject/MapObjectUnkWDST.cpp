@@ -18,6 +18,7 @@
 #include "Player/TouchControl.hpp"
 #include "RefStruct.hpp"
 #include "Unknown/Common.hpp"
+#include "Unknown/UnkStruct_02049b18.hpp"
 #include "Unknown/UnkStruct_0204a088.hpp"
 #include "Unknown/UnkStruct_0204a110.hpp"
 #include "Unknown/UnkStruct_0204e5f8.hpp"
@@ -40,8 +41,8 @@
 #include "nns/g3d/g3d.h"
 #include "profile.hpp"
 
+extern MapObjectUnkWDST* data_ov094_021793e8;
 extern MapObject_10 data_ov094_021794cc;
-extern TouchState data_02049b2a;
 extern unk32 data_ov094_021761a4[5]; // = {0x8F, 0x91, 0x93, 0x95, 0x97};
 extern u16 data_ov094_02176190[5];   // = {0x46, 0x55, 0x5C, 0x8A, 0x78};
 extern u16 data_ov094_0217619a[5];   // = {0xC8, 0xD9, 0xD5, 0x14C, 0xF0};
@@ -105,6 +106,11 @@ MapObjectUnkWDST::MapObjectUnkWDST() :
     mUnk_168(0),
     mUnk_16C(0) {}
 
+MapObjectUnkWDST::~MapObjectUnkWDST() {
+    data_ov000_020b52e8.func_ov000_0206fbcc(3);
+    data_ov000_020b52e8.mUnk_04 = NULL;
+}
+
 extern void func_ov101_02183884(int index, unk32 param2, unk32 param3);
 
 // non-matching (dealing with that has_flag condition)
@@ -160,7 +166,7 @@ void MapObjectUnkWDST::Setup(void) {
 }
 
 void MapObjectUnkWDST::vfunc_08(void) {
-    mUnk_C0.func_02014478(&data_02049b2a, 2);
+    mUnk_C0.func_02014478(&data_02049b18.mUnk_06.mTouchControl.mState, 2);
 
     if (mUnk_B4 <= (u32) MapObjectUnkWDSTState_1) {
         data_ov000_020b52e8.func_ov000_0206fb00(mUnk_B8, &mPos);
@@ -515,7 +521,7 @@ unk32 MapObjectUnkWDST::vfunc_28(PlayerType playerType, unk32 param2, unk32 para
     VecFx32_Copy(&mPos, &actorVfuncB0.mUnk_34);
 
     data_027e09b8->func_ov000_02073470(&actorVfuncB0, 0);
-    GET_PROFILE(MapObjectProfileUnkWDST)->mUnk_D4.mUnk_08 = (uintptr_t) this;
+    data_ov094_021793e8 = this;
 
     this->func_ov094_02172c94(MapObjectUnkWDSTState_1);
 
@@ -658,11 +664,15 @@ void MapObjectUnkWDST::vfunc_14(unk32 param1) {
 void MapObjectUnkWDST::func_ov094_021731e4(VecFx32* param1, MapObjectUnkWDST* param2, unk32 param3) {}
 
 unk32 MapObjectUnkWDST::func_ov094_02173464(void) {
-    this->func_ov094_021734d4();
-    return 1;
+
+    if (data_ov094_021793e8->func_ov094_02173494()) {
+        data_ov094_021793e8->func_ov094_021734d4();
+        return 1;
+    }
+    return 0;
 }
 
-bool MapObjectUnkWDST::func_ov094_02173494(void) {
+bool MapObjectUnkWDST::func_ov094_02173494() {
     if (GET_FLAG2(mUnk_C0.mFlags, TouchFlag_None)) {
         if (data_0204a110.func_01ff9b64() == -1) {
             return true;
@@ -675,7 +685,7 @@ bool MapObjectUnkWDST::func_ov094_02173494(void) {
     }
 }
 
-void MapObjectUnkWDST::func_ov094_021734d4(void) {
+void MapObjectUnkWDST::func_ov094_021734d4() {
     if (mUnk_10E) {
         this->func_ov094_02172c94(MapObjectUnkWDSTState_3);
     } else {

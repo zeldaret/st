@@ -99,6 +99,7 @@ public:
     /* 14 */ virtual void vfunc_14(unk32 param1) override;
     /* 1C */ virtual bool vfunc_1C(RefStruct param1, unk32 param2, VecFx32* param3) override;
     /* 28 */ virtual unk32 vfunc_28(PlayerType playerType, unk32 param2, unk32 param3) override;
+    /* 30 */ virtual ~MapObjectUnkWDST();
 
     // MapObjectUnkWDSTBase_2
     /* 00 */ virtual void vfunc2_00() override;
