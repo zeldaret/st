@@ -189,7 +189,9 @@ src/Main/code_020167e0.cpp:
     .text       start:0x020167e0 end:0x02016edc
 
 src/Main/code_02016edc.cpp:
+    complete
     .text       start:0x02016edc end:0x020171e4
+    .rodata     start:0x0203e330 end:0x0203e350
 
 src/Main/code_020171e4.cpp:
     .text       start:0x020171e4 end:0x02017660

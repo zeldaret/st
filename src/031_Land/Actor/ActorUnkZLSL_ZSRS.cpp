@@ -510,7 +510,7 @@ void ActorUnkZLSL::func_ov031_020ead7c() {
     unk16 sp6;
     unk16 sp4;
 
-    ActorUnkRPMT* actor = (ActorUnkRPMT*) func_02016fbc(ActorId_RPMT, &this->mPos, 0x0);
+    ActorUnkRPMT* actor = (ActorUnkRPMT*) Actor::func_02016fbc(ActorId_RPMT, &this->mPos, NULL);
 
     if (actor != NULL && actor->mState == ActorUnkRPMTState_1) {
         this->mUnk_0B0 |= 0x8;
@@ -1174,7 +1174,7 @@ bool ActorUnkZLSL::func_ov031_020ec49c() {
 }
 
 unk32 ActorUnkZLSL::func_ov031_020ec54c() {
-    ActorUnkFTRN* val = (ActorUnkFTRN*) func_02016fbc(ActorId_FieldTrain, &this->mPos, 0x0);
+    ActorUnkFTRN* val = (ActorUnkFTRN*) Actor::func_02016fbc(ActorId_FieldTrain, &this->mPos, NULL);
 
     bool var = false;
     switch (this->mUnk_2872) {
@@ -1212,7 +1212,7 @@ void ActorUnkZLSL::vfunc_B0() {
 
     unk32 var = this->mUnk_2904;
     if (var == 0x0) {
-        ActorUnkZSTG* actor = (ActorUnkZSTG*) func_02016fbc(ActorId_ZSTG, &this->mPos, 0x0);
+        ActorUnkZSTG* actor = (ActorUnkZSTG*) Actor::func_02016fbc(ActorId_ZSTG, &this->mPos, NULL);
         if (actor != NULL) {
             var = actor->mUnk_5C.mUnk_20;
             if (actor->mUnk_5C.mParams[1] == 0x1) {
@@ -1220,7 +1220,7 @@ void ActorUnkZLSL::vfunc_B0() {
             }
         }
     } else {
-        ActorUnkZSTG* actor = (ActorUnkZSTG*) func_02016fbc(ActorId_ZSTG, &this->mPos, 0x0);
+        ActorUnkZSTG* actor = (ActorUnkZSTG*) Actor::func_02016fbc(ActorId_ZSTG, &this->mPos, NULL);
         if (actor != NULL) {
             if (actor->mUnk_5C.mParams[1] == 0x1) {
                 stack.mUnk_32 = 0x0;
@@ -2040,7 +2040,7 @@ s16 ActorUnkZLSL::vfunc_80(unk32 param1, unk32 param2, unk32 param3) {
 
     switch (value) {
         case 0x201: {
-            ActorUnkRPMT* actor = (ActorUnkRPMT*) func_02016fbc(ActorId_RPMT, &this->mPos, 0x0);
+            ActorUnkRPMT* actor = (ActorUnkRPMT*) Actor::func_02016fbc(ActorId_RPMT, &this->mPos, NULL);
 
             if (actor != NULL) {
                 return actor->mUnk_A4;

@@ -149,8 +149,6 @@ void func_0200137c(NNSiFndHeapHead*, unk32);
 // pop to frm heap
 void func_0200134c(NNSiFndHeapHead*, unk32);
 
-Actor* func_02016fbc(ActorId, VecFx32*, unk32);
-unk32 func_02017158();
 unk8 func_02017e8c(unk16*);
 void func_02017f38(u16*);
 fx32 func_02017f54(s16*, UnkAngleStruct);
@@ -173,9 +171,6 @@ f32 func_0203ab58(unk32, f32); //! TODO: intrinsic
 f32 func_0203ad88(f32, unk32); //! TODO: intrinsic
 void func_02097bb8(void);
 void func_02098388(void);
-BOOL ZMB_020ba350(ZMBFileInfos* pFileInfos, u8 param2, MapManagerBase* pDst);
-void ZMB_020ba388(CustomVector<EntranceInfo>* pVector, size_t param2);
-void ZMB_020ba408(CustomVector<UnkStruct_027e0cd8_0C_Base_148_00_Base*>* pVector, size_t param2);
 void func_02027a28(void* param1, unk32 param2);
 unk32 func_0202d624(void* param1, unk32 param2);
 unk32 func_020011f4(void*);
@@ -297,6 +292,11 @@ void func_ov000_0205ca34();
 void func_ov000_02088834(void*, void*, UnkAngleStruct);
 bool func_ov000_0205d478(int /* PlayerType */ playerType, u16 param2);
 unk32 func_ov000_0205ac70(FileLoaderBuffer*, const char*);
+
+// overlay 1
+BOOL ZMB_020ba350(ZMBFileInfos* pFileInfos, u8 param2, MapManagerBase* pDst);
+void ZMB_020ba388(CustomVector<EntranceInfo>* pVector, size_t param2);
+void ZMB_020ba408(CustomVector<UnkStruct_027e0cd8_0C_Base_148_00_Base*>* pVector, size_t param2);
 
 // overlay 2
 AdventureModeManager_160_14* func_ov002_020b6520(void*, void*, int);

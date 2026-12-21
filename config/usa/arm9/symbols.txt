@@ -847,11 +847,11 @@ _Z13func_02016c68PK7VecFx32S1_9RefStructsP29UnkStruct_ov031_Items_00_Base kind:f
 _Z13func_02016cf0PK7VecFx32S1_9RefStructsP29UnkStruct_ov031_Items_00_Base kind:function(arm,size=0x8c) addr:0x02016cc8
 _Z13func_02016d7cPK7VecFx32S1_i kind:function(arm,size=0xf8) addr:0x02016d54
 _Z13func_02016e74PK7VecFx32S1_Pi kind:function(arm,size=0x68) addr:0x02016e4c
-func_02016edc kind:function(arm,size=0xe0) addr:0x02016eb4
-func_02016fbc kind:function(arm,size=0xf0) addr:0x02016f94
+_ZN5Actor13func_02016edcEPK7VecFx32PS_ kind:function(arm,size=0xe0) addr:0x02016eb4
+_ZN5Actor13func_02016fbcEjPK7VecFx32PS_ kind:function(arm,size=0xf0) addr:0x02016f94
 _ZN24UnkStruct_ov000_020b34c413func_020170acEP7VecFx32 kind:function(arm,size=0xac) addr:0x02017084
-func_02017158 kind:function(arm,size=0x38) addr:0x02017130
-func_02017190 kind:function(arm,size=0x54) addr:0x02017168
+_ZN10ActorRupee14GetRupeeAmountEj kind:function(arm,size=0x38) addr:0x02017130
+_ZN5Actor9IsPhantomEj kind:function(arm,size=0x54) addr:0x02017168
 _ZN12ScreenLoaderC1Ev kind:function(arm,size=0x4c) addr:0x020171bc
 _ZN12ScreenLoaderC1EPKc kind:function(arm,size=0x16c) addr:0x02017208
 _ZN12ScreenLoaderC1EPKcS1_S1_ kind:function(arm,size=0x184) addr:0x02017374

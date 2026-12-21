@@ -3651,7 +3651,7 @@ data_ov000_020b2fdc kind:data(any) addr:0x020b2fdc
 data_ov000_020b2fe8 kind:data(any) addr:0x020b2fe8
 data_ov000_020b2ff4 kind:data(any) addr:0x020b2ff4
 _ZTV24UnkStruct_ov000_020b3000 kind:data(any) addr:0x020b2ff8
-data_ov000_020b300c kind:data(any) addr:0x020b300c
+_ZTV24UnkStruct_ov000_020b300C kind:data(any) addr:0x020b3004
 data_ov000_020b3018 kind:data(any) addr:0x020b3018
 data_ov000_020b303c kind:data(any) addr:0x020b303c
 data_ov000_020b3060 kind:data(any) addr:0x020b3060

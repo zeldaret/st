@@ -190,7 +190,6 @@ void ActorRupee::func_ov031_020e8fec() {
     }
 }
 
-// non-matching (regalloc)
 void ActorRupee::func_ov031_020e9068() {
     bool var_r4 = false;
 
@@ -202,7 +201,7 @@ void ActorRupee::func_ov031_020e9068() {
             break;
         default: {
             ItemManager* pItemManager = data_027e0ce0->mUnk_2C;
-            pItemManager->GetInventory()->GiveRupees(func_02017158(), false, true);
+            pItemManager->GetInventory()->GiveRupees(ActorRupee::GetRupeeAmount(this->mUnk_5C.mParams[0]), false, true);
             var_r4 = true;
             break;
         }
@@ -706,7 +705,7 @@ bool ActorRupee::func_ov031_020e9d54() {
         case RupeeId_BigGreen:
         case RupeeId_BigRed:
         case RupeeId_Gold:
-        case RupeeId_7:
+        case RupeeId_BigRupoor:
             return true;
 
         default:

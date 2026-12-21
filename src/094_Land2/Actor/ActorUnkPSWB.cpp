@@ -655,7 +655,7 @@ void ActorUnkPSWB::vfunc_2C(unk32 param1) {
     mUnk_E0.vfunc_10(&vec1, &m1, &mPos);
 
     if (GET_FLAG2(mUnk_180, 1)) {
-        Actor* actor = func_02016fbc(ActorId_OCTW, &mPos, 0);
+        Actor* actor = func_02016fbc(ActorId_OCTW, &this->mPos, NULL);
         if (actor != NULL && actor->mState != ActorUnkPSWBState_3) {
             data_027e09bc->mUnk_04[1][param1]->func_ov000_020786dc(&actor->mPos, 1);
         }
