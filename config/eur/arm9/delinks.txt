@@ -36,30 +36,30 @@ src/Main/Files/RomFS.cpp:
 src/Main/System/HeapManager.cpp:
     complete
     .text       start:0x02012fc4 end:0x02013184
-    .bss        start:0x0204998c end:0x02049a1c
     .init       start:0x0203d840 end:0x0203d8a0
     .ctor       start:0x020431c4 end:0x020431c8
+    .bss        start:0x0204998c end:0x02049a1c
 
 src/Main/Game/Game.cpp:
     complete
     .text       start:0x02013184 end:0x02013768
-    .bss        start:0x02049a1c end:0x02049b14
     .init       start:0x0203d8a0 end:0x0203d8f0
     .ctor       start:0x020431c8 end:0x020431cc
+    .bss        start:0x02049a1c end:0x02049b14
 
 src/Main/UnkStruct_02049b18.cpp:
     complete
     .text       start:0x02013768 end:0x02013a34
-    .bss        start:0x02049b14 end:0x02049b74
     .init       start:0x0203d8f0 end:0x0203d924
     .ctor       start:0x020431cc end:0x020431d0
+    .bss        start:0x02049b14 end:0x02049b74
 
 src/Main/UnkStruct_02049b74.cpp:
     complete
     .text       start:0x02013a34 end:0x02013b10
-    .data       start:0x02043750 end:0x02043754
     .init       start:0x0203d924 end:0x0203d958
     .ctor       start:0x020431d0 end:0x020431d4
+    .data       start:0x02043750 end:0x02043754
     .bss        start:0x02049b74 end:0x02049b7c
 
 src/Main/Input.cpp:
@@ -74,11 +74,11 @@ src/Main/UnkStruct_ov017_020c3f70_Base.cpp:
 src/Main/UnkStruct_02049b80.cpp:
     complete
     .text       start:0x02013e80 end:0x02014124
-    .data       start:0x02043768 end:0x020437cc
-    .rodata     start:0x0203e0d8 end:0x0203e0e8
-    .bss        start:0x02049b7c end:0x02049ba0
     .init       start:0x0203d958 end:0x0203d98c
+    .rodata     start:0x0203e0d8 end:0x0203e0e8
     .ctor       start:0x020431d4 end:0x020431d8
+    .data       start:0x02043768 end:0x020437cc
+    .bss        start:0x02049b7c end:0x02049ba0
 
 src/Main/Player/TouchControl.cpp:
     complete
@@ -100,33 +100,33 @@ src/Main/System/OverlayNames.cpp:
 src/Main/System/OverlayManager.cpp:
     complete
     .text       start:0x020147a8 end:0x02014a10
-    .data       start:0x02043e50 end:0x02043e98
-    .rodata     start:0x0203e0e8 end:0x0203e2b0
     .init       start:0x0203d98c end:0x0203d9a8
+    .rodata     start:0x0203e0e8 end:0x0203e2b0
     .ctor       start:0x020431d8 end:0x020431dc
+    .data       start:0x02043e50 end:0x02043e98
     .bss        start:0x02049ba0 end:0x02049ba8
 
 src/Main/System/SysTime.cpp:
     complete
     .text       start:0x02014a10 end:0x02014b54
-    .bss        start:0x02049ba8 end:0x02049bd0
     .init       start:0x0203d9a8 end:0x0203d9dc
     .ctor       start:0x020431dc end:0x020431e0
+    .bss        start:0x02049ba8 end:0x02049bd0
 
 src/Main/System/SysHWController.cpp:
     complete
     .text       start:0x02014b54 end:0x02014f6c
-    .data       start:0x02043e98 end:0x02043eb8
     .init       start:0x0203d9dc end:0x0203da10
     .ctor       start:0x020431e0 end:0x020431e4
+    .data       start:0x02043e98 end:0x02043eb8
     .bss        start:0x02049bd0 end:0x02049bdc
 
 src/Main/System/SysLang.cpp:
     complete
     .text       start:0x02014f6c end:0x02015008
-    .data       start:0x02043eb8 end:0x02043f00
     .init       start:0x0203da10 end:0x0203da40
     .ctor       start:0x020431e4 end:0x020431e8
+    .data       start:0x02043eb8 end:0x02043f00
     .bss        start:0x02049bdc end:0x02049be4
 
 src/Main/UnkStruct_PlayerGet_50.cpp:
@@ -169,9 +169,9 @@ src/Main/code_02016404.cpp:
 src/Main/MapObjectProfile_Derived2_20_Base_18.cpp:
     complete
     .text       start:0x020165b0 end:0x0201667c
-    .bss        start:0x02049f00 end:0x02049f88
     .init       start:0x0203da44 end:0x0203da78
     .ctor       start:0x020431ec end:0x020431f0
+    .bss        start:0x02049f00 end:0x02049f88
 
 src/Main/LinkList.cpp:
     complete
