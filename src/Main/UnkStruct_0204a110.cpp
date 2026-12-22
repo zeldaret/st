@@ -183,10 +183,9 @@ void UnkStruct_0204a110::func_02018d78(unk32 param1) {
 }
 
 void UnkStruct_0204a110::func_02018eec() {
-    bool var_r0_2;
+    u8 var_r0_2;
     s32 temp_r0;
-    bool var_r0;
-    s32 ded;
+    u8 var_r0;
 
     if (this->mUnk_DF4 == 0) {
         GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
@@ -194,27 +193,11 @@ void UnkStruct_0204a110::func_02018eec() {
         GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
     }
 
-    // var_r0 = this->UnkCheck1();
-
-    u32 cond;
-    if (this->mUnk_DFD != 0) {
-        cond = (this->mUnk_008 != 1) ? 1 : 0;
-    } else {
-        cond = (this->mUnk_008 == 1) ? 1 : 0;
-    }
-
-    if (cond) {
+    if (this->UnkCheck1()) {
         this->mUnk_00C = 1;
-
-        if (cond) {
-            var_r0_2 = 0;
-        } else {
-            var_r0_2 = 1;
-        }
-
         this->mUnk_DFC = 0;
         this->mUnk_E00 = 0;
-        func_0201a560(var_r0 & 0xFF);
+        func_0201a560(!this->mUnk_E00);
 
         this->mUnk_DF8        = 1;
         this->mUnk_DF2.unk_00 = -1;
@@ -230,124 +213,85 @@ extern int data_0204c3ac;
 
 void UnkStruct_0204a110::func_02018f98() {
     UnkStruct_0204a110_DF2 sp0;
-    s32 var_r0_2;
-    s32 var_r1_2;
-    s32 var_z;
-    u32 temp_r0_2;
-    u32 temp_r0_4;
-    u32 temp_r1;
-    u32 temp_r6;
-    u8 temp_r0;
-    u8 var_r0;
-    u8 var_r1;
-    u8 var_r1_3;
-    u8 var_r1_4;
-    u8 var_r2;
-    u8 var_r2_2;
-    void** temp_r0_3;
-    void** temp_r0_5;
 
     sp0.half = this->mUnk_DF2.half;
 
-    this->mUnk_DFD = false;
     this->mUnk_DFF = this->mUnk_DF2.unk_00 == 0 || this->mUnk_DF2.unk_01 == 0;
     this->mUnk_E00 = this->mUnk_DF2.unk_00 == 1 || this->mUnk_DF2.unk_01 == 1;
+    this->mUnk_DFD = false;
 
-    if (this->mUnk_DFC && this->mUnk_008 == 1) {
+    if (this->mUnk_DFC || this->mUnk_008 != 1) {
         this->mUnk_DFD = this->mUnk_DFE;
-    }
-
-    if (this->mUnk_008 != 1) {
         this->mUnk_DFE = false;
     }
 
-    if (!this->mUnk_DFC || this->mUnk_008 != 1) {
-        temp_r1 = this->mUnk_00C;
+    if ((!this->mUnk_DFC || this->mUnk_008 != 1) && this->mUnk_00C != -1 && this->mUnk_00C != this->mUnk_008) {
+        u32 temp_r1    = this->mUnk_00C;
+        this->mUnk_00C = -1;
 
-        if (temp_r1 != -1 && temp_r1 != this->mUnk_008) {
-            this->mUnk_00C = -1;
-            this->mUnk_008 = temp_r1;
+        u32 temp_r6    = this->mUnk_008;
+        this->mUnk_008 = temp_r1;
 
-            temp_r6 = this->mUnk_008;
+        switch (temp_r1) {
+            case 0:
+                if (temp_r6 == 1) {
+                    this->mUnk_004 *= 2;
+                }
 
-            switch (temp_r1) {
-                case 0:
-                    if (temp_r6 == 1) {
-                        this->mUnk_004 *= 2;
-                    }
+                if (temp_r6 == 3) {
+                    func_0201a488();
+                }
 
-                    if (temp_r6 == 3) {
-                        func_0201a488();
-                    }
+                func_02019d14();
+                break;
+            case 1:
+                if (temp_r6 != 1) {
+                    this->mUnk_004 = ((this->mUnk_004 + 1) >> 1);
+                }
 
-                    func_02019d14();
-                    break;
-                case 1:
-                    if (temp_r6 != 1) {
-                        this->mUnk_004 = ((this->mUnk_004 + 1) >> 1);
-                    }
+                if (temp_r6 == 3) {
+                    func_0201a488();
+                }
 
-                    if (temp_r6 == 3) {
-                        func_0201a488();
-                    }
+                func_02019db0();
+                break;
+            case 2:
+                func_02019ea4();
+                break;
+            case 3:
+                if (temp_r6 == 1) {
+                    this->mUnk_004 *= 2;
+                }
 
-                    func_02019db0();
-                    break;
-                case 2:
-                    func_02019ea4();
-                    break;
-                case 3:
-                    if (temp_r6 == 1) {
-                        this->mUnk_004 *= 2;
-                    }
-                    func_02019fd4();
-                    break;
-                case 4:
-                    func_0201a144();
-                    break;
-                case 5:
-                    func_0201a284();
-                    break;
-                case 6:
-                    func_0201a3b8();
-                    break;
-                default:
-                    break;
-            }
-
-            this->mpManager->vfunc_34(this->mUnk_008, temp_r6);
+                func_02019fd4();
+                break;
+            case 4:
+                func_0201a144();
+                break;
+            case 5:
+                func_0201a284();
+                break;
+            case 6:
+                func_0201a3b8();
+                break;
+            default:
+                break;
         }
+
+        this->mpManager->vfunc_34(this->mUnk_008, temp_r6);
     }
 
     if (this->mUnk_008 == 1) {
-        var_r1_2 = 1;
+        this->mUnk_E00 = (this->mUnk_E00 | !this->mUnk_DFC) != 0;
+        this->mUnk_DFC = this->mUnk_DFC == 0;
 
-        if (this->mUnk_DFC != 0) {
-            var_r1_2 = 0;
-        }
-
-        if ((this->mUnk_E00 | var_r1_2) != 0) {
-            var_r1_3 = 1;
-        } else {
-            var_r1_3 = 0;
-        }
-
-        if (this->mUnk_DFC == 0) {
-            var_r0 = 1;
-        } else {
-            var_r0 = 0;
-        }
-
-        this->mUnk_E00 = var_r1_3;
-        this->mUnk_DFC = var_r0;
-
-        if (var_r0 & 0xFF) {
-            func_0201a4d8();
+        if (this->mUnk_DFC) {
+            func_0201a4d8(this->mUnk_DF4);
             this->mUnk_DF8        = 0;
             this->mUnk_DF2.unk_00 = 0;
             this->mUnk_DF2.unk_01 = -1;
         } else {
-            func_0201a51c();
+            func_0201a51c(this->mUnk_DF4);
 
             if (this->UnkCheck1()) {
                 this->mUnk_DF8        = 1;
@@ -499,7 +443,7 @@ bool UnkStruct_0204a110::func_02019548() {
     return this->mpManager->func_02018ad4();
 }
 
-void UnkStruct_0204a110::func_02019558(unk32 param1, unk32 param2, unk32 param3, unk32 param4, unk32 param5) {
+void UnkStruct_0204a110::func_02019558(unk32 param1, unk32 param2, unk32 param3, unk32 param4, unk32 param5) const {
     this->mpManager->func_02018714(param1, param2, param3, param4, param5);
 }
 
@@ -513,18 +457,17 @@ UnkStruct_func_02019590* UnkStruct_0204a110::func_02019590(unk16 param1, unk32 p
 
 void UnkStruct_0204a110::func_020195a0(const char* param1, unk32 param2, unk32 param3, unk32 param4) {
     FileLoaderMounted sp0(param1);
-
     UnkG2DStruct2* temp_r0 = sp0.func_020164a0();
 
     DC_FlushRange(temp_r0->unk_0C, temp_r0->unk_08);
 
-    u32 size   = (param3 - param2 + 1) * 0x20;
-    u32 offset = param3 * 0x20;
+    //! TODO: improve
+    void* temp_r0_2 = (u8*) temp_r0->unk_0C + (param2 << 5);
 
     if (param4 == 0) {
-        GX_LoadBGPltt((u8*) temp_r0->unk_0C + offset, offset, size);
+        GX_LoadBGPltt(temp_r0_2, param2 << 5, (((param3 - param2) + 1)) << 5);
     } else {
-        GXS_LoadBGPltt((u8*) temp_r0->unk_0C + offset, offset, size);
+        GXS_LoadBGPltt(temp_r0_2, param2 << 5, (((param3 - param2) + 1)) << 5);
     }
 }
 
@@ -540,8 +483,13 @@ void UnkStruct_0204a110::func_0201967c(unk32 param1, unk32 param2, unk32 param3,
     this->mUnk_DDC.func_0201e610(param1, 0x00, param2, param3, param4, param5);
 }
 
-extern s16 data_0203e350[14];
-extern s16 data_0203e36c[14];
+static const s16 data_0203e350[] = {
+    0x98, 0x19, 0x1E, 0x1A, 0x1B, 0x1F, 0x27, 0x26, 0x28, 0x2B, 0x34, 0x35, 0x36, 0x37,
+};
+
+static const s16 data_0203e36c[] = {
+    0x98, 0x20, 0x21, 0x22, 0x23, 0x24, 0x30, 0x2F, 0x31, 0x33, 0x38, 0x39, 0x3A, 0x3B,
+};
 
 s16 UnkStruct_0204a110::func_020196b0(s16 param1) {
     if (data_0204a110.mUnk_000 != 1) {
