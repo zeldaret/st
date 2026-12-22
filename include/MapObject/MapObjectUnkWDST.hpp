@@ -23,7 +23,7 @@ public:
     /* 00 (vtable) */
     /* 04 */
 
-    /* 00 */ virtual void vfunc2_00() = 0;
+    /* 00 */ virtual void vfunc2_00(unk32* param1) = 0;
 };
 
 class MapObjectUnkWDSTBase_4 : public ActorUnkMLCK_A0 {
@@ -102,7 +102,7 @@ public:
     /* 30 */ virtual ~MapObjectUnkWDST();
 
     // MapObjectUnkWDSTBase_2
-    /* 00 */ virtual void vfunc2_00() override;
+    /* 00 */ virtual void vfunc2_00(unk32* param1) override;
 
     // MapObjectUnkWDSTBase_3
     /* 08 */ virtual void vfunc2_08(unk32 param1) override;

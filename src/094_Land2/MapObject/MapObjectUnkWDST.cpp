@@ -17,6 +17,7 @@
 #include "MapObject/MapObjectUnkTRWS.hpp"
 #include "Player/TouchControl.hpp"
 #include "RefStruct.hpp"
+#include "System/Random.hpp"
 #include "Unknown/Common.hpp"
 #include "Unknown/UnkStruct_02049b18.hpp"
 #include "Unknown/UnkStruct_0204a088.hpp"
@@ -46,6 +47,8 @@ extern MapObject_10 data_ov094_021794cc;
 extern unk32 data_ov094_021761a4[5]; // = {0x8F, 0x91, 0x93, 0x95, 0x97};
 extern u16 data_ov094_02176190[5];   // = {0x46, 0x55, 0x5C, 0x8A, 0x78};
 extern u16 data_ov094_0217619a[5];   // = {0xC8, 0xD9, 0xD5, 0x14C, 0xF0};
+extern MtxFx43 data_ov094_021761b8; // = {0x917, 0x918, 0x919, 0x91A, 0x91B, 0x91C, 0x91D, 0x91E, 0x91F, 0x920, 0x921, 0x922};//
+                                    // MtxFx43 to enable batch copy of 12 elements
 
 struct UnkStruct_data_ov094_02178218 {
     /* 00 */ VecFx32Cpp vec0;
@@ -470,7 +473,32 @@ void MapObjectUnkWDST::func_ov094_021728a4(void) {
     }
 }
 
-void MapObjectUnkWDST::func_ov094_02172930(void) {}
+void MapObjectUnkWDST::func_ov094_02172930(void) {
+    if (mUnk_B4 != MapObjectUnkWDSTState_9) {
+        return;
+    }
+
+    if (mUnk_160 == PlayerType_None) {
+        return;
+    }
+
+    if (data_027e09b8->func_ov000_020732ec(mUnk_160) == 0) {
+        return;
+    }
+
+    UnkStruct_027e09bc_0C* pUnkStruct = data_027e09bc->mUnk_04[1][0];
+    pUnkStruct->func_ov000_02078764(&mPos, func_ov000_02077590(1), 0);
+
+    VecFx32* linkPos = data_027e0ce0->func_01fff148(PlayerType_Link);
+    UnkAngleStruct angle;
+    angle.angle_s               = FX_Atan2Idx(mPos.x - linkPos->x, mPos.z - linkPos->z);
+    UnkStruct_027e0ce0* dataVar = data_027e0ce0;
+    linkPos                     = dataVar->func_01fff148(PlayerType_Link);
+    dataVar->func_ov000_0208bbd4(PlayerType_Link, linkPos, angle);
+
+    this->func_ov094_02172c94(MapObjectUnkWDSTState_2);
+    data_027e09b8->func_ov000_020732fc(mUnk_160);
+}
 
 void MapObjectUnkWDST::vfunc_00(void) {
     if (this->vfunc_04()) {
@@ -508,7 +536,21 @@ bool MapObjectUnkWDST::vfunc_1C(RefStruct param1, unk32 param2, VecFx32* param3)
 
 #pragma optimization_level reset
 
-void MapObjectUnkWDST::vfunc2_00(void) {}
+// non-matching (instruction order)
+void MapObjectUnkWDST::vfunc2_00(unk32* param1) {
+    MtxFx43 stackArr = data_ov094_021761b8; // MtxFx43 to enable batch copy of 12 elements
+    if (mUnk_B4 == MapObjectUnkWDSTState_1) {
+        data_027e0cec->func_ov000_0209feac(((u64*) stackArr.values)[param1[2]], &mPos, 4, 0, 0);
+        data_027e0cec->func_ov000_0209feac(((u64*) &stackArr.values[1])[param1[2]], &mPos, 4, 0, 0);
+    }
+
+    unk32 val1 = mUnk_E4;
+    unk32 val2 = param1[2];
+    mUnk_E8    = val1;
+    mUnk_E4    = val2;
+    mUnk_EC    = gRandom.Next32(6) + 5;
+    mUnk_EE.Set(0, -1);
+}
 
 // non-matching (weird operation on profile guard + store function pointer inside a vecfx32 on the stack?)
 unk32 MapObjectUnkWDST::vfunc_28(PlayerType playerType, unk32 param2, unk32 param3) {
