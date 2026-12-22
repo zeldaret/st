@@ -3,6 +3,7 @@
 #include "Course/CourseManager.hpp"
 #include "Physics/Cylinder.hpp"
 #include "System/Random.hpp"
+#include "Unknown/Common.hpp"
 #include "Unknown/UnkStruct_027e09a8.hpp"
 #include "Unknown/UnkStruct_027e0ce0.hpp"
 #include "nitro/fx.h"
@@ -101,7 +102,7 @@ void ActorHeart::Update() {
 
     unk16* psp0 = (unk16*) &sp0;
     func_01fff17c(psp0, data_027e0ce0, 0);
-    func_02018114(&sp2.x, *psp0);
+    func_02018114(&sp2, *psp0);
 
     this->mUnk_C8.mUnk_08.vec.x = sp2.x;
     this->mUnk_C8.mUnk_08.vec.y = sp2.y;

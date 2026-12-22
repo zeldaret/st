@@ -546,28 +546,26 @@ void ActorRupee::Update() {
     u32 uVar5;
     int iVar7;
     int iVar8;
-    unk16 uStack_16;
-    unk16 uStack_18;
-    unk16 uStack_1a;
+    VecFx16 uStack_1a;
     short sStack_1c;
     Vec2bCpp uStack_1e;
     Vec2bCpp uStack_20;
     VecFx32 test;
 
-    uStack_1a = 0;
-    uVar2     = 0x666;
-    uStack_16 = 0xFB33;
-    uStack_18 = uVar2;
+    uStack_1a.x = 0;
+    uVar2       = 0x666;
+    uStack_1a.z = 0xFB33;
+    uStack_1a.y = uVar2;
 
     func_01fff17c(&sStack_1c, data_027e0ce0, 0);
     func_02018114(&uStack_1a, sStack_1c);
-    this->mUnk_C4.mUnk_08.vec.x = uStack_1a;
-    this->mUnk_C4.mUnk_08.vec.y = uStack_18;
-    this->mUnk_C4.mUnk_08.vec.z = uStack_16;
+    this->mUnk_C4.mUnk_08.vec.x = uStack_1a.x;
+    this->mUnk_C4.mUnk_08.vec.y = uStack_1a.y;
+    this->mUnk_C4.mUnk_08.vec.z = uStack_1a.z;
 
-    uStack_1a                   = 0;
-    uStack_18                   = 0x666;
-    uStack_16                   = 0;
+    uStack_1a.x                 = 0;
+    uStack_1a.y                 = 0x666;
+    uStack_1a.z                 = 0;
     this->mUnk_C4.mUnk_0E.vec.x = 0;
     this->mUnk_C4.mUnk_0E.vec.y = 0x666;
     this->mUnk_C4.mUnk_0E.vec.z = 0;
@@ -588,13 +586,13 @@ void ActorRupee::Update() {
             this->mUnk_98++;
         }
 
-        uVar3 = uStack_18;
+        uVar3 = uStack_1a.y;
 
         if ((u16) this->mUnk_9A <= (u16) this->mUnk_98) {
             this->mUnk_3C = &this->mUnk_9C;
-            uStack_18     = uVar2;
+            uStack_1a.y   = uVar2;
             this->func_ov000_020989e0();
-            uVar3 = uStack_18;
+            uVar3 = uStack_1a.y;
 
             if ((this->mUnk_9C.mUnk_08 & 0x3FFFF) != 0) {
                 sVar1 = *(short*) &this->mUnk_9C.mUnk_1C;
@@ -604,14 +602,14 @@ void ActorRupee::Update() {
                     case 0x10:
                         if ((this->mUnk_9C.mUnk_0C.acRef.type_index & 0x100) != 0) {
                             this->func_ov031_020e9068();
-                            uVar3 = uStack_18;
+                            uVar3 = uStack_1a.y;
                         }
                         break;
                     case 0x0C:
                         this->mUnk_BC = this->mUnk_9C.mUnk_0C;
                         this->mUnk_9C.mUnk_04 &= 0xFFFFEFFF;
                         this->SetState(ActorRupeeState_6);
-                        uVar3 = uStack_18;
+                        uVar3 = uStack_1a.y;
                         break;
                     default:
                         break;

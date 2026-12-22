@@ -1473,5 +1473,12 @@ bool func_02016cf0(const VecFx32* param1, const VecFx32* param2, RefStruct ref, 
                    UnkStruct_ov031_Items_00_Base* param5);
 s32 func_02016d7c(const VecFx32* param1, const VecFx32* param2, unk32 param3);
 s16 func_02016e74(const VecFx32* param1, const VecFx32* param2, s32* param3);
-
+s32 func_02017e8c(s16* param1);
 void func_02017ea4(u16* param1);
+void func_02017ee4(u16* param1);
+void func_02017f38(s16* angle);
+fx32 func_02017f54(UnkAngleStruct* param1, UnkAngleStruct param2);
+bool func_02017f8c(VecFx32* param1);
+void func_02018010(VecFx32* param1, s16 angle);
+bool func_020180a8(VecFx32* param1, fx32 param2);
+void func_02018114(VecFx16* param1, s16 angle);

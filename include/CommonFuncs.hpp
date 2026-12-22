@@ -149,10 +149,6 @@ void func_0200137c(NNSiFndHeapHead*, unk32);
 // pop to frm heap
 void func_0200134c(NNSiFndHeapHead*, unk32);
 
-unk8 func_02017e8c(unk16*);
-void func_02017f38(u16*);
-fx32 func_02017f54(s16*, UnkAngleStruct);
-void func_02018114(unk16*, unk16);
 s16 func_020196b0(unk32 param1);
 void func_020196fc();
 void func_02019a74();
@@ -293,6 +289,8 @@ void func_ov000_02088834(void*, void*, UnkAngleStruct);
 bool func_ov000_0205d478(int /* PlayerType */ playerType, u16 param2);
 unk32 func_ov000_0205ac70(FileLoaderBuffer*, const char*);
 bool func_ov000_0205ae38(VecFx32*, VecFx32*);
+s16 func_ov000_02057688(UnkAngleStruct, s32);
+s16 func_ov000_02057640(UnkAngleStruct, s32);
 
 // overlay 1
 BOOL ZMB_020ba350(ZMBFileInfos* pFileInfos, u8 param2, MapManagerBase* pDst);

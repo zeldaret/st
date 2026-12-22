@@ -645,7 +645,7 @@ u16* ActorFleeingSpinut_1EC::func_ov032_0211cd60(VecFx32* param1, s16* param2, V
     func_01ff930c(param2, temp_r1, param5);
     temp_r5 = func_01ff9258(sp1C.x - param1->x, sp1C.z - param1->z);
 
-    var_r4 = FX_MUL(param4, func_02017f54(param2, sp0));
+    var_r4 = FX_MUL(param4, func_02017f54((UnkAngleStruct*) param2, sp0));
     if (var_r4 < param6) {
         var_r4 = param6;
     }
