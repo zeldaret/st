@@ -1,7 +1,7 @@
 #include "MapObject/MapObjectProfile_Derived2_20.hpp"
+#include "Path.hpp"
+#include "RomFS.hpp"
 #include "Unknown/Common.hpp"
-
-#include <string.h>
 
 MapObjectProfile_Derived2_20::MapObjectProfile_Derived2_20(MapObjectId mapObjId2) :
     MapObjectProfile_Derived2_20_Base("MapObj", (const char*) &mUnk_94, (const char*) &mUnk_94, (const char*) &mUnk_94, 0, 0),
@@ -18,25 +18,13 @@ MapObjectProfile_Derived2_20::~MapObjectProfile_Derived2_20() {
 }
 
 void MapObjectProfile_Derived2_20::func_ov000_0209cef0() {
-    char path[32 + 1];
-    size_t curLength;
+    PathT<char, 32 + 1> path("MapObj/");
+    path.SetFileName(this->mArchiveName);
+    path.SetExt(".zcb");
 
-    ((wchar_t*) &path)[(sizeof(path) - 1) / 2] = L'\0';
+    this->mUnk_9C.Reset(path.Get());
 
-    // path = "MapObj/RESID/filename.zcb"
-    strncpy(&path[0], "MapObj/", sizeof(path) - 1);
-
-    curLength = strlen(path);
-    strncpy(&path[curLength], this->mArchiveName, sizeof(path) - 1 - curLength);
-
-    const char* ext = ".zcb";
-    curLength       = strlen(path);
-    strncpy(&path[curLength], ext, sizeof(path) - 1 - curLength);
-
-    this->mUnk_9C.Release();
-    this->mUnk_9C.mpPath = path;
-
-    if (RomFS_CheckFileExists(path)) {
+    if (RomFS_CheckFileExists(path.Get())) {
         this->mUnk_9C.Load(0x10);
         this->mUnk_B0 = true;
     } else {

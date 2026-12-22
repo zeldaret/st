@@ -8,8 +8,8 @@
 class UnkStruct_027e0960_TableEntry_04_Base {
 public:
     /* 00 (vtable) */
-    /* 04 */ unk8 mUnk_04;
-    /* 08 */ unk32 mUnk_08;
+    /* 04 */ u8 mUnk_04;
+    /* 08 */ UnkStruct_027e0960_TableEntry_04_Base* mUnk_08;
     /* 0C */ UnkStruct_027e0960_TableEntry_04_Base* mUnk_0C;
     /* 10 */ unk32 mUnk_10;
     /* 14 */
@@ -18,7 +18,7 @@ public:
 
     // data_02043ff0
     /* 00 */ virtual ~UnkStruct_027e0960_TableEntry_04_Base();
-    /* 08 */ virtual void vfunc_08();
+    /* 08 */ virtual bool vfunc_08(UnkStruct_027e0960_TableEntry_04_Base* param1);
     /* 0C */ virtual void vfunc_0C(VecFx32* param1)                                = 0;
     /* 10 */ virtual void vfunc_10()                                               = 0;
     /* 14 */ virtual void vfunc_14()                                               = 0;
@@ -27,6 +27,10 @@ public:
     /* 20 */
 
     // main
+    void func_020177c8();
+    void func_020177cc();
+    bool func_020177ec(UnkStruct_027e0960_TableEntry_04_Base* param1);
+    bool func_0201785c(VecFx32* param1);
     bool func_02017930(UnkStruct_027e0960_TableEntry_04_Base* param1);
 };
 
@@ -41,7 +45,7 @@ public:
 
     // data_ov000_020b1bbc
     /* 00 */ virtual ~UnkStruct_027e0960_TableEntry_04() override;
-    /* 08 */ virtual void vfunc_08() override;
+    /* 08 */ virtual bool vfunc_08(UnkStruct_027e0960_TableEntry_04_Base* param1) override;
     /* 0C */ virtual void vfunc_0C(VecFx32* param1) override;
     /* 10 */ virtual void vfunc_10() override;
     /* 14 */ virtual void vfunc_14() override;

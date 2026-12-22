@@ -111,7 +111,7 @@ bool ActorSpinut::Init(unk32 param1) {
 void ActorSpinut::Setup() {
     if (this->mUnk_5C.mParams[0] == 0x2) {
         this->mUnk_294 = false;
-        Actor* actor   = func_02016fbc(ActorId_Soldier, &this->mPos, 0x0);
+        Actor* actor   = Actor::func_02016fbc(ActorId_Soldier, &this->mPos, NULL);
 
         if (actor == NULL) {
             this->SetState(ActorSpinutState_0);

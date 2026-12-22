@@ -611,7 +611,7 @@ void AdventureModeManager::func_ov024_020c6514(SceneIndex sceneIndex, u8 roomInd
         DC_FlushAll();
 
         ScreenLoader auStack_44("DAR:Darea3", "DAR:Darea", "DAR:Darea");
-        func_0200a7b0(7, auStack_44.mUnk_00, auStack_44.mUnk_04, auStack_44.mUnk_08, 0, 0, 0x1B, 5);
+        func_0200a7b0(7, auStack_44.mpNSCR, auStack_44.mpNCGR, auStack_44.mpNCLR, 0, 0, 0x1B, 5);
 
         data_027e0998->mUnk_44 = param4;
     } else {

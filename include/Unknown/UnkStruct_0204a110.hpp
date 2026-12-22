@@ -234,6 +234,17 @@ struct UnkStruct_func_02019590 {
     u16 unk_08_08 : 4;
 };
 
+//! TODO: same as above?
+struct UnkStruct_func_02019580 {
+    /* 00 */ UnkAngleStruct unk_00; //! TODO: confirm type
+    /* 02 */ UnkAngleStruct unk_02; //! TODO: confirm type
+    /* 04 */ struct {
+        u16 unk_b00 : 8;
+        u16 unk_b08 : 8;
+    } unk_04;
+    /* 06 */
+};
+
 class UnkStruct_0204a110 {
 public:
     /* 000 */ unk32 mUnk_000;
@@ -306,6 +317,7 @@ public:
     bool func_02019514();
     void func_02019528();
     bool func_02019548();
+    UnkStruct_func_02019580* func_02019580(s16 param1, unk32 param2);
     UnkStruct_func_02019590* func_02019590(unk16 param1, unk32 param2);
 
     // overlay 1

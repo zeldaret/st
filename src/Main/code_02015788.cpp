@@ -10,24 +10,14 @@
 
 #include <string.h>
 
-//! TODO: fake match
 u16 func_02015788(u16 param1) {
-    u16 var_r1;
-    s32 new_var2;
-    s32 var_ip;
+    u16 digits = 1;
 
-    for (var_r1 = 1, var_ip = 10; param1 >= var_ip; var_r1++) {
-        new_var2 = 10;
-
-        if (!var_ip) {
-            new_var2 = 10;
-        }
-
-        var_ip *= new_var2;
-        var_ip = var_ip & 0xFFFFFFFFFFFFFFFF;
+    for (s32 power = 10; param1 >= power; power *= 10) {
+        digits++;
     }
 
-    return var_r1;
+    return digits;
 }
 
 u8 func_020157c0(u8 param1, s32 param2) {

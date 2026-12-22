@@ -163,7 +163,7 @@ bool ActorWhipBird::Init(unk32 param1) {
 
 void ActorWhipBird::Setup() {
     if (this->func_ov058_0214cab8()) {
-        ActorLokomo* carben = (ActorLokomo*) func_02016fbc(ActorId_Carben, &this->mPos, 0x0);
+        ActorLokomo* carben = (ActorLokomo*) Actor::func_02016fbc(ActorId_Carben, &this->mPos, NULL);
         if (carben != NULL) {
             carben->func_ov058_02147d20();
         }
@@ -460,7 +460,7 @@ void ActorWhipBird::func_ov058_0214bd98() {
 
     data_ov058_02155300.y = data_027e09b8->func_ov000_02073388(&stack, 0x0);
     this->mTimer.Set(0, 150);
-    ActorLokomo* lokomo = (ActorLokomo*) func_02016fbc(ActorId_Carben, &this->mPos, 0x0);
+    ActorLokomo* lokomo = (ActorLokomo*) Actor::func_02016fbc(ActorId_Carben, &this->mPos, NULL);
     lokomo->func_ov058_02147d20();
 }
 
@@ -544,7 +544,7 @@ void ActorWhipBird::func_ov058_0214c394() {
 
     this->mUnk_288 += 0x100;
     sp18 = this->mUnk_288;
-    func_020169d4(&sp28.vec, &sp34.vec, &sp18, &data_ov058_02155300);
+    func_020169d4(&sp28.vec, &sp34.vec, &sp18, &data_ov058_02155300.x);
 
     if (!this->mUnk_294) {
         if (this->mUnk_100.vfunc_30() == 0x0 && func_01ff916c(&this->mUnk_280, this->mUnk_284, 0x1)) {
@@ -619,7 +619,7 @@ void ActorWhipBird::func_ov058_0214c6d8() {
 // non-matching
 void ActorWhipBird::func_ov058_0214c824() {
     this->Actor::func_ov000_02098a88(0x1, 0x1);
-    ActorLokomo* lokomo = (ActorLokomo*) func_02016fbc(ActorId_Carben, &this->mPos, 0x0);
+    ActorLokomo* lokomo = (ActorLokomo*) Actor::func_02016fbc(ActorId_Carben, &this->mPos, NULL);
     VecFx32Cpp vec      = lokomo->mUnk_5C.mInitialPos;
 
     VecFx32_Init(vec.vec.x, vec.vec.y, vec.vec.z, &lokomo->mPos);
@@ -734,7 +734,7 @@ bool ActorWhipBird::func_ov058_0214cc80() {
 }
 
 void ActorWhipBird::func_ov058_0214ccd0() {
-    ActorLokomo* lokomo = (ActorLokomo*) func_02016fbc(ActorId_Carben, &this->mPos, 0x0);
+    ActorLokomo* lokomo = (ActorLokomo*) Actor::func_02016fbc(ActorId_Carben, &this->mPos, NULL);
     if (lokomo == NULL) {
         return;
     }
@@ -756,7 +756,7 @@ void ActorWhipBird::func_ov058_0214ccd0() {
 
 // non-matching
 void ActorWhipBird::func_ov058_0214cd94() {
-    ActorLokomo* lokomo = (ActorLokomo*) func_02016fbc(ActorId_Carben, &this->mPos, 0x0);
+    ActorLokomo* lokomo = (ActorLokomo*) Actor::func_02016fbc(ActorId_Carben, &this->mPos, NULL);
     if (lokomo == NULL) {
         return;
     }

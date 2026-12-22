@@ -36,6 +36,16 @@ static inline void ClampValue16(s16* value, const s32 min, const s32 max) {
     }
 }
 
+static inline const s16 ClampValue16Alt(s16 value, const s16 min, const s16 max) {
+    if (value >= max) {
+        value = max;
+    } else if (value < min) {
+        value = min;
+    }
+
+    return value;
+}
+
 struct VecFx32x2 {
     /* 00 */ VecFx32 unk_00;
     /* 0C */ VecFx32 unk_0C;

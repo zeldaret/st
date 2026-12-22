@@ -161,8 +161,8 @@ GameModeStartUp::GameModeStartUp() {
         ScreenLoader stack_allrights("NLG:AllRights");
         ScreenLoader stack_logo("NLG:Nlogo");
 
-        func_0200a7b0(0, stack_allrights.mUnk_00, stack_allrights.mUnk_04, stack_allrights.mUnk_08, 0, 0, 0, 2);
-        func_0200a7b0(4, stack_logo.mUnk_00, stack_logo.mUnk_04, stack_logo.mUnk_08, 0, 0, 0, 2);
+        func_0200a7b0(0, stack_allrights.mpNSCR, stack_allrights.mpNCGR, stack_allrights.mpNCLR, 0, 0, 0, 2);
+        func_0200a7b0(4, stack_logo.mpNSCR, stack_logo.mpNCGR, stack_logo.mpNCLR, 0, 0, 0, 2);
 
         this->mUnk_04.mUnk_14 = 0x00010000;
         this->mUnk_04.func_0201bba4(0, 0x14);

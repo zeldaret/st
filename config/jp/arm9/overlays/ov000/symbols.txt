@@ -1462,7 +1462,7 @@ _ZN18UnkStruct_027e09c019func_ov000_0207dc88EPK27UnkStruct_ov031_020e5d18_00P8Ac
 _ZN18UnkStruct_027e09c019func_ov000_0207de98E9RefStructP8CylinderP8Actor_38 kind:function(arm,size=0xc0) addr:0x0207f550
 func_ov000_0207df58 kind:function(arm,size=0x30) addr:0x0207f610
 _ZN5Actor19func_ov000_0207df88EPK27UnkStruct_ov031_020e5d18_00PK6Spherei kind:function(arm,size=0xd8) addr:0x0207f640
-func_ov000_0207e060 kind:function(arm,size=0x68) addr:0x0207f718
+_ZN27UnkStruct_ov031_020e5d18_0019func_ov000_0207e060Ei kind:function(arm,size=0x68) addr:0x0207f718
 func_ov000_0207e0c8 kind:function(arm,size=0xbc) addr:0x0207f780
 func_ov000_0207e184 kind:function(arm,size=0x58) addr:0x0207f83c
 func_ov000_0207e1dc kind:function(arm,size=0x30) addr:0x0207f894
@@ -1471,7 +1471,7 @@ _ZN18UnkStruct_027e09c019func_ov000_0207e240EP15ActorUnkSCCN_B8 kind:function(ar
 _ZN18UnkStruct_027e09c019func_ov000_0207e254EP15ActorUnkSCCN_B8 kind:function(arm,size=0x14) addr:0x0207f90c
 func_ov000_0207e268 kind:function(arm,size=0x2c) addr:0x0207f920
 _ZN5Actor19func_ov000_0207e294EPK27UnkStruct_ov031_020e5d18_00P6Sphere kind:function(arm,size=0x118) addr:0x0207f94c
-func_ov000_0207e3ac kind:function(arm,size=0xac) addr:0x0207fa64
+_ZN27UnkStruct_ov031_020e5d18_0019func_ov000_0207e3acEv kind:function(arm,size=0xac) addr:0x0207fa64
 _ZN18UnkStruct_027e09c019func_ov000_0207e458EiiP7VecFx32iS1_9RefStruct kind:function(arm,size=0x84) addr:0x0207fb10
 func_ov000_0207e4dc kind:function(arm,size=0x84) addr:0x0207fb94
 func_ov000_0207e560 kind:function(arm,size=0x2c) addr:0x0207fc18

@@ -62,28 +62,22 @@ UnkStruct_027e0cec::UnkStruct_027e0cec() :
     FileLoaderWorkBuf* pUnkFs2;
     if (data_027e09a4->IsSceneModeBattle()) {
         FileLoaderWorkBuf local_2c(NULL, 0x00);
-        pUnkFs2          = &local_2c;
-        const char* path = "Effect/multiboot.spa";
-        pUnkFs2->Release();
-        pUnkFs2->mpPath  = path;
+        pUnkFs2 = &local_2c;
+        pUnkFs2->Reset("Effect/multiboot.spa");
         this->mUnk_18[0] = new(HeapIndex_Effect) UnkStruct_027e0cec_18(pUnkFs2, true, 0);
         this->mUnk_20    = 0x02;
     } else if (data_027e09a4->IsTrain()) {
         {
             FileLoaderWorkBuf local_44(NULL, 0x00);
-            pUnkFs2          = &local_44;
-            const char* path = "Effect/train.spa";
-            pUnkFs2->Release();
-            pUnkFs2->mpPath  = path;
+            pUnkFs2 = &local_44;
+            pUnkFs2->Reset("Effect/train.spa");
             this->mUnk_18[0] = new(HeapIndex_Effect) UnkStruct_027e0cec_18(pUnkFs2, true, 0);
         }
 
         if (OverlayManager::IsTrainDark()) {
             FileLoaderWorkBuf local_5c(NULL, 0x00);
-            pUnkFs2          = &local_5c;
-            const char* path = "Effect/train_dark.spa";
-            pUnkFs2->Release();
-            pUnkFs2->mpPath  = path;
+            pUnkFs2 = &local_5c;
+            pUnkFs2->Reset("Effect/train_dark.spa");
             this->mUnk_18[1] = new(HeapIndex_Effect) UnkStruct_027e0cec_18(pUnkFs2, true, 1);
         }
     } else if (data_027e09a4->IsCutscene()) {
@@ -103,9 +97,7 @@ UnkStruct_027e0cec::UnkStruct_027e0cec() :
 
         FileLoaderWorkBuf local_b4(NULL, 0x00);
         pUnkFs2 = &local_b4;
-        pUnkFs2->Release();
-        pUnkFs2->mpPath = (char*) aStack_9c;
-
+        pUnkFs2->Reset((char*) aStack_9c);
         const char* local_b0 = (char*) aStack_9c;
 
         if (RomFS_CheckFileExists(local_b0)) {
@@ -118,10 +110,8 @@ UnkStruct_027e0cec::UnkStruct_027e0cec() :
             switch (i) {
                 case 0: {
                     FileLoaderWorkBuf local_cc(NULL, 0x00);
-                    pUnkFs2          = &local_cc;
-                    const char* path = "Effect/land.spa";
-                    pUnkFs2->Release();
-                    pUnkFs2->mpPath  = path;
+                    pUnkFs2 = &local_cc;
+                    pUnkFs2->Reset("Effect/land.spa");
                     this->mUnk_18[i] = new(HeapIndex_Effect) UnkStruct_027e0cec_18(pUnkFs2, true, i);
                     break;
                 }
@@ -131,8 +121,7 @@ UnkStruct_027e0cec::UnkStruct_027e0cec() :
                     if (iVar4 != NULL) {
                         FileLoaderWorkBuf local_e4(NULL, 0x00);
                         pUnkFs2 = &local_e4;
-                        pUnkFs2->Release();
-                        pUnkFs2->mpPath  = iVar4;
+                        pUnkFs2->Reset(iVar4);
                         this->mUnk_18[i] = new(HeapIndex_Effect) UnkStruct_027e0cec_18(pUnkFs2, true, i);
                     }
                     break;
