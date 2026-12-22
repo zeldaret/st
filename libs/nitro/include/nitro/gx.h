@@ -73,6 +73,14 @@ inline u16 GX_GetVCount(void) {
     return REG_VCOUNT;
 }
 
+static inline s32 GX_GetVisiblePlane() {
+    return (REG_DISPCNT & 0x1f00) >> 8;
+}
+
+static inline s32 GXS_GetVisiblePlane() {
+    return (REG_DISPCNT_SUB & 0x1f00) >> 8;
+}
+
 inline void GX_SetVisiblePlane(s32 plane) {
     REG_DISPCNT = (REG_DISPCNT & ~0x1f00) | (plane << 8);
 }

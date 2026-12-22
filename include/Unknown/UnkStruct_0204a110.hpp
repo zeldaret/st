@@ -115,7 +115,7 @@ public:
     // main
     void func_0201cdd8();
     void func_0201ce60(unk32 param1, unk32 param2, unk32 param3, s32 param4, u8 param5);
-    void func_0201cea0(unk32 param1, unk32 param2, unk32 param3, u8 param4, s32 param5);
+    void func_0201cea0(void* param1, Vec2b* param2, Vec2b* param3, u8 param4, s32 param5);
 };
 
 class UnkStruct_0204a110_Sub5 {
@@ -371,7 +371,7 @@ public:
     UnkStruct_func_02019580* func_02019580(s16 param1, unk32 param2);
     UnkStruct_func_02019590* func_02019590(unk16 param1, unk32 param2);
     void func_02019624(unk32 param1, unk32 param2, unk32 param3, s32 param4, u8 param5);
-    void func_02019650(unk32 param1, unk32 param2, unk32 param3, u8 param4, s32 param5);
+    void func_02019650(void* param1, Vec2b* param2, Vec2b* param3, u8 param4, s32 param5);
 
     static s16 func_020196b0(s16 param1);
 
