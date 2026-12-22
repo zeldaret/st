@@ -29,7 +29,7 @@ GameModeManagerBase::~GameModeManagerBase() {
     this->func_02018a8c();
 }
 
-void GameModeManagerBase::vfunc_10(unk32 param1, unk32 param2, unk32 param3) {}
+void GameModeManagerBase::vfunc_10() {}
 
 void GameModeManagerBase::vfunc_14() {}
 
@@ -99,12 +99,12 @@ void GameModeManagerBase::func_02018714(unk32 param1, unk32 param2, unk32 param3
     this->mUnk_004.func_0201c124(param1, param2, param3, param4, param5);
 }
 
-void GameModeManagerBase::func_0201873c(void) {
-    this->mUnk_004.func_0201c19c();
+void GameModeManagerBase::func_0201873c(unk16 param1, unk32 param2) {
+    this->mUnk_004.func_0201c19c(param1, param2);
 }
 
-void GameModeManagerBase::func_0201874c(void) {
-    this->mUnk_004.func_0201c1e4();
+void GameModeManagerBase::func_0201874c(unk16 param1, unk32 param2) {
+    this->mUnk_004.func_0201c1e4(param1, param2);
 }
 
 // non-matching

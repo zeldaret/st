@@ -1,4 +1,5 @@
 #include "CommonFuncs.hpp"
+#include "Unknown/Common.hpp"
 #include "Unknown/UnkStruct_027e0cf8.hpp"
 
 #include <nitro/mi.h>

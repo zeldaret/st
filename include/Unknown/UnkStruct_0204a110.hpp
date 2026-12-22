@@ -66,7 +66,9 @@ public:
 
     // main
     void func_0201c890(unk32 param1, unk32 param2, bool param3, bool param4, bool param5);
+    void func_0201c964(unk32 param1, unk32 param2);
     void func_0201ca28(unk32 param1);
+    void func_0201ca34();
 
     // overlay 1
     void func_ov001_020bd7c0();
@@ -99,6 +101,9 @@ public:
     /* 424 */
 
     UnkStruct_0204a110_Sub3();
+
+    // main
+    void func_0201c804();
 };
 
 class UnkStruct_0204a110_Sub4 {
@@ -106,6 +111,11 @@ public:
     /* 00 */ unk32 mUnk_00;
 
     UnkStruct_0204a110_Sub4();
+
+    // main
+    void func_0201cdd8();
+    void func_0201ce60(unk32 param1, unk32 param2, unk32 param3, s32 param4, u8 param5);
+    void func_0201cea0(unk32 param1, unk32 param2, unk32 param3, u8 param4, s32 param5);
 };
 
 class UnkStruct_0204a110_Sub5 {
@@ -115,9 +125,13 @@ public:
 
     UnkStruct_0204a110_Sub5();
 
+    // main
+    void func_0201c460();
     void func_0201c494(unk32 param1);
+    void func_0201c4a8();
     void func_0201c4d8(unk32 param1, unk32 param2, unk32 param3);
     void func_0201c504(unk32 param1, unk32 param2, unk32 param3, unk32 param4);
+    void func_0201c530(unk8* param1);
 };
 
 class UnkStruct_0204a110_Sub6 {
@@ -183,17 +197,20 @@ public:
 
     UnkStruct_0204a110_Sub7();
 
-    void func_0201db14(unk32 param1, unk32 param2, Vec2s* param3, Vec2s* param4, unk32 param5, unk32 param6);
-    void func_0201dd58(unk32 param1, unk32 param2);
-    void func_0201dc10(s16* param1, unk32 param2, unk32 param3);
+    // main
     void func_0201d628();
+    void func_0201d79c();
+    void func_0201da4c();
+    void func_0201db14(unk32 param1, unk32 param2, Vec2s* param3, Vec2s* param4, unk32 param5, unk32 param6);
+    void func_0201dc10(s16* param1, unk32 param2, unk32 param3);
+    void func_0201dd58(unk32 param1, unk32 param2);
 };
 
 class UnkStruct_0204a110_Sub8 {
 public:
     /* 00 */ unk32 mUnk_00;
     /* 04 */ unk32 mUnk_04;
-    /* 08 */ unk8 mUnk_08;
+    /* 08 */ bool mUnk_08;
     /* 08 */ unk8 mUnk_09;
     /* 08 */ unk8 mUnk_0A;
     /* 08 */ unk8 mUnk_0B;
@@ -206,7 +223,10 @@ public:
     UnkStruct_0204a110_Sub8();
 
     void func_0201de24(void);
+    void func_0201e0e4();
+    void func_0201e258();
     void func_0201e588(unk32 param1, unk32 param2, unk32 param3, unk32 param4, unk32 param5);
+    void func_0201e610(unk32 param1, unk32 param2, unk32 param3, unk32 param4, unk32 param5, unk32 param6);
     void func_0201e698(void);
 };
 
@@ -245,6 +265,14 @@ struct UnkStruct_func_02019580 {
     /* 06 */
 };
 
+union UnkStruct_0204a110_DF2 {
+    struct {
+        s8 unk_00;
+        s8 unk_01;
+    };
+    u16 half;
+};
+
 class UnkStruct_0204a110 {
 public:
     /* 000 */ unk32 mUnk_000;
@@ -267,15 +295,20 @@ public:
     /* DDC */ UnkStruct_0204a110_Sub8 mUnk_DDC;
     /* DEC */ GameModeManagerBase* mpManager;
     /* DF0 */ u16 mUnk_DF0;
-    /* DF2 */ s8 mUnk_DF2;
-    /* DF3 */ unk8 mUnk_DF3;
+    /* DF2 */ union {
+        UnkStruct_0204a110_DF2 mUnk_DF2;
+        struct {
+            unk8 unk_DF2;
+            unk8 unk_DF3;
+        };
+    };
     /* DF4 */ unk32 mUnk_DF4;
     /* DF8 */ unk32 mUnk_DF8;
-    /* DFC */ unk8 mUnk_DFC;
-    /* DFD */ unk8 mUnk_DFD;
+    /* DFC */ bool mUnk_DFC;
+    /* DFD */ bool mUnk_DFD;
     /* DFE */ bool mUnk_DFE;
-    /* DFF */ unk8 mUnk_DFF;
-    /* E00 */ unk8 mUnk_E00;
+    /* DFF */ bool mUnk_DFF;
+    /* E00 */ bool mUnk_E00;
     /* E00 */ unk8 mUnk_E01;
     /* E02 */ unk16 mUnk_E02;
     /* E04 */ unk16 mUnk_E04;
@@ -288,6 +321,22 @@ public:
 
     UnkStruct_0204a110_Sub8* GetUnkDDC() {
         return &this->mUnk_DDC;
+    }
+
+    const BOOL UnkCheck1() const {
+        if (this->mUnk_DFD) {
+            return this->mUnk_008 != 1;
+        }
+
+        return this->mUnk_008 == 1;
+    }
+
+    const u16 UnkInline1() const {
+        if (this->mUnk_008 == 1) {
+            return this->mUnk_004 * 2;
+        }
+
+        return this->mUnk_004;
     }
 
     UnkStruct_0204a110();
@@ -304,9 +353,10 @@ public:
     void func_02018c90(unk32 param1);
     void func_02018d34();
     void func_02018d78(unk32 param1);
+    void func_02018eec();
     void func_02018f98();
     void func_020195a0(const char* param1, unk32 param2, unk32 param3, unk32 param4);
-    void func_0201967c(unk32 param2, unk32 param3, unk32 param4, unk32 param5, unk32 param6);
+    void func_0201967c(unk32 param1, unk32 param2, unk32 param3, unk32 param4, unk32 param5);
     void func_02019538(unk32 param1, s16 param2);
     bool func_02019300(unk32 param1);
     bool func_02019340(unk32 param1);
@@ -317,8 +367,13 @@ public:
     bool func_02019514();
     void func_02019528();
     bool func_02019548();
+    void func_02019558(unk32 param1, unk32 param2, unk32 param3, unk32 param4, unk32 param5);
     UnkStruct_func_02019580* func_02019580(s16 param1, unk32 param2);
     UnkStruct_func_02019590* func_02019590(unk16 param1, unk32 param2);
+    void func_02019624(unk32 param1, unk32 param2, unk32 param3, s32 param4, u8 param5);
+    void func_02019650(unk32 param1, unk32 param2, unk32 param3, u8 param4, s32 param5);
+
+    static s16 func_020196b0(s16 param1);
 
     // overlay 1
     void func_ov001_020bd514(unk32 param1, GameModeMgrCreateCallback createCallback, bool param3, bool param4);

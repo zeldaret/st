@@ -61,6 +61,10 @@ inline void GX_SetPower(u32 value) {
     REG_POWER_CNT = (REG_POWER_CNT & ~GX_POWER_ALL) | (value);
 }
 
+static inline GXDispSelect GX_GetDispSelect() {
+    return (GXDispSelect) ((REG_POWER_CNT & REG_GX_POWCNT_DSEL_MASK) >> REG_GX_POWCNT_DSEL_SHIFT);
+}
+
 static inline void GX_SetDispSelect(GXDispSelect sel) {
     REG_POWER_CNT = (REG_POWER_CNT & ~REG_GX_POWCNT_DSEL_MASK) | (sel << REG_GX_POWCNT_DSEL_SHIFT);
 }

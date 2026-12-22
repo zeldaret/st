@@ -42,6 +42,11 @@ public:
     /* 3E */ u16 mUnk_3E;
 
     UnkStruct_0204e5f8();
+
+    // main
+    void func_0201b724(unk32 param1);
+    void func_0201b7b0(unk8* param1);
+    void func_0201b964(unk32 param1);
     void func_0201b9a8(void* param1);
 };
 

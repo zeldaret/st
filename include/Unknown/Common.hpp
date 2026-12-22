@@ -1482,3 +1482,27 @@ bool func_02017f8c(VecFx32* param1);
 void func_02018010(VecFx32* param1, s16 angle);
 bool func_020180a8(VecFx32* param1, fx32 param2);
 void func_02018114(VecFx16* param1, s16 angle);
+
+// display setup functions (TODO: documentation)
+void func_020196fc();
+void func_02019934();
+void func_02019a74();
+void func_02019b3c();
+void func_02019c4c();
+void func_02019cec(u16 param1, unk32 param2);
+void func_02019d14();
+void func_02019db0();
+void func_02019ea4();
+void func_02019fd4();
+void func_0201a144();
+void func_0201a284();
+void func_0201a3b8();
+void func_0201a488();
+void func_0201a4d8();
+void func_0201a51c();
+void func_0201a560(bool doBG);
+void func_0201a59c();
+unk16 func_0201a710(unk16);
+void func_0201a728();
+void func_0201a76c();
+void func_0201a7b8();

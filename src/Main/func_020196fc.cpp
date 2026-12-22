@@ -7,7 +7,7 @@
 #include <nitro/mi.h>
 #include <nitro/reg.h>
 
-extern "C" void func_020196fc() {
+void func_020196fc() {
     GX_SetGraphicsMode(1, 0, 0);
     GXS_SetGraphicsMode(0);
     G2_SetBG0Offset(0, 0);

@@ -8,6 +8,9 @@ public:
     /* 04 */ unk8 mUnk_04;
 
     UnkStruct_0204e640();
+
+    // main
+    void func_0201be2c(unk8* param1);
 };
 
 extern UnkStruct_0204e640 data_0204e640;

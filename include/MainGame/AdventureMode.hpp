@@ -1043,7 +1043,7 @@ public:
 
     // data_ov024_020d7c18 vtable
     /* 08 */ virtual ~AdventureModeManager() override;
-    /* 10 */ virtual void vfunc_10(unk32 param1, unk32 param2, unk32 param3) override;
+    /* 10 */ virtual void vfunc_10() override;
     /* 14 */ virtual void vfunc_14() override;
     /* 18 */ virtual void vfunc_18() override;
     /* 1C */ virtual void vfunc_1C() override;

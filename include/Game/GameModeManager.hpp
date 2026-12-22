@@ -54,9 +54,9 @@ public:
     void func_0201c068(unk16 param1, bool param2);
     void func_0201c0c4(unk32 param1);
     void func_0201c0e4();
-    void func_0201c19c();
+    void func_0201c19c(unk16 param1, unk32 param2);
     void func_0201c124(unk32 param1, unk32 param2, unk32 param3, unk32 param4, unk32 param5);
-    void func_0201c1e4();
+    void func_0201c1e4(unk16 param1, unk32 param2);
     void func_0201c22c();
     bool func_0201c2b0(unk32 param1);
 
@@ -139,8 +139,8 @@ public:
     void* func_020186f8(unk32 param1);
     void func_02018704(void);
     void func_02018714(unk32 param1, unk32 param2, unk32 param3, unk32 param4, unk32 param5);
-    void func_0201873c(void);
-    void func_0201874c(void);
+    void func_0201873c(unk16 param1, unk32 param2);
+    void func_0201874c(unk16 param1, unk32 param2);
     void func_0201875c(void);
     void func_02018830(unk8* param1);
     void func_02018908();
@@ -160,7 +160,7 @@ public:
     /* 00 */ virtual void vfunc_00();
     /* 04 */ virtual void vfunc_04(unk32 param1);
     /* 08 */ virtual ~GameModeManagerBase();
-    /* 10 */ virtual void vfunc_10(unk32 param1, unk32 param2, unk32 param3);
+    /* 10 */ virtual void vfunc_10();
     /* 14 */ virtual void vfunc_14();
     /* 18 */ virtual void vfunc_18();
     /* 1C */ virtual void vfunc_1C();
@@ -183,7 +183,7 @@ public:
 
     // data_ov000_020b1d14 vtable
     /* 08 */ virtual ~TitleScreenManager_Base() override;
-    /* 10 */ virtual void vfunc_10(unk32 param1, unk32 param2, unk32 param3) override;
+    /* 10 */ virtual void vfunc_10() override;
     /* 38 */ virtual void vfunc_38(u32 sceneIndex, u8 roomIndex, unk16 param3, unk16 param4);
     /* 3C */ virtual void vfunc_3C();
     /* 40 */ virtual void vfunc_40();
