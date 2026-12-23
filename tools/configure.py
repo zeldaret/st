@@ -269,7 +269,7 @@ config.libs = [
             Object("Main/UnkStruct_0204a060.cpp"),
             Object("Main/Game/GameModeManagerBase.cpp"),
             Object("Main/UnkStruct_0204a110.cpp"),
-            Object("Main/func_020196fc.cpp", extra_cflags=["-ipa off"]),
+            Object("Main/GfxSetup.cpp", extra_cflags=["-ipa off"]),
             Object("Main/UnkStruct_0204af1c.cpp"),
             Object("Main/DisplayDebug.cpp"),
             Object("Main/UnkStruct_0204e5f8.cpp"),

@@ -7,6 +7,7 @@
 #include "nitro/gx/gx_vram.h"
 #include "nitro/types.h"
 #include "nns/g2d/g2d.h"
+#include "profile.hpp"
 
 #include <string.h>
 

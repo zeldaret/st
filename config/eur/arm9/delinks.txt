@@ -227,7 +227,7 @@ src/Main/UnkStruct_0204a110.cpp:
     .text       start:0x02018be0 end:0x020196fc
     .rodata     start:0x0203e350 end:0x0203e388
 
-src/Main/func_020196fc.cpp:
+src/Main/GfxSetup.cpp:
     complete
     .text       start:0x020196fc end:0x0201a800
     .rodata     start:0x0203e388 end:0x0203e3d4

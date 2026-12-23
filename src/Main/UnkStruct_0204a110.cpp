@@ -45,41 +45,41 @@ void UnkStruct_0204a110::func_02018c2c() {
 }
 
 void UnkStruct_0204a110::func_02018c78(unk32 param1) {
-    if (this->mUnk_008 == 1) {
+    if (this->mGfxMode == GfxMode_1) {
         param1 = (param1 + 1) >> 1;
     }
 
     this->mUnk_004 = param1;
 }
 
-void UnkStruct_0204a110::func_02018c90(unk32 param1) {
+void UnkStruct_0204a110::func_02018c90(GfxMode mode) {
     this->mUnk_DF4 = 0;
     this->mUnk_DF8 = 0;
 
     this->func_02018be0(0);
 
-    switch (param1) {
-        case 0:
-            func_02019934();
-            func_02019d14();
+    switch (mode) {
+        case GfxMode_0:
+            Gfx_InitDisplays();
+            Gfx_SetupMode0();
             break;
-        case 1:
-            func_02019934();
-            func_02019db0();
+        case GfxMode_1:
+            Gfx_InitDisplays();
+            Gfx_SetupMode1();
             break;
-        case 2:
-            func_02019934();
-            func_02019ea4();
+        case GfxMode_2:
+            Gfx_InitDisplays();
+            Gfx_SetupMode2();
             break;
-        case 4:
-            func_02019934();
-            func_0201a144();
+        case GfxMode_4:
+            Gfx_InitDisplays();
+            Gfx_SetupMode4();
             break;
         default:
             break;
     }
 
-    this->mUnk_008 = param1;
+    this->mGfxMode = mode;
     G3_ViewPort(0, 0, GX_LCD_SIZE_X - 1, GX_LCD_SIZE_Y - 1);
     data_027e0208.mUnk_0A0 = REG_G3_VIEWPORT_INTEGER_FIELD(GX_LCD_SIZE_Y - 1, GX_LCD_SIZE_X - 1, 0, 0);
     this->mUnk_DC0.func_0201d628();
@@ -97,68 +97,68 @@ void UnkStruct_0204a110::func_02018d34() {
     }
 }
 
-void UnkStruct_0204a110::func_02018d78(unk32 param1) {
+void UnkStruct_0204a110::func_02018d78(GfxMode mode) {
     s32 var_r0;
     s8 var_r0_2;
     u32 temp_r0_2;
-    u32 temp_r4;
+    GfxMode prevMode;
     void* var_r0_3;
     void** temp_r0;
 
-    temp_r4        = this->mUnk_008;
-    this->mUnk_00C = -1;
-    this->mUnk_008 = param1;
+    prevMode           = this->mGfxMode;
+    this->mNextGfxMode = GfxMode_None;
+    this->mGfxMode     = mode;
 
-    switch (param1) {
-        case 0:
-            if (temp_r4 == 1) {
+    switch (mode) {
+        case GfxMode_0:
+            if (prevMode == GfxMode_1) {
                 this->mUnk_004 *= 2;
             }
 
-            if (temp_r4 == 3) {
+            if (prevMode == GfxMode_3) {
                 func_0201a488();
             }
 
-            func_02019d14();
+            Gfx_SetupMode0();
             break;
-        case 1:
-            if (temp_r4 != 1) {
+        case GfxMode_1:
+            if (prevMode != 1) {
                 this->mUnk_004 = ((s32) (this->mUnk_004 + 1) >> 1);
             }
 
-            if (temp_r4 == 3) {
+            if (prevMode == GfxMode_3) {
                 func_0201a488();
             }
 
-            func_02019db0();
+            Gfx_SetupMode1();
             break;
-        case 2:
-            func_02019ea4();
+        case GfxMode_2:
+            Gfx_SetupMode2();
             break;
-        case 3:
-            if (temp_r4 == 1) {
+        case GfxMode_3:
+            if (prevMode == GfxMode_1) {
                 this->mUnk_004 *= 2;
             }
 
-            func_02019fd4();
+            Gfx_SetupMode3();
             break;
-        case 4:
-            func_0201a144();
+        case GfxMode_4:
+            Gfx_SetupMode4();
             break;
-        case 5:
-            func_0201a284();
+        case GfxMode_5:
+            Gfx_SetupMode5();
             break;
-        case 6:
-            func_0201a3b8();
+        case GfxMode_6:
+            Gfx_SetupMode6();
             break;
         default:
             break;
     }
 
-    this->mpManager->vfunc_34(this->mUnk_008, temp_r4);
+    this->mpManager->vfunc_34(this->mGfxMode, prevMode);
     this->mUnk_DFC = this->UnkCheck1();
 
-    switch (param1) {
+    switch (mode) {
         case 0:
             this->mUnk_010.func_0201c964(0x4800, 0x12000);
             break;
@@ -194,9 +194,9 @@ void UnkStruct_0204a110::func_02018eec() {
     }
 
     if (this->UnkCheck1()) {
-        this->mUnk_00C = 1;
-        this->mUnk_DFC = 0;
-        this->mUnk_E00 = 0;
+        this->mNextGfxMode = GfxMode_1;
+        this->mUnk_DFC     = 0;
+        this->mUnk_E00     = 0;
         func_0201a560(!this->mUnk_E00);
 
         this->mUnk_DF8        = 1;
@@ -220,68 +220,69 @@ void UnkStruct_0204a110::func_02018f98() {
     this->mUnk_E00 = this->mUnk_DF2.unk_00 == 1 || this->mUnk_DF2.unk_01 == 1;
     this->mUnk_DFD = false;
 
-    if (this->mUnk_DFC || this->mUnk_008 != 1) {
+    if (this->mUnk_DFC || this->mGfxMode != GfxMode_1) {
         this->mUnk_DFD = this->mUnk_DFE;
         this->mUnk_DFE = false;
     }
 
-    if ((!this->mUnk_DFC || this->mUnk_008 != 1) && this->mUnk_00C != -1 && this->mUnk_00C != this->mUnk_008) {
-        u32 temp_r1    = this->mUnk_00C;
-        this->mUnk_00C = -1;
+    if ((!this->mUnk_DFC || this->mGfxMode != GfxMode_1) && this->mNextGfxMode != GfxMode_None &&
+        this->mNextGfxMode != this->mGfxMode) {
+        GfxMode requestedMode = this->mNextGfxMode;
+        this->mNextGfxMode    = GfxMode_None;
 
-        u32 temp_r6    = this->mUnk_008;
-        this->mUnk_008 = temp_r1;
+        GfxMode prevMode = this->mGfxMode;
+        this->mGfxMode   = requestedMode;
 
-        switch (temp_r1) {
-            case 0:
-                if (temp_r6 == 1) {
+        switch (requestedMode) {
+            case GfxMode_0:
+                if (prevMode == GfxMode_1) {
                     this->mUnk_004 *= 2;
                 }
 
-                if (temp_r6 == 3) {
+                if (prevMode == GfxMode_3) {
                     func_0201a488();
                 }
 
-                func_02019d14();
+                Gfx_SetupMode0();
                 break;
-            case 1:
-                if (temp_r6 != 1) {
+            case GfxMode_1:
+                if (prevMode != GfxMode_1) {
                     this->mUnk_004 = ((this->mUnk_004 + 1) >> 1);
                 }
 
-                if (temp_r6 == 3) {
+                if (prevMode == GfxMode_3) {
                     func_0201a488();
                 }
 
-                func_02019db0();
+                Gfx_SetupMode1();
                 break;
-            case 2:
-                func_02019ea4();
+            case GfxMode_2:
+                Gfx_SetupMode2();
                 break;
-            case 3:
-                if (temp_r6 == 1) {
+            case GfxMode_3:
+                if (prevMode == GfxMode_1) {
                     this->mUnk_004 *= 2;
                 }
 
-                func_02019fd4();
+                Gfx_SetupMode3();
                 break;
-            case 4:
-                func_0201a144();
+            case GfxMode_4:
+                Gfx_SetupMode4();
                 break;
-            case 5:
-                func_0201a284();
+            case GfxMode_5:
+                Gfx_SetupMode5();
                 break;
-            case 6:
-                func_0201a3b8();
+            case GfxMode_6:
+                Gfx_SetupMode6();
                 break;
             default:
                 break;
         }
 
-        this->mpManager->vfunc_34(this->mUnk_008, temp_r6);
+        this->mpManager->vfunc_34(this->mGfxMode, prevMode);
     }
 
-    if (this->mUnk_008 == 1) {
+    if (this->mGfxMode == GfxMode_1) {
         this->mUnk_E00 = (this->mUnk_E00 | !this->mUnk_DFC) != 0;
         this->mUnk_DFC = this->mUnk_DFC == 0;
 
@@ -301,7 +302,7 @@ void UnkStruct_0204a110::func_02018f98() {
                 this->mUnk_DF8        = 0;
                 this->mUnk_DF2.unk_00 = 0;
                 this->mUnk_DF2.unk_01 = 1;
-                this->mUnk_00C        = 0;
+                this->mNextGfxMode    = GfxMode_0;
             }
         }
     } else {
@@ -400,7 +401,7 @@ void UnkStruct_0204a110::func_02019454() {
 
     data_0204af1c.func_0201a800();
 
-    if (this->mUnk_008 == 1 && this->mUnk_DFC == 0) {
+    if (this->mGfxMode == GfxMode_1 && this->mUnk_DFC == 0) {
         sp0.x = 0;
         sp0.y = 0;
         data_0204af1c.func_0201a87c(&sp0);

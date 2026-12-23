@@ -2,17 +2,16 @@
 
 #include "Animation/CellAnimObject.hpp"
 #include "Game/GameModeManager.hpp"
-#include "Item/Item.hpp"
 #include "Message/BMG.hpp"
 #include "System/SysNew.hpp"
-#include "Unknown/Common.hpp"
-#include "Unknown/UnkStruct_02049b18.hpp"
+#include "Unknown/UnkSystem2_UnkSubSystem9.hpp"
 #include "global.h"
 #include "types.h"
 
 #include <nitro/pad.h>
 
 class UnkStruct_027e0cd8_04_0C;
+class UnkSystem2_UnkSubSystem11_Derived2;
 
 class UnkTextStruct1 {
 public:

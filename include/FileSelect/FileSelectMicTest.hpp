@@ -2,6 +2,7 @@
 
 #include "Game/GameModeManager.hpp"
 #include "Unknown/Common.hpp"
+#include "Unknown/UnkSystem2_UnkSubSystem9.hpp"
 #include "global.h"
 #include "math.hpp"
 #include "types.h"

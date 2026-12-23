@@ -18,7 +18,7 @@ static const u16 data_0203e394[] = {
     0x0167, 0x2D04, 0x3D62, 0x00D0, 0x3420, 0x7D96, 0x7E7A, 0x00D0, 0x0000, 0x7FFF,
 };
 
-void func_020196fc() {
+void Gfx_Reset() {
     GX_SetGraphicsMode(1, 0, 0);
     GXS_SetGraphicsMode(0);
     G2_SetBG0Offset(0, 0);
@@ -73,7 +73,7 @@ void func_020196fc() {
     MI_CpuClearFast(HW_DB_PLTT, HW_DB_PLTT_SIZE);
 }
 
-void func_02019934(void) {
+void Gfx_InitDisplays(void) {
     func_0200e2ec();
     REG_DISP3DCNT = (REG_DISP3DCNT & ~0x3000) | 0x08;
     G3_SwapBuffers(GX_SORTMODE_0, GX_BUFFERMODE_1);
@@ -98,7 +98,7 @@ void func_02019934(void) {
     GX_SetBankForLCDC(0x100);
 }
 
-void func_02019a74(void) {
+void Gfx_ResetBGsTransform(void) {
     G2_SetBG0Offset(0, 0);
     G2_SetBG1Offset(0, 0);
     G2_SetBG2Offset(0, 0);
@@ -116,7 +116,7 @@ void func_02019a74(void) {
     G2S_SetBG3Affine(&data_027e0120, GX_LCD_SIZE_X / 2, GX_LCD_SIZE_Y / 2, 0, 0);
 }
 
-void func_02019b3c(void) {
+void Gfx_SetBGPriorities(void) {
     G2_SetBG0Priority(3);
     G2_SetBG1Priority(3);
     G2_SetBG2Priority(3);
@@ -136,7 +136,7 @@ void func_02019b3c(void) {
     G2S_SetBG3Priority(3);
 }
 
-void func_02019c4c(void) {
+void Gfx_InitBGPalette(void) {
     u16 spC[0x100];
     Vec2b sp8[2];
 
@@ -156,11 +156,11 @@ void func_02019c4c(void) {
     data_0204a110.func_02019650(&spC, (Vec2b*) sp8, (Vec2b*) sp8, 0x01, 0x4000);
 }
 
-void func_02019cec(vu32 param1, unk32 param2) {
+void Gfx_LoadSubBGPaletteEntry(vu32 param1, unk32 param2) {
     GXS_LoadBGPltt((void*) &param1, (param2 * 2) + 0x20, 2);
 }
 
-void func_02019d14(void) {
+void Gfx_SetupMode0(void) {
     GX_SetGraphicsMode(1, 0, 1);
     GX_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
     GX_ResetBankForTex();
@@ -177,10 +177,10 @@ void func_02019d14(void) {
     GX_SetBankForSubBGExtPltt(0x80);
     GX_SetBankForLCDC(0x100);
     GXS_SetVisiblePlane(0x1E);
-    func_02019b3c();
+    Gfx_SetBGPriorities();
 }
 
-void func_02019db0(void) {
+void Gfx_SetupMode1(void) {
     GX_SetGraphicsMode(1, 0, 1);
     GX_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
     GX_ResetBankForTex();
@@ -202,7 +202,7 @@ void func_02019db0(void) {
     GXS_SetVisiblePlane(0x18);
 }
 
-void func_02019ea4(void) {
+void Gfx_SetupMode2(void) {
     GX_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_128K);
     GX_ResetBankForTex();
     GX_ResetBankForObj();
@@ -230,7 +230,7 @@ void func_02019ea4(void) {
     G2S_SetBG3Priority(3);
 }
 
-void func_02019fd4(void) {
+void Gfx_SetupMode3(void) {
     GX_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_128K);
     GX_ResetBankForTex();
     GX_ResetBankForObj();
@@ -270,7 +270,7 @@ void func_02019fd4(void) {
     G2S_SetBG3Offset(0, 0);
 }
 
-void func_0201a144(void) {
+void Gfx_SetupMode4(void) {
     GX_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_128K);
     GX_ResetBankForTex();
     GX_ResetBankForObj();
@@ -308,7 +308,7 @@ void func_0201a144(void) {
     G2S_SetBG3Offset(0, 0);
 }
 
-void func_0201a284(void) {
+void Gfx_SetupMode5(void) {
     GX_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_128K);
     GX_ResetBankForTex();
     GX_ResetBankForObj();
@@ -346,7 +346,7 @@ void func_0201a284(void) {
     G2S_SetBG3Offset(0, 0);
 }
 
-void func_0201a3b8(void) {
+void Gfx_SetupMode6(void) {
     GX_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
     GX_ResetBankForTex();
     GX_ResetBankForObj();
@@ -417,7 +417,7 @@ void func_0201a560(bool doBG) {
                   0x00);
 }
 
-bool func_0201a59c(bool doBottomScreen, u32 param1) {
+bool Gfx_IsPlaneVisible(bool doBottomScreen, u32 param1) {
     if (doBottomScreen == 0) {
         switch (param1) {
             case 0:

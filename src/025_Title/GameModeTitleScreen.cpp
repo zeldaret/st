@@ -10,7 +10,7 @@
 GameModeTitleScreen::GameModeTitleScreen() {
     func_0201659c();
     gGame.func_02013370(2);
-    data_0204a110.func_ov001_020bd514(0, TitleScreenManager::Create, 0, 1);
+    data_0204a110.func_ov001_020bd514(GfxMode_0, TitleScreenManager::Create, 0, 1);
     UnkStruct_027e09a4::Create(2);
 }
 

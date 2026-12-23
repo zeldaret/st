@@ -1,7 +1,8 @@
 #pragma once
 
 #include "System/SysNew.hpp"
-#include "Unknown/Common.hpp"
+
+#include "Unknown/UnkSubStruct1.hpp"
 #include "global.h"
 #include "types.h"
 
@@ -9,6 +10,7 @@
 
 class GameModeManagerBase;
 class UnkStruct_0204a110_Sub2;
+class UnkSystem2_UnkSubSystem9;
 
 typedef GameModeManagerBase* (*GameModeMgrCreateCallback)(UnkStruct_0204a110_Sub2* param1);
 
@@ -273,13 +275,25 @@ union UnkStruct_0204a110_DF2 {
     u16 half;
 };
 
+typedef enum GfxMode {
+    /* -1 */ GfxMode_None = -1,
+    /*  0 */ GfxMode_0, // default?
+    /*  1 */ GfxMode_1, // render world on both screens (Cutscenes/ToS Altar Scene)
+    /*  2 */ GfxMode_2, // 2D on both screens (boot logo, file select)
+    /*  3 */ GfxMode_3, // used for collection screen (only this?)
+    /*  4 */ GfxMode_4, // used for contact mode (only this?)
+    /*  5 */ GfxMode_5,
+    /*  6 */ GfxMode_6, // disables top screen icons
+    /*  7 */ GfxMode_Max,
+} GfxMode;
+
 class UnkStruct_0204a110 {
 public:
     /* 000 */ unk32 mUnk_000;
     /* 004 */ u16 mUnk_004;
     /* 004 */ unk16 mUnk_006;
-    /* 008 */ unk32 mUnk_008;
-    /* 00C */ unk32 mUnk_00C;
+    /* 008 */ GfxMode mGfxMode;     // current gfx mode
+    /* 00C */ GfxMode mNextGfxMode; // next gfx mode, to request a new mode
     /* 010 */ UnkStruct_0204a110_Sub2 mUnk_010;
     /* 370 */ UnkStruct_0204a110_Sub3 mUnk_370;
     /* 794 */ UnkStruct_0204a110_Sub4 mUnk_794;
@@ -325,14 +339,14 @@ public:
 
     const BOOL UnkCheck1() const {
         if (this->mUnk_DFD) {
-            return this->mUnk_008 != 1;
+            return this->mGfxMode != GfxMode_1;
         }
 
-        return this->mUnk_008 == 1;
+        return this->mGfxMode == GfxMode_1;
     }
 
     const u16 UnkInline1() const {
-        if (this->mUnk_008 == 1) {
+        if (this->mGfxMode == GfxMode_1) {
             return this->mUnk_004 * 2;
         }
 
@@ -350,9 +364,9 @@ public:
     void func_02018be0(unk32 param1);
     void func_02018c2c();
     void func_02018c78(unk32 param1);
-    void func_02018c90(unk32 param1);
+    void func_02018c90(GfxMode mode);
     void func_02018d34();
-    void func_02018d78(unk32 param1);
+    void func_02018d78(GfxMode mode);
     void func_02018eec();
     void func_02018f98();
     void func_020195a0(const char* param1, unk32 param2, unk32 param3, unk32 param4);
@@ -376,7 +390,7 @@ public:
     static s16 func_020196b0(s16 param1);
 
     // overlay 1
-    void func_ov001_020bd514(unk32 param1, GameModeMgrCreateCallback createCallback, bool param3, bool param4);
+    void func_ov001_020bd514(GfxMode mode, GameModeMgrCreateCallback createCallback, bool param3, bool param4);
     void func_ov001_020bd58c(void);
     void func_ov001_020bd5b0(void);
     void func_ov001_020bd638(void);
@@ -388,3 +402,26 @@ public:
 };
 
 extern UnkStruct_0204a110 data_0204a110;
+
+void Gfx_Reset();
+void Gfx_InitDisplays();
+void Gfx_ResetBGsTransform();
+void Gfx_SetBGPriorities();
+void Gfx_InitBGPalette();
+void Gfx_LoadSubBGPaletteEntry(vu32 param1, unk32 param2);
+void Gfx_SetupMode0();
+void Gfx_SetupMode1();
+void Gfx_SetupMode2();
+void Gfx_SetupMode3();
+void Gfx_SetupMode4();
+void Gfx_SetupMode5();
+void Gfx_SetupMode6();
+void func_0201a488();
+void func_0201a4d8(BOOL doBottomToTop);
+void func_0201a51c(BOOL doBottomToTop);
+void func_0201a560(bool doBG);
+bool Gfx_IsPlaneVisible(bool doBottomScreen, u32 param1);
+u16 func_0201a710(unk16);
+void func_0201a728(s32 param1, s32 param2, s8* param3);
+void func_0201a76c(s32 param1, s32 param2, s8* param3, s8* arg3);
+void func_0201a7b8();

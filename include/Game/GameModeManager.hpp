@@ -5,6 +5,7 @@
 #include "Player/TouchControl.hpp"
 #include "System/SysNew.hpp"
 #include "Unknown/UnkStruct_02049b18.hpp"
+#include "Unknown/UnkStruct_0204a110.hpp"
 #include "input.hpp"
 #include "math.hpp"
 #include "types.h"
@@ -169,7 +170,7 @@ public:
     /* 28 */ virtual void vfunc_28(unk8* param1);
     /* 2C */ virtual void DrawUI(unk8* param1);
     /* 30 */ virtual void vfunc_30(unk32 param1);
-    /* 34 */ virtual void vfunc_34(unk32 param1, unk32 param2);
+    /* 34 */ virtual void vfunc_34(GfxMode mode, GfxMode prevMode);
 
     static GameModeManagerBase* Create(UnkStruct_0204a110_Sub2* param1);
 };

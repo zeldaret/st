@@ -79,7 +79,7 @@ void GameModeManagerBase::vfunc_30(unk32 param1) {
     }
 }
 
-void GameModeManagerBase::vfunc_34(unk32 param1, unk32 param2) {}
+void GameModeManagerBase::vfunc_34(GfxMode mode, GfxMode prevMode) {}
 
 struct UnkStruct3 {
     unk32 mUnk_00;
@@ -223,7 +223,7 @@ bool GameModeManagerBase::func_02018b90(GameModeManagerBase_104* param1, unk8* p
         return true;
     }
 
-    if (data_0204a110.mUnk_008 == 1 && param2[1] == 0) {
+    if (data_0204a110.mGfxMode == GfxMode_1 && param2[1] == 0) {
         return false;
     }
 

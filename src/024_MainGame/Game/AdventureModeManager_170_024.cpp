@@ -50,7 +50,7 @@ void AdventureModeManager_170::vfunc2_0C(unk32 param1) {
 }
 
 void AdventureModeManager_170::vfunc_54(unk32 param1, unk32 param2) {
-    if (data_0204a110.mUnk_008 == 1) {
+    if (data_0204a110.mGfxMode == GfxMode_1) {
         data_0204a110.mUnk_DFE = true;
     }
 
