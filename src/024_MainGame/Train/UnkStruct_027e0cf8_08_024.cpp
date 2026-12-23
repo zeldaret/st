@@ -1,4 +1,5 @@
 #include "CommonFuncs.hpp"
+#include "Unknown/Common.hpp"
 #include "Unknown/UnkStruct_027e0cf8.hpp"
 
 #include <nitro/mi.h>
@@ -65,7 +66,7 @@ UnkStruct_027e0cf8_08::~UnkStruct_027e0cf8_08() {
 
 void UnkStruct_027e0cf8_08::func_ov024_020d32b4(unk8* param1) {
     this->mUnk_000->func_ov024_020d072c(param1);
-    func_02019cec(this->mUnk_268, 0x0F);
+    Gfx_LoadSubBGPaletteEntry(this->mUnk_268, 0x0F);
 }
 
 void UnkStruct_027e0cf8_08::func_ov024_020d32d8() {

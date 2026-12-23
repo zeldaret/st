@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Item/Item.hpp"
 #include "Player/PlayerActorBase.hpp"
 #include "RefStruct.hpp"
 #include "Unknown/UnkStruct_027e09a4.hpp"

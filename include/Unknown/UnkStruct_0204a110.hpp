@@ -1,7 +1,8 @@
 #pragma once
 
 #include "System/SysNew.hpp"
-#include "Unknown/Common.hpp"
+
+#include "Unknown/UnkSubStruct1.hpp"
 #include "global.h"
 #include "types.h"
 
@@ -9,6 +10,7 @@
 
 class GameModeManagerBase;
 class UnkStruct_0204a110_Sub2;
+class UnkSystem2_UnkSubSystem9;
 
 typedef GameModeManagerBase* (*GameModeMgrCreateCallback)(UnkStruct_0204a110_Sub2* param1);
 
@@ -66,7 +68,9 @@ public:
 
     // main
     void func_0201c890(unk32 param1, unk32 param2, bool param3, bool param4, bool param5);
+    void func_0201c964(unk32 param1, unk32 param2);
     void func_0201ca28(unk32 param1);
+    void func_0201ca34();
 
     // overlay 1
     void func_ov001_020bd7c0();
@@ -99,6 +103,9 @@ public:
     /* 424 */
 
     UnkStruct_0204a110_Sub3();
+
+    // main
+    void func_0201c804();
 };
 
 class UnkStruct_0204a110_Sub4 {
@@ -106,6 +113,11 @@ public:
     /* 00 */ unk32 mUnk_00;
 
     UnkStruct_0204a110_Sub4();
+
+    // main
+    void func_0201cdd8();
+    void func_0201ce60(unk32 param1, unk32 param2, unk32 param3, s32 param4, u8 param5);
+    void func_0201cea0(void* param1, Vec2b* param2, Vec2b* param3, u8 param4, s32 param5);
 };
 
 class UnkStruct_0204a110_Sub5 {
@@ -115,9 +127,13 @@ public:
 
     UnkStruct_0204a110_Sub5();
 
+    // main
+    void func_0201c460();
     void func_0201c494(unk32 param1);
+    void func_0201c4a8();
     void func_0201c4d8(unk32 param1, unk32 param2, unk32 param3);
     void func_0201c504(unk32 param1, unk32 param2, unk32 param3, unk32 param4);
+    void func_0201c530(unk8* param1);
 };
 
 class UnkStruct_0204a110_Sub6 {
@@ -183,17 +199,20 @@ public:
 
     UnkStruct_0204a110_Sub7();
 
-    void func_0201db14(unk32 param1, unk32 param2, Vec2s* param3, Vec2s* param4, unk32 param5, unk32 param6);
-    void func_0201dd58(unk32 param1, unk32 param2);
-    void func_0201dc10(s16* param1, unk32 param2, unk32 param3);
+    // main
     void func_0201d628();
+    void func_0201d79c();
+    void func_0201da4c();
+    void func_0201db14(unk32 param1, unk32 param2, Vec2s* param3, Vec2s* param4, unk32 param5, unk32 param6);
+    void func_0201dc10(s16* param1, unk32 param2, unk32 param3);
+    void func_0201dd58(unk32 param1, unk32 param2);
 };
 
 class UnkStruct_0204a110_Sub8 {
 public:
     /* 00 */ unk32 mUnk_00;
     /* 04 */ unk32 mUnk_04;
-    /* 08 */ unk8 mUnk_08;
+    /* 08 */ bool mUnk_08;
     /* 08 */ unk8 mUnk_09;
     /* 08 */ unk8 mUnk_0A;
     /* 08 */ unk8 mUnk_0B;
@@ -206,7 +225,10 @@ public:
     UnkStruct_0204a110_Sub8();
 
     void func_0201de24(void);
+    void func_0201e0e4();
+    void func_0201e258();
     void func_0201e588(unk32 param1, unk32 param2, unk32 param3, unk32 param4, unk32 param5);
+    void func_0201e610(unk32 param1, unk32 param2, unk32 param3, unk32 param4, unk32 param5, unk32 param6);
     void func_0201e698(void);
 };
 
@@ -245,13 +267,33 @@ struct UnkStruct_func_02019580 {
     /* 06 */
 };
 
+union UnkStruct_0204a110_DF2 {
+    struct {
+        s8 unk_00;
+        s8 unk_01;
+    };
+    u16 half;
+};
+
+typedef enum GfxMode {
+    /* -1 */ GfxMode_None = -1,
+    /*  0 */ GfxMode_0, // default?
+    /*  1 */ GfxMode_1, // render world on both screens (Cutscenes/ToS Altar Scene)
+    /*  2 */ GfxMode_2, // 2D on both screens (boot logo, file select)
+    /*  3 */ GfxMode_3, // used for collection screen (only this?)
+    /*  4 */ GfxMode_4, // used for contact mode (only this?)
+    /*  5 */ GfxMode_5,
+    /*  6 */ GfxMode_6, // disables top screen icons
+    /*  7 */ GfxMode_Max,
+} GfxMode;
+
 class UnkStruct_0204a110 {
 public:
     /* 000 */ unk32 mUnk_000;
     /* 004 */ u16 mUnk_004;
     /* 004 */ unk16 mUnk_006;
-    /* 008 */ unk32 mUnk_008;
-    /* 00C */ unk32 mUnk_00C;
+    /* 008 */ GfxMode mGfxMode;     // current gfx mode
+    /* 00C */ GfxMode mNextGfxMode; // next gfx mode, to request a new mode
     /* 010 */ UnkStruct_0204a110_Sub2 mUnk_010;
     /* 370 */ UnkStruct_0204a110_Sub3 mUnk_370;
     /* 794 */ UnkStruct_0204a110_Sub4 mUnk_794;
@@ -267,15 +309,20 @@ public:
     /* DDC */ UnkStruct_0204a110_Sub8 mUnk_DDC;
     /* DEC */ GameModeManagerBase* mpManager;
     /* DF0 */ u16 mUnk_DF0;
-    /* DF2 */ s8 mUnk_DF2;
-    /* DF3 */ unk8 mUnk_DF3;
+    /* DF2 */ union {
+        UnkStruct_0204a110_DF2 mUnk_DF2;
+        struct {
+            unk8 unk_DF2;
+            unk8 unk_DF3;
+        };
+    };
     /* DF4 */ unk32 mUnk_DF4;
     /* DF8 */ unk32 mUnk_DF8;
-    /* DFC */ unk8 mUnk_DFC;
-    /* DFD */ unk8 mUnk_DFD;
+    /* DFC */ bool mUnk_DFC;
+    /* DFD */ bool mUnk_DFD;
     /* DFE */ bool mUnk_DFE;
-    /* DFF */ unk8 mUnk_DFF;
-    /* E00 */ unk8 mUnk_E00;
+    /* DFF */ bool mUnk_DFF;
+    /* E00 */ bool mUnk_E00;
     /* E00 */ unk8 mUnk_E01;
     /* E02 */ unk16 mUnk_E02;
     /* E04 */ unk16 mUnk_E04;
@@ -290,6 +337,22 @@ public:
         return &this->mUnk_DDC;
     }
 
+    const BOOL UnkCheck1() const {
+        if (this->mUnk_DFD) {
+            return this->mGfxMode != GfxMode_1;
+        }
+
+        return this->mGfxMode == GfxMode_1;
+    }
+
+    const u16 UnkInline1() const {
+        if (this->mGfxMode == GfxMode_1) {
+            return this->mUnk_004 * 2;
+        }
+
+        return this->mUnk_004;
+    }
+
     UnkStruct_0204a110();
 
     // itcm
@@ -301,12 +364,13 @@ public:
     void func_02018be0(unk32 param1);
     void func_02018c2c();
     void func_02018c78(unk32 param1);
-    void func_02018c90(unk32 param1);
+    void func_02018c90(GfxMode mode);
     void func_02018d34();
-    void func_02018d78(unk32 param1);
+    void func_02018d78(GfxMode mode);
+    void func_02018eec();
     void func_02018f98();
     void func_020195a0(const char* param1, unk32 param2, unk32 param3, unk32 param4);
-    void func_0201967c(unk32 param2, unk32 param3, unk32 param4, unk32 param5, unk32 param6);
+    void func_0201967c(unk32 param1, unk32 param2, unk32 param3, unk32 param4, unk32 param5);
     void func_02019538(unk32 param1, s16 param2);
     bool func_02019300(unk32 param1);
     bool func_02019340(unk32 param1);
@@ -317,11 +381,16 @@ public:
     bool func_02019514();
     void func_02019528();
     bool func_02019548();
+    void func_02019558(unk32 param1, unk32 param2, unk32 param3, unk32 param4, unk32 param5) const;
     UnkStruct_func_02019580* func_02019580(s16 param1, unk32 param2);
     UnkStruct_func_02019590* func_02019590(unk16 param1, unk32 param2);
+    void func_02019624(unk32 param1, unk32 param2, unk32 param3, s32 param4, u8 param5);
+    void func_02019650(void* param1, Vec2b* param2, Vec2b* param3, u8 param4, s32 param5);
+
+    static s16 func_020196b0(s16 param1);
 
     // overlay 1
-    void func_ov001_020bd514(unk32 param1, GameModeMgrCreateCallback createCallback, bool param3, bool param4);
+    void func_ov001_020bd514(GfxMode mode, GameModeMgrCreateCallback createCallback, bool param3, bool param4);
     void func_ov001_020bd58c(void);
     void func_ov001_020bd5b0(void);
     void func_ov001_020bd638(void);
@@ -333,3 +402,26 @@ public:
 };
 
 extern UnkStruct_0204a110 data_0204a110;
+
+void Gfx_Reset();
+void Gfx_InitDisplays();
+void Gfx_ResetBGsTransform();
+void Gfx_SetBGPriorities();
+void Gfx_InitBGPalette();
+void Gfx_LoadSubBGPaletteEntry(vu32 param1, unk32 param2);
+void Gfx_SetupMode0();
+void Gfx_SetupMode1();
+void Gfx_SetupMode2();
+void Gfx_SetupMode3();
+void Gfx_SetupMode4();
+void Gfx_SetupMode5();
+void Gfx_SetupMode6();
+void func_0201a488();
+void func_0201a4d8(BOOL doBottomToTop);
+void func_0201a51c(BOOL doBottomToTop);
+void func_0201a560(bool doBG);
+bool Gfx_IsPlaneVisible(bool doBottomScreen, u32 param1);
+u16 func_0201a710(unk16);
+void func_0201a728(s32 param1, s32 param2, s8* param3);
+void func_0201a76c(s32 param1, s32 param2, s8* param3, s8* arg3);
+void func_0201a7b8();

@@ -61,12 +61,24 @@ inline void GX_SetPower(u32 value) {
     REG_POWER_CNT = (REG_POWER_CNT & ~GX_POWER_ALL) | (value);
 }
 
+static inline GXDispSelect GX_GetDispSelect() {
+    return (GXDispSelect) ((REG_POWER_CNT & REG_GX_POWCNT_DSEL_MASK) >> REG_GX_POWCNT_DSEL_SHIFT);
+}
+
 static inline void GX_SetDispSelect(GXDispSelect sel) {
     REG_POWER_CNT = (REG_POWER_CNT & ~REG_GX_POWCNT_DSEL_MASK) | (sel << REG_GX_POWCNT_DSEL_SHIFT);
 }
 
 inline u16 GX_GetVCount(void) {
     return REG_VCOUNT;
+}
+
+static inline s32 GX_GetVisiblePlane() {
+    return (REG_DISPCNT & 0x1f00) >> 8;
+}
+
+static inline s32 GXS_GetVisiblePlane() {
+    return (REG_DISPCNT_SUB & 0x1f00) >> 8;
 }
 
 inline void GX_SetVisiblePlane(s32 plane) {

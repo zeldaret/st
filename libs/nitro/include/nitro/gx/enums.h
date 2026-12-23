@@ -63,8 +63,8 @@ typedef enum GXDispMode {
 } GXDispMode;
 
 typedef enum GXDispSelect {
-    GX_DISP_SELECT_SUB_MAIN = 0x00,
-    GX_DISP_SELECT_MAIN_SUB = 0x01,
+    GX_DISP_SELECT_SUB_MAIN = 0x00, // move top screen to bottom screen
+    GX_DISP_SELECT_MAIN_SUB = 0x01, // move bottom screen to top screen
 } GXDispSelect;
 
 typedef enum GXLightMask {

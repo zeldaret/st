@@ -47,7 +47,7 @@ void Game::func_02013214(void) {
     GXS_SetMasterBrightness(-0x10);
     GX_DispOn();
     GXS_DispOn();
-    func_020196fc();
+    Gfx_Reset();
     data_02049b18.func_02013768();
     GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
     gHeapManager.DestroyExecWorkHeap();
@@ -106,7 +106,7 @@ void Game::Run() {
                     delete this->mpCurrentGameMode;
                 }
 
-                func_020196fc();
+                Gfx_Reset();
                 data_02049b18.func_02013768();
                 this->mFrameCounter = REG_FRAME_COUNTER;
 

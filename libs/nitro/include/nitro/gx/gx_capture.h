@@ -56,7 +56,7 @@ typedef enum GXCaptureSrcB {
 
 static inline void GX_SetCapture(GXCaptureSize sz, GXCaptureMode mode, GXCaptureSrcA srcA, GXCaptureSrcB srcB,
                                  GXCaptureDest dest, s32 eva, s32 evb) {
-    REG_DISPCAPCNT = (mode << REG_GX_DISPCAPCNT_MOD_SHIFT) | (srcB << REG_GX_DISPCAPCNT_SRCB_SHIFT) |
+    REG_DISPCAPCNT = REG_GX_DISPCAPCNT_E_MASK | (mode << REG_GX_DISPCAPCNT_MOD_SHIFT) | (srcB << REG_GX_DISPCAPCNT_SRCB_SHIFT) |
                      (srcA << REG_GX_DISPCAPCNT_SRCA_SHIFT) | (sz << REG_GX_DISPCAPCNT_WSIZE_SHIFT) |
                      (dest << REG_GX_DISPCAPCNT_DEST_SHIFT) | (evb << REG_GX_DISPCAPCNT_EVB_SHIFT) |
                      (eva << REG_GX_DISPCAPCNT_EVA_SHIFT);

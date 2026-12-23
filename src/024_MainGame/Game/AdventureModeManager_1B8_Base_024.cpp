@@ -49,7 +49,7 @@ void AdventureModeManager_1B8_Base::func_ov024_020d0698() {
 }
 
 void AdventureModeManager_1B8_Base::func_ov024_020d06d0() {
-    if (this->mIsTopScreen && data_0204a110.mUnk_008 == 1) {
+    if (this->mIsTopScreen && data_0204a110.mGfxMode == GfxMode_1) {
         return;
     }
 
@@ -325,7 +325,7 @@ void AdventureModeManager_1B8_Base::TryLoadBGChar(void* ptr, u32 offset, u32 siz
             default:
                 break;
         }
-    } else if (data_0204a110.mUnk_008 != 1) {
+    } else if (data_0204a110.mGfxMode != GfxMode_1) {
         switch (this->mBGType) {
             case 0:
                 GXS_LoadBG0Char(ptr, offset, size);

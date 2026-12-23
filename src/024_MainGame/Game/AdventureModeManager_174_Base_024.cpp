@@ -42,8 +42,8 @@ void AdventureModeManager_174_Base::func_ov024_020c88f0() {
     data_027e095c->func_ov000_020592a0();
     data_ov000_020b504c.func_ov000_02067bf0()->vfunc_18(1);
     data_0204a110.func_02019528();
-    this->mUnk_34 = data_0204a110.mUnk_008;
-    data_0204a110.func_02018d78(3);
+    this->mUnk_34 = data_0204a110.mGfxMode;
+    data_0204a110.func_02018d78(GfxMode_3);
     data_0204a088->func_ov000_02061248();
 
     if (data_0204a110.mUnk_DF4 == 0) {
@@ -108,7 +108,7 @@ void AdventureModeManager_174_Base::func_ov024_020c8b2c() {
 
     GetAdventureModeManager()->func_ov024_020c53e8();
     data_0204a110.func_02019528();
-    data_0204a110.func_02018d78(0);
+    data_0204a110.func_02018d78(GfxMode_0);
 
     if (this->mUnk_34 == 1) {
         data_0204a110.mUnk_DFE = true;

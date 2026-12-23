@@ -2,17 +2,16 @@
 
 #include "Animation/CellAnimObject.hpp"
 #include "Game/GameModeManager.hpp"
-#include "Item/Item.hpp"
 #include "Message/BMG.hpp"
 #include "System/SysNew.hpp"
-#include "Unknown/Common.hpp"
-#include "Unknown/UnkStruct_02049b18.hpp"
+#include "Unknown/UnkSystem2_UnkSubSystem9.hpp"
 #include "global.h"
 #include "types.h"
 
 #include <nitro/pad.h>
 
 class UnkStruct_027e0cd8_04_0C;
+class UnkSystem2_UnkSubSystem11_Derived2;
 
 class UnkTextStruct1 {
 public:
@@ -379,11 +378,14 @@ public:
     unk32 func_ov000_020682c0(unk32 param1);
     void func_ov000_02067f5c(unk32 param1);
     bool func_ov000_02067f88(unk32 param1, unk32 param2);
-    UnkStruct_ov000_020b504c_Sub4_00* func_ov000_02067bf0();
     void func_ov000_02067b20();
+    void func_ov000_02067b60();
+    UnkStruct_ov000_020b504c_Sub4_00* func_ov000_02067bf0();
+    void func_ov000_02067c00(unk32 param1);
+    void func_ov000_02067c98(unk8* param1);
+    void func_ov000_02067c9c(unk8* param1);
     void func_ov000_02068068(unk32 param1);
     bool func_ov000_0206807c(unk32 param1, void* param2);
-    void func_ov000_02067b60();
 
     // overlay 1
     void func_ov001_020be504(void);

@@ -442,7 +442,7 @@ void SysFault::ShowError(ErrorType error) {
     gHWController.ForceEnableHW(SysHWType_BottomScreen);
     gHWController.ForceEnableHW(SysHWType_TopScreen);
     gHWController.ForceEnableHW(SysHWType_LCD);
-    func_020196fc();
+    Gfx_Reset();
     GX_SetBankForBG(2);
     GX_SetBankForSubBG(4);
     GX_SetBankForLCDC(0x100);

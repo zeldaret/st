@@ -1,6 +1,6 @@
 #pragma once
 
-#include "global.h"
+#include "Unknown/UnkStruct_0204a110.hpp"
 #include "types.h"
 
 #include "Save/AdventureFlags.hpp"
@@ -70,7 +70,7 @@ struct CutsceneParamsEntry {
     /* 0E */ u16 mUnk_0E;
     /* 10 */ AdventureFlag_Half mFlag;
     /* 12 */ unk16 mUnk_12; // pad?
-    /* 14 */ u32 mUnk_14;
+    /* 14 */ GfxMode mGfxMode;
     /* 18 */ u32 mUnk_18;
     /* 1C */
 };
