@@ -4,6 +4,7 @@
 
 #include "MapObject/MapObject.hpp"
 #include "MapObject/MapObjectProfile.hpp"
+#include "MapObject/MapObject_10_Pot.hpp"
 #include "global.h"
 #include "types.h"
 
@@ -25,6 +26,10 @@ public:
     void func_ov094_02171604(void);
     void func_ov094_02171674(void);
     void func_ov094_02171694(void);
+};
+
+class MapObjectProfileUnkWDST_Base_D4 : public MapObject_10_Pot {
+public:
 };
 
 class MapObjectProfileUnkWLMP : public MapObjectProfile {

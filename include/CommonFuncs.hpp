@@ -218,6 +218,8 @@ void func_ov000_0205f6e4(VecFx32*, VecFx32*);
 bool func_ov000_0205f7d4(VecFx32*, VecFx32*, VecFx32*);
 void func_ov000_0205f8e8(Sphere*, MtxFx33*);
 void func_ov000_02062e44(Vec2s* param1, void* param2);
+void func_ov000_02065f14(void*, unk32, unk32);
+void func_ov000_02065f44(void*, unk32, unk32);
 void* func_ov000_02066294();
 unk32 func_ov000_02068504(int);
 void func_ov000_02072344(u16*, UnkStruct_027e09ac_14*);

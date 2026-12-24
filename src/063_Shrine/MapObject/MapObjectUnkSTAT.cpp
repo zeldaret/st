@@ -152,7 +152,7 @@ void MapObjectUnkSTAT::func_ov063_0215f7ac(void) {
             stackStruct.mUnk_00 = 0x80;
             stackStruct.mUnk_3A = 7;
             stackStruct.mUnk_3B = 7;
-            stackStruct.mUnk_18 = *func_ov000_02077590(1);
+            stackStruct.mUnk_18.Copy(1);
             stackStruct.mUnk_38 |= 0x80;
             VecFx32_Copy(&mPos, &stackStruct.mUnk_0C);
 

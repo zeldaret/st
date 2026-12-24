@@ -2747,7 +2747,7 @@ _ZN14StaticInstanceI18UnkStruct_02049b18E9sInstanceE kind:bss addr:0x02049b18
 _ZN14StaticInstanceI18UnkStruct_02049b74E9sInstanceE kind:bss addr:0x02049b74
 data_02049b7c kind:bss addr:0x02049b7c
 _ZN14StaticInstanceI18UnkStruct_02049b80E9sInstanceE kind:bss addr:0x02049b80
-_ZN14StaticInstanceI14OverlayManagerE9sInstanceE kind:bss(size=1) addr:0x02049ba0
+_ZN14StaticInstanceI14OverlayManagerE9sInstanceE kind:bss(size=0x1) addr:0x02049ba0
 _ZGVN14StaticInstanceI14OverlayManagerE9sInstanceE kind:bss addr:0x02049ba4
 data_02049ba8 kind:bss addr:0x02049ba8
 _ZN14StaticInstanceI7SysTimeE9sInstanceE kind:bss addr:0x02049bac

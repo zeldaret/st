@@ -5,6 +5,9 @@
     .data       start:0x020b1940 end:0x020b4ea0 kind:data align:32
     .bss        start:0x020b4ea0 end:0x020b6500 kind:bss align:32
 
+src/000_Second/data_020aa88c.cpp:
+    .rodata     start:0x020aa86c end:0x020aaa74
+
 src/000_Second/Game/GameModeManagerBase_104_0C.cpp:
     complete
     .text       start:0x02061a6c end:0x02061ac4
@@ -94,9 +97,6 @@ src/000_Second/MapObject/MapObject.cpp:
     complete
     .text       start:0x0209cfc0 end:0x0209d6e0
     .data       start:0x020b3568 end:0x020b35a8
-
-src/000_Second/data_020aa88c.cpp:
-    .rodata     start:0x020aa86c end:0x020aaa74
 
 src/000_Second/MapObject/MapObjectSwitchStep.cpp:
     .text       start:0x0209dcc0 end:0x0209e3d8
