@@ -703,7 +703,39 @@ void MapObjectUnkWDST::vfunc_14(unk32 param1) {
     data_027e09b4->func_ov017_020c0a30(&vec2, 0x800, 0x800, ret, 0xC);
 }
 
-void MapObjectUnkWDST::func_ov094_021731e4(VecFx32* param1, MapObjectUnkWDST* param2, unk32 param3) {}
+// non-matching
+void MapObjectUnkWDST::func_ov094_021731e4(VecFx32* param1, MapObjectUnkWDST* param2, unk32 param3) {
+    // INFO: This function is mainly a duplicate of a part of MapObjectUnkSTAT::func_ov063_0215f7ac (inside if (30 < counter &&
+    // counter < 50)).
+    // It appears to be the same code indeed, except for the last VecFx_Init part where there are FX_MUL here.
+    // The function does not match at all, but the logic looks right as is.
+    u32 randomVal  = gRandom.Next32(0x15);
+    s32 gRandomVal = ((u32*) gRandom.mRandomValue)[0];
+    func_02039d60((s32) (randomVal - 10) * 0.004f, 0);
+
+    fx32 z;
+    // if (((s32) gRandom.mRandomValue[0]) >= 0) {
+    // bls on gRandomVal (u32)
+    if (gRandomVal >= 0) {
+        z = func_0203ab58(0x3F000000, (s32) (gRandom.Next32(0x15) - 10) * 0.004f * 4096.0f);
+    } else {
+        z = func_0203ad88((s32) (gRandom.Next32(0x15) - 10) * 0.004f * 4096.0f, 0x3F000000);
+    }
+    z = FX_MUL(z, param3);
+
+    func_02039d60((s32) (gRandom.Next32(0x15) - 10) * 0.004f, 0);
+    gRandomVal = ((u32*) gRandom.mRandomValue)[0];
+
+    fx32 x;
+    if (gRandomVal >= 0) {
+        x = func_0203ab58(0x3F000000, (s32) (gRandom.Next32(0x15) - 10) * 0.004f * 4096.0f);
+    } else {
+        x = func_0203ad88((s32) (gRandom.Next32(0x15) - 10) * 0.004f * 4096.0f, 0x3F000000);
+    }
+    x = FX_MUL(x, param3);
+
+    VecFx32_Init(x, 0, z, param1);
+}
 
 unk32 MapObjectUnkWDST::func_ov094_02173464(void) {
 
