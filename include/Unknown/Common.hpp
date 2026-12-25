@@ -49,6 +49,7 @@ struct UnkStruct_ov019_020d24c8_28_258_00_Derived1 : public UnkStruct_ov019_020d
     }
 };
 
+// UnkAnimStruct2?
 class UnkStruct_ov019_020d24c8_28_258 : public UnkStruct_ov019_020d24c8_28_258_00 {
 public:
     /* 08 */ unk16 mUnk_08;
@@ -1189,7 +1190,7 @@ bool func_02015d18(unk32 param1, wchar_t* param2, unk32 param3);
 bool func_02015dec(unk32 param1, wchar_t* param2, unk32 param3);
 void func_02015ea8(u32 resourceId, char* param2);
 fx32 func_02015ef8(GXOBJVRamModeChar mode);
-void func_02015f74(bool doSub, GXOamAttr* oam, unk32 param2, unk32 param3);
+void func_02015f74(BOOL doSub, GXOamAttr* oam, unk32 param2, unk32 param3);
 bool func_02016004(const Vec2s* pPos, s32 param2);
 bool func_02016028(GXOamShape shape, const Vec2s* param2);
 void func_0201615c(Vec2s* param1, unk16 param2, unk32 param3);

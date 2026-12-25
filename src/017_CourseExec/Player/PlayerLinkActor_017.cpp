@@ -319,7 +319,7 @@ void PlayerLinkActor::func_ov017_020bdf48(s8* param1, unk32 param2, void* param3
         }
 
         if (param4 != 0) {
-            data_0204af1c.func_0201aa44(param4, &sp8, param2, param3);
+            data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258*) param4, &sp8, param2, param3);
         }
 
         if (this->mUnk_0B9 != 0) {

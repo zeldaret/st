@@ -167,7 +167,7 @@ void UnkTitleCardSystem1::func_ov024_020cb654(unk8* param1, UnkDataStruct1* para
     func_0201e8d4(pSp24, &this->mUnk_064);
     Vec2s_Add(pSp24, &sp20, &sp34);
 
-    data_0204af1c.func_0201aa44(&this->mUnk_030, &sp34, 1, (void*) param2);
+    data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258*) &this->mUnk_030, &sp34, 1, (void*) param2);
     s16 unk_056 = this->mUnk_048.mUnk_0E.x;
 
     Vec2s sp18;
@@ -189,7 +189,7 @@ void UnkTitleCardSystem1::func_ov024_020cb654(unk8* param1, UnkDataStruct1* para
     Vec2s_OffsetAdd(pSp14, &sp10, &offset, &sp30);
 
     while (true) {
-        data_0204af1c.func_0201aa44(&this->mUnk_018, &sp30, 1, (void*) param2);
+        data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258*) &this->mUnk_018, &sp30, 1, (void*) param2);
         s16 step_x = this->mUnk_018.mUnk_0E.x;
 
         var_r7 -= step_x;
@@ -211,7 +211,7 @@ void UnkTitleCardSystem1::func_ov024_020cb654(unk8* param1, UnkDataStruct1* para
     func_0201e8d4(pSpC, &this->mUnk_064);
     Vec2s_Add(pSpC, &sp8, &sp2C);
 
-    data_0204af1c.func_0201aa44(&this->mUnk_048, &sp2C, 1, (void*) param2);
+    data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258*) &this->mUnk_048, &sp2C, 1, (void*) param2);
 
     if (this->vfunc_14()) {
         Vec2s sp4;

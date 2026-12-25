@@ -1604,13 +1604,13 @@ void FileSelectMain::func_ov019_020cb324() {
     s16 temp_y1 = this->mUnk_1144.mUnk_5C.y + sStack_18.y;
     local_30.x  = temp_x1;
     local_30.y  = temp_y1;
-    data_0204af1c.func_0201aad0(&this->mUnk_1144, (void*) &local_30, 0, &auStack_24);
+    data_0204af1c.func_0201aad0(&this->mUnk_1144, &local_30, 0, &auStack_24);
 
     s16 temp_x2 = this->mUnk_155C.mUnk_5C.x + sStack_1c.x;
     s16 temp_y2 = this->mUnk_155C.mUnk_5C.y + sStack_1c.y;
     local_34.x  = temp_x2;
     local_34.y  = temp_y2;
-    data_0204af1c.func_0201aad0(&this->mUnk_155C, (void*) &local_34, 0, &auStack_24);
+    data_0204af1c.func_0201aad0(&this->mUnk_155C, &local_34, 0, &auStack_24);
 }
 
 void FileSelectMain::func_ov019_020cb4bc() {

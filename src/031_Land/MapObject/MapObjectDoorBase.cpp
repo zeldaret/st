@@ -530,7 +530,7 @@ void MapObjectDoorBase::func_ov031_020fcb78(s8* param1) {
         sp8.mUnk_05 = -1;
         sp8.mUnk_06 |= 0x01;
         sp8.mUnk_00 = &m;
-        data_0204af1c.func_0201aa44(&data_ov031_02117204, &sp10, 2, &sp8);
+        data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258*) &data_ov031_02117204, &sp10, 2, &sp8);
     }
 }
 

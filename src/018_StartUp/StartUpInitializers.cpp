@@ -188,7 +188,7 @@ UnkStruct_0204e640::UnkStruct_0204e640() {
 }
 
 UnkStruct_0204af1c::UnkStruct_0204af1c() {
-    MI_CpuFill16(0, (u16*) this->mUnk_2920, sizeof(this->mUnk_2920));
+    MI_CpuFill16(0, &this->mUnk_2920, sizeof(this->mUnk_2920));
 
     for (u32 i = 0; i < ARRAY_LEN(this->mUnk_0000); i++) {
         this->mUnk_0000[i].func_0201af10(i);

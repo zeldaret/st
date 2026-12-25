@@ -53,7 +53,11 @@ typedef enum GXOamColorMode {
 #define GX_OAM_COLOR_16 0xf
 
 typedef struct GXOamAttr {
-    u32 attr01;
+    union {
+        u32 attr01;
+        u32 attr01_08 : 8;
+        u8 attr01b;
+    };
     union {
         u16 attr2;
         u32 attr23;
@@ -151,11 +155,14 @@ static inline void G2_GetOBJAffine(const GXOamAffine* oam, MtxFx22* mtx) {
     mtx->_11 = oam->PD << 4;
 }
 
+static inline GXOamShape G2_GetOBJShape(const GXOamAttr* oam) {
+    return (GXOamShape) (oam->attr01 & (GX_OAM_ATTR01_SIZE_MASK | GX_OAM_ATTR01_SHAPE_MASK));
+}
+
 //! TODO: figure out
 void G2_SetOBJEffect(GXOamAttr* oam, GXOamEffect effect, s32 rsParam);
 GXOamEffect G2_GetOBJEffect(const GXOamAttr* oam);
 void G2_SetOBJShape(GXOamAttr* oam, GXOamShape shape);
-GXOamShape G2_GetOBJShape(const GXOamAttr* oam);
 void G2_SetOBJColorMode(GXOamAttr* oam, GXOamColorMode color);
 GXOamColorMode G2_GetOBJColorMode(const GXOamAttr* oam);
 void G2_OBJMosaic(GXOamAttr* oam, BOOL enable);

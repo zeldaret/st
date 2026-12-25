@@ -401,7 +401,7 @@ public:
     void func_ov018_020c5300(void);
 };
 
-extern UnkStruct_0204a110 data_0204a110;
+#define data_0204a110 StaticInstance<UnkStruct_0204a110>::sInstance
 
 void Gfx_Reset();
 void Gfx_InitDisplays();
@@ -424,4 +424,4 @@ bool Gfx_IsPlaneVisible(bool doBottomScreen, u32 param1);
 u16 func_0201a710(unk16);
 void func_0201a728(s32 param1, s32 param2, s8* param3);
 void func_0201a76c(s32 param1, s32 param2, s8* param3, s8* arg3);
-void func_0201a7b8();
+u8 func_0201a7b8(s32 param1, s32 param2);

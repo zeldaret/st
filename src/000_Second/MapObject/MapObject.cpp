@@ -215,7 +215,7 @@ void MapObject::func_ov000_0209d434(s8* param1, UnkStruct_ov019_020d24c8_28_258_
         spC.mUnk_05            = -1;
         *(unk32*) &spC.mUnk_00 = data_027e0998->func_ov000_02061a70();
         spC.mUnk_06 |= 0x01;
-        data_0204af1c.func_0201aa44(param2, &sp10, param3, &spC);
+        data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258*) param2, &sp10, param3, &spC);
     }
 }
 

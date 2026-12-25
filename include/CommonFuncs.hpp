@@ -122,6 +122,11 @@ unk32 func_01ffe8e0(void*, VecFx32*, unk32);
 fx16 func_01ff947c(VecFx32*, VecFx32*);
 void func_01fff698(unk16*, UnkStruct_027e0cd8_10*, VecFx32*);
 void func_01ff9110(void*, s16, unk16);
+void func_01ff9f50(void*, int, int);
+s32 func_01ff9ebc(const s32* param1, s32 param2);
+s32 func_01ff9ef4(const s32* param1, s32 param2);
+s32 func_01ff9f04(const s32* param1, s32 param2);
+s32 func_01ff9eb4(const s32* param1, s32 param2);
 
 // main
 unk32 func_020013ac(void* param1);
@@ -177,6 +182,12 @@ unk32 func_0200f428(void*, const char*);
 void func_02007430(unk32, unk32, u16*, unk32);
 void func_020073d0();
 void func_02009b18(void*);
+void func_02009820(void*);
+unk32 func_020099e0(void*, GXOamAttr*, unk32, unk32);
+unk32 func_02009940(void*, GXOamAttr*, unk32);
+void func_0200989c(void*, void*, int, int, void*, int, void*);
+void func_0200990c(void*, void*);
+u16 func_02009ac8();
 
 // overlay 0
 void func_ov000_02052238(void*, void*);
