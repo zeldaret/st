@@ -309,19 +309,19 @@ void TitleScreen::vfunc_10(unk8* param1) {
             Vec2us pos1;
             pos1.x = this->mUnk_23C.mPos.x + data_ov025_020c5ae4.x;
             pos1.y = this->mUnk_23C.mPos.y + data_ov025_020c5ae4.y;
-            data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258*) &this->mUnk_23C, &pos1, 0, 0);
+            data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258*) &this->mUnk_23C, (Vec2s*) &pos1, 0, 0);
 
             UnkStruct_ov019_020d24c8_28_258 uStack_9c(0x59, 0x01);
             Vec2us pos2;
             pos2.x = uStack_9c.mPos.x + data_ov025_020c5ae4.x;
             pos2.y = uStack_9c.mPos.y + data_ov025_020c5ae4.y;
-            data_0204af1c.func_0201aad0(&this->mUnk_254, &pos2, 0, 0);
+            data_0204af1c.func_0201aad0(&this->mUnk_254, (Vec2s*) &pos2, 0, 0);
 
             UnkStruct_ov019_020d24c8_28_258 uStack_b4(0x59, 0x00);
             Vec2us pos3;
             pos3.x = uStack_b4.mPos.x + data_ov025_020c5ae4.x;
             pos3.y = uStack_b4.mPos.y + data_ov025_020c5ae4.y;
-            data_0204af1c.func_0201aad0(&this->mUnk_2CC, &pos3, 0, 0);
+            data_0204af1c.func_0201aad0(&this->mUnk_2CC, (Vec2s*) &pos3, 0, 0);
 #else
             data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258*) &this->mUnk_23C, &this->mUnk_23C.mPos, 0, 0);
 
