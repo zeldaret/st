@@ -57,7 +57,7 @@ void AdventureModeManager_1B0::vfunc_10(unk8* param1) {
 
     if (GetAdventureModeManager()->mAllowMapPaint && (data_027e09a4->func_ov000_02070560()->sceneIndex != SceneIndex_d_flame ||
                                                       data_027e09a4->func_ov000_02070560()->roomIndex != 6)) {
-        data_0204af1c.func_0201aa44(&this->mUnk_1C, &this->mUnk_1C.mPos, 0x00, NULL);
+        data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258*) &this->mUnk_1C, &this->mUnk_1C.mPos, 0x00, NULL);
     }
 
     if (this->mUnk_4C == 0) {
@@ -70,5 +70,5 @@ void AdventureModeManager_1B0::vfunc_10(unk8* param1) {
     sp8.mUnk_04 = 0x01;
 
     Vec2s sp4(this->mUnk_34.mUnk_0E.x / 2, GX_LCD_SIZE_Y - this->mUnk_34.mUnk_0E.y / 2);
-    data_0204af1c.func_0201aa44(&this->mUnk_34, &sp4, 0x02, &sp8);
+    data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258*) &this->mUnk_34, &sp4, 0x02, &sp8);
 }

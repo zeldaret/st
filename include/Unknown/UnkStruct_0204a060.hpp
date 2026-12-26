@@ -84,4 +84,4 @@ public:
     static void func_020183b8(void);
 };
 
-extern UnkStruct_0204a060 data_0204a060;
+#define data_0204a060 StaticInstance<UnkStruct_0204a060>::sInstance

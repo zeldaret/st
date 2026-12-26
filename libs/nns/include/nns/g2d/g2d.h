@@ -31,6 +31,7 @@ typedef struct UnkG2DStruct3 {
 
 typedef void (*UnkG2DCallback1)(void*, UnkG2DStruct2**);
 typedef void (*UnkG2DCallback2)(void*, s32, s32, void*);
+typedef s32 (*UnkG2DCallback3)(const s32* param1, s32 param2);
 
 UnkG2DStruct1* NNS_G2dFindBinaryBlock(void* ptr, u32 magic);
 

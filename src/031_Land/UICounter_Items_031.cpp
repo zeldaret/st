@@ -259,7 +259,8 @@ void UICounter_Items::vfunc_0C(const UnkStruct6* param1) {
     if (this->mUnk_18A) {
         (void) ((f32) (u32) this->mUnk_130);
         (void) ((f32) (u32) & this->mUnk_180[this->mUnk_189]);
-        data_0204af1c.func_0201aa44(this->mUnk_130, &this->mUnk_180[this->mUnk_189], 0x02, NULL);
+        data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258*) this->mUnk_130, &this->mUnk_180[this->mUnk_189], 0x02,
+                                    NULL);
     } else {
         data_0204af1c.func_0201aad0(&this->mUnk_010[this->mUnk_189], (Vec2s*) &this->mUnk_180[this->mUnk_189], 0x02, NULL);
     }
@@ -267,7 +268,8 @@ void UICounter_Items::vfunc_0C(const UnkStruct6* param1) {
     if (this->mUnk_189 != 0) {
         data_0204af1c.func_0201aa8c(&this->mUnk_140, 0x02, 0, 0, 0);
     } else {
-        data_0204af1c.func_0201aa44(&this->mUnk_134, &this->mUnk_180[this->mUnk_189], 0x02, NULL);
+        data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258*) &this->mUnk_134, &this->mUnk_180[this->mUnk_189], 0x02,
+                                    NULL);
     }
 
     if (this->mUnk_18C) {
@@ -279,7 +281,7 @@ void UICounter_Items::vfunc_0C(const UnkStruct6* param1) {
     }
 
     if (this->mUnk_189 == 0) {
-        data_0204af1c.func_0201aa44(&this->mUnk_168, &this->mUnk_168.mPos, 1, 0);
+        data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258*) &this->mUnk_168, &this->mUnk_168.mPos, 1, 0);
     }
 }
 

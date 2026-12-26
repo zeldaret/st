@@ -6,7 +6,12 @@
 #include "System/OverlayManager.hpp"
 #include "Unknown/UnkStruct_0204e5f8.hpp"
 #include "Unknown/UnkStruct_ov000_020b51b8.hpp"
+#include "global.h"
+#include "types.h"
 #include "versions.h"
+
+//! TODO: dtor issues
+// DECL_STATIC_INSTANCE(UnkStruct_0204a060);
 
 THUMB_BEGIN
 

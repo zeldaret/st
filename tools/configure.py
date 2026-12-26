@@ -271,7 +271,7 @@ config.libs = [
             Object("Main/UnkStruct_0204a110.cpp"),
             Object("Main/GfxSetup.cpp", extra_cflags=["-ipa off"]),
             Object("Main/UnkStruct_0204af1c.cpp"),
-            Object("Main/DisplayDebug.cpp"),
+            Object("Main/GfxPrint.cpp"),
             Object("Main/UnkStruct_0204e5f8.cpp"),
             Object("Main/UnkStruct_0204a060_Base2.cpp"),
             Object("Main/UnkStruct_0204a060_Base.cpp"),

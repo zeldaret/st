@@ -126,7 +126,8 @@ void UnkStruct_027e0cf8_0C::func_ov017_020c378c(const unk8* param1, const UnkStr
         bool var_r5 = param2->mUnk_00.mUnk_04 & 0x01 ? true : false;
 
         if (param1[0x00] == var_r5 || param1[0x01] == var_r5) {
-            data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258_00*) &param2->mUnk_00, &sp8, 2, 0);
+            data_0204af1c.func_0201aa44(
+                (UnkStruct_ov019_020d24c8_28_258*) (UnkStruct_ov019_020d24c8_28_258_00*) &param2->mUnk_00, &sp8, 2, 0);
         }
     }
 
@@ -134,7 +135,8 @@ void UnkStruct_027e0cf8_0C::func_ov017_020c378c(const unk8* param1, const UnkStr
         bool var_r1 = this->mUnk_150.mUnk_04 & 0x01 ? true : false;
 
         if (param1[0x00] == var_r1 || param1[0x01] == var_r1) {
-            data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258_00*) &this->mUnk_150, &sp8, 2, 0);
+            data_0204af1c.func_0201aa44(
+                (UnkStruct_ov019_020d24c8_28_258*) (UnkStruct_ov019_020d24c8_28_258_00*) &this->mUnk_150, &sp8, 2, 0);
         }
     }
 
@@ -142,7 +144,8 @@ void UnkStruct_027e0cf8_0C::func_ov017_020c378c(const unk8* param1, const UnkStr
         bool var_r1_2 = this->mUnk_15C.mUnk_04 & 0x01 ? true : false;
 
         if (param1[0x00] == var_r1_2 || param1[0x01] == var_r1_2) {
-            data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258_00*) &this->mUnk_15C, &sp8, 2, 0);
+            data_0204af1c.func_0201aa44(
+                (UnkStruct_ov019_020d24c8_28_258*) (UnkStruct_ov019_020d24c8_28_258_00*) &this->mUnk_15C, &sp8, 2, 0);
         }
     }
 }

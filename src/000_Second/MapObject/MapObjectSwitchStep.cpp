@@ -199,7 +199,7 @@ void MapObjectSwitchStep::vfunc_18(s8* param1) {
             MI_CpuClear32(&sp8, sizeof(sp8));
             sp8.mUnk_05 = -1;
             sp8.mUnk_06 |= 0x01;
-            data_0204af1c.func_0201aa44(&MapObjectSwitchStep_data_020b6118, &sp10, 2, &sp8);
+            data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258*) &MapObjectSwitchStep_data_020b6118, &sp10, 2, &sp8);
         }
     }
 }

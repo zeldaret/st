@@ -197,6 +197,6 @@ void FileSelect_UnkClass7::vfunc_00() {
 
 void FileSelect_UnkClass7::vfunc_04() {
     for (int i = 0; i < 0x1E; i++) {
-        data_0204af1c.func_0201aad0(&this->mUnk_004.mUnk_000[i], &this->mUnk_004.mUnk_E10[i], 1, 0);
+        data_0204af1c.func_0201aad0(&this->mUnk_004.mUnk_000[i], (Vec2s*) &this->mUnk_004.mUnk_E10[i], 1, 0);
     }
 }

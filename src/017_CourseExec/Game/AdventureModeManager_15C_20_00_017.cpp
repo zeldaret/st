@@ -45,7 +45,7 @@ void AdventureModeManager_15C_20_00::vfunc_10(unk8* param1) {
     }
 
     if (this->mUnk_779 != 0) {
-        data_0204af1c.func_0201aa44(&this->mUnk_2E8, &this->mUnk_2E8.mPos.x, 0, 0);
+        data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258*) &this->mUnk_2E8, &this->mUnk_2E8.mPos.x, 0, 0);
     }
 }
 

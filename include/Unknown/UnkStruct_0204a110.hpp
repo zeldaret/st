@@ -14,6 +14,12 @@ class UnkSystem2_UnkSubSystem9;
 
 typedef GameModeManagerBase* (*GameModeMgrCreateCallback)(UnkStruct_0204a110_Sub2* param1);
 
+typedef enum ScreenType {
+    /* 0 */ ScreenType_Bottom,
+    /* 1 */ ScreenType_Top,
+    /* 2 */ ScreenType_Max,
+} ScreenType;
+
 struct UnkStruct_0204a110_Sub2_000_158 {
     u32 mUnk_00[3];
     unk8 mUnk_0C;
@@ -401,7 +407,7 @@ public:
     void func_ov018_020c5300(void);
 };
 
-extern UnkStruct_0204a110 data_0204a110;
+#define data_0204a110 StaticInstance<UnkStruct_0204a110>::sInstance
 
 void Gfx_Reset();
 void Gfx_InitDisplays();
@@ -424,4 +430,4 @@ bool Gfx_IsPlaneVisible(bool doBottomScreen, u32 param1);
 u16 func_0201a710(unk16);
 void func_0201a728(s32 param1, s32 param2, s8* param3);
 void func_0201a76c(s32 param1, s32 param2, s8* param3, s8* arg3);
-void func_0201a7b8();
+u8 func_0201a7b8(s32 param1, s32 param2);

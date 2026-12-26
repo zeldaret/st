@@ -418,7 +418,7 @@ void func_0201a560(bool doBG) {
 }
 
 bool Gfx_IsPlaneVisible(bool doBottomScreen, u32 param1) {
-    if (doBottomScreen == 0) {
+    if (!doBottomScreen) {
         switch (param1) {
             case 0:
                 return GX_GetVisiblePlane() & 0x01;

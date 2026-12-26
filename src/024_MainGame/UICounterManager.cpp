@@ -436,7 +436,7 @@ void UICounter_Health::func_ov024_020cdaac() {
                     data_0204af1c.func_0201aad0(&this->mUnk_09C, &sp4, 0, NULL);
                     break;
                 case 1:
-                    data_0204af1c.func_0201aa44(&this->mUnk_00C, &sp4, 0, NULL);
+                    data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258*) &this->mUnk_00C, &sp4, 0, NULL);
                     break;
                 case 2:
                     data_0204af1c.func_0201aad0(&this->mUnk_024, &sp4, 0, NULL);
@@ -908,7 +908,7 @@ void UICounter_Rupees::func_ov024_020ce88c(unk8* param1) {
     Vec2s* pSpC = (Vec2s*) &spC;
     func_0201e8d4(pSpC, &this->mUnk_018);
     Vec2s_Add(pSpC, &this->mUnk_106, &sp10);
-    data_0204af1c.func_0201aa44(&this->mUnk_000, &sp10, 2, NULL);
+    data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258*) &this->mUnk_000, &sp10, 2, NULL);
 
     sp14.Init();
     sp14.SetUnk04(2);
@@ -1166,17 +1166,17 @@ void UICounter_Cargo::func_ov024_020cf2b8(unk8* param1) {
     Vec2s* pSp1C = (Vec2s*) &sp1C;
     func_0201e8d4(pSp1C, &this->mUnk_04C);
     Vec2s_Add(pSp1C, &this->mUnk_218, &sp20);
-    data_0204af1c.func_0201aa44(&this->mUnk_004, &sp20, 2, NULL);
+    data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258*) &this->mUnk_004, &sp20, 2, NULL);
 
     Vec2s* pSp14 = (Vec2s*) &sp14;
     func_0201e8d4(&sp14, &this->mUnk_04C);
     Vec2s_OffsetAdd2(pSp14, &this->mUnk_138, &this->mUnk_218, &sp18);
-    data_0204af1c.func_0201aa44(&this->mUnk_01C, &sp18, 2, NULL);
+    data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258*) &this->mUnk_01C, &sp18, 2, NULL);
 
     Vec2s* pSpC = (Vec2s*) &spC;
     func_0201e8d4(&spC, &this->mUnk_04C);
     Vec2s_OffsetAdd2(pSpC, &this->mUnk_134, &this->mUnk_218, &sp10);
-    data_0204af1c.func_0201aa44(&this->mUnk_034, &sp10, 2, NULL);
+    data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258*) &this->mUnk_034, &sp10, 2, NULL);
 
     sp24.Init();
     sp24.SetUnk04(2);
@@ -1311,9 +1311,9 @@ void UICounter_TearsOfLight::func_ov024_020cf88c() {
         UnkStruct_ov019_020d24c8_28_258 local_3c(0x5E, data_ov024_020d73d8[i]);
 
         if (i < amount) {
-            data_0204af1c.func_0201aa44(&this->mUnk_18, &local_3c.mPos, 0, NULL);
+            data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258*) &this->mUnk_18, &local_3c.mPos, 0, NULL);
         } else {
-            data_0204af1c.func_0201aa44(&this->mUnk_00, &local_3c.mPos, 0, NULL);
+            data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258*) &this->mUnk_00, &local_3c.mPos, 0, NULL);
         }
     }
 }

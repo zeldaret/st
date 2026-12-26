@@ -358,9 +358,9 @@ void MapObjectUnkWLMS::vfunc_18(s8* param1) {
             u16 stack[2] = {temp_x, temp_y};
 
             if (ptr == &mUnk_316 || ptr == &mUnk_31A) {
-                data_0204af1c.func_0201aad0(&data_ov063_02164514, &stack, 1, NULL);
+                data_0204af1c.func_0201aad0(&data_ov063_02164514, (Vec2s*) &stack, 1, NULL);
             } else {
-                data_0204af1c.func_0201aad0(&data_ov063_0216458c, &stack, 1, NULL);
+                data_0204af1c.func_0201aad0(&data_ov063_0216458c, (Vec2s*) &stack, 1, NULL);
             }
         }
     }
