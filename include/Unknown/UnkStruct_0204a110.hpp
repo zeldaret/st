@@ -14,6 +14,12 @@ class UnkSystem2_UnkSubSystem9;
 
 typedef GameModeManagerBase* (*GameModeMgrCreateCallback)(UnkStruct_0204a110_Sub2* param1);
 
+typedef enum ScreenType {
+    /* 0 */ ScreenType_Bottom,
+    /* 1 */ ScreenType_Top,
+    /* 2 */ ScreenType_Max,
+} ScreenType;
+
 struct UnkStruct_0204a110_Sub2_000_158 {
     u32 mUnk_00[3];
     unk8 mUnk_0C;

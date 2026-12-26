@@ -144,9 +144,6 @@ void func_020291a4(void*, void*, void*);
 BOOL func_02000c10(void* pNARC, const char* name, void* param3);
 void func_02000cdc(void* pNARC);
 void* func_02000cf8(const char* path);
-void DisplayDebugTextF(bool doTopScreen, Vec2b* pos, unk32 param3, unk32 param4, const char* format, ...);
-void DisplayDebugText(bool doTopScreen, Vec2b* pos, unk32 param3, unk32 param4, const char* string);
-void func_0201b2e4();
 
 // push to frm heap
 void func_0200137c(NNSiFndHeapHead*, unk32);
@@ -154,8 +151,6 @@ void func_0200137c(NNSiFndHeapHead*, unk32);
 // pop to frm heap
 void func_0200134c(NNSiFndHeapHead*, unk32);
 
-void func_0201b180(bool, bool);
-void func_0201b278(bool, bool);
 void* func_02022884(unk32);
 u32 func_0202447c();
 u32 func_02024494();
