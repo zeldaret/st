@@ -1494,7 +1494,7 @@ from:0x02171fcc kind:arm_call to:0x020611dc module:overlay(0)
 from:0x02171fe4 kind:arm_call to:0x0209d2f0 module:overlay(0)
 from:0x02172004 kind:arm_call to:0x02172e5c module:overlay(94)
 from:0x02172010 kind:load to:0x020d87d0 module:overlay(24)
-from:0x02172014 kind:load to:0x021796ac module:overlay(94)
+from:0x02172014 kind:load to:0x021795d8 add:0xd4 module:overlay(94)
 from:0x02172018 kind:load to:0x020b5328 module:overlay(0)
 from:0x0217201c kind:load to:0x0204a088 module:main
 from:0x0217203c kind:arm_call to:0x02082198 module:overlay(0)

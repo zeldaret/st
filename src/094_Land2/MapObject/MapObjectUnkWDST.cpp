@@ -43,7 +43,6 @@
 #include "profile.hpp"
 
 extern MapObjectUnkWDST* data_ov094_021793e8;
-extern MapObject_10 data_ov094_021794cc;
 extern unk32 data_ov094_021761a4[5]; // = {0x8F, 0x91, 0x93, 0x95, 0x97};
 extern u16 data_ov094_02176190[5];   // = {0x46, 0x55, 0x5C, 0x8A, 0x78};
 extern u16 data_ov094_0217619a[5];   // = {0xC8, 0xD9, 0xD5, 0x14C, 0xF0};
@@ -135,7 +134,7 @@ bool MapObjectUnkWDST::Init(void) {
 
     func_ov101_02183884(mUnk_B8, mUnk_20.mUnk_08[0], mUnk_20.mUnk_0A[0]);
 
-    mUnk_10    = &data_ov094_021794cc;
+    mUnk_10    = &GET_PROFILE(MapObjectProfileUnkWDST)->mUnk_D4;
     mUnk_18[0] = 0x10;
 
     data_ov000_020b52e8.mUnk_04 = this;
