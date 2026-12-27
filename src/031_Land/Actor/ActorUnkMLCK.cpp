@@ -215,7 +215,7 @@ void ActorUnkMLCK::func_ov031_020fb11c() {
     this->vfunc_64(0x0);
 
     for (ActorUnkMLCK_A0** ptr = this->mUnk_A0; ptr != this->mUnk_B4; ptr++) {
-        (*ptr)->vfunc_08();
+        (*ptr)->vfunc4_08();
     }
 }
 

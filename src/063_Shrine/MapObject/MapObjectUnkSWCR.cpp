@@ -51,7 +51,7 @@ bool MapObjectUnkSWCR_160::vfunc_04(void) {
     return ((MapObjectUnkSWCR*) mUnk_04)->func_ov063_021615c4();
 }
 
-void MapObjectUnkSWCR_160::vfunc_08(void) {
+void MapObjectUnkSWCR_160::vfunc4_08(void) {
     ((MapObjectUnkSWCR*) mUnk_04)->func_ov063_02161638();
 }
 

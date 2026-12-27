@@ -866,4 +866,4 @@ void MapObjectUnkWDST::func_ov094_02173680(void) {
     }
 }
 
-void MapObjectUnkWDSTBase_4::vfunc_08() {}
+void MapObjectUnkWDSTBase_4::vfunc4_08() {}

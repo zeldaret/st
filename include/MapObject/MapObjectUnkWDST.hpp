@@ -32,7 +32,7 @@ public:
 
     /* 00 */ virtual void vfunc_00() override;
     /* 04 */ virtual bool vfunc_04() override;
-    /* 08 */ virtual void vfunc_08() override;
+    /* 08 */ virtual void vfunc4_08() override;
 };
 
 typedef enum MapObjectUnkWDSTState_ {
