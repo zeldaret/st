@@ -50,7 +50,7 @@ void AdventureModeManager_180::vfunc2_08(unk32 param1) {
 void AdventureModeManager_180::vfunc2_0C(unk32 param1) {
     switch (param1) {
         case 5:
-            if (this->mUnk_18.mUnk_0D == this->mUnk_18.mUnk_10) {
+            if (this->mUnk_18.mUnk_0D == this->mUnk_18.mUnk_10h) {
                 this->mUnk_0C = 0;
                 data_0204a088->func_ov000_02061230();
             }
@@ -63,7 +63,7 @@ void AdventureModeManager_180::vfunc2_0C(unk32 param1) {
                         this->func_ov024_020c9430(1, this->mUnk_40);
                     }
 
-                    if (this->mUnk_18.mUnk_0D == this->mUnk_18.mUnk_10) {
+                    if (this->mUnk_18.mUnk_0D == this->mUnk_18.mUnk_10h) {
                         this->mUnk_0C = 2;
                         this->func_ov024_020c957c();
                     }
@@ -137,7 +137,7 @@ void AdventureModeManager_180::vfunc2_18(unk32 param1) {
 void AdventureModeManager_180::vfunc_5C(unk32 param1) {
     switch (param1) {
         case 5:
-            if (this->mUnk_18.mUnk_0D == this->mUnk_18.mUnk_10) {
+            if (this->mUnk_18.mUnk_0D == this->mUnk_18.mUnk_10h) {
                 data_0204a088->func_ov000_02061230();
             }
             break;
@@ -151,7 +151,7 @@ void AdventureModeManager_180::vfunc_5C(unk32 param1) {
                     }
                     break;
                 case 1:
-                    if (this->mUnk_18.mUnk_0D == this->mUnk_18.mUnk_10) {
+                    if (this->mUnk_18.mUnk_0D == this->mUnk_18.mUnk_10h) {
                         data_0204a088->func_ov000_02061230();
                     }
                     break;

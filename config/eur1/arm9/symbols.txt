@@ -1030,13 +1030,13 @@ _Z21GfxPrint_ClearAllDatav kind:function(arm,size=0x38) addr:0x0201b2e4
 _Z24GfxPrint_WriteCharToData10ScreenTypeP6Vec2sbiw kind:function(arm,size=0xe8) addr:0x0201b31c
 _Z14GfxPrint_Print10ScreenTypeP5Vec2biiPKc kind:function(arm,size=0x14c) addr:0x0201b404
 _Z15GfxPrint_Printf10ScreenTypeP5Vec2biiPKcz kind:function(arm,size=0x78) addr:0x0201b550
-func_0201b5c8 kind:function(arm,size=0x15c) addr:0x0201b5c8
+_ZN21UnkStruct_0204e5f8_1C8vfunc_00Ev kind:function(arm,size=0x15c) addr:0x0201b5c8
 _ZN18UnkStruct_0204e5f813func_0201b724Ei kind:function(arm,size=0x8c) addr:0x0201b724
 _ZN18UnkStruct_0204e5f813func_0201b7b0EPc kind:function(arm,size=0x1b4) addr:0x0201b7b0
 _ZN18UnkStruct_0204e5f813func_0201b964Ei kind:function(arm,size=0x44) addr:0x0201b964
-_ZN18UnkStruct_0204e5f813func_0201b9a8EPv kind:function(arm,size=0x34) addr:0x0201b9a8
-func_0201b9dc kind:function(arm,size=0x40) addr:0x0201b9dc
-func_0201ba1c kind:function(arm,size=0x20) addr:0x0201ba1c
+_ZN18UnkStruct_0204e5f813func_0201b9a8EP24UnkStruct_0204a060_Base2 kind:function(arm,size=0x34) addr:0x0201b9a8
+_ZN18UnkStruct_0204e5f813func_0201b9dcEjjj kind:function(arm,size=0x40) addr:0x0201b9dc
+_ZN18UnkStruct_0204e5f8D1Ev kind:function(arm,size=0x20) addr:0x0201ba1c
 _ZN24UnkStruct_0204a060_Base2C2Ev kind:function(arm,size=0x2c) addr:0x0201ba3c
 _ZN24UnkStruct_0204a060_Base2C1Ev kind:function(arm,size=0x2c) addr:0x0201ba68
 _ZN24UnkStruct_0204a060_Base2D1Ev kind:function(arm,size=0x18) addr:0x0201ba94
@@ -2779,7 +2779,7 @@ data_0204dfdc kind:bss addr:0x0204dfdc
 data_0204dfe8 kind:bss addr:0x0204dfe8
 data_0204e5e8 kind:bss addr:0x0204e5e8
 data_0204e5ec kind:bss addr:0x0204e5ec
-data_0204e5f8 kind:bss addr:0x0204e5f8
+_ZN14StaticInstanceI18UnkStruct_0204e5f8E9sInstanceE kind:bss addr:0x0204e5f8
 data_0204e608 kind:bss addr:0x0204e608
 data_0204e60c kind:bss addr:0x0204e60c
 data_0204e63c kind:bss addr:0x0204e63c

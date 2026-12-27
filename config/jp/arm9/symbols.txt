@@ -1034,7 +1034,7 @@ func_0201b3b8 kind:function(arm,size=0x15c) addr:0x0201b3b8
 func_0201b514 kind:function(arm,size=0x8c) addr:0x0201b514
 func_0201b5a0 kind:function(arm,size=0x1b4) addr:0x0201b5a0
 func_0201b754 kind:function(arm,size=0x44) addr:0x0201b754
-_ZN18UnkStruct_0204e5f813func_0201b9a8EPv kind:function(arm,size=0x34) addr:0x0201b798
+_ZN18UnkStruct_0204e5f813func_0201b9a8EP24UnkStruct_0204a060_Base2 kind:function(arm,size=0x34) addr:0x0201b798
 func_0201b7cc kind:function(arm,size=0x40) addr:0x0201b7cc
 func_0201b80c kind:function(arm,size=0x20) addr:0x0201b80c
 _ZN24UnkStruct_0204a060_Base2C2Ev kind:function(arm,size=0x2c) addr:0x0201b82c
@@ -2812,7 +2812,7 @@ data_0204f55c kind:bss addr:0x0204f55c
 data_0204f568 kind:bss addr:0x0204f568
 data_0204fb68 kind:bss addr:0x0204fb68
 data_0204fb6c kind:bss addr:0x0204fb6c
-data_0204e5f8 kind:bss addr:0x0204fb78
+_ZN14StaticInstanceI18UnkStruct_0204e5f8E9sInstanceE kind:bss addr:0x0204fb78
 data_0204fb88 kind:bss addr:0x0204fb88
 data_0204fb8c kind:bss addr:0x0204fb8c
 data_0204fbbc kind:bss addr:0x0204fbbc

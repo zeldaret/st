@@ -2662,9 +2662,9 @@ from:0x0201bca0 kind:arm_call to:0x01ff9218 module:itcm
 from:0x0201bcc4 kind:arm_call to:0x01ffb464 module:itcm
 from:0x0201bcd4 kind:arm_call to:0x01ff9218 module:itcm
 from:0x0201bd74 kind:load to:0x0204a110 module:main
-from:0x0201bd78 kind:load to:0x0204e608 module:main
+from:0x0201bd78 kind:load to:0x0204e5f8 add:0x10 module:main
 from:0x0201bd80 kind:load to:0x02049b18 module:main
-from:0x0201bd84 kind:load to:0x0204e60c module:main
+from:0x0201bd84 kind:load to:0x0204e5f8 add:0x14 module:main
 from:0x0201bd98 kind:arm_call to:0x0201bacc module:main
 from:0x0201bdac kind:arm_call to:0x0201bacc module:main
 from:0x0201bdb4 kind:arm_call to:0x02011ff4 module:main

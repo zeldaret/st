@@ -468,7 +468,7 @@ void UnkStruct_ov024_020d8694_01C::vfunc_1C(u32 msgId, unk32 param2, bool param3
     if (this->mUnk_168) {
         this->mUnk_168 = false;
 
-        if (data_0204e5f8.mUnk_3A == 0 && data_0204e5f8.mUnk_3E == 0) {
+        if (data_0204e5f8.mUnk_3A[0] == 0 && data_0204e5f8.mUnk_3E[0] == 0) {
             return;
         }
     }

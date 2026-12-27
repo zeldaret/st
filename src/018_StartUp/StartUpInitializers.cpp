@@ -199,11 +199,10 @@ UnkStruct_0204af1c::UnkStruct_0204af1c() {
 
 UnkStruct_0204e5f8::UnkStruct_0204e5f8() :
     mUnk_18(0) {
-    //! TODO: fake match
-    *(u32*) &this->mUnk_00.mUnk_10 = 0;
-    this->mUnk_14                  = 0;
-    this->mUnk_38                  = 1;
-    this->mUnk_39                  = 1;
+    this->mUnk_00.mUnk_10 = 0;
+    this->mUnk_14         = 0;
+    this->mUnk_38[0]      = 1;
+    this->mUnk_38[1]      = 1;
 
     G2_SetWnd0InsidePlane(0x00, 0x00);
     G2_SetWndOutsidePlane(0x00, 0x00);

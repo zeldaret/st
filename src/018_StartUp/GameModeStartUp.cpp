@@ -174,7 +174,7 @@ GameModeStartUp::GameModeStartUp() {
 }
 
 void GameModeStartUp::vfunc_0C() {
-    if (this->mUnk_04.mUnk_0D == this->mUnk_04.mUnk_10) {
+    if (this->mUnk_04.mUnk_0D == this->mUnk_04.mUnk_10h) {
         if (this->mUnk_28 == 0) {
             this->mUnk_2C = REG_FRAME_COUNTER;
             gGame.func_ov018_020c48f8();

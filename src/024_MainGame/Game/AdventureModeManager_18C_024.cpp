@@ -65,7 +65,7 @@ void AdventureModeManager_18C::vfunc2_0C(unk32 param1) {
         case 6:
             switch (this->mUnk_54) {
                 case 1:
-                    if (this->mUnk_14.mUnk_0D == this->mUnk_14.mUnk_10) {
+                    if (this->mUnk_14.mUnk_0D == this->mUnk_14.mUnk_10h) {
                         data_ov000_020b5214.func_ov000_0206db44(0x43);
                         data_0204a110.mUnk_DA8.func_0201ced8();
                         this->mUnk_54 = 2;
@@ -87,7 +87,7 @@ void AdventureModeManager_18C::vfunc2_0C(unk32 param1) {
             }
             break;
         case 1:
-            if (this->mUnk_14.mUnk_0D == this->mUnk_14.mUnk_10) {
+            if (this->mUnk_14.mUnk_0D == this->mUnk_14.mUnk_10h) {
                 data_0204a088->func_ov000_02061230();
                 this->mUnk_54 = 3;
             }
@@ -100,7 +100,7 @@ void AdventureModeManager_18C::vfunc2_0C(unk32 param1) {
         case 2:
             break;
         case 5:
-            if (this->mUnk_14.mUnk_0D == this->mUnk_14.mUnk_10) {
+            if (this->mUnk_14.mUnk_0D == this->mUnk_14.mUnk_10h) {
                 data_0204a088->func_ov000_02061230();
                 this->mUnk_54 = 3;
             }
@@ -251,7 +251,7 @@ void AdventureModeManager_18C::vfunc_5C(unk32 param1) {
                     }
                     break;
                 case 1:
-                    if (this->mUnk_14.mUnk_0D == this->mUnk_14.mUnk_10) {
+                    if (this->mUnk_14.mUnk_0D == this->mUnk_14.mUnk_10h) {
                         data_0204a088->func_ov000_02061230();
                         this->mUnk_54 = 0;
                     }
@@ -262,14 +262,14 @@ void AdventureModeManager_18C::vfunc_5C(unk32 param1) {
 
             break;
         case 5:
-            if (this->mUnk_14.mUnk_0D == this->mUnk_14.mUnk_10) {
+            if (this->mUnk_14.mUnk_0D == this->mUnk_14.mUnk_10h) {
                 data_0204a088->func_ov000_02061230();
                 this->mUnk_54 = 0;
             }
 
             break;
         case 2:
-            if (this->mUnk_14.mUnk_0D == this->mUnk_14.mUnk_10) {
+            if (this->mUnk_14.mUnk_0D == this->mUnk_14.mUnk_10h) {
                 this->mUnk_54 = 0;
             }
 

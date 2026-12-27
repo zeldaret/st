@@ -315,7 +315,7 @@ bool UICounterManager::func_ov024_020cd5c0(u16 param1) {
 bool UICounterManager::func_ov024_020cd604() {
     if (data_027e09b8 != NULL) {
         if (data_027e09b8->func_ov000_020732dc(0) || data_027e09b8->func_ov000_020732dc(4) || data_0204e5f8.mUnk_18 ||
-            data_0204e5f8.mUnk_3A != 0 || data_0204e5f8.mUnk_3E != 0) {
+            data_0204e5f8.mUnk_3A[0] != 0 || data_0204e5f8.mUnk_3E[0] != 0) {
             return true;
         }
     }

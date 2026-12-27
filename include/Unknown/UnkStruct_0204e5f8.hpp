@@ -15,13 +15,17 @@ public:
         mUnk_08(0) {}
 };
 
-class UnkStruct_0204e5f8_1C : UnkStruct_0204e5f8_1C_Base {
+class UnkStruct_0204e5f8_1C : public UnkStruct_0204e5f8_1C_Base {
 public:
     /* 00 (vtable) */
-    /* 0C */
+    /* 04 (base) */
+    /* 10 */ u16 mUnk_10;
+    /* 14 */ unk32 mUnk_14;
+    /* 18 */ unk32 mUnk_18;
+    /* 1C */
 
     // data_020440e8 vtable
-    /* 00 */ virtual ~UnkStruct_0204e5f8_1C();
+    /* 00 */ virtual void vfunc_00();
 };
 
 class UnkStruct_0204e5f8 {
@@ -33,21 +37,19 @@ public:
     /* 1A */ unk8 mUnk_1A;
     /* 1B */ unk8 mUnk_1B;
     /* 1C */ UnkStruct_0204e5f8_1C mUnk_1C;
-    /* 2C */ PAD(0x2C, 0x38);
-    /* 38 */ unk8 mUnk_38;
-    /* 39 */ unk8 mUnk_39;
-    /* 3A */ u16 mUnk_3A;
-    /* 3C */ unk8 mUnk_3C;
-    /* 3D */ unk8 mUnk_3D;
-    /* 3E */ u16 mUnk_3E;
+    /* 38 */ u8 mUnk_38[2]; //! TODO: bool?
+    /* 3A */ u16 mUnk_3A[2];
+    /* 3E */ u16 mUnk_3E[2];
 
     UnkStruct_0204e5f8();
+    ~UnkStruct_0204e5f8() {}
 
     // main
     void func_0201b724(unk32 param1);
     void func_0201b7b0(unk8* param1);
     void func_0201b964(unk32 param1);
-    void func_0201b9a8(void* param1);
+    void func_0201b9a8(UnkStruct_0204a060_Base2* param1);
+    void func_0201b9dc(u32 param1, u32 param2, u32 param3);
 };
 
-extern UnkStruct_0204e5f8 data_0204e5f8;
+#define data_0204e5f8 StaticInstance<UnkStruct_0204e5f8>::sInstance

@@ -251,7 +251,12 @@ src/Main/GfxPrint.cpp:
     .data       start:0x0204409c end:0x020440e0
 
 src/Main/UnkStruct_0204e5f8.cpp:
+    complete
     .text       start:0x0201b5c8 end:0x0201ba3c
+    .data       start:0x020440e0 end:0x020440ec
+    .init       start:0x0203dbb4 end:0x0203dc04
+    .ctor       start:0x02043204 end:0x02043208
+    .bss        start:0x0204e5e8 end:0x0204e63c
 
 src/Main/UnkStruct_0204a060_Base2.cpp:
     .text       start:0x0201ba3c end:0x0201baec

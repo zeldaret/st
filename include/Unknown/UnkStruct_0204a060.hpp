@@ -18,8 +18,10 @@ public:
     /* 0D */ unk8 mUnk_0D;
     /* 0E */ unk8 mUnk_0E;
     /* 0F */ unk8 mUnk_0F;
-    /* 10 */ unk16 mUnk_10;
-    /* 12 */ unk16 mUnk_12;
+    /* 10 */ union {
+        s16 mUnk_10h;
+        unk32 mUnk_10;
+    };
     /* 14 */
 
     UnkStruct_0204a060_Base2();

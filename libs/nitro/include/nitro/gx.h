@@ -89,6 +89,14 @@ inline void GXS_SetVisiblePlane(s32 plane) {
     REG_DISPCNT_SUB = (REG_DISPCNT_SUB & ~0x1f00) | (plane << 8);
 }
 
+static inline s32 GX_GetVisibleWindows() {
+    return (REG_DISPCNT & 0xE000) >> 13;
+}
+
+static inline s32 GXS_GetVisibleWindows() {
+    return (REG_DISPCNT_SUB & 0xE000) >> 13;
+}
+
 inline void GX_SetVisibleWindows(s32 windows) {
     REG_DISPCNT = (REG_DISPCNT & ~0xE000) | (windows << 13);
 }

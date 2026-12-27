@@ -41,7 +41,7 @@ void AdventureModeManager_174::vfunc2_0C(unk32 param1) {
     switch (param1) {
         case 1:
         case 6:
-            if (this->mUnk_10.mUnk_0D == this->mUnk_10.mUnk_10) {
+            if (this->mUnk_10.mUnk_0D == this->mUnk_10.mUnk_10h) {
                 data_0204a088->func_ov000_02061230();
             }
             break;
@@ -125,7 +125,7 @@ void AdventureModeManager_174::vfunc_5C(unk32 param1) {
     switch (param1) {
         case 1:
         case 2:
-            if (this->mUnk_10.mUnk_0D == this->mUnk_10.mUnk_10) {
+            if (this->mUnk_10.mUnk_0D == this->mUnk_10.mUnk_10h) {
                 data_0204a088->func_ov000_02061230();
             }
             break;
