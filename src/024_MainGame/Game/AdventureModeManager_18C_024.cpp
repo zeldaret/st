@@ -71,7 +71,7 @@ void AdventureModeManager_18C::vfunc2_0C(unk32 param1) {
                         this->mUnk_54 = 2;
                     }
 
-                    if (data_0204a110.mUnk_008 != 1 && this->mUnk_38) {
+                    if (data_0204a110.mGfxMode != GfxMode_1 && this->mUnk_38) {
                         this->mUnk_38 = false;
                         this->func_ov024_020c9c6c();
                     }
@@ -92,7 +92,7 @@ void AdventureModeManager_18C::vfunc2_0C(unk32 param1) {
                 this->mUnk_54 = 3;
             }
 
-            if (data_0204a110.mUnk_008 != 1 && this->mUnk_38) {
+            if (data_0204a110.mGfxMode != GfxMode_1 && this->mUnk_38) {
                 this->mUnk_38 = false;
                 this->func_ov024_020c9c6c();
             }
@@ -135,7 +135,7 @@ void AdventureModeManager_18C::vfunc_54(unk32 param1, unk32 param2) {
                 this->mUnk_40.y = auStack_18.y;
             }
 
-            if (data_0204a110.mUnk_008 == 1) {
+            if (data_0204a110.mGfxMode == GfxMode_1) {
                 this->mUnk_39          = true;
                 data_0204a110.mUnk_DFE = true;
             }
@@ -377,7 +377,7 @@ void AdventureModeManager_18C::vfunc_58(unk32 param1, unk32 param2) {
 
     data_02049f8c.mUnk_00 = this->mUnk_50;
     data_0204a088->func_ov000_02061248();
-    func_02019b3c();
+    Gfx_SetBGPriorities();
 }
 
 void AdventureModeManager_18C::vfunc_60() {

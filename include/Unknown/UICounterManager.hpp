@@ -4,6 +4,7 @@
 #include "Item/Item.hpp"
 #include "Unknown/Common.hpp"
 #include "Unknown/UnkStruct_0204af1c.hpp"
+#include "Unknown/UnkSystem2_UnkSubSystem9.hpp"
 #include "iterator.hpp"
 #include "math.hpp"
 #include "types.h"
@@ -246,6 +247,9 @@ public:
         return pTouchControl->mTouchPosLast.y < (this->mUnk_00.y + this->mUnk_04.y);
     }
 
+    // main
+    void func_020181b4(const Vec2s* param1, const Vec2s* param2);
+    void func_02018214(Vec2s* param1);
     void func_02018268(s16 param1, unk32 param2);
 };
 

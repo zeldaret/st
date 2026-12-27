@@ -130,7 +130,7 @@ void AdventureModeManager_15C::func_ov017_020c3ca4() {
 
     if (data_ov024_020d8660 != NULL && data_ov024_020d8660->mUnk_1C == 1) {
         data_0204a110.func_02019538(0x20, 1);
-        unk32 value = func_020196b0(0x25);
+        unk32 value = UnkStruct_0204a110::func_020196b0(0x25);
         GetAdventureModeManager()->mUnk_004.func_0201c0c4(value);
     } else {
         data_0204a110.func_02019538(this->mUnk_48, 1);

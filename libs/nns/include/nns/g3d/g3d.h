@@ -217,6 +217,7 @@ void G3d_0200e6a0(const G3d_Model* pModel, s32 param2, s32 param3);
 u32* G3d_0200f05c(const G3d_NameList* pNameList, const char* pName);
 s32 func_0200f218(G3d_NameList* pNameList, const char* pName);
 void func_0200ea38(const G3d_Model* pModel, s32 matId, s32 param3);
+void func_0200e2ec();
 
 static inline G3d_NameList* G3d_GetBoneList(const G3d_Model* mdl) {
     return mdl != NULL ? (G3d_NameList*) &mdl->boneList : NULL;

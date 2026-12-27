@@ -16,8 +16,9 @@ enum RupeeId_ {
     /* 3 */ RupeeId_BigGreen,
     /* 4 */ RupeeId_BigRed,
     /* 5 */ RupeeId_Gold,
-    /* 6 */ RupeeId_6,
-    /* 7 */ RupeeId_7,
+    /* 6 */ RupeeId_Rupoor,
+    /* 7 */ RupeeId_BigRupoor,
+    /* 8 */ RupeeId_Max,
 };
 
 enum ActorRupeeState_ {
@@ -86,6 +87,11 @@ public:
     /* 2C */ virtual void vfunc_2C(unk32 param1) override;
     /* 4C */ virtual ~ActorRupee() override;
 
+    // main
+    static s32 GetRupeeAmount(RupeeId rupeeId);
+    static const s32 sRupeeAmounts[RupeeId_Max];
+
+    // overlay 31
     void func_ov031_020e8fec();
     void func_ov031_020e9068();
     void func_ov031_020e9108();

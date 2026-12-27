@@ -107,7 +107,7 @@ public:
 
     // data_ov019_020d1dc0 vtable
     /* 08 */ virtual ~FileSelectManager() override;
-    /* 10 */ virtual void vfunc_10(unk32 param1, unk32 param2, unk32 param3) override;
+    /* 10 */ virtual void vfunc_10() override;
     /* 24 */ virtual void vfunc_24() override;
     /* 28 */ virtual void vfunc_28(unk8* param1) override;
     /* 2C */ virtual void DrawUI(unk8* param1) override;

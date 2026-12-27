@@ -58,7 +58,7 @@ void AdventureModeManager_180::vfunc2_0C(unk32 param1) {
         case 1:
             switch (this->mUnk_0C) {
                 case 1:
-                    if (data_0204a110.mUnk_008 != 1 && this->mUnk_44) {
+                    if (data_0204a110.mGfxMode != GfxMode_1 && this->mUnk_44) {
                         this->mUnk_44 = false;
                         this->func_ov024_020c9430(1, this->mUnk_40);
                     }
@@ -104,7 +104,7 @@ void AdventureModeManager_180::vfunc_54(unk32 param1, unk32 param2) {
                 data_ov000_020b4f70->func_ov000_0206654c();
             }
 
-            if (data_0204a110.mUnk_008 == 1) {
+            if (data_0204a110.mGfxMode == GfxMode_1) {
                 this->mUnk_45          = true;
                 data_0204a110.mUnk_DFE = true;
             }

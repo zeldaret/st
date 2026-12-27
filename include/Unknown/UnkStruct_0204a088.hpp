@@ -51,6 +51,7 @@ public:
     void func_ov000_02061224(void);
     void func_ov000_02061230(void);
     void func_ov000_02061248(void);
+    void func_ov000_0206126c(void);
 
     // overlay 1
     void func_ov001_020bd6f8();

@@ -72,7 +72,7 @@ public:
                 (--it)->~T();
             } while (it != (T*) this->begin);
 
-            delete this->begin;
+            ::operator delete(this->begin);
         }
     }
 

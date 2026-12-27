@@ -1043,7 +1043,7 @@ public:
 
     // data_ov024_020d7c18 vtable
     /* 08 */ virtual ~AdventureModeManager() override;
-    /* 10 */ virtual void vfunc_10(unk32 param1, unk32 param2, unk32 param3) override;
+    /* 10 */ virtual void vfunc_10() override;
     /* 14 */ virtual void vfunc_14() override;
     /* 18 */ virtual void vfunc_18() override;
     /* 1C */ virtual void vfunc_1C() override;
@@ -1051,7 +1051,7 @@ public:
     /* 24 */ virtual void vfunc_24() override;
     /* 28 */ virtual void vfunc_28(unk8* param1) override;
     /* 2C */ virtual void DrawUI(unk8* param1) override;
-    /* 34 */ virtual void vfunc_34(unk32 param1, unk32 param2) override;
+    /* 34 */ virtual void vfunc_34(GfxMode mode, GfxMode prevMode) override;
     /* 38 */ virtual void vfunc_38(u32 sceneIndex, u8 roomIndex, unk16 param3, unk16 param4) override;
 
     void func_ov001_020c08b8();

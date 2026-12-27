@@ -4,6 +4,7 @@
 #include "TitleScreen/TitleScreen.hpp"
 #include "Unknown/Common.hpp"
 #include "Unknown/UnkStruct_0204a110.hpp"
+#include "Unknown/UnkSystem2_UnkSubSystem9.hpp"
 #include "global.h"
 #include "types.h"
 

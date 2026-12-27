@@ -37,11 +37,11 @@ FileSelectSubScreen::FileSelectSubScreen() :
 
     DC_FlushAll();
 
-    this->mUnk_0EF4.func_02017520("TPA:Tape_a", "TPA:Tape_a", NULL);
-    this->mUnk_0F30.func_02017520("TPB:Tape_b", "TPB:Tape_b", NULL);
-    this->mUnk_0F6C.func_02017520("TPC:Tape_c", "TPC:Tape_c", NULL);
-    this->mUnk_0FA8.func_02017520("TPD:Tape_d", "TPD:Tape_d", NULL);
-    this->mUnk_0FE4.func_02017520("TPE:Tape_e", "TPE:Tape_e", NULL);
+    this->mUnk_0EF4.SetPaths("TPA:Tape_a", "TPA:Tape_a", NULL);
+    this->mUnk_0F30.SetPaths("TPB:Tape_b", "TPB:Tape_b", NULL);
+    this->mUnk_0F6C.SetPaths("TPC:Tape_c", "TPC:Tape_c", NULL);
+    this->mUnk_0FA8.SetPaths("TPD:Tape_d", "TPD:Tape_d", NULL);
+    this->mUnk_0FE4.SetPaths("TPE:Tape_e", "TPE:Tape_e", NULL);
 
     GXS_SetVisiblePlane(31);
     G2S_SetBlendAlpha(1, 30, 8, 10);
@@ -53,12 +53,12 @@ FileSelectSubScreen::FileSelectSubScreen() :
 
         {
             ScreenLoader stack_tape("CVR:Cover", "CVR:Cover", "CVR:Tape");
-            func_0200a7b0(4, stack_tape.mUnk_00, stack_tape.mUnk_04, stack_tape.mUnk_08, 0, 0, 6, 1);
+            func_0200a7b0(4, stack_tape.mpNSCR, stack_tape.mpNCGR, stack_tape.mpNCLR, 0, 0, 6, 1);
         }
 
         {
             ScreenLoader stack_line("CVR:Line", NULL, NULL);
-            func_0200a7b0(7, stack_line.mUnk_00, stack_line.mUnk_04, stack_line.mUnk_08, 0, 0, 0, 1);
+            func_0200a7b0(7, stack_line.mpNSCR, stack_line.mpNCGR, stack_line.mpNCLR, 0, 0, 0, 1);
         }
     }
 
@@ -135,19 +135,19 @@ void FileSelectSubScreen::func_ov019_020cf73c(unk32 param1, unk32 param2) {
 
     switch (param2) {
         case 0:
-            func_0200a7b0(arg0, this->mUnk_0EF4.mUnk_00, this->mUnk_0EF4.mUnk_04, this->mUnk_0EF4.mUnk_08, 0, 0, arg7, arg8);
+            func_0200a7b0(arg0, this->mUnk_0EF4.mpNSCR, this->mUnk_0EF4.mpNCGR, this->mUnk_0EF4.mpNCLR, 0, 0, arg7, arg8);
             break;
         case 1:
-            func_0200a7b0(arg0, this->mUnk_0F30.mUnk_00, this->mUnk_0F30.mUnk_04, this->mUnk_0F30.mUnk_08, 0, 0, arg7, arg8);
+            func_0200a7b0(arg0, this->mUnk_0F30.mpNSCR, this->mUnk_0F30.mpNCGR, this->mUnk_0F30.mpNCLR, 0, 0, arg7, arg8);
             break;
         case 2:
-            func_0200a7b0(arg0, this->mUnk_0F6C.mUnk_00, this->mUnk_0F6C.mUnk_04, this->mUnk_0F6C.mUnk_08, 0, 0, arg7, arg8);
+            func_0200a7b0(arg0, this->mUnk_0F6C.mpNSCR, this->mUnk_0F6C.mpNCGR, this->mUnk_0F6C.mpNCLR, 0, 0, arg7, arg8);
             break;
         case 3:
-            func_0200a7b0(arg0, this->mUnk_0FA8.mUnk_00, this->mUnk_0FA8.mUnk_04, this->mUnk_0FA8.mUnk_08, 0, 0, arg7, arg8);
+            func_0200a7b0(arg0, this->mUnk_0FA8.mpNSCR, this->mUnk_0FA8.mpNCGR, this->mUnk_0FA8.mpNCLR, 0, 0, arg7, arg8);
             break;
         case 4:
-            func_0200a7b0(arg0, this->mUnk_0FE4.mUnk_00, this->mUnk_0FE4.mUnk_04, this->mUnk_0FE4.mUnk_08, 0, 0, arg7, arg8);
+            func_0200a7b0(arg0, this->mUnk_0FE4.mpNSCR, this->mUnk_0FE4.mpNCGR, this->mUnk_0FE4.mpNCLR, 0, 0, arg7, arg8);
             break;
         default:
             break;

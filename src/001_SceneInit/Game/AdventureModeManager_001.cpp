@@ -75,7 +75,7 @@ AdventureModeManager::AdventureModeManager(UnkStruct_0204a110_Sub2* param1) {
     this->mUnk_1C4.unk_06     = -1;
 }
 
-void AdventureModeManager::vfunc_10(unk32 param1, unk32 param2, unk32 param3) {
+void AdventureModeManager::vfunc_10() {
     data_027e0998->func_ov000_02061760();
 }
 

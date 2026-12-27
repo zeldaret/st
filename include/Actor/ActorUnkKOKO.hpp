@@ -4,8 +4,35 @@
 
 #include "Actor/Actor.hpp"
 #include "Actor/ActorProfile.hpp"
+#include "ActorUnkZLSL_ZSRS.hpp"
 #include "global.h"
 #include "types.h"
+
+class ActorUnkKOKO_Unknown1 : public UnkStruct_ov000_020b31f0 {
+public:
+    /* 00 (base) */
+    /* 2C */ UnkSystem5 mUnk_2C;
+    /* 4C */ unk32 mUnk_4C;
+    /* 50 */ PAD(0x50, 0x7C);
+    /* 7C */ UnkSystem5 mUnk_7C;
+    /* 9C */ unk32 mUnk_9C;
+    /* A0 */ PAD(0xA0, 0xCC);
+    /* CC */
+
+    ActorUnkKOKO_Unknown1(ModelRender* param1, UnkActorFileSystem2* param2) :
+        UnkStruct_ov000_020b31f0(&this->mUnk_2C, &this->mUnk_7C, param1, param2),
+        mUnk_2C(&this->mUnk_4C, NULL),
+        mUnk_7C(&this->mUnk_9C, NULL) {
+        if (param2 != NULL) {
+            this->mUnk_7C.mpModel = this->mUnk_10;
+            this->mUnk_2C.mpModel = this->mUnk_10;
+        }
+    }
+
+    // data_ov058_0215429c
+    /* 38 */ virtual void vfunc_38(unk32 param1, unk32 param2) override;
+    /* 3C */ virtual void vfunc_3C() override;
+};
 
 class ActorUnkKOKO_C4 : public Actor_C4 {
 public:
@@ -36,7 +63,6 @@ public:
 
     void func_ov058_0213f2f0(void);
     void func_ov058_0213f540(void);
-    void func_ov058_0213f554(void);
     void func_ov058_0213f568(void);
     void func_ov058_0213f590(void);
     void func_ov058_0213f790(void);
@@ -87,9 +113,6 @@ public:
     void func_ov058_02141cf4(void);
     void func_ov058_02141d04(void);
     void func_ov058_02141d0c(void);
-    void func_ov058_02141d30(void);
-    void func_ov058_02141d70(void);
-    void func_ov058_02141d8c(void);
     void func_ov058_02141da8(void);
 };
 

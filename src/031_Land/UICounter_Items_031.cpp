@@ -22,8 +22,8 @@ THUMB_BEGIN
 UICounter_Items::UICounter_Items() :
     mUnk_0C(true),
     mUnk_134(0x25, 0x08),
-    mUnk_140(func_020196b0(0x26), 2),
-    mUnk_168(func_020196b0(0x26), 5),
+    mUnk_140(UnkStruct_0204a110::func_020196b0(0x26), 2),
+    mUnk_168(UnkStruct_0204a110::func_020196b0(0x26), 5),
     mUnk_188(0x00),
     mUnk_189(0x00),
     mUnk_18A(false),
@@ -32,10 +32,10 @@ UICounter_Items::UICounter_Items() :
     mItemFlag(ItemFlag_None),
     mUnk_194(false),
     mUnk_195(false),
-    mUnk_1E4(func_020196b0(0x26), 2) {
+    mUnk_1E4(UnkStruct_0204a110::func_020196b0(0x26), 2) {
 
-    s32 spC       = func_020196b0(0x19);
-    s32 temp_r7_4 = func_020196b0(0x26);
+    s32 spC       = UnkStruct_0204a110::func_020196b0(0x19);
+    s32 temp_r7_4 = UnkStruct_0204a110::func_020196b0(0x26);
 
     this->mUnk_1FC[0].func_ov000_02065930(0x18, data_ov031_02110f74, 0x00, 0x02);
     this->mUnk_1FC[0].mUnk_90 = 0x00;
@@ -84,12 +84,12 @@ void UICounter_Items::func_ov031_0210eeb4() {
         this->mUnk_134.func_ov000_0205fc20(0x25, temp_r0->mUnk_02, NULL, NULL);
     }
 
-    this->mUnk_140.UnknownAction(func_020196b0(0x26), 0x02);
-    this->mUnk_168.UnknownAction(func_020196b0(0x26), 0x05);
-    this->mUnk_1E4.UnknownAction(func_020196b0(0x26), 0x02);
+    this->mUnk_140.UnknownAction(UnkStruct_0204a110::func_020196b0(0x26), 0x02);
+    this->mUnk_168.UnknownAction(UnkStruct_0204a110::func_020196b0(0x26), 0x05);
+    this->mUnk_1E4.UnknownAction(UnkStruct_0204a110::func_020196b0(0x26), 0x02);
 
     {
-        s32 temp_r0_5 = func_020196b0(0x26);
+        s32 temp_r0_5 = UnkStruct_0204a110::func_020196b0(0x26);
 
         this->mUnk_010[0].func_ov000_0206082c(temp_r0_5, 0x01);
         this->mUnk_010[0].func_ov000_02060bac();
@@ -297,7 +297,7 @@ void UICounter_Items::func_ov031_0210f814() {
     s16 var_r5;
     u16 var_r6;
 
-    if (!gpCurrentGameModeMgr->mUnk_004.func_0201c2b0(func_020196b0(0x26))) {
+    if (!gpCurrentGameModeMgr->mUnk_004.func_0201c2b0(UnkStruct_0204a110::func_020196b0(0x26))) {
         return;
     }
 

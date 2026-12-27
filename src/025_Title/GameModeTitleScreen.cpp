@@ -10,7 +10,7 @@
 GameModeTitleScreen::GameModeTitleScreen() {
     func_0201659c();
     gGame.func_02013370(2);
-    data_0204a110.func_ov001_020bd514(0, TitleScreenManager::Create, 0, 1);
+    data_0204a110.func_ov001_020bd514(GfxMode_0, TitleScreenManager::Create, 0, 1);
     UnkStruct_027e09a4::Create(2);
 }
 
@@ -47,7 +47,7 @@ void GameModeTitleScreen::vfunc_1C() {
 
 void GameModeTitleScreen::vfunc_20() {
     UnkStruct_027e09a4* ptr4 = data_027e09a4;
-    s8* ptr                  = &data_0204a110.mUnk_DF2;
+    s8* ptr                  = &data_0204a110.mUnk_DF2.unk_00;
 
     if ((data_0204a088->mUnk_120 & 1) != 0) {
         ptr4->func_ov017_020bb994(ptr);

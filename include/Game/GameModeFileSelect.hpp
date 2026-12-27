@@ -21,7 +21,7 @@ public:
         gGame.func_02013370(1);
         gHeapManager.mExecWorkSize = 0xD6D8;
         data_ov000_020b504c.func_ov001_020be668();
-        data_0204a110.func_ov001_020bd514(2, FileSelectManager::Create, 0, 1);
+        data_0204a110.func_ov001_020bd514(GfxMode_2, FileSelectManager::Create, 0, 1);
     }
 
     void LoadAdventureMode(u16 saveSlotIndex);

@@ -6,12 +6,12 @@
 
 #include <nitro/gx.h>
 
-void UnkStruct_0204a110::func_ov001_020bd514(unk32 param1, GameModeMgrCreateCallback createCallback, bool param3, bool param4) {
-    this->func_02018c90(param1);
+void UnkStruct_0204a110::func_ov001_020bd514(GfxMode mode, GameModeMgrCreateCallback createCallback, bool param3, bool param4) {
+    this->func_02018c90(mode);
 
-    if (param1 == 4) {
+    if (mode == GfxMode_4) {
         this->mUnk_010.func_0201c890(0x12000, 0x12000, param3, param4, true);
-    } else if (param1 == 2) {
+    } else if (mode == GfxMode_2) {
         this->mUnk_010.func_0201c890(0x12000, 0x12000, param3, param4, true);
     } else {
         this->mUnk_010.func_0201c890(0x4800, 0x12000, param3, param4, true);
@@ -35,9 +35,9 @@ void UnkStruct_0204a110::func_ov001_020bd58c(void) {
 void UnkStruct_0204a110::func_ov001_020bd5b0(void) {
     GX_SetVisibleWindows(0);
     GXS_SetVisibleWindows(0);
-    func_02019a74();
-    func_02019b3c();
-    func_02019c4c();
+    Gfx_ResetBGsTransform();
+    Gfx_SetBGPriorities();
+    Gfx_InitBGPalette();
 
     this->mUnk_DDC.func_0201de24();
     this->mUnk_DC0.func_0201d628();

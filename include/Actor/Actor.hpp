@@ -297,6 +297,11 @@ public:
 
     ActorId GetActorId();
 
+    // main
+    static Actor* func_02016edc(const VecFx32* param1, Actor* param2);
+    static Actor* func_02016fbc(ActorId actorId, const VecFx32* param2, Actor* param3);
+    static bool IsPhantom(ActorId actorId);
+
     // overlay 0
     void func_ov000_0209848c(ActorProfile* param1);
     void func_ov000_020984b0();

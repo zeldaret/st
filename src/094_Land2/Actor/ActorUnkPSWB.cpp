@@ -655,7 +655,7 @@ void ActorUnkPSWB::vfunc_2C(unk32 param1) {
     mUnk_E0.vfunc_10(&vec1, &m1, &mPos);
 
     if (GET_FLAG2(mUnk_180, 1)) {
-        Actor* actor = func_02016fbc(ActorId_OCTW, &mPos, 0);
+        Actor* actor = func_02016fbc(ActorId_OCTW, &this->mPos, NULL);
         if (actor != NULL && actor->mState != ActorUnkPSWBState_3) {
             data_027e09bc->mUnk_04[1][param1]->func_ov000_020786dc(&actor->mPos, 1);
         }
@@ -807,7 +807,7 @@ void ActorUnkPSWB::func_ov094_02167e58(void) {
         VEC_Subtract(&mPos, this->func_ov000_0209853c(PlayerType_Link), &vec3);
         UnkAngleStruct angle;
         angle.angle_u = FX_Atan2Idx(vec3.x, vec3.z);
-        func_02017f38(&angle.angle_u);
+        func_02017f38(&angle.angle_s);
 
         unk32 var2 = 0;
         bool stop  = false;
@@ -842,7 +842,7 @@ void ActorUnkPSWB::func_ov094_02167e58(void) {
 
         VEC_Subtract(&mPos, this->func_ov000_0209853c(PlayerType_Link), &vec3);
         angle.angle_u = FX_Atan2Idx(vec3.x, vec3.z);
-        func_02017f38(&angle.angle_u);
+        func_02017f38(&angle.angle_s);
 
         for (unk32 var2 = 0; var2 < 4; var2++) {
             vec2.x = vec1.x;

@@ -79,7 +79,7 @@ void AdventureModeManager_174::vfunc_54(unk32 param1, unk32 param2) {
         case 2:
         case 8:
             data_0204a110.func_02019528();
-            data_0204a110.func_02018d78(3);
+            data_0204a110.func_02018d78(GfxMode_3);
             data_0204a088->func_ov000_02061248();
             func_ov002_020b6d68(&this->mUnk_BC);
             this->mUnk_B8 = func_ov002_020b6cf4(&this->mUnk_0C, 2);
@@ -151,7 +151,7 @@ void AdventureModeManager_174::vfunc_58(unk32 param1, unk32 param2) {
         case 2:
             func_ov002_020b6d50(&this->mUnk_BC);
             data_0204a088->func_ov000_02061248();
-            data_0204a110.func_02018d78(5);
+            data_0204a110.func_02018d78(GfxMode_5);
             GetAdventureModeManager()->func_ov024_020c555c(5);
             GetAdventureModeManager()->func_ov024_020c53e8();
             GetAdventureModeManager()->vfunc_38(SceneIndex_f_hyral, 0, 0, 0);
@@ -159,7 +159,7 @@ void AdventureModeManager_174::vfunc_58(unk32 param1, unk32 param2) {
             data_0204a110.func_02019538(0x0F, 1);
             break;
         case 8:
-            data_0204a110.func_02018d78(5);
+            data_0204a110.func_02018d78(GfxMode_5);
             func_ov002_020b6d50(&this->mUnk_BC);
             data_0204a088->func_ov000_02061248();
             data_0204a110.func_02019528();

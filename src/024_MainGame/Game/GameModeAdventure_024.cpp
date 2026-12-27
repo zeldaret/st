@@ -73,7 +73,7 @@ void GameModeAdventure::vfunc_1C() {
 
 void GameModeAdventure::vfunc_20() {
     UnkStruct_027e09a4* temp = data_027e09a4;
-    unk8* ptr                = &data_0204a110.mUnk_DF2;
+    unk8* ptr                = &data_0204a110.mUnk_DF2.unk_00;
 
     if (data_0204a088->mUnk_120 & 1) {
         temp->func_ov017_020bb994(ptr);

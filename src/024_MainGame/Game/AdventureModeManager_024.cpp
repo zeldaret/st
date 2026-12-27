@@ -115,7 +115,7 @@ void AdventureModeManager::func_ov024_020c53e8() {
             this->func_ov024_020c6db8(0x1C);
             data_0204a110.mUnk_D9C.func_0201c494(0);
 
-            if (data_0204a110.mUnk_008 == 5) {
+            if (data_0204a110.mGfxMode == GfxMode_5) {
                 GX_SetVisiblePlane(2);
             }
             break;
@@ -130,7 +130,7 @@ void AdventureModeManager::func_ov024_020c53e8() {
             this->func_ov024_020c6db8(0x1E);
             data_0204a110.mUnk_D9C.func_0201c494(1);
 
-            if (data_0204a110.mUnk_008 == 5) {
+            if (data_0204a110.mGfxMode == GfxMode_5) {
                 GX_SetVisiblePlane(2);
             }
             break;
@@ -148,9 +148,9 @@ void AdventureModeManager::func_ov024_020c53e8() {
             break;
     }
 
-    func_02019b3c();
-    func_02019c4c();
-    func_02019a74();
+    Gfx_SetBGPriorities();
+    Gfx_InitBGPalette();
+    Gfx_ResetBGsTransform();
 }
 
 void AdventureModeManager::func_ov024_020c555c(unk32 param1) {
@@ -216,7 +216,7 @@ void AdventureModeManager::vfunc_24() {
                     this->mUnk_15C->func_ov017_020c3bc0();
                     data_ov024_020d8694->func_ov024_020cb0c4();
 
-                    if (data_0204a110.mUnk_008 == 1) {
+                    if (data_0204a110.mGfxMode == GfxMode_1) {
                         data_ov000_020b504c.func_ov000_02067f5c(0);
                     }
 
@@ -477,7 +477,7 @@ bool AdventureModeManager::func_ov024_020c5f70() {
 
     u32 unk_00 = data_0204a088->mUnk_00;
     if (var_r4) {
-        if (this->func_ov024_020c6af4(4) && data_0204a110.mUnk_008 != 1 && !data_027e09b8->func_ov000_020732dc(0) &&
+        if (this->func_ov024_020c6af4(4) && data_0204a110.mGfxMode != GfxMode_1 && !data_027e09b8->func_ov000_020732dc(0) &&
             !data_027e09b8->func_ov000_020732dc(1) && !data_027e09b8->func_ov000_020732dc(4)) {
             if (data_0204e5f8.mUnk_00.GetNextTarget() == GetLinkListOrigin(data_0204e5f8.mUnk_00) &&
                 (unk_00 == 1 || unk_00 - 6 <= 1) && (unk_00 != 1 || this->func_ov024_020c69d0()) &&
@@ -568,14 +568,14 @@ void AdventureModeManager::DrawUI(unk8* param1) {
     }
 }
 
-void AdventureModeManager::vfunc_34(unk32 param1, unk32 param2) {
+void AdventureModeManager::vfunc_34(GfxMode mode, GfxMode prevMode) {
     this->mUnk_004.func_0201c0e4();
 
-    switch (param1) {
-        case 0:
+    switch (mode) {
+        case GfxMode_0:
             this->func_ov024_020c53e8();
 
-            if (param2 == 1) {
+            if (prevMode == GfxMode_1) {
                 data_027e0998->func_ov000_02061850(0);
 
                 if (this->mUnk_1B8 != 0) {
@@ -592,7 +592,7 @@ void AdventureModeManager::vfunc_34(unk32 param1, unk32 param2) {
             }
 
             break;
-        case 1:
+        case GfxMode_1:
             this->func_ov024_020c5288();
             break;
         default:
@@ -611,7 +611,7 @@ void AdventureModeManager::func_ov024_020c6514(SceneIndex sceneIndex, u8 roomInd
         DC_FlushAll();
 
         ScreenLoader auStack_44("DAR:Darea3", "DAR:Darea", "DAR:Darea");
-        func_0200a7b0(7, auStack_44.mUnk_00, auStack_44.mUnk_04, auStack_44.mUnk_08, 0, 0, 0x1B, 5);
+        func_0200a7b0(7, auStack_44.mpNSCR, auStack_44.mpNCGR, auStack_44.mpNCLR, 0, 0, 0x1B, 5);
 
         data_027e0998->mUnk_44 = param4;
     } else {
@@ -881,7 +881,7 @@ void AdventureModeManager::func_ov024_020c6cd4() {
 }
 
 bool AdventureModeManager::func_ov024_020c6ce4() {
-    if (data_0204a110.mUnk_008 == 5 || data_0204a110.mUnk_008 == 3) {
+    if (data_0204a110.mGfxMode == GfxMode_5 || data_0204a110.mGfxMode == 3) {
         return true;
     }
 

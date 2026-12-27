@@ -433,7 +433,7 @@ void UnkStruct_027e09a4_54_Base::vfunc_0C() {
 
 void UnkStruct_027e09a4_54_Base::func_ov001_020b6fa0(CourseListEntry* pCourseEntry) {
     if (this->mUnk_1C.isCS == true) {
-        data_0204a110.func_02018d78(Cutscene_GetParamEntry(this->mUnk_1C.csIndex)->mUnk_14);
+        data_0204a110.func_02018d78(Cutscene_GetParamEntry(this->mUnk_1C.csIndex)->mGfxMode);
     } else {
         if (data_027e09a4->IsSceneModeAdventure()) {
             if (data_027e09a4->IsDarkRealm()) {
@@ -449,10 +449,10 @@ void UnkStruct_027e09a4_54_Base::func_ov001_020b6fa0(CourseListEntry* pCourseEnt
 
         switch (pCourseEntry->unk_18) {
             case 0:
-                data_0204a110.func_02018d78(0);
+                data_0204a110.func_02018d78(GfxMode_0);
                 break;
             case 1:
-                data_0204a110.func_02018d78(1);
+                data_0204a110.func_02018d78(GfxMode_1);
                 break;
             default:
                 break;

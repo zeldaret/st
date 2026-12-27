@@ -23,6 +23,11 @@ public:
         mpFile(NULL),
         mFileSize(0) {}
 
+    void Reset(const char* path) {
+        this->Release();
+        this->mpPath = path;
+    }
+
     // data_02043f78
     /* 00 */ virtual ~FileLoaderBase(); // func_02015518 && func_0201551c && func_02015528
     /* 08 */ virtual void* Load(unk32 param1) = 0;
@@ -123,18 +128,18 @@ public:
 
 class ScreenLoader {
 public:
-    /* 00 */ void* mUnk_00;
-    /* 04 */ void* mUnk_04;
-    /* 08 */ void* mUnk_08;
-    /* 0C */ FileLoaderMounted mUnk_0C;
-    /* 1C */ FileLoaderMounted mUnk_1C;
-    /* 2C */ FileLoaderMounted mUnk_2C;
+    /* 00 */ UnkG2DStruct2* mpNSCR;
+    /* 04 */ UnkG2DStruct2* mpNCGR;
+    /* 08 */ UnkG2DStruct2* mpNCLR;
+    /* 0C */ FileLoaderMounted mLoaderNSCR;
+    /* 1C */ FileLoaderMounted mLoaderNCGR;
+    /* 2C */ FileLoaderMounted mLoaderNCLR;
     /* 30 */
 
     ScreenLoader();
-    ScreenLoader(const char* path);
-    ScreenLoader(const char* path, const char* param2, const char* param3);
+    ScreenLoader(const char* basePath);
+    ScreenLoader(const char* nscrPath, const char* ncgrPath, const char* nclrPath);
     ~ScreenLoader() {}
 
-    void func_02017520(const char* nscrPath, const char* ncgrPath, const char* nclrPath);
+    void SetPaths(const char* nscrPath, const char* ncgrPath, const char* nclrPath);
 };

@@ -19,6 +19,13 @@ public:
     /* 00 */ virtual bool vfunc_00(Actor* pActor) override;
 };
 
+class UnkStruct_ov000_020b300C : public UnkStruct_ov000_020b3000_Base {
+public:
+    /* 00 (vtable) */
+
+    /* 00 */ virtual bool vfunc_00(Actor* pActor) override;
+};
+
 class UnkStruct_ov031_02112ad4 : public UnkStruct_ov000_020b3000 {
 public:
     /* 00 (base) */

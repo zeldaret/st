@@ -1,6 +1,5 @@
 #pragma once
 
-#include "global.h"
 #include "nitro/fx.h"
 #include "types.h"
 
@@ -11,7 +10,10 @@ public:
     /* 04C */ unk32 mUnk_04C;
     /* 050 */ PAD(0x50, 0x94);
     /* 094 */ unk32 mUnk_094;
-    /* 098 */ PAD(0x98, 0xE0);
+    /* 098 */ unk32 mUnk_098;
+    /* 09C */ unk32 mUnk_09C;
+    /* 0A0 */ unk32 mUnk_0A0;
+    /* 098 */ PAD(0xA4, 0xE0);
     /* 0E0 */ unk32 mUnk_0E0;
     /* 0E4 */ unk32 mUnk_0E4;
     /* 0E8 */ unk32 mUnk_0E8;

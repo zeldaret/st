@@ -206,7 +206,9 @@ void* RomFS_LoadArchiveImpl(s32 param0, HeapIndex heapIndex, const char* drive, 
             void* var_r7 = NULL;
 
             if (param5) {
-                var_r7 = RomFS_PrepareFile(&sp24, param0, heapIndex, alignment, true, sp1C, NULL, pDestBuf, param7);
+                //! TODO: fake match
+                *(u32*) &alignment = alignment;
+                var_r7             = RomFS_PrepareFile(&sp24, param0, heapIndex, alignment, true, sp1C, NULL, pDestBuf, param7);
             } else {
                 size_t temp_r0_2 = ((sp1C + 0xF) & ~0xF) + 0x70;
 

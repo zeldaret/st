@@ -19,7 +19,7 @@ const CutsceneParamsEntry gCSParamsEntries[CutsceneIndex_Max] = {
         .mUnk_0E            = 0x0048,
         .mFlag              = AdventureFlag_None,
         .mUnk_12            = 0x0000,
-        .mUnk_14            = 1,
+        .mGfxMode           = GfxMode_1,
         .mUnk_18            = 0,
     },
     {
@@ -38,7 +38,7 @@ const CutsceneParamsEntry gCSParamsEntries[CutsceneIndex_Max] = {
         .mUnk_0E            = 0x0049,
         .mFlag              = AdventureFlag_WatchedIntroCS,
         .mUnk_12            = 0x0000,
-        .mUnk_14            = 0,
+        .mGfxMode           = GfxMode_0,
         .mUnk_18            = 1,
     },
     {
@@ -57,7 +57,7 @@ const CutsceneParamsEntry gCSParamsEntries[CutsceneIndex_Max] = {
         .mUnk_0E            = 0x004A,
         .mFlag              = AdventureFlag_ObtainedEngineerCertificate,
         .mUnk_12            = 0x0000,
-        .mUnk_14            = 0,
+        .mGfxMode           = GfxMode_0,
         .mUnk_18            = 1,
     },
     {
@@ -76,7 +76,7 @@ const CutsceneParamsEntry gCSParamsEntries[CutsceneIndex_Max] = {
         .mUnk_0E            = 0x004B,
         .mFlag              = AdventureFlag_WatchedSpiritTowerSplitCS,
         .mUnk_12            = 0x0000,
-        .mUnk_14            = 0,
+        .mGfxMode           = GfxMode_0,
         .mUnk_18            = 1,
     },
     {
@@ -95,7 +95,7 @@ const CutsceneParamsEntry gCSParamsEntries[CutsceneIndex_Max] = {
         .mUnk_0E            = 0x004C,
         .mFlag              = AdventureFlag_None,
         .mUnk_12            = 0x0000,
-        .mUnk_14            = 1,
+        .mGfxMode           = GfxMode_1,
         .mUnk_18            = 0,
     },
     {
@@ -114,7 +114,7 @@ const CutsceneParamsEntry gCSParamsEntries[CutsceneIndex_Max] = {
         .mUnk_0E            = 0x004D,
         .mFlag              = AdventureFlag_None,
         .mUnk_12            = 0x0000,
-        .mUnk_14            = 0,
+        .mGfxMode           = GfxMode_0,
         .mUnk_18            = 1,
     },
     {
@@ -133,7 +133,7 @@ const CutsceneParamsEntry gCSParamsEntries[CutsceneIndex_Max] = {
         .mUnk_0E            = 0x0062,
         .mFlag              = AdventureFlag_None,
         .mUnk_12            = 0x0000,
-        .mUnk_14            = 0,
+        .mGfxMode           = GfxMode_0,
         .mUnk_18            = 1,
     },
     {
@@ -152,7 +152,7 @@ const CutsceneParamsEntry gCSParamsEntries[CutsceneIndex_Max] = {
         .mUnk_0E            = 0x0062,
         .mFlag              = AdventureFlag_None,
         .mUnk_12            = 0x0000,
-        .mUnk_14            = 0,
+        .mGfxMode           = GfxMode_0,
         .mUnk_18            = 1,
     },
     {
@@ -171,7 +171,7 @@ const CutsceneParamsEntry gCSParamsEntries[CutsceneIndex_Max] = {
         .mUnk_0E            = 0x004E,
         .mFlag              = AdventureFlag_None,
         .mUnk_12            = 0x0000,
-        .mUnk_14            = 1,
+        .mGfxMode           = GfxMode_1,
         .mUnk_18            = 0,
     },
     {
@@ -190,7 +190,7 @@ const CutsceneParamsEntry gCSParamsEntries[CutsceneIndex_Max] = {
         .mUnk_0E            = 0x004F,
         .mFlag              = AdventureFlag_MetAnjeanFirstTime,
         .mUnk_12            = 0x0000,
-        .mUnk_14            = 0,
+        .mGfxMode           = GfxMode_0,
         .mUnk_18            = 1,
     },
     {
@@ -209,7 +209,7 @@ const CutsceneParamsEntry gCSParamsEntries[CutsceneIndex_Max] = {
         .mUnk_0E            = 0x0050,
         .mFlag              = AdventureFlag_WatchedFirstPhantomPossessionCS,
         .mUnk_12            = 0x0000,
-        .mUnk_14            = 0,
+        .mGfxMode           = GfxMode_0,
         .mUnk_18            = 1,
     },
     {
@@ -228,7 +228,7 @@ const CutsceneParamsEntry gCSParamsEntries[CutsceneIndex_Max] = {
         .mUnk_0E            = 0x0051,
         .mFlag              = AdventureFlag_WatchedForestTempleCompletedCS,
         .mUnk_12            = 0x0000,
-        .mUnk_14            = 0,
+        .mGfxMode           = GfxMode_0,
         .mUnk_18            = 1,
     },
     {
@@ -247,7 +247,7 @@ const CutsceneParamsEntry gCSParamsEntries[CutsceneIndex_Max] = {
         .mUnk_0E            = 0x0052,
         .mFlag              = AdventureFlag_None,
         .mUnk_12            = 0x0000,
-        .mUnk_14            = 1,
+        .mGfxMode           = GfxMode_1,
         .mUnk_18            = 0,
     },
     {
@@ -266,7 +266,7 @@ const CutsceneParamsEntry gCSParamsEntries[CutsceneIndex_Max] = {
         .mUnk_0E            = 0x0053,
         .mFlag              = AdventureFlag_None,
         .mUnk_12            = 0x0000,
-        .mUnk_14            = 1,
+        .mGfxMode           = GfxMode_1,
         .mUnk_18            = 0,
     },
     {
@@ -285,7 +285,7 @@ const CutsceneParamsEntry gCSParamsEntries[CutsceneIndex_Max] = {
         .mUnk_0E            = 0x0054,
         .mFlag              = AdventureFlag_WatchedBlizzardTempleCompletedCS,
         .mUnk_12            = 0x0000,
-        .mUnk_14            = 0,
+        .mGfxMode           = GfxMode_0,
         .mUnk_18            = 1,
     },
     {
@@ -304,7 +304,7 @@ const CutsceneParamsEntry gCSParamsEntries[CutsceneIndex_Max] = {
         .mUnk_0E            = 0x0055,
         .mFlag              = AdventureFlag_None,
         .mUnk_12            = 0x0000,
-        .mUnk_14            = 1,
+        .mGfxMode           = GfxMode_1,
         .mUnk_18            = 0,
     },
     {
@@ -323,7 +323,7 @@ const CutsceneParamsEntry gCSParamsEntries[CutsceneIndex_Max] = {
         .mUnk_0E            = 0x0053,
         .mFlag              = AdventureFlag_None,
         .mUnk_12            = 0x0000,
-        .mUnk_14            = 1,
+        .mGfxMode           = GfxMode_1,
         .mUnk_18            = 0,
     },
     {
@@ -342,7 +342,7 @@ const CutsceneParamsEntry gCSParamsEntries[CutsceneIndex_Max] = {
         .mUnk_0E            = 0x0056,
         .mFlag              = AdventureFlag_WatchedMarineTempleCompletedCS,
         .mUnk_12            = 0x0000,
-        .mUnk_14            = 0,
+        .mGfxMode           = GfxMode_0,
         .mUnk_18            = 1,
     },
     {
@@ -361,7 +361,7 @@ const CutsceneParamsEntry gCSParamsEntries[CutsceneIndex_Max] = {
         .mUnk_0E            = 0x0057,
         .mFlag              = AdventureFlag_None,
         .mUnk_12            = 0x0000,
-        .mUnk_14            = 1,
+        .mGfxMode           = GfxMode_1,
         .mUnk_18            = 0,
     },
     {
@@ -380,7 +380,7 @@ const CutsceneParamsEntry gCSParamsEntries[CutsceneIndex_Max] = {
         .mUnk_0E            = 0x0053,
         .mFlag              = AdventureFlag_None,
         .mUnk_12            = 0x0000,
-        .mUnk_14            = 1,
+        .mGfxMode           = GfxMode_1,
         .mUnk_18            = 0,
     },
     {
@@ -399,7 +399,7 @@ const CutsceneParamsEntry gCSParamsEntries[CutsceneIndex_Max] = {
         .mUnk_0E            = 0x0061,
         .mFlag              = AdventureFlag_MetStavenInTOSAfterFireGlyphCS,
         .mUnk_12            = 0x0000,
-        .mUnk_14            = 0,
+        .mGfxMode           = GfxMode_0,
         .mUnk_18            = 1,
     },
     {
@@ -418,7 +418,7 @@ const CutsceneParamsEntry gCSParamsEntries[CutsceneIndex_Max] = {
         .mUnk_0E            = 0x004F,
         .mFlag              = AdventureFlag_None,
         .mUnk_12            = 0x0000,
-        .mUnk_14            = 0,
+        .mGfxMode           = GfxMode_0,
         .mUnk_18            = 1,
     },
     {
@@ -437,7 +437,7 @@ const CutsceneParamsEntry gCSParamsEntries[CutsceneIndex_Max] = {
         .mUnk_0E            = 0x0058,
         .mFlag              = AdventureFlag_WatchedMountainTempleCompletedCS,
         .mUnk_12            = 0x0000,
-        .mUnk_14            = 0,
+        .mGfxMode           = GfxMode_0,
         .mUnk_18            = 1,
     },
     {
@@ -456,7 +456,7 @@ const CutsceneParamsEntry gCSParamsEntries[CutsceneIndex_Max] = {
         .mUnk_0E            = 0x0059,
         .mFlag              = AdventureFlag_None,
         .mUnk_12            = 0x0000,
-        .mUnk_14            = 1,
+        .mGfxMode           = GfxMode_1,
         .mUnk_18            = 0,
     },
     {
@@ -475,7 +475,7 @@ const CutsceneParamsEntry gCSParamsEntries[CutsceneIndex_Max] = {
         .mUnk_0E            = 0x0053,
         .mFlag              = AdventureFlag_None,
         .mUnk_12            = 0x0000,
-        .mUnk_14            = 1,
+        .mGfxMode           = GfxMode_1,
         .mUnk_18            = 0,
     },
     {
@@ -494,7 +494,7 @@ const CutsceneParamsEntry gCSParamsEntries[CutsceneIndex_Max] = {
         .mUnk_0E            = 0x005A,
         .mFlag              = AdventureFlag_None,
         .mUnk_12            = 0x0000,
-        .mUnk_14            = 0,
+        .mGfxMode           = GfxMode_0,
         .mUnk_18            = 1,
     },
     {
@@ -513,7 +513,7 @@ const CutsceneParamsEntry gCSParamsEntries[CutsceneIndex_Max] = {
         .mUnk_0E            = 0x005A,
         .mFlag              = AdventureFlag_WatchedStavenPostBattleCS,
         .mUnk_12            = 0x0000,
-        .mUnk_14            = 0,
+        .mGfxMode           = GfxMode_0,
         .mUnk_18            = 1,
     },
     {
@@ -532,7 +532,7 @@ const CutsceneParamsEntry gCSParamsEntries[CutsceneIndex_Max] = {
         .mUnk_0E            = 0x005B,
         .mFlag              = AdventureFlag_WatchedMalladusOnTOSSummitCS,
         .mUnk_12            = 0x0000,
-        .mUnk_14            = 0,
+        .mGfxMode           = GfxMode_0,
         .mUnk_18            = 1,
     },
     {
@@ -551,7 +551,7 @@ const CutsceneParamsEntry gCSParamsEntries[CutsceneIndex_Max] = {
         .mUnk_0E            = 0x005B,
         .mFlag              = AdventureFlag_None,
         .mUnk_12            = 0x0000,
-        .mUnk_14            = 0,
+        .mGfxMode           = GfxMode_0,
         .mUnk_18            = 1,
     },
     {
@@ -570,7 +570,7 @@ const CutsceneParamsEntry gCSParamsEntries[CutsceneIndex_Max] = {
         .mUnk_0E            = 0x005C,
         .mFlag              = AdventureFlag_None,
         .mUnk_12            = 0x0000,
-        .mUnk_14            = 0,
+        .mGfxMode           = GfxMode_0,
         .mUnk_18            = 1,
     },
     {
@@ -589,7 +589,7 @@ const CutsceneParamsEntry gCSParamsEntries[CutsceneIndex_Max] = {
         .mUnk_0E            = 0x005C,
         .mFlag              = AdventureFlag_WatchedLokomoSwordCS,
         .mUnk_12            = 0x0000,
-        .mUnk_14            = 0,
+        .mGfxMode           = GfxMode_0,
         .mUnk_18            = 1,
     },
     {
@@ -608,7 +608,7 @@ const CutsceneParamsEntry gCSParamsEntries[CutsceneIndex_Max] = {
         .mUnk_0E            = 0x005C,
         .mFlag              = AdventureFlag_None,
         .mUnk_12            = 0x0000,
-        .mUnk_14            = 0,
+        .mGfxMode           = GfxMode_0,
         .mUnk_18            = 1,
     },
     {
@@ -627,7 +627,7 @@ const CutsceneParamsEntry gCSParamsEntries[CutsceneIndex_Max] = {
         .mUnk_0E            = 0x005D,
         .mFlag              = AdventureFlag_None,
         .mUnk_12            = 0x0000,
-        .mUnk_14            = 0,
+        .mGfxMode           = GfxMode_0,
         .mUnk_18            = 1,
     },
     {
@@ -646,7 +646,7 @@ const CutsceneParamsEntry gCSParamsEntries[CutsceneIndex_Max] = {
         .mUnk_0E            = 0x005D,
         .mFlag              = AdventureFlag_None,
         .mUnk_12            = 0x0000,
-        .mUnk_14            = 0,
+        .mGfxMode           = GfxMode_0,
         .mUnk_18            = 1,
     },
     {
@@ -665,7 +665,7 @@ const CutsceneParamsEntry gCSParamsEntries[CutsceneIndex_Max] = {
         .mUnk_0E            = 0x0060,
         .mFlag              = AdventureFlag_None,
         .mUnk_12            = 0x0000,
-        .mUnk_14            = 0,
+        .mGfxMode           = GfxMode_0,
         .mUnk_18            = 1,
     },
     {
@@ -684,7 +684,7 @@ const CutsceneParamsEntry gCSParamsEntries[CutsceneIndex_Max] = {
         .mUnk_0E            = 0x0060,
         .mFlag              = AdventureFlag_None,
         .mUnk_12            = 0x0000,
-        .mUnk_14            = 0,
+        .mGfxMode           = GfxMode_0,
         .mUnk_18            = 1,
     },
     {
@@ -703,7 +703,7 @@ const CutsceneParamsEntry gCSParamsEntries[CutsceneIndex_Max] = {
         .mUnk_0E            = 0x002D,
         .mFlag              = AdventureFlag_None,
         .mUnk_12            = 0x0000,
-        .mUnk_14            = 0,
+        .mGfxMode           = GfxMode_0,
         .mUnk_18            = 1,
     },
     {
@@ -722,7 +722,7 @@ const CutsceneParamsEntry gCSParamsEntries[CutsceneIndex_Max] = {
         .mUnk_0E            = 0x005E,
         .mFlag              = AdventureFlag_None,
         .mUnk_12            = 0x0000,
-        .mUnk_14            = 0,
+        .mGfxMode           = GfxMode_0,
         .mUnk_18            = 1,
     },
     {
@@ -741,7 +741,7 @@ const CutsceneParamsEntry gCSParamsEntries[CutsceneIndex_Max] = {
         .mUnk_0E            = 0x005E,
         .mFlag              = AdventureFlag_None,
         .mUnk_12            = 0x0000,
-        .mUnk_14            = 0,
+        .mGfxMode           = GfxMode_0,
         .mUnk_18            = 1,
     },
     {
@@ -760,7 +760,7 @@ const CutsceneParamsEntry gCSParamsEntries[CutsceneIndex_Max] = {
         .mUnk_0E            = 0x005E,
         .mFlag              = AdventureFlag_None,
         .mUnk_12            = 0x0000,
-        .mUnk_14            = 0,
+        .mGfxMode           = GfxMode_0,
         .mUnk_18            = 1,
     },
     {
@@ -779,7 +779,7 @@ const CutsceneParamsEntry gCSParamsEntries[CutsceneIndex_Max] = {
         .mUnk_0E            = 0x005F,
         .mFlag              = AdventureFlag_ObtainedSpiritPipes,
         .mUnk_12            = 0x0000,
-        .mUnk_14            = 0,
+        .mGfxMode           = GfxMode_0,
         .mUnk_18            = 1,
     },
     {
@@ -798,7 +798,7 @@ const CutsceneParamsEntry gCSParamsEntries[CutsceneIndex_Max] = {
         .mUnk_0E            = 0x0053,
         .mFlag              = AdventureFlag_ForestTracksRestoredFromGlyphCS,
         .mUnk_12            = 0x0000,
-        .mUnk_14            = 1,
+        .mGfxMode           = GfxMode_1,
         .mUnk_18            = 0,
     },
     {
@@ -817,7 +817,7 @@ const CutsceneParamsEntry gCSParamsEntries[CutsceneIndex_Max] = {
         .mUnk_0E            = 0x0060,
         .mFlag              = AdventureFlag_None,
         .mUnk_12            = 0x0000,
-        .mUnk_14            = 0,
+        .mGfxMode           = GfxMode_0,
         .mUnk_18            = 1,
     },
 };

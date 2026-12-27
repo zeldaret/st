@@ -39,7 +39,7 @@ void AdventureModeManager_160::vfunc2_08(unk32 param1) {
         case 6:
         case 7:
         case 10:
-            if (data_0204a110.mUnk_008 == 1) {
+            if (data_0204a110.mGfxMode == GfxMode_1) {
                 this->mUnk_28.func_ov000_02066218(0x14);
                 this->mUnk_0C         = 3;
                 this->mUnk_70.mUnk_26 = true;
@@ -121,7 +121,7 @@ void AdventureModeManager_160::vfunc2_0C(unk32 param1) {
         data_ov000_020b51b8.func_ov000_0206c608(2, 0, 0x1000);
     }
 
-    if (data_0204a110.mUnk_008 == 5) {
+    if (data_0204a110.mGfxMode == GfxMode_5) {
         data_ov000_020b51b8.func_ov000_0206c608(2, 0, 0x1000);
     }
 }
@@ -380,7 +380,7 @@ void AdventureModeManager_160::func_ov024_020c8428() {
     data_0204a110.GetUnkDDC()->func_0201e698();
     this->mUnk_18->func_ov006_020b6c80();
     this->mUnk_0C = 9;
-    func_02019b3c();
+    Gfx_SetBGPriorities();
 }
 
 void AdventureModeManager_160::func_ov024_020c8454() {

@@ -8,7 +8,7 @@
 GameModeAdventure::GameModeAdventure() {
     func_0201659c();
     gGame.func_02013370(2);
-    data_0204a110.func_ov001_020bd514(0, AdventureModeManager::Create, 0, 1);
+    data_0204a110.func_ov001_020bd514(GfxMode_0, AdventureModeManager::Create, 0, 1);
     gSaveManager.func_ov001_020ba670();
     gSaveManager.func_ov001_020ba7a8();
     UnkStruct_027e09a4::Create(0);

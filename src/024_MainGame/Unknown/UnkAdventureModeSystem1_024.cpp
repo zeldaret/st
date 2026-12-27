@@ -1,4 +1,5 @@
 #include "MainGame/UnkAdventureModeSystem1.hpp"
+#include "Unknown/Common.hpp"
 
 UnkAdventureModeSystem1::UnkAdventureModeSystem1(Vec2s* param1, Vec2s* param2, bool param3) {
     Vec2s local_24;

@@ -334,8 +334,8 @@ void UICounter_Health::func_ov024_020cd768() {
 
 void UICounter_Health::func_ov024_020cd774() {
     if (data_027e09a4->IsTrain()) {
-        s32 sVar1 = func_020196b0(0x34);
-        s32 sVar2 = func_020196b0(0x27);
+        s32 sVar1 = UnkStruct_0204a110::func_020196b0(0x34);
+        s32 sVar2 = UnkStruct_0204a110::func_020196b0(0x27);
 
         this->mUnk_00C.UnknownAction(sVar1, 0);
         this->mUnk_024.func_ov000_0206082c(sVar1, 0);
@@ -351,7 +351,7 @@ void UICounter_Health::func_ov024_020cd774() {
         this->mUnk_2F4.func_ov000_0206082c(sVar2, 7);
         this->mUnk_27C.func_ov000_0206082c(sVar2, 8);
     } else {
-        s32 sVar2 = func_020196b0(0x27);
+        s32 sVar2 = UnkStruct_0204a110::func_020196b0(0x27);
 
         this->mUnk_00C.UnknownAction(sVar2, 0);
         this->mUnk_024.func_ov000_0206082c(sVar2, 0);
@@ -418,11 +418,11 @@ void UICounter_Health::func_ov024_020cdaac() {
 
             Vec2s sp4;
             if (data_027e09a4->IsTrain()) {
-                UnkStruct_ov019_020d24c8_28_258 sp20(func_020196b0(0x34), data_ov024_020d73fa[var_r7]);
+                UnkStruct_ov019_020d24c8_28_258 sp20(UnkStruct_0204a110::func_020196b0(0x34), data_ov024_020d73fa[var_r7]);
                 sp4.x = sp20.mPosU.x;
                 sp4.y = sp20.mPosU.y;
             } else {
-                UnkStruct_ov019_020d24c8_28_258 sp20(func_020196b0(0x27), data_ov024_020d7432[var_r7]);
+                UnkStruct_ov019_020d24c8_28_258 sp20(UnkStruct_0204a110::func_020196b0(0x27), data_ov024_020d7432[var_r7]);
                 sp4.x = sp20.mPosU.x;
                 sp4.y = sp20.mPosU.y;
             }
@@ -773,7 +773,7 @@ u32 UICounter_Health::GetMaxHearts() {
 
 //! TODO: remove the volatile casts?
 UICounter_Rupees::UICounter_Rupees() :
-    mUnk_000(func_020196b0(0x1B), 0),
+    mUnk_000(UnkStruct_0204a110::func_020196b0(0x1B), 0),
     mUnk_05C(0x18, data_ov024_020d740a, 0, 1),
     mUnk_100(0),
     mUnk_104(false),
@@ -781,7 +781,7 @@ UICounter_Rupees::UICounter_Rupees() :
     this->mUnk_106.x = 0;
     this->mUnk_106.y = 0;
 
-    s16 sVar2 = func_020196b0(0x1B);
+    s16 sVar2 = UnkStruct_0204a110::func_020196b0(0x1B);
 
     UnkStruct_ov019_020d24c8_28_258 local_30((volatile s32) sVar2, 1);
     UnkStruct_ov019_020d24c8_28_258 local_48((volatile s32) sVar2, 2);
@@ -829,7 +829,7 @@ void UICounter_Rupees::func_ov024_020ce518() {
 }
 
 void UICounter_Rupees::func_ov024_020ce570() {
-    this->mUnk_000.UnknownAction(func_020196b0(0x1B), 0);
+    this->mUnk_000.UnknownAction(UnkStruct_0204a110::func_020196b0(0x1B), 0);
     this->mUnk_05C.func_ov000_02065988(0x18, data_ov024_020d740a);
 }
 
@@ -942,9 +942,9 @@ void UICounter_Rupees::func_ov024_020ce9ac() {
 
 UICounter_Cargo::UICounter_Cargo() :
     mUnk_000(0),
-    mUnk_004(func_020196b0(0x1B), 6),
-    mUnk_01C(func_020196b0(0x1B), 5),
-    mUnk_034(func_020196b0(0x1B), 9),
+    mUnk_004(UnkStruct_0204a110::func_020196b0(0x1B), 6),
+    mUnk_01C(UnkStruct_0204a110::func_020196b0(0x1B), 5),
+    mUnk_034(UnkStruct_0204a110::func_020196b0(0x1B), 9),
     mUnk_090(0x18, data_ov024_020d740a, 0, 1),
     mUnk_13C(0),
     mUnk_140(false),
@@ -956,7 +956,7 @@ UICounter_Cargo::UICounter_Cargo() :
     this->mUnk_218.x = 0;
     this->mUnk_218.y = 0;
 
-    s16 sVar2 = func_020196b0(0x1B);
+    s16 sVar2 = UnkStruct_0204a110::func_020196b0(0x1B);
 
     UnkStruct_ov019_020d24c8_28_258 local_30((volatile s32) sVar2, 7);
     UnkStruct_ov019_020d24c8_28_258 local_48((volatile s32) sVar2, 8);
@@ -1014,7 +1014,7 @@ void UICounter_Cargo::func_ov024_020ced54() {
 }
 
 void UICounter_Cargo::func_ov024_020ceda8() {
-    s16 sVar1 = func_020196b0(0x1B);
+    s16 sVar1 = UnkStruct_0204a110::func_020196b0(0x1B);
     this->mUnk_004.UnknownAction((volatile s32) sVar1, 0x06);
     this->mUnk_01C.UnknownAction((volatile s32) sVar1, 0x05);
     this->mUnk_034.UnknownAction((volatile s32) sVar1, 0x09);
@@ -1038,7 +1038,7 @@ void UICounter_Cargo::func_ov024_020cee64() {
 }
 
 void UICounter_Cargo::func_ov024_020cee84() {
-    if (!gpCurrentGameModeMgr->mUnk_004.func_0201c2b0(func_020196b0(0x1B))) {
+    if (!gpCurrentGameModeMgr->mUnk_004.func_0201c2b0(UnkStruct_0204a110::func_020196b0(0x1B))) {
         return;
     }
 

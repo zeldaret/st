@@ -41,7 +41,7 @@ void ActorUnkEFIK::Update() {
     auStack_38[1] = data_ov000_020aed1c.mUnk_04;
 
     int length = 1;
-    if (data_0204a110.mUnk_008 == 1) {
+    if (data_0204a110.mGfxMode == GfxMode_1) {
         length = 2;
     }
 

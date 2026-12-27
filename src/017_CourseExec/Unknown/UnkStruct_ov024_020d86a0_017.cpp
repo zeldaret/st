@@ -39,7 +39,7 @@ void UnkStruct_ov024_020d86a0::func_ov017_020c3180() {
             this->mUnk_10          = false;
             data_0204a110.mUnk_DFE = true;
         }
-    } else if (data_0204a110.mUnk_008 == 0x01) {
+    } else if (data_0204a110.mGfxMode == GfxMode_1) {
         this->mUnk_10          = true;
         data_0204a110.mUnk_DFE = true;
     }

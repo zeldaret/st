@@ -48,7 +48,7 @@ _ZN18UnkStruct_027e0d346CreateEP15PlayerLinkActorP18PlayerLinkActor_A0P21UnkStru
 _ZN18UnkStruct_027e0d34C1EP15PlayerLinkActorP18PlayerLinkActor_A0P21UnkStruct_027e0ce0_40 kind:function(thumb,size=0x18) addr:0x020d97e8
 _ZN18UnkStruct_027e0d3419func_ov031_020d96e0Ev kind:function(thumb,size=0x4) addr:0x020d9800
 _ZN18UnkStruct_027e0d3419func_ov031_020d96e4EPK7VecFx32PS0_ kind:function(arm,size=0x10) addr:0x020d9804
-_ZN18UnkStruct_027e0d3419func_ov031_020d96f4Ev kind:function(arm,size=0x10) addr:0x020d9814
+_ZN18UnkStruct_027e0d3419func_ov031_020d96f4EP7MtxFx43 kind:function(arm,size=0x10) addr:0x020d9814
 _ZN18UnkStruct_027e0d3419func_ov031_020d9704Ev kind:function(arm,size=0x10) addr:0x020d9824
 _ZN18UnkStruct_027e0d3419func_ov031_020d9714Ev kind:function(arm,size=0x1c) addr:0x020d9834
 _ZN18UnkStruct_027e0d3419func_ov031_020d9730Ev kind:function(arm,size=0x18) addr:0x020d9850
