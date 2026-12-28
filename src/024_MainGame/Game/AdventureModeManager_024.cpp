@@ -206,7 +206,7 @@ void AdventureModeManager::vfunc_24() {
     bool var_r0;
     if (CHECK_BUTTON_COMBO(this->mButtons.press, PAD_BUTTON_START) && data_027e09a4->IsNotCutscene()) {
         if (!data_027e09b8->func_ov000_020732dc(0) && !data_027e09b8->func_ov000_020732dc(1)) {
-            if (!data_027e09b8->func_ov000_020732dc(2) && data_0204e5f8.mUnk_3A == 0 && data_0204e5f8.mUnk_3E == 0 &&
+            if (!data_027e09b8->func_ov000_020732dc(2) && data_0204e5f8.mUnk_3A[0] == 0 && data_0204e5f8.mUnk_3E[0] == 0 &&
                 !data_0204e5f8.mUnk_18) {
                 unk32 temp_r0_2 = data_0204a088->mUnk_00;
                 if ((temp_r0_2 == 1 || temp_r0_2 == 6) && !data_0204a088->mUnk_127 &&
@@ -292,7 +292,7 @@ void AdventureModeManager::vfunc_24() {
             return;
         }
 
-        if (data_0204e5f8.mUnk_3A == 0 && data_0204e5f8.mUnk_3E == 0 && !data_0204e5f8.mUnk_18) {
+        if (data_0204e5f8.mUnk_3A[0] == 0 && data_0204e5f8.mUnk_3E[0] == 0 && !data_0204e5f8.mUnk_18) {
             // should we open the menu
             press = this->mButtons.press;
             if (CHECK_BUTTON_COMBO(press, PAD_KEY_RIGHT) || CHECK_BUTTON_COMBO(press, PAD_BUTTON_Y)) {

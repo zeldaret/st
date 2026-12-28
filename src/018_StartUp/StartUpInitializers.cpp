@@ -182,13 +182,13 @@ void UnkStruct_0204a110::func_ov018_020c5300() {
 }
 
 UnkStruct_0204e640::UnkStruct_0204e640() {
-    this->mUnk_00 = 0;
-    this->mUnk_04 = 0;
-    OS_SetIrqFunction(2, func_0201bdd0);
+    this->mUnk_00 = NULL;
+    this->mUnk_04 = false;
+    OS_SetIrqFunction(2, UnkStruct_0204e640::func_0201bdd0);
 }
 
 UnkStruct_0204af1c::UnkStruct_0204af1c() {
-    MI_CpuFill16(0, (u16*) this->mUnk_2920, sizeof(this->mUnk_2920));
+    MI_CpuFill16(0, &this->mUnk_2920, sizeof(this->mUnk_2920));
 
     for (u32 i = 0; i < ARRAY_LEN(this->mUnk_0000); i++) {
         this->mUnk_0000[i].func_0201af10(i);
@@ -199,11 +199,10 @@ UnkStruct_0204af1c::UnkStruct_0204af1c() {
 
 UnkStruct_0204e5f8::UnkStruct_0204e5f8() :
     mUnk_18(0) {
-    //! TODO: fake match
-    *(u32*) &this->mUnk_00.mUnk_10 = 0;
-    this->mUnk_14                  = 0;
-    this->mUnk_38                  = 1;
-    this->mUnk_39                  = 1;
+    this->mUnk_00.mUnk_10 = 0;
+    this->mUnk_00.mUnk_14 = 0;
+    this->mUnk_38[0]      = 1;
+    this->mUnk_38[1]      = 1;
 
     G2_SetWnd0InsidePlane(0x00, 0x00);
     G2_SetWndOutsidePlane(0x00, 0x00);

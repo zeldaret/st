@@ -117,7 +117,7 @@ struct EntranceInfo {
 class UnkStruct_WarpUnk1_24 : public UnkStruct_0204a060_Base3 {
 public:
     /* 00 (base) */
-    /* 14 */ PAD(0x14, 0x2A);
+    /* 18 */ PAD(0x18, 0x2A);
     /* 2A */ bool mUnk_2A;
     /* 2C */
 
@@ -128,7 +128,6 @@ public:
 class UnkStruct_WarpUnk1_50 : public UnkStruct_0204a060_Base3 {
 public:
     /* 00 (base) */
-    /* 14 */ unk32 mUnk_14;
     /* 18 */ unk32 mUnk_18;
     /* 1C */ unk32 mUnk_1C;
     /* 20 */ unk32 mUnk_20;

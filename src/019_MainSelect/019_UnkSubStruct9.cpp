@@ -147,7 +147,7 @@ void UnkSubStruct9::func_ov019_020cbc0c() {
 
     local_dc[0] = local_c4.x + pos.x + this->mUnk_29C.mPos.x - local_d8[0];
     local_dc[1] = local_c4.y + pos.y + this->mUnk_29C.mPos.y - local_d8[1];
-    data_0204af1c.func_0201aa44(&this->mUnk_29C, local_dc, 0, 0);
+    data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258*) &this->mUnk_29C, local_dc, 0, 0);
 
     if (!this->IsPlayerNameSet()) {
         return;
@@ -189,13 +189,13 @@ void UnkSubStruct9::func_ov019_020cbc0c() {
                     sStack_e4[1] = local_c4.y + this->mUnk_77C.y + pos.y + iVar2;
                     pUVar7       = &this->mUnk_2CC;
                     psVar8       = sStack_e4;
-                    data_0204af1c.func_0201aad0(&this->mUnk_2CC, sStack_e4, 0, 0);
+                    data_0204af1c.func_0201aad0(&this->mUnk_2CC, (Vec2s*) sStack_e4, 0, 0);
                 } else {
                     unk16 sStack_e8[2];
 
                     sStack_e8[0] = local_c4.x + this->mUnk_77C.x + pos.x + iVar5;
                     sStack_e8[1] = local_c4.y + this->mUnk_77C.y + pos.y + iVar2;
-                    data_0204af1c.func_0201aa44(&this->mUnk_2B4, &sStack_e8, 0, 0);
+                    data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258*) &this->mUnk_2B4, &sStack_e8, 0, 0);
                 }
             } else {
                 if (i == uVar1 && uVar13 != 0) {
@@ -204,26 +204,26 @@ void UnkSubStruct9::func_ov019_020cbc0c() {
 
                         sStack_ec[0] = local_c4.x + this->mUnk_77C.x + pos.x + iVar5;
                         sStack_ec[1] = local_c4.y + this->mUnk_77C.y + pos.y + iVar2;
-                        data_0204af1c.func_0201aad0(&this->mUnk_344, sStack_ec, 0, 0);
+                        data_0204af1c.func_0201aad0(&this->mUnk_344, (Vec2s*) sStack_ec, 0, 0);
                     } else if (uVar13 == 2) {
                         unk16 sStack_f0[2];
 
                         sStack_f0[0] = local_c4.x + this->mUnk_77C.x + pos.x + iVar5;
                         sStack_e0[1] = local_c4.y + this->mUnk_77C.y + pos.y + iVar2;
-                        data_0204af1c.func_0201aad0(&this->mUnk_3BC, sStack_f0, 0, 0);
+                        data_0204af1c.func_0201aad0(&this->mUnk_3BC, (Vec2s*) sStack_f0, 0, 0);
                     } else if (uVar13 == 3) {
                         unk16 sStack_f4[2];
 
                         sStack_f4[0] = local_c4.x + this->mUnk_77C.x + pos.x + iVar5;
                         sStack_f4[1] = local_c4.y + this->mUnk_77C.y + pos.y + iVar2;
-                        data_0204af1c.func_0201aad0(&this->mUnk_434, sStack_f4, 0, 0);
+                        data_0204af1c.func_0201aad0(&this->mUnk_434, (Vec2s*) sStack_f4, 0, 0);
                     }
                 } else {
                     unk16 sStack_f8[2];
 
                     sStack_f8[0] = local_c4.x + this->mUnk_77C.x + pos.x + iVar5;
                     sStack_f8[1] = local_c4.y + this->mUnk_77C.y + pos.y + iVar2;
-                    data_0204af1c.func_0201aad0(&this->mUnk_4AC, sStack_f8, 0, 0);
+                    data_0204af1c.func_0201aad0(&this->mUnk_4AC, (Vec2s*) sStack_f8, 0, 0);
                 }
             }
         }
@@ -232,31 +232,31 @@ void UnkSubStruct9::func_ov019_020cbc0c() {
     if (pSlot->GetAdventureFlag(AdventureFlag_ObtainedForestSource)) {
         UnkStruct_ov019_020d24c8_28_258 uStack_58(0x89, 0x1A);
         struct_sStack_100 sStack_100(this, &uStack_58, &local_c4, pos.y, pos.y);
-        data_0204af1c.func_0201aad0(&this->mUnk_524, &sStack_100, 0, 0);
+        data_0204af1c.func_0201aad0(&this->mUnk_524, (Vec2s*) &sStack_100, 0, 0);
     }
 
     if (pSlot->GetAdventureFlag(AdventureFlag_ObtainedSnowSource)) {
         UnkStruct_ov019_020d24c8_28_258 uStack_70(0x89, 0x1B);
         struct_sStack_100 sStack_10c(this, &uStack_70, &local_c4, pos.y, pos.y);
-        data_0204af1c.func_0201aad0(&this->mUnk_59C, &sStack_10c, 0, 0);
+        data_0204af1c.func_0201aad0(&this->mUnk_59C, (Vec2s*) &sStack_10c, 0, 0);
     }
 
     if (pSlot->GetAdventureFlag(AdventureFlag_ObtainedOceanSource)) {
         UnkStruct_ov019_020d24c8_28_258 uStack_88(0x89, 0x1C);
         struct_sStack_100 sStack_118(this, &uStack_88, &local_c4, pos.y, pos.y);
-        data_0204af1c.func_0201aad0(&this->mUnk_614, &sStack_118, 0, 0);
+        data_0204af1c.func_0201aad0(&this->mUnk_614, (Vec2s*) &sStack_118, 0, 0);
     }
 
     if (pSlot->GetAdventureFlag(AdventureFlag_ObtainedFireSource)) {
         UnkStruct_ov019_020d24c8_28_258 uStack_a0(0x89, 0x1D);
         struct_sStack_100 sStack_124(this, &uStack_a0, &local_c4, pos.y, pos.y);
-        data_0204af1c.func_0201aad0(&this->mUnk_68C, &sStack_124, 0, 0);
+        data_0204af1c.func_0201aad0(&this->mUnk_68C, (Vec2s*) &sStack_124, 0, 0);
     }
 
     if (pSlot->GetAdventureFlag(AdventureFlag_ObtainedDesertSource)) {
         UnkStruct_ov019_020d24c8_28_258 uStack_b8(0x89, 0x1E);
         struct_sStack_100 sStack_130(this, &uStack_b8, &local_c4, pos.y, pos.y);
-        data_0204af1c.func_0201aad0(&this->mUnk_704, &sStack_130, 0, 0);
+        data_0204af1c.func_0201aad0(&this->mUnk_704, (Vec2s*) &sStack_130, 0, 0);
     }
 }
 

@@ -80,14 +80,14 @@ void UnkActorSystem2::vfunc_10(unk8* param1) {
         UnkStruct_ov019_020d24c8_28_258 UStack_30(0x4D, 0);
         vec.x = UStack_30.mPosU.x;
         vec.y = UStack_30.mPosU.y;
-        data_0204af1c.func_0201aad0(&this->mUnk_01C, &vec, 0, NULL);
+        data_0204af1c.func_0201aad0(&this->mUnk_01C, (Vec2s*) &vec, 0, NULL);
     }
 
     if (this->mUnk_10D) {
         UnkStruct_ov019_020d24c8_28_258 UStack_30(0x4D, 0);
         vec.x = UStack_30.mPosU.x;
         vec.y = UStack_30.mPosU.y;
-        data_0204af1c.func_0201aad0(&this->mUnk_094, &vec, 0, NULL);
+        data_0204af1c.func_0201aad0(&this->mUnk_094, (Vec2s*) &vec, 0, NULL);
     }
 }
 

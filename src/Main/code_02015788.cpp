@@ -314,7 +314,7 @@ fx32 func_02015ef8(GXOBJVRamModeChar mode) {
     return 0;
 }
 
-void func_02015f74(bool doSub, GXOamAttr* oam, unk32 param2, unk32 param3) {
+void func_02015f74(BOOL doSub, GXOamAttr* oam, unk32 param2, unk32 param3) {
     GXOBJVRamModeChar mode;
 
     if (param3 == 0) {

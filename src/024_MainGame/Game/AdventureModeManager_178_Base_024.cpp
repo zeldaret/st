@@ -15,7 +15,7 @@ void AdventureModeManager_178_Base::vfunc2_08(unk32 param1) {
 }
 
 void AdventureModeManager_178_Base::vfunc2_0C(unk32 param1) {
-    if (this->mUnk_10.mUnk_0D == this->mUnk_10.mUnk_10) {
+    if (this->mUnk_10.mUnk_0D == this->mUnk_10.mUnk_10h) {
         data_0204a088->func_ov000_02061230();
     }
 }
@@ -28,7 +28,7 @@ void AdventureModeManager_178_Base::vfunc2_18(unk32 param1) {
 }
 
 void AdventureModeManager_178_Base::vfunc_5C(unk32 param1) {
-    if (this->mUnk_10.mUnk_0D == this->mUnk_10.mUnk_10) {
+    if (this->mUnk_10.mUnk_0D == this->mUnk_10.mUnk_10h) {
         data_0204a088->func_ov000_02061230();
     }
 }

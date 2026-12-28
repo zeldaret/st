@@ -13,6 +13,7 @@ typedef u32 OSIntrMode;
 void OS_IrqHandler(void);
 void OS_SetIrqFunction(u32 type, void (*function)());
 void OS_EnableIrqMask(u32 mask);
+void OS_DisableIrqMask(u32 mask);
 void OS_ResetRequestIrqMask(u32 mask);
 
 OSIntrMode OS_DisableInterrupts(void);

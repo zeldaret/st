@@ -1,12 +1,10 @@
 #pragma once
 
 #include "Game/GameMode.hpp"
-#include "Game/GameModeManager.hpp"
 #include "LinkList.hpp"
-#include "System/SysNew.hpp"
-#include "Unknown/Common.hpp"
-#include "Unknown/UnkStruct_ov000_020b504c.hpp"
+#include "Unknown/UnkStruct_0204a110.hpp"
 #include "types.h"
+#include "versions.h"
 
 class GameModeFileSelect;
 
@@ -15,18 +13,24 @@ public:
     /* 00 (vtable) */
     /* 04 (base) */
     /* 0C */ bool mUnk_0C;
-    /* 0D */ unk8 mUnk_0D;
-    /* 0E */ unk8 mUnk_0E;
+    /* 0D */ s8 mUnk_0D;
+    /* 0E */ bool mUnk_0E;
     /* 0F */ unk8 mUnk_0F;
-    /* 10 */ unk16 mUnk_10;
-    /* 12 */ unk16 mUnk_12;
-    /* 14 */
+    /* 10 */ union {
+        s16 mUnk_10h;
+        fx32 mUnk_10;
+    };
+    /* 14 */ union {
+        s16 mUnk_14h;
+        fx32 mUnk_14;
+    };
+    /* 18 */
 
     UnkStruct_0204a060_Base2();
 
     // data_020440f4 vtable
     /* 00 */ virtual ~UnkStruct_0204a060_Base2() override;
-    /* 08 */ virtual bool vfunc_08(unk32 param1);
+    /* 08 */ virtual bool vfunc_08(u16 param1);
     /* 0C */
 
     void func_0201ba68();
@@ -42,11 +46,8 @@ public:
 class UnkStruct_0204a060_Base : public UnkStruct_0204a060_Base2 {
 public:
     /* 00 (base) */
-    /* 14 */ unk32 mUnk_14;
-    /* 18 */ bool mDoBottomScreen; // initially set by spawn transition type
-    /* 19 */ bool mDoTopScreen;    // initially set by spawn transition type
-    /* 1A */ u16 mUnk_1A;
-    /* 1C */ unk16 mUnk_1C;
+    /* 18 */ bool mDoScreen[ScreenType_Max];
+    /* 1A */ u16 mUnk_1A[2];
     /* 1E */ unk16 mUnk_1E;
     /* 20 */ unk16 mUnk_20;
     /* 22 */ unk16 mUnk_22;
@@ -58,8 +59,11 @@ public:
     void func_0201bbcc(unk32 param1, unk32 param2);
 
     // data_02044108 vtable
+#if !IS_EUR
+    //! TODO: remove when the the file is linked
     /* 00 */ WEAK virtual ~UnkStruct_0204a060_Base() override {}
-    /* 08 */ virtual bool vfunc_08(unk32 param1) override;
+#endif
+    /* 08 */ virtual bool vfunc_08(u16 param1) override;
     /* 0C */ virtual void vfunc_0C(void);
     /* 10 */ virtual void vfunc_10(void);
     /* 14 */
@@ -84,4 +88,4 @@ public:
     static void func_020183b8(void);
 };
 
-extern UnkStruct_0204a060 data_0204a060;
+#define data_0204a060 StaticInstance<UnkStruct_0204a060>::sInstance

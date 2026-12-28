@@ -211,7 +211,7 @@ bool GameModeManagerBase::func_02018b54(GameModeManagerBase_104* param1) {
         return true;
     }
 
-    if (data_0204e5f8.mUnk_18 || data_0204e5f8.mUnk_3A != 0 || data_0204e5f8.mUnk_3E != 0) {
+    if (data_0204e5f8.mUnk_18 || data_0204e5f8.mUnk_3A[0] != 0 || data_0204e5f8.mUnk_3E[0] != 0) {
         return false;
     }
 
