@@ -16,6 +16,8 @@ class GameModeManagerBase;
 class GameModeManagerBase_104;
 class GameModeManagerBase_104_0C;
 class UnkStruct_0204a110_Sub2;
+class UnkStruct_func_02019580;
+class UnkStruct_func_0201c22c;
 
 struct InputInformations {
     /* 00 */ unk32* pNextBtnId;
@@ -36,12 +38,34 @@ public:
 
     GameModeManagerBase_004_00(s16 param1);
     ~GameModeManagerBase_004_00();
+
+    // overlay 0
+    void func_ov000_0209f30c(void* param1, s32* param2);
+    void func_ov000_0209f59c(unk16 param1, bool param2);
+    void func_ov000_0209f6e4(unk32 param1);
+    void func_ov000_0209f6fc();
+    void func_ov000_0209f724(unk16 param1);
+    void func_ov000_0209f740(unk16 param1);
+    void func_ov000_0209f758(unk16 param1);
+    UnkStruct_func_0201c22c* func_ov000_0209f920(unk32 param1);
+    unk32 func_ov000_0209f994(unk32 param1, unk32 param2, unk32* param3, unk32* param4, unk32* param5);
+    UnkStruct_func_02019580* func_ov000_0209f9c8(unk16 param1, unk32 param2);
+    UnkStruct_func_02019590* func_ov000_0209f9ec(unk16 param1, unk32 param2);
+};
+
+struct UnkStruct_func_0201c22c {
+    /* 00 */ PAD(0x00, 0x48);
+    /* 48 */ bool mUnk_48;
 };
 
 class GameModeManagerBase_004 {
 public:
     /* 00 */ GameModeManagerBase_004_00* mUnk_00[60];
-    /* F0 */
+    /* F0 */ bool mUnk_F0;
+    /* F1 */ bool mUnk_F1;
+    /* F4 */ unk32 mUnk_F4;
+    /* F8 */ unk32 mUnk_F8;
+    /* FC */
 
     GameModeManagerBase_004();
     ~GameModeManagerBase_004();
@@ -53,13 +77,17 @@ public:
     void func_0201bfec(unk16 param1);
     void func_0201c00c(unk32 param1, unk32 param2);
     void func_0201c068(unk16 param1, bool param2);
-    void func_0201c0c4(unk32 param1);
-    void func_0201c0e4();
-    void func_0201c19c(unk16 param1, unk32 param2);
-    void func_0201c124(unk32 param1, unk32 param2, unk32 param3, unk32 param4, unk32 param5);
-    void func_0201c1e4(unk16 param1, unk32 param2);
-    void func_0201c22c();
+    void func_0201c0a4(unk16 param1);
+    void func_0201c0c4(unk16 param1);
+    void func_0201c0e4(GfxMode mode, GfxMode prevMode);
+    unk32 func_0201c124(unk32 param1, unk32 param2, unk32* param3, unk32* param4, unk32* param5);
+    UnkStruct_func_02019580* func_0201c19c(unk16 param1, unk32 param2);
+    UnkStruct_func_02019590* func_0201c1e4(unk16 param1, unk32 param2);
+    UnkStruct_func_0201c22c* func_0201c22c(unk32 param1);
+    s32 func_0201c26c(unk16 param1);
     bool func_0201c2b0(unk32 param1);
+    void func_0201c2e0(unk32 param1);
+    void func_0201c3a4(unk32 param1);
 
     // overlay 1
     void func_ov001_020bd734(const s16* param1);
@@ -111,12 +139,6 @@ class GameModeManagerBase {
 public:
     /* 000 (vtable) */
     /* 004 */ GameModeManagerBase_004 mUnk_004;
-    /* 0F4 */ bool mUnk_0F4;
-    /* 0F4 */ bool mUnk_0F5;
-    /* 0F4 */ unk8 mUnk_0F6;
-    /* 0F4 */ unk8 mUnk_0F7;
-    /* 0F8 */ unk32 mUnk_0F8;
-    /* 0FC */ unk32 mUnk_0FC;
     /* 100 */ UnkStruct_0204a110_Sub2* mUnk_100;
     /* 104 */ GameModeManagerBase_104 mUnk_104;
     /* 120 */ Input mButtons;
@@ -138,10 +160,10 @@ public:
     void func_02018554(void);
     void func_02018634(u16 speed);
     void* func_020186f8(unk32 param1);
-    void func_02018704(void);
-    void func_02018714(unk32 param1, unk32 param2, unk32 param3, unk32 param4, unk32 param5);
-    void func_0201873c(unk16 param1, unk32 param2);
-    void func_0201874c(unk16 param1, unk32 param2);
+    UnkStruct_func_0201c22c* func_02018704(unk32 param1);
+    unk32 func_02018714(unk32 param1, unk32 param2, unk32* param3, unk32* param4, unk32* param5);
+    UnkStruct_func_02019580* func_0201873c(unk16 param1, unk32 param2);
+    UnkStruct_func_02019590* func_0201874c(unk16 param1, unk32 param2);
     void func_0201875c(void);
     void func_02018830(unk8* param1);
     void func_02018908();

@@ -73,6 +73,7 @@ public:
     // main
     void func_0201c890(unk32 param1, unk32 param2, bool param3, bool param4, bool param5);
     void func_0201c964(unk32 param1, unk32 param2);
+    void func_0201ca14(unk32 param1);
     void func_0201ca28(unk32 param1);
     void func_0201ca34();
 
@@ -385,7 +386,7 @@ public:
     bool func_02019514();
     void func_02019528();
     bool func_02019548();
-    void func_02019558(unk32 param1, unk32 param2, unk32 param3, unk32 param4, unk32 param5) const;
+    unk32 func_02019558(unk32 param1, unk32 param2, unk32* param3, unk32* param4, unk32* param5) const;
     UnkStruct_func_02019580* func_02019580(s16 param1, unk32 param2);
     UnkStruct_func_02019590* func_02019590(unk16 param1, unk32 param2);
     void func_02019624(unk32 param1, unk32 param2, unk32 param3, s32 param4, u8 param5);
