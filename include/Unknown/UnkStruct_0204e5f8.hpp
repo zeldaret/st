@@ -31,7 +31,6 @@ public:
 class UnkStruct_0204e5f8 {
 public:
     /* 00 */ UnkStruct_0204a060_Base2 mUnk_00;
-    /* 14 */ unk32 mUnk_14;
     /* 18 */ bool mUnk_18;
     /* 19 */ unk8 mUnk_19;
     /* 1A */ unk8 mUnk_1A;
@@ -45,7 +44,7 @@ public:
     ~UnkStruct_0204e5f8() {}
 
     // main
-    void func_0201b724(unk32 param1);
+    void func_0201b724(u16 param1);
     void func_0201b7b0(unk8* param1);
     void func_0201b964(unk32 param1);
     void func_0201b9a8(UnkStruct_0204a060_Base2* param1);

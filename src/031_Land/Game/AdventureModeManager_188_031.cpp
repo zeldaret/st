@@ -9,7 +9,7 @@ void AdventureModeManager_188_14::vfunc_0C(void) {
 
 AdventureModeManager_188::AdventureModeManager_188(GameModeManagerBase_104* param1) :
     mUnk_10(param1) {
-    this->mUnk_14.mDoTopScreen = false;
+    this->mUnk_14.mDoScreen[ScreenType_Top] = false;
     data_0204a088->func_ov000_020611dc(this, 0x07);
 }
 

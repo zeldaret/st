@@ -1,7 +1,5 @@
 #pragma once
 
-#include "System/SysNew.hpp"
-
 #include "Unknown/UnkSubStruct1.hpp"
 #include "global.h"
 #include "types.h"

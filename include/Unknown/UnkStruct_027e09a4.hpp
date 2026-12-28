@@ -128,7 +128,6 @@ public:
 class UnkStruct_WarpUnk1_50 : public UnkStruct_0204a060_Base3 {
 public:
     /* 00 (base) */
-    /* 14 */ unk32 mUnk_14;
     /* 18 */ unk32 mUnk_18;
     /* 1C */ unk32 mUnk_1C;
     /* 20 */ unk32 mUnk_20;

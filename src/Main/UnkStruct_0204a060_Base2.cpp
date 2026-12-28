@@ -5,7 +5,7 @@ UnkStruct_0204a060_Base2::UnkStruct_0204a060_Base2() :
 
 UnkStruct_0204a060_Base2::~UnkStruct_0204a060_Base2() {}
 
-bool UnkStruct_0204a060_Base2::vfunc_08(unk32 param1) {
+bool UnkStruct_0204a060_Base2::vfunc_08(u16 param1) {
 #pragma unused(param1)
     return true;
 }

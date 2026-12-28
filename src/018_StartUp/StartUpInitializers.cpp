@@ -200,7 +200,7 @@ UnkStruct_0204af1c::UnkStruct_0204af1c() {
 UnkStruct_0204e5f8::UnkStruct_0204e5f8() :
     mUnk_18(0) {
     this->mUnk_00.mUnk_10 = 0;
-    this->mUnk_14         = 0;
+    this->mUnk_00.mUnk_14 = 0;
     this->mUnk_38[0]      = 1;
     this->mUnk_38[1]      = 1;
 

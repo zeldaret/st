@@ -54,7 +54,7 @@ void UnkStruct_0204e5f8_1C::vfunc_00() {
     func_ov000_0205b000(temp_r5, temp_r6, temp_r4 * 2, temp_r4 * 2, 0, 0, 0x80000, 0x80000);
 }
 
-void UnkStruct_0204e5f8::func_0201b724(unk32 param1) {
+void UnkStruct_0204e5f8::func_0201b724(u16 param1) {
     this->mUnk_18 = false;
 
     this->mUnk_3A[0] = 0;
@@ -81,7 +81,7 @@ void UnkStruct_0204e5f8::func_0201b724(unk32 param1) {
 
 void UnkStruct_0204e5f8::func_0201b7b0(unk8* param1) {
     fx32 temp_r6_2 = ROUND_FX32(this->mUnk_00.mUnk_10);
-    fx32 temp_r6   = ROUND_FX32(this->mUnk_14);
+    fx32 temp_r6   = ROUND_FX32(this->mUnk_00.mUnk_14);
     s32 var_r10;
     u32 temp_r0;
 
