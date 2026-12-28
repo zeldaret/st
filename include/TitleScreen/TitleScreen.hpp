@@ -48,7 +48,7 @@ public:
 
     TitleScreen_Sub3();
     void func_0201effc(unk32 param1, unk32 param2, unk32 param3);
-    bool func_0201f04c();
+    u8 func_0201f04c();
 
     // data_020442d4 vtable
     /* 00 */ virtual void vfunc_00() override;

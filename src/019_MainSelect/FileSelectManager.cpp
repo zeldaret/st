@@ -15,7 +15,7 @@ GameModeManagerBase* FileSelectManager::Create(UnkStruct_0204a110_Sub2* param1) 
 
 FileSelectManager::~FileSelectManager() {
     this->func_ov019_020c51a8();
-    data_0204a110.mUnk_DA4 = 1;
+    data_0204a110.mUnk_D9C.mUnk_08 = true;
     this->mUnk_004.func_ov001_020bd784();
 
     DELETE(this->mUnk_164);
@@ -40,7 +40,7 @@ void FileSelectManager::vfunc_10() {
     this->mUnk_160 = new(HeapIndex_Main) FileSelectManager_160(&this->mUnk_104, this->mUnk_158);
     this->mUnk_164 = new(HeapIndex_Main) FileSelectManager_164(&this->mUnk_104, this->mUnk_158);
 
-    data_0204a110.mUnk_DA4 = 0;
+    data_0204a110.mUnk_D9C.mUnk_08 = false;
 }
 
 void FileSelectManager::vfunc_24() {

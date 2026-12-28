@@ -125,19 +125,29 @@ public:
     void func_0201cea0(void* param1, Vec2b* param2, Vec2b* param3, u8 param4, s32 param5);
 };
 
+struct UnkStruct_0204a110_Sub5_00 {
+    /* 00 */ u8 eva;
+    /* 01 */ u8 evb;
+    /* 02 */ u8 unk_02;
+    /* 03 */
+};
+
 class UnkStruct_0204a110_Sub5 {
 public:
-    /* 00 */ unk32 mUnk_00;
-    /* 04 */ unk32 mUnk_04;
+    /* 00 */ UnkStruct_0204a110_Sub5_00 mUnk_00[2];
+    /* 06 */ s8 mUnk_06;
+    /* 07 */ bool mUnk_07;
+    /* 08 */ bool mUnk_08;
+    /* 09 */
 
     UnkStruct_0204a110_Sub5();
 
     // main
     void func_0201c460();
-    void func_0201c494(unk32 param1);
+    void func_0201c494(u8 param1);
     void func_0201c4a8();
-    void func_0201c4d8(unk32 param1, unk32 param2, unk32 param3);
-    void func_0201c504(unk32 param1, unk32 param2, unk32 param3, unk32 param4);
+    void func_0201c4d8(s32 param1, s32 param2, s32 param3);
+    void func_0201c504(s32 param1, s32 param2, s32 param3, s32 param4);
     void func_0201c530(unk8* param1);
 };
 
@@ -304,10 +314,6 @@ public:
     /* 794 */ UnkStruct_0204a110_Sub4 mUnk_794;
     /* 798 */ PAD(0x798, 0xD9C);
     /* D9C */ UnkStruct_0204a110_Sub5 mUnk_D9C;
-    /* DA4 */ unk8 mUnk_DA4;
-    /* DA5 */ unk8 mUnk_DA5;
-    /* DA6 */ unk8 mUnk_DA6;
-    /* DA7 */ unk8 mUnk_DA7;
     /* DA8 */ UnkStruct_0204a110_Sub6 mUnk_DA8;
     /* DBC */ PAD(0xDBC, 0xDC0);
     /* DC0 */ UnkStruct_0204a110_Sub7 mUnk_DC0;
