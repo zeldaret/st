@@ -71,7 +71,7 @@ public:
     /* 000 (base) */
     /* 01C */ TitleScreenState mState;
     /* 020 */ bool mShowUI;
-    /* 021 */ u8 mUnk_021;
+    /* 021 */ bool mUnk_021;
     /* 022 */ unk8 mUnk_022;
     /* 023 */ unk8 mUnk_023;
     /* 024 */ CellAnimObject mUnk_024; // feather

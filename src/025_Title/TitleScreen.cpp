@@ -1,6 +1,7 @@
 #include "TitleScreen/TitleScreen.hpp"
 #include "CommonFuncs.hpp"
 #include "Game/GameMode.hpp"
+#include "Player/TouchControl.hpp"
 #include "System/SysLang.hpp"
 #include "Unknown/UnkStruct_0204a060.hpp"
 #include "Unknown/UnkStruct_0204a110.hpp"
@@ -172,19 +173,15 @@ void TitleScreen::vfunc_08(Input* pButtons, TouchControl* pTouchControl) {
 
 void TitleScreen::func_ov025_020c5200(const Input* pButtons, const TouchControl* pTouchControl) {}
 
-// https://decomp.me/scratch/6nDGM
 void TitleScreen::func_ov025_020c5204(const Input* pButtons, const TouchControl* pTouchControl) {
-    if (pTouchControl->mFlags & 1) {
-        this->mUnk_021 = 1U;
+    if (CHECK_TOUCH_FLAGS(pTouchControl, TouchFlag_TouchedNow)) {
+        this->mUnk_021 = true;
     }
-    if ((pTouchControl->mFlags & 2) && (this->mUnk_021 != 0)) {
-        goto test;
+
+    if ((CHECK_TOUCH_FLAGS(pTouchControl, TouchFlag_UntouchedNow) && this->mUnk_021) ||
+        CHECK_BUTTON_COMBO(pButtons->press, PAD_BUTTON_START)) {
+        func_ov025_020c4e54();
     }
-    if (!(pButtons->press & 8)) {
-        return;
-    }
-test:
-    func_ov025_020c4e54();
 }
 
 void TitleScreen::func_ov025_020c5240(const Input* pButtons, const TouchControl* pTouchControl) {
