@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Files/FileLoader.hpp"
 #include "Unknown/UnkSubStruct1.hpp"
 #include "global.h"
 #include "types.h"
@@ -103,13 +104,16 @@ class UnkStruct_0204a110_Sub3 {
 public:
     /* 000 */ UnkStruct_0204a110_Sub3_00 mUnk_00[2];
     /* 400 */ UnkStruct_0204a110_Sub3_400 mUnk_400[2];
-    /* 420 */ unk8 mUnk_420[2];
+    /* 420 */ bool mUnk_420[2];
     /* 422 */ unk16 mUnk_422;
     /* 424 */
 
     UnkStruct_0204a110_Sub3();
 
     // main
+    void func_0201c6cc(FileLoaderMounted* pFileLoader, unk32* param2, unk32 param3, unk32 param4, bool param5);
+    void func_0201c73c(void* param1, unk32 param2, unk32 param3, bool param4);
+    void func_0201c780(FileLoaderMounted* pFileLoader, s8 param2, u16* param3);
     void func_0201c804();
 };
 
@@ -310,10 +314,10 @@ public:
     /* 008 */ GfxMode mGfxMode;     // current gfx mode
     /* 00C */ GfxMode mNextGfxMode; // next gfx mode, to request a new mode
     /* 010 */ UnkStruct_0204a110_Sub2 mUnk_010;
-    /* 370 */ UnkStruct_0204a110_Sub3 mUnk_370;
+    /* 370 */ UnkStruct_0204a110_Sub3 mUnk_370; // related to palettes
     /* 794 */ UnkStruct_0204a110_Sub4 mUnk_794;
     /* 798 */ PAD(0x798, 0xD9C);
-    /* D9C */ UnkStruct_0204a110_Sub5 mUnk_D9C;
+    /* D9C */ UnkStruct_0204a110_Sub5 mUnk_D9C; // blend manager?
     /* DA8 */ UnkStruct_0204a110_Sub6 mUnk_DA8;
     /* DBC */ PAD(0xDBC, 0xDC0);
     /* DC0 */ UnkStruct_0204a110_Sub7 mUnk_DC0;
@@ -433,6 +437,6 @@ void func_0201a51c(BOOL doBottomToTop);
 void func_0201a560(bool doBG);
 bool Gfx_IsPlaneVisible(bool doBottomScreen, u32 param1);
 u16 func_0201a710(unk16);
-void func_0201a728(s32 param1, s32 param2, s8* param3);
+void func_0201a728(void* param1, void* param2, s8* param3);
 void func_0201a76c(s32 param1, s32 param2, s8* param3, s8* arg3);
 u8 func_0201a7b8(s32 param1, s32 param2);

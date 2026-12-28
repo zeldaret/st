@@ -182,6 +182,8 @@ unk32 func_02009940(void*, GXOamAttr*, unk32);
 void func_0200989c(void*, void*, int, int, void*, int, void*);
 void func_0200990c(void*, void*);
 u16 func_02009ac8();
+void func_020092cc(void*);
+void func_02009728(void*, unk32, unk32, void*);
 
 // overlay 0
 void func_ov000_02052238(void*, void*);

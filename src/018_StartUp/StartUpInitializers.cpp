@@ -216,7 +216,7 @@ UnkStruct_0204a110_Sub3::UnkStruct_0204a110_Sub3() {
         this->mUnk_400[i].mUnk_04 = 0;
         this->mUnk_400[i].mUnk_08 = 0;
         this->mUnk_400[i].mUnk_0C = &this->mUnk_00[i];
-        this->mUnk_420[i]         = 0;
+        this->mUnk_420[i]         = false;
     }
 }
 
