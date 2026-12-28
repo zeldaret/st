@@ -168,7 +168,6 @@ void func_0200a7b0(unk32 param1, void* param2, void* param3, void* param4, unk32
 unk32 func_0200e234();
 void func_02029058(void*, void*);
 u32 func_0202955c(void*, int, void*, int, void*);
-void func_0201bdd0();
 void func_02004d2c(unk32 param1, void* param2);
 void func_02001778(unk32 param1);
 void func_02003f98(unk32 param1, void* param2);

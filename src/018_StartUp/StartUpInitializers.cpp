@@ -182,9 +182,9 @@ void UnkStruct_0204a110::func_ov018_020c5300() {
 }
 
 UnkStruct_0204e640::UnkStruct_0204e640() {
-    this->mUnk_00 = 0;
-    this->mUnk_04 = 0;
-    OS_SetIrqFunction(2, func_0201bdd0);
+    this->mUnk_00 = NULL;
+    this->mUnk_04 = false;
+    OS_SetIrqFunction(2, UnkStruct_0204e640::func_0201bdd0);
 }
 
 UnkStruct_0204af1c::UnkStruct_0204af1c() {

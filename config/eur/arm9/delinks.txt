@@ -269,7 +269,11 @@ src/Main/UnkStruct_0204a060_Base.cpp:
     .data       start:0x02044100 end:0x0204411c
 
 src/Main/UnkStruct_0204e640.cpp:
+    complete
     .text       start:0x0201bdc0 end:0x0201beb8
+    .init       start:0x0203dc04 end:0x0203dc38
+    .ctor       start:0x02043208 end:0x0204320c
+    .bss        start:0x0204e63c end:0x0204e648
 
 src/Main/GameModeManagerBase_004.cpp:
     .text       start:0x0201beb8 end:0x0201c450

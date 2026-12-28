@@ -1053,10 +1053,10 @@ _ZN23UnkStruct_0204a060_Base8vfunc_0CEv kind:function(arm,size=0x4) addr:0x0201b
 _ZN23UnkStruct_0204a060_Base8vfunc_10Ev kind:function(arm,size=0x4) addr:0x0201bd64
 _ZN23UnkStruct_0204a060_BaseD1Ev kind:function(arm,size=0x14) addr:0x0201bd68
 _ZN23UnkStruct_0204a060_BaseD0Ev kind:function(arm,size=0x1c) addr:0x0201bd7c
-func_0201bdc0 kind:function(arm,size=0x10) addr:0x0201bd98
-func_0201bdd0 kind:function(arm,size=0x38) addr:0x0201bda8
-func_0201be08 kind:function(arm,size=0x18) addr:0x0201bde0
-func_0201be20 kind:function(arm,size=0xc) addr:0x0201bdf8
+_ZN18UnkStruct_0204e64013func_0201bdc0ENS_11PlaceHolderE kind:function(arm,size=0x10) addr:0x0201bd98
+_ZN18UnkStruct_0204e64013func_0201bdd0Ev kind:function(arm,size=0x38) addr:0x0201bda8
+_ZN18UnkStruct_0204e64013func_0201be08EP23UnkStruct_0204a110_Sub6 kind:function(arm,size=0x18) addr:0x0201bde0
+_ZN18UnkStruct_0204e64013func_0201be20Ev kind:function(arm,size=0xc) addr:0x0201bdf8
 _ZN18UnkStruct_0204e64013func_0201be2cEPc kind:function(arm,size=0x8c) addr:0x0201be04
 _ZN23GameModeManagerBase_004C1Ev kind:function(arm,size=0x30) addr:0x0201be90
 _ZN23GameModeManagerBase_004D1Ev kind:function(arm,size=0x3c) addr:0x0201bec0
@@ -2785,7 +2785,7 @@ _ZN14StaticInstanceI18UnkStruct_0204e5f8E9sInstanceE kind:bss addr:0x0204e5d8
 data_0204e608 kind:bss addr:0x0204e5e8
 data_0204e60c kind:bss addr:0x0204e5ec
 data_0204e61c kind:bss addr:0x0204e61c
-data_0204e640 kind:bss addr:0x0204e620
+_ZN14StaticInstanceI18UnkStruct_0204e640E9sInstanceE kind:bss addr:0x0204e620
 data_0204e628 kind:bss addr:0x0204e628
 data_0204e64c kind:bss addr:0x0204e62c
 GX_data_0002 kind:bss addr:0x0204e644

@@ -154,7 +154,7 @@ public:
     UnkStruct_0204a110_Sub6();
 
     // data_020442b4 vtable
-    /* 00 */ virtual void vfunc_00();
+    /* 00 */ virtual void vfunc_00(unk8* param1);
     /* 04 */ virtual void vfunc_04();
 
     void func_0201ced8();
