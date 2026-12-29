@@ -303,6 +303,7 @@ src/Main/UnkStruct_0204a110_Sub6.cpp:
     .data       start:0x020442ac end:0x020442bc
 
 src/Main/UnkStruct_0204a110_Sub7.cpp:
+    complete
     .text       start:0x0201d628 end:0x0201de24
 
 src/Main/UnkStruct_0204a110_Sub8.cpp:

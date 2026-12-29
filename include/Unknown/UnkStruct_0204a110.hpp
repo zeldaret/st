@@ -230,7 +230,7 @@ extern MtxFx22 data_027e0120;
 class UnkStruct_0204a110_Sub7 {
 public:
     /* 00 */ bool mUnk_00;
-    /* 01 */ unk8 mUnk_01;
+    /* 01 */ bool mUnk_01;
     /* 02 */ unk8 mUnk_02;
     /* 03 */ unk8 mUnk_03;
     /* 04 */ UnkSystem2_UnkSubSystem9* mUnk_04;
@@ -238,14 +238,31 @@ public:
     /* 0C */ MtxFx22 mUnk_0C;
     /* 1C */
 
+    void UnkInline1() {
+        Vec2s sp8;
+        Vec2s spC;
+        Vec2s sp10;
+        Vec2s sp14;
+
+        func_0201e8d4(&sp10, this->mUnk_04);
+        s16 y = sp10.y;
+        func_0201e8d4(&sp14, this->mUnk_04);
+        G2S_SetBG2Affine(&this->mUnk_0C, 0, 0, sp14.x, y);
+
+        func_0201e8d4(&sp8, this->mUnk_04);
+        y = sp8.y;
+        func_0201e8d4(&spC, this->mUnk_04);
+        G2S_SetBG3Affine(&this->mUnk_0C, 0, 0, spC.x, y);
+    }
+
     UnkStruct_0204a110_Sub7();
 
     // main
     void func_0201d628();
     void func_0201d79c();
     void func_0201da4c();
-    void func_0201db14(unk32 param1, unk32 param2, Vec2s* param3, Vec2s* param4, unk32 param5, unk32 param6);
-    void func_0201dc10(s16* param1, unk32 param2, unk32 param3);
+    void func_0201db14(unk32 param1, unk32 param2, Vec2s* param3, Vec2s* param4, u16 param5, unk32 param6);
+    void func_0201dc10(s16* param1, unk32 param2, u16 param3);
     void func_0201dd58(unk32 param1, unk32 param2);
 };
 
