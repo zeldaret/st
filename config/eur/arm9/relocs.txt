@@ -2894,7 +2894,7 @@ from:0x0201ef6c kind:arm_call to:0x01ffb428 module:itcm
 from:0x0201eff4 kind:load to:0x020442d4 module:main
 from:0x0201eff8 kind:load to:0x0204a110 module:main
 from:0x0201f040 kind:arm_call to:0x01ffb428 module:itcm
-from:0x0201f0b8 kind:load to:0x020442c4 module:main
+from:0x0201f0b8 kind:load to:0x020442bc module:main add:0x8
 from:0x0201f0bc kind:load to:0x0204a110 module:main
 from:0x0201f104 kind:arm_call to:0x01ffb428 module:itcm
 from:0x0201f26c kind:arm_call to:0x020685cc module:overlay(0)

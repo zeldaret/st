@@ -2,6 +2,7 @@
 #include "global.h"
 #include "nitro/gx/gx_vram.h"
 #include "nitro/gx/macros.h"
+#include "types.h"
 
 #include <nns/g2d/g2d.h>
 
@@ -101,7 +102,7 @@ UnkG2DStruct2* FileLoaderMounted::func_02016508() {
     return sp0;
 }
 
-s32 FileLoaderMounted::func_0201653c(s32 param1, bool doSub, bool param3) {
+s32 FileLoaderMounted::func_0201653c(s32 param1, ScreenType screen, bool param3) {
     UnkG2DStruct3 sp4;
     GXOBJVRamModeChar mode;
     UnkG2DStruct2* temp_r5;
@@ -109,7 +110,7 @@ s32 FileLoaderMounted::func_0201653c(s32 param1, bool doSub, bool param3) {
     func_020092a8(&sp4);
     temp_r5 = this->func_02016490();
 
-    if (!doSub) {
+    if (screen == ScreenType_Bottom) {
         mode = GX_GetOBJVRamModeChar();
     } else {
         mode = GXS_GetOBJVRamModeChar();
@@ -122,7 +123,7 @@ s32 FileLoaderMounted::func_0201653c(s32 param1, bool doSub, bool param3) {
     }
 
     if (!param3) {
-        var_r6(temp_r5, param1, !doSub ? 0x01 : 0x02, &sp4);
+        var_r6(temp_r5, param1, screen == ScreenType_Bottom ? 0x01 : 0x02, &sp4);
     }
 
     return temp_r5->unk_10;

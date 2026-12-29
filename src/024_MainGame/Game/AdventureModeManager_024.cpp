@@ -569,7 +569,7 @@ void AdventureModeManager::DrawUI(unk8* param1) {
 }
 
 void AdventureModeManager::vfunc_34(GfxMode mode, GfxMode prevMode) {
-    this->mUnk_004.func_0201c0e4();
+    this->mUnk_004.func_0201c0e4(mode, prevMode);
 
     switch (mode) {
         case GfxMode_0:

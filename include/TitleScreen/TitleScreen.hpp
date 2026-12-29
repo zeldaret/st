@@ -9,7 +9,7 @@
 #include <nitro/gx.h>
 #include <nitro/reg.h>
 
-DECL_PTMF(TitleScreenPTMF, Input* pButtons, TouchControl* pTouchControl);
+DECL_PTMF(TitleScreenPTMF, const Input* pButtons, const TouchControl* pTouchControl);
 
 typedef u32 TitleScreenState;
 enum TitleScreenState_ {
@@ -26,7 +26,7 @@ class TitleScreen_Sub2 : public LinkList<TitleScreen_Sub2> {
 public:
     /* 00 (vtable) */
     /* 0C */ unk32 mUnk_0C;
-    /* 10 */ bool mUnk_10;
+    /* 10 */ u8 mUnk_10;
     /* 11 */ unk8 mUnk_11;
     /* 12 */ unk8 mUnk_12;
     /* 13 */ unk8 mUnk_13;
@@ -48,7 +48,7 @@ public:
 
     TitleScreen_Sub3();
     void func_0201effc(unk32 param1, unk32 param2, unk32 param3);
-    bool func_0201f04c();
+    u8 func_0201f04c();
 
     // data_020442d4 vtable
     /* 00 */ virtual void vfunc_00() override;
@@ -71,7 +71,7 @@ public:
     /* 000 (base) */
     /* 01C */ TitleScreenState mState;
     /* 020 */ bool mShowUI;
-    /* 021 */ u8 mUnk_021;
+    /* 021 */ bool mUnk_021;
     /* 022 */ unk8 mUnk_022;
     /* 023 */ unk8 mUnk_023;
     /* 024 */ CellAnimObject mUnk_024; // feather
@@ -97,12 +97,12 @@ public:
     void func_ov025_020c5988();
 
     // data_ov025_020c5aec
-    void func_ov025_020c5200(Input* pButtons, TouchControl* pTouchControl);
-    void func_ov025_020c5204(Input* pButtons, TouchControl* pTouchControl);
-    void func_ov025_020c5240(Input* pButtons, TouchControl* pTouchControl);
-    void func_ov025_020c53d0(Input* pButtons, TouchControl* pTouchControl);
-    void func_ov025_020c55a4(Input* pButtons, TouchControl* pTouchControl);
-    void func_ov025_020c55e4(Input* pButtons, TouchControl* pTouchControl);
+    void func_ov025_020c5200(const Input* pButtons, const TouchControl* pTouchControl);
+    void func_ov025_020c5204(const Input* pButtons, const TouchControl* pTouchControl);
+    void func_ov025_020c5240(const Input* pButtons, const TouchControl* pTouchControl);
+    void func_ov025_020c53d0(const Input* pButtons, const TouchControl* pTouchControl);
+    void func_ov025_020c55a4(const Input* pButtons, const TouchControl* pTouchControl);
+    void func_ov025_020c55e4(const Input* pButtons, const TouchControl* pTouchControl);
 
     // data_ov025_020c5b30 vtable
     /* 00 */ virtual ~TitleScreen() override;

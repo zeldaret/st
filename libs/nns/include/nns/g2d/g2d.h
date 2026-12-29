@@ -7,7 +7,8 @@ extern "C" {
 #include "nitro/types.h"
 
 typedef struct UnkG2DStruct2 {
-    /* 00 */ PAD(0x00, 0x08);
+    /* 00 */ s32 unk_00;
+    /* 04 */ s32 unk_04;
     /* 08 */ s32 unk_08;
     /* 0C */ void* unk_0C;
     /* 10 */ s32 unk_10;

@@ -127,6 +127,7 @@ s32 func_01ff9ebc(const s32* param1, s32 param2);
 s32 func_01ff9ef4(const s32* param1, s32 param2);
 s32 func_01ff9f04(const s32* param1, s32 param2);
 s32 func_01ff9eb4(const s32* param1, s32 param2);
+unk32 func_01ff9f14();
 
 // main
 unk32 func_020013ac(void* param1);
@@ -182,6 +183,10 @@ unk32 func_02009940(void*, GXOamAttr*, unk32);
 void func_0200989c(void*, void*, int, int, void*, int, void*);
 void func_0200990c(void*, void*);
 u16 func_02009ac8();
+void func_020092cc(void*);
+void func_02009728(void*, unk32, unk32, void*);
+unk32 func_02024464();
+unk32 func_020244ac();
 
 // overlay 0
 void func_ov000_02052238(void*, void*);

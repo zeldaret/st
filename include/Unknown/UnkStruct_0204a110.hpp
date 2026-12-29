@@ -1,9 +1,11 @@
 #pragma once
 
+#include "Files/FileLoader.hpp"
 #include "Unknown/UnkSubStruct1.hpp"
 #include "global.h"
 #include "types.h"
 
+#include <nitro/gx.h>
 #include <nitro/mi.h>
 
 class GameModeManagerBase;
@@ -12,69 +14,68 @@ class UnkSystem2_UnkSubSystem9;
 
 typedef GameModeManagerBase* (*GameModeMgrCreateCallback)(UnkStruct_0204a110_Sub2* param1);
 
-typedef enum ScreenType {
-    /* 0 */ ScreenType_Bottom,
-    /* 1 */ ScreenType_Top,
-    /* 2 */ ScreenType_Max,
-} ScreenType;
-
-struct UnkStruct_0204a110_Sub2_000_158 {
-    u32 mUnk_00[3];
-    unk8 mUnk_0C;
-    u8 pad[3];
-};
-
-struct UnkStruct_0204a110_Sub2_000 {
-    unk32 mUnk_00[2];
-    unk32 mUnk_08[2];
-    unk32 mUnk_10[2];
-    unk32 mUnk_18[2];
-    unk32 mUnk_20;
-    unk32 mUnk_24[2];
-    unk32 mUnk_2C[2];
-    unk32 mUnk_34[2];
-    unk32 mUnk_3C[2];
-    unk32 mUnk_44[2];
-    PAD(0x4C, 0x150);
-    unk32 mUnk_150;
-    unk32 mUnk_154;
-    UnkStruct_0204a110_Sub2_000_158 mUnk_158[16];
-    PAD(0x258, 0x358);
-    unk32 mUnk_358;
+struct UnkStruct_0204a110_Sub2_50 {
+    /* 00 */ unk16 unk_00;
+    /* 04 */ unk32 unk_04;
+    /* 08 */
 };
 
 struct UnkStruct_0204a110_Sub2_158 {
-    /* 00 */ unk32 mUnk_00[3];
-    /* 0C */ u8 mUnk_0C;
-    /* 0D */ u8 pad[3];
+    /* 00 */ unk32 unk_00;
+    /* 04 */ unk32 unk_04;
+    /* 08 */ u16 unk_08;
+    /* 0A */ bool unk_0A;
+    /* 0A */ bool unk_0B;
+    /* 0C */ bool unk_0C;
     /* 10 */
 };
 
 class UnkStruct_0204a110_Sub2 {
 public:
-    /* 000 */ unk32 mUnk_000[2];
-    /* 008 */ unk32 mUnk_008[2];
-    /* 010 */ unk32 mUnk_010[2];
-    /* 018 */ unk32 mUnk_018[2];
-    /* 020 */ unk32 mUnk_020;
-    /* 024 */ unk32 mUnk_024[2];
-    /* 02C */ unk32 mUnk_02C[2];
-    /* 034 */ unk32 mUnk_034[2];
-    /* 03C */ unk32 mUnk_03C[2];
-    /* 044 */ unk32 mUnk_044[2];
-    /* 04C */ PAD(0x4C, 0x150);
-    /* 150 */ unk32 mUnk_150[2];
-    /* 158 */ UnkStruct_0204a110_Sub2_158 mUnk_158[2][16];
-    /* 358 */ unk32 mUnk_358[2];
+    /* 000 */ unk32 mUnk_000[ScreenType_Max];
+    /* 008 */ unk32 mUnk_008[ScreenType_Max];
+    /* 010 */ unk32 mUnk_010[ScreenType_Max];
+    /* 018 */ unk32 mUnk_018[ScreenType_Max];
+    /* 020 */ bool mUnk_020[ScreenType_Max];
+    /* 024 */ unk32 mUnk_024[ScreenType_Max];
+    /* 02C */ unk32 mUnk_02C[ScreenType_Max];
+    /* 034 */ u32 mUnk_034[ScreenType_Max];
+    /* 03C */ u32 mUnk_03C[ScreenType_Max];
+    /* 044 */ void* mUnk_044[ScreenType_Max];
+    /* 04C */ bool mUnk_04C;
+    /* 050 */ UnkStruct_0204a110_Sub2_50 mUnk_050[ScreenType_Max][16];
+    /* 150 */ unk32 mUnk_150[ScreenType_Max];
+    /* 158 */ UnkStruct_0204a110_Sub2_158 mUnk_158[ScreenType_Max][16];
+    /* 358 */ unk32 mUnk_358[ScreenType_Max];
     /* 360 */
+
+    const UnkStruct_0204a110_Sub2_50* GetUnk50(ScreenType screen) const {
+        return this->mUnk_050[screen];
+    }
+
+    const size_t GetSize(s32 screen) const {
+        return this->mUnk_000[screen] - this->mUnk_008[screen] - this->mUnk_010[screen] - this->mUnk_018[screen];
+    }
 
     UnkStruct_0204a110_Sub2();
 
     // main
     void func_0201c890(unk32 param1, unk32 param2, bool param3, bool param4, bool param5);
+    void func_0201c8d0(unk32 param1, unk32 param2, bool param3, bool param4);
+    void func_0201c97c(ScreenType screen);
+    s32 func_0201c980(FileLoaderMounted* pFileLoader, ScreenType screen, bool param3);
+    s32 func_0201c99c(FileLoaderMounted* pFileLoader, ScreenType screen, bool param3);
+    void func_0201c9bc(ScreenType screen, s16 param2, s32 param3);
+    void func_0201c9e4(ScreenType screen);
     void func_0201c964(unk32 param1, unk32 param2);
-    void func_0201ca28(unk32 param1);
+    void func_0201ca14(ScreenType screen);
+    void func_0201ca28(ScreenType screen);
     void func_0201ca34();
+    bool func_0201cb38(ScreenType screen, s32 param2);
+    void* func_0201cb7c(ScreenType screen, s16 param2, s32* param3, bool param4);
+    void func_0201ccc4(ScreenType screen, s32 param2);
+    void func_0201cd68();
+    void func_0201cd6c(ScreenType screen, s32 param2);
 
     // overlay 1
     void func_ov001_020bd7c0();
@@ -100,56 +101,83 @@ struct UnkStruct_0204a110_Sub3_400 {
 
 class UnkStruct_0204a110_Sub3 {
 public:
-    /* 000 */ UnkStruct_0204a110_Sub3_00 mUnk_00[2];
+    /* 000 */ UnkStruct_0204a110_Sub3_00 mUnk_00[2]; // 0: TexPltt, 1: OBJPltt
     /* 400 */ UnkStruct_0204a110_Sub3_400 mUnk_400[2];
-    /* 420 */ unk8 mUnk_420[2];
+    /* 420 */ bool mUnk_420[2];
     /* 422 */ unk16 mUnk_422;
     /* 424 */
 
     UnkStruct_0204a110_Sub3();
 
     // main
+    void func_0201c6cc(FileLoaderMounted* pFileLoader, unk32* param2, unk32 param3, unk32 param4, bool param5);
+    void func_0201c73c(void* param1, unk32 param2, unk32 param3, bool param4);
+    void func_0201c780(FileLoaderMounted* pFileLoader, s8 param2, u16* param3);
     void func_0201c804();
+};
+
+class UnkStruct_0204a110_Sub4_00 {
+public:
+    /* 00 */ u8 mUnk_00[0x200];
+
+    UnkStruct_0204a110_Sub4_00() {
+        MI_CpuFill16(0, this->mUnk_00, sizeof(this->mUnk_00));
+    }
 };
 
 class UnkStruct_0204a110_Sub4 {
 public:
-    /* 00 */ unk32 mUnk_00;
+    /* 000 */ UnkStruct_0204a110_Sub4_00 mUnk_00[3];
+    /* 600 */ bool mUnk_600[3];
+    /* 604 */ unk32 mUnk_604;
+    /* 608 */
 
     UnkStruct_0204a110_Sub4();
 
     // main
     void func_0201cdd8();
-    void func_0201ce60(unk32 param1, unk32 param2, unk32 param3, s32 param4, u8 param5);
+    void func_0201ce60(s32 param1, void* param2, s8* param3, s8* param4, bool param5);
     void func_0201cea0(void* param1, Vec2b* param2, Vec2b* param3, u8 param4, s32 param5);
+};
+
+struct UnkStruct_0204a110_Sub5_00 {
+    /* 00 */ u8 eva;
+    /* 01 */ u8 evb;
+    /* 02 */ u8 unk_02;
+    /* 03 */
 };
 
 class UnkStruct_0204a110_Sub5 {
 public:
-    /* 00 */ unk32 mUnk_00;
-    /* 04 */ unk32 mUnk_04;
+    /* 00 */ UnkStruct_0204a110_Sub5_00 mUnk_00[2];
+    /* 06 */ s8 mUnk_06;
+    /* 07 */ bool mUnk_07;
+    /* 08 */ bool mUnk_08;
+    /* 09 */
 
     UnkStruct_0204a110_Sub5();
 
     // main
     void func_0201c460();
-    void func_0201c494(unk32 param1);
+    void func_0201c494(u8 param1);
     void func_0201c4a8();
-    void func_0201c4d8(unk32 param1, unk32 param2, unk32 param3);
-    void func_0201c504(unk32 param1, unk32 param2, unk32 param3, unk32 param4);
+    void func_0201c4d8(s32 param1, s32 param2, s32 param3);
+    void func_0201c504(s32 param1, s32 param2, s32 param3, s32 param4);
     void func_0201c530(unk8* param1);
 };
 
 class UnkStruct_0204a110_Sub6 {
 public:
     /* 00 (vtable) */
-    /* 04 */ unk32 mUnk_04;
-    /* 08 */ unk32 mUnk_08;
+    /* 04 */ GXDispSelect mUnk_04;
+    /* 08 */ GXDispSelect mUnk_08;
     /* 0C */ unk16 mUnk_0C;
     /* 0E */ unk16 mUnk_0E;
     /* 10 */ unk16 mUnk_10;
-    /* 12 */ unk8 mUnk_12;
-    /* 13 */ unk8 mUnk_13;
+    /* 12 */ bool mUnk_12;
+    /* 13 */ bool mUnk_13;
+    /* 14 */ u8 mUnk_14;
+    /* 18 */
 
     UnkStruct_0204a110_Sub6();
 
@@ -159,6 +187,15 @@ public:
 
     void func_0201ced8();
     void func_0201cf30();
+
+    enum UnkState_ {
+        UnkState_0,
+        UnkState_1,
+        UnkState_2,
+        UnkState_3,
+        UnkState_4,
+        UnkState_5,
+    };
 };
 
 class UnkStruct_0204a110_Sub7_08 : public UnkSubStruct1_Base {
@@ -190,10 +227,85 @@ public:
 
 extern MtxFx22 data_027e0120;
 
+#define UnkSetBG0Offset(param1, doSub)     \
+    {                                      \
+        Vec2s sp2C;                        \
+        Vec2s sp28;                        \
+        func_0201e8d4(&sp28, (param1));    \
+        s16 y = sp28.y;                    \
+        func_0201e8d4(&sp2C, (param1));    \
+                                           \
+        if (!(doSub)) {                    \
+            G2_SetBG0Offset((sp2C).x, y);  \
+        } else {                           \
+            G2S_SetBG0Offset((sp2C).x, y); \
+        }                                  \
+    }
+
+#define UnkSetBG1Offset(param1, doSub)     \
+    {                                      \
+        Vec2s sp24;                        \
+        Vec2s sp20;                        \
+        func_0201e8d4(&sp20, (param1));    \
+        s16 y = sp20.y;                    \
+        func_0201e8d4(&sp24, (param1));    \
+                                           \
+        if (!(doSub)) {                    \
+            G2_SetBG1Offset((sp24).x, y);  \
+        } else {                           \
+            G2S_SetBG1Offset((sp24).x, y); \
+        }                                  \
+    }
+
+#define UnkSetBG2Offset(param1, doSub)     \
+    {                                      \
+        Vec2s sp1C;                        \
+        Vec2s sp18;                        \
+        func_0201e8d4(&sp18, (param1));    \
+        s16 y = sp18.y;                    \
+        func_0201e8d4(&sp1C, (param1));    \
+                                           \
+        if (!(doSub)) {                    \
+            G2_SetBG2Offset((sp1C).x, y);  \
+        } else {                           \
+            G2S_SetBG2Offset((sp1C).x, y); \
+        }                                  \
+    }
+
+#define UnkSetBG2Affine(mtx, param1, doSub)           \
+    {                                                 \
+        Vec2s sp14;                                   \
+        Vec2s sp10;                                   \
+        func_0201e8d4(&sp10, (param1));               \
+        s16 y = sp10.y;                               \
+        func_0201e8d4(&sp14, (param1));               \
+                                                      \
+        if (!(doSub)) {                               \
+            G2_SetBG2Affine((mtx), 0, 0, sp14.x, y);  \
+        } else {                                      \
+            G2S_SetBG2Affine((mtx), 0, 0, sp14.x, y); \
+        }                                             \
+    }
+
+#define UnkSetBG3Affine(mtx, param1, doSub)          \
+    {                                                \
+        Vec2s spC;                                   \
+        Vec2s sp8;                                   \
+        func_0201e8d4(&sp8, (param1));               \
+        s16 y = sp8.y;                               \
+        func_0201e8d4(&spC, (param1));               \
+                                                     \
+        if (!(doSub)) {                              \
+            G2_SetBG3Affine((mtx), 0, 0, spC.x, y);  \
+        } else {                                     \
+            G2S_SetBG3Affine((mtx), 0, 0, spC.x, y); \
+        }                                            \
+    }
+
 class UnkStruct_0204a110_Sub7 {
 public:
     /* 00 */ bool mUnk_00;
-    /* 01 */ unk8 mUnk_01;
+    /* 01 */ bool mUnk_01;
     /* 02 */ unk8 mUnk_02;
     /* 03 */ unk8 mUnk_03;
     /* 04 */ UnkSystem2_UnkSubSystem9* mUnk_04;
@@ -207,10 +319,17 @@ public:
     void func_0201d628();
     void func_0201d79c();
     void func_0201da4c();
-    void func_0201db14(unk32 param1, unk32 param2, Vec2s* param3, Vec2s* param4, unk32 param5, unk32 param6);
-    void func_0201dc10(s16* param1, unk32 param2, unk32 param3);
+    void func_0201db14(unk32 param1, unk32 param2, Vec2s* param3, Vec2s* param4, u16 param5, unk32 param6);
+    void func_0201dc10(s16* param1, unk32 param2, u16 param3);
     void func_0201dd58(unk32 param1, unk32 param2);
 };
+
+//! TODO: sdk macros?
+#define UNK_FLAG_BG0 (1 << 0)
+#define UNK_FLAG_BG1 (1 << 1)
+#define UNK_FLAG_BG2 (1 << 2)
+#define UNK_FLAG_BG3 (1 << 3)
+#define UNK_FLAG_BG (UNK_FLAG_BG0 | UNK_FLAG_BG1 | UNK_FLAG_BG2 | UNK_FLAG_BG3)
 
 class UnkStruct_0204a110_Sub8 {
 public:
@@ -222,7 +341,7 @@ public:
     /* 08 */ unk8 mUnk_0B;
     /* 0C */ UnkSystem2_UnkSubSystem9* mUnk_0C;
 
-    UnkSystem2_UnkSubSystem9* GetUnk0C() {
+    UnkSystem2_UnkSubSystem9* GetUnk0C() const {
         return this->mUnk_0C;
     }
 
@@ -231,9 +350,10 @@ public:
     void func_0201de24(void);
     void func_0201e0e4();
     void func_0201e258();
-    void func_0201e588(unk32 param1, unk32 param2, unk32 param3, unk32 param4, unk32 param5);
-    void func_0201e610(unk32 param1, unk32 param2, unk32 param3, unk32 param4, unk32 param5, unk32 param6);
+    void func_0201e588(unk32 param1, unk32 param2, unk32 param3, u16 param4, unk32 param5);
+    void func_0201e610(unk32 param1, unk32 param2, unk32 param3, u16 param4, unk32 param5, unk32 param6);
     void func_0201e698(void);
+    void func_0201e6c4(s16 param1);
 };
 
 //! TODO: is this real?
@@ -296,21 +416,15 @@ public:
     /* 000 */ unk32 mUnk_000;
     /* 004 */ u16 mUnk_004;
     /* 004 */ unk16 mUnk_006;
-    /* 008 */ GfxMode mGfxMode;     // current gfx mode
-    /* 00C */ GfxMode mNextGfxMode; // next gfx mode, to request a new mode
-    /* 010 */ UnkStruct_0204a110_Sub2 mUnk_010;
-    /* 370 */ UnkStruct_0204a110_Sub3 mUnk_370;
-    /* 794 */ UnkStruct_0204a110_Sub4 mUnk_794;
-    /* 798 */ PAD(0x798, 0xD9C);
-    /* D9C */ UnkStruct_0204a110_Sub5 mUnk_D9C;
-    /* DA4 */ unk8 mUnk_DA4;
-    /* DA5 */ unk8 mUnk_DA5;
-    /* DA6 */ unk8 mUnk_DA6;
-    /* DA7 */ unk8 mUnk_DA7;
-    /* DA8 */ UnkStruct_0204a110_Sub6 mUnk_DA8;
-    /* DBC */ PAD(0xDBC, 0xDC0);
-    /* DC0 */ UnkStruct_0204a110_Sub7 mUnk_DC0;
-    /* DDC */ UnkStruct_0204a110_Sub8 mUnk_DDC;
+    /* 008 */ GfxMode mGfxMode;                 // current gfx mode
+    /* 00C */ GfxMode mNextGfxMode;             // next gfx mode, to request a new mode
+    /* 010 */ UnkStruct_0204a110_Sub2 mUnk_010; // OBJ allocator?
+    /* 370 */ UnkStruct_0204a110_Sub3 mUnk_370; // bottom screen palette manager?
+    /* 794 */ UnkStruct_0204a110_Sub4 mUnk_794; // top screen palette manager?
+    /* D9C */ UnkStruct_0204a110_Sub5 mUnk_D9C; // blend manager?
+    /* DA8 */ UnkStruct_0204a110_Sub6 mUnk_DA8; // screen swap handler (not for collection?)
+    /* DC0 */ UnkStruct_0204a110_Sub7 mUnk_DC0; // minimap zoom handler?
+    /* DDC */ UnkStruct_0204a110_Sub8 mUnk_DDC; // bg scroll handler?
     /* DEC */ GameModeManagerBase* mpManager;
     /* DF0 */ u16 mUnk_DF0;
     /* DF2 */ union {
@@ -374,7 +488,7 @@ public:
     void func_02018eec();
     void func_02018f98();
     void func_020195a0(const char* param1, unk32 param2, unk32 param3, unk32 param4);
-    void func_0201967c(unk32 param1, unk32 param2, unk32 param3, unk32 param4, unk32 param5);
+    void func_0201967c(unk32 param1, unk32 param2, u16 param3, unk32 param4, unk32 param5);
     void func_02019538(unk32 param1, s16 param2);
     bool func_02019300(unk32 param1);
     bool func_02019340(unk32 param1);
@@ -385,10 +499,10 @@ public:
     bool func_02019514();
     void func_02019528();
     bool func_02019548();
-    void func_02019558(unk32 param1, unk32 param2, unk32 param3, unk32 param4, unk32 param5) const;
+    unk32 func_02019558(unk32 param1, unk32 param2, unk32* param3, unk32* param4, unk32* param5) const;
     UnkStruct_func_02019580* func_02019580(s16 param1, unk32 param2);
     UnkStruct_func_02019590* func_02019590(unk16 param1, unk32 param2);
-    void func_02019624(unk32 param1, unk32 param2, unk32 param3, s32 param4, u8 param5);
+    void func_02019624(s32 param1, void* param2, s8* param3, s8* param4, bool param5);
     void func_02019650(void* param1, Vec2b* param2, Vec2b* param3, u8 param4, s32 param5);
 
     static s16 func_020196b0(s16 param1);
@@ -426,6 +540,6 @@ void func_0201a51c(BOOL doBottomToTop);
 void func_0201a560(bool doBG);
 bool Gfx_IsPlaneVisible(bool doBottomScreen, u32 param1);
 u16 func_0201a710(unk16);
-void func_0201a728(s32 param1, s32 param2, s8* param3);
-void func_0201a76c(s32 param1, s32 param2, s8* param3, s8* arg3);
+void func_0201a728(void* param1, void* param2, s8* param3);
+void func_0201a76c(void* param1, void* param2, s8* param3, s8* param4);
 u8 func_0201a7b8(s32 param1, s32 param2);

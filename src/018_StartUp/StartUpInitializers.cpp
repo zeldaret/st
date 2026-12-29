@@ -216,7 +216,7 @@ UnkStruct_0204a110_Sub3::UnkStruct_0204a110_Sub3() {
         this->mUnk_400[i].mUnk_04 = 0;
         this->mUnk_400[i].mUnk_08 = 0;
         this->mUnk_400[i].mUnk_0C = &this->mUnk_00[i];
-        this->mUnk_420[i]         = 0;
+        this->mUnk_420[i]         = false;
     }
 }
 
@@ -225,7 +225,7 @@ UnkStruct_0204a110_Sub2::UnkStruct_0204a110_Sub2() {
     int j;
     UnkStruct_0204a110_Sub2_158* pUnk158;
 
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < ScreenType_Max; i++) {
         this->mUnk_000[i] = 0;
         this->mUnk_008[i] = 0;
         this->mUnk_010[i] = 0;
@@ -234,25 +234,25 @@ UnkStruct_0204a110_Sub2::UnkStruct_0204a110_Sub2() {
         this->mUnk_02C[i] = 0;
         this->mUnk_034[i] = 0;
         this->mUnk_03C[i] = 0;
-        this->mUnk_044[i] = 0;
+        this->mUnk_044[i] = NULL;
         this->mUnk_150[i] = -1;
         this->mUnk_358[i] = -1;
 
         pUnk158 = this->mUnk_158[i];
         for (j = 0; j < ARRAY_LEN(this->mUnk_158[i]); j++) {
-            pUnk158[j].mUnk_0C = 0;
+            pUnk158[j].unk_0C = 0;
         }
     }
 }
 
 UnkStruct_0204a110_Sub6::UnkStruct_0204a110_Sub6() {
-    this->mUnk_04 = 1;
-    this->mUnk_08 = 0;
+    this->mUnk_04 = GX_DISP_SELECT_MAIN_SUB;
+    this->mUnk_08 = GX_DISP_SELECT_SUB_MAIN;
     this->mUnk_0C = -1;
     this->mUnk_0E = 0;
     this->mUnk_10 = 0;
-    this->mUnk_12 = 0;
-    this->mUnk_13 = 0;
+    this->mUnk_12 = false;
+    this->mUnk_13 = false;
 }
 
 UnkStruct_0204a110_Sub7::UnkStruct_0204a110_Sub7() {

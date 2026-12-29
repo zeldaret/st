@@ -1,6 +1,7 @@
 #include "TitleScreen/TitleScreen.hpp"
 #include "CommonFuncs.hpp"
 #include "Game/GameMode.hpp"
+#include "Player/TouchControl.hpp"
 #include "System/SysLang.hpp"
 #include "Unknown/UnkStruct_0204a060.hpp"
 #include "Unknown/UnkStruct_0204a110.hpp"
@@ -102,7 +103,7 @@ void TitleScreen::func_ov025_020c4ea0(TitleScreenState state) {
                 this->mUnk_218.mUnk_0C = true;
             }
 
-            this->mUnk_204.mUnk_10 = true;
+            this->mUnk_204.mUnk_10 = 0x01;
             this->mUnk_23C.UnknownAction(0x59, 2);
 
             this->mUnk_254.func_ov000_0206082c(0x59, 2);
@@ -130,7 +131,7 @@ void TitleScreen::func_ov025_020c4ea0(TitleScreenState state) {
                 this->mUnk_218.mUnk_0C = true;
             }
 
-            this->mUnk_204.mUnk_10 = true;
+            this->mUnk_204.mUnk_10 = 0x01;
             this->mUnk_23C.UnknownAction(0x59, 2);
 
             this->mUnk_254.func_ov000_0206082c(0x59, 2);
@@ -170,24 +171,20 @@ void TitleScreen::vfunc_08(Input* pButtons, TouchControl* pTouchControl) {
     data_0204a110.mUnk_D9C.func_0201c504(1, 10, 0x10, 8);
 }
 
-void TitleScreen::func_ov025_020c5200(Input* pButtons, TouchControl* pTouchControl) {}
+void TitleScreen::func_ov025_020c5200(const Input* pButtons, const TouchControl* pTouchControl) {}
 
-// https://decomp.me/scratch/6nDGM
-void TitleScreen::func_ov025_020c5204(Input* pButtons, TouchControl* pTouchControl) {
-    if (pTouchControl->mFlags & 1) {
-        this->mUnk_021 = 1U;
+void TitleScreen::func_ov025_020c5204(const Input* pButtons, const TouchControl* pTouchControl) {
+    if (CHECK_TOUCH_FLAGS(pTouchControl, TouchFlag_TouchedNow)) {
+        this->mUnk_021 = true;
     }
-    if ((pTouchControl->mFlags & 2) && (this->mUnk_021 != 0)) {
-        goto test;
+
+    if ((CHECK_TOUCH_FLAGS(pTouchControl, TouchFlag_UntouchedNow) && this->mUnk_021) ||
+        CHECK_BUTTON_COMBO(pButtons->press, PAD_BUTTON_START)) {
+        func_ov025_020c4e54();
     }
-    if (!(pButtons->press & 8)) {
-        return;
-    }
-test:
-    func_ov025_020c4e54();
 }
 
-void TitleScreen::func_ov025_020c5240(Input* pButtons, TouchControl* pTouchControl) {
+void TitleScreen::func_ov025_020c5240(const Input* pButtons, const TouchControl* pTouchControl) {
     this->mUnk_218.UpdateLogic();
     this->mUnk_204.mUnk_10 = this->mUnk_218.func_0201f04c();
 
@@ -210,7 +207,7 @@ void TitleScreen::func_ov025_020c5240(Input* pButtons, TouchControl* pTouchContr
     this->func_ov025_020c4ea0(TitleScreenState_IdleBeforeFileSelect);
 }
 
-void TitleScreen::func_ov025_020c53d0(Input* pButtons, TouchControl* pTouchControl) {
+void TitleScreen::func_ov025_020c53d0(const Input* pButtons, const TouchControl* pTouchControl) {
     this->mUnk_344++;
 
     if (this->mUnk_344 == 15) {
@@ -249,14 +246,14 @@ void TitleScreen::func_ov025_020c53d0(Input* pButtons, TouchControl* pTouchContr
     }
 }
 
-void TitleScreen::func_ov025_020c55a4(Input* pButtons, TouchControl* pTouchControl) {
+void TitleScreen::func_ov025_020c55a4(const Input* pButtons, const TouchControl* pTouchControl) {
     if (CHECK_TOUCH_FLAGS(pTouchControl, TouchFlag_UntouchedNow) || CHECK_BUTTON_COMBO(pButtons->press, PAD_BUTTON_START)) {
         data_ov000_020b5214.func_ov000_0206db44(0x0B);
         this->func_ov025_020c4ea0(TitleScreenState_ToFileSelect);
     }
 }
 
-void TitleScreen::func_ov025_020c55e4(Input* pButtons, TouchControl* pTouchControl) {
+void TitleScreen::func_ov025_020c55e4(const Input* pButtons, const TouchControl* pTouchControl) {
     if (!this->mUnk_024.func_ov000_02060af8()) {
         return;
     }
@@ -357,7 +354,7 @@ void TitleScreen::func_ov025_020c5964() {
 
 struct stack_struct {
     unk16 a;
-    bool mUnk_02;
+    u8 mUnk_02;
 };
 
 void TitleScreen_Sub2::vfunc_00() {

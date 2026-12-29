@@ -81,6 +81,12 @@ typedef struct SPAHeader {
     /* 18 */ unk32 mUnk_18;
 } SPAHeader;
 
+typedef enum ScreenType {
+    /* 0 */ ScreenType_Bottom,
+    /* 1 */ ScreenType_Top,
+    /* 2 */ ScreenType_Max,
+} ScreenType;
+
 #ifdef __cplusplus
 }
 #endif
