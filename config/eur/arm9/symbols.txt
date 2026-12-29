@@ -1110,8 +1110,8 @@ _ZN23UnkStruct_0204a110_Sub413func_0201ce60EiPvPcS1_b kind:function(arm,size=0x4
 _ZN23UnkStruct_0204a110_Sub413func_0201cea0EPvP5Vec2bS2_hi kind:function(arm,size=0x38) addr:0x0201cea0
 _ZN23UnkStruct_0204a110_Sub613func_0201ced8Ev kind:function(arm,size=0x58) addr:0x0201ced8
 _ZN23UnkStruct_0204a110_Sub613func_0201cf30Ev kind:function(arm,size=0x58) addr:0x0201cf30
-func_0201cf88 kind:function(arm,size=0x394) addr:0x0201cf88
-func_0201d31c kind:function(arm,size=0x30c) addr:0x0201d31c
+_ZN23UnkStruct_0204a110_Sub68vfunc_00EPc kind:function(arm,size=0x394) addr:0x0201cf88
+_ZN23UnkStruct_0204a110_Sub68vfunc_04Ev kind:function(arm,size=0x30c) addr:0x0201d31c
 _ZN23UnkStruct_0204a110_Sub713func_0201d628Ev kind:function(arm,size=0x174) addr:0x0201d628
 _ZN23UnkStruct_0204a110_Sub713func_0201d79cEv kind:function(arm,size=0x2b0) addr:0x0201d79c
 _ZN23UnkStruct_0204a110_Sub713func_0201da4cEv kind:function(arm,size=0xc8) addr:0x0201da4c
@@ -2569,7 +2569,7 @@ _ZTV24UnkStruct_0204a060_Base2 kind:data(any) addr:0x020440ec
 _ZTV23UnkStruct_0204a060_Base kind:data(any) addr:0x02044100
 data_0204411c kind:data(any) addr:0x0204411c local
 _ZTV23UnkStruct_0204a110_Sub6 kind:data(any) addr:0x020442ac
-data_020442c4 kind:data(any) addr:0x020442c4
+_ZTV13data_020442c4 kind:data(any) addr:0x020442bc
 data_020442d4 kind:data(any) addr:0x020442d4
 data_020442e4 kind:data(any) addr:0x020442e4
 data_020442f4 kind:data(any) addr:0x020442f4

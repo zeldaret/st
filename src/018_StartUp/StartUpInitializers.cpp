@@ -246,13 +246,13 @@ UnkStruct_0204a110_Sub2::UnkStruct_0204a110_Sub2() {
 }
 
 UnkStruct_0204a110_Sub6::UnkStruct_0204a110_Sub6() {
-    this->mUnk_04 = 1;
-    this->mUnk_08 = 0;
+    this->mUnk_04 = GX_DISP_SELECT_MAIN_SUB;
+    this->mUnk_08 = GX_DISP_SELECT_SUB_MAIN;
     this->mUnk_0C = -1;
     this->mUnk_0E = 0;
     this->mUnk_10 = 0;
-    this->mUnk_12 = 0;
-    this->mUnk_13 = 0;
+    this->mUnk_12 = false;
+    this->mUnk_13 = false;
 }
 
 UnkStruct_0204a110_Sub7::UnkStruct_0204a110_Sub7() {

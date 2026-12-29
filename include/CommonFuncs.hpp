@@ -127,6 +127,7 @@ s32 func_01ff9ebc(const s32* param1, s32 param2);
 s32 func_01ff9ef4(const s32* param1, s32 param2);
 s32 func_01ff9f04(const s32* param1, s32 param2);
 s32 func_01ff9eb4(const s32* param1, s32 param2);
+unk32 func_01ff9f14();
 
 // main
 unk32 func_020013ac(void* param1);

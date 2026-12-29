@@ -5,6 +5,7 @@
 #include "global.h"
 #include "types.h"
 
+#include <nitro/gx.h>
 #include <nitro/mi.h>
 
 class GameModeManagerBase;
@@ -168,13 +169,15 @@ public:
 class UnkStruct_0204a110_Sub6 {
 public:
     /* 00 (vtable) */
-    /* 04 */ unk32 mUnk_04;
-    /* 08 */ unk32 mUnk_08;
+    /* 04 */ GXDispSelect mUnk_04;
+    /* 08 */ GXDispSelect mUnk_08;
     /* 0C */ unk16 mUnk_0C;
     /* 0E */ unk16 mUnk_0E;
     /* 10 */ unk16 mUnk_10;
-    /* 12 */ unk8 mUnk_12;
-    /* 13 */ unk8 mUnk_13;
+    /* 12 */ bool mUnk_12;
+    /* 13 */ bool mUnk_13;
+    /* 14 */ u8 mUnk_14;
+    /* 18 */
 
     UnkStruct_0204a110_Sub6();
 
@@ -184,6 +187,15 @@ public:
 
     void func_0201ced8();
     void func_0201cf30();
+
+    enum UnkState_ {
+        UnkState_0,
+        UnkState_1,
+        UnkState_2,
+        UnkState_3,
+        UnkState_4,
+        UnkState_5,
+    };
 };
 
 class UnkStruct_0204a110_Sub7_08 : public UnkSubStruct1_Base {
@@ -327,8 +339,7 @@ public:
     /* 370 */ UnkStruct_0204a110_Sub3 mUnk_370; // bottom screen palette manager?
     /* 794 */ UnkStruct_0204a110_Sub4 mUnk_794; // top screen palette manager?
     /* D9C */ UnkStruct_0204a110_Sub5 mUnk_D9C; // blend manager?
-    /* DA8 */ UnkStruct_0204a110_Sub6 mUnk_DA8;
-    /* DBC */ PAD(0xDBC, 0xDC0);
+    /* DA8 */ UnkStruct_0204a110_Sub6 mUnk_DA8; // screen swap handler (not for collection?)
     /* DC0 */ UnkStruct_0204a110_Sub7 mUnk_DC0;
     /* DDC */ UnkStruct_0204a110_Sub8 mUnk_DDC;
     /* DEC */ GameModeManagerBase* mpManager;
