@@ -139,8 +139,8 @@ void GameModeManagerBase_004::func_0201bf90() {
         }
     }
 
-    data_0204a110.mUnk_010.func_0201ca14(0);
-    data_0204a110.mUnk_010.func_0201ca14(1);
+    data_0204a110.mUnk_010.func_0201ca14(ScreenType_Bottom);
+    data_0204a110.mUnk_010.func_0201ca14(ScreenType_Top);
     this->mUnk_F4 = -1;
     this->mUnk_F8 = -1;
 }

@@ -10,7 +10,7 @@
 void UnkStruct_ov024_020d86a0::func_ov017_020c30e4() {
     this->mUnk_0F = false;
     GetAdventureModeManager()->func_02018ac4(0x64);
-    data_0204a110.mUnk_010.func_0201ca28(0x01);
+    data_0204a110.mUnk_010.func_0201ca28(ScreenType_Top);
 }
 
 void UnkStruct_ov024_020d86a0::func_ov017_020c3118(bool param1) {
@@ -51,7 +51,7 @@ void UnkStruct_ov024_020d86a0::func_ov017_020c31cc() {
     if (this->mUnk_0E) {
         gpCurrentGameModeMgr->func_02018ac4(0x64);
 
-        data_0204a110.mUnk_010.func_0201ca28(0x01);
+        data_0204a110.mUnk_010.func_0201ca28(ScreenType_Top);
         this->mUnk_0D = false;
 
         if (!data_027e0998->func_ov024_020c7354()) {

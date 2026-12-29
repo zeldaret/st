@@ -93,7 +93,7 @@ public:
     UnkG2DStruct2* func_020164a0();
     UnkG2DStruct2* func_020164d4();
     UnkG2DStruct2* func_02016508();
-    s32 func_0201653c(s32 param1, bool doSub, bool param3);
+    s32 func_0201653c(s32 param1, ScreenType screen, bool param3);
 };
 
 // file loader that can only allocate on Main or ExecWork

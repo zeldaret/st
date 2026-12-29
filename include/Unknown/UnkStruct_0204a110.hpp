@@ -13,70 +13,68 @@ class UnkSystem2_UnkSubSystem9;
 
 typedef GameModeManagerBase* (*GameModeMgrCreateCallback)(UnkStruct_0204a110_Sub2* param1);
 
-typedef enum ScreenType {
-    /* 0 */ ScreenType_Bottom,
-    /* 1 */ ScreenType_Top,
-    /* 2 */ ScreenType_Max,
-} ScreenType;
-
-struct UnkStruct_0204a110_Sub2_000_158 {
-    u32 mUnk_00[3];
-    unk8 mUnk_0C;
-    u8 pad[3];
-};
-
-struct UnkStruct_0204a110_Sub2_000 {
-    unk32 mUnk_00[2];
-    unk32 mUnk_08[2];
-    unk32 mUnk_10[2];
-    unk32 mUnk_18[2];
-    unk32 mUnk_20;
-    unk32 mUnk_24[2];
-    unk32 mUnk_2C[2];
-    unk32 mUnk_34[2];
-    unk32 mUnk_3C[2];
-    unk32 mUnk_44[2];
-    PAD(0x4C, 0x150);
-    unk32 mUnk_150;
-    unk32 mUnk_154;
-    UnkStruct_0204a110_Sub2_000_158 mUnk_158[16];
-    PAD(0x258, 0x358);
-    unk32 mUnk_358;
+struct UnkStruct_0204a110_Sub2_50 {
+    /* 00 */ unk16 unk_00;
+    /* 04 */ unk32 unk_04;
+    /* 08 */
 };
 
 struct UnkStruct_0204a110_Sub2_158 {
-    /* 00 */ unk32 mUnk_00[3];
-    /* 0C */ u8 mUnk_0C;
-    /* 0D */ u8 pad[3];
+    /* 00 */ unk32 unk_00;
+    /* 04 */ unk32 unk_04;
+    /* 08 */ u16 unk_08;
+    /* 0A */ bool unk_0A;
+    /* 0A */ bool unk_0B;
+    /* 0C */ bool unk_0C;
     /* 10 */
 };
 
 class UnkStruct_0204a110_Sub2 {
 public:
-    /* 000 */ unk32 mUnk_000[2];
-    /* 008 */ unk32 mUnk_008[2];
-    /* 010 */ unk32 mUnk_010[2];
-    /* 018 */ unk32 mUnk_018[2];
-    /* 020 */ unk32 mUnk_020;
-    /* 024 */ unk32 mUnk_024[2];
-    /* 02C */ unk32 mUnk_02C[2];
-    /* 034 */ unk32 mUnk_034[2];
-    /* 03C */ unk32 mUnk_03C[2];
-    /* 044 */ unk32 mUnk_044[2];
-    /* 04C */ PAD(0x4C, 0x150);
-    /* 150 */ unk32 mUnk_150[2];
-    /* 158 */ UnkStruct_0204a110_Sub2_158 mUnk_158[2][16];
-    /* 358 */ unk32 mUnk_358[2];
+    /* 000 */ unk32 mUnk_000[ScreenType_Max];
+    /* 008 */ unk32 mUnk_008[ScreenType_Max];
+    /* 010 */ unk32 mUnk_010[ScreenType_Max];
+    /* 018 */ unk32 mUnk_018[ScreenType_Max];
+    /* 020 */ bool mUnk_020[ScreenType_Max];
+    /* 024 */ unk32 mUnk_024[ScreenType_Max];
+    /* 02C */ unk32 mUnk_02C[ScreenType_Max];
+    /* 034 */ u32 mUnk_034[ScreenType_Max];
+    /* 03C */ u32 mUnk_03C[ScreenType_Max];
+    /* 044 */ void* mUnk_044[ScreenType_Max];
+    /* 04C */ bool mUnk_04C;
+    /* 050 */ UnkStruct_0204a110_Sub2_50 mUnk_050[ScreenType_Max][16];
+    /* 150 */ unk32 mUnk_150[ScreenType_Max];
+    /* 158 */ UnkStruct_0204a110_Sub2_158 mUnk_158[ScreenType_Max][16];
+    /* 358 */ unk32 mUnk_358[ScreenType_Max];
     /* 360 */
+
+    const UnkStruct_0204a110_Sub2_50* GetUnk50(ScreenType screen) const {
+        return this->mUnk_050[screen];
+    }
+
+    const size_t GetSize(s32 screen) const {
+        return this->mUnk_000[screen] - this->mUnk_008[screen] - this->mUnk_010[screen] - this->mUnk_018[screen];
+    }
 
     UnkStruct_0204a110_Sub2();
 
     // main
     void func_0201c890(unk32 param1, unk32 param2, bool param3, bool param4, bool param5);
+    void func_0201c8d0(unk32 param1, unk32 param2, bool param3, bool param4);
+    void func_0201c97c(ScreenType screen);
+    s32 func_0201c980(FileLoaderMounted* pFileLoader, ScreenType screen, bool param3);
+    s32 func_0201c99c(FileLoaderMounted* pFileLoader, ScreenType screen, bool param3);
+    void func_0201c9bc(ScreenType screen, s16 param2, s32 param3);
+    void func_0201c9e4(ScreenType screen);
     void func_0201c964(unk32 param1, unk32 param2);
-    void func_0201ca14(unk32 param1);
-    void func_0201ca28(unk32 param1);
+    void func_0201ca14(ScreenType screen);
+    void func_0201ca28(ScreenType screen);
     void func_0201ca34();
+    bool func_0201cb38(ScreenType screen, s32 param2);
+    void* func_0201cb7c(ScreenType screen, s16 param2, s32* param3, bool param4);
+    void func_0201ccc4(ScreenType screen, s32 param2);
+    void func_0201cd68();
+    void func_0201cd6c(ScreenType screen, s32 param2);
 
     // overlay 1
     void func_ov001_020bd7c0();
@@ -311,9 +309,9 @@ public:
     /* 000 */ unk32 mUnk_000;
     /* 004 */ u16 mUnk_004;
     /* 004 */ unk16 mUnk_006;
-    /* 008 */ GfxMode mGfxMode;     // current gfx mode
-    /* 00C */ GfxMode mNextGfxMode; // next gfx mode, to request a new mode
-    /* 010 */ UnkStruct_0204a110_Sub2 mUnk_010;
+    /* 008 */ GfxMode mGfxMode;                 // current gfx mode
+    /* 00C */ GfxMode mNextGfxMode;             // next gfx mode, to request a new mode
+    /* 010 */ UnkStruct_0204a110_Sub2 mUnk_010; // OBJ allocator?
     /* 370 */ UnkStruct_0204a110_Sub3 mUnk_370; // related to palettes
     /* 794 */ UnkStruct_0204a110_Sub4 mUnk_794;
     /* 798 */ PAD(0x798, 0xD9C);

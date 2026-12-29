@@ -184,6 +184,8 @@ void func_0200990c(void*, void*);
 u16 func_02009ac8();
 void func_020092cc(void*);
 void func_02009728(void*, unk32, unk32, void*);
+unk32 func_02024464();
+unk32 func_020244ac();
 
 // overlay 0
 void func_ov000_02052238(void*, void*);

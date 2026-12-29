@@ -290,6 +290,7 @@ src/Main/UnkStruct_0204a110_Sub3.cpp:
     .text       start:0x0201c6cc end:0x0201c890
 
 src/Main/UnkStruct_0204a110_Sub2.cpp:
+    complete
     .text       start:0x0201c890 end:0x0201cd80
 
 src/Main/UnkStruct_0204a110_Sub4.cpp:
