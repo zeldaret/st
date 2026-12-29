@@ -1,40 +1,29 @@
-//! TODO: This file was generated automatically and might contain errors
-
 #pragma once
 
 #include "Actor/Actor.hpp"
 #include "Actor/ActorProfile.hpp"
+#include "ActorLokomos.hpp"
 #include "global.h"
 #include "types.h"
 
-class ActorUnkTMNA_C4 : public Actor_C4 {
+class ActorUnkTMNA : public ActorKenzo_Base {
 public:
-    ActorUnkTMNA_C4(Actor* param1);
-
-    /* 00 */ virtual bool vfunc_00(RefStruct ref, bool param2) override;
-    /* 04 */ virtual bool vfunc_04() override;
-    /* 08 */ virtual bool vfunc_08() override;
-    /* 0C */ virtual bool vfunc_0C(VecFx32* param1) override;
-};
-
-class ActorUnkTMNA : public Actor {
-public:
-    /* 00 (base) */
-    /* 94 */
+    /* 000 (base) */
+    /* 24C */ ModelRender_ov000_020b4d64 mUnk_24C;
 
     ActorUnkTMNA();
 
     /* 4C */ virtual ~ActorUnkTMNA() override;
 
-    void func_ov058_0214d9ec(void);
-    void func_ov058_0214daa8(void);
-    void func_ov058_0214dab4(void);
-    void func_ov058_0214dad4(void);
-    void func_ov058_0214db68(void);
-    void func_ov058_0214dbc8(void);
-    void func_ov058_0214dbe4(void);
-    void func_ov058_0214dc88(void);
-    void func_ov058_0214dca8(void);
+    void func_ov058_0214d9ec();
+    void func_ov058_0214daa8();
+    void func_ov058_0214dab4();
+    void func_ov058_0214dad4();
+    void func_ov058_0214db68();
+    void func_ov058_0214dbc8();
+    void func_ov058_0214dbe4();
+    void func_ov058_0214dc88();
+    void func_ov058_0214dca8();
 };
 
 class ActorProfileUnkTMNA : public ActorProfile_Derived1 {

@@ -1,5 +1,3 @@
-//! TODO: This file was generated automatically and might contain errors
-
 #include "Actor/ActorUnkTMNA.hpp"
 #include "System/SysNew.hpp"
 
@@ -12,7 +10,20 @@ Actor* ActorProfileUnkTMNA::Create() {
 ActorProfileUnkTMNA::ActorProfileUnkTMNA() :
     ActorProfile_Derived1(ActorId_TMNA) {}
 
-ActorUnkTMNA::ActorUnkTMNA() {}
+extern unk32 data_ov058_02153348;
+extern G3d_AnimTag data_ov058_021555b4;
+extern G3d_AnimTag data_ov058_021555fc;
+
+ActorUnkTMNA::ActorUnkTMNA() :
+    ActorKenzo_Base(&this->mUnk_24C, GET_PROFILE(ActorProfileUnkTMNA)->vfunc_04()),
+    mUnk_24C(NNS_G3dGetMdl(GET_PROFILE(ActorProfileUnkTMNA)->vfunc_04()->mUnk_50)) {
+    if (data_027e09a4->IsIcySpring()) {
+        this->mUnk_0B8 = &data_ov058_021555b4;
+    } else {
+        this->mUnk_0B8 = &data_ov058_021555fc;
+    }
+    this->mUnk_15C = &data_ov058_02153348;
+}
 
 void ActorUnkTMNA::func_ov058_0214d9ec(void) {}
 void ActorUnkTMNA::func_ov058_0214daa8(void) {}

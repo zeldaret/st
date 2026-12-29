@@ -358,6 +358,7 @@ public:
     const bool IsPassenger() const { return this->mUnk_00.sceneIndex == SceneIndex_f_passenger; }
     const bool IsHyruleCastle() const { return this->mUnk_00.sceneIndex == SceneIndex_f_hyral; }
     const bool IsCastleTown() const { return this->mUnk_00.sceneIndex == SceneIndex_f_htown; }
+    const bool IsIcySpring() const { return this->mUnk_00.sceneIndex == SceneIndex_f_tetsuo; }
     const BOOL IsCastleOrTown() const { return this->IsHyruleCastle() || this->IsCastleTown(); }
     const bool IsFinalDuet() const { return this->mUnk_00.sceneIndex == SceneIndex_b_last22; }
 
