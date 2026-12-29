@@ -474,7 +474,7 @@ void UnkStruct_0204a110::func_020195a0(const char* param1, unk32 param2, unk32 p
     }
 }
 
-void UnkStruct_0204a110::func_02019624(unk32 param1, unk32 param2, unk32 param3, s32 param4, u8 param5) {
+void UnkStruct_0204a110::func_02019624(s32 param1, void* param2, s8* param3, s8* param4, bool param5) {
     this->mUnk_794.func_0201ce60(param1, param2, param3, param4, param5);
 }
 

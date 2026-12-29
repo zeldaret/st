@@ -468,13 +468,14 @@ void func_0201a728(void* param1, void* param2, s8* param3) {
                  (param3[3] + (0x11 - temp_r5) + (((param3[2] - temp_r6) - 1) * 0x10)) * 2);
 }
 
-void func_0201a76c(s32 param1, s32 param2, s8* param3, s8* arg3) {
+void func_0201a76c(void* param1, void* param2, s8* param3, s8* param4) {
     s8 temp_ip;
     s8 temp_r6;
 
     temp_r6 = param3[0];
     temp_ip = param3[1];
-    MI_CpuCopy16((void*) (param2 + (temp_r6 << 5) + (temp_ip * 2)), (void*) (param1 + (arg3[0] << 5) + (arg3[1] * 2)),
+    MI_CpuCopy16((void*) ((uintptr_t) param2 + (temp_r6 << 5) + (temp_ip * 2)),
+                 (void*) ((uintptr_t) param1 + (param4[0] << 5) + (param4[1] * 2)),
                  (param3[3] + (0x11 - temp_ip) + (((param3[2] - temp_r6) - 1) * 0x10)) * 2);
 }
 

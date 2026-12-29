@@ -100,7 +100,7 @@ struct UnkStruct_0204a110_Sub3_400 {
 
 class UnkStruct_0204a110_Sub3 {
 public:
-    /* 000 */ UnkStruct_0204a110_Sub3_00 mUnk_00[2];
+    /* 000 */ UnkStruct_0204a110_Sub3_00 mUnk_00[2]; // 0: TexPltt, 1: OBJPltt
     /* 400 */ UnkStruct_0204a110_Sub3_400 mUnk_400[2];
     /* 420 */ bool mUnk_420[2];
     /* 422 */ unk16 mUnk_422;
@@ -115,15 +115,27 @@ public:
     void func_0201c804();
 };
 
+class UnkStruct_0204a110_Sub4_00 {
+public:
+    /* 00 */ u8 mUnk_00[0x200];
+
+    UnkStruct_0204a110_Sub4_00() {
+        MI_CpuFill16(0, this->mUnk_00, sizeof(this->mUnk_00));
+    }
+};
+
 class UnkStruct_0204a110_Sub4 {
 public:
-    /* 00 */ unk32 mUnk_00;
+    /* 000 */ UnkStruct_0204a110_Sub4_00 mUnk_00[3];
+    /* 600 */ bool mUnk_600[3];
+    /* 604 */ unk32 mUnk_604;
+    /* 608 */
 
     UnkStruct_0204a110_Sub4();
 
     // main
     void func_0201cdd8();
-    void func_0201ce60(unk32 param1, unk32 param2, unk32 param3, s32 param4, u8 param5);
+    void func_0201ce60(s32 param1, void* param2, s8* param3, s8* param4, bool param5);
     void func_0201cea0(void* param1, Vec2b* param2, Vec2b* param3, u8 param4, s32 param5);
 };
 
@@ -312,9 +324,8 @@ public:
     /* 008 */ GfxMode mGfxMode;                 // current gfx mode
     /* 00C */ GfxMode mNextGfxMode;             // next gfx mode, to request a new mode
     /* 010 */ UnkStruct_0204a110_Sub2 mUnk_010; // OBJ allocator?
-    /* 370 */ UnkStruct_0204a110_Sub3 mUnk_370; // related to palettes
-    /* 794 */ UnkStruct_0204a110_Sub4 mUnk_794;
-    /* 798 */ PAD(0x798, 0xD9C);
+    /* 370 */ UnkStruct_0204a110_Sub3 mUnk_370; // bottom screen palette manager?
+    /* 794 */ UnkStruct_0204a110_Sub4 mUnk_794; // top screen palette manager?
     /* D9C */ UnkStruct_0204a110_Sub5 mUnk_D9C; // blend manager?
     /* DA8 */ UnkStruct_0204a110_Sub6 mUnk_DA8;
     /* DBC */ PAD(0xDBC, 0xDC0);
@@ -397,7 +408,7 @@ public:
     unk32 func_02019558(unk32 param1, unk32 param2, unk32* param3, unk32* param4, unk32* param5) const;
     UnkStruct_func_02019580* func_02019580(s16 param1, unk32 param2);
     UnkStruct_func_02019590* func_02019590(unk16 param1, unk32 param2);
-    void func_02019624(unk32 param1, unk32 param2, unk32 param3, s32 param4, u8 param5);
+    void func_02019624(s32 param1, void* param2, s8* param3, s8* param4, bool param5);
     void func_02019650(void* param1, Vec2b* param2, Vec2b* param3, u8 param4, s32 param5);
 
     static s16 func_020196b0(s16 param1);
@@ -436,5 +447,5 @@ void func_0201a560(bool doBG);
 bool Gfx_IsPlaneVisible(bool doBottomScreen, u32 param1);
 u16 func_0201a710(unk16);
 void func_0201a728(void* param1, void* param2, s8* param3);
-void func_0201a76c(s32 param1, s32 param2, s8* param3, s8* arg3);
+void func_0201a76c(void* param1, void* param2, s8* param3, s8* param4);
 u8 func_0201a7b8(s32 param1, s32 param2);
