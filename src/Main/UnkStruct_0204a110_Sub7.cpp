@@ -44,7 +44,8 @@ void UnkStruct_0204a110_Sub7::func_0201d628() {
     func_0201e8d4(&sp18, this->mUnk_04);
     data_0204a110.mUnk_E04 = -sp18.y;
 
-    this->UnkInline1();
+    UnkSetBG2Affine(&this->mUnk_0C, this->mUnk_04, true);
+    UnkSetBG3Affine(&this->mUnk_0C, this->mUnk_04, true);
 }
 
 void UnkStruct_0204a110_Sub7::func_0201d79c() {
@@ -76,7 +77,8 @@ void UnkStruct_0204a110_Sub7::func_0201da4c() {
 
     if (this->mUnk_01) {
         this->mUnk_01 = false;
-        this->UnkInline1();
+        UnkSetBG2Affine(&this->mUnk_0C, this->mUnk_04, true);
+        UnkSetBG3Affine(&this->mUnk_0C, this->mUnk_04, true);
     }
 
     if (!this->mUnk_08->mUnk_0A && this->mUnk_08->func_0201ec30() == FX32_ONE) {

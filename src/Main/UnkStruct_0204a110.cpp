@@ -482,7 +482,7 @@ void UnkStruct_0204a110::func_02019650(void* param1, Vec2b* param2, Vec2b* param
     this->mUnk_794.func_0201cea0(param1, param2, param3, param4, param5);
 }
 
-void UnkStruct_0204a110::func_0201967c(unk32 param1, unk32 param2, unk32 param3, unk32 param4, unk32 param5) {
+void UnkStruct_0204a110::func_0201967c(unk32 param1, unk32 param2, u16 param3, unk32 param4, unk32 param5) {
     this->mUnk_DDC.func_0201e610(param1, 0x00, param2, param3, param4, param5);
 }
 

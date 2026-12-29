@@ -227,6 +227,81 @@ public:
 
 extern MtxFx22 data_027e0120;
 
+#define UnkSetBG0Offset(param1, doSub)     \
+    {                                      \
+        Vec2s sp2C;                        \
+        Vec2s sp28;                        \
+        func_0201e8d4(&sp28, (param1));    \
+        s16 y = sp28.y;                    \
+        func_0201e8d4(&sp2C, (param1));    \
+                                           \
+        if (!(doSub)) {                    \
+            G2_SetBG0Offset((sp2C).x, y);  \
+        } else {                           \
+            G2S_SetBG0Offset((sp2C).x, y); \
+        }                                  \
+    }
+
+#define UnkSetBG1Offset(param1, doSub)     \
+    {                                      \
+        Vec2s sp24;                        \
+        Vec2s sp20;                        \
+        func_0201e8d4(&sp20, (param1));    \
+        s16 y = sp20.y;                    \
+        func_0201e8d4(&sp24, (param1));    \
+                                           \
+        if (!(doSub)) {                    \
+            G2_SetBG1Offset((sp24).x, y);  \
+        } else {                           \
+            G2S_SetBG1Offset((sp24).x, y); \
+        }                                  \
+    }
+
+#define UnkSetBG2Offset(param1, doSub)     \
+    {                                      \
+        Vec2s sp1C;                        \
+        Vec2s sp18;                        \
+        func_0201e8d4(&sp18, (param1));    \
+        s16 y = sp18.y;                    \
+        func_0201e8d4(&sp1C, (param1));    \
+                                           \
+        if (!(doSub)) {                    \
+            G2_SetBG2Offset((sp1C).x, y);  \
+        } else {                           \
+            G2S_SetBG2Offset((sp1C).x, y); \
+        }                                  \
+    }
+
+#define UnkSetBG2Affine(mtx, param1, doSub)           \
+    {                                                 \
+        Vec2s sp14;                                   \
+        Vec2s sp10;                                   \
+        func_0201e8d4(&sp10, (param1));               \
+        s16 y = sp10.y;                               \
+        func_0201e8d4(&sp14, (param1));               \
+                                                      \
+        if (!(doSub)) {                               \
+            G2_SetBG2Affine((mtx), 0, 0, sp14.x, y);  \
+        } else {                                      \
+            G2S_SetBG2Affine((mtx), 0, 0, sp14.x, y); \
+        }                                             \
+    }
+
+#define UnkSetBG3Affine(mtx, param1, doSub)          \
+    {                                                \
+        Vec2s spC;                                   \
+        Vec2s sp8;                                   \
+        func_0201e8d4(&sp8, (param1));               \
+        s16 y = sp8.y;                               \
+        func_0201e8d4(&spC, (param1));               \
+                                                     \
+        if (!(doSub)) {                              \
+            G2_SetBG3Affine((mtx), 0, 0, spC.x, y);  \
+        } else {                                     \
+            G2S_SetBG3Affine((mtx), 0, 0, spC.x, y); \
+        }                                            \
+    }
+
 class UnkStruct_0204a110_Sub7 {
 public:
     /* 00 */ bool mUnk_00;
@@ -237,23 +312,6 @@ public:
     /* 08 */ UnkStruct_0204a110_Sub7_08* mUnk_08;
     /* 0C */ MtxFx22 mUnk_0C;
     /* 1C */
-
-    void UnkInline1() {
-        Vec2s sp8;
-        Vec2s spC;
-        Vec2s sp10;
-        Vec2s sp14;
-
-        func_0201e8d4(&sp10, this->mUnk_04);
-        s16 y = sp10.y;
-        func_0201e8d4(&sp14, this->mUnk_04);
-        G2S_SetBG2Affine(&this->mUnk_0C, 0, 0, sp14.x, y);
-
-        func_0201e8d4(&sp8, this->mUnk_04);
-        y = sp8.y;
-        func_0201e8d4(&spC, this->mUnk_04);
-        G2S_SetBG3Affine(&this->mUnk_0C, 0, 0, spC.x, y);
-    }
 
     UnkStruct_0204a110_Sub7();
 
@@ -266,6 +324,13 @@ public:
     void func_0201dd58(unk32 param1, unk32 param2);
 };
 
+//! TODO: sdk macros?
+#define UNK_FLAG_BG0 (1 << 0)
+#define UNK_FLAG_BG1 (1 << 1)
+#define UNK_FLAG_BG2 (1 << 2)
+#define UNK_FLAG_BG3 (1 << 3)
+#define UNK_FLAG_BG (UNK_FLAG_BG0 | UNK_FLAG_BG1 | UNK_FLAG_BG2 | UNK_FLAG_BG3)
+
 class UnkStruct_0204a110_Sub8 {
 public:
     /* 00 */ unk32 mUnk_00;
@@ -276,7 +341,7 @@ public:
     /* 08 */ unk8 mUnk_0B;
     /* 0C */ UnkSystem2_UnkSubSystem9* mUnk_0C;
 
-    UnkSystem2_UnkSubSystem9* GetUnk0C() {
+    UnkSystem2_UnkSubSystem9* GetUnk0C() const {
         return this->mUnk_0C;
     }
 
@@ -285,9 +350,10 @@ public:
     void func_0201de24(void);
     void func_0201e0e4();
     void func_0201e258();
-    void func_0201e588(unk32 param1, unk32 param2, unk32 param3, unk32 param4, unk32 param5);
-    void func_0201e610(unk32 param1, unk32 param2, unk32 param3, unk32 param4, unk32 param5, unk32 param6);
+    void func_0201e588(unk32 param1, unk32 param2, unk32 param3, u16 param4, unk32 param5);
+    void func_0201e610(unk32 param1, unk32 param2, unk32 param3, u16 param4, unk32 param5, unk32 param6);
     void func_0201e698(void);
+    void func_0201e6c4(s16 param1);
 };
 
 //! TODO: is this real?
@@ -357,8 +423,8 @@ public:
     /* 794 */ UnkStruct_0204a110_Sub4 mUnk_794; // top screen palette manager?
     /* D9C */ UnkStruct_0204a110_Sub5 mUnk_D9C; // blend manager?
     /* DA8 */ UnkStruct_0204a110_Sub6 mUnk_DA8; // screen swap handler (not for collection?)
-    /* DC0 */ UnkStruct_0204a110_Sub7 mUnk_DC0;
-    /* DDC */ UnkStruct_0204a110_Sub8 mUnk_DDC;
+    /* DC0 */ UnkStruct_0204a110_Sub7 mUnk_DC0; // minimap zoom handler?
+    /* DDC */ UnkStruct_0204a110_Sub8 mUnk_DDC; // bg scroll handler?
     /* DEC */ GameModeManagerBase* mpManager;
     /* DF0 */ u16 mUnk_DF0;
     /* DF2 */ union {
@@ -422,7 +488,7 @@ public:
     void func_02018eec();
     void func_02018f98();
     void func_020195a0(const char* param1, unk32 param2, unk32 param3, unk32 param4);
-    void func_0201967c(unk32 param1, unk32 param2, unk32 param3, unk32 param4, unk32 param5);
+    void func_0201967c(unk32 param1, unk32 param2, u16 param3, unk32 param4, unk32 param5);
     void func_02019538(unk32 param1, s16 param2);
     bool func_02019300(unk32 param1);
     bool func_02019340(unk32 param1);
