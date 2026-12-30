@@ -46,10 +46,10 @@ __sinit_TitleScreen.cpp kind:function(arm,size=0x34) addr:0x020c59f0 local
 .p__sinit_TitleScreen.cpp kind:data(word) addr:0x020c5a24 local
 _ZTV19GameModeTitleScreen kind:data(any) addr:0x020c5a40
 _ZTV18TitleScreenManager kind:data(any) addr:0x020c5a70
-data_ov025_020c5ae0 kind:data(any) addr:0x020c5ac0
-data_ov025_020c5ae4 kind:data(any) addr:0x020c5ac4
-data_ov025_020c5ae8 kind:data(any) addr:0x020c5ac8
-data_ov025_020c5aec kind:data(any) addr:0x020c5acc
+data_ov025_020c5ae0 kind:data(any) addr:0x020c5ac0 local
+data_ov025_020c5ae4 kind:data(any) addr:0x020c5ac4 local
+data_ov025_020c5ae8 kind:data(any) addr:0x020c5ac8 local
+data_ov025_020c5aec kind:data(any) addr:0x020c5acc local
 _ZTV16TitleScreen_Sub2 kind:data(any) addr:0x020c5afc
 _ZTV11TitleScreen kind:data(any) addr:0x020c5b08
 @337 kind:data(byte[18]) addr:0x020c5b2c local
