@@ -20,6 +20,18 @@ ActorProfileUnkTMNA::ActorProfileUnkTMNA() :
 }
 
 extern unk32 data_ov058_02153348;
+#if IS_JP
+static G3d_AnimTag data_ov058_021555fc[] = {
+    {.index = 0, .name = "wait"},
+    {.index = 1, .name = "walk"},
+    {.index = 2, .name = "talk_field"},
+};
+static G3d_AnimTag data_ov058_021555b4[] = {
+    {.index = 0, .name = "wait"},
+    {.index = 1, .name = "walk"},
+    {.index = 2, .name = "talk"},
+};
+#else
 static G3d_AnimTag data_ov058_021555b4[] = {
     {.index = 0, .name = "wait"},
     {.index = 1, .name = "walk"},
@@ -30,6 +42,7 @@ static G3d_AnimTag data_ov058_021555fc[] = {
     {.index = 1, .name = "walk"},
     {.index = 2, .name = "talk_field"},
 };
+#endif
 
 ActorUnkTMNA::ActorUnkTMNA() :
     ActorKenzo_Base(&this->mUnk_24C, GET_PROFILE(ActorProfileUnkTMNA)->vfunc_04()),
@@ -135,3 +148,11 @@ bool ActorUnkTMNA::vfunc_5C(unk32 param1, unk32 param2) {
 
     return superRet;
 }
+
+#if IS_JP
+// non-matching
+void ActorUnkTMNA::vfunc_110() {
+
+    this->ActorCharacter::vfunc_110();
+}
+#endif

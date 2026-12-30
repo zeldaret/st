@@ -79,19 +79,22 @@ src/058_Field/Actor/ActorUnkTMNA.cpp:
     .text       start:0x0214f458 end:0x0214fa0c
     .init       start:0x02155924 end:0x0215599c
     .ctor       start:0x02155e8c end:0x02155e90
+    .data       start:0x021572d0 end:0x021574a0
     .bss        start:0x02158fe4 end:0x02159114
 
 src/058_Field/Actor/ActorUnkTMNC.cpp:
+    complete
     .text       start:0x0214fa0c end:0x0214fc98
     .init       start:0x0215599c end:0x021559ec
     .ctor       start:0x02155e90 end:0x02155e94
-    .bss        start:0x02159114 end:0x0215920c
+    .data       start:0x021574a0 end:0x02157520
+    .bss        start:0x02159114 end:0x021591fc
 
 src/058_Field/MapObject/MapObjectUnkTREE.cpp:
     .text       start:0x0214fc98 end:0x021501f8
     .init       start:0x021559ec end:0x02155a68
     .ctor       start:0x02155e94 end:0x02155e98
-    .bss        start:0x0215920c end:0x021592b4
+    .bss        start:0x021591fc end:0x021592b4
 
 src/058_Field/MapObject/MapObjectUnkLEVS.cpp:
     .text       start:0x02150244 end:0x021507ac

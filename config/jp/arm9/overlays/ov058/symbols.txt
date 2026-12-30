@@ -445,7 +445,7 @@ _ZN12ActorUnkTMNA8vfunc_80Eiii kind:function(arm,size=0x94) addr:0x0214f718
 _ZN12ActorUnkTMNA8vfunc_9CEv kind:function(arm,size=0x60) addr:0x0214f7ac
 _ZN12ActorUnkTMNA8vfunc_A0Ev kind:function(arm,size=0x1c) addr:0x0214f80c
 _ZN12ActorUnkTMNA8vfunc_5CEii kind:function(arm,size=0x4c) addr:0x0214f828
-_ZN12ActorUnkTMNA19func_ov058_0214f874Ev kind:function(arm,size=0xf8) addr:0x0214f874
+_ZN12ActorUnkTMNA9vfunc_110Ev kind:function(arm,size=0xf8) addr:0x0214f874
 _ZN12ActorUnkTMNAD1Ev kind:function(arm,size=0x28) addr:0x0214f96c
 _ZN12ActorUnkTMNAD0Ev kind:function(arm,size=0x30) addr:0x0214f994
 _ZN16ActorUnkTMNA_UnkD1Ev kind:function(arm,size=0x20) addr:0x0214f9c4
@@ -685,7 +685,7 @@ data_ov058_02155058 kind:data(any) addr:0x02155058 ambiguous
 data_ov058_02153328 kind:data(any) addr:0x02155064
 data_ov058_02153330 kind:data(any) addr:0x0215506c
 data_ov058_02155070 kind:data(any) addr:0x02155070 ambiguous
-data_ov058_02155088 kind:data(any) addr:0x02155088
+data_ov058_02153348 kind:data(any) addr:0x02155088
 data_ov058_02155090 kind:data(any) addr:0x02155090
 data_ov058_0215509c kind:data(any) addr:0x0215509c
 data_ov058_021550bc kind:data(any) addr:0x021550bc
@@ -710,7 +710,7 @@ __sinit_ActorWhipBird.cpp kind:function(arm,size=0x80) addr:0x02155804
 __sinit_ActorUnkWPCH.cpp kind:function(arm,size=0x50) addr:0x02155884
 __sinit_ActorUnkBSTG.cpp kind:function(arm,size=0x50) addr:0x021558d4
 __sinit_ActorUnkTMNA.cpp kind:function(arm,size=0x78) addr:0x02155924
-__sinit_ActorUnkTMNC.cpp kind:function(arm,size=0x50) addr:0x0215599c
+__sinit_ActorUnkTMNC.cpp kind:function(arm,size=0x50) addr:0x0215599c local
 __sinit_MapObjectUnkTREE.cpp kind:function(arm,size=0x7c) addr:0x021559ec
 __sinit_MapObjectUnkLEVS.cpp kind:function(arm,size=0x50) addr:0x02155a68
 __sinit_MapObjectUnkSTNE.cpp kind:function(arm,size=0x50) addr:0x02155ab8
@@ -735,7 +735,7 @@ __sinit_MapObjectUnkSWCB.cpp kind:function(arm,size=0x50) addr:0x02155e10
 .p__sinit_ActorUnkWPCH.cpp kind:data(word) addr:0x02155e84
 .p__sinit_ActorUnkBSTG.cpp kind:data(word) addr:0x02155e88
 .p__sinit_ActorUnkTMNA.cpp kind:data(word) addr:0x02155e8c
-.p__sinit_ActorUnkTMNC.cpp kind:data(word) addr:0x02155e90
+.p__sinit_ActorUnkTMNC.cpp kind:data(word) addr:0x02155e90 local
 .p__sinit_MapObjectUnkTREE.cpp kind:data(word) addr:0x02155e94
 .p__sinit_MapObjectUnkLEVS.cpp kind:data(word) addr:0x02155e98
 .p__sinit_MapObjectUnkSTNE.cpp kind:data(word) addr:0x02155e9c
@@ -838,14 +838,13 @@ data_ov058_02157244 kind:data(any) addr:0x02157244
 _ZTV19data_ov058_02157250 kind:data(any) addr:0x02157250
 _ZTV19data_ov058_02157274 kind:data(any) addr:0x02157274
 data_ov058_021572d0 kind:data(any) addr:0x021572d0 ambiguous
-_ZTV19data_ov058_021572d0 kind:data(any) addr:0x021572d0
-data_ov058_021572f4 kind:data(any) addr:0x021572f4
-data_ov058_0215733c kind:data(any) addr:0x0215733c
-data_ov058_0215737c kind:data(any) addr:0x0215737c ambiguous
-_ZTV19data_ov058_02157384 kind:data(any) addr:0x02157384
-_ZTV19data_ov058_021574a0 kind:data(any) addr:0x021574a0
-_ZTV19data_ov058_021574c4 kind:data(any) addr:0x021574c4
-data_ov058_02157528 kind:data(any) addr:0x02157528
+_ZTV19ActorProfileUnkTMNA kind:data(any) addr:0x021572d0
+data_ov058_021555fc kind:data(any) addr:0x021572f4
+data_ov058_021555b4 kind:data(any) addr:0x0215733c
+_ZTV12ActorUnkTMNA kind:data(any) addr:0x02157384
+_ZTV19ActorProfileUnkTMNC kind:data(any) addr:0x021574a0
+_ZTV12ActorUnkTMNC kind:data(any) addr:0x021574c4
+_ZTV19data_ov058_02157528 kind:data(any) addr:0x02157520
 data_ov058_02157550 kind:data(any) addr:0x02157550
 data_ov058_02157578 kind:data(any) addr:0x02157578
 data_ov058_021575a0 kind:data(any) addr:0x021575a0
@@ -985,14 +984,11 @@ data_ov058_02158fd4 kind:bss addr:0x02158fd4
 data_ov058_02158fd8 kind:bss addr:0x02158fd8
 data_ov058_02158fdc kind:bss addr:0x02158fdc ambiguous
 _ZGVN15ProfileInstanceI19ActorProfileUnkTMNAE8sProfileE kind:bss addr:0x02158fe4
-@32115 kind:bss addr:0x02158ff0
+data_ov058_unk kind:bss addr:0x02158ff0
 _ZN15ProfileInstanceI19ActorProfileUnkTMNAE8sProfileE kind:bss addr:0x0215903c
-data_ov058_021590fc kind:bss addr:0x021590fc ambiguous
 _ZGVN15ProfileInstanceI19ActorProfileUnkTMNCE8sProfileE kind:bss addr:0x02159114
-@32121 kind:bss addr:0x02159118
+@10195 kind:bss addr:0x02159118 local
 _ZN15ProfileInstanceI19ActorProfileUnkTMNCE8sProfileE kind:bss addr:0x02159124
-data_ov058_0215916c kind:bss addr:0x0215916c ambiguous
-data_ov058_021591b0 kind:bss addr:0x021591b0 ambiguous
 data_ov058_021591fc kind:bss addr:0x021591fc
 data_ov058_02159200 kind:bss addr:0x02159200
 _ZGVN15ProfileInstanceI23MapObjectProfileUnkTREEE8sProfileE kind:bss addr:0x0215920c
