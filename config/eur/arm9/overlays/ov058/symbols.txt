@@ -841,7 +841,7 @@ data_ov058_021555b4 kind:data(any) addr:0x021555b4
 data_ov058_021555fc kind:data(any) addr:0x021555fc
 _ZTV12ActorUnkTMNA kind:data(any) addr:0x02155644
 _ZTV19ActorProfileUnkTMNC kind:data(any) addr:0x02155760
-_ZTV19data_ov058_02155784 kind:data(any) addr:0x02155784
+_ZTV12ActorUnkTMNC kind:data(any) addr:0x02155784
 _ZTV19data_ov058_021557e8 kind:data(any) addr:0x021557e0
 data_ov058_02155810 kind:data(any) addr:0x02155810
 data_ov058_02155818 kind:data(any) addr:0x02155818 ambiguous
