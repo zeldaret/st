@@ -521,7 +521,7 @@ _ZN16MapObjectUnkMTWDD0Ev kind:function(arm,size=0x28) addr:0x021781c4
 _ZN23MapObjectProfileUnkMTWDD1Ev kind:function(arm,size=0x14) addr:0x021781ec
 data_ov094_02178200 kind:data(any) addr:0x02178200
 data_ov094_02178204 kind:data(any) addr:0x02178204
-data_ov094_02178218 kind:data(any) addr:0x02178218
+data_ov094_02178218_jp kind:data(any) addr:0x02178218
 data_ov094_02178228 kind:data(any) addr:0x02178228
 data_ov094_02175f78 kind:data(any) addr:0x02178238
 data_ov094_02175f84 kind:data(any) addr:0x02178244
@@ -703,11 +703,12 @@ _ZTV28MapObjectProfileUnkWDST_Base kind:data(any) addr:0x0217a460
 data_ov094_0217a484 kind:data(any) addr:0x0217a484
 data_ov094_0217a4a0 kind:data(any) addr:0x0217a4a0
 data_ov094_0217a4d4 kind:data(any) addr:0x0217a4d4 ambiguous
-data_ov094_0217a4d8 kind:data(any) addr:0x0217a4d8
+data_ov094_02178218 kind:data(any) addr:0x0217a4d8
+data_ov094_02178224 kind:data(any) addr:0x0217a4e4
 _ZTV22MapObjectUnkWDSTBase_2 kind:data(any) addr:0x0217a4f0
 _ZTV23MapObjectProfileUnkWDST kind:data(any) addr:0x0217a4fc
 _ZTV16MapObjectUnkWDST kind:data(any) addr:0x0217a518
-data_ov094_0217a5cc kind:data(any) addr:0x0217a5cc
+data_ov094_0217a5cc kind:data(any) addr:0x0217a5c4
 data_ov094_0217a5e8 kind:data(any) addr:0x0217a5e8
 data_ov094_0217a604 kind:data(any) addr:0x0217a604
 data_ov094_0217a648 kind:data(any) addr:0x0217a648
