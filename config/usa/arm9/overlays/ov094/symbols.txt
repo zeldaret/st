@@ -798,7 +798,8 @@ data_ov094_021792c0 kind:bss addr:0x021792c0
 data_ov094_021792c4 kind:bss addr:0x021792c4
 data_ov094_021792d0 kind:bss addr:0x021792d0
 data_ov094_021793a4 kind:bss addr:0x021793a4
-data_ov094_021793e8 kind:bss addr:0x021793c4
+_ZGVN15ProfileInstanceI23MapObjectProfileUnkWDSTE8sProfileE kind:bss addr:0x021793c4
+data_ov094_021793e8 kind:bss addr:0x021793c8
 @11318 kind:bss addr:0x021793cc
 _ZN15ProfileInstanceI23MapObjectProfileUnkWDSTE8sProfileE kind:bss addr:0x021793d8
 data_ov094_021794cc kind:bss addr:0x021794cc
