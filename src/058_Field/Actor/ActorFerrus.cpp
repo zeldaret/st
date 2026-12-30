@@ -12,7 +12,7 @@ Actor* ActorProfileFerrus::Create() {
 }
 
 ActorProfileFerrus::ActorProfileFerrus() :
-    ActorProfile_Derived1(ActorId_TMNA) {
+    ActorProfile_Derived1(ActorId_Ferrus) {
     this->mUnk_04.Init(FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.5f), FX_F32_TO_FX32(0.0f), 0x99A);
     this->mUnk_1C = 0x1333;
     this->mUnk_1A = 0x1CCD;

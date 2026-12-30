@@ -9,7 +9,7 @@ Actor* ActorProfileFerrusCamera::Create() {
 }
 
 ActorProfileFerrusCamera::ActorProfileFerrusCamera() :
-    ActorProfile_Derived1(ActorId_TMNC) {
+    ActorProfile_Derived1(ActorId_FerrusCamera) {
     this->mUnk_04.Init(FX_F32_TO_FX32(0.4f));
 }
 
