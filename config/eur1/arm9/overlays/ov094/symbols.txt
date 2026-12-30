@@ -576,7 +576,7 @@ __sinit_ov094_02176c44 kind:function(arm,size=0x50) addr:0x02176c44 local
 __sinit_ov094_02176c94 kind:function(arm,size=0x50) addr:0x02176c94 local
 __sinit_ov094_02176ce4 kind:function(arm,size=0x50) addr:0x02176ce4 local
 __sinit_ov094_02176d34 kind:function(arm,size=0x50) addr:0x02176d34 local
-__sinit_ov094_02176d84 kind:function(arm,size=0x88) addr:0x02176d84 local
+__sinit_MapObjectUnkWDST.cpp kind:function(arm,size=0x88) addr:0x02176d84 local
 __sinit_ov094_02176e0c kind:function(arm,size=0xcc) addr:0x02176e0c local
 __sinit_ov094_02176ed8 kind:function(arm,size=0x50) addr:0x02176ed8 local
 __sinit_ov094_02176f28 kind:function(arm,size=0x74) addr:0x02176f28 local
@@ -601,7 +601,7 @@ __sinit_ov094_02176fec kind:function(arm,size=0x50) addr:0x02176fec local
 .p__sinit_ov094_02176c94 kind:data(word) addr:0x0217707c local
 .p__sinit_ov094_02176ce4 kind:data(word) addr:0x02177080 local
 .p__sinit_ov094_02176d34 kind:data(word) addr:0x02177084 local
-.p__sinit_ov094_02176d84 kind:data(word) addr:0x02177088 local
+.p__sinit_MapObjectUnkWDST.cpp kind:data(word) addr:0x02177088 local
 .p__sinit_ov094_02176e0c kind:data(word) addr:0x0217708c local
 .p__sinit_ov094_02176ed8 kind:data(word) addr:0x02177090 local
 .p__sinit_ov094_02176f28 kind:data(word) addr:0x02177094 local
@@ -800,7 +800,7 @@ data_ov094_021794c4 kind:bss addr:0x021794c4
 data_ov094_021794d0 kind:bss addr:0x021794d0
 data_ov094_021795a4 kind:bss addr:0x021795a4
 data_ov094_021793e8 kind:bss addr:0x021795c4
-data_ov094_021795cc kind:bss addr:0x021795cc
+@11319 kind:bss addr:0x021795cc
 _ZN15ProfileInstanceI23MapObjectProfileUnkWDSTE8sProfileE kind:bss addr:0x021795d8
 data_ov094_021796cc kind:bss addr:0x021796cc
 data_ov094_021796d0 kind:bss addr:0x021796d0
