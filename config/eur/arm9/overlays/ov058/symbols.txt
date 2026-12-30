@@ -450,15 +450,15 @@ _ZN11ActorFerrusD0Ev kind:function(arm,size=0x30) addr:0x0214dc58
 _ZN15ActorFerrus_UnkD1Ev kind:function(arm,size=0x20) addr:0x0214dc88
 _ZN36ActorFerrus_UnkStruct_0204a060_Base2D1Ev kind:function(arm,size=0x14) addr:0x0214dca8
 _ZN18ActorProfileFerrusD1Ev kind:function(arm,size=0x14) addr:0x0214dcbc
-_ZN19ActorProfileUnkTMNC10GetProfileEv kind:function(arm,size=0xc) addr:0x0214dcd0
-_ZN19ActorProfileUnkTMNC6CreateEv kind:function(arm,size=0x24) addr:0x0214dcdc
-_ZN19ActorProfileUnkTMNCC1Ev kind:function(arm,size=0x44) addr:0x0214dd00
-_ZN12ActorUnkTMNCC1Ev kind:function(arm,size=0x9c) addr:0x0214dd44
-_ZN12ActorUnkTMNC6UpdateEv kind:function(arm,size=0x90) addr:0x0214dde0
-_ZN12ActorUnkTMNC8vfunc_2CEi kind:function(arm,size=0x80) addr:0x0214de70
-_ZN12ActorUnkTMNCD1Ev kind:function(arm,size=0x28) addr:0x0214def0
-_ZN12ActorUnkTMNCD0Ev kind:function(arm,size=0x30) addr:0x0214df18
-_ZN19ActorProfileUnkTMNCD1Ev kind:function(arm,size=0x14) addr:0x0214df48
+_ZN24ActorProfileFerrusCamera10GetProfileEv kind:function(arm,size=0xc) addr:0x0214dcd0
+_ZN24ActorProfileFerrusCamera6CreateEv kind:function(arm,size=0x24) addr:0x0214dcdc
+_ZN24ActorProfileFerrusCameraC1Ev kind:function(arm,size=0x44) addr:0x0214dd00
+_ZN17ActorFerrusCameraC1Ev kind:function(arm,size=0x9c) addr:0x0214dd44
+_ZN17ActorFerrusCamera6UpdateEv kind:function(arm,size=0x90) addr:0x0214dde0
+_ZN17ActorFerrusCamera8vfunc_2CEi kind:function(arm,size=0x80) addr:0x0214de70
+_ZN17ActorFerrusCameraD1Ev kind:function(arm,size=0x28) addr:0x0214def0
+_ZN17ActorFerrusCameraD0Ev kind:function(arm,size=0x30) addr:0x0214df18
+_ZN24ActorProfileFerrusCameraD1Ev kind:function(arm,size=0x14) addr:0x0214df48
 _ZN23MapObjectProfileUnkTREE10GetProfileEv kind:function(arm,size=0xc) addr:0x0214df5c
 _ZN23MapObjectProfileUnkTREE6CreateEv kind:function(arm,size=0x24) addr:0x0214df68
 _ZN23MapObjectProfileUnkTREEC1Ev kind:function(arm,size=0xc4) addr:0x0214df8c
@@ -708,7 +708,7 @@ __sinit_ActorWhipBird.cpp kind:function(arm,size=0x80) addr:0x02153ac4
 __sinit_ActorUnkWPCH.cpp kind:function(arm,size=0x50) addr:0x02153b44
 __sinit_ActorUnkBSTG.cpp kind:function(arm,size=0x50) addr:0x02153b94
 __sinit_ActorFerrus.cpp kind:function(arm,size=0x78) addr:0x02153be4
-__sinit_ActorUnkTMNC.cpp kind:function(arm,size=0x50) addr:0x02153c5c local
+__sinit_ActorFerrusCamera.cpp kind:function(arm,size=0x50) addr:0x02153c5c local
 __sinit_MapObjectUnkTREE.cpp kind:function(arm,size=0x7c) addr:0x02153cac
 __sinit_MapObjectUnkLEVS.cpp kind:function(arm,size=0x50) addr:0x02153d28
 __sinit_MapObjectUnkSTNE.cpp kind:function(arm,size=0x50) addr:0x02153d78
@@ -733,7 +733,7 @@ __sinit_MapObjectUnkSWCB.cpp kind:function(arm,size=0x50) addr:0x021540d0
 .p__sinit_ActorUnkWPCH.cpp kind:data(word) addr:0x02154144
 .p__sinit_ActorUnkBSTG.cpp kind:data(word) addr:0x02154148
 .p__sinit_ActorFerrus.cpp kind:data(word) addr:0x0215414c
-.p__sinit_ActorUnkTMNC.cpp kind:data(word) addr:0x02154150 local
+.p__sinit_ActorFerrusCamera.cpp kind:data(word) addr:0x02154150 local
 .p__sinit_MapObjectUnkTREE.cpp kind:data(word) addr:0x02154154
 .p__sinit_MapObjectUnkLEVS.cpp kind:data(word) addr:0x02154158
 .p__sinit_MapObjectUnkSTNE.cpp kind:data(word) addr:0x0215415c
@@ -840,8 +840,8 @@ _ZTV18ActorProfileFerrus kind:data(any) addr:0x02155590
 data_ov058_021555b4 kind:data(any) addr:0x021555b4
 data_ov058_021555fc kind:data(any) addr:0x021555fc
 _ZTV11ActorFerrus kind:data(any) addr:0x02155644
-_ZTV19ActorProfileUnkTMNC kind:data(any) addr:0x02155760
-_ZTV12ActorUnkTMNC kind:data(any) addr:0x02155784
+_ZTV24ActorProfileFerrusCamera kind:data(any) addr:0x02155760
+_ZTV17ActorFerrusCamera kind:data(any) addr:0x02155784
 _ZTV19data_ov058_021557e8 kind:data(any) addr:0x021557e0
 data_ov058_02155810 kind:data(any) addr:0x02155810
 data_ov058_02155818 kind:data(any) addr:0x02155818 ambiguous
@@ -977,9 +977,9 @@ data_ov058_02157298 kind:bss addr:0x02157298
 _ZGVN15ProfileInstanceI18ActorProfileFerrusE8sProfileE kind:bss addr:0x021572a4
 data_ov058_unk kind:bss addr:0x021572b0
 _ZN15ProfileInstanceI18ActorProfileFerrusE8sProfileE kind:bss addr:0x021572fc
-_ZGVN15ProfileInstanceI19ActorProfileUnkTMNCE8sProfileE kind:bss addr:0x021573d4
+_ZGVN15ProfileInstanceI24ActorProfileFerrusCameraE8sProfileE kind:bss addr:0x021573d4
 @12110 kind:bss addr:0x021573d8 local
-_ZN15ProfileInstanceI19ActorProfileUnkTMNCE8sProfileE kind:bss addr:0x021573e4
+_ZN15ProfileInstanceI24ActorProfileFerrusCameraE8sProfileE kind:bss addr:0x021573e4
 data_ov058_021574bc kind:bss addr:0x021574bc
 data_ov058_021574c0 kind:bss addr:0x021574c0
 _ZGVN15ProfileInstanceI23MapObjectProfileUnkTREEE8sProfileE kind:bss addr:0x021574cc
