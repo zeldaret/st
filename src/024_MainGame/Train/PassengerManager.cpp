@@ -70,7 +70,7 @@ static const PassengerInfos sPassengerInfos[] = {
         .flagFail  = AdventureFlag_FailedNokoTrainRide,
     },
     {
-        .actorId   = ActorId_TMNA,
+        .actorId   = ActorId_Ferrus,
         .flagBoard = AdventureFlag_FerrusBoardsTrainToOutset,
         .flagFail  = AdventureFlag_FailedFerrusTrainRideToOutset,
     },
