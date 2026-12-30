@@ -1,5 +1,6 @@
 #include "Actor/ActorUnkTMNA.hpp"
 #include "System/SysNew.hpp"
+#include "Unknown/UnkStruct_027e09a8.hpp"
 #include "Unknown/UnkStruct_027e09b8.hpp"
 
 static ActorUnkTMNA_Unk data_ov058_unk = ActorUnkTMNA_Unk();
@@ -152,6 +153,27 @@ bool ActorUnkTMNA::vfunc_5C(unk32 param1, unk32 param2) {
 #if IS_JP
 // non-matching
 void ActorUnkTMNA::vfunc_110() {
+    bool execLoop = data_027e09a4->IsAbodaVillage() && data_027e09a4->func_ov000_02070560()->roomIndex == 0xB;
+
+    if (execLoop) {
+        if (this->mUnk_15C == NULL) {
+            return;
+        }
+        if (this->mUnk_094.mUnk_0C->vfunc_30() != 0x1) {
+            return;
+        }
+
+        for (int idx = 0; idx < 2; ++idx) {
+            if (this->mUnk_094.mUnk_0C->vfunc_28()->func_02015080(this->mUnk_15C[idx])) {
+                ActorId id      = this->GetActorId();
+                unk32 lastParam = idx == 0 ? 1 : 0;
+                data_027e09a8->func_ov000_02071934(0x7, &this->mPos, id, lastParam);
+                return;
+            }
+        }
+
+        return;
+    }
 
     this->ActorCharacter::vfunc_110();
 }
