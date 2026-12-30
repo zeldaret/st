@@ -3,6 +3,7 @@
 #include "System/OverlayManager.hpp"
 #include "Unknown/Common.hpp"
 #include "Unknown/UnkStruct_0204a088.hpp"
+#include "Unknown/UnkStruct_0204a090.hpp"
 #include "Unknown/UnkStruct_0204af1c.hpp"
 #include "Unknown/UnkStruct_0204e5f8.hpp"
 #include "Unknown/UnkStruct_0204e640.hpp"
@@ -12,6 +13,11 @@
 #include "nitro/gx.h"
 #include "nitro/gx/macros.h"
 #include "nitro/types.h"
+
+UnkStruct_0204a090 data_0204a090;
+UnkStruct_0204a088* data_0204a088 = NULL;
+
+DECL_STATIC_INSTANCE(UnkStruct_0204a110);
 
 void UnkStruct_0204a110::func_02018be0(unk32 param1) {
     this->mUnk_DF0 = param1;
@@ -86,10 +92,8 @@ void UnkStruct_0204a110::func_02018c90(GfxMode mode) {
     this->mUnk_DDC.func_0201de24();
 }
 
-extern u8 data_0204d83c[0x194];
-
 void UnkStruct_0204a110::func_02018d34() {
-    MI_CpuFill16(0, data_0204d83c, sizeof(data_0204d83c));
+    MI_CpuFill16(0, &data_0204af1c.mUnk_2920, sizeof(data_0204af1c.mUnk_2920));
     this->mUnk_D9C.func_0201c460();
 
     if (this->mpManager != NULL) {
@@ -209,8 +213,6 @@ void UnkStruct_0204a110::func_02018eec() {
     }
 }
 
-extern int data_0204c3ac;
-
 void UnkStruct_0204a110::func_02018f98() {
     UnkStruct_0204a110_DF2 sp0;
 
@@ -317,7 +319,7 @@ void UnkStruct_0204a110::func_02018f98() {
     }
 
     if (this->mUnk_E00) {
-        func_02009b18(&data_0204c3ac);
+        func_02009b18(&data_0204af1c.mUnk_0000[1]);
     }
 
     this->mUnk_DFF = this->mUnk_DF2.unk_00 == 0 || this->mUnk_DF2.unk_01 == 0;
@@ -444,16 +446,16 @@ bool UnkStruct_0204a110::func_02019548() {
     return this->mpManager->func_02018ad4();
 }
 
-void UnkStruct_0204a110::func_02019558(unk32 param1, unk32 param2, unk32 param3, unk32 param4, unk32 param5) const {
-    this->mpManager->func_02018714(param1, param2, param3, param4, param5);
+unk32 UnkStruct_0204a110::func_02019558(unk32 param1, unk32 param2, unk32* param3, unk32* param4, unk32* param5) const {
+    return this->mpManager->func_02018714(param1, param2, param3, param4, param5);
 }
 
 UnkStruct_func_02019580* UnkStruct_0204a110::func_02019580(s16 param1, unk32 param2) {
-    this->mpManager->func_0201873c(param1, param2);
+    return this->mpManager->func_0201873c(param1, param2);
 }
 
 UnkStruct_func_02019590* UnkStruct_0204a110::func_02019590(unk16 param1, unk32 param2) {
-    this->mpManager->func_0201874c(param1, param2);
+    return this->mpManager->func_0201874c(param1, param2);
 }
 
 void UnkStruct_0204a110::func_020195a0(const char* param1, unk32 param2, unk32 param3, unk32 param4) {
@@ -472,7 +474,7 @@ void UnkStruct_0204a110::func_020195a0(const char* param1, unk32 param2, unk32 p
     }
 }
 
-void UnkStruct_0204a110::func_02019624(unk32 param1, unk32 param2, unk32 param3, s32 param4, u8 param5) {
+void UnkStruct_0204a110::func_02019624(s32 param1, void* param2, s8* param3, s8* param4, bool param5) {
     this->mUnk_794.func_0201ce60(param1, param2, param3, param4, param5);
 }
 
@@ -480,7 +482,7 @@ void UnkStruct_0204a110::func_02019650(void* param1, Vec2b* param2, Vec2b* param
     this->mUnk_794.func_0201cea0(param1, param2, param3, param4, param5);
 }
 
-void UnkStruct_0204a110::func_0201967c(unk32 param1, unk32 param2, unk32 param3, unk32 param4, unk32 param5) {
+void UnkStruct_0204a110::func_0201967c(unk32 param1, unk32 param2, u16 param3, unk32 param4, unk32 param5) {
     this->mUnk_DDC.func_0201e610(param1, 0x00, param2, param3, param4, param5);
 }
 

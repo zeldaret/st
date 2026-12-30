@@ -122,6 +122,12 @@ unk32 func_01ffe8e0(void*, VecFx32*, unk32);
 fx16 func_01ff947c(VecFx32*, VecFx32*);
 void func_01fff698(unk16*, UnkStruct_027e0cd8_10*, VecFx32*);
 void func_01ff9110(void*, s16, unk16);
+void func_01ff9f50(void*, int, int);
+s32 func_01ff9ebc(const s32* param1, s32 param2);
+s32 func_01ff9ef4(const s32* param1, s32 param2);
+s32 func_01ff9f04(const s32* param1, s32 param2);
+s32 func_01ff9eb4(const s32* param1, s32 param2);
+unk32 func_01ff9f14();
 
 // main
 unk32 func_020013ac(void* param1);
@@ -139,9 +145,6 @@ void func_020291a4(void*, void*, void*);
 BOOL func_02000c10(void* pNARC, const char* name, void* param3);
 void func_02000cdc(void* pNARC);
 void* func_02000cf8(const char* path);
-void DisplayDebugTextF(bool doTopScreen, Vec2b* pos, unk32 param3, unk32 param4, const char* format, ...);
-void DisplayDebugText(bool doTopScreen, Vec2b* pos, unk32 param3, unk32 param4, const char* string);
-void func_0201b2e4();
 
 // push to frm heap
 void func_0200137c(NNSiFndHeapHead*, unk32);
@@ -149,8 +152,6 @@ void func_0200137c(NNSiFndHeapHead*, unk32);
 // pop to frm heap
 void func_0200134c(NNSiFndHeapHead*, unk32);
 
-void func_0201b180(bool, bool);
-void func_0201b278(bool, bool);
 void* func_02022884(unk32);
 u32 func_0202447c();
 u32 func_02024494();
@@ -168,7 +169,6 @@ void func_0200a7b0(unk32 param1, void* param2, void* param3, void* param4, unk32
 unk32 func_0200e234();
 void func_02029058(void*, void*);
 u32 func_0202955c(void*, int, void*, int, void*);
-void func_0201bdd0();
 void func_02004d2c(unk32 param1, void* param2);
 void func_02001778(unk32 param1);
 void func_02003f98(unk32 param1, void* param2);
@@ -177,6 +177,16 @@ unk32 func_0200f428(void*, const char*);
 void func_02007430(unk32, unk32, u16*, unk32);
 void func_020073d0();
 void func_02009b18(void*);
+void func_02009820(void*);
+unk32 func_020099e0(void*, GXOamAttr*, unk32, unk32);
+unk32 func_02009940(void*, GXOamAttr*, unk32);
+void func_0200989c(void*, void*, int, int, void*, int, void*);
+void func_0200990c(void*, void*);
+u16 func_02009ac8();
+void func_020092cc(void*);
+void func_02009728(void*, unk32, unk32, void*);
+unk32 func_02024464();
+unk32 func_020244ac();
 
 // overlay 0
 void func_ov000_02052238(void*, void*);
@@ -288,6 +298,8 @@ unk32 func_ov000_0205ac70(FileLoaderBuffer*, const char*);
 bool func_ov000_0205ae38(VecFx32*, VecFx32*);
 s16 func_ov000_02057688(UnkAngleStruct, s32);
 s16 func_ov000_02057640(UnkAngleStruct, s32);
+void func_ov000_0205af98(unk32, unk32, unk32, unk32);
+void func_ov000_0205b000(unk32, unk32, unk32, unk32, unk32, unk32, unk32, unk32);
 
 // overlay 1
 BOOL ZMB_020ba350(ZMBFileInfos* pFileInfos, u8 param2, MapManagerBase* pDst);

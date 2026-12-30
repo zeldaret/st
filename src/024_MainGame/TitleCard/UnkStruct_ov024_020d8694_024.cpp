@@ -1,6 +1,7 @@
 #include "Message/BMG.hpp"
 #include "System/SysNew.hpp"
 #include "Unknown/UnkStruct_ov024_020d8694.hpp"
+#include "types.h"
 
 UnkStruct_ov024_020d8694* data_ov024_020d8694 = NULL;
 
@@ -170,8 +171,8 @@ void UnkStruct_ov024_020d8694::func_ov024_020cb178(unk32 param1) {
 
 void UnkStruct_ov024_020d8694::func_ov024_020cb194(unk16 param1) {
     gpCurrentGameModeMgr->func_02018ac4(param1);
-    data_0204a110.mUnk_010.func_0201ca28(0);
-    data_0204a110.mUnk_010.func_0201ca28(1);
+    data_0204a110.mUnk_010.func_0201ca28(ScreenType_Bottom);
+    data_0204a110.mUnk_010.func_0201ca28(ScreenType_Top);
 }
 
 DECL_INSTANCE(UnkStruct_ov024_020d8694, data_ov024_020d8694);

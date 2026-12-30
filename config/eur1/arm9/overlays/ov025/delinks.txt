@@ -17,6 +17,7 @@ src/025_Title/TitleScreenManager.cpp:
     .data       start:0x020c5ad0 end:0x020c5b20
 
 src/025_Title/TitleScreen.cpp:
+    complete
     .text       start:0x020c4cb0 end:0x020c5a4c
     .init       start:0x020c5a50 end:0x020c5a84
     .ctor       start:0x020c5a84 end:0x020c5a88

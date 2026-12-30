@@ -29,12 +29,12 @@ _ZN11TitleScreen19func_ov025_020c4e6cEv kind:function(arm,size=0x24) addr:0x020c
 _ZN11TitleScreen19func_ov025_020c4e90Ev kind:function(arm,size=0x10) addr:0x020c66b0
 _ZN11TitleScreen19func_ov025_020c4ea0Ej kind:function(arm,size=0x298) addr:0x020c66c0
 _ZN11TitleScreen8vfunc_08EP5InputP12TouchControl kind:function(arm,size=0xc8) addr:0x020c6958
-_ZN11TitleScreen19func_ov025_020c5200EP5InputP12TouchControl kind:function(arm,size=0x4) addr:0x020c6a20
-_ZN11TitleScreen19func_ov025_020c5204EP5InputP12TouchControl kind:function(arm,size=0x3c) addr:0x020c6a24
-_ZN11TitleScreen19func_ov025_020c5240EP5InputP12TouchControl kind:function(arm,size=0x190) addr:0x020c6a60
-_ZN11TitleScreen19func_ov025_020c53d0EP5InputP12TouchControl kind:function(arm,size=0x1d4) addr:0x020c6bf0
-_ZN11TitleScreen19func_ov025_020c55a4EP5InputP12TouchControl kind:function(arm,size=0x40) addr:0x020c6dc4
-_ZN11TitleScreen19func_ov025_020c55e4EP5InputP12TouchControl kind:function(arm,size=0x68) addr:0x020c6e04
+_ZN11TitleScreen19func_ov025_020c5200EPK5InputPK12TouchControl kind:function(arm,size=0x4) addr:0x020c6a20
+_ZN11TitleScreen19func_ov025_020c5204EPK5InputPK12TouchControl kind:function(arm,size=0x3c) addr:0x020c6a24
+_ZN11TitleScreen19func_ov025_020c5240EPK5InputPK12TouchControl kind:function(arm,size=0x190) addr:0x020c6a60
+_ZN11TitleScreen19func_ov025_020c53d0EPK5InputPK12TouchControl kind:function(arm,size=0x1d4) addr:0x020c6bf0
+_ZN11TitleScreen19func_ov025_020c55a4EPK5InputPK12TouchControl kind:function(arm,size=0x40) addr:0x020c6dc4
+_ZN11TitleScreen19func_ov025_020c55e4EPK5InputPK12TouchControl kind:function(arm,size=0x68) addr:0x020c6e04
 _ZN11TitleScreen8vfunc_14EPc kind:function(arm,size=0x50) addr:0x020c6e6c
 _ZN11TitleScreen8vfunc_10EPc kind:function(arm,size=0x2c0) addr:0x020c6ebc
 _ZN11TitleScreen8vfunc_0CEi kind:function(arm,size=0x38) addr:0x020c717c
@@ -42,19 +42,19 @@ _ZN11TitleScreen19func_ov025_020c592cEv kind:function(arm,size=0x38) addr:0x020c
 _ZN11TitleScreen19func_ov025_020c5964Ev kind:function(arm,size=0x24) addr:0x020c71ec
 _ZN16TitleScreen_Sub28vfunc_00Ev kind:function(arm,size=0x84) addr:0x020c7210
 data_ov025_020c5a0c kind:data(any) addr:0x020c7294 local
-__sinit_TitleScreen.cpp kind:function(arm,size=0x58) addr:0x020c7298
-.p__sinit_TitleScreen.cpp kind:data(word) addr:0x020c72f0
+__sinit_TitleScreen.cpp kind:function(arm,size=0x58) addr:0x020c7298 local
+.p__sinit_TitleScreen.cpp kind:data(word) addr:0x020c72f0 local
 _ZTV19GameModeTitleScreen kind:data(any) addr:0x020c7300
 _ZTV18TitleScreenManager kind:data(any) addr:0x020c7330
-data_ov025_020c5ae0 kind:data(any) addr:0x020c7380
-data_ov025_020c5ae4 kind:data(any) addr:0x020c7384
-data_ov025_020c5ae8 kind:data(any) addr:0x020c7388
-data_ov025_020c738c kind:data(any) addr:0x020c738c
-data_ov025_020c738e kind:data(any) addr:0x020c738e
-data_ov025_020c7394 kind:data(any) addr:0x020c7394
-data_ov025_020c7398 kind:data(any) addr:0x020c7398
-data_ov025_020c5aec kind:data(any) addr:0x020c739c
+data_ov025_020c5ae0 kind:data(any) addr:0x020c7380 local
+data_ov025_020c5ae4 kind:data(any) addr:0x020c7384 local
+data_ov025_020c5ae8 kind:data(any) addr:0x020c7388 local
+data_ov025_020c738c kind:data(any) addr:0x020c738c local
+data_ov025_020c7390 kind:data(any) addr:0x020c7390 local
+data_ov025_020c7394 kind:data(any) addr:0x020c7394 local
+data_ov025_020c7398 kind:data(any) addr:0x020c7398 local
+data_ov025_020c5aec kind:data(any) addr:0x020c739c local
 _ZTV16TitleScreen_Sub2 kind:data(any) addr:0x020c73cc
 _ZTV11TitleScreen kind:data(any) addr:0x020c73d8
-@337 kind:data(byte[18]) addr:0x020c73fc
-@338 kind:data(byte[6]) addr:0x020c7410
+@337 kind:data(byte[18]) addr:0x020c73fc local
+@338 kind:data(byte[6]) addr:0x020c7410 local

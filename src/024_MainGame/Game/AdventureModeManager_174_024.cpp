@@ -17,7 +17,7 @@ void AdventureModeManager_174::vfunc2_08(unk32 param1) {
         case 1:
         case 6:
             this->mUnk_10.func_0201bb84(0x14, 2, 0x14);
-            this->mUnk_10.mDoBottomScreen = true;
+            this->mUnk_10.mDoScreen[ScreenType_Bottom] = true;
             data_0204e5f8.func_0201b9a8(&this->mUnk_10);
             break;
         case 0:
@@ -41,7 +41,7 @@ void AdventureModeManager_174::vfunc2_0C(unk32 param1) {
     switch (param1) {
         case 1:
         case 6:
-            if (this->mUnk_10.mUnk_0D == this->mUnk_10.mUnk_10) {
+            if (this->mUnk_10.mUnk_0D == this->mUnk_10.mUnk_10h) {
                 data_0204a088->func_ov000_02061230();
             }
             break;
@@ -105,12 +105,12 @@ void AdventureModeManager_174::vfunc2_18(unk32 param1) {
     switch (param1) {
         case 1:
             this->mUnk_10.func_0201bb84(0x14, 2, 0x14);
-            this->mUnk_10.mDoBottomScreen = true;
+            this->mUnk_10.mDoScreen[ScreenType_Bottom] = true;
             data_0204e5f8.func_0201b9a8(&this->mUnk_10);
             break;
         case 2:
             this->mUnk_10.func_0201bb84(0x14, 2, 0x14);
-            this->mUnk_10.mDoBottomScreen = false;
+            this->mUnk_10.mDoScreen[ScreenType_Bottom] = false;
             data_0204e5f8.func_0201b9a8(&this->mUnk_10);
             break;
         case 8:
@@ -125,7 +125,7 @@ void AdventureModeManager_174::vfunc_5C(unk32 param1) {
     switch (param1) {
         case 1:
         case 2:
-            if (this->mUnk_10.mUnk_0D == this->mUnk_10.mUnk_10) {
+            if (this->mUnk_10.mUnk_0D == this->mUnk_10.mUnk_10h) {
                 data_0204a088->func_ov000_02061230();
             }
             break;

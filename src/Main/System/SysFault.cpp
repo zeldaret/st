@@ -1,6 +1,7 @@
 #include "System/SysFault.hpp"
 #include "CommonFuncs.hpp"
 #include "Course/CourseManager.hpp"
+#include "Debug/GfxPrint.hpp"
 #include "Game/Game.hpp"
 #include "System/OverlayManager.hpp"
 #include "System/SysHWController.hpp"
@@ -58,7 +59,7 @@ void SysFault::PrintCourseInfos(void) {
             Vec2b pos;
             pos.x = 4;
             pos.y = 22;
-            DisplayDebugTextF(false, &pos, 0, 0, "%s %2d", szCourse, var_r5);
+            GfxPrint_Printf(ScreenType_Bottom, &pos, 0, 0, "%s %2d", szCourse, var_r5);
 
             bIsCourse = true;
         } else {
@@ -71,7 +72,7 @@ void SysFault::PrintCourseInfos(void) {
     Vec2b pos;
     pos.x = 0;
     pos.y = 22;
-    DisplayDebugText(false, &pos, 0, 0, szCourseName);
+    GfxPrint_Print(ScreenType_Bottom, &pos, 0, 0, szCourseName);
 
     if (bIsCourse && gpCourseManager != NULL) {
         MapManagerBase* pMapMgr = gpCourseManager->mpMapMgr;
@@ -82,7 +83,7 @@ void SysFault::PrintCourseInfos(void) {
                     Vec2b pos;
                     pos.x = i + 4;
                     pos.y = 23;
-                    DisplayDebugTextF(false, &pos, 0, 0, "%d", i + 1);
+                    GfxPrint_Printf(ScreenType_Bottom, &pos, 0, 0, "%d", i + 1);
                 }
             }
         }
@@ -93,7 +94,7 @@ void SysFault::PrintLoadedOverlayList(void* param1, void* param2) {
     Vec2b sp8;
     sp8.x = 31;
     sp8.y = 3;
-    DisplayDebugText(false, &sp8, 2, 0, "オーバーレイ:"); // "overlay:"
+    GfxPrint_Print(ScreenType_Bottom, &sp8, 2, 0, "オーバーレイ:"); // "overlay:"
 
     OverlaySlot temp_r11 = gOverlayManager.func_02014878(param1);
     OverlaySlot temp_r6  = gOverlayManager.func_02014878(param2);
@@ -128,12 +129,12 @@ void SysFault::PrintLoadedOverlayList(void* param1, void* param2) {
             Vec2b sp6;
             sp6.x = 31;
             sp6.y = nY;
-            DisplayDebugText(false, &sp6, 2, var_r10, (char*) acOverlayName); // (overlay name)
+            GfxPrint_Print(ScreenType_Bottom, &sp6, 2, var_r10, (char*) acOverlayName); // (overlay name)
         } else {
             Vec2b sp4;
             sp4.x = 31;
             sp4.y = nY;
-            DisplayDebugText(false, &sp4, 2, 0, "ナシ"); // "none"
+            GfxPrint_Print(ScreenType_Bottom, &sp4, 2, 0, "ナシ"); // "none"
         }
     }
 }
@@ -142,7 +143,7 @@ void SysFault::PrintRegion(void) {
     Vec2b sp4;
     sp4.x = 31;
     sp4.y = 23;
-    DisplayDebugText(false, &sp4, 2, 0, SysLang::GetRegionName());
+    GfxPrint_Print(ScreenType_Bottom, &sp4, 2, 0, SysLang::GetRegionName());
 }
 
 void SysFault::PrintSP(u32* pAddr) {
@@ -155,12 +156,12 @@ void SysFault::PrintSP(u32* pAddr) {
     Vec2b spC;
     spC.x = 21;
     spC.y = 0;
-    DisplayDebugText(1, &spC, 0, 0, "SP");
+    GfxPrint_Print(ScreenType_Top, &spC, 0, 0, "SP");
 
     Vec2b spA;
     spA.x = 23;
     spA.y = 0;
-    DisplayDebugTextF(0, &spA, 0, 0, "%08X", *pAddr);
+    GfxPrint_Printf(ScreenType_Bottom, &spA, 0, 0, "%08X", *pAddr);
 
     var_r8 = 1;
 
@@ -171,7 +172,7 @@ void SysFault::PrintSP(u32* pAddr) {
             Vec2b sp8;
             sp8.x = 23;
             sp8.y = var_r8;
-            DisplayDebugTextF(1, &sp8, 0, 0, "%08X", temp_r3);
+            GfxPrint_Printf(ScreenType_Top, &sp8, 0, 0, "%08X", temp_r3);
 
             var_r8++;
 
@@ -195,7 +196,7 @@ void SysFault::PrintLastFile() {
         Vec2b sp6;
         sp6.x = 0;
         sp6.y = 0x15;
-        DisplayDebugText(1, &sp6, 0, 0, "(LastFile)");
+        GfxPrint_Print(ScreenType_Top, &sp6, 0, 0, "(LastFile)");
 
         strncpy(sp8, this->mpLastFile, sizeof(sp8) - 1);
         sp8[ARRAY_LEN(sp8)] = '\0';
@@ -203,36 +204,36 @@ void SysFault::PrintLastFile() {
         Vec2b sp4;
         sp4.x = 0;
         sp4.y = 0x16;
-        DisplayDebugText(1, &sp4, 0, 0, sp8);
+        GfxPrint_Print(ScreenType_Top, &sp4, 0, 0, sp8);
     }
 }
 
 void SysFault::PrintDoubleException() {
-    func_0201b2e4();
+    GfxPrint_ClearAllData();
 
     Vec2b sp8;
     sp8.x = 16;
     sp8.y = 0;
-    DisplayDebugTextF(0, &sp8, 0, 1, "ニジュウレイガイ(%d)", this->mUnk_05); // "double exception"
+    GfxPrint_Printf(ScreenType_Bottom, &sp8, 0, 1, "ニジュウレイガイ(%d)", this->mUnk_05); // "double exception"
 }
 
 void SysFault::VPrintAssert(const char* file, s32 line, const char* fmt, va_list args) {
-    func_0201b2e4();
+    GfxPrint_ClearAllData();
 
     Vec2b sp16;
     sp16.x = 0;
     sp16.y = 0;
-    DisplayDebugText(false, &sp16, 0, 0, "Assertion Failed!!");
+    GfxPrint_Print(ScreenType_Bottom, &sp16, 0, 0, "Assertion Failed!!");
 
     Vec2b sp14;
     sp14.x = 0;
     sp14.y = 2;
-    DisplayDebugTextF(true, &sp14, 0, 0, "FILE: %s", file);
+    GfxPrint_Printf(ScreenType_Top, &sp14, 0, 0, "FILE: %s", file);
 
     Vec2b sp12;
     sp12.x = 0;
     sp12.y = 3;
-    DisplayDebugTextF(true, &sp12, 0, 0, "LINE: %d", line);
+    GfxPrint_Printf(ScreenType_Top, &sp12, 0, 0, "LINE: %d", line);
 
     wchar_t sp18[64];
     sp18[0]                   = L'\0';
@@ -242,7 +243,7 @@ void SysFault::VPrintAssert(const char* file, s32 line, const char* fmt, va_list
     Vec2b sp10;
     sp10.x = 0;
     sp10.y = 6;
-    DisplayDebugText(1, &sp10, 0, 0, (char*) &sp18);
+    GfxPrint_Print(ScreenType_Top, &sp10, 0, 0, (char*) &sp18);
 
     PrintCourseInfos();
     PrintLoadedOverlayList(0, 0);
@@ -284,13 +285,13 @@ void SysFault::PrintException(OSUnkContext* pCtx) {
         this->mUnk_05++;
         this->mUnk_05 = 100;
 
-        func_0201b2e4();
+        GfxPrint_ClearAllData();
 
         this->mUnk_05++;
         Vec2b sp1E;
         sp1E.x = 0;
         sp1E.y = 0;
-        DisplayDebugText(0, &sp1E, 0, 0, "レイガイ ハッセイ"); // "an exception occured"
+        GfxPrint_Print(ScreenType_Bottom, &sp1E, 0, 0, "レイガイ ハッセイ"); // "an exception occured"
 
         this->mUnk_05++;
 
@@ -298,54 +299,54 @@ void SysFault::PrintException(OSUnkContext* pCtx) {
             Vec2b sp1C;
             sp1C.x = 0;
             sp1C.y = iReg + 2;
-            DisplayDebugTextF(0, &sp1C, 0, 0, "R%02d  = 0x%08X", iReg, pCtx->regs[iReg]);
+            GfxPrint_Printf(ScreenType_Bottom, &sp1C, 0, 0, "R%02d  = 0x%08X", iReg, pCtx->regs[iReg]);
         }
 
         Vec2b sp1A;
         this->mUnk_05++;
         sp1A.x = 0;
         sp1A.y = 15;
-        DisplayDebugTextF(0, &sp1A, 0, 0, "SP   = 0x%08X", pCtx->sp);
+        GfxPrint_Printf(ScreenType_Bottom, &sp1A, 0, 0, "SP   = 0x%08X", pCtx->sp);
 
         Vec2b sp18;
         this->mUnk_05++;
         sp18.x = 0;
         sp18.y = 16;
-        DisplayDebugTextF(0, &sp18, 0, 1, "LR   = ");
+        GfxPrint_Printf(ScreenType_Bottom, &sp18, 0, 1, "LR   = ");
 
         Vec2b sp16;
         sp16.x = 7;
         sp16.y = 16;
-        DisplayDebugTextF(0, &sp16, 0, 0, "0x%08X", pCtx->lr);
+        GfxPrint_Printf(ScreenType_Bottom, &sp16, 0, 0, "0x%08X", pCtx->lr);
 
         Vec2b sp14;
         this->mUnk_05++;
         sp14.x = 0;
         sp14.y = 17;
-        DisplayDebugTextF(0, &sp14, 0, 1, "PC   = ");
+        GfxPrint_Printf(ScreenType_Bottom, &sp14, 0, 1, "PC   = ");
 
         Vec2b sp12;
         sp12.x = 7;
         sp12.y = 17;
-        DisplayDebugTextF(0, &sp12, 0, 0, "0x%08X", pCtx->pc);
+        GfxPrint_Printf(ScreenType_Bottom, &sp12, 0, 0, "0x%08X", pCtx->pc);
 
         Vec2b sp10;
         this->mUnk_05++;
         sp10.x = 0;
         sp10.y = 18;
-        DisplayDebugTextF(0, &sp10, 0, 0, "CPSR = 0x%08X", pCtx->cpsr);
+        GfxPrint_Printf(ScreenType_Bottom, &sp10, 0, 0, "CPSR = 0x%08X", pCtx->cpsr);
 
         Vec2b spE;
         this->mUnk_05++;
         spE.x = 0;
         spE.y = 19;
-        DisplayDebugTextF(0, &spE, 0, 0, "SPSR = 0x%08X", pCtx->spsr);
+        GfxPrint_Printf(ScreenType_Bottom, &spE, 0, 0, "SPSR = 0x%08X", pCtx->spsr);
 
         Vec2b spC;
         this->mUnk_05++;
         spC.x = 0;
         spC.y = 20;
-        DisplayDebugTextF(0, &spC, 0, 0, "CP15 = 0x%08X", pCtx->cp15);
+        GfxPrint_Printf(ScreenType_Bottom, &spC, 0, 0, "CP15 = 0x%08X", pCtx->cp15);
 
         this->mUnk_05++;
         PrintCourseInfos();
@@ -459,7 +460,7 @@ void SysFault::ShowError(ErrorType error) {
         switch (error) {
             case ErrorType_Assert:
             case ErrorType_Exception:
-                func_0201b180(true, true);
+                GfxPrint_Setup(true, true);
                 break;
             case ErrorType_DataRead:
             case ErrorType_DataWrite:
@@ -480,7 +481,7 @@ void SysFault::ShowError(ErrorType error) {
         switch (error) {
             case ErrorType_Assert:
             case ErrorType_Exception:
-                func_0201b278(true, true);
+                GfxPrint_SendData(true, true);
                 break;
             case ErrorType_DataRead:
                 // "data could not be read" error

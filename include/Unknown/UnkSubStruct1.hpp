@@ -67,6 +67,10 @@ extern "C" void func_0201e8d4(void* param1, void* param2);
         return value;                                           \
     }                                                           \
                                                                 \
+    const bool GetUnkA() const {                                \
+        return this->mUnk_0A;                                   \
+    }                                                           \
+                                                                \
     void UpdateLogic() {                                        \
         s32 diff;                                               \
                                                                 \
@@ -81,7 +85,7 @@ extern "C" void func_0201e8d4(void* param1, void* param2);
                                                                 \
             this->mUnk_08 = diff;                               \
         } else {                                                \
-            if (this->mUnk_0A) {                                \
+            if (this->GetUnkA()) {                              \
                 this->Subprocess1();                            \
             } else {                                            \
                 this->Subprocess2();                            \
@@ -170,13 +174,25 @@ public:
     UnkSubStruct1() {}
 
     void Subprocess1_UnkValueSets() {
-        this->mUnk_10 = this->mUnk_20;
-        this->mUnk_14 = this->mUnk_24;
+        unk32 unk_20 = this->mUnk_20;
+        unk32 unk_24 = this->mUnk_24;
+
+        //! TODO: fake match
+        (void) ((f32) unk_20);
+
+        this->mUnk_10 = unk_20;
+        this->mUnk_14 = unk_24;
     }
 
     void Subprocess2_UnkValueSets() {
-        this->mUnk_10 = this->mUnk_18;
-        this->mUnk_14 = this->mUnk_1C;
+        unk32 unk_18 = this->mUnk_18;
+        unk32 unk_1C = this->mUnk_1C;
+
+        //! TODO: fake match
+        (void) ((f32) unk_18);
+
+        this->mUnk_10 = unk_18;
+        this->mUnk_14 = unk_1C;
     }
 
     UnkSubStruct1_Methods;

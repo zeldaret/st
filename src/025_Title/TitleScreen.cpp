@@ -1,6 +1,7 @@
 #include "TitleScreen/TitleScreen.hpp"
 #include "CommonFuncs.hpp"
 #include "Game/GameMode.hpp"
+#include "Player/TouchControl.hpp"
 #include "System/SysLang.hpp"
 #include "Unknown/UnkStruct_0204a060.hpp"
 #include "Unknown/UnkStruct_0204a110.hpp"
@@ -23,12 +24,15 @@ static TitleScreenPTMF<TitleScreen> data_ov025_020c5aec[TitleScreenState_Max] = 
 
 #if IS_JP
 static const Vec2s data_ov025_020c5ae4(0x0000, 0x0000);
-static const Vec2s data_ov025_020c5ae8(0x0000, 0x0000);
-static const Vec2us data_ov025_020c5ae0(0x0100, 0x0080);
-static const Vec2s data_ov025_020c7398(0x0100, 0x0080);
+static const Vec2s data_ov025_020c5ae8(0x0000, 0x0020);
+static const Vec2s data_ov025_020c5ae0(0x0100, 0x0080);
+
+static const Vec2us data_ov025_020c7398(0x0100, 0x0080);
 static const Vec2s data_ov025_020c7394(0x0000, 0x0094);
-static const Vec2s data_ov025_020c738e(0x0100, 0x0020);
+static const Vec2s data_ov025_020c7390(0x0100, 0x0020);
 static const Vec2s data_ov025_020c738c(0x0100, 0x0020);
+DUMMY_DATA(0x34);
+DUMMY_DATA(0x34);
 #else
 static const Vec2s data_ov025_020c5ae4(0x0000, 0x0020);
 static const Vec2s data_ov025_020c5ae8(0x0100, 0x0080);
@@ -102,7 +106,7 @@ void TitleScreen::func_ov025_020c4ea0(TitleScreenState state) {
                 this->mUnk_218.mUnk_0C = true;
             }
 
-            this->mUnk_204.mUnk_10 = true;
+            this->mUnk_204.mUnk_10 = 0x01;
             this->mUnk_23C.UnknownAction(0x59, 2);
 
             this->mUnk_254.func_ov000_0206082c(0x59, 2);
@@ -130,7 +134,7 @@ void TitleScreen::func_ov025_020c4ea0(TitleScreenState state) {
                 this->mUnk_218.mUnk_0C = true;
             }
 
-            this->mUnk_204.mUnk_10 = true;
+            this->mUnk_204.mUnk_10 = 0x01;
             this->mUnk_23C.UnknownAction(0x59, 2);
 
             this->mUnk_254.func_ov000_0206082c(0x59, 2);
@@ -170,24 +174,20 @@ void TitleScreen::vfunc_08(Input* pButtons, TouchControl* pTouchControl) {
     data_0204a110.mUnk_D9C.func_0201c504(1, 10, 0x10, 8);
 }
 
-void TitleScreen::func_ov025_020c5200(Input* pButtons, TouchControl* pTouchControl) {}
+void TitleScreen::func_ov025_020c5200(const Input* pButtons, const TouchControl* pTouchControl) {}
 
-// https://decomp.me/scratch/6nDGM
-void TitleScreen::func_ov025_020c5204(Input* pButtons, TouchControl* pTouchControl) {
-    if (pTouchControl->mFlags & 1) {
-        this->mUnk_021 = 1U;
+void TitleScreen::func_ov025_020c5204(const Input* pButtons, const TouchControl* pTouchControl) {
+    if (CHECK_TOUCH_FLAGS(pTouchControl, TouchFlag_TouchedNow)) {
+        this->mUnk_021 = true;
     }
-    if ((pTouchControl->mFlags & 2) && (this->mUnk_021 != 0)) {
-        goto test;
+
+    if ((CHECK_TOUCH_FLAGS(pTouchControl, TouchFlag_UntouchedNow) && this->mUnk_021) ||
+        CHECK_BUTTON_COMBO(pButtons->press, PAD_BUTTON_START)) {
+        func_ov025_020c4e54();
     }
-    if (!(pButtons->press & 8)) {
-        return;
-    }
-test:
-    func_ov025_020c4e54();
 }
 
-void TitleScreen::func_ov025_020c5240(Input* pButtons, TouchControl* pTouchControl) {
+void TitleScreen::func_ov025_020c5240(const Input* pButtons, const TouchControl* pTouchControl) {
     this->mUnk_218.UpdateLogic();
     this->mUnk_204.mUnk_10 = this->mUnk_218.func_0201f04c();
 
@@ -210,7 +210,7 @@ void TitleScreen::func_ov025_020c5240(Input* pButtons, TouchControl* pTouchContr
     this->func_ov025_020c4ea0(TitleScreenState_IdleBeforeFileSelect);
 }
 
-void TitleScreen::func_ov025_020c53d0(Input* pButtons, TouchControl* pTouchControl) {
+void TitleScreen::func_ov025_020c53d0(const Input* pButtons, const TouchControl* pTouchControl) {
     this->mUnk_344++;
 
     if (this->mUnk_344 == 15) {
@@ -249,14 +249,14 @@ void TitleScreen::func_ov025_020c53d0(Input* pButtons, TouchControl* pTouchContr
     }
 }
 
-void TitleScreen::func_ov025_020c55a4(Input* pButtons, TouchControl* pTouchControl) {
+void TitleScreen::func_ov025_020c55a4(const Input* pButtons, const TouchControl* pTouchControl) {
     if (CHECK_TOUCH_FLAGS(pTouchControl, TouchFlag_UntouchedNow) || CHECK_BUTTON_COMBO(pButtons->press, PAD_BUTTON_START)) {
         data_ov000_020b5214.func_ov000_0206db44(0x0B);
         this->func_ov025_020c4ea0(TitleScreenState_ToFileSelect);
     }
 }
 
-void TitleScreen::func_ov025_020c55e4(Input* pButtons, TouchControl* pTouchControl) {
+void TitleScreen::func_ov025_020c55e4(const Input* pButtons, const TouchControl* pTouchControl) {
     if (!this->mUnk_024.func_ov000_02060af8()) {
         return;
     }
@@ -306,24 +306,27 @@ void TitleScreen::vfunc_10(unk8* param1) {
 
         if (param1[1] == 0 && this->mUnk_254.mUnk_6E) {
 #if IS_JP
-            Vec2us pos1;
-            pos1.x = this->mUnk_23C.mPos.x + data_ov025_020c5ae4.x;
-            pos1.y = this->mUnk_23C.mPos.y + data_ov025_020c5ae4.y;
-            data_0204af1c.func_0201aa44(&this->mUnk_23C, &pos1, 0, 0);
+            Vec2s pos1;
+            Vec2s* pPos = &this->mUnk_23C.mPos;
+            s16 x       = pPos->x + data_ov025_020c5ae4.x;
+            s16 y       = pPos->y + data_ov025_020c5ae4.y;
+            pos1.x      = x;
+            pos1.y      = y;
+            data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258*) &this->mUnk_23C, &pos1, 0, 0);
 
             UnkStruct_ov019_020d24c8_28_258 uStack_9c(0x59, 0x01);
-            Vec2us pos2;
+            Vec2s pos2;
             pos2.x = uStack_9c.mPos.x + data_ov025_020c5ae4.x;
             pos2.y = uStack_9c.mPos.y + data_ov025_020c5ae4.y;
             data_0204af1c.func_0201aad0(&this->mUnk_254, &pos2, 0, 0);
 
             UnkStruct_ov019_020d24c8_28_258 uStack_b4(0x59, 0x00);
-            Vec2us pos3;
+            Vec2s pos3;
             pos3.x = uStack_b4.mPos.x + data_ov025_020c5ae4.x;
             pos3.y = uStack_b4.mPos.y + data_ov025_020c5ae4.y;
             data_0204af1c.func_0201aad0(&this->mUnk_2CC, &pos3, 0, 0);
 #else
-            data_0204af1c.func_0201aa44(&this->mUnk_23C, &this->mUnk_23C.mPos, 0, 0);
+            data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258*) &this->mUnk_23C, &this->mUnk_23C.mPos, 0, 0);
 
             UnkStruct_ov019_020d24c8_28_258 uStack_9c(0x59, 0x01);
             data_0204af1c.func_0201aad0(&this->mUnk_254, &uStack_9c.mPos, 0, 0);
@@ -357,7 +360,7 @@ void TitleScreen::func_ov025_020c5964() {
 
 struct stack_struct {
     unk16 a;
-    bool mUnk_02;
+    u8 mUnk_02;
 };
 
 void TitleScreen_Sub2::vfunc_00() {
@@ -368,8 +371,16 @@ void TitleScreen_Sub2::vfunc_00() {
 
     func_ov000_0205be34(&sp14, 0x3E);
     sp14.mUnk_02 = this->mUnk_10;
-    sp8          = data_ov025_020c5ae0;
-    spC          = data_ov025_020c5ae8;
-    sp10         = data_ov025_020c5ae4;
+
+#if IS_JP
+    sp8  = data_ov025_020c7398;
+    spC  = data_ov025_020c5ae0;
+    sp10 = data_ov025_020c5ae8;
+#else
+    sp8  = data_ov025_020c5ae0;
+    spC  = data_ov025_020c5ae8;
+    sp10 = data_ov025_020c5ae4;
+#endif
+
     func_ov000_0205bedc(&sp14, &sp10, &spC, &sp8, 0, 0);
 }

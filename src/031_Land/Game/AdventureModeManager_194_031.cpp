@@ -66,7 +66,7 @@ void AdventureModeManager_194::vfunc2_0C(unk32 param1) {
         return;
     }
 
-    if (this->mUnk_14.mUnk_0D == this->mUnk_14.mUnk_10) {
+    if (this->mUnk_14.mUnk_0D == this->mUnk_14.mUnk_10h) {
         data_0204a088->func_ov000_02061230();
     }
 
@@ -157,7 +157,7 @@ void AdventureModeManager_194::vfunc_5C(unk32 param1) {
         case 0:
             break;
         case 1:
-            if (this->mUnk_14.mUnk_0D == this->mUnk_14.mUnk_10) {
+            if (this->mUnk_14.mUnk_0D == this->mUnk_14.mUnk_10h) {
                 data_0204a088->func_ov000_02061230();
             }
             break;
@@ -237,8 +237,8 @@ void AdventureModeManager_194::vfunc_60() {
 
 void AdventureModeManager_194::func_ov031_0210e9b4(bool doBottomScreen, bool doTopScreen) {
     this->mUnk_14.func_0201bb84(0x14, 0x06, 0x14);
-    this->mUnk_14.mDoBottomScreen = doBottomScreen;
-    this->mUnk_14.mDoTopScreen    = doTopScreen;
+    this->mUnk_14.mDoScreen[ScreenType_Bottom] = doBottomScreen;
+    this->mUnk_14.mDoScreen[ScreenType_Top]    = doTopScreen;
     data_0204e5f8.func_0201b9a8(&this->mUnk_14);
 }
 

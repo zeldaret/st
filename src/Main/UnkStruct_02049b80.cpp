@@ -1,5 +1,6 @@
 #include "Unknown/UnkStruct_02049b80.hpp"
 #include "CommonFuncs.hpp"
+#include "Debug/GfxPrint.hpp"
 #include "Unknown/UnkStruct_ov017_020c3f70.hpp"
 #include "global.h"
 #include "nitro/os/os_thread.h"
@@ -68,17 +69,17 @@ void UnkStruct_02049b80::PrintThreads(void) {
     Vec2b sp1E;
     sp1E.x = 21;
     sp1E.y = 0;
-    DisplayDebugText(true, &sp1E, 0, 0, "SP");
+    GfxPrint_Print(ScreenType_Top, &sp1E, 0, 0, "SP");
 
     Vec2b sp1C;
     sp1C.x = 0;
     sp1C.y = 0;
-    DisplayDebugText(true, &sp1C, 0, 0, "id pri state address");
+    GfxPrint_Print(ScreenType_Top, &sp1C, 0, 0, "id pri state address");
 
     Vec2b sp1A;
     sp1A.x = 0;
     sp1A.y = 1;
-    DisplayDebugText(true, &sp1A, 0, 0, "--------------------");
+    GfxPrint_Print(ScreenType_Top, &sp1A, 0, 0, "--------------------");
 
     s32 var_r9 = 0;
     for (OSThread* var_r10 = OS_GetThreadInfo()->list; var_r10 != NULL; var_r10 = var_r10->nextPrio) {
@@ -87,8 +88,8 @@ void UnkStruct_02049b80::PrintThreads(void) {
         Vec2b sp18;
         sp18.x = 0;
         sp18.y = var_r9 + 2;
-        DisplayDebugTextF(true, &sp18, 0, 0, "%02d:%c%2d %s 0x%08X%c\n", var_r10->unk_6c, tag, var_r10->prio,
-                          data_0203e0dc[var_r10->unk_64], var_r10);
+        GfxPrint_Printf(ScreenType_Top, &sp18, 0, 0, "%02d:%c%2d %s 0x%08X%c\n", var_r10->unk_6c, tag, var_r10->prio,
+                        data_0203e0dc[var_r10->unk_64], var_r10);
 
         var_r9++;
     }

@@ -28,7 +28,7 @@ AdventureModeManager_160::AdventureModeManager_160(GameModeManagerBase_104* para
     mUnk_20(0x1000),
     mUnk_24(0, 0) {
     data_0204a088->func_ov000_020611dc(this, 2);
-    this->mUnk_70.mUnk_00.mDoBottomScreen = 0;
+    this->mUnk_70.mUnk_00.mDoScreen[ScreenType_Bottom] = false;
 }
 
 AdventureModeManager_160::~AdventureModeManager_160() {}
@@ -72,7 +72,7 @@ void AdventureModeManager_160::vfunc2_0C(unk32 param1) {
                 case 2:
                     break;
                 case 3:
-                    if (this->mUnk_28.mUnk_0D == this->mUnk_28.mUnk_10) {
+                    if (this->mUnk_28.mUnk_0D == this->mUnk_28.mUnk_10h) {
                         if (data_0204a110.mUnk_DC0.mUnk_00) {
                             this->func_ov024_020c83bc();
                         } else {
@@ -187,9 +187,9 @@ void AdventureModeManager_160::vfunc2_18(unk32 param1) {
         case 5:
             this->mUnk_1C->func_ov024_020d1364();
             this->func_ov024_020c8428();
-            this->mUnk_70.mUnk_00.mUnk_1A = 0x14;
+            this->mUnk_70.mUnk_00.mUnk_1A[0] = 0x14;
             this->mUnk_70.mUnk_00.func_0201bbcc(-1, 1);
-            data_0204e5f8.func_0201b9a8(&this->mUnk_70);
+            data_0204e5f8.func_0201b9a8(&this->mUnk_70.mUnk_00);
             this->mUnk_70.mUnk_24 = 2;
             break;
         case 7:
@@ -246,7 +246,7 @@ void AdventureModeManager_160::vfunc_5C(unk32 param1) {
 
                     break;
                 case 1:
-                    if (this->mUnk_4C.mUnk_0D == this->mUnk_4C.mUnk_10) {
+                    if (this->mUnk_4C.mUnk_0D == this->mUnk_4C.mUnk_10h) {
                         unk32 temp = this->mUnk_20;
 
                         if (temp != 0x1000) {
@@ -281,7 +281,7 @@ void AdventureModeManager_160::vfunc_5C(unk32 param1) {
 
                     break;
                 case 12:
-                    if (this->mUnk_28.mUnk_0D == this->mUnk_28.mUnk_10) {
+                    if (this->mUnk_28.mUnk_0D == this->mUnk_28.mUnk_10h) {
                         this->func_ov024_020c8484();
                     }
 
@@ -295,14 +295,14 @@ void AdventureModeManager_160::vfunc_5C(unk32 param1) {
             switch (this->mUnk_0C) {
                 case 9:
                     if (!data_0204a110.GetUnkDDC()->GetUnk0C()->UnkCheck1() && gSaveManager.IsUnk210()) {
-                        if (this->mUnk_70.mUnk_00.mUnk_0D == this->mUnk_70.mUnk_00.mUnk_10) {
+                        if (this->mUnk_70.mUnk_00.mUnk_0D == this->mUnk_70.mUnk_00.mUnk_10h) {
                             this->mUnk_70.mUnk_24--;
 
                             if (this->mUnk_70.mUnk_24 == 0) {
                                 this->mUnk_18 = 0;
                                 data_0204a088->func_ov000_02061224();
                                 this->mUnk_70.mUnk_00.func_0201bba4(0, 0x14);
-                                data_0204e5f8.func_0201b9a8(&this->mUnk_70);
+                                data_0204e5f8.func_0201b9a8(&this->mUnk_70.mUnk_00);
                                 this->mUnk_0C = 2;
                             }
                         }
@@ -310,7 +310,7 @@ void AdventureModeManager_160::vfunc_5C(unk32 param1) {
 
                     break;
                 case 2:
-                    if (this->mUnk_70.mUnk_00.mUnk_0D == this->mUnk_70.mUnk_00.mUnk_10) {
+                    if (this->mUnk_70.mUnk_00.mUnk_0D == this->mUnk_70.mUnk_00.mUnk_10h) {
                         data_0204a088->func_ov000_02061230();
                     }
 
@@ -401,11 +401,11 @@ void AdventureModeManager_160::func_ov024_020c84c4() {
     this->mUnk_4C.func_0201bb84(0x14, 2, 0x14);
 
     if (this->mUnk_70.mUnk_25) {
-        this->mUnk_4C.mDoBottomScreen = true;
-        this->mUnk_4C.mDoTopScreen    = false;
+        this->mUnk_4C.mDoScreen[ScreenType_Bottom] = true;
+        this->mUnk_4C.mDoScreen[ScreenType_Top]    = false;
     } else {
-        this->mUnk_4C.mDoBottomScreen = false;
-        this->mUnk_4C.mDoTopScreen    = true;
+        this->mUnk_4C.mDoScreen[ScreenType_Bottom] = false;
+        this->mUnk_4C.mDoScreen[ScreenType_Top]    = true;
     }
 
     data_0204e5f8.func_0201b9a8(&this->mUnk_4C);

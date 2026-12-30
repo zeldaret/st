@@ -590,8 +590,8 @@ bool UnkStruct_WarpUnk1::func_ov001_020b7144() {
             }
 
             this->func_0201bba4(0x02, entryTransDuration);
-            this->mDoBottomScreen = data_ov000_020aa88c[this->mEntryTransitionType].mDoBottomScreen;
-            this->mDoTopScreen    = data_ov000_020aa88c[this->mEntryTransitionType].mDoTopScreen;
+            this->mDoScreen[ScreenType_Bottom] = data_ov000_020aa88c[this->mEntryTransitionType].mDoBottomScreen;
+            this->mDoScreen[ScreenType_Top]    = data_ov000_020aa88c[this->mEntryTransitionType].mDoTopScreen;
             data_0204e5f8.func_0201b9a8(this);
         }
     }

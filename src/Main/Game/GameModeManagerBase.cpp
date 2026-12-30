@@ -91,20 +91,20 @@ void* GameModeManagerBase::func_020186f8(unk32 param1) {
     return ((UnkStruct3*) (((u32*) this) + param1))->mUnk_04;
 }
 
-void GameModeManagerBase::func_02018704(void) {
-    this->mUnk_004.func_0201c22c();
+UnkStruct_func_0201c22c* GameModeManagerBase::func_02018704(unk32 param1) {
+    return this->mUnk_004.func_0201c22c(param1);
 }
 
-void GameModeManagerBase::func_02018714(unk32 param1, unk32 param2, unk32 param3, unk32 param4, unk32 param5) {
-    this->mUnk_004.func_0201c124(param1, param2, param3, param4, param5);
+unk32 GameModeManagerBase::func_02018714(unk32 param1, unk32 param2, unk32* param3, unk32* param4, unk32* param5) {
+    return this->mUnk_004.func_0201c124(param1, param2, param3, param4, param5);
 }
 
-void GameModeManagerBase::func_0201873c(unk16 param1, unk32 param2) {
-    this->mUnk_004.func_0201c19c(param1, param2);
+UnkStruct_func_02019580* GameModeManagerBase::func_0201873c(unk16 param1, unk32 param2) {
+    return this->mUnk_004.func_0201c19c(param1, param2);
 }
 
-void GameModeManagerBase::func_0201874c(unk16 param1, unk32 param2) {
-    this->mUnk_004.func_0201c1e4(param1, param2);
+UnkStruct_func_02019590* GameModeManagerBase::func_0201874c(unk16 param1, unk32 param2) {
+    return this->mUnk_004.func_0201c1e4(param1, param2);
 }
 
 // non-matching
@@ -187,7 +187,7 @@ void GameModeManagerBase::func_02018ac4(unk16 param1) {
 }
 
 bool GameModeManagerBase::func_02018ad4(void) {
-    return !this->mUnk_0F4 && !this->mUnk_0F5;
+    return !this->mUnk_004.mUnk_F0 && !this->mUnk_004.mUnk_F1;
 }
 
 bool GameModeManagerBase::func_02018af0(GameModeManagerBase_104* param1) {
@@ -211,7 +211,7 @@ bool GameModeManagerBase::func_02018b54(GameModeManagerBase_104* param1) {
         return true;
     }
 
-    if (data_0204e5f8.mUnk_18 || data_0204e5f8.mUnk_3A != 0 || data_0204e5f8.mUnk_3E != 0) {
+    if (data_0204e5f8.mUnk_18 || data_0204e5f8.mUnk_3A[0] != 0 || data_0204e5f8.mUnk_3E[0] != 0) {
         return false;
     }
 

@@ -29,12 +29,12 @@ _ZN11TitleScreen19func_ov025_020c4e6cEv kind:function(arm,size=0x24) addr:0x020c
 _ZN11TitleScreen19func_ov025_020c4e90Ev kind:function(arm,size=0x10) addr:0x020c4e70
 _ZN11TitleScreen19func_ov025_020c4ea0Ej kind:function(arm,size=0x298) addr:0x020c4e80
 _ZN11TitleScreen8vfunc_08EP5InputP12TouchControl kind:function(arm,size=0xc8) addr:0x020c5118
-_ZN11TitleScreen19func_ov025_020c5200EP5InputP12TouchControl kind:function(arm,size=0x4) addr:0x020c51e0
-_ZN11TitleScreen19func_ov025_020c5204EP5InputP12TouchControl kind:function(arm,size=0x3c) addr:0x020c51e4
-_ZN11TitleScreen19func_ov025_020c5240EP5InputP12TouchControl kind:function(arm,size=0x190) addr:0x020c5220
-_ZN11TitleScreen19func_ov025_020c53d0EP5InputP12TouchControl kind:function(arm,size=0x1d4) addr:0x020c53b0
-_ZN11TitleScreen19func_ov025_020c55a4EP5InputP12TouchControl kind:function(arm,size=0x40) addr:0x020c5584
-_ZN11TitleScreen19func_ov025_020c55e4EP5InputP12TouchControl kind:function(arm,size=0x68) addr:0x020c55c4
+_ZN11TitleScreen19func_ov025_020c5200EPK5InputPK12TouchControl kind:function(arm,size=0x4) addr:0x020c51e0
+_ZN11TitleScreen19func_ov025_020c5204EPK5InputPK12TouchControl kind:function(arm,size=0x3c) addr:0x020c51e4
+_ZN11TitleScreen19func_ov025_020c5240EPK5InputPK12TouchControl kind:function(arm,size=0x190) addr:0x020c5220
+_ZN11TitleScreen19func_ov025_020c53d0EPK5InputPK12TouchControl kind:function(arm,size=0x1d4) addr:0x020c53b0
+_ZN11TitleScreen19func_ov025_020c55a4EPK5InputPK12TouchControl kind:function(arm,size=0x40) addr:0x020c5584
+_ZN11TitleScreen19func_ov025_020c55e4EPK5InputPK12TouchControl kind:function(arm,size=0x68) addr:0x020c55c4
 _ZN11TitleScreen8vfunc_14EPc kind:function(arm,size=0x50) addr:0x020c562c
 _ZN11TitleScreen8vfunc_10EPc kind:function(arm,size=0x258) addr:0x020c567c
 _ZN11TitleScreen8vfunc_0CEi kind:function(arm,size=0x38) addr:0x020c58d4
@@ -46,10 +46,10 @@ __sinit_TitleScreen.cpp kind:function(arm,size=0x34) addr:0x020c59f0 local
 .p__sinit_TitleScreen.cpp kind:data(word) addr:0x020c5a24 local
 _ZTV19GameModeTitleScreen kind:data(any) addr:0x020c5a40
 _ZTV18TitleScreenManager kind:data(any) addr:0x020c5a70
-data_ov025_020c5ae0 kind:data(any) addr:0x020c5ac0
-data_ov025_020c5ae4 kind:data(any) addr:0x020c5ac4
-data_ov025_020c5ae8 kind:data(any) addr:0x020c5ac8
-data_ov025_020c5aec kind:data(any) addr:0x020c5acc
+data_ov025_020c5ae0 kind:data(any) addr:0x020c5ac0 local
+data_ov025_020c5ae4 kind:data(any) addr:0x020c5ac4 local
+data_ov025_020c5ae8 kind:data(any) addr:0x020c5ac8 local
+data_ov025_020c5aec kind:data(any) addr:0x020c5acc local
 _ZTV16TitleScreen_Sub2 kind:data(any) addr:0x020c5afc
 _ZTV11TitleScreen kind:data(any) addr:0x020c5b08
 @337 kind:data(byte[18]) addr:0x020c5b2c local

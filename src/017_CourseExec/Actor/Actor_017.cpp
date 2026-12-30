@@ -62,7 +62,7 @@ void Actor::func_ov017_020bef88(Actor_vfunc_30* param1, UnkStruct_ov019_020d24c8
     }
 
     if (data_027e0998->vfunc_00(&this->mPos, &sp4, &this->mRef)) {
-        data_0204af1c.func_0201aa44(param2, &sp4, param3, 0);
+        data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258*) param2, &sp4, param3, 0);
     }
 }
 

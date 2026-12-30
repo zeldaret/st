@@ -361,7 +361,7 @@ void ActorUnkTGTZ::vfunc_30(Actor_vfunc_30* param1) {
 
     sp4.x = sp10.x + var_r5.x;
     sp4.y = sp10.y + var_r5.y;
-    data_0204af1c.func_0201aa44(this->mUnk_1C8, &sp4, 0x2, &sp8);
+    data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258*) this->mUnk_1C8, &sp4, 0x2, &sp8);
 }
 
 void ActorUnkTGTZ::vfunc_2C(unk32 param1) {

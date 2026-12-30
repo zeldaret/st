@@ -125,7 +125,7 @@ public:
     AdventureModeManager_160_28() {}
 
     // data_ov000_020b1ff4
-    /* 08 */ virtual bool vfunc_08(unk32 param1) override;
+    /* 08 */ virtual bool vfunc_08(u16 param1) override;
     /* 10 */ virtual void vfunc_10(void) override;
 
     void func_ov000_02066218(unk32 param1);

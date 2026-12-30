@@ -35,7 +35,7 @@ void AdventureModeManager_170::vfunc2_0C(unk32 param1) {
         return;
     }
 
-    if (this->mUnk_14.mUnk_0D == this->mUnk_14.mUnk_10) {
+    if (this->mUnk_14.mUnk_0D == this->mUnk_14.mUnk_10h) {
         data_0204a088->func_ov000_02061230();
     }
 
@@ -54,7 +54,7 @@ void AdventureModeManager_170::vfunc_54(unk32 param1, unk32 param2) {
         data_0204a110.mUnk_DFE = true;
     }
 
-    data_0204e5f8.mUnk_38 = 0;
+    data_0204e5f8.mUnk_38[0] = 0;
 
     if (data_ov000_020b4f70 != NULL) {
         data_ov000_020b4f70->func_ov000_020662e8();
@@ -76,6 +76,6 @@ void AdventureModeManager_170::vfunc2_18(unk32 param1) {
 }
 
 void AdventureModeManager_170::vfunc_60() {
-    data_0204e5f8.mUnk_38   = true;
-    data_0204a088->mUnk_120 = -1;
+    data_0204e5f8.mUnk_38[0] = true;
+    data_0204a088->mUnk_120  = -1;
 }

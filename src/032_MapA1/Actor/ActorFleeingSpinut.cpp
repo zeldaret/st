@@ -214,7 +214,7 @@ void ActorFleeingSpinut::vfunc_30(Actor_vfunc_30* param1) {
         return;
     }
 
-    data_0204af1c.func_0201aa44(&data_ov032_0212290c, &sp04, 0x1, NULL);
+    data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258*) &data_ov032_0212290c, &sp04, 0x1, NULL);
 }
 
 void ActorFleeingSpinut::vfunc_2C(unk32 param1) {

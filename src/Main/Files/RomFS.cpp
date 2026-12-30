@@ -34,8 +34,8 @@ static inline void* RomFS_Allocate(void* pDestBuf, size_t allocSize, HeapIndex h
     return pAlloc;
 }
 
-static inline s32 UnkInline2(UnkStackStruct1* thisx, bool param1, s32* param2, s32* param3, s32 idx) {
-    if (param1) {
+static inline s32 UnkInline2(UnkStackStruct1* thisx, bool bIsInVRAM, s32* param2, s32* param3, s32 idx) {
+    if (bIsInVRAM) {
         return func_0202936c(thisx, param3[idx], param2[idx]);
     }
 
@@ -212,7 +212,7 @@ void* RomFS_LoadArchiveImpl(s32 param0, HeapIndex heapIndex, const char* drive, 
             } else {
                 size_t temp_r0_2 = ((sp1C + 0xF) & ~0xF) + 0x70;
 
-                if (pDestBuf == 0) {
+                if (pDestBuf == NULL) {
                     var_r7 = ::operator new(temp_r0_2, heapIndex, alignment);
                 } else if (temp_r0_2 <= param7) {
                     var_r7 = pDestBuf;

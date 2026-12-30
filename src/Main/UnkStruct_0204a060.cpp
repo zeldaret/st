@@ -6,7 +6,12 @@
 #include "System/OverlayManager.hpp"
 #include "Unknown/UnkStruct_0204e5f8.hpp"
 #include "Unknown/UnkStruct_ov000_020b51b8.hpp"
+#include "global.h"
+#include "types.h"
 #include "versions.h"
+
+//! TODO: dtor issues
+// DECL_STATIC_INSTANCE(UnkStruct_0204a060);
 
 THUMB_BEGIN
 
@@ -32,7 +37,7 @@ bool UnkStruct_0204a060::func_020183d4(bool param1, GameModeCreateCallback creat
     this->func_0201bb84(0x20, 4, 0x20);
 
     if (param3 != 0) {
-        data_ov000_020b51b8.func_ov000_0206d0bc(this->mUnk_1A);
+        data_ov000_020b51b8.func_ov000_0206d0bc(this->mUnk_1A[0]);
     }
 
     data_0204e5f8.func_0201b9a8(this);

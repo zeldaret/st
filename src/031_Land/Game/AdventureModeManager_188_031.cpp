@@ -9,7 +9,7 @@ void AdventureModeManager_188_14::vfunc_0C(void) {
 
 AdventureModeManager_188::AdventureModeManager_188(GameModeManagerBase_104* param1) :
     mUnk_10(param1) {
-    this->mUnk_14.mDoTopScreen = false;
+    this->mUnk_14.mDoScreen[ScreenType_Top] = false;
     data_0204a088->func_ov000_020611dc(this, 0x07);
 }
 
@@ -21,7 +21,7 @@ void AdventureModeManager_188::vfunc2_08(unk32 param1) {
 }
 
 void AdventureModeManager_188::vfunc2_0C(unk32 param1) {
-    if (param1 == 1 && this->mUnk_14.mUnk_0D == this->mUnk_14.mUnk_10) {
+    if (param1 == 1 && this->mUnk_14.mUnk_0D == this->mUnk_14.mUnk_10h) {
         data_0204a088->func_ov000_02061230();
     }
 }
@@ -63,7 +63,7 @@ void AdventureModeManager_188::vfunc_5C(unk32 param1) {
         case 0:
             break;
         case 1:
-            if (this->mUnk_14.mUnk_0D == this->mUnk_14.mUnk_10) {
+            if (this->mUnk_14.mUnk_0D == this->mUnk_14.mUnk_10h) {
                 data_0204a088->func_ov000_02061230();
             }
             break;
