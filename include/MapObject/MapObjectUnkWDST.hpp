@@ -137,7 +137,7 @@ public:
     void func_ov094_02172c94(MapObjectUnkWDSTState param1);
     void func_ov094_0217310c(void);
     static void func_ov094_021731e4(VecFx32* param1, MapObjectUnkWDST* param2, unk32 param3);
-    unk32 func_ov094_02173464(void);
+    static unk32 func_ov094_02173464(void);
     bool func_ov094_02173494(void);
     void func_ov094_021734d4(void);
     void func_ov094_021734fc(void);

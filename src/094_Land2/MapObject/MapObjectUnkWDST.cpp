@@ -130,7 +130,7 @@ bool MapObjectUnkWDST::Init(void) {
 
     func_ov101_02183884(mUnk_B8, mUnk_20.mUnk_08[0], mUnk_20.mUnk_0A[0]);
 
-    mUnk_10    = &GET_PROFILE(MapObjectProfileUnkWDST)->mUnk_D4;
+    mUnk_10    = GET_PROFILE_D4(MapObjectProfileUnkWDST);
     mUnk_18[0] = 0x10;
 
     data_ov000_020b52e8.mUnk_04 = this;
@@ -237,7 +237,7 @@ void MapObjectUnkWDST::func_ov094_02172030(void) {
 
         UnkStackStruct1 unkStackStruct;
         func_ov000_02072fd0(&unkStackStruct);
-        unkStackStruct.mUnk_00 = -0x80;
+        unkStackStruct.mUnk_00 = 0x80;
         unkStackStruct.mUnk_3A = 2;
         unkStackStruct.mUnk_3B = 2;
         unkStackStruct.mUnk_18.Copy(0x3C);
@@ -304,7 +304,7 @@ void MapObjectUnkWDST::func_ov094_02172030(void) {
 void MapObjectUnkWDST::func_ov094_02172290(void) {
     if (!data_027e09b8->func_01ffd420()) {
         if (this->mUnk_B8 != 2) {
-            data_027e0d34->TryItemGive(this->mUnk_B8 + ItemId_PanFluteSong_101);
+            data_027e0d34->TryItemGive(ItemId_PanFluteSong_101 + this->mUnk_B8);
         }
 
         this->func_ov094_02172c94(MapObjectUnkWDSTState_5);
@@ -384,13 +384,12 @@ void MapObjectUnkWDST::func_ov094_021722f4(void) {
             }
             break;
         case 3:
-            if (mUnk_BC.GetValueU() != 0x14) {
-                break;
+            if (mUnk_BC.GetValueU() == 0x14) {
+                data_027e0cec->func_ov000_0209feac(0x8FF, &mPos, 4, 0, 0);
+                data_027e0cec->func_ov000_0209feac(0x900, &mPos, 4, 0, 0);
+                data_027e0cec->func_ov000_0209feac(0x822, &mPos, 4, 0, 0);
+                this->func_ov094_02172c94(MapObjectUnkWDSTState_4);
             }
-            data_027e0cec->func_ov000_0209feac(0x8FF, &mPos, 4, 0, 0);
-            data_027e0cec->func_ov000_0209feac(0x900, &mPos, 4, 0, 0);
-            data_027e0cec->func_ov000_0209feac(0x822, &mPos, 4, 0, 0);
-            this->func_ov094_02172c94(MapObjectUnkWDSTState_4);
             break;
         default:
             break;
@@ -403,7 +402,7 @@ void MapObjectUnkWDST::func_ov094_021726a0(void) {
 }
 
 void MapObjectUnkWDST::func_ov094_021726ac(void) {
-    if (mUnk_BC.GetValue() >= 0x14U) {
+    if (mUnk_BC.GetValueU() >= 0x14) {
         mPos.y = func_02015a18(mUnk_BC.GetValue() << 0xC, 0x14000, mUnk_118, 0, mUnk_BC.GetMax() << 0xC, mUnk_11C, 0);
     }
 
@@ -426,6 +425,7 @@ void MapObjectUnkWDST::func_ov094_021726ac(void) {
     }
 }
 
+// INFO: Placeholder UnkStruct to access some actor's mUnk_2BC, it likely is for actor NAVI
 struct UnkStruct_func_ov094_021728a4 {
     /* 000 */ PAD(0x00, 0x2BC);
     /* 2BC */ unk32 mUnk_2BC;
@@ -461,7 +461,6 @@ void MapObjectUnkWDST::func_ov094_021728a4(void) {
 
     if (data_027e09b8->func_ov000_020732ec(mUnk_160)) {
         Actor* actor = gpActorManager->func_01fff3b4(mUnk_15C);
-        // INFO: Placeholder UnkStruct to access mUnk_2BC
         if (actor != NULL && ((UnkStruct_func_ov094_021728a4*) actor)->mUnk_2BC < 6) {
             data_027e0ce0->func_ov000_0208bde4(0, 9, &actor->mPos, 0xCD);
         }
@@ -548,7 +547,6 @@ void MapObjectUnkWDST::vfunc2_00(unk32* param1) {
     mUnk_EE.Set(0, -1);
 }
 
-// non-matching (store function pointer inside a vecfx32 on the stack?)
 unk32 MapObjectUnkWDST::vfunc_28(PlayerType playerType, unk32 param2, unk32 param3) {
 #pragma unused(playerType, param2, param3)
     ActorUnk_vfunc_B0 actorVfuncB0;
@@ -557,6 +555,7 @@ unk32 MapObjectUnkWDST::vfunc_28(PlayerType playerType, unk32 param2, unk32 para
     actorVfuncB0.mUnk_28 = (uintptr_t) this;
     actorVfuncB0.mUnk_32 = 6;
     VecFx32_Copy(&mPos, &actorVfuncB0.mUnk_34);
+    actorVfuncB0.mUnk_40 = &MapObjectUnkWDST::func_ov094_02173464;
 
     data_027e09b8->func_ov000_02073470(&actorVfuncB0, 0);
     data_ov094_021793e8 = this;
@@ -784,6 +783,7 @@ void MapObjectUnkWDST::vfunc_5C(unk32 param1) {
     }
 }
 
+// matching (empty)
 void MapObjectUnkWDST::vfunc_60() {}
 
 void MapObjectUnkWDST::func_ov094_02173578(void) {
@@ -808,7 +808,7 @@ unk32 MapObjectUnkWDST::func_ov094_02173584(unk32 param1) {
 }
 
 unk32 MapObjectUnkWDST::func_ov094_02173618(void) {
-    return 0x2800; // FX 2.5f ?
+    return FX_F32_TO_FX32(2.5f);
 }
 
 void MapObjectUnkWDST::func_ov094_02173620(void) {
@@ -845,7 +845,7 @@ void MapObjectUnkWDST::func_ov094_02173680(void) {
                                       mUnk_124.GetMax() << 0xC, 0x1000, 0);
 
             fx16 ret2 = FX_Whole(ret1 * FX_F32_TO_FX32(2.666f));
-            ret2 += -FX_F32_TO_FX32(1.3775f); // Probably some formula (matches)
+            ret2 += -FX_F32_TO_FX32(1.3775f); // Probably some formula (this value matches)
             vec3 = vec2;
 
             fx32 sinVal = FX_MUL(SIN(ret2), FX_F32_TO_FX32(6.0f));
@@ -862,4 +862,5 @@ void MapObjectUnkWDST::func_ov094_02173680(void) {
     }
 }
 
+// matching (empty)
 void MapObjectUnkWDSTBase_4::vfunc4_08() {}
