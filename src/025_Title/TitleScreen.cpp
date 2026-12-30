@@ -97,14 +97,7 @@ void TitleScreen::func_ov025_020c4ea0(TitleScreenState state) {
         case TitleScreenState_DrawUIOnCsCmd:
             this->mUnk_344 = 0;
             this->mUnk_218.func_0201effc(0x1E, 1, 0x1F);
-
-            this->mUnk_218.mUnk_0A = true;
-            this->mUnk_218.mUnk_0B = false;
-            this->mUnk_218.mUnk_0C = false;
-            if (this->mUnk_218.mUnk_04 == this->mUnk_218.mUnk_06) {
-                this->mUnk_218.mUnk_0A = false;
-                this->mUnk_218.mUnk_0C = true;
-            }
+            this->mUnk_218.UnkOperations1();
 
             this->mUnk_204.mUnk_10 = 0x01;
             this->mUnk_23C.UnknownAction(0x59, 2);
@@ -125,14 +118,7 @@ void TitleScreen::func_ov025_020c4ea0(TitleScreenState state) {
             break;
         case TitleScreenState_DrawUIOnInput:
             this->mUnk_218.func_0201effc(0x0F, 1, 0x1F);
-
-            this->mUnk_218.mUnk_0A = true;
-            this->mUnk_218.mUnk_0B = false;
-            this->mUnk_218.mUnk_0C = false;
-            if (this->mUnk_218.mUnk_04 == this->mUnk_218.mUnk_06) {
-                this->mUnk_218.mUnk_0A = false;
-                this->mUnk_218.mUnk_0C = true;
-            }
+            this->mUnk_218.UnkOperations1();
 
             this->mUnk_204.mUnk_10 = 0x01;
             this->mUnk_23C.UnknownAction(0x59, 2);

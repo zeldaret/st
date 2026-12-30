@@ -90,15 +90,7 @@ void FileSelectMicTest::func_ov019_020ceaac() {
     local_38.y = 0;
 
     this->mUnk_304.func_0201e874(BTN_ID_UNK_0C, (void*) &local_34, (void*) &local_38, 0);
-
-    this->mUnk_304.mUnk_000.mUnk_0A = true;
-    this->mUnk_304.mUnk_000.mUnk_0B = false;
-    this->mUnk_304.mUnk_000.mUnk_0C = false;
-
-    if (this->mUnk_304.mUnk_000.mUnk_04 == this->mUnk_304.mUnk_000.mUnk_06) {
-        this->mUnk_304.mUnk_000.mUnk_0A = false;
-        this->mUnk_304.mUnk_000.mUnk_0C = true;
-    }
+    this->mUnk_304.mUnk_000.UnkOperations1();
 
     {
         UnkStruct_ov019_020d24c8_28_258 local_30(0x8D, 0x01);
@@ -120,15 +112,7 @@ void FileSelectMicTest::func_ov019_020ceaac() {
 }
 
 void FileSelectMicTest::func_ov019_020cebcc() {
-    this->mUnk_304.mUnk_000.mUnk_0A = false;
-    this->mUnk_304.mUnk_000.mUnk_0B = true;
-    this->mUnk_304.mUnk_000.mUnk_0C = false;
-
-    if (this->mUnk_304.mUnk_000.mUnk_04 == 0) {
-        this->mUnk_304.mUnk_000.mUnk_0B = false;
-        this->mUnk_304.mUnk_000.mUnk_0C = true;
-    }
-
+    this->mUnk_304.mUnk_000.UnkOperations2();
     this->mUnk_270.func_ov019_020cf130();
 
     Vec2s result;

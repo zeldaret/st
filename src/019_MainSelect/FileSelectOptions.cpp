@@ -242,13 +242,7 @@ void FileSelectOptions::func_ov019_020cce30() {
     local_4c.y = sVar2_1.y;
 
     this->mUnk_1344.func_0201e874(BTN_ID_FILE_SELECT_UNK_0F, &local_4c, &local_50, 6);
-    this->mUnk_1344.mUnk_0A = true;
-    this->mUnk_1344.mUnk_0B = false;
-    this->mUnk_1344.mUnk_0C = false;
-    if (this->mUnk_1344.mUnk_04 == this->mUnk_1344.mUnk_06) {
-        this->mUnk_1344.mUnk_0A = false;
-        this->mUnk_1344.mUnk_0C = true;
-    }
+    this->mUnk_1344.UnkOperations1();
 
     Vec2s local_54;
     UnkSubStruct1_Base2::func_0201e8d4(&local_54, &this->mUnk_1344);
@@ -264,13 +258,7 @@ void FileSelectOptions::func_ov019_020cce30() {
     local_5c.y = local_38.mPos.y;
 
     this->mUnk_1064.func_0201e874(BTN_ID_FILE_SELECT_UNK_14, &local_58, &local_5c, 6);
-    this->mUnk_1064.mUnk_0A = true;
-    this->mUnk_1064.mUnk_0B = false;
-    this->mUnk_1064.mUnk_0C = false;
-    if (this->mUnk_1064.mUnk_04 == this->mUnk_1064.mUnk_06) {
-        this->mUnk_1064.mUnk_0A = false;
-        this->mUnk_1064.mUnk_0C = true;
-    }
+    this->mUnk_1064.UnkOperations1();
 
     Vec2s local_60;
     UnkSubStruct1_Base2::func_0201e8d4(&local_60, &this->mUnk_1064);
@@ -337,15 +325,9 @@ void FileSelectOptions::func_ov019_020cd16c() {
     local_4c.x = local_38.x;
     local_4c.y = local_38.y;
     this->mUnk_1344.func_0201e874(BTN_ID_FILE_SELECT_UNK_0F, &local_4c, &local_50, 7);
-    uVar1                   = this->mUnk_1344.mUnk_04;
-    uVar2                   = this->mUnk_1344.mUnk_06;
-    this->mUnk_1344.mUnk_0A = true;
-    this->mUnk_1344.mUnk_0C = false;
-    this->mUnk_1344.mUnk_0B = false;
-    if (uVar1 == uVar2) {
-        this->mUnk_1344.mUnk_0A = false;
-        this->mUnk_1344.mUnk_0C = true;
-    }
+    uVar1 = this->mUnk_1344.mUnk_04;
+    uVar2 = this->mUnk_1344.mUnk_06;
+    this->mUnk_1344.UnkOperations1();
 
     UnkStruct_ov019_020d24c8_28_258 local_34(0x8C, 0x00);
     local_58.x = local_34.mPosU.x + UnkStruct_ov019_020d2170::data_ov019_020d215c.mUnk_08.x;
@@ -353,14 +335,7 @@ void FileSelectOptions::func_ov019_020cd16c() {
     local_54.y = local_34.mPosU.y;
     local_54.x = local_34.mPosU.x;
     this->mUnk_1064.func_0201e874(BTN_ID_FILE_SELECT_UNK_14, &local_54, &local_58, 7);
-
-    this->mUnk_1064.mUnk_0A = true;
-    this->mUnk_1064.mUnk_0B = false;
-    this->mUnk_1064.mUnk_0C = false;
-    if (this->mUnk_1064.mUnk_04 == this->mUnk_1064.mUnk_06) {
-        this->mUnk_1064.mUnk_0A = false;
-        this->mUnk_1064.mUnk_0C = true;
-    }
+    this->mUnk_1064.UnkOperations1();
 
     this->mUnk_1064.mUnk_08 = 6;
     local_40.x              = UnkStruct_ov019_020d2170::data_ov019_020d215c.mUnk_0C.x;
@@ -392,13 +367,7 @@ void FileSelectOptions::func_ov019_020cd41c() {
     local_3c.x = local_34.mPosU.x;
     local_3c.y = local_34.mPosU.y;
     this->mUnk_1064.func_0201e874(BTN_ID_UNK_0C, &local_3c, &local_40, 0);
-    this->mUnk_1064.mUnk_0A = true;
-    this->mUnk_1064.mUnk_0C = false;
-    this->mUnk_1064.mUnk_0B = false;
-    if (this->mUnk_1064.mUnk_04 == this->mUnk_1064.mUnk_06) {
-        this->mUnk_1064.mUnk_0A = false;
-        this->mUnk_1064.mUnk_0C = true;
-    }
+    this->mUnk_1064.UnkOperations1();
 
     Vec2s local_44;
     Vec2s local_30;
@@ -441,13 +410,7 @@ void FileSelectOptions::func_ov019_020cd614() {
     local_3c.y = local_30.mPos.y;
 
     this->mUnk_1064.func_0201e874(BTN_ID_UNK_0C, &local_38, &local_3c, 0);
-    this->mUnk_1064.mUnk_0A = true;
-    this->mUnk_1064.mUnk_0B = false;
-    this->mUnk_1064.mUnk_0C = false;
-    if (this->mUnk_1064.mUnk_04 == this->mUnk_1064.mUnk_06) {
-        this->mUnk_1064.mUnk_0A = false;
-        this->mUnk_1064.mUnk_0C = true;
-    }
+    this->mUnk_1064.UnkOperations1();
     this->mUnk_1064.mUnk_08 = 0;
 
     func_ov000_02062e44((Vec2s*) &local_34, &this->mUnk_1388);
