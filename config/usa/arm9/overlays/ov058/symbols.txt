@@ -684,7 +684,7 @@ data_ov058_02153308 kind:data(any) addr:0x021532e8
 data_ov058_02153318 kind:data(any) addr:0x021532f8
 data_ov058_02153328 kind:data(any) addr:0x02153308
 data_ov058_02153330 kind:data(any) addr:0x02153310
-data_ov058_02153328_usa kind:data(any) addr:0x02153328
+data_ov058_02153348 kind:data(any) addr:0x02153328
 data_ov058_02153330_usa kind:data(any) addr:0x02153330
 data_ov058_0215333c kind:data(any) addr:0x0215333c
 data_ov058_0215335c kind:data(any) addr:0x0215335c
@@ -707,8 +707,8 @@ __sinit_ov058_02153a54 kind:function(arm,size=0x50) addr:0x02153a54
 __sinit_ActorWhipBird.cpp kind:function(arm,size=0x80) addr:0x02153aa4
 __sinit_ov058_02153b24 kind:function(arm,size=0x50) addr:0x02153b24
 __sinit_ov058_02153b74 kind:function(arm,size=0x50) addr:0x02153b74
-__sinit_ov058_02153bc4 kind:function(arm,size=0x78) addr:0x02153bc4
-__sinit_ov058_02153c3c kind:function(arm,size=0x50) addr:0x02153c3c
+__sinit_ActorUnkTMNA.cpp kind:function(arm,size=0x78) addr:0x02153bc4
+__sinit_ActorUnkTMNC.cpp kind:function(arm,size=0x50) addr:0x02153c3c local
 __sinit_ov058_02153c8c kind:function(arm,size=0x7c) addr:0x02153c8c
 __sinit_ov058_02153d08 kind:function(arm,size=0x50) addr:0x02153d08
 __sinit_ov058_02153d58 kind:function(arm,size=0x50) addr:0x02153d58
@@ -732,8 +732,8 @@ __sinit_ov058_021540b0 kind:function(arm,size=0x50) addr:0x021540b0
 .p__sinit_ActorWhipBird.cpp kind:data(word) addr:0x02154120
 .p__sinit_ov058_02153b24 kind:data(word) addr:0x02154124
 .p__sinit_ov058_02153b74 kind:data(word) addr:0x02154128
-.p__sinit_ov058_02153bc4 kind:data(word) addr:0x0215412c
-.p__sinit_ov058_02153c3c kind:data(word) addr:0x02154130
+.p__sinit_ActorUnkTMNA.cpp kind:data(word) addr:0x0215412c
+.p__sinit_ActorUnkTMNC.cpp kind:data(word) addr:0x02154130 local
 .p__sinit_ov058_02153c8c kind:data(word) addr:0x02154134
 .p__sinit_ov058_02153d08 kind:data(word) addr:0x02154138
 .p__sinit_ov058_02153d58 kind:data(word) addr:0x0215413c
@@ -836,17 +836,13 @@ data_ov058_02155480 kind:data(any) addr:0x02155480
 data_ov058_021554e4 kind:data(any) addr:0x021554e4
 data_ov058_021554f8 kind:data(any) addr:0x021554f8
 data_ov058_0215551c kind:data(any) addr:0x0215551c
-data_ov058_02155578 kind:data(any) addr:0x02155578
-data_ov058_02155594 kind:data(any) addr:0x02155594
-data_ov058_021555dc kind:data(any) addr:0x021555dc
-data_ov058_0215562c kind:data(any) addr:0x0215562c
-data_ov058_02155640 kind:data(any) addr:0x02155640 ambiguous
-data_ov058_021556bc kind:data(any) addr:0x021556bc ambiguous
-data_ov058_021556cc kind:data(any) addr:0x021556cc ambiguous
-data_ov058_02155730 kind:data(any) addr:0x02155730 ambiguous
-data_ov058_02155748 kind:data(any) addr:0x02155748
-data_ov058_0215576c kind:data(any) addr:0x0215576c
-data_ov058_021557c8 kind:data(any) addr:0x021557c8
+_ZTV19ActorProfileUnkTMNA kind:data(any) addr:0x02155570
+data_ov058_021555b4 kind:data(any) addr:0x02155594
+data_ov058_021555fc kind:data(any) addr:0x021555dc
+_ZTV12ActorUnkTMNA kind:data(any) addr:0x02155624
+_ZTV19ActorProfileUnkTMNC kind:data(any) addr:0x02155740
+_ZTV12ActorUnkTMNC kind:data(any) addr:0x02155764
+_ZTV19data_ov058_021557c8 kind:data(any) addr:0x021557c0
 data_ov058_021557f0 kind:data(any) addr:0x021557f0
 data_ov058_021557f8 kind:data(any) addr:0x021557f8 ambiguous
 data_ov058_02155818 kind:data(any) addr:0x02155818
@@ -979,13 +975,12 @@ data_ov058_0215722c kind:bss addr:0x0215722c
 data_ov058_02157238 kind:bss addr:0x02157238
 data_ov058_02157274 kind:bss addr:0x02157274
 data_ov058_02157278 kind:bss addr:0x02157278
-data_ov058_02157284 kind:bss addr:0x02157284
-data_ov058_02157290 kind:bss addr:0x02157290
-data_ov058_021572dc kind:bss addr:0x021572dc
-data_ov058_021573b4 kind:bss addr:0x021573b4
-data_ov058_021573b8 kind:bss addr:0x021573b8
-data_ov058_021573c4 kind:bss addr:0x021573c4
-data_ov058_021573fc kind:bss addr:0x021573fc ambiguous
+_ZGVN15ProfileInstanceI19ActorProfileUnkTMNAE8sProfileE kind:bss addr:0x02157284
+data_ov058_unk kind:bss addr:0x02157290
+_ZN15ProfileInstanceI19ActorProfileUnkTMNAE8sProfileE kind:bss addr:0x021572dc
+_ZGVN15ProfileInstanceI19ActorProfileUnkTMNCE8sProfileE kind:bss addr:0x021573b4
+@10195 kind:bss addr:0x021573b8 local
+_ZN15ProfileInstanceI19ActorProfileUnkTMNCE8sProfileE kind:bss addr:0x021573c4
 data_ov058_0215749c kind:bss addr:0x0215749c
 data_ov058_021574a0 kind:bss addr:0x021574a0
 data_ov058_021574ac kind:bss addr:0x021574ac

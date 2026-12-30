@@ -9098,7 +9098,7 @@ from:0x020aec9c kind:load to:0x02157e80 module:overlays(59,60,61,62,63,64,65,67,
 from:0x020aeca0 kind:load to:0x0211b500 module:overlay(36)
 from:0x020aeca4 kind:load to:0x021596d8 module:overlays(65,69)
 from:0x020aeca8 kind:load to:0x02118fcc module:overlay(39)
-from:0x020aecac kind:load to:0x021556bc module:overlays(58,74)
+from:0x020aecac kind:load to:0x021556bc module:overlay(74)
 from:0x020aecb0 kind:load to:0x02152e2c module:overlays(29,74,76,79)
 from:0x020aecb4 kind:load to:0x020ea035 module:overlay(31)
 from:0x020aecb8 kind:load to:0x0215ed44 module:overlays(60,63,66)

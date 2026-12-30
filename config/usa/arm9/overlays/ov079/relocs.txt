@@ -517,7 +517,7 @@ from:0x021552c0 kind:load to:0x0203e93c module:main
 from:0x021552c4 kind:load to:0x021579c8 module:overlay(79)
 from:0x021552f8 kind:arm_call to:0x02155738 module:overlay(79)
 from:0x02155320 kind:arm_call to:0x01ffb6e4 module:itcm
-from:0x02155340 kind:arm_call to:0x0215562c module:overlay(79)
+from:0x02155340 kind:arm_call to:0x02155624 module:overlay(79) add:0x8
 from:0x02155350 kind:arm_call to:0x0215564c module:overlay(79)
 from:0x02155358 kind:arm_call to:0x020989c0 module:overlay(0)
 from:0x021553b4 kind:arm_call to:0x020986dc module:overlay(0)
