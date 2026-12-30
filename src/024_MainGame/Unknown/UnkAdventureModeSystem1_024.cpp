@@ -14,23 +14,23 @@ UnkAdventureModeSystem1::UnkAdventureModeSystem1(Vec2s* param1, Vec2s* param2, b
     this->mUnk_04.func_0201e874(BTN_ID_UNK_08, &local_24, &local_20, 0);
 
     if (!param3) {
-        this->mUnk_04.mUnk_10 = this->mUnk_04.mUnk_20;
-        this->mUnk_04.mUnk_14 = this->mUnk_04.mUnk_24;
-        this->mUnk_04.mUnk_04 = this->mUnk_04.mUnk_06;
-        this->mUnk_04.mUnk_0A = false;
-        this->mUnk_04.mUnk_0B = false;
-        this->mUnk_04.mUnk_0C = true;
+        this->mUnk_04.mUnk_10.x = this->mUnk_04.mUnk_20;
+        this->mUnk_04.mUnk_10.y = this->mUnk_04.mUnk_24;
+        this->mUnk_04.mUnk_04   = this->mUnk_04.mUnk_06;
+        this->mUnk_04.mUnk_0A   = false;
+        this->mUnk_04.mUnk_0B   = false;
+        this->mUnk_04.mUnk_0C   = true;
     }
 }
 
 UnkAdventureModeSystem1::UnkAdventureModeSystem1(bool param3) {
     if (!param3) {
-        this->mUnk_04.mUnk_10 = this->mUnk_04.mUnk_20;
-        this->mUnk_04.mUnk_14 = this->mUnk_04.mUnk_24;
-        this->mUnk_04.mUnk_04 = this->mUnk_04.mUnk_06;
-        this->mUnk_04.mUnk_0A = false;
-        this->mUnk_04.mUnk_0B = false;
-        this->mUnk_04.mUnk_0C = true;
+        this->mUnk_04.mUnk_10.x = this->mUnk_04.mUnk_20;
+        this->mUnk_04.mUnk_10.y = this->mUnk_04.mUnk_24;
+        this->mUnk_04.mUnk_04   = this->mUnk_04.mUnk_06;
+        this->mUnk_04.mUnk_0A   = false;
+        this->mUnk_04.mUnk_0B   = false;
+        this->mUnk_04.mUnk_0C   = true;
     }
 }
 
@@ -65,7 +65,7 @@ bool UnkAdventureModeSystem1::func_ov024_020caba4(unk32 param1) {
             break;
     }
 
-    if (this->mUnk_04.mUnk_10 == this->mUnk_04.mUnk_18 && this->mUnk_04.mUnk_14 == this->mUnk_04.mUnk_1C &&
+    if (this->mUnk_04.mUnk_10.x == this->mUnk_04.mUnk_18 && this->mUnk_04.mUnk_10.y == this->mUnk_04.mUnk_1C &&
         !this->mUnk_04.mUnk_0A) {
         return true;
     }

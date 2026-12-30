@@ -36,12 +36,12 @@ void UnkStruct_0204a110_Sub8::func_0201de24() {
 }
 
 void UnkStruct_0204a110_Sub8::func_0201e0e4() {
-    s16 sp0;
+    Vec2s sp0;
 
     if (this->mUnk_0C->mUnk_0A || this->mUnk_0C->mUnk_0B) {
         this->mUnk_0C->UpdateLogic();
         func_0201e8d4(&sp0, this->mUnk_0C);
-        data_0204a110.mUnk_E02 = -sp0;
+        data_0204a110.mUnk_E02 = -sp0.x;
     }
 }
 

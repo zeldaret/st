@@ -285,10 +285,6 @@ config.libs = [
             Object("Main/UnkStruct_0204a110_Sub7.cpp"),
             Object("Main/UnkStruct_0204a110_Sub8.cpp"),
             Object("Main/UnkSystem2_UnkSubSystem9.cpp"),
-            Object("Main/UnkSubStruct1_Base.cpp"),
-            Object("Main/UnkStruct_0204a110_Sub7_08.cpp"),
-            Object("Main/UnkSubStruct1_Derived1.cpp"),
-            Object("Main/code_0201ee68.cpp"),
             Object("Main/UnkSystem2_UnkSubSystem5_Base.cpp"),
             Object("Main/UnkSystem2_UnkSubSystem11_Derived2.cpp"),
         ]

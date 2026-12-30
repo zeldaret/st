@@ -288,7 +288,7 @@ public:
     /* 1E4 */ bool mUnk_1E4;
     /* 1E5 */ PAD(0x1E5, 0x1E8);
     /* 1E8 */ UnkSystem2_UnkSubSystem9 mUnk_1E8;
-    /* 22C */ UnkSubStruct1 mUnk_22C;
+    /* 22C */ UnkSubStruct1_Base mUnk_22C;
     /* 25C */ UnkStruct_ov000_020b504c_28_Base_25C mUnk_25C[15];
     /* 310 */ UnkStruct_ov000_020b504c_28_Base_310 mUnk_310[15];
     /* 388 */ unk32 mUnk_388;

@@ -250,7 +250,7 @@ void FileSelectOptions::func_ov019_020cce30() {
         this->mUnk_1344.mUnk_0C = true;
     }
 
-    Vec2us local_54;
+    Vec2s local_54;
     func_0201e8d4(&local_54, &this->mUnk_1344);
     this->mUnk_10A8.mPos.x = local_54.x;
     this->mUnk_10A8.mPos.y = local_54.y;
@@ -384,7 +384,7 @@ void FileSelectOptions::func_ov019_020cd16c() {
 
 void FileSelectOptions::func_ov019_020cd41c() {
     Vec2s local_40;
-    Vec2us local_3c;
+    Vec2s local_3c;
     UnkStruct_ov019_020d24c8_28_258 local_34(0x8C, 0x00);
 
     local_40.x = local_34.mPosU.x + UnkStruct_ov019_020d2170::data_ov019_020d215c.mUnk_00.x;
@@ -429,7 +429,7 @@ void FileSelectOptions::func_ov019_020cd5f8() {
 void FileSelectOptions::func_ov019_020cd614() {
     Vec2us local_34;
     Vec2s local_38;
-    Vec2us local_3c;
+    Vec2s local_3c;
     Vec2us local_40;
     Vec2us local_44;
 
@@ -476,7 +476,7 @@ void FileSelectOptions::func_ov019_020cd788() {
 
 void FileSelectOptions::func_ov019_020cd7f8() {
     switch (data_0204a110.func_01ff9b50()) {
-        case BTN_ID_RETURN:
+        case BTN_ID_RETURN: {
             SaveFile_00000_2600_Data* pSaveSub17 = gSaveManager.GetSaveSlot(this->mUnk_0024.mSaveSlotIndex)->Get2600Ptr();
             data_0204a110.mUnk_000               = pSaveSub17->unk_02;
             data_ov000_020b504c.mUnk_030         = pSaveSub17->unk_00;
@@ -484,6 +484,7 @@ void FileSelectOptions::func_ov019_020cd7f8() {
             data_0204a088->func_ov000_020611fc(0);
             data_ov000_020b5214.func_ov000_0206db44(0x2E);
             break;
+        }
         case BTN_ID_FILE_SELECT_MIC_TEST:
             this->func_ov019_020cde8c(FSOptionsState_OptionsToMicTest);
             data_ov000_020b5214.func_ov000_0206db44(0x2C);

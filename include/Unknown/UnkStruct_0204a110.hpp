@@ -198,33 +198,6 @@ public:
     };
 };
 
-class UnkStruct_0204a110_Sub7_08 : public UnkSubStruct1_Base {
-public:
-    /* 00 (vtable) */
-    /* 0B */ PAD(0x20, 0x30);
-    /* 30 */
-
-    UnkStruct_0204a110_Sub7_08();
-
-    // data_0204431c vtable
-    /* 00 */ virtual void vfunc_00();
-    /* 04 */ virtual void vfunc_04();
-    /* 08 */ virtual void vfunc_08();
-
-    fx32 func_0201ec30();
-    void func_0201ebf8(unk32 param1, unk32 param2, unk32 param3, unk32 param4);
-
-    void Subprocess1_UnkValueSets() {
-        this->mUnk_10 = this->mUnk_18;
-    }
-
-    void Subprocess2_UnkValueSets() {
-        this->mUnk_10 = this->mUnk_14;
-    }
-
-    UnkSubStruct1_Methods;
-};
-
 extern MtxFx22 data_027e0120;
 
 #define UnkSetBG0Offset(param1, doSub)     \

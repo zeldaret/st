@@ -311,22 +311,12 @@ src/Main/UnkStruct_0204a110_Sub8.cpp:
     .text       start:0x0201de24 end:0x0201e6d0
 
 src/Main/UnkSystem2_UnkSubSystem9.cpp:
-    .text       start:0x0201e6d0 end:0x0201e9b4
-
-src/Main/UnkSubStruct1_Base.cpp:
-    .text       start:0x0201e9b4 end:0x0201eb4c
-
-src/Main/UnkStruct_0204a110_Sub7_08.cpp:
-    .text       start:0x0201eb4c end:0x0201ecd0
-
-src/Main/UnkSubStruct1_Derived1.cpp:
-    .text       start:0x0201ecd0 end:0x0201ee68
-
-src/Main/code_0201ee68.cpp:
-    .text       start:0x0201ee68 end:0x0201f1e8
+    complete
+    .text       start:0x0201e6d0 end:0x0201f244
+    .data       start:0x020442bc end:0x0204437c
 
 src/Main/UnkSystem2_UnkSubSystem5_Base.cpp:
-    .text       start:0x0201f1e8 end:0x0201f640
+    .text       start:0x0201f244 end:0x0201f640
 
 src/Main/UnkSystem2_UnkSubSystem11_Derived2.cpp:
     .text       start:0x0201f640 end:0x0201fca0
