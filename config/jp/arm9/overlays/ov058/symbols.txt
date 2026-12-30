@@ -434,23 +434,23 @@ _ZN12ActorUnkBSTG19func_ov058_0214d79cEv kind:function(arm,size=0x34) addr:0x021
 _ZN12ActorUnkBSTGD1Ev kind:function(arm,size=0x14) addr:0x0214f414
 _ZN12ActorUnkBSTGD0Ev kind:function(arm,size=0x1c) addr:0x0214f428
 _ZN19ActorProfileUnkBSTGD1Ev kind:function(arm,size=0x14) addr:0x0214f444
-_ZN19ActorProfileUnkTMNA10GetProfileEv kind:function(arm,size=0xc) addr:0x0214f458
-_ZN19ActorProfileUnkTMNA6CreateEv kind:function(arm,size=0x24) addr:0x0214f464
-_ZN19ActorProfileUnkTMNAC1Ev kind:function(arm,size=0x68) addr:0x0214f488
-_ZN12ActorUnkTMNAC1Ev kind:function(arm,size=0x140) addr:0x0214f4f0
-_ZN12ActorUnkTMNA5SetupEv kind:function(arm,size=0xbc) addr:0x0214f630
-_ZN12ActorUnkTMNA6UpdateEv kind:function(arm,size=0xc) addr:0x0214f6ec
-_ZN12ActorUnkTMNA8vfunc_7CEi kind:function(arm,size=0x20) addr:0x0214f6f8
-_ZN12ActorUnkTMNA8vfunc_80Eiii kind:function(arm,size=0x94) addr:0x0214f718
-_ZN12ActorUnkTMNA8vfunc_9CEv kind:function(arm,size=0x60) addr:0x0214f7ac
-_ZN12ActorUnkTMNA8vfunc_A0Ev kind:function(arm,size=0x1c) addr:0x0214f80c
-_ZN12ActorUnkTMNA8vfunc_5CEii kind:function(arm,size=0x4c) addr:0x0214f828
-_ZN12ActorUnkTMNA9vfunc_110Ev kind:function(arm,size=0xf8) addr:0x0214f874
-_ZN12ActorUnkTMNAD1Ev kind:function(arm,size=0x28) addr:0x0214f96c
-_ZN12ActorUnkTMNAD0Ev kind:function(arm,size=0x30) addr:0x0214f994
-_ZN16ActorUnkTMNA_UnkD1Ev kind:function(arm,size=0x20) addr:0x0214f9c4
-_ZN37ActorUnkTMNA_UnkStruct_0204a060_Base2D1Ev kind:function(arm,size=0x14) addr:0x0214f9e4
-_ZN19ActorProfileUnkTMNAD1Ev kind:function(arm,size=0x14) addr:0x0214f9f8
+_ZN18ActorProfileFerrus10GetProfileEv kind:function(arm,size=0xc) addr:0x0214f458
+_ZN18ActorProfileFerrus6CreateEv kind:function(arm,size=0x24) addr:0x0214f464
+_ZN18ActorProfileFerrusC1Ev kind:function(arm,size=0x68) addr:0x0214f488
+_ZN11ActorFerrusC1Ev kind:function(arm,size=0x140) addr:0x0214f4f0
+_ZN11ActorFerrus5SetupEv kind:function(arm,size=0xbc) addr:0x0214f630
+_ZN11ActorFerrus6UpdateEv kind:function(arm,size=0xc) addr:0x0214f6ec
+_ZN11ActorFerrus8vfunc_7CEi kind:function(arm,size=0x20) addr:0x0214f6f8
+_ZN11ActorFerrus8vfunc_80Eiii kind:function(arm,size=0x94) addr:0x0214f718
+_ZN11ActorFerrus8vfunc_9CEv kind:function(arm,size=0x60) addr:0x0214f7ac
+_ZN11ActorFerrus8vfunc_A0Ev kind:function(arm,size=0x1c) addr:0x0214f80c
+_ZN11ActorFerrus8vfunc_5CEii kind:function(arm,size=0x4c) addr:0x0214f828
+_ZN11ActorFerrus9vfunc_110Ev kind:function(arm,size=0xf8) addr:0x0214f874
+_ZN11ActorFerrusD1Ev kind:function(arm,size=0x28) addr:0x0214f96c
+_ZN11ActorFerrusD0Ev kind:function(arm,size=0x30) addr:0x0214f994
+_ZN15ActorFerrus_UnkD1Ev kind:function(arm,size=0x20) addr:0x0214f9c4
+_ZN36ActorFerrus_UnkStruct_0204a060_Base2D1Ev kind:function(arm,size=0x14) addr:0x0214f9e4
+_ZN18ActorProfileFerrusD1Ev kind:function(arm,size=0x14) addr:0x0214f9f8
 _ZN19ActorProfileUnkTMNC10GetProfileEv kind:function(arm,size=0xc) addr:0x0214fa0c
 _ZN19ActorProfileUnkTMNC6CreateEv kind:function(arm,size=0x24) addr:0x0214fa18
 _ZN19ActorProfileUnkTMNCC1Ev kind:function(arm,size=0x44) addr:0x0214fa3c
@@ -648,8 +648,8 @@ func_ov058_02152b44 kind:function(arm,size=0x24) addr:0x02154880
 func_ov058_02152b68 kind:function(arm,size=0x20) addr:0x021548a4
 func_ov058_02152b88 kind:function(arm,size=0x18) addr:0x021548c4
 func_ov058_02152ba0 kind:function(arm,size=0x18) addr:0x021548dc
-_ZN16ActorUnkTMNA_UnkC1Ev kind:function(arm,size=0x5c) addr:0x021548f4
-_ZN16ActorUnkTMNA_Unk19func_ov058_02152c14Ei kind:function(arm,size=0x30) addr:0x02154950
+_ZN15ActorFerrus_UnkC1Ev kind:function(arm,size=0x5c) addr:0x021548f4
+_ZN15ActorFerrus_Unk19func_ov058_02152c14Ei kind:function(arm,size=0x30) addr:0x02154950
 func_ov058_02152c44 kind:function(arm,size=0x1c) addr:0x02154980
 func_ov058_02152c60 kind:function(arm,size=0x2c) addr:0x0215499c
 func_ov058_02152c8c kind:function(arm,size=0x6c) addr:0x021549c8
@@ -709,7 +709,7 @@ __sinit_ActorUnkFBSC.cpp kind:function(arm,size=0x50) addr:0x021557b4
 __sinit_ActorWhipBird.cpp kind:function(arm,size=0x80) addr:0x02155804
 __sinit_ActorUnkWPCH.cpp kind:function(arm,size=0x50) addr:0x02155884
 __sinit_ActorUnkBSTG.cpp kind:function(arm,size=0x50) addr:0x021558d4
-__sinit_ActorUnkTMNA.cpp kind:function(arm,size=0x78) addr:0x02155924
+__sinit_ActorFerrus.cpp kind:function(arm,size=0x78) addr:0x02155924
 __sinit_ActorUnkTMNC.cpp kind:function(arm,size=0x50) addr:0x0215599c local
 __sinit_MapObjectUnkTREE.cpp kind:function(arm,size=0x7c) addr:0x021559ec
 __sinit_MapObjectUnkLEVS.cpp kind:function(arm,size=0x50) addr:0x02155a68
@@ -734,7 +734,7 @@ __sinit_MapObjectUnkSWCB.cpp kind:function(arm,size=0x50) addr:0x02155e10
 .p__sinit_ActorWhipBird.cpp kind:data(word) addr:0x02155e80
 .p__sinit_ActorUnkWPCH.cpp kind:data(word) addr:0x02155e84
 .p__sinit_ActorUnkBSTG.cpp kind:data(word) addr:0x02155e88
-.p__sinit_ActorUnkTMNA.cpp kind:data(word) addr:0x02155e8c
+.p__sinit_ActorFerrus.cpp kind:data(word) addr:0x02155e8c
 .p__sinit_ActorUnkTMNC.cpp kind:data(word) addr:0x02155e90 local
 .p__sinit_MapObjectUnkTREE.cpp kind:data(word) addr:0x02155e94
 .p__sinit_MapObjectUnkLEVS.cpp kind:data(word) addr:0x02155e98
@@ -838,10 +838,10 @@ data_ov058_02157244 kind:data(any) addr:0x02157244
 _ZTV19data_ov058_02157250 kind:data(any) addr:0x02157250
 _ZTV19data_ov058_02157274 kind:data(any) addr:0x02157274
 data_ov058_021572d0 kind:data(any) addr:0x021572d0 ambiguous
-_ZTV19ActorProfileUnkTMNA kind:data(any) addr:0x021572d0
+_ZTV18ActorProfileFerrus kind:data(any) addr:0x021572d0
 data_ov058_021555fc kind:data(any) addr:0x021572f4
 data_ov058_021555b4 kind:data(any) addr:0x0215733c
-_ZTV12ActorUnkTMNA kind:data(any) addr:0x02157384
+_ZTV11ActorFerrus kind:data(any) addr:0x02157384
 _ZTV19ActorProfileUnkTMNC kind:data(any) addr:0x021574a0
 _ZTV12ActorUnkTMNC kind:data(any) addr:0x021574c4
 _ZTV19data_ov058_02157528 kind:data(any) addr:0x02157520
@@ -983,9 +983,9 @@ data_ov058_02158f9c kind:bss addr:0x02158f9c ambiguous
 data_ov058_02158fd4 kind:bss addr:0x02158fd4
 data_ov058_02158fd8 kind:bss addr:0x02158fd8
 data_ov058_02158fdc kind:bss addr:0x02158fdc ambiguous
-_ZGVN15ProfileInstanceI19ActorProfileUnkTMNAE8sProfileE kind:bss addr:0x02158fe4
+_ZGVN15ProfileInstanceI18ActorProfileFerrusE8sProfileE kind:bss addr:0x02158fe4
 data_ov058_unk kind:bss addr:0x02158ff0
-_ZN15ProfileInstanceI19ActorProfileUnkTMNAE8sProfileE kind:bss addr:0x0215903c
+_ZN15ProfileInstanceI18ActorProfileFerrusE8sProfileE kind:bss addr:0x0215903c
 _ZGVN15ProfileInstanceI19ActorProfileUnkTMNCE8sProfileE kind:bss addr:0x02159114
 @10195 kind:bss addr:0x02159118 local
 _ZN15ProfileInstanceI19ActorProfileUnkTMNCE8sProfileE kind:bss addr:0x02159124

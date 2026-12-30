@@ -1,17 +1,17 @@
-#include "Actor/ActorUnkTMNA.hpp"
+#include "Actor/ActorFerrus.hpp"
 #include "System/SysNew.hpp"
 #include "Unknown/UnkStruct_027e09a8.hpp"
 #include "Unknown/UnkStruct_027e09b8.hpp"
 
-static ActorUnkTMNA_Unk data_ov058_unk = ActorUnkTMNA_Unk();
+static ActorFerrus_Unk data_ov058_unk = ActorFerrus_Unk();
 
-DECL_PROFILE(ActorProfileUnkTMNA);
+DECL_PROFILE(ActorProfileFerrus);
 
-Actor* ActorProfileUnkTMNA::Create() {
-    return new(HeapIndex_Actor) ActorUnkTMNA();
+Actor* ActorProfileFerrus::Create() {
+    return new(HeapIndex_Actor) ActorFerrus();
 }
 
-ActorProfileUnkTMNA::ActorProfileUnkTMNA() :
+ActorProfileFerrus::ActorProfileFerrus() :
     ActorProfile_Derived1(ActorId_TMNA) {
     this->mUnk_04.Init(FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.5f), FX_F32_TO_FX32(0.0f), 0x99A);
     this->mUnk_1C = 0x1333;
@@ -45,9 +45,9 @@ static G3d_AnimTag data_ov058_021555fc[] = {
 };
 #endif
 
-ActorUnkTMNA::ActorUnkTMNA() :
-    ActorKenzo_Base(&this->mUnk_24C, GET_PROFILE(ActorProfileUnkTMNA)->vfunc_04()),
-    mUnk_24C(NNS_G3dGetMdl(GET_PROFILE(ActorProfileUnkTMNA)->vfunc_04()->mUnk_50)) {
+ActorFerrus::ActorFerrus() :
+    ActorKenzo_Base(&this->mUnk_24C, GET_PROFILE(ActorProfileFerrus)->vfunc_04()),
+    mUnk_24C(NNS_G3dGetMdl(GET_PROFILE(ActorProfileFerrus)->vfunc_04()->mUnk_50)) {
     if (data_027e09a4->IsIcySpring()) {
         this->mUnk_0B8 = data_ov058_021555b4;
     } else {
@@ -64,7 +64,7 @@ static inline AdventureFlag GetFerrusBoardFlag() {
     return AdventureFlag_FerrusBoardsTrainToOutset;
 }
 
-void ActorUnkTMNA::Setup() {
+void ActorFerrus::Setup() {
     if (!GET_FLAG(this->mFlags, ActorFlag_Alive)) {
         return;
     }
@@ -82,11 +82,11 @@ void ActorUnkTMNA::Setup() {
     this->Actor_Derived1::Setup();
 }
 
-void ActorUnkTMNA::Update() {
+void ActorFerrus::Update() {
     this->ActorCharacter::Update();
 }
 
-unk32 ActorUnkTMNA::vfunc_7C(unk32 param1) {
+unk32 ActorFerrus::vfunc_7C(unk32 param1) {
     unk32 param = 0x0;
     if (param1 == 0x1) {
         param = 0x1;
@@ -95,7 +95,7 @@ unk32 ActorUnkTMNA::vfunc_7C(unk32 param1) {
 }
 
 // non-matching : use guard variable instead of data_ov058_unk
-s16 ActorUnkTMNA::vfunc_80(unk32 param1, unk32 param2, unk32 param3) {
+s16 ActorFerrus::vfunc_80(unk32 param1, unk32 param2, unk32 param3) {
 #pragma unused(param3)
     unk32 params = (u16) ((u8) (param1 + 1) | param2 << 8);
     if (params != 0x201) {
@@ -117,7 +117,7 @@ s16 ActorUnkTMNA::vfunc_80(unk32 param1, unk32 param2, unk32 param3) {
     return 0x0;
 }
 
-bool ActorUnkTMNA::vfunc_9C() {
+bool ActorFerrus::vfunc_9C() {
     ActorId actorId;
     PassengerManager* passengerManager = gpPassengerManager;
     if (!data_027e09b8->HasAdventureFlag(AdventureFlag_GotFerrusToOutsetVillage)) {
@@ -132,12 +132,12 @@ bool ActorUnkTMNA::vfunc_9C() {
     return true;
 }
 
-unk32 ActorUnkTMNA::vfunc_A0() {
+unk32 ActorFerrus::vfunc_A0() {
     gpPassengerManager->TryResetAtDestination();
     return 0x1;
 }
 
-bool ActorUnkTMNA::vfunc_5C(unk32 param1, unk32 param2) {
+bool ActorFerrus::vfunc_5C(unk32 param1, unk32 param2) {
     bool superRet = this->Actor_Derived1::vfunc_5C(param1, param2);
 
     if (superRet) {
@@ -152,7 +152,7 @@ bool ActorUnkTMNA::vfunc_5C(unk32 param1, unk32 param2) {
 
 #if IS_JP
 // non-matching
-void ActorUnkTMNA::vfunc_110() {
+void ActorFerrus::vfunc_110() {
     bool execLoop = data_027e09a4->IsAbodaVillage() && data_027e09a4->func_ov000_02070560()->roomIndex == 0xB;
 
     if (execLoop) {

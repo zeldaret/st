@@ -76,7 +76,7 @@ src/058_Field/Actor/ActorUnkBSTG.cpp:
     .ctor       start:0x02154148 end:0x0215414c
     .bss        start:0x02157248 end:0x02157294
 
-src/058_Field/Actor/ActorUnkTMNA.cpp:
+src/058_Field/Actor/ActorFerrus.cpp:
     .text       start:0x0214d814 end:0x0214dcd0
     .init       start:0x02153be4 end:0x02153c5c
     .ctor       start:0x0215414c end:0x02154150

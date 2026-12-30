@@ -7,32 +7,32 @@
 #include "global.h"
 #include "types.h"
 
-class ActorUnkTMNA_UnkStruct_0204a060_Base2 : public UnkStruct_0204a060_Base2 {
+class ActorFerrus_UnkStruct_0204a060_Base2 : public UnkStruct_0204a060_Base2 {
 public:
     /* 00 (base) */
     /* 18 */
 };
 
-class ActorUnkTMNA_Unk : public FileSelectManager_UnkDrawBase {
+class ActorFerrus_Unk : public FileSelectManager_UnkDrawBase {
 public:
     /* 00 (base) */
     /* 0C */ PAD(0x0C, 0x10);
     /* 10 */ unk32 mUnk_10;
-    /* 14 */ ActorUnkTMNA_UnkStruct_0204a060_Base2 mUnk_14;
+    /* 14 */ ActorFerrus_UnkStruct_0204a060_Base2 mUnk_14;
 
-    ActorUnkTMNA_Unk();
+    ActorFerrus_Unk();
 
     unk32 func_ov058_02152c14(unk32 param1);
 };
 
-class ActorUnkTMNA : public ActorKenzo_Base {
+class ActorFerrus : public ActorKenzo_Base {
 public:
     /* 000 (base) */
     /* 24C */ ModelRender_ov000_020b4d64 mUnk_24C;
     /* 2AC */ PAD(0x2AC, 0x2BC);
     /* 2BC */
 
-    ActorUnkTMNA();
+    ActorFerrus();
 
     /* 01C */ virtual void Setup() override;
     /* 020 */ virtual void Update() override;
@@ -46,13 +46,13 @@ public:
 #endif
 };
 
-class ActorProfileUnkTMNA : public ActorProfile_Derived1 {
+class ActorProfileFerrus : public ActorProfile_Derived1 {
 public:
     /* 00 (base) */
 
-    ActorProfileUnkTMNA();
+    ActorProfileFerrus();
 
     /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkTMNA* GetProfile();
+    static ActorProfileFerrus* GetProfile();
 };
