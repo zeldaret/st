@@ -50,6 +50,7 @@ extern MtxFx43 data_ov094_021761b8; // = {0x917, 0x918, 0x919, 0x91A, 0x91B, 0x9
 
 MapObjectUnkWDST* data_ov094_021793e8;
 
+// non-matching: data ordering is wrong and sinit operations don't fully match
 const VecFx32Cpp data_ov094_02178218(0x10006, 0x10009, 0x10002);
 const VecFx32Cpp data_ov094_02178224(FX32_ONE, 0, FX32_ONE);
 
@@ -467,6 +468,7 @@ void MapObjectUnkWDST::func_ov094_021728a4(void) {
     }
 }
 
+// non-matching (instruction order at FX_Atan2Idx)
 void MapObjectUnkWDST::func_ov094_02172930(void) {
     if (mUnk_B4 != MapObjectUnkWDSTState_9) {
         return;
@@ -546,7 +548,7 @@ void MapObjectUnkWDST::vfunc2_00(unk32* param1) {
     mUnk_EE.Set(0, -1);
 }
 
-// non-matching (weird operation on profile guard + store function pointer inside a vecfx32 on the stack?)
+// non-matching (store function pointer inside a vecfx32 on the stack?)
 unk32 MapObjectUnkWDST::vfunc_28(PlayerType playerType, unk32 param2, unk32 param3) {
 #pragma unused(playerType, param2, param3)
     ActorUnk_vfunc_B0 actorVfuncB0;
