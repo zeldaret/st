@@ -120,13 +120,13 @@ src/094_Land2/MapObject/MapObjectUnkWDST.cpp:
     .init       start:0x02176d84 end:0x02176e0c
     .ctor       start:0x02177088 end:0x0217708c
     .data       start:0x021783f8 end:0x021784e4
-    .bss        start:0x021795c4 end:0x02179718
+    .bss        start:0x021795c4 end:0x021796cc
 
 src/094_Land2/MapObject/MapObjectUnkICEB.cpp:
     .text       start:0x02173b30 end:0x02174afc
     .init       start:0x02176e0c end:0x02176ed8
     .ctor       start:0x0217708c end:0x02177090
-    .bss        start:0x02179718 end:0x021798ec
+    .bss        start:0x021796cc end:0x021798ec
 
 src/094_Land2/MapObject/MapObjectUnkBRGW.cpp:
     .text       start:0x02174afc end:0x02175094
