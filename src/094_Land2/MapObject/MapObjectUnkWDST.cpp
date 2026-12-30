@@ -544,7 +544,7 @@ void MapObjectUnkWDST::vfunc2_00(unk32* param1) {
     mUnk_E8    = val1;
     mUnk_E4    = val2;
     mUnk_EC    = gRandom.Next32(6) + 5;
-    mUnk_EE.Set(0, -1);
+    mUnk_EE.Reset();
 }
 
 unk32 MapObjectUnkWDST::vfunc_28(PlayerType playerType, unk32 param2, unk32 param3) {
@@ -568,7 +568,7 @@ unk32 MapObjectUnkWDST::vfunc_28(PlayerType playerType, unk32 param2, unk32 para
 // non-matching (regalloc in FX_Atan2idx call)
 void MapObjectUnkWDST::func_ov094_02172c94(MapObjectUnkWDSTState param1) {
     mUnk_B4 = param1;
-    mUnk_BC.Set(0, -1);
+    mUnk_BC.Reset();
     VecFx32_Reset(&mUnk_FC);
 
     switch (param1) {
