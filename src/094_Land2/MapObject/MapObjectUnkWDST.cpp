@@ -42,12 +42,13 @@
 #include "nns/g3d/g3d.h"
 #include "profile.hpp"
 
-extern MapObjectUnkWDST* data_ov094_021793e8;
 extern unk32 data_ov094_021761a4[5]; // = {0x8F, 0x91, 0x93, 0x95, 0x97};
 extern u16 data_ov094_02176190[5];   // = {0x46, 0x55, 0x5C, 0x8A, 0x78};
 extern u16 data_ov094_0217619a[5];   // = {0xC8, 0xD9, 0xD5, 0x14C, 0xF0};
 extern MtxFx43 data_ov094_021761b8; // = {0x917, 0x918, 0x919, 0x91A, 0x91B, 0x91C, 0x91D, 0x91E, 0x91F, 0x920, 0x921, 0x922};//
                                     // MtxFx43 to enable batch copy of 12 elements
+
+MapObjectUnkWDST* data_ov094_021793e8;
 
 const VecFx32Cpp data_ov094_02178218(0x10006, 0x10009, 0x10002);
 const VecFx32Cpp data_ov094_02178224(FX32_ONE, 0, FX32_ONE);
