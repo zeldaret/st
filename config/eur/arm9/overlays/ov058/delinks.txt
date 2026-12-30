@@ -74,25 +74,28 @@ src/058_Field/Actor/ActorUnkBSTG.cpp:
     .text       start:0x0214d71c end:0x0214d814
     .init       start:0x02153b94 end:0x02153be4
     .ctor       start:0x02154148 end:0x0215414c
-    .bss        start:0x02157248 end:0x021572a4
+    .bss        start:0x02157248 end:0x02157294
 
-src/058_Field/Actor/ActorUnkTMNA.cpp:
+src/058_Field/Actor/ActorFerrus.cpp:
     .text       start:0x0214d814 end:0x0214dcd0
     .init       start:0x02153be4 end:0x02153c5c
     .ctor       start:0x0215414c end:0x02154150
-    .bss        start:0x021572a4 end:0x021573d4
+    .data       start:0x02155590 end:0x02155760
+    .bss        start:0x02157294 end:0x021573d4
 
-src/058_Field/Actor/ActorUnkTMNC.cpp:
+src/058_Field/Actor/ActorFerrusCamera.cpp:
+    complete
     .text       start:0x0214dcd0 end:0x0214df5c
     .init       start:0x02153c5c end:0x02153cac
     .ctor       start:0x02154150 end:0x02154154
-    .bss        start:0x021573d4 end:0x021574cc
+    .data       start:0x02155760 end:0x021557e0
+    .bss        start:0x021573d4 end:0x021574bc
 
 src/058_Field/MapObject/MapObjectUnkTREE.cpp:
     .text       start:0x0214df5c end:0x0214e4bc
     .init       start:0x02153cac end:0x02153d28
     .ctor       start:0x02154154 end:0x02154158
-    .bss        start:0x021574cc end:0x02157574
+    .bss        start:0x021574bc end:0x02157574
 
 src/058_Field/MapObject/MapObjectUnkLEVS.cpp:
     .text       start:0x0214e508 end:0x0214ea70

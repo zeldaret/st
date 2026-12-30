@@ -4,6 +4,7 @@
 
 #include "Actor/Actor.hpp"
 #include "Actor/ActorProfile.hpp"
+#include "Unknown/Common.hpp"
 #include "global.h"
 #include "types.h"
 
@@ -15,6 +16,10 @@ public:
     /* 04 */ virtual bool vfunc_04() override;
     /* 08 */ virtual bool vfunc_08() override;
     /* 0C */ virtual bool vfunc_0C(VecFx32* param1) override;
+};
+
+class UnkStruct_ov094_02169494 : public UnkSystem7 {
+public:
 };
 
 class ActorUnkVLCR : public Actor {

@@ -28,9 +28,9 @@ src/Main/System/SysFault.cpp:
 src/Main/Game/Game.cpp:
     complete
     .text       start:0x02013184 end:0x02013768
-    .bss        start:0x020499fc end:0x02049af4
     .init       start:0x0203d878 end:0x0203d8c8
     .ctor       start:0x020431a0 end:0x020431a4
+    .bss        start:0x020499fc end:0x02049af4
 
 src/Main/Player/TouchControl.cpp:
     complete
@@ -39,11 +39,11 @@ src/Main/Player/TouchControl.cpp:
 src/Main/System/OverlayManager.cpp:
     complete
     .text       start:0x020147a8 end:0x02014a10
-    .bss        start:0x02049b80 end:0x02049b88
-    .ctor       start:0x020431b0 end:0x020431b4
     .init       start:0x0203d964 end:0x0203d980
     .rodata     start:0x0203e0c0 end:0x0203e288
+    .ctor       start:0x020431b0 end:0x020431b4
     .data       start:0x02043e30 end:0x02043e78
+    .bss        start:0x02049b80 end:0x02049b88
 
 src/Main/Files/FileLoader.cpp:
     complete

@@ -6,6 +6,7 @@
 #include "Map/MapObjectId.hpp"
 #include "Physics/Capsule.hpp"
 #include "Physics/Cylinder.hpp"
+#include "Save/AdventureFlags.hpp"
 #include "System/SysNew.hpp"
 #include "types.h"
 
@@ -228,6 +229,8 @@ void func_ov000_0205f6e4(VecFx32*, VecFx32*);
 bool func_ov000_0205f7d4(VecFx32*, VecFx32*, VecFx32*);
 void func_ov000_0205f8e8(Sphere*, MtxFx33*);
 void func_ov000_02062e44(Vec2s* param1, void* param2);
+void func_ov000_02065f14(void*, unk32, unk32);
+void func_ov000_02065f44(void*, unk32, unk32);
 void* func_ov000_02066294();
 unk32 func_ov000_02068504(int);
 void func_ov000_02072344(u16*, UnkStruct_027e09ac_14*);
@@ -385,7 +388,12 @@ void func_ov031_0210b0e4(Vec2bCpp, unk32);
 void func_ov034_02121de4(void*);
 
 // overlay 40
-void func_ov040_0212bab4(unk32); // might be in Actor class or one of its subclasses
+void func_ov040_0212bab4(AdventureFlag); // might be in Actor class or one of its subclasses
+
+struct UnkStruct_ov040_0212be1c {
+    /* 00 */ u8 mUnk_00;
+};
+extern "C" SceneIndex func_ov040_0212be1c(ActorId, UnkStruct_ov040_0212be1c*);
 
 // overlay 70
 UnkStruct_ov070_0214dc74* func_ov070_02143fe4(int index);

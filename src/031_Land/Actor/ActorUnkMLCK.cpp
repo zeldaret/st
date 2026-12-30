@@ -3,6 +3,7 @@
 
 #include "Actor/ActorManager.hpp"
 #include "MainGame/AdventureMode.hpp"
+#include "MainGame/MiscAdvManager.hpp"
 #include "System/SysNew.hpp"
 #include "Unknown/UnkStruct_0204a088.hpp"
 #include "Unknown/UnkStruct_027e09b8.hpp"
@@ -11,6 +12,7 @@
 #include "Unknown/UnkStruct_ov000_020b3000.hpp"
 #include "Unknown/UnkStruct_ov000_020b51b8.hpp"
 #include "Unknown/UnkStruct_ov000_020b52e8.hpp"
+#include "flags.h"
 #include "global.h"
 #include "nitro/math.h"
 
@@ -59,7 +61,7 @@ bool ActorUnkMLCK::Init(unk32 param1) {
     data_0204a088->func_ov000_020611dc(this, 0x09);
 
     bool var1 = true;
-    if (!((u16) gpMiscAdvManager->mSongs & (1 << this->mUnk_B8))) {
+    if (!GET_FLAG2(gpMiscAdvManager->mSongs, mUnk_B8)) {
         var1 = false;
     }
 
@@ -213,7 +215,7 @@ void ActorUnkMLCK::func_ov031_020fb11c() {
     this->vfunc_64(0x0);
 
     for (ActorUnkMLCK_A0** ptr = this->mUnk_A0; ptr != this->mUnk_B4; ptr++) {
-        (*ptr)->vfunc_08();
+        (*ptr)->vfunc4_08();
     }
 }
 

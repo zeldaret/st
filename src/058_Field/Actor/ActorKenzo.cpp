@@ -139,7 +139,7 @@ void ActorKenzo::Setup() {
     if (GET_FLAG(data_027e09b8->mAdventureFlags, AdventureFlag_KenzoBoardsTrainToBuildFence) &&
         this->Actor_Derived1::func_ov000_020a8db0()) {
         if (this->mUnk_5C.mUnk_18[0] == 0x3 && this->mUnk_5C.mUnk_1A[0] == 0x1E4 && !this->func_ov058_0214885c()) {
-            func_ov040_0212bab4(0x1E4);
+            func_ov040_0212bab4(AdventureFlag_KenzoBoardsTrainToBuildFence);
 
             UNSET_FLAG(this->mFlags, ActorFlag_Alive);
         }

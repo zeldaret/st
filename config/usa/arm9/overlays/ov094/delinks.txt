@@ -116,16 +116,17 @@ src/094_Land2/MapObject/MapObjectUnkCLMN.cpp:
     .bss        start:0x021792c0 end:0x021793c4
 
 src/094_Land2/MapObject/MapObjectUnkWDST.cpp:
-    .text       start:0x021719b8 end:0x021738b8
+    .text       start:0x021719b8 end:0x02173948
     .init       start:0x02176b9c end:0x02176c24
     .ctor       start:0x02176ea0 end:0x02176ea4
-    .bss        start:0x021793c4 end:0x02179518
+    .data       start:0x021781f8 end:0x021782e4
+    .bss        start:0x021793c4 end:0x021794cc
 
 src/094_Land2/MapObject/MapObjectUnkICEB.cpp:
     .text       start:0x02173948 end:0x02174914
     .init       start:0x02176c24 end:0x02176cf0
     .ctor       start:0x02176ea4 end:0x02176ea8
-    .bss        start:0x02179518 end:0x021796ec
+    .bss        start:0x021794cc end:0x021796ec
 
 src/094_Land2/MapObject/MapObjectUnkBRGW.cpp:
     .text       start:0x02174914 end:0x02174eac

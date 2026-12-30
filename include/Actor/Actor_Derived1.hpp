@@ -1,10 +1,12 @@
 #pragma once
 
 #include "Actor.hpp"
+#include "Game/Game.hpp"
 #include "Physics/Sphere.hpp"
 #include "Render/ModelRender.hpp"
 #include "Unknown/Common.hpp"
 #include "Unknown/UnkStruct_027e0960.hpp"
+#include "nitro/types.h"
 #include "types.h"
 
 class UnkStruct_ov000_020b31f0;
@@ -30,7 +32,8 @@ public:
     /* 30 */ unk16 mUnk_30;
     /* 32 */ unk16 mUnk_32;
     /* 34 */ VecFx32 mUnk_34;
-    /* 40 */ VecFx32 mUnk_40;
+    /* 40 */ GameUnkCallback3 mUnk_40;
+    /* 44 */ PAD(0x44, 0x4C);
     /* 4C */
 
     ActorUnk_vfunc_B0();

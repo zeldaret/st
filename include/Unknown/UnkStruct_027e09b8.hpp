@@ -165,8 +165,8 @@ public:
     bool func_01ffd420();
 
     // overlay 0
-    unk32 func_ov000_020732ec(unk32 param1); //! TODO: is param1 `PlayerType`?
-    unk32 func_ov000_020732fc(unk32 param1); //! TODO: is param1 `PlayerType`?
+    unk32 func_ov000_020732ec(unk32 param1); //! TODO: is param1 `PlayerType`? (supported by MapObj WDST)
+    unk32 func_ov000_020732fc(unk32 param1); //! TODO: is param1 `PlayerType`? (supported by MapObj WDST)
     bool func_ov000_020732dc(unk32 param1);
     unk32 func_ov000_0207330c();
     void func_ov000_0207332c();
