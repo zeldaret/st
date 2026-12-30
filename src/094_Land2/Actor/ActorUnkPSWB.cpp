@@ -583,7 +583,7 @@ void ActorUnkPSWB::func_ov094_02167688(void) {
     }
 }
 
-// matched (empty)
+// matching (empty)
 void ActorUnkPSWB::vfunc_6C(void) {}
 
 void ActorUnkPSWB::func_ov094_021676f4(void) {

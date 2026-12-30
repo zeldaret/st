@@ -60,6 +60,15 @@ enum StampType_ {
     /*  20 */ StampType_Max              = 20,
 };
 
+typedef u16 SongFlag;
+enum SongFlag_ {
+    SongFlag_Awakening = FLAG(0, 0),
+    SongFlag_Healing   = FLAG(0, 1),
+    SongFlag_Birds     = FLAG(0, 2),
+    SongFlag_Light     = FLAG(0, 3),
+    SongFlag_Discovery = FLAG(0, 4),
+};
+
 class MiscAdvManager : public AutoInstance<MiscAdvManager> {
 public:
     /* 00 */ Date mStampDates[StampType_Max];

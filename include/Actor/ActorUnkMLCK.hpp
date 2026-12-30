@@ -31,7 +31,7 @@ public:
 
     /* 00 */ virtual void vfunc_00();
     /* 04 */ virtual bool vfunc_04();
-    /* 08 */ virtual void vfunc_08();
+    /* 08 */ virtual void vfunc4_08();
 };
 
 struct ActorUnkMLCK_C4_00 {
