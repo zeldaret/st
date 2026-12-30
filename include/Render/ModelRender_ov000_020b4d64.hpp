@@ -2,6 +2,7 @@
 
 // NPC Renderer ?
 #include "Render/ModelRender.hpp"
+// TODO : seems to be 0x70-byte long
 class ModelRender_ov000_020b4d64 : public ModelRender {
 public:
     /* 00 (base) */
