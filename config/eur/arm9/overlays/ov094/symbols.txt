@@ -707,6 +707,7 @@ _ZTV28MapObjectProfileUnkWDST_Base kind:data(any) addr:0x021781a0
 data_ov094_021781c4 kind:data(any) addr:0x021781c4
 data_ov094_021781e0 kind:data(any) addr:0x021781e0
 data_ov094_02178218 kind:data(any) addr:0x02178218
+data_ov094_02178224 kind:data(any) addr:0x02178224
 _ZTV22MapObjectUnkWDSTBase_2 kind:data(any) addr:0x02178230
 _ZTV23MapObjectProfileUnkWDST kind:data(any) addr:0x0217823c
 _ZTV16MapObjectUnkWDST kind:data(any) addr:0x02178258

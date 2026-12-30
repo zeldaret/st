@@ -49,14 +49,8 @@ extern u16 data_ov094_0217619a[5];   // = {0xC8, 0xD9, 0xD5, 0x14C, 0xF0};
 extern MtxFx43 data_ov094_021761b8; // = {0x917, 0x918, 0x919, 0x91A, 0x91B, 0x91C, 0x91D, 0x91E, 0x91F, 0x920, 0x921, 0x922};//
                                     // MtxFx43 to enable batch copy of 12 elements
 
-struct UnkStruct_data_ov094_02178218 {
-    /* 00 */ VecFx32Cpp vec0;
-    /* 04 */ VecFx32Cpp vec1;
-    UnkStruct_data_ov094_02178218() :
-        vec0(0x10002, 0x10009, 0x10006),
-        vec1(FX32_ONE, 0, FX32_ONE) {} // Not matching
-};
-UnkStruct_data_ov094_02178218 data_ov094_02178218;
+const VecFx32Cpp data_ov094_02178218(0x10006, 0x10009, 0x10002);
+const VecFx32Cpp data_ov094_02178224(FX32_ONE, 0, FX32_ONE);
 
 DECL_PROFILE(MapObjectProfileUnkWDST);
 
@@ -246,9 +240,9 @@ void MapObjectUnkWDST::func_ov094_02172030(void) {
         unkStackStruct.mUnk_3B = 2;
         unkStackStruct.mUnk_18.Copy(0x3C);
 
-        fx32 dataX = data_ov094_02178218.vec1.vec.x;
-        fx32 dataZ = data_ov094_02178218.vec1.vec.z;
-        fx32 dataY = data_ov094_02178218.vec1.vec.y;
+        fx32 dataX = data_ov094_02178218.vec.x;
+        fx32 dataZ = data_ov094_02178218.vec.z;
+        fx32 dataY = data_ov094_02178218.vec.y;
 
         fx32 z = dataZ + mPos.z;
         fx32 y = dataY + mPos.y;
@@ -828,9 +822,9 @@ void MapObjectUnkWDST::func_ov094_02173620(void) {
 void MapObjectUnkWDST::func_ov094_02173680(void) {
     if (mUnk_10E) {
         VecFx32 vec1, vec4, vec2, vec3;
-        fx32 x = mPos.x + data_ov094_02178218.vec1.vec.x;
-        fx32 z = mPos.z + data_ov094_02178218.vec1.vec.z;
-        fx32 y = mPos.y + data_ov094_02178218.vec1.vec.y;
+        fx32 x = mPos.x + data_ov094_02178218.vec.x;
+        fx32 z = mPos.z + data_ov094_02178218.vec.z;
+        fx32 y = mPos.y + data_ov094_02178218.vec.y;
         vec1.x = x;
         vec1.y = y;
         vec1.z = z;
