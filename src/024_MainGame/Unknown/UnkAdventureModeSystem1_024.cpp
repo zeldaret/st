@@ -48,7 +48,7 @@ void UnkAdventureModeSystem1::func_ov024_020cab58(Vec2s* param1, Vec2s* param2) 
 }
 
 bool UnkAdventureModeSystem1::func_ov024_020caba4(unk32 param1) {
-    this->mUnk_04.UpdateLogic();
+    this->mUnk_04.UpdateLogic(true, &this->mUnk_04.mUnk_24);
 
     switch (this->vfunc_00(param1)) {
         case 0:

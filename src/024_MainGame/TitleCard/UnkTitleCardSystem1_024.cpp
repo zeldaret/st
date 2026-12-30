@@ -161,10 +161,10 @@ void UnkTitleCardSystem1::func_ov024_020cb654(unk8* param1, UnkDataStruct1* para
     Vec2s sp24;
     Vec2s sp20;
 
-    func_0201e8d4(&sp20, &this->mUnk_0A8);
+    UnkSubStruct1_Base2::func_0201e8d4(&sp20, &this->mUnk_0A8);
 
     Vec2s* pSp24 = (Vec2s*) &sp24;
-    func_0201e8d4(pSp24, &this->mUnk_064);
+    UnkSubStruct1_Base2::func_0201e8d4(pSp24, &this->mUnk_064);
     Vec2s_Add(pSp24, &sp20, &sp34);
 
     data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258*) &this->mUnk_030, &sp34, 1, (void*) param2);
@@ -172,8 +172,8 @@ void UnkTitleCardSystem1::func_ov024_020cb654(unk8* param1, UnkDataStruct1* para
 
     Vec2s sp18;
     Vec2s sp1C;
-    func_0201e8d4(&sp18, &this->mUnk_0EC);
-    func_0201e8d4(&sp1C, &this->mUnk_0A8);
+    UnkSubStruct1_Base2::func_0201e8d4(&sp18, &this->mUnk_0EC);
+    UnkSubStruct1_Base2::func_0201e8d4(&sp1C, &this->mUnk_0A8);
 
     int var_r7 = (sp18.x - sp1C.x) - unk_056;
 
@@ -182,10 +182,10 @@ void UnkTitleCardSystem1::func_ov024_020cb654(unk8* param1, UnkDataStruct1* para
     Vec2s offset;
     offset.x = (this->mUnk_030.mUnk_0E.x / 2) + (this->mUnk_018.mUnk_0E.x / 2);
     offset.y = 0;
-    func_0201e8d4(&sp10, &this->mUnk_0A8);
+    UnkSubStruct1_Base2::func_0201e8d4(&sp10, &this->mUnk_0A8);
 
     Vec2s* pSp14 = (Vec2s*) &sp14;
-    func_0201e8d4(pSp14, &this->mUnk_064);
+    UnkSubStruct1_Base2::func_0201e8d4(pSp14, &this->mUnk_064);
     Vec2s_OffsetAdd(pSp14, &sp10, &offset, &sp30);
 
     while (true) {
@@ -206,9 +206,9 @@ void UnkTitleCardSystem1::func_ov024_020cb654(unk8* param1, UnkDataStruct1* para
 
     Vec2s spC;
     Vec2s sp8;
-    func_0201e8d4(&sp8, &this->mUnk_0EC);
+    UnkSubStruct1_Base2::func_0201e8d4(&sp8, &this->mUnk_0EC);
     Vec2s* pSpC = (Vec2s*) &spC;
-    func_0201e8d4(pSpC, &this->mUnk_064);
+    UnkSubStruct1_Base2::func_0201e8d4(pSpC, &this->mUnk_064);
     Vec2s_Add(pSpC, &sp8, &sp2C);
 
     data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258*) &this->mUnk_048, &sp2C, 1, (void*) param2);
@@ -216,7 +216,7 @@ void UnkTitleCardSystem1::func_ov024_020cb654(unk8* param1, UnkDataStruct1* para
     if (this->vfunc_14()) {
         Vec2s sp4;
         Vec2s* pSp4 = (Vec2s*) &sp4;
-        func_0201e8d4(pSp4, &this->mUnk_064);
+        UnkSubStruct1_Base2::func_0201e8d4(pSp4, &this->mUnk_064);
         Vec2s_Add(pSp4, &this->mUnk_060, &sp28);
         this->mUnk_008->func_ov000_0206216c(&sp28, 0, 0);
     }
@@ -573,9 +573,9 @@ UnkStruct_ov024_020d8694_2FC::UnkStruct_ov024_020d8694_2FC(GameModeManagerBase_0
 void UnkStruct_ov024_020d8694_2FC::vfunc_00() {
     //! TODO: volatile hack
     if ((*(volatile bool*) &this->mUnk_064.mUnk_0A)) {
-        this->mUnk_064.UpdateLogic();
-        this->mUnk_0A8.UpdateLogic();
-        this->mUnk_0EC.UpdateLogic();
+        this->mUnk_064.UpdateLogic(true, &this->mUnk_064.mUnk_24);
+        this->mUnk_0A8.UpdateLogic(true, &this->mUnk_0A8.mUnk_24);
+        this->mUnk_0EC.UpdateLogic(true, &this->mUnk_0EC.mUnk_24);
     }
 }
 

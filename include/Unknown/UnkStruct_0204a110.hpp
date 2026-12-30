@@ -200,79 +200,79 @@ public:
 
 extern MtxFx22 data_027e0120;
 
-#define UnkSetBG0Offset(param1, doSub)     \
-    {                                      \
-        Vec2s sp2C;                        \
-        Vec2s sp28;                        \
-        func_0201e8d4(&sp28, (param1));    \
-        s16 y = sp28.y;                    \
-        func_0201e8d4(&sp2C, (param1));    \
-                                           \
-        if (!(doSub)) {                    \
-            G2_SetBG0Offset((sp2C).x, y);  \
-        } else {                           \
-            G2S_SetBG0Offset((sp2C).x, y); \
-        }                                  \
+#define UnkSetBG0Offset(param1, doSub)                       \
+    {                                                        \
+        Vec2s sp2C;                                          \
+        Vec2s sp28;                                          \
+        UnkSubStruct1_Base2::func_0201e8d4(&sp28, (param1)); \
+        s16 y = sp28.y;                                      \
+        UnkSubStruct1_Base2::func_0201e8d4(&sp2C, (param1)); \
+                                                             \
+        if (!(doSub)) {                                      \
+            G2_SetBG0Offset((sp2C).x, y);                    \
+        } else {                                             \
+            G2S_SetBG0Offset((sp2C).x, y);                   \
+        }                                                    \
     }
 
-#define UnkSetBG1Offset(param1, doSub)     \
-    {                                      \
-        Vec2s sp24;                        \
-        Vec2s sp20;                        \
-        func_0201e8d4(&sp20, (param1));    \
-        s16 y = sp20.y;                    \
-        func_0201e8d4(&sp24, (param1));    \
-                                           \
-        if (!(doSub)) {                    \
-            G2_SetBG1Offset((sp24).x, y);  \
-        } else {                           \
-            G2S_SetBG1Offset((sp24).x, y); \
-        }                                  \
+#define UnkSetBG1Offset(param1, doSub)                       \
+    {                                                        \
+        Vec2s sp24;                                          \
+        Vec2s sp20;                                          \
+        UnkSubStruct1_Base2::func_0201e8d4(&sp20, (param1)); \
+        s16 y = sp20.y;                                      \
+        UnkSubStruct1_Base2::func_0201e8d4(&sp24, (param1)); \
+                                                             \
+        if (!(doSub)) {                                      \
+            G2_SetBG1Offset((sp24).x, y);                    \
+        } else {                                             \
+            G2S_SetBG1Offset((sp24).x, y);                   \
+        }                                                    \
     }
 
-#define UnkSetBG2Offset(param1, doSub)     \
-    {                                      \
-        Vec2s sp1C;                        \
-        Vec2s sp18;                        \
-        func_0201e8d4(&sp18, (param1));    \
-        s16 y = sp18.y;                    \
-        func_0201e8d4(&sp1C, (param1));    \
-                                           \
-        if (!(doSub)) {                    \
-            G2_SetBG2Offset((sp1C).x, y);  \
-        } else {                           \
-            G2S_SetBG2Offset((sp1C).x, y); \
-        }                                  \
+#define UnkSetBG2Offset(param1, doSub)                       \
+    {                                                        \
+        Vec2s sp1C;                                          \
+        Vec2s sp18;                                          \
+        UnkSubStruct1_Base2::func_0201e8d4(&sp18, (param1)); \
+        s16 y = sp18.y;                                      \
+        UnkSubStruct1_Base2::func_0201e8d4(&sp1C, (param1)); \
+                                                             \
+        if (!(doSub)) {                                      \
+            G2_SetBG2Offset((sp1C).x, y);                    \
+        } else {                                             \
+            G2S_SetBG2Offset((sp1C).x, y);                   \
+        }                                                    \
     }
 
-#define UnkSetBG2Affine(mtx, param1, doSub)           \
-    {                                                 \
-        Vec2s sp14;                                   \
-        Vec2s sp10;                                   \
-        func_0201e8d4(&sp10, (param1));               \
-        s16 y = sp10.y;                               \
-        func_0201e8d4(&sp14, (param1));               \
-                                                      \
-        if (!(doSub)) {                               \
-            G2_SetBG2Affine((mtx), 0, 0, sp14.x, y);  \
-        } else {                                      \
-            G2S_SetBG2Affine((mtx), 0, 0, sp14.x, y); \
-        }                                             \
+#define UnkSetBG2Affine(mtx, param1, doSub)                  \
+    {                                                        \
+        Vec2s sp14;                                          \
+        Vec2s sp10;                                          \
+        UnkSubStruct1_Base2::func_0201e8d4(&sp10, (param1)); \
+        s16 y = sp10.y;                                      \
+        UnkSubStruct1_Base2::func_0201e8d4(&sp14, (param1)); \
+                                                             \
+        if (!(doSub)) {                                      \
+            G2_SetBG2Affine((mtx), 0, 0, sp14.x, y);         \
+        } else {                                             \
+            G2S_SetBG2Affine((mtx), 0, 0, sp14.x, y);        \
+        }                                                    \
     }
 
-#define UnkSetBG3Affine(mtx, param1, doSub)          \
-    {                                                \
-        Vec2s spC;                                   \
-        Vec2s sp8;                                   \
-        func_0201e8d4(&sp8, (param1));               \
-        s16 y = sp8.y;                               \
-        func_0201e8d4(&spC, (param1));               \
-                                                     \
-        if (!(doSub)) {                              \
-            G2_SetBG3Affine((mtx), 0, 0, spC.x, y);  \
-        } else {                                     \
-            G2S_SetBG3Affine((mtx), 0, 0, spC.x, y); \
-        }                                            \
+#define UnkSetBG3Affine(mtx, param1, doSub)                 \
+    {                                                       \
+        Vec2s spC;                                          \
+        Vec2s sp8;                                          \
+        UnkSubStruct1_Base2::func_0201e8d4(&sp8, (param1)); \
+        s16 y = sp8.y;                                      \
+        UnkSubStruct1_Base2::func_0201e8d4(&spC, (param1)); \
+                                                            \
+        if (!(doSub)) {                                     \
+            G2_SetBG3Affine((mtx), 0, 0, spC.x, y);         \
+        } else {                                            \
+            G2S_SetBG3Affine((mtx), 0, 0, spC.x, y);        \
+        }                                                   \
     }
 
 class UnkStruct_0204a110_Sub7 {

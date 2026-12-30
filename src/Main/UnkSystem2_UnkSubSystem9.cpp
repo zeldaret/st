@@ -95,7 +95,7 @@ void UnkSystem2_UnkSubSystem9::func_0201e874(u16 buttonID, Vec2s* param2, Vec2s*
     this->func_0201e754(buttonID, &spC, &sp8, data_0204433c[param4].x, data_0204433c[param4].y);
 }
 
-void func_0201e8d4(Vec2s* pOut, UnkSystem2_UnkSubSystem9* thisx) {
+void UnkSubStruct1_Base2::func_0201e8d4(Vec2s* pOut, UnkSubStruct1_Base2* thisx) {
     fx32 x  = ROUND_FX32(thisx->mUnk_10.x);
     fx32 y  = ROUND_FX32(thisx->mUnk_10.y);
     pOut->x = x;

@@ -368,11 +368,11 @@ void AdventureModeManager_160::func_ov024_020c83bc() {
     this->mUnk_20 = data_0204a110.mUnk_DC0.mUnk_08->func_0201ec30();
 
     Vec2s local_14;
-    func_0201e8d4(&local_14, data_0204a110.mUnk_DC0.mUnk_04);
+    UnkSubStruct1_Base2::func_0201e8d4(&local_14, data_0204a110.mUnk_DC0.mUnk_04);
     this->mUnk_24.x = local_14.x;
 
     Vec2s local_18;
-    func_0201e8d4(&local_18, data_0204a110.mUnk_DC0.mUnk_04);
+    UnkSubStruct1_Base2::func_0201e8d4(&local_18, data_0204a110.mUnk_DC0.mUnk_04);
     this->mUnk_24.y = local_18.y;
 }
 

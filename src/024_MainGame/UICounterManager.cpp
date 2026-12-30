@@ -822,7 +822,7 @@ UICounter_Rupees::UICounter_Rupees() :
 }
 
 void UICounter_Rupees::func_ov024_020ce518() {
-    this->mUnk_018.Subprocess2_UnkValueSets();
+    this->mUnk_018.Subprocess2_UnkValueSets(true);
     this->mUnk_018.UnkOperations3();
     this->mUnk_05C.func_ov000_02065b48(data_027e0ce0->mUnk_2C->GetNumRupees(), 0);
     this->mUnk_104 = false;
@@ -861,7 +861,7 @@ void UICounter_Rupees::func_ov024_020ce5cc() {
         }
     }
 
-    this->mUnk_018.UpdateLogic();
+    this->mUnk_018.UpdateLogic(true, &this->mUnk_018.mUnk_24);
     this->mUnk_05C.func_ov000_02065b48(data_027e0ce0->mUnk_2C->GetNumRupees(), 1);
 
     if (data_0204a110.mUnk_000 == 1) {
@@ -906,7 +906,7 @@ void UICounter_Rupees::func_ov024_020ce88c(unk8* param1) {
     Vec2s sp4;
 
     Vec2s* pSpC = (Vec2s*) &spC;
-    func_0201e8d4(pSpC, &this->mUnk_018);
+    UnkSubStruct1_Base2::func_0201e8d4(pSpC, &this->mUnk_018);
     Vec2s_Add(pSpC, &this->mUnk_106, &sp10);
     data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258*) &this->mUnk_000, &sp10, 2, NULL);
 
@@ -914,7 +914,7 @@ void UICounter_Rupees::func_ov024_020ce88c(unk8* param1) {
     sp14.SetUnk04(2);
 
     Vec2s* pSp4 = (Vec2s*) &sp4;
-    func_0201e8d4(pSp4, &this->mUnk_018);
+    UnkSubStruct1_Base2::func_0201e8d4(pSp4, &this->mUnk_018);
     Vec2s_OffsetAdd(pSp4, &this->mUnk_0FC, &this->mUnk_106, &sp8);
     Vec2s_Copy(&sp8, &this->mUnk_05C.mUnk_00);
 
@@ -935,7 +935,7 @@ void UICounter_Rupees::func_ov024_020ce9ac() {
     this->mUnk_104 = false;
 
     if (gpUICounterManager->func_ov024_020cd604()) {
-        this->mUnk_018.Subprocess2_UnkValueSets();
+        this->mUnk_018.Subprocess2_UnkValueSets(true);
         this->mUnk_018.UnkOperations3();
     }
 }
@@ -1007,7 +1007,7 @@ UICounter_Cargo::UICounter_Cargo() :
 }
 
 void UICounter_Cargo::func_ov024_020ced54() {
-    this->mUnk_04C.Subprocess2_UnkValueSets();
+    this->mUnk_04C.Subprocess2_UnkValueSets(true);
     this->mUnk_04C.UnkOperations3();
     this->mUnk_090.func_ov000_02065b48(gpCargoManager->GetCargo()->GetAmount(), 0);
     this->mUnk_140 = false;
@@ -1031,7 +1031,7 @@ void UICounter_Cargo::func_ov024_020cee64() {
     } else {
 #if IS_JP || IS_EUR1
         this->mUnk_141 = false;
-        this->mUnk_04C.Subprocess2_UnkValueSets();
+        this->mUnk_04C.Subprocess2_UnkValueSets(true);
         this->mUnk_04C.UnkOperations3();
 #endif
     }
@@ -1108,7 +1108,7 @@ void UICounter_Cargo::func_ov024_020cef58() {
         }
     }
 
-    this->mUnk_04C.UpdateLogic();
+    this->mUnk_04C.UpdateLogic(true, &this->mUnk_04C.mUnk_24);
 
     if (this->mUnk_000 != 0) {
         switch (this->mUnk_000) {
@@ -1164,17 +1164,17 @@ void UICounter_Cargo::func_ov024_020cf2b8(unk8* param1) {
     Vec2s sp4;
 
     Vec2s* pSp1C = (Vec2s*) &sp1C;
-    func_0201e8d4(pSp1C, &this->mUnk_04C);
+    UnkSubStruct1_Base2::func_0201e8d4(pSp1C, &this->mUnk_04C);
     Vec2s_Add(pSp1C, &this->mUnk_218, &sp20);
     data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258*) &this->mUnk_004, &sp20, 2, NULL);
 
     Vec2s* pSp14 = (Vec2s*) &sp14;
-    func_0201e8d4(&sp14, &this->mUnk_04C);
+    UnkSubStruct1_Base2::func_0201e8d4(&sp14, &this->mUnk_04C);
     Vec2s_OffsetAdd2(pSp14, &this->mUnk_138, &this->mUnk_218, &sp18);
     data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258*) &this->mUnk_01C, &sp18, 2, NULL);
 
     Vec2s* pSpC = (Vec2s*) &spC;
-    func_0201e8d4(&spC, &this->mUnk_04C);
+    UnkSubStruct1_Base2::func_0201e8d4(&spC, &this->mUnk_04C);
     Vec2s_OffsetAdd2(pSpC, &this->mUnk_134, &this->mUnk_218, &sp10);
     data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258*) &this->mUnk_034, &sp10, 2, NULL);
 
@@ -1182,7 +1182,7 @@ void UICounter_Cargo::func_ov024_020cf2b8(unk8* param1) {
     sp24.SetUnk04(2);
 
     Vec2s* pSp4 = (Vec2s*) &sp4;
-    func_0201e8d4(&sp4, &this->mUnk_04C);
+    UnkSubStruct1_Base2::func_0201e8d4(&sp4, &this->mUnk_04C);
     Vec2s_OffsetAdd(pSp4, &this->mUnk_130, &this->mUnk_218, &sp8);
     Vec2s_Copy(&sp8, &this->mUnk_090.mUnk_00);
 
@@ -1203,7 +1203,7 @@ void UICounter_Cargo::func_ov024_020cf4c4() {
     this->mUnk_140 = false;
 
     if (gpUICounterManager->func_ov024_020cd604()) {
-        this->mUnk_04C.Subprocess2_UnkValueSets();
+        this->mUnk_04C.Subprocess2_UnkValueSets(true);
         this->mUnk_04C.UnkOperations3();
     }
 }

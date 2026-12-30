@@ -1274,7 +1274,7 @@ void FileSelectMain::func_ov019_020c92dc() {
     Vec2s local_5c;
     Vec2s local_58;
     func_ov000_02062e44(&local_5c, &this->mUnk_0DA4);
-    func_0201e8d4(&local_58, &this->mUnk_1078);
+    UnkSubStruct1_Base2::func_0201e8d4(&local_58, &this->mUnk_1078);
 
     {
         s16 temp_x                = local_58.x + local_30.mPos.x;
@@ -1288,7 +1288,7 @@ void FileSelectMain::func_ov019_020c92dc() {
     Vec2s local_60;
     Vec2s local_64;
     func_ov000_02062e44(&local_60, &this->mUnk_0DA4);
-    func_0201e8d4(&local_64, &this->mUnk_1490);
+    UnkSubStruct1_Base2::func_0201e8d4(&local_64, &this->mUnk_1490);
 
     {
         s16 temp_x                = local_64.x + local_48.mPos.x;
@@ -1400,7 +1400,7 @@ void FileSelectMain::func_ov019_020c9e08() {
     Vec2s local_5c;
     Vec2s local_58;
     func_ov000_02062e44(&local_5c, &this->mUnk_0DA4);
-    func_0201e8d4(&local_58, &this->mUnk_1100);
+    UnkSubStruct1_Base2::func_0201e8d4(&local_58, &this->mUnk_1100);
     this->mUnk_1144.mUnk_5C.x = local_58.x + local_30.mPos.x - local_5c.x;
     this->mUnk_1144.mUnk_5C.y = local_58.y + local_30.mPos.y - local_5c.y;
 
@@ -1409,7 +1409,7 @@ void FileSelectMain::func_ov019_020c9e08() {
     Vec2s local_6c;
     Vec2s local_68;
     func_ov000_02062e44(&local_6c, &this->mUnk_11BC);
-    func_0201e8d4(&local_68, &this->mUnk_1518);
+    UnkSubStruct1_Base2::func_0201e8d4(&local_68, &this->mUnk_1518);
     this->mUnk_155C.mUnk_5C.x = local_68.x + local_48.mPos.x - local_6c.x;
     this->mUnk_155C.mUnk_5C.y = local_68.y + local_48.mPos.y - local_6c.y;
 
@@ -1487,7 +1487,7 @@ void FileSelectMain::func_ov019_020ca940() {
     Vec2s local_5c;
     Vec2s local_58;
     func_ov000_02062e44(&local_5c, &this->mUnk_0DA4);
-    func_0201e8d4(&local_58, &this->mUnk_1100);
+    UnkSubStruct1_Base2::func_0201e8d4(&local_58, &this->mUnk_1100);
     this->mUnk_1144.mUnk_5C.x = local_58.x + local_30.mPos.x - local_5c.x;
     this->mUnk_1144.mUnk_5C.y = local_58.y + local_30.mPos.y - local_5c.y;
 
@@ -1496,7 +1496,7 @@ void FileSelectMain::func_ov019_020ca940() {
     Vec2s local_6c;
     Vec2s local_68;
     func_ov000_02062e44(&local_6c, &this->mUnk_11BC);
-    func_0201e8d4(&local_68, &this->mUnk_1518);
+    UnkSubStruct1_Base2::func_0201e8d4(&local_68, &this->mUnk_1518);
     this->mUnk_155C.mUnk_5C.x = local_68.x + local_48.mPos.x - local_6c.x;
     this->mUnk_155C.mUnk_5C.y = local_68.y + local_48.mPos.y - local_6c.y;
 

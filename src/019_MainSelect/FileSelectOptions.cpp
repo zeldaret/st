@@ -251,7 +251,7 @@ void FileSelectOptions::func_ov019_020cce30() {
     }
 
     Vec2s local_54;
-    func_0201e8d4(&local_54, &this->mUnk_1344);
+    UnkSubStruct1_Base2::func_0201e8d4(&local_54, &this->mUnk_1344);
     this->mUnk_10A8.mPos.x = local_54.x;
     this->mUnk_10A8.mPos.y = local_54.y;
 
@@ -273,7 +273,7 @@ void FileSelectOptions::func_ov019_020cce30() {
     }
 
     Vec2s local_60;
-    func_0201e8d4(&local_60, &this->mUnk_1064);
+    UnkSubStruct1_Base2::func_0201e8d4(&local_60, &this->mUnk_1064);
     this->mUnk_0024.mUnk_004.x = local_60.x;
     this->mUnk_0024.mUnk_004.y = local_60.y;
 

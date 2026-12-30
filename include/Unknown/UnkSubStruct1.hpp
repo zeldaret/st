@@ -4,110 +4,6 @@
 #include "nitro/types.h"
 #include "types.h"
 
-class UnkSubStruct1_Base2;
-class UnkSystem2_UnkSubSystem9;
-
-void func_0201e8d4(Vec2s* pOut, UnkSystem2_UnkSubSystem9* thisx);
-
-//! TODO: make this work with templates?
-#define UnkSubStruct1_Methods                                    \
-    int GetUnkValue1(bool isAdding) {                            \
-        int targetLimit;                                         \
-        int nextValue;                                           \
-                                                                 \
-        targetLimit = this->mUnk_06;                             \
-                                                                 \
-        if (isAdding) {                                          \
-            nextValue = this->mUnk_04 + this->mUnk_0D;           \
-        } else {                                                 \
-            nextValue = this->mUnk_04 - this->mUnk_0D;           \
-        }                                                        \
-                                                                 \
-        if (nextValue > targetLimit) {                           \
-            nextValue = targetLimit;                             \
-        } else if (nextValue < 0) {                              \
-            nextValue = 0;                                       \
-        }                                                        \
-                                                                 \
-        return nextValue;                                        \
-    }                                                            \
-                                                                 \
-    void Subprocess1() {                                         \
-        if (this->mUnk_04 < this->mUnk_06) {                     \
-            this->mUnk_04 = this->GetUnkValue1(true);            \
-            this->vfunc_00();                                    \
-                                                                 \
-            if (this->mUnk_04 >= this->mUnk_06) {                \
-                this->Subprocess1_UnkValueSets();                \
-                this->mUnk_0A = false;                           \
-                this->mUnk_0C = true;                            \
-            }                                                    \
-        }                                                        \
-    }                                                            \
-                                                                 \
-    void Subprocess2() {                                         \
-        if (this->mUnk_0B) {                                     \
-            if (this->mUnk_04 != 0) {                            \
-                this->mUnk_04 = this->GetUnkValue1(false);       \
-                this->vfunc_04();                                \
-                                                                 \
-                if (this->mUnk_04 == 0) {                        \
-                    this->Subprocess2_UnkValueSets();            \
-                    this->mUnk_0B = false;                       \
-                    this->mUnk_0C = true;                        \
-                }                                                \
-            }                                                    \
-        }                                                        \
-    }                                                            \
-                                                                 \
-    bool UnkCheck1() {                                           \
-        bool value = true;                                       \
-                                                                 \
-        if (this->mUnk_0A == false && this->mUnk_0B == false) {  \
-            value = false;                                       \
-        }                                                        \
-                                                                 \
-        return value;                                            \
-    }                                                            \
-                                                                 \
-    const bool GetUnkA() const {                                 \
-        return this->mUnk_0A;                                    \
-    }                                                            \
-                                                                 \
-    void UpdateLogic() {                                         \
-        s32 diff;                                                \
-                                                                 \
-        if (this->mUnk_08 != 0) {                                \
-            diff = this->mUnk_08 - this->mUnk_0D;                \
-                                                                 \
-            if (diff > 0xFFFF) {                                 \
-                diff = 0xFFFF;                                   \
-            } else if (diff < 0) {                               \
-                diff = 0;                                        \
-            }                                                    \
-                                                                 \
-            this->mUnk_08 = diff;                                \
-        } else {                                                 \
-            if (this->GetUnkA()) {                               \
-                this->Subprocess1();                             \
-            } else {                                             \
-                this->Subprocess2();                             \
-            }                                                    \
-        }                                                        \
-    }                                                            \
-                                                                 \
-    void UpdatePosition(Vec2s* pOutPos) {                        \
-        Vec2s fetch;                                             \
-        /* TODO: remove cast*/                                   \
-        func_0201e8d4(&fetch, (UnkSystem2_UnkSubSystem9*) this); \
-        Vec2s_Set(&fetch, pOutPos);                              \
-    }                                                            \
-                                                                 \
-    void Update(Vec2s* pOutPos) {                                \
-        this->UpdateLogic();                                     \
-        this->UpdatePosition(pOutPos);                           \
-    }
-
 class UnkSubStruct1_Base2 {
 public:
     /* 04 */ u16 mUnk_04;
@@ -177,36 +73,139 @@ public:
 
         this->mUnk_0D = param1;
     }
-};
 
-class UnkStruct_0204a110_Sub7_08 : public UnkSubStruct1_Base2 {
-public:
-    /* 00 (vtable) */
-    /* 24 */ fx32 mUnk_24;
-    /* 28 */ fx32 mUnk_28;
-    /* 2C */ unk32 mUnk_2C;
-    /* 30 */
+#pragma region "UPDATE START"
+    int GetUnkValue1(bool isAdding) {
+        int targetLimit;
+        int nextValue;
 
-    void Subprocess1_UnkValueSets() {
-        this->mUnk_10.x = this->mUnk_18;
+        targetLimit = this->mUnk_06;
+
+        if (isAdding) {
+            nextValue = this->mUnk_04 + this->mUnk_0D;
+        } else {
+            nextValue = this->mUnk_04 - this->mUnk_0D;
+        }
+
+        if (nextValue > targetLimit) {
+            nextValue = targetLimit;
+        } else if (nextValue < 0) {
+            nextValue = 0;
+        }
+
+        return nextValue;
     }
 
-    void Subprocess2_UnkValueSets() {
-        this->mUnk_10.x = this->mUnk_10.y;
+    void Subprocess1_UnkValueSets(bool doAltBehavior, fx32* pUnk24) {
+        if (doAltBehavior) {
+            unk32 unk_20 = this->mUnk_20;
+            unk32 unk_24 = *pUnk24;
+
+            /* TODO: fake match */
+            (void) ((f32) unk_20);
+
+            this->mUnk_10.x = unk_20;
+            this->mUnk_10.y = unk_24;
+        } else {
+            this->mUnk_10.x = this->mUnk_18;
+        }
     }
 
-    UnkSubStruct1_Methods;
+    void Subprocess2_UnkValueSets(bool doAltBehavior) {
+        if (doAltBehavior) {
+            unk32 unk_18 = this->mUnk_18;
+            unk32 unk_1C = this->mUnk_1C;
 
-    UnkStruct_0204a110_Sub7_08();
+            /* TODO: fake match */
+            (void) ((f32) unk_18);
 
-    // data_0204431c vtable
-    /* 00 */ virtual void vfunc_00();
-    /* 04 */ virtual void vfunc_04();
-    /* 08 */ virtual void vfunc_08();
+            this->mUnk_10.x = unk_18;
+            this->mUnk_10.y = unk_1C;
+        } else {
+            this->mUnk_10.x = this->mUnk_10.y;
+        }
+    }
 
-    void func_0201ebac(u16 param1, unk32 param2, unk32 param3, fx32 param4, fx32 param5);
-    void func_0201ebf8(u16 param1, unk32 param2, unk32 param3, unk32 param4);
-    fx32 func_0201ec30();
+    void Subprocess1(bool doAltBehavior, fx32* pUnk24) {
+        if (this->mUnk_04 < this->mUnk_06) {
+            this->mUnk_04 = this->GetUnkValue1(true);
+            this->vfunc_00();
+
+            if (this->mUnk_04 >= this->mUnk_06) {
+                this->Subprocess1_UnkValueSets(doAltBehavior, pUnk24);
+                this->mUnk_0A = false;
+                this->mUnk_0C = true;
+            }
+        }
+    }
+
+    void Subprocess2(bool doAltBehavior) {
+        if (this->mUnk_0B) {
+            if (this->mUnk_04 != 0) {
+                this->mUnk_04 = this->GetUnkValue1(false);
+                this->vfunc_04();
+
+                if (this->mUnk_04 == 0) {
+                    this->Subprocess2_UnkValueSets(doAltBehavior);
+                    this->mUnk_0B = false;
+                    this->mUnk_0C = true;
+                }
+            }
+        }
+    }
+
+    bool UnkCheck1() {
+        bool value = true;
+
+        if (this->mUnk_0A == false && this->mUnk_0B == false) {
+            value = false;
+        }
+
+        return value;
+    }
+
+    const bool GetUnkA() const {
+        return this->mUnk_0A;
+    }
+
+    void UpdateLogic(bool doAltBehavior = false, fx32* pUnk24 = NULL) {
+        s32 diff;
+
+        if (this->mUnk_08 != 0) {
+            diff = this->mUnk_08 - this->mUnk_0D;
+
+            if (diff > 0xFFFF) {
+                diff = 0xFFFF;
+            } else if (diff < 0) {
+                diff = 0;
+            }
+
+            this->mUnk_08 = diff;
+        } else {
+            if (this->GetUnkA()) {
+                this->Subprocess1(doAltBehavior, pUnk24);
+            } else {
+                this->Subprocess2(doAltBehavior);
+            }
+        }
+    }
+
+    void UpdatePosition(Vec2s* pOutPos) {
+        Vec2s fetch;
+        UnkSubStruct1_Base2::func_0201e8d4(&fetch, this);
+        Vec2s_Set(&fetch, pOutPos);
+    }
+
+    void Update(Vec2s* pOutPos, bool doAltBehavior = false, fx32* pUnk24 = NULL) {
+        this->UpdateLogic(doAltBehavior, pUnk24);
+        this->UpdatePosition(pOutPos);
+    }
+#pragma region "UPDATE END"
+
+    /* 00 */ virtual void vfunc_00() = 0;
+    /* 04 */ virtual void vfunc_04() = 0;
+
+    static void func_0201e8d4(Vec2s* pOut, UnkSubStruct1_Base2* thisx);
 };
 
 class UnkSubStruct1_Derived1 : public UnkSubStruct1_Base2 {
@@ -217,20 +216,10 @@ public:
     /* 2C */ unk32 mUnk_2C;
     /* 30 */
 
-    void Subprocess1_UnkValueSets() {
-        this->mUnk_10.x = this->mUnk_18;
-    }
-
-    void Subprocess2_UnkValueSets() {
-        this->mUnk_10.x = this->mUnk_10.y;
-    }
-
-    UnkSubStruct1_Methods;
-
     UnkSubStruct1_Derived1();
 
-    /* 00 */ virtual void vfunc_00();
-    /* 04 */ virtual void vfunc_04();
+    /* 00 */ virtual void vfunc_00() override;
+    /* 04 */ virtual void vfunc_04() override;
     /* 08 */ virtual void vfunc_08();
     /* 0C */
 
@@ -253,42 +242,38 @@ public:
     /* 3C */ Vec2p mUnk_3C;
     /* 44 */
 
-    void Subprocess1_UnkValueSets() {
-        unk32 unk_20 = this->mUnk_20;
-        unk32 unk_24 = this->mUnk_24;
-
-        //! TODO: fake match
-        (void) ((f32) unk_20);
-
-        this->mUnk_10.x = unk_20;
-        this->mUnk_10.y = unk_24;
-    }
-
-    void Subprocess2_UnkValueSets() {
-        unk32 unk_18 = this->mUnk_18;
-        unk32 unk_1C = this->mUnk_1C;
-
-        //! TODO: fake match
-        (void) ((f32) unk_18);
-
-        this->mUnk_10.x = unk_18;
-        this->mUnk_10.y = unk_1C;
-    }
-
-    UnkSubStruct1_Methods;
-
     UnkSystem2_UnkSubSystem9();
 
     // data_020442f4 vtable
     /* 00 */ virtual void vfunc_00() override;
     /* 04 */ virtual void vfunc_04() override;
-    /* 08 */ virtual void vfunc_08() override;
+    /* 08 */ virtual void vfunc_08();
     /* 0C */
 
     //! TODO: conflict with UnkStruct_ov019_020d24c8_28_304
     void func_0201e754(u16 param1, Vec2s* param2, Vec2s* param3, fx32 param4, fx32 param5);
     void func_0201e7e4(u16 param1, Vec2s* param2, Vec2s* param3, fx32 param4, fx32 param5);
     void func_0201e874(u16 buttonID, Vec2s* param2, Vec2s* param3, unk32 param4);
+};
+
+class UnkStruct_0204a110_Sub7_08 : public UnkSubStruct1_Base2 {
+public:
+    /* 00 (vtable) */
+    /* 24 */ fx32 mUnk_24;
+    /* 28 */ fx32 mUnk_28;
+    /* 2C */ unk32 mUnk_2C;
+    /* 30 */
+
+    UnkStruct_0204a110_Sub7_08();
+
+    // data_0204431c vtable
+    /* 00 */ virtual void vfunc_00() override;
+    /* 04 */ virtual void vfunc_04() override;
+    /* 08 */ virtual void vfunc_08();
+
+    void func_0201ebac(u16 param1, unk32 param2, unk32 param3, fx32 param4, fx32 param5);
+    void func_0201ebf8(u16 param1, unk32 param2, unk32 param3, unk32 param4);
+    fx32 func_0201ec30();
 };
 
 class UnkSubStruct1_Base : public UnkSubStruct1_Base2 {
@@ -299,21 +284,11 @@ public:
     /* 2C */ unk32 mUnk_2C;
     /* 30 */
 
-    void Subprocess1_UnkValueSets() {
-        this->mUnk_10.x = this->mUnk_18;
-    }
-
-    void Subprocess2_UnkValueSets() {
-        this->mUnk_10.x = this->mUnk_10.y;
-    }
-
-    UnkSubStruct1_Methods;
-
     UnkSubStruct1_Base();
 
     // data_02044330 vtable
-    /* 00 */ virtual void vfunc_00();
-    /* 04 */ virtual void vfunc_04();
+    /* 00 */ virtual void vfunc_00() override;
+    /* 04 */ virtual void vfunc_04() override;
     /* 08 */ virtual void vfunc_08();
     /* 0C */
 
@@ -334,8 +309,8 @@ public:
 
     UnkSubStruct1_Derived2();
 
-    /* 00 */ virtual void vfunc_00();
-    /* 04 */ virtual void vfunc_04();
+    /* 00 */ virtual void vfunc_00() override;
+    /* 04 */ virtual void vfunc_04() override;
 
     // main
     void func_0201eed4(u16 param1, Vec2s* param2, Vec2s* param3);
@@ -354,8 +329,8 @@ public:
         this->mUnk_20   = FX_Div(INT_TO_FX32(param3 - param2), INT_TO_FX32(param1));
     }
 
-    /* 00 */ virtual void vfunc_00();
-    /* 04 */ virtual void vfunc_04();
+    /* 00 */ virtual void vfunc_00() override;
+    /* 04 */ virtual void vfunc_04() override;
 };
 
 class UnkSubStruct1_Derived3 : public TitleScreen_Sub3_Base {
@@ -378,16 +353,6 @@ class TitleScreen_Sub3 : public TitleScreen_Sub3_Base {
 public:
     /* 00 (base) */
     /* 24 */
-
-    void Subprocess1_UnkValueSets() {
-        this->mUnk_10.x = this->mUnk_18;
-    }
-
-    void Subprocess2_UnkValueSets() {
-        this->mUnk_10.x = this->mUnk_10.y;
-    }
-
-    UnkSubStruct1_Methods;
 
     TitleScreen_Sub3();
 

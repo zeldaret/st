@@ -64,7 +64,7 @@ void AdventureModeManager_15C_20_00::func_ov017_020c18e4() {
         this->mUnk_01C = 3;
     } else {
         this->mUnk_01C = 0;
-        this->mUnk_0C8.Subprocess2_UnkValueSets();
+        this->mUnk_0C8.Subprocess2_UnkValueSets(false);
         this->mUnk_0C8.UnkOperations3();
         this->mUnk_53C.mUnk_04.mUnk_14D = 1;
 

@@ -106,7 +106,7 @@ void FileSelectMicTest::func_ov019_020ceaac() {
         Vec2s result;
         Vec2s fetch;
 
-        func_0201e8d4(&fetch, &this->mUnk_304.mUnk_000);
+        UnkSubStruct1_Base2::func_0201e8d4(&fetch, &this->mUnk_304.mUnk_000);
 
         result.x = local_30.mPos.x + fetch.x;
         result.y = local_30.mPos.y + fetch.y;
@@ -172,7 +172,7 @@ void FileSelectMicTest::vfunc_08(Input* pButtons, TouchControl* pTouchControl) {
 
         Vec2s result;
         Vec2s fetch;
-        func_0201e8d4(&fetch, &this->mUnk_304.mUnk_000);
+        UnkSubStruct1_Base2::func_0201e8d4(&fetch, &this->mUnk_304.mUnk_000);
 
         Vec2s_Add(&local_2c.mPos, &fetch, &result);
         Vec2s_Copy(&result, &this->mUnk_270.mUnk_8E);
@@ -189,7 +189,7 @@ void FileSelectMicTest::vfunc_10(unk8* param1) {
     this->mUnk_020.func_0201f4b4(0);
 
     Vec2s stack;
-    func_0201e8d4(&stack, &this->mUnk_304.mUnk_000);
+    UnkSubStruct1_Base2::func_0201e8d4(&stack, &this->mUnk_304.mUnk_000);
     this->mUnk_3F8.func_0201f500(&stack);
 }
 

@@ -38,10 +38,10 @@ void UnkStruct_0204a110_Sub7::func_0201d628() {
 
     this->mUnk_08->mUnk_0D = var_r2;
 
-    func_0201e8d4(&sp1C, this->mUnk_04);
+    UnkSubStruct1_Base2::func_0201e8d4(&sp1C, this->mUnk_04);
     data_0204a110.mUnk_E02 = -sp1C.x;
 
-    func_0201e8d4(&sp18, this->mUnk_04);
+    UnkSubStruct1_Base2::func_0201e8d4(&sp18, this->mUnk_04);
     data_0204a110.mUnk_E04 = -sp18.y;
 
     UnkSetBG2Affine(&this->mUnk_0C, this->mUnk_04, true);
@@ -53,12 +53,12 @@ void UnkStruct_0204a110_Sub7::func_0201d79c() {
     Vec2s sp0;
 
     if (this->mUnk_04->mUnk_0A) {
-        this->mUnk_04->UpdateLogic();
+        this->mUnk_04->UpdateLogic(true, &this->mUnk_04->mUnk_24);
 
-        func_0201e8d4(&sp4, this->mUnk_04);
+        UnkSubStruct1_Base2::func_0201e8d4(&sp4, this->mUnk_04);
         data_0204a110.mUnk_E02 = -sp4.x;
 
-        func_0201e8d4(&sp0, this->mUnk_04);
+        UnkSubStruct1_Base2::func_0201e8d4(&sp0, this->mUnk_04);
         data_0204a110.mUnk_E04 = -sp0.y;
     }
 
@@ -157,7 +157,7 @@ void UnkStruct_0204a110_Sub7::func_0201dd58(unk32 param1, unk32 param2) {
     sp4.x = 0;
     sp4.y = 0;
 
-    func_0201e8d4(&sp8, this->mUnk_04);
+    UnkSubStruct1_Base2::func_0201e8d4(&sp8, this->mUnk_04);
 
     this->mUnk_04->func_0201e874(temp_r6, &sp8, &sp4, param2);
     this->mUnk_04->UnkOperations1();

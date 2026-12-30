@@ -111,11 +111,11 @@ void AdventureModeManager_194::vfunc_54(unk32 param1, unk32 param2) {
         this->mUnk_3C = data_0204a110.mUnk_DC0.mUnk_08->func_0201ec30();
 
         Vec2s sp4;
-        func_0201e8d4(&sp4, data_0204a110.mUnk_DC0.mUnk_04);
+        UnkSubStruct1_Base2::func_0201e8d4(&sp4, data_0204a110.mUnk_DC0.mUnk_04);
         this->mUnk_40.x = sp4.x;
 
         Vec2s sp0;
-        func_0201e8d4(&sp0, data_0204a110.mUnk_DC0.mUnk_04);
+        UnkSubStruct1_Base2::func_0201e8d4(&sp0, data_0204a110.mUnk_DC0.mUnk_04);
         this->mUnk_40.y = sp0.y;
     }
 
