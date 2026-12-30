@@ -24,12 +24,15 @@ static TitleScreenPTMF<TitleScreen> data_ov025_020c5aec[TitleScreenState_Max] = 
 
 #if IS_JP
 static const Vec2s data_ov025_020c5ae4(0x0000, 0x0000);
-static const Vec2s data_ov025_020c5ae8(0x0000, 0x0000);
-static const Vec2us data_ov025_020c5ae0(0x0100, 0x0080);
-static const Vec2s data_ov025_020c7398(0x0100, 0x0080);
+static const Vec2s data_ov025_020c5ae8(0x0000, 0x0020);
+static const Vec2s data_ov025_020c5ae0(0x0100, 0x0080);
+
+static const Vec2us data_ov025_020c7398(0x0100, 0x0080);
 static const Vec2s data_ov025_020c7394(0x0000, 0x0094);
-static const Vec2s data_ov025_020c738e(0x0100, 0x0020);
+static const Vec2s data_ov025_020c7390(0x0100, 0x0020);
 static const Vec2s data_ov025_020c738c(0x0100, 0x0020);
+DUMMY_DATA(0x34);
+DUMMY_DATA(0x34);
 #else
 static const Vec2s data_ov025_020c5ae4(0x0000, 0x0020);
 static const Vec2s data_ov025_020c5ae8(0x0100, 0x0080);
@@ -303,22 +306,25 @@ void TitleScreen::vfunc_10(unk8* param1) {
 
         if (param1[1] == 0 && this->mUnk_254.mUnk_6E) {
 #if IS_JP
-            Vec2us pos1;
-            pos1.x = this->mUnk_23C.mPos.x + data_ov025_020c5ae4.x;
-            pos1.y = this->mUnk_23C.mPos.y + data_ov025_020c5ae4.y;
-            data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258*) &this->mUnk_23C, (Vec2s*) &pos1, 0, 0);
+            Vec2s pos1;
+            Vec2s* pPos = &this->mUnk_23C.mPos;
+            s16 x       = pPos->x + data_ov025_020c5ae4.x;
+            s16 y       = pPos->y + data_ov025_020c5ae4.y;
+            pos1.x      = x;
+            pos1.y      = y;
+            data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258*) &this->mUnk_23C, &pos1, 0, 0);
 
             UnkStruct_ov019_020d24c8_28_258 uStack_9c(0x59, 0x01);
-            Vec2us pos2;
+            Vec2s pos2;
             pos2.x = uStack_9c.mPos.x + data_ov025_020c5ae4.x;
             pos2.y = uStack_9c.mPos.y + data_ov025_020c5ae4.y;
-            data_0204af1c.func_0201aad0(&this->mUnk_254, (Vec2s*) &pos2, 0, 0);
+            data_0204af1c.func_0201aad0(&this->mUnk_254, &pos2, 0, 0);
 
             UnkStruct_ov019_020d24c8_28_258 uStack_b4(0x59, 0x00);
-            Vec2us pos3;
+            Vec2s pos3;
             pos3.x = uStack_b4.mPos.x + data_ov025_020c5ae4.x;
             pos3.y = uStack_b4.mPos.y + data_ov025_020c5ae4.y;
-            data_0204af1c.func_0201aad0(&this->mUnk_2CC, (Vec2s*) &pos3, 0, 0);
+            data_0204af1c.func_0201aad0(&this->mUnk_2CC, &pos3, 0, 0);
 #else
             data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258*) &this->mUnk_23C, &this->mUnk_23C.mPos, 0, 0);
 
@@ -365,8 +371,16 @@ void TitleScreen_Sub2::vfunc_00() {
 
     func_ov000_0205be34(&sp14, 0x3E);
     sp14.mUnk_02 = this->mUnk_10;
-    sp8          = data_ov025_020c5ae0;
-    spC          = data_ov025_020c5ae8;
-    sp10         = data_ov025_020c5ae4;
+
+#if IS_JP
+    sp8  = data_ov025_020c7398;
+    spC  = data_ov025_020c5ae0;
+    sp10 = data_ov025_020c5ae8;
+#else
+    sp8  = data_ov025_020c5ae0;
+    spC  = data_ov025_020c5ae8;
+    sp10 = data_ov025_020c5ae4;
+#endif
+
     func_ov000_0205bedc(&sp14, &sp10, &spC, &sp8, 0, 0);
 }

@@ -119,6 +119,8 @@ public:
     /* 158 */
 
     TitleScreenManager(UnkStruct_0204a110_Sub2* param1) NO_INLINE {
+#pragma unused(param1)
+
         this->mpGameMode = NULL;
         GX_SetGraphicsMode(1, 0, 1);
         GXS_SetGraphicsMode(5);
