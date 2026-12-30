@@ -434,31 +434,31 @@ _ZN12ActorUnkBSTG19func_ov058_0214d79cEv kind:function(arm,size=0x34) addr:0x021
 _ZN12ActorUnkBSTGD1Ev kind:function(arm,size=0x14) addr:0x0214d7d0
 _ZN12ActorUnkBSTGD0Ev kind:function(arm,size=0x1c) addr:0x0214d7e4
 _ZN19ActorProfileUnkBSTGD1Ev kind:function(arm,size=0x14) addr:0x0214d800
-_ZN19ActorProfileUnkTMNA10GetProfileEv kind:function(arm,size=0xc) addr:0x0214d814
-_ZN19ActorProfileUnkTMNA6CreateEv kind:function(arm,size=0x24) addr:0x0214d820
-_ZN19ActorProfileUnkTMNAC1Ev kind:function(arm,size=0x68) addr:0x0214d844
-_ZN12ActorUnkTMNAC1Ev kind:function(arm,size=0x140) addr:0x0214d8ac
-_ZN12ActorUnkTMNA19func_ov058_0214d9ecEv kind:function(arm,size=0xbc) addr:0x0214d9ec
-_ZN12ActorUnkTMNA19func_ov058_0214daa8Ev kind:function(arm,size=0xc) addr:0x0214daa8
-_ZN12ActorUnkTMNA19func_ov058_0214dab4Ev kind:function(arm,size=0x20) addr:0x0214dab4
-_ZN12ActorUnkTMNA19func_ov058_0214dad4Ev kind:function(arm,size=0x94) addr:0x0214dad4
-_ZN12ActorUnkTMNA19func_ov058_0214db68Ev kind:function(arm,size=0x60) addr:0x0214db68
-_ZN12ActorUnkTMNA19func_ov058_0214dbc8Ev kind:function(arm,size=0x1c) addr:0x0214dbc8
-_ZN12ActorUnkTMNA19func_ov058_0214dbe4Ev kind:function(arm,size=0x4c) addr:0x0214dbe4
-_ZN12ActorUnkTMNAD1Ev kind:function(arm,size=0x28) addr:0x0214dc30
-_ZN12ActorUnkTMNAD0Ev kind:function(arm,size=0x30) addr:0x0214dc58
-_ZN12ActorUnkTMNA19func_ov058_0214dc88Ev kind:function(arm,size=0x20) addr:0x0214dc88
-_ZN12ActorUnkTMNA19func_ov058_0214dca8Ev kind:function(arm,size=0x14) addr:0x0214dca8
-_ZN19ActorProfileUnkTMNAD1Ev kind:function(arm,size=0x14) addr:0x0214dcbc
-_ZN19ActorProfileUnkTMNC10GetProfileEv kind:function(arm,size=0xc) addr:0x0214dcd0
-_ZN19ActorProfileUnkTMNC6CreateEv kind:function(arm,size=0x24) addr:0x0214dcdc
-_ZN19ActorProfileUnkTMNCC1Ev kind:function(arm,size=0x44) addr:0x0214dd00
-_ZN12ActorUnkTMNCC1Ev kind:function(arm,size=0x9c) addr:0x0214dd44
-_ZN12ActorUnkTMNC19func_ov058_0214dde0Ev kind:function(arm,size=0x90) addr:0x0214dde0
-_ZN12ActorUnkTMNC19func_ov058_0214de70Ev kind:function(arm,size=0x80) addr:0x0214de70
-_ZN12ActorUnkTMNCD1Ev kind:function(arm,size=0x28) addr:0x0214def0
-_ZN12ActorUnkTMNCD0Ev kind:function(arm,size=0x30) addr:0x0214df18
-_ZN19ActorProfileUnkTMNCD1Ev kind:function(arm,size=0x14) addr:0x0214df48
+_ZN18ActorProfileFerrus10GetProfileEv kind:function(arm,size=0xc) addr:0x0214d814
+_ZN18ActorProfileFerrus6CreateEv kind:function(arm,size=0x24) addr:0x0214d820
+_ZN18ActorProfileFerrusC1Ev kind:function(arm,size=0x68) addr:0x0214d844
+_ZN11ActorFerrusC1Ev kind:function(arm,size=0x140) addr:0x0214d8ac
+_ZN11ActorFerrus5SetupEv kind:function(arm,size=0xbc) addr:0x0214d9ec
+_ZN11ActorFerrus6UpdateEv kind:function(arm,size=0xc) addr:0x0214daa8
+_ZN11ActorFerrus8vfunc_7CEi kind:function(arm,size=0x20) addr:0x0214dab4
+_ZN11ActorFerrus8vfunc_80Eiii kind:function(arm,size=0x94) addr:0x0214dad4
+_ZN11ActorFerrus8vfunc_9CEv kind:function(arm,size=0x60) addr:0x0214db68
+_ZN11ActorFerrus8vfunc_A0Ev kind:function(arm,size=0x1c) addr:0x0214dbc8
+_ZN11ActorFerrus8vfunc_5CEii kind:function(arm,size=0x4c) addr:0x0214dbe4
+_ZN11ActorFerrusD1Ev kind:function(arm,size=0x28) addr:0x0214dc30
+_ZN11ActorFerrusD0Ev kind:function(arm,size=0x30) addr:0x0214dc58
+_ZN15ActorFerrus_UnkD1Ev kind:function(arm,size=0x20) addr:0x0214dc88
+_ZN36ActorFerrus_UnkStruct_0204a060_Base2D1Ev kind:function(arm,size=0x14) addr:0x0214dca8
+_ZN18ActorProfileFerrusD1Ev kind:function(arm,size=0x14) addr:0x0214dcbc
+_ZN24ActorProfileFerrusCamera10GetProfileEv kind:function(arm,size=0xc) addr:0x0214dcd0
+_ZN24ActorProfileFerrusCamera6CreateEv kind:function(arm,size=0x24) addr:0x0214dcdc
+_ZN24ActorProfileFerrusCameraC1Ev kind:function(arm,size=0x44) addr:0x0214dd00
+_ZN17ActorFerrusCameraC1Ev kind:function(arm,size=0x9c) addr:0x0214dd44
+_ZN17ActorFerrusCamera6UpdateEv kind:function(arm,size=0x90) addr:0x0214dde0
+_ZN17ActorFerrusCamera8vfunc_2CEi kind:function(arm,size=0x80) addr:0x0214de70
+_ZN17ActorFerrusCameraD1Ev kind:function(arm,size=0x28) addr:0x0214def0
+_ZN17ActorFerrusCameraD0Ev kind:function(arm,size=0x30) addr:0x0214df18
+_ZN24ActorProfileFerrusCameraD1Ev kind:function(arm,size=0x14) addr:0x0214df48
 _ZN23MapObjectProfileUnkTREE10GetProfileEv kind:function(arm,size=0xc) addr:0x0214df5c
 _ZN23MapObjectProfileUnkTREE6CreateEv kind:function(arm,size=0x24) addr:0x0214df68
 _ZN23MapObjectProfileUnkTREEC1Ev kind:function(arm,size=0xc4) addr:0x0214df8c
@@ -647,8 +647,8 @@ func_ov058_02152b44 kind:function(arm,size=0x24) addr:0x02152b44
 func_ov058_02152b68 kind:function(arm,size=0x20) addr:0x02152b68
 func_ov058_02152b88 kind:function(arm,size=0x18) addr:0x02152b88
 func_ov058_02152ba0 kind:function(arm,size=0x18) addr:0x02152ba0
-func_ov058_02152bb8 kind:function(arm,size=0x5c) addr:0x02152bb8
-func_ov058_02152c14 kind:function(arm,size=0x30) addr:0x02152c14
+_ZN15ActorFerrus_UnkC1Ev kind:function(arm,size=0x5c) addr:0x02152bb8
+_ZN15ActorFerrus_Unk19func_ov058_02152c14Ei kind:function(arm,size=0x30) addr:0x02152c14
 func_ov058_02152c44 kind:function(arm,size=0x1c) addr:0x02152c44
 func_ov058_02152c60 kind:function(arm,size=0x2c) addr:0x02152c60
 func_ov058_02152c8c kind:function(arm,size=0x6c) addr:0x02152c8c
@@ -707,8 +707,8 @@ __sinit_ActorUnkFBSC.cpp kind:function(arm,size=0x50) addr:0x02153a74
 __sinit_ActorWhipBird.cpp kind:function(arm,size=0x80) addr:0x02153ac4
 __sinit_ActorUnkWPCH.cpp kind:function(arm,size=0x50) addr:0x02153b44
 __sinit_ActorUnkBSTG.cpp kind:function(arm,size=0x50) addr:0x02153b94
-__sinit_ActorUnkTMNA.cpp kind:function(arm,size=0x78) addr:0x02153be4
-__sinit_ActorUnkTMNC.cpp kind:function(arm,size=0x50) addr:0x02153c5c
+__sinit_ActorFerrus.cpp kind:function(arm,size=0x78) addr:0x02153be4
+__sinit_ActorFerrusCamera.cpp kind:function(arm,size=0x50) addr:0x02153c5c local
 __sinit_MapObjectUnkTREE.cpp kind:function(arm,size=0x7c) addr:0x02153cac
 __sinit_MapObjectUnkLEVS.cpp kind:function(arm,size=0x50) addr:0x02153d28
 __sinit_MapObjectUnkSTNE.cpp kind:function(arm,size=0x50) addr:0x02153d78
@@ -732,8 +732,8 @@ __sinit_MapObjectUnkSWCB.cpp kind:function(arm,size=0x50) addr:0x021540d0
 .p__sinit_ActorWhipBird.cpp kind:data(word) addr:0x02154140
 .p__sinit_ActorUnkWPCH.cpp kind:data(word) addr:0x02154144
 .p__sinit_ActorUnkBSTG.cpp kind:data(word) addr:0x02154148
-.p__sinit_ActorUnkTMNA.cpp kind:data(word) addr:0x0215414c
-.p__sinit_ActorUnkTMNC.cpp kind:data(word) addr:0x02154150
+.p__sinit_ActorFerrus.cpp kind:data(word) addr:0x0215414c
+.p__sinit_ActorFerrusCamera.cpp kind:data(word) addr:0x02154150 local
 .p__sinit_MapObjectUnkTREE.cpp kind:data(word) addr:0x02154154
 .p__sinit_MapObjectUnkLEVS.cpp kind:data(word) addr:0x02154158
 .p__sinit_MapObjectUnkSTNE.cpp kind:data(word) addr:0x0215415c
@@ -836,17 +836,13 @@ _ZTV19data_ov058_02155498 kind:data(any) addr:0x02155498
 data_ov058_02155504 kind:data(any) addr:0x02155504
 _ZTV19data_ov058_02155510 kind:data(any) addr:0x02155510
 _ZTV19data_ov058_02155534 kind:data(any) addr:0x02155534
-_ZTV19data_ov058_02155590 kind:data(any) addr:0x02155590
+_ZTV18ActorProfileFerrus kind:data(any) addr:0x02155590
 data_ov058_021555b4 kind:data(any) addr:0x021555b4
 data_ov058_021555fc kind:data(any) addr:0x021555fc
-_ZTV19data_ov058_02155644 kind:data(any) addr:0x02155644
-_ZTV19data_ov058_02155658 kind:data(any) addr:0x02155658 ambiguous
-_ZTV19data_ov058_021556d4 kind:data(any) addr:0x021556d4 ambiguous
-_ZTV19data_ov058_021556e4 kind:data(any) addr:0x021556e4 ambiguous
-data_ov058_02155750 kind:data(any) addr:0x02155750 ambiguous
-_ZTV19data_ov058_02155760 kind:data(any) addr:0x02155760
-_ZTV19data_ov058_02155784 kind:data(any) addr:0x02155784
-data_ov058_021557e8 kind:data(any) addr:0x021557e8
+_ZTV11ActorFerrus kind:data(any) addr:0x02155644
+_ZTV24ActorProfileFerrusCamera kind:data(any) addr:0x02155760
+_ZTV17ActorFerrusCamera kind:data(any) addr:0x02155784
+_ZTV19data_ov058_021557e8 kind:data(any) addr:0x021557e0
 data_ov058_02155810 kind:data(any) addr:0x02155810
 data_ov058_02155818 kind:data(any) addr:0x02155818 ambiguous
 _ZTV18MapObject_10_ov058 kind:data(any) addr:0x02155830
@@ -978,13 +974,12 @@ _ZGVN15ProfileInstanceI19ActorProfileUnkBSTGE8sProfileE kind:bss addr:0x02157248
 _ZN15ProfileInstanceI19ActorProfileUnkBSTGE8sProfileE kind:bss addr:0x02157258
 data_ov058_02157294 kind:bss addr:0x02157294
 data_ov058_02157298 kind:bss addr:0x02157298
-_ZGVN15ProfileInstanceI19ActorProfileUnkTMNAE8sProfileE kind:bss addr:0x021572a4
-@12104 kind:bss addr:0x021572b0
-_ZN15ProfileInstanceI19ActorProfileUnkTMNAE8sProfileE kind:bss addr:0x021572fc
-_ZGVN15ProfileInstanceI19ActorProfileUnkTMNCE8sProfileE kind:bss addr:0x021573d4
-@12110 kind:bss addr:0x021573d8
-_ZN15ProfileInstanceI19ActorProfileUnkTMNCE8sProfileE kind:bss addr:0x021573e4
-data_ov058_0215741c kind:bss addr:0x0215741c ambiguous
+_ZGVN15ProfileInstanceI18ActorProfileFerrusE8sProfileE kind:bss addr:0x021572a4
+data_ov058_unk kind:bss addr:0x021572b0
+_ZN15ProfileInstanceI18ActorProfileFerrusE8sProfileE kind:bss addr:0x021572fc
+_ZGVN15ProfileInstanceI24ActorProfileFerrusCameraE8sProfileE kind:bss addr:0x021573d4
+@12110 kind:bss addr:0x021573d8 local
+_ZN15ProfileInstanceI24ActorProfileFerrusCameraE8sProfileE kind:bss addr:0x021573e4
 data_ov058_021574bc kind:bss addr:0x021574bc
 data_ov058_021574c0 kind:bss addr:0x021574c0
 _ZGVN15ProfileInstanceI23MapObjectProfileUnkTREEE8sProfileE kind:bss addr:0x021574cc
