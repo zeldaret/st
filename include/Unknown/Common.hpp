@@ -528,7 +528,8 @@ public:
 class UnkSystem2_UnkSubSystem11_Derived2 : public UnkSystem2_UnkSubSystem11_Derived1 {
 public:
     /* 00 (base) */
-    /* C0 */ PAD(0xC0, 0xDC);
+    /* C0 */ PAD(0xC0, 0xD8);
+    /* D8 */ unk32 mUnk_D8;
     /* DC */ bool mUnk_DC;
     /* DD */ PAD(0xDD, 0xE0);
     /* E0 */
@@ -538,9 +539,11 @@ public:
 
     // data_020443a8 (vtable)
 
+    void func_ov000_020623d8(unk32 param2);
+    void func_ov000_02062408(unk32 param1);
     void func_ov000_020626e4(void* pBuffer, bool param2, unk32* param3, void* param4);
     void func_ov000_020626e4(void* pBuffer, bool param2, unk32* param3, unk32 param4, unk32 param5, unk32 param6, unk32 param7);
-    void func_ov000_02062408(unk32 param1);
+    void func_ov000_02062808(void* pBuffer, bool param2, unk32* param3, unk32 param4, unk32 param5, unk32 param6, unk32 param7);
 };
 
 class UnkSystem2_UnkSubSystem5_Base {
@@ -588,22 +591,35 @@ class UnkSystem2_UnkSubSystem5 : public UnkSystem2_UnkSubSystem5_Base {
 public:
     /* 000 (base) */
     /* 150 */ UnkSystem2_UnkSubSystem11_Derived2 mUnk_150;
-    /* 230 */ unk32 mUnk_230;
+    /* 230 */ s16 mUnk_230;
+    /* 232 */ s16 mUnk_232;
     /* 234 */ unk32 mUnk_234;
     /* 238 */
 
+    void UnkInline1(const UnkStruct_func_02019590* param1) {
+        this->mUnk_234 = param1->unk_08_08;
+
+        s16 unk_04     = param1->unk_04_a_08;
+        this->mUnk_230 = param1->unk_04_a_00;
+        this->mUnk_232 = unk_04;
+
+        if (this->mUnk_230 == 0) {
+            this->mUnk_230 = 256;
+        }
+    }
+
+    UnkSystem2_UnkSubSystem5();
     UnkSystem2_UnkSubSystem5(unk32 param1, unk32 param2);
     ~UnkSystem2_UnkSubSystem5() {}
 
     // data_0204439c vtable
-    /* 00 */ virtual void vfunc_00() override;
-    /* 04 */
 
     // main
-    void func_0201f730(unk32 param1);
+    void func_0201f730(u32 msgId);
+    void func_0201f894(wchar_t* string);
     void func_0201f9c4();
-    void func_0201fb78(wchar_t* param1);
-    void func_0201fa70(unk32 param1);
+    void func_0201fa70(u32 msgId);
+    void func_0201fb78(wchar_t* string);
 };
 
 class UnkSystem2_UnkSubSystem3 {

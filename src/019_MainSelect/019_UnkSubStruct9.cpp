@@ -44,7 +44,7 @@ UnkSubStruct9::UnkSubStruct9(stack_struct1 param1) :
 }
 
 void UnkSubStruct9::func_ov019_020cbaec() {
-    this->mUnk_064.func_0201f730(0x00020026);
+    this->mUnk_064.func_0201f730(BMG_ID(BMGGroup_select, 0x26));
     this->func_ov019_020cbb40();
 }
 

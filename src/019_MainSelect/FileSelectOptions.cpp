@@ -182,9 +182,9 @@ FileSelectOptions::FileSelectOptions(s32 saveSlotIndex) :
     this->mUnk_1388.mUnk_2C = true;
     this->mUnk_16AC.mUnk_2C = true;
     this->mUnk_19D0.mUnk_2C = true;
-    func_ov000_020623d8(this->mUnk_1470.mUnk_04.mUnk_00C, 2);
-    func_ov000_020623d8(this->mUnk_1794.mUnk_04.mUnk_00C, 2);
-    func_ov000_020623d8(this->mUnk_1AB8.mUnk_04.mUnk_00C, 2);
+    this->mUnk_1470.mUnk_04.mUnk_00C->func_ov000_020623d8(2);
+    this->mUnk_1794.mUnk_04.mUnk_00C->func_ov000_020623d8(2);
+    this->mUnk_1AB8.mUnk_04.mUnk_00C->func_ov000_020623d8(2);
     this->func_ov019_020ccd40();
 }
 
@@ -650,16 +650,16 @@ UnkStruct_ov019_020d24c8_2C_24::UnkStruct_ov019_020d24c8_2C_24(GameModeManagerBa
     this->mUnk_FB8->mUnk_00[4] = &this->mUnk_EF0;
     this->mUnk_FB8->mUnk_00[5] = &this->mUnk_F50;
 
-    this->mUnk_020.func_0201f730(0x0002000E);
-    this->mUnk_550.func_0201f730(0x0002000C);
-    this->mUnk_A80.func_0201f730(0x00020009);
+    this->mUnk_020.func_0201f730(BMG_ID(BMGGroup_select, 0x0E));
+    this->mUnk_550.func_0201f730(BMG_ID(BMGGroup_select, 0x0C));
+    this->mUnk_A80.func_0201f730(BMG_ID(BMGGroup_select, 0x09));
 
     this->mUnk_258.func_0201f730(this->func_ov019_020ce704(this->mUnk_FC0));
     this->mUnk_788.func_0201f730(this->func_ov019_020ce74c(this->mUnk_FC1));
     this->mUnk_CB8.func_0201f730(this->func_ov019_020ce7a0(this->mUnk_FC2));
 
     for (int i = 0; i < ARRAY_LEN(this->mUnk_FB0->mUnk_00); i++) {
-        func_ov000_020623d8(this->mUnk_FB0->mUnk_00[i]->mUnk_00C, 2);
+        this->mUnk_FB0->mUnk_00[i]->mUnk_00C->func_ov000_020623d8(2);
     }
 }
 

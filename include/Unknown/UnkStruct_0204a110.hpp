@@ -356,7 +356,13 @@ struct UnkStruct_func_02019590 {
             u16 unk_04_b_09 : 7;
         };
     };
-    u16 unk_06;
+    union {
+        u16 unk_06;
+        struct {
+            s16 unk_06_00 : 8;
+            s16 unk_06_08 : 8;
+        };
+    };
     u16 unk_08_00 : 8;
     u16 unk_08_08 : 4;
 };
@@ -455,6 +461,7 @@ public:
     UnkStruct_0204a110();
 
     // itcm
+    void func_01ff9b40(unk16 param1);
     unk32 func_01ff9b50();
     unk32 func_01ff9b64();
     unk32 func_01ff9b78();

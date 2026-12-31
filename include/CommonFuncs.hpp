@@ -283,7 +283,6 @@ void func_ov000_020a1330(u16, RefStruct, VecFx32, UnkAngleStruct, unk32, unk32);
 void func_ov000_020a14e4(RefStruct, VecFx32*);
 u8 func_ov000_020a9a50();
 void func_ov000_0205bedc(void* param1, void* param2, void* param3, void* param4, unk32 param5, int);
-void func_ov000_020623d8(void* param1, unk32 param2);
 unk8 func_ov000_02070164(void*); //! TODO: turn to a class
 void func_ov000_0205a950(u8 bgType, bool isTopScreen, bool);
 void func_ov000_0205a944(u8 bgType, bool isTopScreen, bool);
@@ -303,6 +302,7 @@ s16 func_ov000_02057640(UnkAngleStruct, s32);
 void func_ov000_0205af98(unk32, unk32, unk32, unk32);
 void func_ov000_0205b000(unk32, unk32, unk32, unk32, unk32, unk32, unk32, unk32);
 void func_ov000_02062438(Vec2s*, UnkSystem2_UnkSubSystem11_Derived2*, unk32, unk32);
+bool func_ov000_0209f10c();
 
 // overlay 1
 BOOL ZMB_020ba350(ZMBFileInfos* pFileInfos, u8 param2, MapManagerBase* pDst);
