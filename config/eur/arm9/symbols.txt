@@ -2578,7 +2578,7 @@ _ZTV16UIAnim1DInterp32 kind:data(any) addr:0x02044314
 _ZTV15UIAnim1DInterp8 kind:data(any) addr:0x02044328
 data_0204433c kind:data(any) addr:0x0204433c local
 _ZTV13data_02044384 kind:data(any) addr:0x0204437c
-data_02044390 kind:data(any) addr:0x02044390
+_ZTV29UnkSystem2_UnkSubSystem5_Base kind:data(any) addr:0x02044388
 _ZTV24UnkSystem2_UnkSubSystem5 kind:data(any) addr:0x02044394
 _ZTV34UnkSystem2_UnkSubSystem11_Derived2 kind:data(any) addr:0x020443a0
 data_020443c0 kind:data(any) addr:0x020443c0
