@@ -1032,7 +1032,7 @@ void UICounter_Cargo::func_ov024_020cee64() {
 #if IS_JP || IS_EUR1
         this->mUnk_141 = false;
         this->mUnk_04C.Subprocess2_UnkValueSets(true);
-        this->mUnk_04C.UnkOperations3();
+        this->mUnk_04C.Stop();
 #endif
     }
 }

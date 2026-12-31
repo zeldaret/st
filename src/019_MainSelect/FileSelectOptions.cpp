@@ -464,11 +464,11 @@ void FileSelectOptions::func_ov019_020cd7f8() {
 }
 
 void FileSelectOptions::func_ov019_020cd8d4() {
-    this->mUnk_1064.UpdateAndGetPos(&this->mUnk_0024.mUnk_004);
+    this->mUnk_1064.UpdateAndGetPos(&this->mUnk_0024.mUnk_004, true, &this->mUnk_1064.mEndPos);
     this->mUnk_1420.func_ov000_02063f64();
     this->mUnk_1744.func_ov000_02063f64();
     this->mUnk_1A68.func_ov000_02063f64();
-    this->mUnk_1344.UpdateAndGetPos(&this->mUnk_10A8.mPos);
+    this->mUnk_1344.UpdateAndGetPos(&this->mUnk_10A8.mPos, true, &this->mUnk_1344.mEndPos);
 }
 
 bool FileSelectOptions::func_ov019_020cdbdc() {

@@ -65,14 +65,16 @@ public:
     /* 0026 */ unk8 mUnk_0026;
     /* 0027 */ unk8 mUnk_0027;
     /* 0028 */ unk32 mUnk_0028;
-    /* 002C */ UIAnim1DInterp8 mUnk_002C; // bottom screen background
+    /* 002C */ UIAnim1DInterp8 mBottomBGUIAnim; // bottom screen background
+
+    // "go back" arrow
     /* 005C */ UnkSystem2_UnkSubSystem1_Derived1 mUnk_005C;
-    /* 00BC */ UIAnim2DInterp mUnk_00BC;
+    /* 00BC */ UIAnim2DInterp mBackBtnUIAnim;
 
     // upper "select file"
     /* 0100 */ UnkSystem2_UnkSubSystem1_Derived1 mUnk_0100;
     /* 0160 */ UnkSystem2_UnkSubSystem3 mUnk_0160;
-    /* 039C */ UIAnim2DInterp mUnk_039C;
+    /* 039C */ UIAnim2DInterp mSelectFileUIAnim;
 
     /* 03E0 */ FileSlotIterator mUnk_03E0;
     /* 03E8 */ UnkSystem2_UnkSubSystem8 mUnk_03E8[2]; // "1" and "2" icons
@@ -81,53 +83,52 @@ public:
     /* 0488 */ UnkSystem2_UnkSubSystem1_Derived2 mUnk_0488;
     /* 04E8 */ unk8 mUnk_04E8[0x38];
     /* 0520 */ UnkSystem2_UnkSubSystem3 mUnk_0520;
-    /* 075C */ UIAnim2DInterp mUnk_075C;
-
-    /* 07A0 */ UIAnim2DInterp mUnk_07A0;
+    /* 075C */ UIAnim2DInterp mStartBtnUIAnimRight;
+    /* 07A0 */ UIAnim2DInterp mStartBtnUIAnimLeft;
 
     // "copy" button
     /* 07E4 */ UnkSystem2_UnkSubSystem1_Derived1 mUnk_07E4;
     /* 0844 */ UnkSystem2_UnkSubSystem3 mUnk_0844;
-    /* 0A80 */ UIAnim2DInterp mUnk_0A80;
+    /* 0A80 */ UIAnim2DInterp mCopyBtnUIAnim;
 
     // "erase" button
     /* 0AC4 */ UnkSystem2_UnkSubSystem1_Derived1 mUnk_0AC4;
     /* 0B24 */ UnkSystem2_UnkSubSystem3 mUnk_0B24;
-    /* 0D60 */ UIAnim2DInterp mUnk_0D60;
+    /* 0D60 */ UIAnim2DInterp mEraseBtnUIAnim;
 
     // "adventure" button
     /* 0DA4 */ UnkSystem2_UnkSubSystem1_Derived2 mUnk_0DA4;
     /* 0E04 */ unk8 mUnk_0E04[0x38];
     /* 0E3C */ UnkSystem2_UnkSubSystem3 mUnk_0E3C;
-    /* 1078 */ UIAnim2DInterp mUnk_1078;
+    /* 1078 */ UIAnim2DInterp mAdvTxtUIAnim;
 
     // adventure mode animated sword icon
-    /* 10BC */ UIAnim2DInterp mUnk_10BC;
-    /* 1100 */ UIAnim2DInterp mUnk_1100;
+    /* 10BC */ UIAnim2DInterp mAdvModeBtnUIAnim;
+    /* 1100 */ UIAnim2DInterp mAdvModeIconUIAnim;
     /* 1144 */ CellAnimObject mUnk_1144;
 
     // "battle" button
     /* 11BC */ UnkSystem2_UnkSubSystem1_Derived2 mUnk_11BC;
     /* 121C */ unk8 mUnk_121C[0x38];
     /* 1254 */ UnkSystem2_UnkSubSystem3 mUnk_1254;
-    /* 1490 */ UIAnim2DInterp mUnk_1490;
+    /* 1490 */ UIAnim2DInterp mBattleTxtUIAnim;
 
     // battle mode animated sword icon
-    /* 14D4 */ UIAnim2DInterp mUnk_14D4;
-    /* 1518 */ UIAnim2DInterp mUnk_1518;
+    /* 14D4 */ UIAnim2DInterp mBattleBtnUIAnim;
+    /* 1518 */ UIAnim2DInterp mBattleIconUIAnim;
     /* 155C */ CellAnimObject mUnk_155C;
 
     // "contact mode" button
     /* 15D4 */ UnkSystem2_UnkSubSystem1_Derived2 mUnk_15D4;
     /* 1634 */ unk8 mUnk_1634[0x38];
     /* 166C */ UnkSystem2_UnkSubSystem3 mUnk_166C;
-    /* 18A8 */ UIAnim2DInterp mUnk_18A8;
+    /* 18A8 */ UIAnim2DInterp mContactBtnUIAnim;
 
     // "options" button
     /* 18EC */ UnkSystem2_UnkSubSystem1_Derived2 mUnk_18EC;
     /* 194C */ unk8 mUnk_194C[0x38];
     /* 1984 */ UnkSystem2_UnkSubSystem3 mUnk_1984;
-    /* 1BC0 */ UIAnim2DInterp mUnk_1BC0;
+    /* 1BC0 */ UIAnim2DInterp mOptionsBtnUIAnim;
 
     /* 1C04 */ UnkSystem1_ov019_Derived3 mUnk_1C04;
     /* 1C28 */
