@@ -151,7 +151,7 @@ void FileSelectMicTest::vfunc_08(Input* pButtons, TouchControl* pTouchControl) {
     }
 
     if (this->mState - 1 <= FSMicTestState_OptionsToMicTest) {
-        this->mUnk_304.mUnk_000.Update();
+        this->mUnk_304.mUnk_000.Update(true, &this->mUnk_304.mUnk_000.mEndPos);
         UnkStruct_ov019_020d24c8_28_258 local_2c(0x8D, 0x01);
 
         Vec2s result;
