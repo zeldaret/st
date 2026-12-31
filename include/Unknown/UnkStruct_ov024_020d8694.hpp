@@ -73,9 +73,9 @@ public:
     /* 030 */ UnkStruct_ov019_020d24c8_28_258 mUnk_030;
     /* 048 */ UnkStruct_ov019_020d24c8_28_258 mUnk_048;
     /* 060 */ Vec2s mUnk_060;
-    /* 064 */ UnkSystem2_UnkSubSystem9 mUnk_064;
-    /* 0A8 */ UnkSystem2_UnkSubSystem9 mUnk_0A8;
-    /* 0EC */ UnkSystem2_UnkSubSystem9 mUnk_0EC;
+    /* 064 */ UIAnim2DInterp mUnk_064;
+    /* 0A8 */ UIAnim2DInterp mUnk_0A8;
+    /* 0EC */ UIAnim2DInterp mUnk_0EC;
     /* 130 */ unk32 mUnk_130;
     /* 134 */ bool mUnk_134;
     /* 135 */ unk8 mUnk_135; // pad?
@@ -137,7 +137,7 @@ public:
 class UnkStruct_ov024_020d8694_01C : public UnkTitleCardSystem1_Derived1 {
 public:
     /* 000 (base) */
-    /* 144 */ TitleScreen_Sub3 mUnk_144;
+    /* 144 */ UIAnim1DLinear8 mUnk_144;
     /* 168 */ bool mUnk_168;
     /* 169 */ unk8 mUnk_169; // pad?
     /* 16A */ unk8 mUnk_16A; // pad?
@@ -154,7 +154,7 @@ public:
 class UnkStruct_ov024_020d8694_188 : public UnkTitleCardSystem1_Derived1 {
 public:
     /* 000 (base) */
-    /* 144 */ UnkStruct_0204a110_Sub7_08 mUnk_144;
+    /* 144 */ UIAnim1DInterp32 mUnk_144;
     /* 174 */
 
     UnkStruct_ov024_020d8694_188(GameModeManagerBase_004* param1);

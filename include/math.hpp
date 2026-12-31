@@ -129,6 +129,13 @@ union Vec2p {
         /* 8 */
     };
     fx32 coords[2];
+
+    static const Vec2p Empty() {
+        Vec2p empty;
+        empty.x = 0;
+        empty.y = 0;
+        return empty;
+    }
 };
 
 #define Vec2p_Add(a, b, dst) Vec2_Add(Vec2p, a, b, dst)

@@ -100,7 +100,7 @@ void AdventureModeManager_160::vfunc2_0C(unk32 param1) {
                     }
                     break;
                 case 7:
-                    if (!data_0204a110.GetUnkDDC()->GetUnk0C()->UnkCheck1()) {
+                    if (!data_0204a110.GetUnkDDC()->GetUnk0C()->IsPlaying()) {
                         data_0204a088->func_ov000_02061230();
                     }
                     break;
@@ -210,7 +210,7 @@ void AdventureModeManager_160::vfunc_5C(unk32 param1) {
         case 7:
             switch (this->mUnk_0C) {
                 case 9:
-                    if (!data_0204a110.GetUnkDDC()->GetUnk0C()->UnkCheck1() && gSaveManager.IsUnk210()) {
+                    if (!data_0204a110.GetUnkDDC()->GetUnk0C()->IsPlaying() && gSaveManager.IsUnk210()) {
                         data_0204a110.mUnk_DA8.func_0201cf30();
                         this->mUnk_18 = 0;
                         this->mUnk_0C = 10;
@@ -270,7 +270,7 @@ void AdventureModeManager_160::vfunc_5C(unk32 param1) {
 
                     break;
                 case 11:
-                    if (!data_0204a110.mUnk_DC0.mUnk_08->mUnk_0A) {
+                    if (!data_0204a110.mUnk_DC0.mUnk_08->mPlayForwards) {
                         if (this->mUnk_70.mUnk_26) {
                             this->mUnk_28.func_ov000_02066218(0x14);
                             this->mUnk_0C = 12;
@@ -294,7 +294,7 @@ void AdventureModeManager_160::vfunc_5C(unk32 param1) {
         case 8:
             switch (this->mUnk_0C) {
                 case 9:
-                    if (!data_0204a110.GetUnkDDC()->GetUnk0C()->UnkCheck1() && gSaveManager.IsUnk210()) {
+                    if (!data_0204a110.GetUnkDDC()->GetUnk0C()->IsPlaying() && gSaveManager.IsUnk210()) {
                         if (this->mUnk_70.mUnk_00.mUnk_0D == this->mUnk_70.mUnk_00.mUnk_10h) {
                             this->mUnk_70.mUnk_24--;
 
@@ -365,14 +365,14 @@ void AdventureModeManager_160::func_ov024_020c83bc() {
     data_0204a110.mUnk_DC0.func_0201dd58(6, 3);
     this->mUnk_0C = 4;
 
-    this->mUnk_20 = data_0204a110.mUnk_DC0.mUnk_08->func_0201ec30();
+    this->mUnk_20 = data_0204a110.mUnk_DC0.mUnk_08->GetPosX();
 
     Vec2s local_14;
-    func_0201e8d4(&local_14, data_0204a110.mUnk_DC0.mUnk_04);
+    UIAnimBase::GetCurrentPos(&local_14, data_0204a110.mUnk_DC0.mUnk_04);
     this->mUnk_24.x = local_14.x;
 
     Vec2s local_18;
-    func_0201e8d4(&local_18, data_0204a110.mUnk_DC0.mUnk_04);
+    UIAnimBase::GetCurrentPos(&local_18, data_0204a110.mUnk_DC0.mUnk_04);
     this->mUnk_24.y = local_18.y;
 }
 

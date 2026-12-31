@@ -21,7 +21,7 @@ public:
     /* 024 */ UnkSystem2_UnkSubSystem1_Base* mUnk_024;
     /* 028 */ UnkSystem2_UnkSubSystem8 mUnk_028;
     /* 078 */ UnkSystem2_UnkSubSystem8 mUnk_078;
-    /* 0C8 */ UnkSubStruct1_Derived1 mUnk_0C8;
+    /* 0C8 */ UIAnim1DInterp16 mUnk_0C8;
     /* 0F8 */ UnkSystem2_UnkSubSystem1_Derived1 mUnk_0F8;
     /* 158 */ UnkSystem2_UnkSubSystem1_Derived1 mUnk_158;
     /* 1B8 */ UnkSystem2_UnkSubSystem1_Derived4 mUnk_1B8;

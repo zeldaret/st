@@ -86,20 +86,20 @@ void AdventureModeManager_15C_20_00::vfunc_08(Input* pButtons, TouchControl* pTo
             this->mUnk_028.func_ov000_02063f64();
             this->mUnk_078.func_ov000_02063f64();
 
-            if (!this->mUnk_779 && !this->mUnk_0C8.mUnk_0C) {
-                this->mUnk_0C8.UpdateLogic();
+            if (!this->mUnk_779 && !this->mUnk_0C8.mDone) {
+                this->mUnk_0C8.Update();
 
 #if IS_JP
-                GX_SetBlendBrightness(0x2F, this->mUnk_0C8.func_0201edbc());
+                GX_SetBlendBrightness(0x2F, this->mUnk_0C8.GetPosX());
 
                 if (data_0204a110.mGfxMode != GfxMode_1) {
-                    GXS_SetBlendBrightness(0x3F, this->mUnk_0C8.func_0201edbc());
+                    GXS_SetBlendBrightness(0x3F, this->mUnk_0C8.GetPosX());
                 }
 #else
-                GX_SetBlendBrightness(0x0F, this->mUnk_0C8.func_0201edbc());
+                GX_SetBlendBrightness(0x0F, this->mUnk_0C8.GetPosX());
 
                 if (data_0204a110.mGfxMode != GfxMode_1) {
-                    GXS_SetBlendBrightness(0x1F, this->mUnk_0C8.func_0201edbc());
+                    GXS_SetBlendBrightness(0x1F, this->mUnk_0C8.GetPosX());
                 }
 #endif
             }

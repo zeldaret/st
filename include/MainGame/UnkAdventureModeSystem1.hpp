@@ -13,7 +13,7 @@ struct UnkAdventureModeSystem1_48 {
 class UnkAdventureModeSystem1 {
 public:
     /* 00 (vtable) */
-    /* 04 */ UnkSystem2_UnkSubSystem9 mUnk_04;
+    /* 04 */ UIAnim2DInterp mUnk_04;
     /* 48 */ UnkAdventureModeSystem1_48* mUnk_48;
     /* 4A */
 

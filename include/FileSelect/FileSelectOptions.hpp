@@ -104,12 +104,12 @@ public:
     /* 0020 */ unk8 mUnk_0022;
     /* 0020 */ unk8 mUnk_0023;
     /* 0024 */ UnkStruct_ov019_020d24c8_2C_24 mUnk_0024;
-    /* 1064 */ UnkSystem2_UnkSubSystem9 mUnk_1064;
+    /* 1064 */ UIAnim2DInterp mUnk_1064;
 
     // "options" string
     /* 10A8 */ UnkSystem2_UnkSubSystem1_Derived1 mUnk_10A8;
     /* 1108 */ UnkSystem2_UnkSubSystem3 mUnk_1108;
-    /* 1344 */ UnkSystem2_UnkSubSystem9 mUnk_1344;
+    /* 1344 */ UIAnim2DInterp mUnk_1344;
 
     // "mic test" button
     /* 1388 */ UnkSystem2_UnkSubSystem1_Derived2 mUnk_1388;

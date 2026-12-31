@@ -108,14 +108,14 @@ void AdventureModeManager_194::vfunc_54(unk32 param1, unk32 param2) {
 
     if (data_0204a110.mUnk_DC0.mUnk_00) {
         data_0204a110.mUnk_DC0.func_0201dd58(0x01, 0x03);
-        this->mUnk_3C = data_0204a110.mUnk_DC0.mUnk_08->func_0201ec30();
+        this->mUnk_3C = data_0204a110.mUnk_DC0.mUnk_08->GetPosX();
 
         Vec2s sp4;
-        func_0201e8d4(&sp4, data_0204a110.mUnk_DC0.mUnk_04);
+        UIAnimBase::GetCurrentPos(&sp4, data_0204a110.mUnk_DC0.mUnk_04);
         this->mUnk_40.x = sp4.x;
 
         Vec2s sp0;
-        func_0201e8d4(&sp0, data_0204a110.mUnk_DC0.mUnk_04);
+        UIAnimBase::GetCurrentPos(&sp0, data_0204a110.mUnk_DC0.mUnk_04);
         this->mUnk_40.y = sp0.y;
     }
 

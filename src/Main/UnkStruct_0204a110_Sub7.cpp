@@ -18,7 +18,7 @@ void UnkStruct_0204a110_Sub7::func_0201d628() {
     sp24.x = 0;
     sp24.y = 0;
 
-    this->mUnk_04->func_0201e874(2, &sp24, &sp20, 0);
+    this->mUnk_04->SetupInterp(2, &sp24, &sp20, 0);
 
     if (data_0204a110.mGfxMode == GfxMode_1) {
         var_r1 = data_0204a110.mUnk_004 * 2;
@@ -26,9 +26,9 @@ void UnkStruct_0204a110_Sub7::func_0201d628() {
         var_r1 = data_0204a110.mUnk_004;
     }
 
-    this->mUnk_04->mUnk_0D = var_r1;
+    this->mUnk_04->mStep = var_r1;
 
-    this->mUnk_08->func_0201ebf8(2, FX32_ONE, FX32_ONE, 0);
+    this->mUnk_08->SetupInterp(2, FX32_ONE, FX32_ONE, 0);
 
     if (data_0204a110.mGfxMode == 1) {
         var_r2 = data_0204a110.mUnk_004 * 2;
@@ -36,12 +36,12 @@ void UnkStruct_0204a110_Sub7::func_0201d628() {
         var_r2 = data_0204a110.mUnk_004;
     }
 
-    this->mUnk_08->mUnk_0D = var_r2;
+    this->mUnk_08->mStep = var_r2;
 
-    func_0201e8d4(&sp1C, this->mUnk_04);
+    UIAnimBase::GetCurrentPos(&sp1C, this->mUnk_04);
     data_0204a110.mUnk_E02 = -sp1C.x;
 
-    func_0201e8d4(&sp18, this->mUnk_04);
+    UIAnimBase::GetCurrentPos(&sp18, this->mUnk_04);
     data_0204a110.mUnk_E04 = -sp18.y;
 
     UnkSetBG2Affine(&this->mUnk_0C, this->mUnk_04, true);
@@ -52,19 +52,19 @@ void UnkStruct_0204a110_Sub7::func_0201d79c() {
     Vec2s sp4;
     Vec2s sp0;
 
-    if (this->mUnk_04->mUnk_0A) {
-        this->mUnk_04->UpdateLogic();
+    if (this->mUnk_04->mPlayForwards) {
+        this->mUnk_04->Update(true, &this->mUnk_04->mEndPos);
 
-        func_0201e8d4(&sp4, this->mUnk_04);
+        UIAnimBase::GetCurrentPos(&sp4, this->mUnk_04);
         data_0204a110.mUnk_E02 = -sp4.x;
 
-        func_0201e8d4(&sp0, this->mUnk_04);
+        UIAnimBase::GetCurrentPos(&sp0, this->mUnk_04);
         data_0204a110.mUnk_E04 = -sp0.y;
     }
 
-    if (this->mUnk_08->mUnk_0A) {
-        this->mUnk_08->UpdateLogic();
-        this->mUnk_0C._00 = this->mUnk_0C._11 = FX_Div(FX32_ONE, this->mUnk_08->func_0201ec30());
+    if (this->mUnk_08->mPlayForwards) {
+        this->mUnk_08->Update();
+        this->mUnk_0C._00 = this->mUnk_0C._11 = FX_Div(FX32_ONE, this->mUnk_08->GetPosX());
         this->mUnk_01                         = true;
     }
 }
@@ -81,7 +81,7 @@ void UnkStruct_0204a110_Sub7::func_0201da4c() {
         UnkSetBG3Affine(&this->mUnk_0C, this->mUnk_04, true);
     }
 
-    if (!this->mUnk_08->mUnk_0A && this->mUnk_08->func_0201ec30() == FX32_ONE) {
+    if (!this->mUnk_08->mPlayForwards && this->mUnk_08->GetPosX() == FX32_ONE) {
         this->mUnk_00 = false;
     }
 }
@@ -102,13 +102,13 @@ void UnkStruct_0204a110_Sub7::func_0201db14(unk32 param1, unk32 param2, Vec2s* p
     sp4 = *param4;
     sp8 = *param3;
 
-    this->mUnk_04->func_0201e874(temp_r5, &sp8, &sp4, param6);
-    this->mUnk_04->UnkOperations1();
+    this->mUnk_04->SetupInterp(temp_r5, &sp8, &sp4, param6);
+    this->mUnk_04->StartForwards();
 
-    this->mUnk_08->func_0201ebf8(temp_r5, param1, param2, param6);
-    this->mUnk_08->UnkOperations1();
+    this->mUnk_08->SetupInterp(temp_r5, param1, param2, param6);
+    this->mUnk_08->StartForwards();
 
-    this->mUnk_0C._00 = this->mUnk_0C._11 = FX_Div(FX32_ONE, this->mUnk_08->func_0201ec30());
+    this->mUnk_0C._00 = this->mUnk_0C._11 = FX_Div(FX32_ONE, this->mUnk_08->GetPosX());
 }
 
 void UnkStruct_0204a110_Sub7::func_0201dc10(s16* param1, unk32 param2, u16 param3) {
@@ -157,11 +157,11 @@ void UnkStruct_0204a110_Sub7::func_0201dd58(unk32 param1, unk32 param2) {
     sp4.x = 0;
     sp4.y = 0;
 
-    func_0201e8d4(&sp8, this->mUnk_04);
+    UIAnimBase::GetCurrentPos(&sp8, this->mUnk_04);
 
-    this->mUnk_04->func_0201e874(temp_r6, &sp8, &sp4, param2);
-    this->mUnk_04->UnkOperations1();
+    this->mUnk_04->SetupInterp(temp_r6, &sp8, &sp4, param2);
+    this->mUnk_04->StartForwards();
 
-    this->mUnk_08->func_0201ebf8(temp_r6, this->mUnk_08->func_0201ec30(), FX32_ONE, param2);
-    this->mUnk_08->UnkOperations1();
+    this->mUnk_08->SetupInterp(temp_r6, this->mUnk_08->GetPosX(), FX32_ONE, param2);
+    this->mUnk_08->StartForwards();
 }

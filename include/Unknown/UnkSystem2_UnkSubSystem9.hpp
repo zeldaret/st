@@ -1,33 +1,10 @@
 #pragma once
 
-// seems to be related to the animations of the ui elements
-#include "Unknown/UnkSubStruct1.hpp"
+#include "Render/UIAnim.hpp"
 
 class UnkSystem2_UnkSubSystem1_Base;
 class UnkSystem2_UnkSubSystem1_Derived2;
 class UnkSystem2_UnkSubSystem1_Derived1;
-
-class UnkSystem2_UnkSubSystem9 : public UnkSubStruct1 {
-public:
-    /* 00 (base) */
-    /* 30 */ unk32 mUnk_30;
-    /* 34 */ unk32 mUnk_34;
-    /* 38 */ unk32 mUnk_38;
-    /* 3C */ unk32 mUnk_3C;
-    /* 40 */ unk32 mUnk_40;
-    /* 44 */
-
-    UnkSystem2_UnkSubSystem9();
-
-    // data_020442f4 vtable
-    /* 00 */ virtual void vfunc_00() override;
-    /* 04 */ virtual void vfunc_04() override;
-    /* 08 */ virtual void vfunc_08() override;
-    /* 0C */
-
-    //! TODO: conflict with UnkStruct_ov019_020d24c8_28_304
-    void func_0201e874(unk32 buttonID, void* param2, void* param3, unk32 param4);
-};
 
 class UnkSystem2_UnkSubSystem8_Base {
 public:
@@ -49,7 +26,7 @@ public:
 class UnkSystem2_UnkSubSystem8 : public UnkSystem2_UnkSubSystem8_Base {
 public:
     /* 00 (base) */
-    /* 0C */ UnkSystem2_UnkSubSystem9 mUnk_0C;
+    /* 0C */ UIAnim2DInterp mUnk_0C;
     /* 50 */
 
     UnkSystem2_UnkSubSystem8() :

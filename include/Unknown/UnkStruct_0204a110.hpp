@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Files/FileLoader.hpp"
-#include "Unknown/UnkSubStruct1.hpp"
+#include "Render/UIAnim.hpp"
 #include "global.h"
 #include "types.h"
 
@@ -10,7 +10,7 @@
 
 class GameModeManagerBase;
 class UnkStruct_0204a110_Sub2;
-class UnkSystem2_UnkSubSystem9;
+class UIAnim2DInterp;
 
 typedef GameModeManagerBase* (*GameModeMgrCreateCallback)(UnkStruct_0204a110_Sub2* param1);
 
@@ -198,87 +198,60 @@ public:
     };
 };
 
-class UnkStruct_0204a110_Sub7_08 : public UnkSubStruct1_Base {
-public:
-    /* 00 (vtable) */
-    /* 0B */ PAD(0x20, 0x30);
-    /* 30 */
-
-    UnkStruct_0204a110_Sub7_08();
-
-    // data_0204431c vtable
-    /* 00 */ virtual void vfunc_00();
-    /* 04 */ virtual void vfunc_04();
-    /* 08 */ virtual void vfunc_08();
-
-    fx32 func_0201ec30();
-    void func_0201ebf8(unk32 param1, unk32 param2, unk32 param3, unk32 param4);
-
-    void Subprocess1_UnkValueSets() {
-        this->mUnk_10 = this->mUnk_18;
-    }
-
-    void Subprocess2_UnkValueSets() {
-        this->mUnk_10 = this->mUnk_14;
-    }
-
-    UnkSubStruct1_Methods;
-};
-
 extern MtxFx22 data_027e0120;
 
-#define UnkSetBG0Offset(param1, doSub)     \
-    {                                      \
-        Vec2s sp2C;                        \
-        Vec2s sp28;                        \
-        func_0201e8d4(&sp28, (param1));    \
-        s16 y = sp28.y;                    \
-        func_0201e8d4(&sp2C, (param1));    \
-                                           \
-        if (!(doSub)) {                    \
-            G2_SetBG0Offset((sp2C).x, y);  \
-        } else {                           \
-            G2S_SetBG0Offset((sp2C).x, y); \
-        }                                  \
+#define UnkSetBG0Offset(param1, doSub)              \
+    {                                               \
+        Vec2s sp2C;                                 \
+        Vec2s sp28;                                 \
+        UIAnimBase::GetCurrentPos(&sp28, (param1)); \
+        s16 y = sp28.y;                             \
+        UIAnimBase::GetCurrentPos(&sp2C, (param1)); \
+                                                    \
+        if (!(doSub)) {                             \
+            G2_SetBG0Offset((sp2C).x, y);           \
+        } else {                                    \
+            G2S_SetBG0Offset((sp2C).x, y);          \
+        }                                           \
     }
 
-#define UnkSetBG1Offset(param1, doSub)     \
-    {                                      \
-        Vec2s sp24;                        \
-        Vec2s sp20;                        \
-        func_0201e8d4(&sp20, (param1));    \
-        s16 y = sp20.y;                    \
-        func_0201e8d4(&sp24, (param1));    \
-                                           \
-        if (!(doSub)) {                    \
-            G2_SetBG1Offset((sp24).x, y);  \
-        } else {                           \
-            G2S_SetBG1Offset((sp24).x, y); \
-        }                                  \
+#define UnkSetBG1Offset(param1, doSub)              \
+    {                                               \
+        Vec2s sp24;                                 \
+        Vec2s sp20;                                 \
+        UIAnimBase::GetCurrentPos(&sp20, (param1)); \
+        s16 y = sp20.y;                             \
+        UIAnimBase::GetCurrentPos(&sp24, (param1)); \
+                                                    \
+        if (!(doSub)) {                             \
+            G2_SetBG1Offset((sp24).x, y);           \
+        } else {                                    \
+            G2S_SetBG1Offset((sp24).x, y);          \
+        }                                           \
     }
 
-#define UnkSetBG2Offset(param1, doSub)     \
-    {                                      \
-        Vec2s sp1C;                        \
-        Vec2s sp18;                        \
-        func_0201e8d4(&sp18, (param1));    \
-        s16 y = sp18.y;                    \
-        func_0201e8d4(&sp1C, (param1));    \
-                                           \
-        if (!(doSub)) {                    \
-            G2_SetBG2Offset((sp1C).x, y);  \
-        } else {                           \
-            G2S_SetBG2Offset((sp1C).x, y); \
-        }                                  \
+#define UnkSetBG2Offset(param1, doSub)              \
+    {                                               \
+        Vec2s sp1C;                                 \
+        Vec2s sp18;                                 \
+        UIAnimBase::GetCurrentPos(&sp18, (param1)); \
+        s16 y = sp18.y;                             \
+        UIAnimBase::GetCurrentPos(&sp1C, (param1)); \
+                                                    \
+        if (!(doSub)) {                             \
+            G2_SetBG2Offset((sp1C).x, y);           \
+        } else {                                    \
+            G2S_SetBG2Offset((sp1C).x, y);          \
+        }                                           \
     }
 
 #define UnkSetBG2Affine(mtx, param1, doSub)           \
     {                                                 \
         Vec2s sp14;                                   \
         Vec2s sp10;                                   \
-        func_0201e8d4(&sp10, (param1));               \
+        UIAnimBase::GetCurrentPos(&sp10, (param1));   \
         s16 y = sp10.y;                               \
-        func_0201e8d4(&sp14, (param1));               \
+        UIAnimBase::GetCurrentPos(&sp14, (param1));   \
                                                       \
         if (!(doSub)) {                               \
             G2_SetBG2Affine((mtx), 0, 0, sp14.x, y);  \
@@ -291,9 +264,9 @@ extern MtxFx22 data_027e0120;
     {                                                \
         Vec2s spC;                                   \
         Vec2s sp8;                                   \
-        func_0201e8d4(&sp8, (param1));               \
+        UIAnimBase::GetCurrentPos(&sp8, (param1));   \
         s16 y = sp8.y;                               \
-        func_0201e8d4(&spC, (param1));               \
+        UIAnimBase::GetCurrentPos(&spC, (param1));   \
                                                      \
         if (!(doSub)) {                              \
             G2_SetBG3Affine((mtx), 0, 0, spC.x, y);  \
@@ -308,8 +281,8 @@ public:
     /* 01 */ bool mUnk_01;
     /* 02 */ unk8 mUnk_02;
     /* 03 */ unk8 mUnk_03;
-    /* 04 */ UnkSystem2_UnkSubSystem9* mUnk_04;
-    /* 08 */ UnkStruct_0204a110_Sub7_08* mUnk_08;
+    /* 04 */ UIAnim2DInterp* mUnk_04;
+    /* 08 */ UIAnim1DInterp32* mUnk_08;
     /* 0C */ MtxFx22 mUnk_0C;
     /* 1C */
 
@@ -339,9 +312,9 @@ public:
     /* 08 */ unk8 mUnk_09;
     /* 08 */ unk8 mUnk_0A;
     /* 08 */ unk8 mUnk_0B;
-    /* 0C */ UnkSystem2_UnkSubSystem9* mUnk_0C;
+    /* 0C */ UIAnim2DInterp* mUnk_0C;
 
-    UnkSystem2_UnkSubSystem9* GetUnk0C() const {
+    UIAnim2DInterp* GetUnk0C() const {
         return this->mUnk_0C;
     }
 

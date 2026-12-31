@@ -39,33 +39,6 @@ public:
     /* 00 */ virtual void vfunc_00();
 };
 
-// similar to UnkSubStruct1
-class TitleScreen_Sub3 : public UnkSubStruct1_Base {
-public:
-    /* 00 (base) */
-    /* 20 */ unk32 mUnk_20;
-    /* 24 */
-
-    TitleScreen_Sub3();
-    void func_0201effc(unk32 param1, unk32 param2, unk32 param3);
-    u8 func_0201f04c();
-
-    // data_020442d4 vtable
-    /* 00 */ virtual void vfunc_00() override;
-    /* 04 */ virtual void vfunc_04() override;
-    /* 08 */ virtual void vfunc_08() override;
-
-    void Subprocess1_UnkValueSets() {
-        this->mUnk_10 = this->mUnk_18;
-    }
-
-    void Subprocess2_UnkValueSets() {
-        this->mUnk_10 = this->mUnk_14;
-    }
-
-    UnkSubStruct1_Methods;
-};
-
 class TitleScreen : public GameModeManagerBase_104 { // 0233c6d4
 public:
     /* 000 (base) */
@@ -79,7 +52,7 @@ public:
     /* 114 */ CellAnimObject mUnk_114; // "touch screen!" text
     /* 18C */ CellAnimObject mUnk_18C; // copyright text
     /* 204 */ TitleScreen_Sub2 mUnk_204;
-    /* 218 */ TitleScreen_Sub3 mUnk_218;
+    /* 218 */ UIAnim1DLinear8 mUnk_218;
     /* 23C */ UnkStruct_ov019_020d24c8_28_258 mUnk_23C;
     /* 254 */ CellAnimObject mUnk_254; // logo shine
     /* 2CC */ CellAnimObject mUnk_2CC; // logo shine outline (it's barely visible)

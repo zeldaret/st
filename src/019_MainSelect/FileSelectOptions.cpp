@@ -241,17 +241,11 @@ void FileSelectOptions::func_ov019_020cce30() {
     local_4c.x = sVar2_1.x;
     local_4c.y = sVar2_1.y;
 
-    this->mUnk_1344.func_0201e874(BTN_ID_FILE_SELECT_UNK_0F, &local_4c, &local_50, 6);
-    this->mUnk_1344.mUnk_0A = true;
-    this->mUnk_1344.mUnk_0B = false;
-    this->mUnk_1344.mUnk_0C = false;
-    if (this->mUnk_1344.mUnk_04 == this->mUnk_1344.mUnk_06) {
-        this->mUnk_1344.mUnk_0A = false;
-        this->mUnk_1344.mUnk_0C = true;
-    }
+    this->mUnk_1344.SetupInterp(BTN_ID_FILE_SELECT_UNK_0F, &local_4c, &local_50, 6);
+    this->mUnk_1344.StartForwards();
 
-    Vec2us local_54;
-    func_0201e8d4(&local_54, &this->mUnk_1344);
+    Vec2s local_54;
+    UIAnimBase::GetCurrentPos(&local_54, &this->mUnk_1344);
     this->mUnk_10A8.mPos.x = local_54.x;
     this->mUnk_10A8.mPos.y = local_54.y;
 
@@ -263,17 +257,11 @@ void FileSelectOptions::func_ov019_020cce30() {
     local_5c.x = local_38.mPos.x;
     local_5c.y = local_38.mPos.y;
 
-    this->mUnk_1064.func_0201e874(BTN_ID_FILE_SELECT_UNK_14, &local_58, &local_5c, 6);
-    this->mUnk_1064.mUnk_0A = true;
-    this->mUnk_1064.mUnk_0B = false;
-    this->mUnk_1064.mUnk_0C = false;
-    if (this->mUnk_1064.mUnk_04 == this->mUnk_1064.mUnk_06) {
-        this->mUnk_1064.mUnk_0A = false;
-        this->mUnk_1064.mUnk_0C = true;
-    }
+    this->mUnk_1064.SetupInterp(BTN_ID_FILE_SELECT_UNK_14, &local_58, &local_5c, 6);
+    this->mUnk_1064.StartForwards();
 
     Vec2s local_60;
-    func_0201e8d4(&local_60, &this->mUnk_1064);
+    UIAnimBase::GetCurrentPos(&local_60, &this->mUnk_1064);
     this->mUnk_0024.mUnk_004.x = local_60.x;
     this->mUnk_0024.mUnk_004.y = local_60.y;
 
@@ -336,35 +324,22 @@ void FileSelectOptions::func_ov019_020cd16c() {
     local_50.y = local_48.y + UnkStruct_ov019_020d2170::data_ov019_020d215c.mUnk_04.y;
     local_4c.x = local_38.x;
     local_4c.y = local_38.y;
-    this->mUnk_1344.func_0201e874(BTN_ID_FILE_SELECT_UNK_0F, &local_4c, &local_50, 7);
-    uVar1                   = this->mUnk_1344.mUnk_04;
-    uVar2                   = this->mUnk_1344.mUnk_06;
-    this->mUnk_1344.mUnk_0A = true;
-    this->mUnk_1344.mUnk_0C = false;
-    this->mUnk_1344.mUnk_0B = false;
-    if (uVar1 == uVar2) {
-        this->mUnk_1344.mUnk_0A = false;
-        this->mUnk_1344.mUnk_0C = true;
-    }
+    this->mUnk_1344.SetupInterp(BTN_ID_FILE_SELECT_UNK_0F, &local_4c, &local_50, 7);
+    uVar1 = this->mUnk_1344.mCurFrame;
+    uVar2 = this->mUnk_1344.mFrameCount;
+    this->mUnk_1344.StartForwards();
 
     UnkStruct_ov019_020d24c8_28_258 local_34(0x8C, 0x00);
     local_58.x = local_34.mPosU.x + UnkStruct_ov019_020d2170::data_ov019_020d215c.mUnk_08.x;
     local_58.y = local_34.mPosU.y + UnkStruct_ov019_020d2170::data_ov019_020d215c.mUnk_08.y;
     local_54.y = local_34.mPosU.y;
     local_54.x = local_34.mPosU.x;
-    this->mUnk_1064.func_0201e874(BTN_ID_FILE_SELECT_UNK_14, &local_54, &local_58, 7);
+    this->mUnk_1064.SetupInterp(BTN_ID_FILE_SELECT_UNK_14, &local_54, &local_58, 7);
+    this->mUnk_1064.StartForwards();
 
-    this->mUnk_1064.mUnk_0A = true;
-    this->mUnk_1064.mUnk_0B = false;
-    this->mUnk_1064.mUnk_0C = false;
-    if (this->mUnk_1064.mUnk_04 == this->mUnk_1064.mUnk_06) {
-        this->mUnk_1064.mUnk_0A = false;
-        this->mUnk_1064.mUnk_0C = true;
-    }
-
-    this->mUnk_1064.mUnk_08 = 6;
-    local_40.x              = UnkStruct_ov019_020d2170::data_ov019_020d215c.mUnk_0C.x;
-    local_40.y              = UnkStruct_ov019_020d2170::data_ov019_020d215c.mUnk_0C.y;
+    this->mUnk_1064.mStartDelay = 6;
+    local_40.x                  = UnkStruct_ov019_020d2170::data_ov019_020d215c.mUnk_0C.x;
+    local_40.y                  = UnkStruct_ov019_020d2170::data_ov019_020d215c.mUnk_0C.y;
 
     func_ov000_02062e44(&local_5c, &this->mUnk_1388);
     local_44.x = local_5c.x + data_ov019_020d2170.mUnk_14.x;
@@ -384,21 +359,15 @@ void FileSelectOptions::func_ov019_020cd16c() {
 
 void FileSelectOptions::func_ov019_020cd41c() {
     Vec2s local_40;
-    Vec2us local_3c;
+    Vec2s local_3c;
     UnkStruct_ov019_020d24c8_28_258 local_34(0x8C, 0x00);
 
     local_40.x = local_34.mPosU.x + UnkStruct_ov019_020d2170::data_ov019_020d215c.mUnk_00.x;
     local_40.y = local_34.mPosU.y + UnkStruct_ov019_020d2170::data_ov019_020d215c.mUnk_00.y;
     local_3c.x = local_34.mPosU.x;
     local_3c.y = local_34.mPosU.y;
-    this->mUnk_1064.func_0201e874(BTN_ID_UNK_0C, &local_3c, &local_40, 0);
-    this->mUnk_1064.mUnk_0A = true;
-    this->mUnk_1064.mUnk_0C = false;
-    this->mUnk_1064.mUnk_0B = false;
-    if (this->mUnk_1064.mUnk_04 == this->mUnk_1064.mUnk_06) {
-        this->mUnk_1064.mUnk_0A = false;
-        this->mUnk_1064.mUnk_0C = true;
-    }
+    this->mUnk_1064.SetupInterp(BTN_ID_UNK_0C, &local_3c, &local_40, 0);
+    this->mUnk_1064.StartForwards();
 
     Vec2s local_44;
     Vec2s local_30;
@@ -429,7 +398,7 @@ void FileSelectOptions::func_ov019_020cd5f8() {
 void FileSelectOptions::func_ov019_020cd614() {
     Vec2us local_34;
     Vec2s local_38;
-    Vec2us local_3c;
+    Vec2s local_3c;
     Vec2us local_40;
     Vec2us local_44;
 
@@ -440,15 +409,9 @@ void FileSelectOptions::func_ov019_020cd614() {
     local_3c.x = local_30.mPos.x;
     local_3c.y = local_30.mPos.y;
 
-    this->mUnk_1064.func_0201e874(BTN_ID_UNK_0C, &local_38, &local_3c, 0);
-    this->mUnk_1064.mUnk_0A = true;
-    this->mUnk_1064.mUnk_0B = false;
-    this->mUnk_1064.mUnk_0C = false;
-    if (this->mUnk_1064.mUnk_04 == this->mUnk_1064.mUnk_06) {
-        this->mUnk_1064.mUnk_0A = false;
-        this->mUnk_1064.mUnk_0C = true;
-    }
-    this->mUnk_1064.mUnk_08 = 0;
+    this->mUnk_1064.SetupInterp(BTN_ID_UNK_0C, &local_38, &local_3c, 0);
+    this->mUnk_1064.StartForwards();
+    this->mUnk_1064.mStartDelay = 0;
 
     func_ov000_02062e44((Vec2s*) &local_34, &this->mUnk_1388);
     this->mUnk_1420.func_ov000_0206415c(&local_34, 0, 0xC, 0);
@@ -476,7 +439,7 @@ void FileSelectOptions::func_ov019_020cd788() {
 
 void FileSelectOptions::func_ov019_020cd7f8() {
     switch (data_0204a110.func_01ff9b50()) {
-        case BTN_ID_RETURN:
+        case BTN_ID_RETURN: {
             SaveFile_00000_2600_Data* pSaveSub17 = gSaveManager.GetSaveSlot(this->mUnk_0024.mSaveSlotIndex)->Get2600Ptr();
             data_0204a110.mUnk_000               = pSaveSub17->unk_02;
             data_ov000_020b504c.mUnk_030         = pSaveSub17->unk_00;
@@ -484,6 +447,7 @@ void FileSelectOptions::func_ov019_020cd7f8() {
             data_0204a088->func_ov000_020611fc(0);
             data_ov000_020b5214.func_ov000_0206db44(0x2E);
             break;
+        }
         case BTN_ID_FILE_SELECT_MIC_TEST:
             this->func_ov019_020cde8c(FSOptionsState_OptionsToMicTest);
             data_ov000_020b5214.func_ov000_0206db44(0x2C);
@@ -500,15 +464,15 @@ void FileSelectOptions::func_ov019_020cd7f8() {
 }
 
 void FileSelectOptions::func_ov019_020cd8d4() {
-    this->mUnk_1064.Update(&this->mUnk_0024.mUnk_004);
+    this->mUnk_1064.UpdateAndGetPos(&this->mUnk_0024.mUnk_004, true, &this->mUnk_1064.mEndPos);
     this->mUnk_1420.func_ov000_02063f64();
     this->mUnk_1744.func_ov000_02063f64();
     this->mUnk_1A68.func_ov000_02063f64();
-    this->mUnk_1344.Update(&this->mUnk_10A8.mPos);
+    this->mUnk_1344.UpdateAndGetPos(&this->mUnk_10A8.mPos, true, &this->mUnk_1344.mEndPos);
 }
 
 bool FileSelectOptions::func_ov019_020cdbdc() {
-    if (!this->mUnk_1064.mUnk_0A && !this->mUnk_1420.mUnk_08 && !this->mUnk_1744.mUnk_08 && !this->mUnk_1A68.mUnk_08) {
+    if (!this->mUnk_1064.mPlayForwards && !this->mUnk_1420.mUnk_08 && !this->mUnk_1744.mUnk_08 && !this->mUnk_1A68.mUnk_08) {
         return true;
     }
 

@@ -124,14 +124,14 @@ void AdventureModeManager_18C::vfunc_54(unk32 param1, unk32 param2) {
 
             if (data_0204a110.mUnk_DC0.mUnk_00) {
                 data_0204a110.mUnk_DC0.func_0201dd58(1, 3);
-                this->mUnk_3C = data_0204a110.mUnk_DC0.mUnk_08->func_0201ec30();
+                this->mUnk_3C = data_0204a110.mUnk_DC0.mUnk_08->GetPosX();
 
                 Vec2s auStack_14;
-                func_0201e8d4(&auStack_14, data_0204a110.mUnk_DC0.mUnk_04);
+                UIAnimBase::GetCurrentPos(&auStack_14, data_0204a110.mUnk_DC0.mUnk_04);
                 this->mUnk_40.x = auStack_14.x;
 
                 Vec2s auStack_18;
-                func_0201e8d4(&auStack_18, data_0204a110.mUnk_DC0.mUnk_04);
+                UIAnimBase::GetCurrentPos(&auStack_18, data_0204a110.mUnk_DC0.mUnk_04);
                 this->mUnk_40.y = auStack_18.y;
             }
 
@@ -345,14 +345,14 @@ void AdventureModeManager_18C::vfunc_58(unk32 param1, unk32 param2) {
                 case 5:
                 case 6:
                 case 7: {
-                    this->mUnk_44 = data_0204a110.mUnk_DC0.mUnk_08->func_0201ec30();
+                    this->mUnk_44 = data_0204a110.mUnk_DC0.mUnk_08->GetPosX();
 
                     Vec2s auStack_14;
-                    func_0201e8d4(&auStack_14, data_0204a110.mUnk_DC0.mUnk_04);
+                    UIAnimBase::GetCurrentPos(&auStack_14, data_0204a110.mUnk_DC0.mUnk_04);
                     this->mUnk_48.x = auStack_14.x;
 
                     Vec2s auStack_18;
-                    func_0201e8d4(&auStack_18, data_0204a110.mUnk_DC0.mUnk_04);
+                    UIAnimBase::GetCurrentPos(&auStack_18, data_0204a110.mUnk_DC0.mUnk_04);
                     this->mUnk_48.y = auStack_18.y;
 
                     data_0204a110.mUnk_DC0.func_0201d628();
