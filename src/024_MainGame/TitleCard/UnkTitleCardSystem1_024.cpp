@@ -161,10 +161,10 @@ void UnkTitleCardSystem1::func_ov024_020cb654(unk8* param1, UnkDataStruct1* para
     Vec2s sp24;
     Vec2s sp20;
 
-    UnkSubStruct1_Base2::func_0201e8d4(&sp20, &this->mUnk_0A8);
+    UIAnimBase::GetCurrentPos(&sp20, &this->mUnk_0A8);
 
     Vec2s* pSp24 = (Vec2s*) &sp24;
-    UnkSubStruct1_Base2::func_0201e8d4(pSp24, &this->mUnk_064);
+    UIAnimBase::GetCurrentPos(pSp24, &this->mUnk_064);
     Vec2s_Add(pSp24, &sp20, &sp34);
 
     data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258*) &this->mUnk_030, &sp34, 1, (void*) param2);
@@ -172,8 +172,8 @@ void UnkTitleCardSystem1::func_ov024_020cb654(unk8* param1, UnkDataStruct1* para
 
     Vec2s sp18;
     Vec2s sp1C;
-    UnkSubStruct1_Base2::func_0201e8d4(&sp18, &this->mUnk_0EC);
-    UnkSubStruct1_Base2::func_0201e8d4(&sp1C, &this->mUnk_0A8);
+    UIAnimBase::GetCurrentPos(&sp18, &this->mUnk_0EC);
+    UIAnimBase::GetCurrentPos(&sp1C, &this->mUnk_0A8);
 
     int var_r7 = (sp18.x - sp1C.x) - unk_056;
 
@@ -182,10 +182,10 @@ void UnkTitleCardSystem1::func_ov024_020cb654(unk8* param1, UnkDataStruct1* para
     Vec2s offset;
     offset.x = (this->mUnk_030.mUnk_0E.x / 2) + (this->mUnk_018.mUnk_0E.x / 2);
     offset.y = 0;
-    UnkSubStruct1_Base2::func_0201e8d4(&sp10, &this->mUnk_0A8);
+    UIAnimBase::GetCurrentPos(&sp10, &this->mUnk_0A8);
 
     Vec2s* pSp14 = (Vec2s*) &sp14;
-    UnkSubStruct1_Base2::func_0201e8d4(pSp14, &this->mUnk_064);
+    UIAnimBase::GetCurrentPos(pSp14, &this->mUnk_064);
     Vec2s_OffsetAdd(pSp14, &sp10, &offset, &sp30);
 
     while (true) {
@@ -206,9 +206,9 @@ void UnkTitleCardSystem1::func_ov024_020cb654(unk8* param1, UnkDataStruct1* para
 
     Vec2s spC;
     Vec2s sp8;
-    UnkSubStruct1_Base2::func_0201e8d4(&sp8, &this->mUnk_0EC);
+    UIAnimBase::GetCurrentPos(&sp8, &this->mUnk_0EC);
     Vec2s* pSpC = (Vec2s*) &spC;
-    UnkSubStruct1_Base2::func_0201e8d4(pSpC, &this->mUnk_064);
+    UIAnimBase::GetCurrentPos(pSpC, &this->mUnk_064);
     Vec2s_Add(pSpC, &sp8, &sp2C);
 
     data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258*) &this->mUnk_048, &sp2C, 1, (void*) param2);
@@ -216,14 +216,14 @@ void UnkTitleCardSystem1::func_ov024_020cb654(unk8* param1, UnkDataStruct1* para
     if (this->vfunc_14()) {
         Vec2s sp4;
         Vec2s* pSp4 = (Vec2s*) &sp4;
-        UnkSubStruct1_Base2::func_0201e8d4(pSp4, &this->mUnk_064);
+        UIAnimBase::GetCurrentPos(pSp4, &this->mUnk_064);
         Vec2s_Add(pSp4, &this->mUnk_060, &sp28);
         this->mUnk_008->func_ov000_0206216c(&sp28, 0, 0);
     }
 }
 
 bool UnkTitleCardSystem1::vfunc_14() {
-    return this->mUnk_064.mUnk_0A ? false : true;
+    return this->mUnk_064.mPlayForwards ? false : true;
 }
 
 unk32 UnkTitleCardSystem1::vfunc_18() {
@@ -252,13 +252,13 @@ void UnkTitleCardSystem1_Derived1::vfunc_1C(u32 msgId, unk32 param2, bool param3
 
     this->func_ov024_020cb284(msgId, param2);
 
-    this->mUnk_064.func_0201e874(BTN_ID_UNK_00, Vec2s_GetCopy(&this->mUnk_018.mPos), Vec2s_GetCopy(&this->mUnk_018.mPos), 0);
+    this->mUnk_064.SetupInterp(BTN_ID_UNK_00, Vec2s_GetCopy(&this->mUnk_018.mPos), Vec2s_GetCopy(&this->mUnk_018.mPos), 0);
 
     x = -((this->mUnk_130 / 2) + (this->mUnk_048.mUnk_0E.x / 2));
-    this->mUnk_0A8.func_0201e874(BTN_ID_UNK_00, Vec2s_New(x, 0), Vec2s_New(x, 0), 0);
+    this->mUnk_0A8.SetupInterp(BTN_ID_UNK_00, Vec2s_New(x, 0), Vec2s_New(x, 0), 0);
 
     x = (this->mUnk_130 / 2) + (this->mUnk_030.mUnk_0E.x / 2);
-    this->mUnk_0EC.func_0201e874(BTN_ID_UNK_00, Vec2s_New(x, 0), Vec2s_New(x, 0), 0);
+    this->mUnk_0EC.SetupInterp(BTN_ID_UNK_00, Vec2s_New(x, 0), Vec2s_New(x, 0), 0);
 }
 
 unk32 UnkTitleCardSystem1_Derived1::vfunc_08() {
@@ -474,9 +474,9 @@ void UnkStruct_ov024_020d8694_01C::vfunc_1C(u32 msgId, unk32 param2, bool param3
     }
 
     this->UnkTitleCardSystem1_Derived1::vfunc_1C(msgId, param2, param3);
-    this->mUnk_144.func_0201effc(0x08, 0x03, 0x0D);
-    this->mUnk_144.UnkOperations1();
-    data_0204a110.GetUnkD9C()->func_0201c4d8(this->mUnk_010, this->mUnk_144.func_0201f04c(), 5);
+    this->mUnk_144.Setup(0x08, 0x03, 0x0D);
+    this->mUnk_144.StartForwards();
+    data_0204a110.GetUnkD9C()->func_0201c4d8(this->mUnk_010, this->mUnk_144.GetPosX(), 5);
 }
 
 void UnkStruct_ov024_020d8694_01C::vfunc_00() {
@@ -488,14 +488,14 @@ void UnkStruct_ov024_020d8694_01C::vfunc_00() {
         }
 
         if (this->mUnk_13C == 4) {
-            this->mUnk_144.func_0201effc(0x08, 0x0D, 0x03);
-            this->mUnk_144.UnkOperations1();
+            this->mUnk_144.Setup(0x08, 0x0D, 0x03);
+            this->mUnk_144.StartForwards();
         }
     }
 
     if (this->mUnk_134 != 0) {
-        this->mUnk_144.UpdateLogic();
-        data_0204a110.GetUnkD9C()->func_0201c4d8(this->mUnk_010, this->mUnk_144.func_0201f04c(), 5);
+        this->mUnk_144.Update();
+        data_0204a110.GetUnkD9C()->func_0201c4d8(this->mUnk_010, this->mUnk_144.GetPosX(), 5);
     }
 
     if (this->mUnk_13E != 0) {
@@ -521,8 +521,8 @@ UnkStruct_ov024_020d8694_188::UnkStruct_ov024_020d8694_188(GameModeManagerBase_0
 
 void UnkStruct_ov024_020d8694_188::vfunc_1C(u32 msgId, unk32 param2, bool param3) {
     this->UnkTitleCardSystem1_Derived1::vfunc_1C(msgId, param2, param3);
-    this->mUnk_144.func_0201ebf8(0x08, 0x47, 0x1000, 0);
-    this->mUnk_144.UnkOperations1();
+    this->mUnk_144.SetupInterp(0x08, 0x47, 0x1000, 0);
+    this->mUnk_144.StartForwards();
 }
 
 void UnkStruct_ov024_020d8694_188::vfunc_00() {
@@ -534,8 +534,8 @@ void UnkStruct_ov024_020d8694_188::vfunc_00() {
         }
 
         if (this->mUnk_13C == 4) {
-            this->mUnk_144.func_0201ebf8(0x08, 0x1000, 0x47, 0x00);
-            this->mUnk_144.UnkOperations1();
+            this->mUnk_144.SetupInterp(0x08, 0x1000, 0x47, 0x00);
+            this->mUnk_144.StartForwards();
         }
     }
 
@@ -547,20 +547,20 @@ void UnkStruct_ov024_020d8694_188::vfunc_00() {
         }
     }
 
-    this->mUnk_144.UpdateLogic();
+    this->mUnk_144.Update();
 }
 
 void UnkStruct_ov024_020d8694_188::vfunc_04(unk8* param1) {
     MtxFx22 local;
     local     = data_027e0120;
-    local._11 = FX_Div(FX_F32_TO_FX32(1.0f), this->mUnk_144.func_0201ec30());
+    local._11 = FX_Div(FX_F32_TO_FX32(1.0f), this->mUnk_144.GetPosX());
 
     UnkDataStruct1 local_30(&local, 0x40);
     this->func_ov024_020cb654(param1, &local_30);
 }
 
 bool UnkStruct_ov024_020d8694_188::vfunc_14() {
-    if (this->UnkTitleCardSystem1::vfunc_14() && this->mUnk_144.func_0201ec30() == 0x1000) {
+    if (this->UnkTitleCardSystem1::vfunc_14() && this->mUnk_144.GetPosX() == 0x1000) {
         return true;
     }
 
@@ -572,10 +572,10 @@ UnkStruct_ov024_020d8694_2FC::UnkStruct_ov024_020d8694_2FC(GameModeManagerBase_0
 
 void UnkStruct_ov024_020d8694_2FC::vfunc_00() {
     //! TODO: volatile hack
-    if ((*(volatile bool*) &this->mUnk_064.mUnk_0A)) {
-        this->mUnk_064.UpdateLogic(true, &this->mUnk_064.mUnk_24);
-        this->mUnk_0A8.UpdateLogic(true, &this->mUnk_0A8.mUnk_24);
-        this->mUnk_0EC.UpdateLogic(true, &this->mUnk_0EC.mUnk_24);
+    if ((*(volatile bool*) &this->mUnk_064.mPlayForwards)) {
+        this->mUnk_064.Update(true, &this->mUnk_064.mEndPos);
+        this->mUnk_0A8.Update(true, &this->mUnk_0A8.mEndPos);
+        this->mUnk_0EC.Update(true, &this->mUnk_0EC.mEndPos);
     }
 }
 
@@ -590,18 +590,18 @@ void UnkStruct_ov024_020d8694_2FC::func_ov024_020ccb10(unk32 param1, Vec2s* para
 
     this->func_ov024_020cb284(param1, 1);
 
-    this->mUnk_064.func_0201e874(BTN_ID_UNK_08, Vec2s_GetCopy(param2), Vec2s_GetCopy(param3), 0);
-    this->mUnk_064.UnkOperations1();
+    this->mUnk_064.SetupInterp(BTN_ID_UNK_08, Vec2s_GetCopy(param2), Vec2s_GetCopy(param3), 0);
+    this->mUnk_064.StartForwards();
 
     x1 = (-this->mUnk_018.mUnk_0E.x / 2) - (this->mUnk_030.mUnk_0E.x / 2);
     x2 = -((this->mUnk_130 / 2) + (this->mUnk_030.mUnk_0E.x / 2));
-    this->mUnk_0A8.func_0201e874(BTN_ID_UNK_08, Vec2s_New(x1, 0), Vec2s_New(x2, 0), 0);
-    this->mUnk_0A8.UnkOperations1();
+    this->mUnk_0A8.SetupInterp(BTN_ID_UNK_08, Vec2s_New(x1, 0), Vec2s_New(x2, 0), 0);
+    this->mUnk_0A8.StartForwards();
 
     x1 = (this->mUnk_018.mUnk_0E.x / 2) + (this->mUnk_048.mUnk_0E.x / 2);
     x2 = (this->mUnk_130 / 2) + (this->mUnk_048.mUnk_0E.x / 2);
-    this->mUnk_0EC.func_0201e874(BTN_ID_UNK_08, Vec2s_New(x1, 0), Vec2s_New(x2, 0), 0);
-    this->mUnk_0EC.UnkOperations1();
+    this->mUnk_0EC.SetupInterp(BTN_ID_UNK_08, Vec2s_New(x1, 0), Vec2s_New(x2, 0), 0);
+    this->mUnk_0EC.StartForwards();
 }
 
 unk32 UnkStruct_ov024_020d8694_2FC::vfunc_08() {

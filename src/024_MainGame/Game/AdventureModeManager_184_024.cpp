@@ -1,6 +1,6 @@
 #include "CommonFuncs.hpp"
 #include "MainGame/AdventureMode.hpp"
-#include "Unknown/UICounterManager.hpp"
+#include "Render/UICounterManager.hpp"
 #include "Unknown/UnkStruct_0204a088.hpp"
 #include "Unknown/UnkStruct_0204a110.hpp"
 #include "Unknown/UnkStruct_0204e5f8.hpp"

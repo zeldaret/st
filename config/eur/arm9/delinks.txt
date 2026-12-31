@@ -310,7 +310,7 @@ src/Main/UnkStruct_0204a110_Sub8.cpp:
     complete
     .text       start:0x0201de24 end:0x0201e6d0
 
-src/Main/UnkSystem2_UnkSubSystem9.cpp:
+src/Main/UIAnim.cpp:
     complete
     .text       start:0x0201e6d0 end:0x0201f244
     .data       start:0x020442bc end:0x0204437c

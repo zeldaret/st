@@ -2,9 +2,9 @@
 
 #include "Game/GameModeManager.hpp"
 #include "Item/Item.hpp"
+#include "Render/UIAnim.hpp"
 #include "Unknown/Common.hpp"
 #include "Unknown/UnkStruct_0204af1c.hpp"
-#include "Unknown/UnkSystem2_UnkSubSystem9.hpp"
 #include "iterator.hpp"
 #include "math.hpp"
 #include "types.h"
@@ -108,7 +108,7 @@ public:
 class UICounter_Rupees {
 public:
     /* 000 */ UnkStruct_ov019_020d24c8_28_258 mUnk_000;
-    /* 018 */ UnkSystem2_UnkSubSystem9 mUnk_018;
+    /* 018 */ UIAnim2DInterp mUnk_018;
     /* 05C */ UnkStruct_020d8698_24_5C mUnk_05C;
     /* 0FC */ Vec2s mUnk_0FC;
     /* 100 */ unk32 mUnk_100;
@@ -157,7 +157,7 @@ public:
     /* 004 */ UnkStruct_ov019_020d24c8_28_258 mUnk_004;
     /* 01C */ UnkStruct_ov019_020d24c8_28_258 mUnk_01C;
     /* 034 */ UnkStruct_ov019_020d24c8_28_258 mUnk_034;
-    /* 04C */ UnkSystem2_UnkSubSystem9 mUnk_04C;
+    /* 04C */ UIAnim2DInterp mUnk_04C;
     /* 090 */ UnkStruct_020d8698_24_5C mUnk_090;
     /* 130 */ Vec2s mUnk_130;
     /* 134 */ Vec2s mUnk_134;

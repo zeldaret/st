@@ -48,7 +48,7 @@ public:
 
 class UnkStruct_ov019_020d24c8_28_304 {
 public:
-    /* 00 */ UnkSystem2_UnkSubSystem9 mUnk_000;
+    /* 00 */ UIAnim2DInterp mUnk_000;
     /* 44 */ UnkSystem2_UnkSubSystem1_Derived1 mUnk_044;
     /* A4 */ UnkSystem2_UnkSubSystem8 mUnk_0A4;
     /* F4 */

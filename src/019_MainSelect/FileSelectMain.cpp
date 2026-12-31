@@ -156,14 +156,14 @@ FileSelectMain::FileSelectMain() :
 
     this->mUnk_0C.Append(&this->mUnk_0100);
     this->mUnk_0100.mUnk_2A = 0;
-    this->mUnk_0488.mUnk_2C = 1;
-    this->mUnk_07E4.mUnk_2C = 1;
-    this->mUnk_0AC4.mUnk_2C = 1;
-    this->mUnk_005C.mUnk_2C = 1;
-    this->mUnk_0DA4.mUnk_2C = 1;
-    this->mUnk_11BC.mUnk_2C = 1;
-    this->mUnk_15D4.mUnk_2C = 1;
-    this->mUnk_18EC.mUnk_2C = 1;
+    this->mUnk_0488.mUnk_2C = true;
+    this->mUnk_07E4.mUnk_2C = true;
+    this->mUnk_0AC4.mUnk_2C = true;
+    this->mUnk_005C.mUnk_2C = true;
+    this->mUnk_0DA4.mUnk_2C = true;
+    this->mUnk_11BC.mUnk_2C = true;
+    this->mUnk_15D4.mUnk_2C = true;
+    this->mUnk_18EC.mUnk_2C = true;
 
     // ghidra lines 163-221
 
@@ -257,14 +257,7 @@ void FileSelectMain::func_ov019_020c6d48() {
                                                UnkStruct_ov019_020d1e70::data_ov019_020d1e4c.mUnk_02, value);
     }
 
-    this->mUnk_039C.mUnk_0A = 1;
-    this->mUnk_039C.mUnk_0C = 0;
-    this->mUnk_039C.mUnk_0B = 0;
-
-    if (this->mUnk_039C.mUnk_04 == this->mUnk_039C.mUnk_06) {
-        this->mUnk_039C.mUnk_0A = 0;
-        this->mUnk_039C.mUnk_0C = 1;
-    }
+    this->mUnk_039C.StartForwards();
 }
 
 void FileSelectMain::func_ov019_020c6e14() {
@@ -340,101 +333,44 @@ void FileSelectMain::func_ov019_020c7000() {
     unk32 var_r6;
 
     if (this->mState == FileSelectState_FileManagerFromSlotSelect) {
-        this->mUnk_075C.mUnk_0A = 1;
-        this->mUnk_075C.mUnk_0B = 0;
-        this->mUnk_075C.mUnk_0C = 0;
-        if (this->mUnk_075C.mUnk_04 == this->mUnk_075C.mUnk_06) {
-            this->mUnk_075C.mUnk_0A = 0;
-            this->mUnk_075C.mUnk_0C = 1;
-        }
+        this->mUnk_075C.StartForwards();
+        var_r3 = 0;
 
-        var_r3                  = 0;
-        this->mUnk_0A80.mUnk_0A = 1;
-        this->mUnk_0A80.mUnk_0B = 0;
-        this->mUnk_0A80.mUnk_0C = 0;
-        if (this->mUnk_0A80.mUnk_04 == this->mUnk_0A80.mUnk_06) {
-            this->mUnk_0A80.mUnk_0A = 0;
-            this->mUnk_0A80.mUnk_0C = 1;
-        }
+        this->mUnk_0A80.StartForwards();
+        var_r4 = 3;
 
-        var_r4                  = 3;
-        this->mUnk_0D60.mUnk_0A = 1;
-        this->mUnk_0D60.mUnk_0B = 0;
-        this->mUnk_0D60.mUnk_0C = 0;
-        if (this->mUnk_0D60.mUnk_04 == this->mUnk_0D60.mUnk_06) {
-            this->mUnk_0D60.mUnk_0A = 0;
-            this->mUnk_0D60.mUnk_0C = 1;
-        }
+        this->mUnk_0D60.StartForwards();
+        var_r5 = 6;
 
-        var_r5                  = 6;
-        this->mUnk_00BC.mUnk_0A = 1;
-        this->mUnk_00BC.mUnk_0B = 0;
-        this->mUnk_00BC.mUnk_0C = 0;
-        if (this->mUnk_00BC.mUnk_04 == this->mUnk_00BC.mUnk_06) {
-            this->mUnk_00BC.mUnk_0A = 0;
-            this->mUnk_00BC.mUnk_0C = 1;
-        }
-
+        this->mUnk_00BC.StartForwards();
         var_r6 = 0;
     } else if (this->mState == FileSelectState_FileManagerToSlotSelect) {
-        this->mUnk_075C.mUnk_0A = 0;
-        this->mUnk_075C.mUnk_0B = 1;
-        this->mUnk_075C.mUnk_0C = 0;
-        if (this->mUnk_075C.mUnk_04 == 0) {
-            this->mUnk_075C.mUnk_0B = 0;
-            this->mUnk_075C.mUnk_0C = 1;
-        }
+        this->mUnk_075C.StartBackwards();
+        var_r3 = 6;
 
-        var_r3                  = 6;
-        this->mUnk_0A80.mUnk_0A = 0;
-        this->mUnk_0A80.mUnk_0B = 1;
-        this->mUnk_0A80.mUnk_0C = 0;
-        if (this->mUnk_0A80.mUnk_04 == 0) {
-            this->mUnk_0A80.mUnk_0B = 0;
-            this->mUnk_0A80.mUnk_0C = 1;
-        }
+        this->mUnk_0A80.StartBackwards();
+        var_r4 = 3;
 
-        var_r4                  = 3;
-        this->mUnk_0D60.mUnk_0A = 0;
-        this->mUnk_0D60.mUnk_0B = 1;
-        this->mUnk_0D60.mUnk_0C = 0;
-        if (this->mUnk_0D60.mUnk_04 == 0) {
-            this->mUnk_0D60.mUnk_0B = 0;
-            this->mUnk_0D60.mUnk_0C = 1;
-        }
+        this->mUnk_0D60.StartBackwards();
+        var_r5 = 0;
 
-        var_r5                  = 0;
-        this->mUnk_00BC.mUnk_0A = 0;
-        this->mUnk_00BC.mUnk_0B = 1;
-        this->mUnk_00BC.mUnk_0C = 0;
-        if (this->mUnk_00BC.mUnk_04 == 0) {
-            this->mUnk_00BC.mUnk_0B = 0;
-            this->mUnk_00BC.mUnk_0C = 1;
-        }
-
+        this->mUnk_00BC.StartBackwards();
         var_r6 = 6;
     }
 
-    this->mUnk_075C.mUnk_08 = var_r3;
-    this->mUnk_0A80.mUnk_08 = var_r4;
-    this->mUnk_0D60.mUnk_08 = var_r5;
-    this->mUnk_00BC.mUnk_08 = var_r6;
-    this->mUnk_0488.mUnk_2A = false;
-    this->mUnk_07E4.mUnk_2A = false;
-    this->mUnk_0AC4.mUnk_2A = false;
-    this->mUnk_005C.mUnk_2A = false;
+    this->mUnk_075C.mStartDelay = var_r3;
+    this->mUnk_0A80.mStartDelay = var_r4;
+    this->mUnk_0D60.mStartDelay = var_r5;
+    this->mUnk_00BC.mStartDelay = var_r6;
+    this->mUnk_0488.mUnk_2A     = false;
+    this->mUnk_07E4.mUnk_2A     = false;
+    this->mUnk_0AC4.mUnk_2A     = false;
+    this->mUnk_005C.mUnk_2A     = false;
 }
 
 void FileSelectMain::func_ov019_020c717c() {
-    this->mUnk_002C.func_0201ea68(0x28, 0, 8, 0);
-    this->mUnk_002C.mUnk_0A = 1;
-    this->mUnk_002C.mUnk_0B = 0;
-    this->mUnk_002C.mUnk_0C = 0;
-
-    if (this->mUnk_002C.mUnk_04 == this->mUnk_002C.mUnk_06) {
-        this->mUnk_002C.mUnk_0A = 0;
-        this->mUnk_002C.mUnk_0C = 1;
-    }
+    this->mUnk_002C.SetupInterp(0x28, 0, 8, 0);
+    this->mUnk_002C.StartForwards();
 
     this->func_ov019_020c6e3c();
 }
@@ -452,15 +388,8 @@ void FileSelectMain::func_ov019_020c71f0() {
 }
 
 void FileSelectMain::func_ov019_020c7210() {
-    this->mUnk_002C.func_0201ea68(0x28, 8, 0, 0);
-    this->mUnk_002C.mUnk_0A = 1;
-    this->mUnk_002C.mUnk_0B = 0;
-    this->mUnk_002C.mUnk_0C = 0;
-
-    if (this->mUnk_002C.mUnk_04 == this->mUnk_002C.mUnk_06) {
-        this->mUnk_002C.mUnk_0A = 0;
-        this->mUnk_002C.mUnk_0C = 1;
-    }
+    this->mUnk_002C.SetupInterp(0x28, 8, 0, 0);
+    this->mUnk_002C.StartForwards();
 
     data_ov000_020b50c0.func_ov000_0206a6a4(1);
     this->func_ov019_020c7000();
@@ -482,13 +411,7 @@ void FileSelectMain::func_ov019_020c72a0() {
     Vec2us local_5c;
 
     if (this->mState == FileSelectState_FileManagerToChooseMode) {
-        this->mUnk_039C.mUnk_0A = 0;
-        this->mUnk_039C.mUnk_0B = 1;
-        this->mUnk_039C.mUnk_0C = 0;
-        if (this->mUnk_039C.mUnk_04 == 0) {
-            this->mUnk_039C.mUnk_0B = 0;
-            this->mUnk_039C.mUnk_0C = 1;
-        }
+        this->mUnk_039C.StartBackwards();
 
         UnkStruct_ov019_020d24c8_28_258 local_40(0x8A, 0x05);
         local_40.UnknownAction(0x8B, 0x04);
@@ -500,41 +423,16 @@ void FileSelectMain::func_ov019_020c72a0() {
         local_5c.x = local_40.mPos.x;
         local_5c.y = local_40.mPos.y;
 
-        this->mUnk_07A0.mUnk_0A = 1;
-        this->mUnk_07A0.mUnk_0B = 0;
-        this->mUnk_07A0.mUnk_0C = 0;
-        if (this->mUnk_07A0.mUnk_04 == this->mUnk_07A0.mUnk_06) {
-            this->mUnk_07A0.mUnk_0A = 0;
-            this->mUnk_07A0.mUnk_0C = 1;
-        }
+        this->mUnk_07A0.StartForwards();
+        var_r4 = 0;
 
-        var_r4                  = 0;
-        this->mUnk_0A80.mUnk_0A = 0;
-        this->mUnk_0A80.mUnk_0B = 1;
-        this->mUnk_0A80.mUnk_0C = 0;
-        if (this->mUnk_0A80.mUnk_04 == 0) {
-            this->mUnk_0A80.mUnk_0B = 0;
-            this->mUnk_0A80.mUnk_0C = 1;
-        }
+        this->mUnk_0A80.StartBackwards();
+        var_r5 = 3;
 
-        var_r5                  = 3;
-        this->mUnk_0D60.mUnk_0A = 0;
-        this->mUnk_0D60.mUnk_0B = 1;
-        this->mUnk_0D60.mUnk_0C = 0;
-        if (this->mUnk_0D60.mUnk_04 == 0) {
-            this->mUnk_0D60.mUnk_0B = 0;
-            this->mUnk_0D60.mUnk_0C = 1;
-        }
+        this->mUnk_0D60.StartBackwards();
+        var_r6 = 6;
 
-        var_r6                  = 6;
-        this->mUnk_00BC.mUnk_0A = 0;
-        this->mUnk_00BC.mUnk_0B = 1;
-        this->mUnk_00BC.mUnk_0C = 0;
-        if (this->mUnk_00BC.mUnk_04 == 0) {
-            this->mUnk_00BC.mUnk_0B = 0;
-            this->mUnk_00BC.mUnk_0C = 1;
-        }
-
+        this->mUnk_00BC.StartBackwards();
         var_r7 = 0;
     } else if (this->mState == FileSelectState_FileManagerFromChooseMode) {
         UnkStruct_ov019_020d24c8_28_258 local_40(0x8B, 0x04);
@@ -547,61 +445,30 @@ void FileSelectMain::func_ov019_020c72a0() {
         local_5c.x = local_40.mPos.x;
         local_5c.y = local_40.mPos.y;
 
-        this->mUnk_039C.mUnk_0A = 1;
-        this->mUnk_039C.mUnk_0B = 0;
-        this->mUnk_039C.mUnk_0C = 0;
-        if (this->mUnk_039C.mUnk_04 == this->mUnk_039C.mUnk_06) {
-            this->mUnk_039C.mUnk_0A = 0;
-            this->mUnk_039C.mUnk_0C = 1;
-        }
+        this->mUnk_039C.StartForwards();
 
-        this->mUnk_07A0.mUnk_0A = 0;
-        this->mUnk_07A0.mUnk_0B = 1;
-        this->mUnk_07A0.mUnk_0C = 0;
-        if (this->mUnk_07A0.mUnk_04 == 0) {
-            this->mUnk_07A0.mUnk_0B = 0;
-            this->mUnk_07A0.mUnk_0C = 1;
-        }
+        this->mUnk_07A0.StartBackwards();
+        var_r4 = 6;
 
-        var_r4                  = 6;
-        this->mUnk_0A80.mUnk_0A = 1;
-        this->mUnk_0A80.mUnk_0B = 0;
-        this->mUnk_0A80.mUnk_0C = 0;
-        if (this->mUnk_0A80.mUnk_04 == this->mUnk_0A80.mUnk_06) {
-            this->mUnk_0A80.mUnk_0A = 0;
-            this->mUnk_0A80.mUnk_0C = 1;
-        }
+        this->mUnk_0A80.StartForwards();
+        var_r5 = 3;
 
-        var_r5                  = 3;
-        this->mUnk_0D60.mUnk_0A = 1;
-        this->mUnk_0D60.mUnk_0B = 0;
-        this->mUnk_0D60.mUnk_0C = 0;
-        if (this->mUnk_0D60.mUnk_04 == this->mUnk_0D60.mUnk_06) {
-            this->mUnk_0D60.mUnk_0A = 0;
-            this->mUnk_0D60.mUnk_0C = 1;
-        }
+        this->mUnk_0D60.StartForwards();
+        var_r6 = 0;
 
-        var_r6                  = 0;
-        this->mUnk_00BC.mUnk_0A = 1;
-        this->mUnk_00BC.mUnk_0B = 0;
-        this->mUnk_00BC.mUnk_0C = 0;
-        if (this->mUnk_00BC.mUnk_04 == this->mUnk_00BC.mUnk_06) {
-            this->mUnk_00BC.mUnk_0A = 0;
-            this->mUnk_00BC.mUnk_0C = 1;
-        }
-
+        this->mUnk_00BC.StartForwards();
         var_r7 = 6;
     }
 
     this->mUnk_03E8[this->mSaveSlotIndex].func_ov000_0206415c(&local_5c, 0, 0xF, 0);
-    this->mUnk_07A0.mUnk_08 = var_r4;
-    this->mUnk_0A80.mUnk_08 = var_r5;
-    this->mUnk_0D60.mUnk_08 = var_r6;
-    this->mUnk_00BC.mUnk_08 = var_r7;
-    this->mUnk_0488.mUnk_2A = false;
-    this->mUnk_07E4.mUnk_2A = false;
-    this->mUnk_0AC4.mUnk_2A = false;
-    this->mUnk_005C.mUnk_2A = false;
+    this->mUnk_07A0.mStartDelay = var_r4;
+    this->mUnk_0A80.mStartDelay = var_r5;
+    this->mUnk_0D60.mStartDelay = var_r6;
+    this->mUnk_00BC.mStartDelay = var_r7;
+    this->mUnk_0488.mUnk_2A     = false;
+    this->mUnk_07E4.mUnk_2A     = false;
+    this->mUnk_0AC4.mUnk_2A     = false;
+    this->mUnk_005C.mUnk_2A     = false;
 }
 
 void FileSelectMain::func_ov019_020c757c() {
@@ -612,122 +479,53 @@ void FileSelectMain::func_ov019_020c757c() {
     unk32 var_r6;
 
     if (this->mState == FileSelectState_ChooseModeFromFileManager) {
-        this->mUnk_00BC.mUnk_0A = 1;
-        this->mUnk_00BC.mUnk_0B = 0;
-        this->mUnk_00BC.mUnk_0C = 0;
-        if (this->mUnk_00BC.mUnk_04 == this->mUnk_00BC.mUnk_06) {
-            this->mUnk_00BC.mUnk_0A = 0;
-            this->mUnk_00BC.mUnk_0C = 1;
-        }
+        this->mUnk_00BC.StartForwards();
+        var_r3 = 0;
 
-        var_r3                  = 0;
-        this->mUnk_1078.mUnk_0A = 1;
-        this->mUnk_1078.mUnk_0B = 0;
-        this->mUnk_1078.mUnk_0C = 0;
-        if (this->mUnk_1078.mUnk_04 == this->mUnk_1078.mUnk_06) {
-            this->mUnk_1078.mUnk_0A = 0;
-            this->mUnk_1078.mUnk_0C = 1;
-        }
+        this->mUnk_1078.StartForwards();
+        var_lr = 0;
 
-        var_lr                  = 0;
-        this->mUnk_1490.mUnk_0A = 1;
-        this->mUnk_1490.mUnk_0B = 0;
-        this->mUnk_1490.mUnk_0C = 0;
-        if (this->mUnk_1490.mUnk_04 == this->mUnk_1490.mUnk_06) {
-            this->mUnk_1490.mUnk_0A = 0;
-            this->mUnk_1490.mUnk_0C = 1;
-        }
+        this->mUnk_1490.StartForwards();
+        var_r4 = 10;
 
-        var_r4                  = 10;
-        this->mUnk_18A8.mUnk_0A = 1;
-        this->mUnk_18A8.mUnk_0B = 0;
-        this->mUnk_18A8.mUnk_0C = 0;
-        if (this->mUnk_18A8.mUnk_04 == this->mUnk_18A8.mUnk_06) {
-            this->mUnk_18A8.mUnk_0A = 0;
-            this->mUnk_18A8.mUnk_0C = 1;
-        }
+        this->mUnk_18A8.StartForwards();
+        var_r5 = 3;
 
-        var_r5                  = 3;
-        this->mUnk_1BC0.mUnk_0A = 1;
-        this->mUnk_1BC0.mUnk_0B = 0;
-        this->mUnk_1BC0.mUnk_0C = 0;
-        if (this->mUnk_1BC0.mUnk_04 == this->mUnk_1BC0.mUnk_06) {
-            this->mUnk_1BC0.mUnk_0A = 0;
-            this->mUnk_1BC0.mUnk_0C = 1;
-        }
-
+        this->mUnk_1BC0.StartForwards();
         var_r6 = 6;
     } else if (this->mState == FileSelectState_ChooseModeToFileManager) {
-        this->mUnk_00BC.mUnk_0A = 0;
-        this->mUnk_00BC.mUnk_0B = 1;
-        this->mUnk_00BC.mUnk_0C = 0;
-        if (this->mUnk_00BC.mUnk_04 == 0) {
-            this->mUnk_00BC.mUnk_0B = 0;
-            this->mUnk_00BC.mUnk_0C = 1;
-        }
+        this->mUnk_00BC.StartBackwards();
+        var_r3 = 10;
 
-        var_r3                  = 10;
-        this->mUnk_1078.mUnk_0A = 0;
-        this->mUnk_1078.mUnk_0B = 1;
-        this->mUnk_1078.mUnk_0C = 0;
-        if (this->mUnk_1078.mUnk_04 == 0) {
-            this->mUnk_1078.mUnk_0B = 0;
-            this->mUnk_1078.mUnk_0C = 1;
-        }
+        this->mUnk_1078.StartBackwards();
+        var_lr = 10;
 
-        var_lr                  = 10;
-        this->mUnk_1490.mUnk_0A = 0;
-        this->mUnk_1490.mUnk_0B = 1;
-        this->mUnk_1490.mUnk_0C = 0;
-        if (this->mUnk_1490.mUnk_04 == 0) {
-            this->mUnk_1490.mUnk_0B = 0;
-            this->mUnk_1490.mUnk_0C = 1;
-        }
+        this->mUnk_1490.StartBackwards();
+        var_r4 = 0;
 
-        var_r4                  = 0;
-        this->mUnk_18A8.mUnk_0A = 0;
-        this->mUnk_18A8.mUnk_0B = 1;
-        this->mUnk_18A8.mUnk_0C = 0;
-        if (this->mUnk_18A8.mUnk_04 == 0) {
-            this->mUnk_18A8.mUnk_0B = 0;
-            this->mUnk_18A8.mUnk_0C = 1;
-        }
+        this->mUnk_18A8.StartBackwards();
+        var_r5 = 7;
 
-        var_r5                  = 7;
-        this->mUnk_1BC0.mUnk_0A = 0;
-        this->mUnk_1BC0.mUnk_0B = 1;
-        this->mUnk_1BC0.mUnk_0C = 0;
-        if (this->mUnk_1BC0.mUnk_04 == 0) {
-            this->mUnk_1BC0.mUnk_0B = 0;
-            this->mUnk_1BC0.mUnk_0C = 1;
-        }
-
+        this->mUnk_1BC0.StartBackwards();
         var_r6 = 4;
     }
 
-    this->mUnk_00BC.mUnk_08 = var_r3;
-    this->mUnk_1078.mUnk_08 = var_lr;
-    this->mUnk_1490.mUnk_08 = var_r4;
-    this->mUnk_18A8.mUnk_08 = var_r5;
-    this->mUnk_1BC0.mUnk_08 = var_r6;
-    this->mUnk_005C.mUnk_2A = false;
-    this->mUnk_0DA4.mUnk_2A = false;
-    this->mUnk_11BC.mUnk_2A = false;
-    this->mUnk_15D4.mUnk_2A = false;
-    this->mUnk_18EC.mUnk_2A = false;
+    this->mUnk_00BC.mStartDelay = var_r3;
+    this->mUnk_1078.mStartDelay = var_lr;
+    this->mUnk_1490.mStartDelay = var_r4;
+    this->mUnk_18A8.mStartDelay = var_r5;
+    this->mUnk_1BC0.mStartDelay = var_r6;
+    this->mUnk_005C.mUnk_2A     = false;
+    this->mUnk_0DA4.mUnk_2A     = false;
+    this->mUnk_11BC.mUnk_2A     = false;
+    this->mUnk_15D4.mUnk_2A     = false;
+    this->mUnk_18EC.mUnk_2A     = false;
 }
 
 void FileSelectMain::func_ov019_020c7768() {
     this->func_ov019_020c72a0();
-    this->mUnk_002C.func_0201ea68(0x28, 8, 0x10, 0);
-    this->mUnk_002C.mUnk_0A = 1;
-    this->mUnk_002C.mUnk_0B = 0;
-    this->mUnk_002C.mUnk_0C = 0;
-
-    if (this->mUnk_002C.mUnk_04 == this->mUnk_002C.mUnk_06) {
-        this->mUnk_002C.mUnk_0A = 0;
-        this->mUnk_002C.mUnk_0C = 1;
-    }
+    this->mUnk_002C.SetupInterp(0x28, 8, 0x10, 0);
+    this->mUnk_002C.StartForwards();
 }
 
 void FileSelectMain::func_ov019_020c77b8() {
@@ -739,16 +537,8 @@ void FileSelectMain::func_ov019_020c77b8() {
 }
 
 void FileSelectMain::func_ov019_020c7804() {
-    this->mUnk_002C.func_0201ea68(0x28, 0x10, 8, 0);
-    this->mUnk_002C.mUnk_0A = 1;
-    this->mUnk_002C.mUnk_0B = 0;
-    this->mUnk_002C.mUnk_0C = 0;
-
-    if (this->mUnk_002C.mUnk_04 == this->mUnk_002C.mUnk_06) {
-        this->mUnk_002C.mUnk_0A = 0;
-        this->mUnk_002C.mUnk_0C = 1;
-    }
-
+    this->mUnk_002C.SetupInterp(0x28, 0x10, 8, 0);
+    this->mUnk_002C.StartForwards();
     this->func_ov019_020c757c();
 }
 
@@ -785,55 +575,25 @@ void FileSelectMain::func_ov019_020c7910() {
     this->mUnk_03E8[this->mSaveSlotIndex].func_ov000_0206415c((void*) &UnkStruct_ov019_020d1e70::data_ov019_020d1e94.mUnk_00, 0,
                                                               0x1E, 10);
 
-    this->mUnk_10BC.mUnk_0A = 1;
-    this->mUnk_10BC.mUnk_0B = 0;
-    this->mUnk_10BC.mUnk_0C = 0;
-    if (this->mUnk_10BC.mUnk_04 == this->mUnk_10BC.mUnk_06) {
-        this->mUnk_10BC.mUnk_0A = 0;
-        this->mUnk_10BC.mUnk_0C = 1;
-    }
-    this->mUnk_10BC.mUnk_08 = 0;
-    this->mUnk_0DA4.mUnk_2A = false;
+    this->mUnk_10BC.StartForwards();
+    this->mUnk_10BC.mStartDelay = 0;
+    this->mUnk_0DA4.mUnk_2A     = false;
 
-    this->mUnk_14D4.mUnk_0A = 1;
-    this->mUnk_14D4.mUnk_0B = 0;
-    this->mUnk_14D4.mUnk_0C = 0;
-    if (this->mUnk_14D4.mUnk_04 == this->mUnk_14D4.mUnk_06) {
-        this->mUnk_14D4.mUnk_0A = 0;
-        this->mUnk_14D4.mUnk_0C = 1;
-    }
-    this->mUnk_14D4.mUnk_08 = 10;
-    this->mUnk_11BC.mUnk_2A = false;
+    this->mUnk_14D4.StartForwards();
+    this->mUnk_14D4.mStartDelay = 10;
+    this->mUnk_11BC.mUnk_2A     = false;
 
-    this->mUnk_18A8.mUnk_0A = 0;
-    this->mUnk_18A8.mUnk_0B = 1;
-    this->mUnk_18A8.mUnk_0C = 0;
-    if (this->mUnk_18A8.mUnk_04 == 0) {
-        this->mUnk_18A8.mUnk_0B = 0;
-        this->mUnk_18A8.mUnk_0C = 1;
-    }
-    this->mUnk_18A8.mUnk_08 = 3;
-    this->mUnk_15D4.mUnk_2A = false;
+    this->mUnk_18A8.StartBackwards();
+    this->mUnk_18A8.mStartDelay = 3;
+    this->mUnk_15D4.mUnk_2A     = false;
 
-    this->mUnk_1BC0.mUnk_0A = 0;
-    this->mUnk_1BC0.mUnk_0B = 1;
-    this->mUnk_1BC0.mUnk_0C = 0;
-    if (this->mUnk_1BC0.mUnk_04 == 0) {
-        this->mUnk_1BC0.mUnk_0B = 0;
-        this->mUnk_1BC0.mUnk_0C = 1;
-    }
-    this->mUnk_1BC0.mUnk_08 = 6;
-    this->mUnk_18EC.mUnk_2A = false;
+    this->mUnk_1BC0.StartBackwards();
+    this->mUnk_1BC0.mStartDelay = 6;
+    this->mUnk_18EC.mUnk_2A     = false;
 
-    this->mUnk_00BC.mUnk_0A = 0;
-    this->mUnk_00BC.mUnk_0B = 1;
-    this->mUnk_00BC.mUnk_0C = 0;
-    if (this->mUnk_00BC.mUnk_04 == 0) {
-        this->mUnk_00BC.mUnk_0B = 0;
-        this->mUnk_00BC.mUnk_0C = 1;
-    }
-    this->mUnk_00BC.mUnk_08 = 0;
-    this->mUnk_005C.mUnk_2A = false;
+    this->mUnk_00BC.StartBackwards();
+    this->mUnk_00BC.mStartDelay = 0;
+    this->mUnk_005C.mUnk_2A     = false;
 }
 
 // non-matching
@@ -867,14 +627,7 @@ void FileSelectMain::func_ov019_020c7a44() {
         unaff_r5.y = UnkStruct_ov019_020d1e70::data_ov019_020d1e4c.mUnk_18;
         value2     = 0;
 
-        this->mUnk_039C.mUnk_0A = 1;
-        this->mUnk_039C.mUnk_0C = 0;
-        this->mUnk_039C.mUnk_0B = 0;
-
-        if (this->mUnk_039C.mUnk_04 == this->mUnk_039C.mUnk_06) {
-            this->mUnk_039C.mUnk_0A = 0;
-            this->mUnk_039C.mUnk_0C = 1;
-        }
+        this->mUnk_039C.StartForwards();
     } else if (this->mState == FileSelectState_NewFileToSlotSelect) {
         func_ov000_02062e44(&local_50, &this->GetUnk03E0().mUnk_004);
         local_28.coords = local_50.coords;
@@ -890,14 +643,7 @@ void FileSelectMain::func_ov019_020c7a44() {
         unaff_r5.y = UnkStruct_ov019_020d1e70::data_ov019_020d1e4c.mUnk_18;
         value2     = 0x0F;
 
-        this->mUnk_039C.mUnk_0A = 1;
-        this->mUnk_039C.mUnk_0C = 0;
-        this->mUnk_039C.mUnk_0B = 0;
-
-        if (this->mUnk_039C.mUnk_04 == this->mUnk_039C.mUnk_06) {
-            this->mUnk_039C.mUnk_0A = 0;
-            this->mUnk_039C.mUnk_0C = 1;
-        }
+        this->mUnk_039C.StartForwards();
     }
 
     local_34 = unaff_r11;
@@ -918,45 +664,21 @@ void FileSelectMain::func_ov019_020c7c48() {
 }
 
 void FileSelectMain::func_ov019_020c7c70() {
-    this->mUnk_075C.mUnk_0A = 0;
-    this->mUnk_075C.mUnk_0B = 1;
-    this->mUnk_075C.mUnk_0C = 0;
-    if (this->mUnk_075C.mUnk_04 == 0) {
-        this->mUnk_075C.mUnk_0B = 0;
-        this->mUnk_075C.mUnk_0C = 1;
-    }
-    this->mUnk_075C.mUnk_08 = 0;
-    this->mUnk_0488.mUnk_2A = false;
+    this->mUnk_075C.StartBackwards();
+    this->mUnk_075C.mStartDelay = 0;
+    this->mUnk_0488.mUnk_2A     = false;
 
-    this->mUnk_0A80.mUnk_0A = 0;
-    this->mUnk_0A80.mUnk_0B = 1;
-    this->mUnk_0A80.mUnk_0C = 0;
-    if (this->mUnk_0A80.mUnk_04 == 0) {
-        this->mUnk_0A80.mUnk_0C = 1;
-        this->mUnk_0A80.mUnk_0B = 0;
-    }
-    this->mUnk_0A80.mUnk_08 = 3;
-    this->mUnk_07E4.mUnk_2A = false;
+    this->mUnk_0A80.StartBackwards();
+    this->mUnk_0A80.mStartDelay = 3;
+    this->mUnk_07E4.mUnk_2A     = false;
 
-    this->mUnk_0D60.mUnk_0A = 0;
-    this->mUnk_0D60.mUnk_0B = 1;
-    this->mUnk_0D60.mUnk_0C = 0;
-    if (this->mUnk_0D60.mUnk_04 == 0) {
-        this->mUnk_0D60.mUnk_0B = 0;
-        this->mUnk_0D60.mUnk_0C = 1;
-    }
-    this->mUnk_0D60.mUnk_08 = 6;
-    this->mUnk_0AC4.mUnk_2A = false;
+    this->mUnk_0D60.StartBackwards();
+    this->mUnk_0D60.mStartDelay = 6;
+    this->mUnk_0AC4.mUnk_2A     = false;
 
-    this->mUnk_00BC.mUnk_0A = 0;
-    this->mUnk_00BC.mUnk_0B = 1;
-    this->mUnk_00BC.mUnk_0C = 0;
-    if (this->mUnk_00BC.mUnk_04 == 0) {
-        this->mUnk_00BC.mUnk_0B = 0;
-        this->mUnk_00BC.mUnk_0C = 1;
-    }
-    this->mUnk_00BC.mUnk_08 = 0;
-    this->mUnk_005C.mUnk_2A = false;
+    this->mUnk_00BC.StartBackwards();
+    this->mUnk_00BC.mStartDelay = 0;
+    this->mUnk_005C.mUnk_2A     = false;
 }
 
 // non-matching
@@ -995,52 +717,21 @@ void FileSelectMain::func_ov019_020c7dc8() {
 
         var_r1 = UnkStruct_ov019_020d1e70::data_ov019_020d1e4c.mUnk_14;
         var_r2 = UnkStruct_ov019_020d1e70::data_ov019_020d1e4c.mUnk_18;
+        var_r8 = 12;
 
-        var_r8                  = 0xC;
-        this->mUnk_1100.mUnk_0A = 1;
-        this->mUnk_1100.mUnk_0B = 0;
-        this->mUnk_1100.mUnk_0C = false;
-        if (this->mUnk_1100.mUnk_04 == this->mUnk_1100.mUnk_06) {
-            this->mUnk_1100.mUnk_0A = 0;
-            this->mUnk_1100.mUnk_0C = true;
-        }
+        this->mUnk_1100.StartForwards();
+        var_r6 = 8;
 
-        var_r6                  = 8;
-        this->mUnk_1518.mUnk_0A = 1;
-        this->mUnk_1518.mUnk_0B = 0;
-        this->mUnk_1518.mUnk_0C = false;
-        if (this->mUnk_1518.mUnk_04 == this->mUnk_1518.mUnk_06) {
-            this->mUnk_1518.mUnk_0A = 0;
-            this->mUnk_1518.mUnk_0C = true;
-        }
+        this->mUnk_1518.StartForwards();
+        var_r7 = 4;
 
-        var_r7                  = 4;
-        this->mUnk_18A8.mUnk_0A = 0;
-        this->mUnk_18A8.mUnk_0B = 1;
-        this->mUnk_18A8.mUnk_0C = false;
-        if (this->mUnk_18A8.mUnk_04 == 0) {
-            this->mUnk_18A8.mUnk_0B = 0;
-            this->mUnk_18A8.mUnk_0C = true;
-        }
+        this->mUnk_18A8.StartBackwards();
+        var_r5 = 3;
 
-        var_r5                  = 3;
-        this->mUnk_1BC0.mUnk_0A = 0;
-        this->mUnk_1BC0.mUnk_0B = 1;
-        this->mUnk_1BC0.mUnk_0C = false;
-        if (this->mUnk_1BC0.mUnk_04 == 0) {
-            this->mUnk_1BC0.mUnk_0B = 0;
-            this->mUnk_1BC0.mUnk_0C = true;
-        }
+        this->mUnk_1BC0.StartBackwards();
+        var_r9 = 6;
 
-        var_r9                  = 6;
-        this->mUnk_00BC.mUnk_0A = 0;
-        this->mUnk_00BC.mUnk_0B = 1;
-        this->mUnk_00BC.mUnk_0C = false;
-        if (this->mUnk_00BC.mUnk_04 == 0) {
-            this->mUnk_00BC.mUnk_0B = 0;
-            this->mUnk_00BC.mUnk_0C = true;
-        }
-
+        this->mUnk_00BC.StartBackwards();
         var_r10 = 0;
     } else if (this->mState == FileSelectState_OptionsToChooseMode) {
         UnkStruct_ov019_020d24c8_28_258 local_3c(0x8B, 4); // sp14 sp1E sp22 sp26 sp24
@@ -1052,67 +743,36 @@ void FileSelectMain::func_ov019_020c7dc8() {
         sp10_sp12[0].x = local_3c.mPos.x;
         sp10_sp12[0].y = local_3c.mPos.y;
 
-        this->mUnk_1100.mUnk_0A = 0;
-        this->mUnk_1100.mUnk_0B = 1;
-        this->mUnk_1100.mUnk_0C = false;
-        if (this->mUnk_1100.mUnk_04 == 0) {
-            this->mUnk_1100.mUnk_0B = 0;
-            this->mUnk_1100.mUnk_0C = true;
-        }
+        this->mUnk_1100.StartBackwards();
+        var_r6 = 4;
 
-        var_r6                  = 4;
-        this->mUnk_1518.mUnk_0A = 0;
-        this->mUnk_1518.mUnk_0B = 1;
-        this->mUnk_1518.mUnk_0C = false;
-        if (this->mUnk_1518.mUnk_04 == 0) {
-            this->mUnk_1518.mUnk_0B = 0;
-            this->mUnk_1518.mUnk_0C = true;
-        }
+        this->mUnk_1518.StartBackwards();
+        var_r7 = 8;
 
-        var_r7                  = 8;
-        this->mUnk_18A8.mUnk_0A = 1;
-        this->mUnk_18A8.mUnk_0B = 0;
-        this->mUnk_18A8.mUnk_0C = false;
-        if (this->mUnk_18A8.mUnk_04 == this->mUnk_18A8.mUnk_06) {
-            this->mUnk_18A8.mUnk_0A = 0;
-            this->mUnk_18A8.mUnk_0C = true;
-        }
+        this->mUnk_18A8.StartForwards();
+        var_r5 = 9;
 
-        var_r5                  = 9;
-        this->mUnk_1BC0.mUnk_0A = 1;
-        this->mUnk_1BC0.mUnk_0B = 0;
-        this->mUnk_1BC0.mUnk_0C = false;
-        if (this->mUnk_1BC0.mUnk_04 == this->mUnk_1BC0.mUnk_06) {
-            this->mUnk_1BC0.mUnk_0A = 0;
-            this->mUnk_1BC0.mUnk_0C = true;
-        }
+        this->mUnk_1BC0.StartForwards();
+        var_r9 = 6;
 
-        var_r9                  = 6;
-        this->mUnk_00BC.mUnk_0A = 1;
-        this->mUnk_00BC.mUnk_0B = 0;
-        this->mUnk_00BC.mUnk_0C = false;
-        if (this->mUnk_00BC.mUnk_04 == this->mUnk_00BC.mUnk_06) {
-            this->mUnk_00BC.mUnk_0A = 0;
-            this->mUnk_00BC.mUnk_0C = true;
-        }
-
-        var_r10 = 0xC;
+        this->mUnk_00BC.StartForwards();
+        var_r10 = 12;
     }
 
     local_48.x = var_r1;
     local_48.y = var_r2;
     this->mUnk_03E8[this->mSaveSlotIndex].func_ov000_02064080(&sp10_sp12, &local_48, 0x14, var_r8);
 
-    this->mUnk_1100.mUnk_08 = var_r6;
-    this->mUnk_1518.mUnk_08 = var_r7;
-    this->mUnk_18A8.mUnk_08 = var_r5;
-    this->mUnk_1BC0.mUnk_08 = var_r9;
-    this->mUnk_00BC.mUnk_08 = var_r10;
-    this->mUnk_005C.mUnk_2A = false;
-    this->mUnk_0DA4.mUnk_2A = false;
-    this->mUnk_11BC.mUnk_2A = false;
-    this->mUnk_15D4.mUnk_2A = false;
-    this->mUnk_18EC.mUnk_2A = false;
+    this->mUnk_1100.mStartDelay = var_r6;
+    this->mUnk_1518.mStartDelay = var_r7;
+    this->mUnk_18A8.mStartDelay = var_r5;
+    this->mUnk_1BC0.mStartDelay = var_r9;
+    this->mUnk_00BC.mStartDelay = var_r10;
+    this->mUnk_005C.mUnk_2A     = false;
+    this->mUnk_0DA4.mUnk_2A     = false;
+    this->mUnk_11BC.mUnk_2A     = false;
+    this->mUnk_15D4.mUnk_2A     = false;
+    this->mUnk_18EC.mUnk_2A     = false;
 }
 
 void FileSelectMain::func_ov019_020c80dc() {
@@ -1132,8 +792,8 @@ void FileSelectMain::vfunc_08(Input* pButtons, TouchControl* pTouchControl) {
     }
 
     CALL_PTMF(data_ov019_020d1f94[this->mState]);
-    this->mUnk_002C.UpdateLogic();
-    G2_ChangeBlendAlpha(this->mUnk_002C.func_0201eaa0(), 16);
+    this->mUnk_002C.Update();
+    G2_ChangeBlendAlpha(this->mUnk_002C.GetPosX(), 16);
 }
 
 void FileSelectMain::func_ov019_020c8290() {
@@ -1143,9 +803,9 @@ void FileSelectMain::func_ov019_020c8290() {
 }
 
 void FileSelectMain::func_ov019_020c82c4() {
-    this->mUnk_039C.Update(&this->mUnk_0100.mPos);
+    this->mUnk_039C.UpdateAndGetPos(&this->mUnk_0100.mPos);
 
-    if (!this->func_ov019_020cb238() && this->mUnk_039C.mUnk_0C) {
+    if (!this->func_ov019_020cb238() && this->mUnk_039C.mDone) {
         this->SetState(FileSelectState_SlotSelectIdle);
     }
 }
@@ -1185,10 +845,10 @@ void FileSelectMain::func_ov019_020c854c() {
         this->GetUnk03E0(i).mUnk_004.mUnk_2A = false;
     }
 
-    this->mUnk_075C.Update(&this->mUnk_0488.mPos);
-    this->mUnk_0A80.Update(&this->mUnk_07E4.mPos);
-    this->mUnk_0D60.Update(&this->mUnk_0AC4.mPos);
-    this->mUnk_00BC.Update(&this->mUnk_005C.mPos);
+    this->mUnk_075C.UpdateAndGetPos(&this->mUnk_0488.mPos);
+    this->mUnk_0A80.UpdateAndGetPos(&this->mUnk_07E4.mPos);
+    this->mUnk_0D60.UpdateAndGetPos(&this->mUnk_0AC4.mPos);
+    this->mUnk_00BC.UpdateAndGetPos(&this->mUnk_005C.mPos);
 }
 
 void FileSelectMain::func_ov019_020c8aac() {
@@ -1202,7 +862,7 @@ void FileSelectMain::func_ov019_020c8aac() {
 void FileSelectMain::func_ov019_020c8ad8() {
     this->func_ov019_020c854c();
 
-    if (this->mUnk_075C.mUnk_0C && this->mUnk_0A80.mUnk_0C && this->mUnk_0D60.mUnk_0C) {
+    if (this->mUnk_075C.mDone && this->mUnk_0A80.mDone && this->mUnk_0D60.mDone) {
         this->SetState(FileSelectState_FileManagerIdle);
     }
 }
@@ -1210,7 +870,7 @@ void FileSelectMain::func_ov019_020c8ad8() {
 void FileSelectMain::func_ov019_020c8b10() {
     this->func_ov019_020c854c();
 
-    if (this->mUnk_075C.mUnk_0C && this->mUnk_0A80.mUnk_0C && this->mUnk_0D60.mUnk_0C) {
+    if (this->mUnk_075C.mDone && this->mUnk_0A80.mDone && this->mUnk_0D60.mDone) {
         this->SetState(FileSelectState_SlotSelectFromFileManager);
     }
 }
@@ -1255,11 +915,11 @@ void FileSelectMain::func_ov019_020c8c4c() {
         this->GetUnk03E0(i).mUnk_004.mUnk_2A = false;
     }
 
-    this->mUnk_039C.Update(&this->mUnk_0100.mPos);
-    this->mUnk_07A0.Update(&this->mUnk_0488.mPos);
-    this->mUnk_0A80.Update(&this->mUnk_07E4.mPos);
-    this->mUnk_0D60.Update(&this->mUnk_0AC4.mPos);
-    this->mUnk_00BC.Update(&this->mUnk_005C.mPos);
+    this->mUnk_039C.UpdateAndGetPos(&this->mUnk_0100.mPos);
+    this->mUnk_07A0.UpdateAndGetPos(&this->mUnk_0488.mPos);
+    this->mUnk_0A80.UpdateAndGetPos(&this->mUnk_07E4.mPos);
+    this->mUnk_0D60.UpdateAndGetPos(&this->mUnk_0AC4.mPos);
+    this->mUnk_00BC.UpdateAndGetPos(&this->mUnk_005C.mPos);
 }
 
 void FileSelectMain::func_ov019_020c92dc() {
@@ -1267,14 +927,14 @@ void FileSelectMain::func_ov019_020c92dc() {
         this->GetUnk03E0(i).mUnk_004.mUnk_2A = false;
     }
 
-    this->mUnk_00BC.Update(&this->mUnk_005C.mPos);
-    this->mUnk_1078.Update(&this->mUnk_0DA4.mPos);
+    this->mUnk_00BC.UpdateAndGetPos(&this->mUnk_005C.mPos);
+    this->mUnk_1078.UpdateAndGetPos(&this->mUnk_0DA4.mPos);
 
     UnkStruct_ov019_020d24c8_28_258 local_30(0x8B, 0x06);
     Vec2s local_5c;
     Vec2s local_58;
     func_ov000_02062e44(&local_5c, &this->mUnk_0DA4);
-    UnkSubStruct1_Base2::func_0201e8d4(&local_58, &this->mUnk_1078);
+    UIAnimBase::GetCurrentPos(&local_58, &this->mUnk_1078);
 
     {
         s16 temp_x                = local_58.x + local_30.mPos.x;
@@ -1283,12 +943,12 @@ void FileSelectMain::func_ov019_020c92dc() {
         this->mUnk_1144.mUnk_5C.y = temp_y - local_5c.y;
     }
 
-    this->mUnk_1490.Update(&this->mUnk_11BC.mPos);
+    this->mUnk_1490.UpdateAndGetPos(&this->mUnk_11BC.mPos);
     UnkStruct_ov019_020d24c8_28_258 local_48(0x8B, 0x06);
     Vec2s local_60;
     Vec2s local_64;
     func_ov000_02062e44(&local_60, &this->mUnk_0DA4);
-    UnkSubStruct1_Base2::func_0201e8d4(&local_64, &this->mUnk_1490);
+    UIAnimBase::GetCurrentPos(&local_64, &this->mUnk_1490);
 
     {
         s16 temp_x                = local_64.x + local_48.mPos.x;
@@ -1297,8 +957,8 @@ void FileSelectMain::func_ov019_020c92dc() {
         this->mUnk_1144.mUnk_5C.y = temp_y - local_60.y;
     }
 
-    this->mUnk_18A8.Update(&this->mUnk_15D4.mPos);
-    this->mUnk_1BC0.Update(&this->mUnk_18EC.mPos);
+    this->mUnk_18A8.UpdateAndGetPos(&this->mUnk_15D4.mPos);
+    this->mUnk_1BC0.UpdateAndGetPos(&this->mUnk_18EC.mPos);
 
     this->mUnk_1144.func_ov000_020609c4();
     this->mUnk_155C.func_ov000_020609c4();
@@ -1307,8 +967,8 @@ void FileSelectMain::func_ov019_020c92dc() {
 void FileSelectMain::func_ov019_020c9b28() {
     this->func_ov019_020c8c4c();
 
-    if (this->mUnk_039C.mUnk_0C && this->mUnk_07A0.mUnk_0C && this->mUnk_0A80.mUnk_0C && this->mUnk_0D60.mUnk_0C &&
-        this->mUnk_00BC.mUnk_0C) {
+    if (this->mUnk_039C.mDone && this->mUnk_07A0.mDone && this->mUnk_0A80.mDone && this->mUnk_0D60.mDone &&
+        this->mUnk_00BC.mDone) {
         this->SetState(FileSelectState_ChooseModeFromFileManager);
     }
 }
@@ -1316,8 +976,8 @@ void FileSelectMain::func_ov019_020c9b28() {
 void FileSelectMain::func_ov019_020c9b70() {
     this->func_ov019_020c92dc();
 
-    if (!this->func_ov019_020cb238() && this->mUnk_00BC.mUnk_0C && this->mUnk_1078.mUnk_0C && this->mUnk_1490.mUnk_0C &&
-        this->mUnk_18A8.mUnk_0C && this->mUnk_1BC0.mUnk_0C) {
+    if (!this->func_ov019_020cb238() && this->mUnk_00BC.mDone && this->mUnk_1078.mDone && this->mUnk_1490.mDone &&
+        this->mUnk_18A8.mDone && this->mUnk_1BC0.mDone) {
         this->SetState(FileSelectState_ChooseModeIdle);
     }
 }
@@ -1325,8 +985,8 @@ void FileSelectMain::func_ov019_020c9b70() {
 void FileSelectMain::func_ov019_020c9bcc() {
     this->func_ov019_020c92dc();
 
-    if (this->mUnk_00BC.mUnk_0C && this->mUnk_1078.mUnk_0C && this->mUnk_1490.mUnk_0C && this->mUnk_18A8.mUnk_0C &&
-        this->mUnk_1BC0.mUnk_0C) {
+    if (this->mUnk_00BC.mDone && this->mUnk_1078.mDone && this->mUnk_1490.mDone && this->mUnk_18A8.mDone &&
+        this->mUnk_1BC0.mDone) {
         this->SetState(FileSelectState_FileManagerFromChooseMode);
     }
 }
@@ -1334,8 +994,8 @@ void FileSelectMain::func_ov019_020c9bcc() {
 void FileSelectMain::func_ov019_020c9c18() {
     this->func_ov019_020c8c4c();
 
-    if (!this->func_ov019_020cb238() && this->mUnk_039C.mUnk_0C && this->mUnk_07A0.mUnk_0C && this->mUnk_0A80.mUnk_0C &&
-        this->mUnk_0D60.mUnk_0C && this->mUnk_00BC.mUnk_0C) {
+    if (!this->func_ov019_020cb238() && this->mUnk_039C.mDone && this->mUnk_07A0.mDone && this->mUnk_0A80.mDone &&
+        this->mUnk_0D60.mDone && this->mUnk_00BC.mDone) {
         this->SetState(FileSelectState_FileManagerIdle);
     }
 }
@@ -1393,49 +1053,49 @@ void FileSelectMain::func_ov019_020c9d88() {
 }
 
 void FileSelectMain::func_ov019_020c9e08() {
-    this->mUnk_00BC.Update(&this->mUnk_005C.mPos);
+    this->mUnk_00BC.UpdateAndGetPos(&this->mUnk_005C.mPos);
 
-    this->mUnk_1100.Update(&this->mUnk_0DA4.mPos);
+    this->mUnk_1100.UpdateAndGetPos(&this->mUnk_0DA4.mPos);
     UnkStruct_ov019_020d24c8_28_258 local_30(0x8B, 0x06);
     Vec2s local_5c;
     Vec2s local_58;
     func_ov000_02062e44(&local_5c, &this->mUnk_0DA4);
-    UnkSubStruct1_Base2::func_0201e8d4(&local_58, &this->mUnk_1100);
+    UIAnimBase::GetCurrentPos(&local_58, &this->mUnk_1100);
     this->mUnk_1144.mUnk_5C.x = local_58.x + local_30.mPos.x - local_5c.x;
     this->mUnk_1144.mUnk_5C.y = local_58.y + local_30.mPos.y - local_5c.y;
 
-    this->mUnk_1518.Update(&this->mUnk_11BC.mPos);
+    this->mUnk_1518.UpdateAndGetPos(&this->mUnk_11BC.mPos);
     UnkStruct_ov019_020d24c8_28_258 local_48(0x8B, 0x05);
     Vec2s local_6c;
     Vec2s local_68;
     func_ov000_02062e44(&local_6c, &this->mUnk_11BC);
-    UnkSubStruct1_Base2::func_0201e8d4(&local_68, &this->mUnk_1518);
+    UIAnimBase::GetCurrentPos(&local_68, &this->mUnk_1518);
     this->mUnk_155C.mUnk_5C.x = local_68.x + local_48.mPos.x - local_6c.x;
     this->mUnk_155C.mUnk_5C.y = local_68.y + local_48.mPos.y - local_6c.y;
 
-    this->mUnk_18A8.Update(&this->mUnk_15D4.mPos);
-    this->mUnk_1BC0.Update(&this->mUnk_18EC.mPos);
+    this->mUnk_18A8.UpdateAndGetPos(&this->mUnk_15D4.mPos);
+    this->mUnk_1BC0.UpdateAndGetPos(&this->mUnk_18EC.mPos);
 
     this->mUnk_1144.func_ov000_020609c4();
     this->mUnk_155C.func_ov000_020609c4();
 
-    if (this->mExitMode == FileSelectExitMode_AdventureMode && this->mUnk_00BC.mUnk_0C) {
+    if (this->mExitMode == FileSelectExitMode_AdventureMode && this->mUnk_00BC.mDone) {
         gGame.GetGameModeFileSelect()->LoadAdventureMode(this->mSaveSlotIndex);
         this->mExitMode = FileSelectExitMode_Unk_3;
-    } else if (this->mExitMode == FileSelectExitMode_BattleMode && this->mUnk_00BC.mUnk_0C) {
+    } else if (this->mExitMode == FileSelectExitMode_BattleMode && this->mUnk_00BC.mDone) {
         gGame.GetGameModeFileSelect()->LoadBattleMode(this->mSaveSlotIndex);
         this->mExitMode = FileSelectExitMode_Unk_3;
     }
 }
 
 void FileSelectMain::func_ov019_020ca6a4() {
-    this->mUnk_039C.Update(&this->mUnk_0100.mPos);
+    this->mUnk_039C.UpdateAndGetPos(&this->mUnk_0100.mPos);
 }
 
 void FileSelectMain::func_ov019_020ca80c() {
     this->func_ov019_020ca6a4();
 
-    if (!this->func_ov019_020cb238() && this->mUnk_039C.mUnk_0C) {
+    if (!this->func_ov019_020cb238() && this->mUnk_039C.mDone) {
         this->SetState(FileSelectState_NewFileFromSlotSelect);
     }
 }
@@ -1443,7 +1103,7 @@ void FileSelectMain::func_ov019_020ca80c() {
 void FileSelectMain::func_ov019_020ca844() {
     this->func_ov019_020ca6a4();
 
-    if (!this->func_ov019_020cb238() && this->mUnk_039C.mUnk_0C) {
+    if (!this->func_ov019_020cb238() && this->mUnk_039C.mDone) {
         this->SetState(FileSelectState_SlotSelectIdle);
     }
 }
@@ -1451,7 +1111,7 @@ void FileSelectMain::func_ov019_020ca844() {
 void FileSelectMain::func_ov019_020ca87c() {
     this->func_ov019_020c854c();
 
-    if (this->mUnk_075C.mUnk_0C && this->mUnk_0A80.mUnk_0C && this->mUnk_0D60.mUnk_0C) {
+    if (this->mUnk_075C.mDone && this->mUnk_0A80.mDone && this->mUnk_0D60.mDone) {
         this->SetState(FileSelectState_CopyEraseFromFileManager);
     }
 }
@@ -1480,28 +1140,28 @@ void FileSelectMain::func_ov019_020ca940() {
         this->GetUnk03E0(i).mUnk_004.mUnk_2A = false;
     }
 
-    this->mUnk_00BC.Update(&this->mUnk_005C.mPos);
+    this->mUnk_00BC.UpdateAndGetPos(&this->mUnk_005C.mPos);
 
-    this->mUnk_1100.Update(&this->mUnk_0DA4.mPos);
+    this->mUnk_1100.UpdateAndGetPos(&this->mUnk_0DA4.mPos);
     UnkStruct_ov019_020d24c8_28_258 local_30(0x8B, 0x06);
     Vec2s local_5c;
     Vec2s local_58;
     func_ov000_02062e44(&local_5c, &this->mUnk_0DA4);
-    UnkSubStruct1_Base2::func_0201e8d4(&local_58, &this->mUnk_1100);
+    UIAnimBase::GetCurrentPos(&local_58, &this->mUnk_1100);
     this->mUnk_1144.mUnk_5C.x = local_58.x + local_30.mPos.x - local_5c.x;
     this->mUnk_1144.mUnk_5C.y = local_58.y + local_30.mPos.y - local_5c.y;
 
-    this->mUnk_1518.Update(&this->mUnk_11BC.mPos);
+    this->mUnk_1518.UpdateAndGetPos(&this->mUnk_11BC.mPos);
     UnkStruct_ov019_020d24c8_28_258 local_48(0x8B, 0x05);
     Vec2s local_6c;
     Vec2s local_68;
     func_ov000_02062e44(&local_6c, &this->mUnk_11BC);
-    UnkSubStruct1_Base2::func_0201e8d4(&local_68, &this->mUnk_1518);
+    UIAnimBase::GetCurrentPos(&local_68, &this->mUnk_1518);
     this->mUnk_155C.mUnk_5C.x = local_68.x + local_48.mPos.x - local_6c.x;
     this->mUnk_155C.mUnk_5C.y = local_68.y + local_48.mPos.y - local_6c.y;
 
-    this->mUnk_18A8.Update(&this->mUnk_15D4.mPos);
-    this->mUnk_1BC0.Update(&this->mUnk_18EC.mPos);
+    this->mUnk_18A8.UpdateAndGetPos(&this->mUnk_15D4.mPos);
+    this->mUnk_1BC0.UpdateAndGetPos(&this->mUnk_18EC.mPos);
 
     this->mUnk_1144.func_ov000_020609c4();
     this->mUnk_155C.func_ov000_020609c4();
@@ -1510,8 +1170,8 @@ void FileSelectMain::func_ov019_020ca940() {
 void FileSelectMain::func_ov019_020cb180() {
     this->func_ov019_020ca940();
 
-    if (!this->func_ov019_020cb238() && this->mUnk_00BC.mUnk_0C && this->mUnk_1100.mUnk_0C && this->mUnk_1518.mUnk_0C &&
-        this->mUnk_18A8.mUnk_0C && this->mUnk_1BC0.mUnk_0C) {
+    if (!this->func_ov019_020cb238() && this->mUnk_00BC.mDone && this->mUnk_1100.mDone && this->mUnk_1518.mDone &&
+        this->mUnk_18A8.mDone && this->mUnk_1BC0.mDone) {
         this->SetState(FileSelectState_OptionsFromChooseMode);
     }
 }
@@ -1519,8 +1179,8 @@ void FileSelectMain::func_ov019_020cb180() {
 void FileSelectMain::func_ov019_020cb1dc() {
     this->func_ov019_020ca940();
 
-    if (!this->func_ov019_020cb238() && this->mUnk_00BC.mUnk_0C && this->mUnk_1100.mUnk_0C && this->mUnk_1518.mUnk_0C &&
-        this->mUnk_18A8.mUnk_0C && this->mUnk_1BC0.mUnk_0C) {
+    if (!this->func_ov019_020cb238() && this->mUnk_00BC.mDone && this->mUnk_1100.mDone && this->mUnk_1518.mDone &&
+        this->mUnk_18A8.mDone && this->mUnk_1BC0.mDone) {
         this->SetState(FileSelectState_ChooseModeIdle);
     }
 }

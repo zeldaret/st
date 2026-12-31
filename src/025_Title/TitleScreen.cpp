@@ -62,7 +62,7 @@ TitleScreen::TitleScreen() :
     }
 
     data_0204a110.mUnk_D9C.func_0201c494(3);
-    this->mUnk_218.func_0201effc(0x0F, 1, 0x1F);
+    this->mUnk_218.Setup(0x0F, 1, 0x1F);
 }
 
 TitleScreen::~TitleScreen() {
@@ -96,8 +96,8 @@ void TitleScreen::func_ov025_020c4ea0(TitleScreenState state) {
             break;
         case TitleScreenState_DrawUIOnCsCmd:
             this->mUnk_344 = 0;
-            this->mUnk_218.func_0201effc(0x1E, 1, 0x1F);
-            this->mUnk_218.UnkOperations1();
+            this->mUnk_218.Setup(0x1E, 1, 0x1F);
+            this->mUnk_218.StartForwards();
 
             this->mUnk_204.mUnk_10 = 0x01;
             this->mUnk_23C.UnknownAction(0x59, 2);
@@ -117,8 +117,8 @@ void TitleScreen::func_ov025_020c4ea0(TitleScreenState state) {
             this->mUnk_18C.mUnk_6E = false;
             break;
         case TitleScreenState_DrawUIOnInput:
-            this->mUnk_218.func_0201effc(0x0F, 1, 0x1F);
-            this->mUnk_218.UnkOperations1();
+            this->mUnk_218.Setup(0x0F, 1, 0x1F);
+            this->mUnk_218.StartForwards();
 
             this->mUnk_204.mUnk_10 = 0x01;
             this->mUnk_23C.UnknownAction(0x59, 2);
@@ -174,8 +174,8 @@ void TitleScreen::func_ov025_020c5204(const Input* pButtons, const TouchControl*
 }
 
 void TitleScreen::func_ov025_020c5240(const Input* pButtons, const TouchControl* pTouchControl) {
-    this->mUnk_218.UpdateLogic();
-    this->mUnk_204.mUnk_10 = this->mUnk_218.func_0201f04c();
+    this->mUnk_218.Update();
+    this->mUnk_204.mUnk_10 = this->mUnk_218.GetPosX();
 
     if (!this->mUnk_024.func_ov000_02060af8()) {
         return;
@@ -211,10 +211,10 @@ void TitleScreen::func_ov025_020c53d0(const Input* pButtons, const TouchControl*
         this->mUnk_18C.mUnk_6E = true;
     }
 
-    this->mUnk_218.UpdateLogic();
-    this->mUnk_204.mUnk_10 = this->mUnk_218.func_0201f04c();
+    this->mUnk_218.Update();
+    this->mUnk_204.mUnk_10 = this->mUnk_218.GetPosX();
 
-    if (this->mUnk_218.mUnk_0C) {
+    if (this->mUnk_218.mDone) {
         if (!this->mUnk_024.func_ov000_02060af8()) {
             return;
         }

@@ -1,6 +1,6 @@
 #include "Actor/Actor.hpp"
 #include "Actor/ActorManager.hpp"
-#include "Unknown/UICounterManager.hpp"
+#include "Render/UICounterManager.hpp"
 #include "Unknown/UnkStruct_0204a110.hpp"
 #include "Unknown/UnkStruct_027e09a4.hpp"
 #include "Unknown/UnkStruct_027e09b8.hpp"

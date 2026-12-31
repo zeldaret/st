@@ -1,7 +1,6 @@
 #pragma once
 
-// seems to be related to the animations of the ui elements
-#include "Unknown/UnkSubStruct1.hpp"
+#include "Render/UIAnim.hpp"
 
 class UnkSystem2_UnkSubSystem1_Base;
 class UnkSystem2_UnkSubSystem1_Derived2;
@@ -27,7 +26,7 @@ public:
 class UnkSystem2_UnkSubSystem8 : public UnkSystem2_UnkSubSystem8_Base {
 public:
     /* 00 (base) */
-    /* 0C */ UnkSystem2_UnkSubSystem9 mUnk_0C;
+    /* 0C */ UIAnim2DInterp mUnk_0C;
     /* 50 */
 
     UnkSystem2_UnkSubSystem8() :

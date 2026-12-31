@@ -52,7 +52,7 @@ public:
     /* 114 */ CellAnimObject mUnk_114; // "touch screen!" text
     /* 18C */ CellAnimObject mUnk_18C; // copyright text
     /* 204 */ TitleScreen_Sub2 mUnk_204;
-    /* 218 */ TitleScreen_Sub3 mUnk_218;
+    /* 218 */ UIAnim1DLinear8 mUnk_218;
     /* 23C */ UnkStruct_ov019_020d24c8_28_258 mUnk_23C;
     /* 254 */ CellAnimObject mUnk_254; // logo shine
     /* 2CC */ CellAnimObject mUnk_2CC; // logo shine outline (it's barely visible)

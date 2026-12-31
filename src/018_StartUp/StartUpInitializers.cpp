@@ -259,15 +259,15 @@ UnkStruct_0204a110_Sub7::UnkStruct_0204a110_Sub7() {
     this->mUnk_00 = 0;
     this->mUnk_01 = 0;
     this->mUnk_0C = data_027e0120;
-    this->mUnk_04 = new(HeapIndex_System) UnkSystem2_UnkSubSystem9();
-    this->mUnk_08 = new(HeapIndex_System) UnkStruct_0204a110_Sub7_08();
+    this->mUnk_04 = new(HeapIndex_System) UIAnim2DInterp();
+    this->mUnk_08 = new(HeapIndex_System) UIAnim1DInterp32();
 }
 
 UnkStruct_0204a110_Sub8::UnkStruct_0204a110_Sub8() {
     this->mUnk_00 = 1;
     this->mUnk_04 = 0;
     this->mUnk_08 = 0;
-    this->mUnk_0C = new(HeapIndex_System) UnkSystem2_UnkSubSystem9();
+    this->mUnk_0C = new(HeapIndex_System) UIAnim2DInterp();
 }
 
 UnkStruct_02049f04::UnkStruct_02049f04() {

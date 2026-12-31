@@ -1,5 +1,5 @@
 #include "Item/ItemManager.hpp"
-#include "Unknown/UICounterManager.hpp"
+#include "Render/UICounterManager.hpp"
 #include "global.h"
 
 const u8 gQuiverCapacities[UpgradeCapacity_Max] = {

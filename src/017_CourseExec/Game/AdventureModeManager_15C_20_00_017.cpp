@@ -65,7 +65,7 @@ void AdventureModeManager_15C_20_00::func_ov017_020c18e4() {
     } else {
         this->mUnk_01C = 0;
         this->mUnk_0C8.Subprocess2_UnkValueSets(false);
-        this->mUnk_0C8.UnkOperations3();
+        this->mUnk_0C8.Stop();
         this->mUnk_53C.mUnk_04.mUnk_14D = 1;
 
         if (this->mUnk_024->GetListLength() == 0) {
@@ -85,7 +85,7 @@ void AdventureModeManager_15C_20_00::func_ov017_020c18e4() {
 }
 
 bool AdventureModeManager_15C_20_00::func_ov017_020c19a0() {
-    return this->mUnk_028.mUnk_08 || this->mUnk_078.mUnk_08 || this->mUnk_0C8.mUnk_0A || this->mUnk_0C8.mUnk_0B;
+    return this->mUnk_028.mUnk_08 || this->mUnk_078.mUnk_08 || this->mUnk_0C8.mPlayForwards || this->mUnk_0C8.mPlayBackwards;
 }
 
 void AdventureModeManager_15C_20_00::func_ov017_020c19cc() {
@@ -127,7 +127,7 @@ void AdventureModeManager_15C_20_00::func_ov017_020c1a0c(bool param1) {
 
     this->mUnk_01C = 1;
 
-    this->mUnk_0C8.func_0201ed30(data_ov017_020c3f14.unk_00, 0, -8, data_ov017_020c3f14.unk_04, data_ov017_020c3f14.unk_18);
+    this->mUnk_0C8.Setup(data_ov017_020c3f14.unk_00, 0, -8, data_ov017_020c3f14.unk_04, data_ov017_020c3f14.unk_18);
     sp38.unk_00 = data_ov017_020c3f14.unk_04;
     sp38.unk_04 = data_ov017_020c3f14.unk_18;
 
@@ -151,7 +151,7 @@ void AdventureModeManager_15C_20_00::func_ov017_020c1a0c(bool param1) {
         this->mUnk_078.func_ov000_02064080(&sp30, &sp38, data_ov017_020c3f14.unk_00, data_ov017_020c3f14.unk_02);
 
         if (param1) {
-            this->mUnk_0C8.UnkOperations1();
+            this->mUnk_0C8.StartForwards();
         }
     }
 }
@@ -212,7 +212,7 @@ void AdventureModeManager_15C_20_00::func_ov017_020c1c80(bool param1) {
         this->mUnk_078.func_ov000_02064080(&sp1C, &sp24, data_ov017_020c3f14.unk_00, data_ov017_020c3f14.unk_02);
 
         if (param1) {
-            this->mUnk_0C8.UnkOperations2();
+            this->mUnk_0C8.StartBackwards();
         }
     }
 }

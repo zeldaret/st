@@ -90,7 +90,7 @@ void FileSelectMicTest::func_ov019_020ceaac() {
     local_38.y = 0;
 
     this->mUnk_304.func_0201e874(BTN_ID_UNK_0C, (void*) &local_34, (void*) &local_38, 0);
-    this->mUnk_304.mUnk_000.UnkOperations1();
+    this->mUnk_304.mUnk_000.StartForwards();
 
     {
         UnkStruct_ov019_020d24c8_28_258 local_30(0x8D, 0x01);
@@ -98,7 +98,7 @@ void FileSelectMicTest::func_ov019_020ceaac() {
         Vec2s result;
         Vec2s fetch;
 
-        UnkSubStruct1_Base2::func_0201e8d4(&fetch, &this->mUnk_304.mUnk_000);
+        UIAnimBase::GetCurrentPos(&fetch, &this->mUnk_304.mUnk_000);
 
         result.x = local_30.mPos.x + fetch.x;
         result.y = local_30.mPos.y + fetch.y;
@@ -112,7 +112,7 @@ void FileSelectMicTest::func_ov019_020ceaac() {
 }
 
 void FileSelectMicTest::func_ov019_020cebcc() {
-    this->mUnk_304.mUnk_000.UnkOperations2();
+    this->mUnk_304.mUnk_000.StartBackwards();
     this->mUnk_270.func_ov019_020cf130();
 
     Vec2s result;
@@ -136,12 +136,12 @@ void FileSelectMicTest::vfunc_08(Input* pButtons, TouchControl* pTouchControl) {
             }
             break;
         case FSMicTestState_OptionsToMicTest:
-            if (!this->mUnk_304.mUnk_000.mUnk_0A) {
+            if (!this->mUnk_304.mUnk_000.mPlayForwards) {
                 this->mState = FSMicTestState_MicTestIdle;
             }
             break;
         case FSMicTestState_MicTestToOptions:
-            if (!this->mUnk_304.mUnk_000.mUnk_0B) {
+            if (!this->mUnk_304.mUnk_000.mPlayBackwards) {
                 gpFSOptionsManager->func_ov019_020cc85c(0);
                 this->mState = FSMicTestState_OptionsIdle;
             }
@@ -151,12 +151,12 @@ void FileSelectMicTest::vfunc_08(Input* pButtons, TouchControl* pTouchControl) {
     }
 
     if (this->mState - 1 <= FSMicTestState_OptionsToMicTest) {
-        this->mUnk_304.mUnk_000.UpdateLogic();
+        this->mUnk_304.mUnk_000.Update();
         UnkStruct_ov019_020d24c8_28_258 local_2c(0x8D, 0x01);
 
         Vec2s result;
         Vec2s fetch;
-        UnkSubStruct1_Base2::func_0201e8d4(&fetch, &this->mUnk_304.mUnk_000);
+        UIAnimBase::GetCurrentPos(&fetch, &this->mUnk_304.mUnk_000);
 
         Vec2s_Add(&local_2c.mPos, &fetch, &result);
         Vec2s_Copy(&result, &this->mUnk_270.mUnk_8E);
@@ -173,7 +173,7 @@ void FileSelectMicTest::vfunc_10(unk8* param1) {
     this->mUnk_020.func_0201f4b4(0);
 
     Vec2s stack;
-    UnkSubStruct1_Base2::func_0201e8d4(&stack, &this->mUnk_304.mUnk_000);
+    UIAnimBase::GetCurrentPos(&stack, &this->mUnk_304.mUnk_000);
     this->mUnk_3F8.func_0201f500(&stack);
 }
 

@@ -1,4 +1,4 @@
-#include "Unknown/UICounterManager.hpp"
+#include "Render/UICounterManager.hpp"
 #include "nitro/types.h"
 
 UnkStruct_020d8698_24_5C_Base::UnkStruct_020d8698_24_5C_Base(s16 param1, const u16* param2, u16 param3, unk32 param4) {

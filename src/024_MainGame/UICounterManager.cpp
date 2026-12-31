@@ -1,4 +1,4 @@
-#include "Unknown/UICounterManager.hpp"
+#include "Render/UICounterManager.hpp"
 #include "CommonFuncs.hpp"
 #include "MainGame/CargoManager.hpp"
 #include "Unknown/UnkStruct_0204a110.hpp"
@@ -806,7 +806,7 @@ UICounter_Rupees::UICounter_Rupees() :
         sp10.x = this->mUnk_000.mPos.x - temp_r0;
         sp10.y = this->mUnk_000.mPos.y;
 
-        this->mUnk_018.func_0201e874(BTN_ID_UNK_08, &sp10, &spC, 1);
+        this->mUnk_018.SetupInterp(BTN_ID_UNK_08, &sp10, &spC, 1);
     } else {
         Vec2s sp8;
         Vec2s sp4;
@@ -817,13 +817,13 @@ UICounter_Rupees::UICounter_Rupees() :
         sp8.x = this->mUnk_000.mPos.x + temp_r0;
         sp8.y = this->mUnk_000.mPos.y;
 
-        this->mUnk_018.func_0201e874(BTN_ID_UNK_08, &sp8, &sp4, 1);
+        this->mUnk_018.SetupInterp(BTN_ID_UNK_08, &sp8, &sp4, 1);
     }
 }
 
 void UICounter_Rupees::func_ov024_020ce518() {
     this->mUnk_018.Subprocess2_UnkValueSets(true);
-    this->mUnk_018.UnkOperations3();
+    this->mUnk_018.Stop();
     this->mUnk_05C.func_ov000_02065b48(data_027e0ce0->mUnk_2C->GetNumRupees(), 0);
     this->mUnk_104 = false;
 }
@@ -848,20 +848,20 @@ void UICounter_Rupees::func_ov024_020ce5cc() {
     }
 
     if (var_r2) {
-        if (!this->mUnk_018.mUnk_0A) {
-            this->mUnk_018.mUnk_0A = true;
-            this->mUnk_018.UnkOperations1();
-            this->mUnk_018.mUnk_08 = 1;
+        if (!this->mUnk_018.mPlayForwards) {
+            this->mUnk_018.mPlayForwards = true;
+            this->mUnk_018.StartForwards();
+            this->mUnk_018.mStartDelay = 1;
         }
     } else if (var_r3) {
-        if (!this->mUnk_018.mUnk_0B) {
-            this->mUnk_018.mUnk_0B = true;
-            this->mUnk_018.UnkOperations2();
-            this->mUnk_018.mUnk_08 = 1;
+        if (!this->mUnk_018.mPlayBackwards) {
+            this->mUnk_018.mPlayBackwards = true;
+            this->mUnk_018.StartBackwards();
+            this->mUnk_018.mStartDelay = 1;
         }
     }
 
-    this->mUnk_018.UpdateLogic(true, &this->mUnk_018.mUnk_24);
+    this->mUnk_018.Update(true, &this->mUnk_018.mEndPos);
     this->mUnk_05C.func_ov000_02065b48(data_027e0ce0->mUnk_2C->GetNumRupees(), 1);
 
     if (data_0204a110.mUnk_000 == 1) {
@@ -906,7 +906,7 @@ void UICounter_Rupees::func_ov024_020ce88c(unk8* param1) {
     Vec2s sp4;
 
     Vec2s* pSpC = (Vec2s*) &spC;
-    UnkSubStruct1_Base2::func_0201e8d4(pSpC, &this->mUnk_018);
+    UIAnimBase::GetCurrentPos(pSpC, &this->mUnk_018);
     Vec2s_Add(pSpC, &this->mUnk_106, &sp10);
     data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258*) &this->mUnk_000, &sp10, 2, NULL);
 
@@ -914,7 +914,7 @@ void UICounter_Rupees::func_ov024_020ce88c(unk8* param1) {
     sp14.SetUnk04(2);
 
     Vec2s* pSp4 = (Vec2s*) &sp4;
-    UnkSubStruct1_Base2::func_0201e8d4(pSp4, &this->mUnk_018);
+    UIAnimBase::GetCurrentPos(pSp4, &this->mUnk_018);
     Vec2s_OffsetAdd(pSp4, &this->mUnk_0FC, &this->mUnk_106, &sp8);
     Vec2s_Copy(&sp8, &this->mUnk_05C.mUnk_00);
 
@@ -936,7 +936,7 @@ void UICounter_Rupees::func_ov024_020ce9ac() {
 
     if (gpUICounterManager->func_ov024_020cd604()) {
         this->mUnk_018.Subprocess2_UnkValueSets(true);
-        this->mUnk_018.UnkOperations3();
+        this->mUnk_018.Stop();
     }
 }
 
@@ -981,7 +981,7 @@ UICounter_Cargo::UICounter_Cargo() :
         sp10.x = this->mUnk_004.mPos.x - temp_r0;
         sp10.y = this->mUnk_004.mPos.y;
 
-        this->mUnk_04C.func_0201e874(BTN_ID_UNK_08, &sp10, &spC, 1);
+        this->mUnk_04C.SetupInterp(BTN_ID_UNK_08, &sp10, &spC, 1);
     } else {
         Vec2s sp8;
         Vec2s sp4;
@@ -992,7 +992,7 @@ UICounter_Cargo::UICounter_Cargo() :
         sp8.x = this->mUnk_004.mPos.x + temp_r0;
         sp8.y = this->mUnk_004.mPos.y;
 
-        this->mUnk_04C.func_0201e874(BTN_ID_UNK_08, &sp8, &sp4, 1);
+        this->mUnk_04C.SetupInterp(BTN_ID_UNK_08, &sp8, &sp4, 1);
     }
 
     if (gpCargoManager->GetCargo()->IsTypeSet()) {
@@ -1008,7 +1008,7 @@ UICounter_Cargo::UICounter_Cargo() :
 
 void UICounter_Cargo::func_ov024_020ced54() {
     this->mUnk_04C.Subprocess2_UnkValueSets(true);
-    this->mUnk_04C.UnkOperations3();
+    this->mUnk_04C.Stop();
     this->mUnk_090.func_ov000_02065b48(gpCargoManager->GetCargo()->GetAmount(), 0);
     this->mUnk_140 = false;
 }
@@ -1095,20 +1095,20 @@ void UICounter_Cargo::func_ov024_020cef58() {
     }
 
     if (var_r2) {
-        if (!this->mUnk_04C.mUnk_0A) {
-            this->mUnk_04C.mUnk_0A = true;
-            this->mUnk_04C.UnkOperations1();
-            this->mUnk_04C.mUnk_08 = 1;
+        if (!this->mUnk_04C.mPlayForwards) {
+            this->mUnk_04C.mPlayForwards = true;
+            this->mUnk_04C.StartForwards();
+            this->mUnk_04C.mStartDelay = 1;
         }
     } else if (var_r3) {
-        if (!this->mUnk_04C.mUnk_0B) {
-            this->mUnk_04C.mUnk_0B = true;
-            this->mUnk_04C.UnkOperations2();
-            this->mUnk_04C.mUnk_08 = 1;
+        if (!this->mUnk_04C.mPlayBackwards) {
+            this->mUnk_04C.mPlayBackwards = true;
+            this->mUnk_04C.StartBackwards();
+            this->mUnk_04C.mStartDelay = 1;
         }
     }
 
-    this->mUnk_04C.UpdateLogic(true, &this->mUnk_04C.mUnk_24);
+    this->mUnk_04C.Update(true, &this->mUnk_04C.mEndPos);
 
     if (this->mUnk_000 != 0) {
         switch (this->mUnk_000) {
@@ -1164,17 +1164,17 @@ void UICounter_Cargo::func_ov024_020cf2b8(unk8* param1) {
     Vec2s sp4;
 
     Vec2s* pSp1C = (Vec2s*) &sp1C;
-    UnkSubStruct1_Base2::func_0201e8d4(pSp1C, &this->mUnk_04C);
+    UIAnimBase::GetCurrentPos(pSp1C, &this->mUnk_04C);
     Vec2s_Add(pSp1C, &this->mUnk_218, &sp20);
     data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258*) &this->mUnk_004, &sp20, 2, NULL);
 
     Vec2s* pSp14 = (Vec2s*) &sp14;
-    UnkSubStruct1_Base2::func_0201e8d4(&sp14, &this->mUnk_04C);
+    UIAnimBase::GetCurrentPos(&sp14, &this->mUnk_04C);
     Vec2s_OffsetAdd2(pSp14, &this->mUnk_138, &this->mUnk_218, &sp18);
     data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258*) &this->mUnk_01C, &sp18, 2, NULL);
 
     Vec2s* pSpC = (Vec2s*) &spC;
-    UnkSubStruct1_Base2::func_0201e8d4(&spC, &this->mUnk_04C);
+    UIAnimBase::GetCurrentPos(&spC, &this->mUnk_04C);
     Vec2s_OffsetAdd2(pSpC, &this->mUnk_134, &this->mUnk_218, &sp10);
     data_0204af1c.func_0201aa44((UnkStruct_ov019_020d24c8_28_258*) &this->mUnk_034, &sp10, 2, NULL);
 
@@ -1182,7 +1182,7 @@ void UICounter_Cargo::func_ov024_020cf2b8(unk8* param1) {
     sp24.SetUnk04(2);
 
     Vec2s* pSp4 = (Vec2s*) &sp4;
-    UnkSubStruct1_Base2::func_0201e8d4(&sp4, &this->mUnk_04C);
+    UIAnimBase::GetCurrentPos(&sp4, &this->mUnk_04C);
     Vec2s_OffsetAdd(pSp4, &this->mUnk_130, &this->mUnk_218, &sp8);
     Vec2s_Copy(&sp8, &this->mUnk_090.mUnk_00);
 
@@ -1204,7 +1204,7 @@ void UICounter_Cargo::func_ov024_020cf4c4() {
 
     if (gpUICounterManager->func_ov024_020cd604()) {
         this->mUnk_04C.Subprocess2_UnkValueSets(true);
-        this->mUnk_04C.UnkOperations3();
+        this->mUnk_04C.Stop();
     }
 }
 
