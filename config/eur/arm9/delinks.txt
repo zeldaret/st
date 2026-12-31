@@ -318,8 +318,23 @@ src/Main/UIAnim.cpp:
 src/Main/UnkSystem2_UnkSubSystem5_Base.cpp:
     .text       start:0x0201f244 end:0x0201f640
 
-src/Main/UnkSystem2_UnkSubSystem11_Derived2.cpp:
+src/Main/UnkSystem2_UnkSubSystem5.cpp:
     .text       start:0x0201f640 end:0x0201fca0
+
+src/Main/code_0201fca0.cpp:
+    .text       start:0x0201fca0 end:0x0201ff4c
+
+src/Main/UnkStruct_0204e64c.cpp:
+    .text       start:0x0201ff4c end:0x02020268
+
+src/Main/code_02020268.cpp:
+    .text       start:0x02020268 end:0x02020540
+
+src/Main/code_02020540.cpp:
+    .text       start:0x02020540 end:0x02022884
+
+src/Main/code_02022884.cpp:
+    .text       start:0x02022884 end:0x020228a8
 
 libs/nitro/src/gx/gx_init.c:
     complete

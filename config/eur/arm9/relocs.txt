@@ -2899,10 +2899,10 @@ from:0x0201f0bc kind:load to:0x0204a110 module:main
 from:0x0201f104 kind:arm_call to:0x01ffb428 module:itcm
 from:0x0201f26c kind:arm_call to:0x020685cc module:overlay(0)
 from:0x0201f278 kind:arm_call to:0x0201f2e4 module:main
-from:0x0201f284 kind:load to:0x02044390 module:main
+from:0x0201f284 kind:load to:0x02044388 module:main add:0x8
 from:0x0201f2b0 kind:arm_call to:0x020685cc module:overlay(0)
 from:0x0201f2bc kind:arm_call to:0x0201f2e4 module:main
-from:0x0201f2c8 kind:load to:0x02044390 module:main
+from:0x0201f2c8 kind:load to:0x02044388 module:main add:0x8
 from:0x0201f2d8 kind:arm_call to:0x02068680 module:overlay(0)
 from:0x0201f368 kind:arm_call to:0x02062438 module:overlay(0)
 from:0x0201f394 kind:arm_call to:0x02019590 module:main
