@@ -94,8 +94,8 @@ void UIAnimBase::GetCurrentPos(Vec2s* pOut, UIAnimBase* thisx) {
 }
 
 void UIAnim2DInterp::ApplyInterpToPos() {
-    this->mInterpFactor = func_02015a18(INT_TO_FX32(this->mCurFrame), 0, 0, this->mInterpTangent.x,
-                                        INT_TO_FX32(this->mFrameCount), FX32_ONE, this->mInterpTangent.y);
+    this->mInterpFactor = CubicSplineInterpolation(INT_TO_FX32(this->mCurFrame), 0, 0, this->mInterpTangent.x,
+                                                   INT_TO_FX32(this->mFrameCount), FX32_ONE, this->mInterpTangent.y);
     this->mCurPos.x     = this->mStartPos.x + FX_MUL(this->mDelta.x, this->mInterpFactor);
     this->mCurPos.y     = this->mStartPos.y + FX_MUL(this->mDelta.y, this->mInterpFactor);
 }
@@ -133,8 +133,8 @@ u8 UIAnim1DInterp8::GetPosX() {
 }
 
 void UIAnim1DInterp8::ApplyInterpToPos() {
-    this->mInterpFactor = func_02015a18(INT_TO_FX32(this->mCurFrame), 0, 0, this->mInterpTangent.x,
-                                        INT_TO_FX32(this->mFrameCount), FX32_ONE, this->mInterpTangent.y);
+    this->mInterpFactor = CubicSplineInterpolation(INT_TO_FX32(this->mCurFrame), 0, 0, this->mInterpTangent.x,
+                                                   INT_TO_FX32(this->mFrameCount), FX32_ONE, this->mInterpTangent.y);
     this->mCurPos.x     = this->mCurPos.y + FX_MUL(this->mDelta, this->mInterpFactor);
 }
 
@@ -171,8 +171,8 @@ fx32 UIAnim1DInterp32::GetPosX() {
 }
 
 void UIAnim1DInterp32::ApplyInterpToPos() {
-    this->mInterpFactor = func_02015a18(INT_TO_FX32(this->mCurFrame), 0, 0, this->mInterpTangent.x,
-                                        INT_TO_FX32(this->mFrameCount), FX32_ONE, this->mInterpTangent.y);
+    this->mInterpFactor = CubicSplineInterpolation(INT_TO_FX32(this->mCurFrame), 0, 0, this->mInterpTangent.x,
+                                                   INT_TO_FX32(this->mFrameCount), FX32_ONE, this->mInterpTangent.y);
     this->mCurPos.x     = this->mCurPos.y + FX_MUL(this->mDelta, this->mInterpFactor);
 }
 
@@ -209,8 +209,8 @@ fx16 UIAnim1DInterp16::GetPosX() {
 }
 
 void UIAnim1DInterp16::ApplyInterpToPos() {
-    this->mInterpFactor = func_02015a18(INT_TO_FX32(this->mCurFrame), 0, 0, this->mInterpTangent.x,
-                                        INT_TO_FX32(this->mFrameCount), FX32_ONE, this->mInterpTangent.y);
+    this->mInterpFactor = CubicSplineInterpolation(INT_TO_FX32(this->mCurFrame), 0, 0, this->mInterpTangent.x,
+                                                   INT_TO_FX32(this->mFrameCount), FX32_ONE, this->mInterpTangent.y);
     this->mCurPos.x     = this->mCurPos.y + FX_MUL(this->mDelta, this->mInterpFactor);
 }
 

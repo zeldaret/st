@@ -726,14 +726,14 @@ void UnkStruct_ov019_020d24c8_2C_24::func_ov019_020ce4dc() {
         local_2c.x = this->mUnk_004.x;
         local_2c.y = this->mUnk_004.y;
 
-        local_2c.x += ptr->mUnk_144;
-        local_2c.y += ptr->mUnk_146;
+        local_2c.x += ptr->mUnk_144.x;
+        local_2c.y += ptr->mUnk_144.y;
 
         local_2c.x -= this->mUnk_008.mPos.x;
         local_2c.y -= this->mUnk_008.mPos.y;
 
-        ptr->mUnk_140 = local_2c.x;
-        ptr->mUnk_142 = local_2c.y;
+        ptr->mUnk_140.x = local_2c.x;
+        ptr->mUnk_140.y = local_2c.y;
 
         ptr->func_0201f4b4(0);
     }

@@ -1867,7 +1867,7 @@ void UnkMsgDataStruct1::func_ov066_0215b2f4(UnkMsgDataStruct1* thisx, s32 param2
             thisx->func_ov000_02067a60(ptr, data_ov066_0215d850[var_r3->mUnk_3D4]);
             break;
         default:
-            thisx->mUnk_00 = data_ov066_02161d60;
+            thisx->mUnk_00 = (wchar_t*) data_ov066_02161d60; //! TODO: wrong type?
             break;
     }
 }

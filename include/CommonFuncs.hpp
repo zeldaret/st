@@ -16,6 +16,7 @@
 #include <vector>
 
 struct UnkStruct_ov021_02106c5c;
+struct UnkSystem2_UnkSubSystem11_Derived2;
 struct ZMBFileInfos;
 struct MapManagerBase;
 struct UnkStruct_027e0cd8_0C_Base_148_00_Base;
@@ -301,6 +302,7 @@ s16 func_ov000_02057688(UnkAngleStruct, s32);
 s16 func_ov000_02057640(UnkAngleStruct, s32);
 void func_ov000_0205af98(unk32, unk32, unk32, unk32);
 void func_ov000_0205b000(unk32, unk32, unk32, unk32, unk32, unk32, unk32, unk32);
+void func_ov000_02062438(Vec2s*, UnkSystem2_UnkSubSystem11_Derived2*, unk32, unk32);
 
 // overlay 1
 BOOL ZMB_020ba350(ZMBFileInfos* pFileInfos, u8 param2, MapManagerBase* pDst);

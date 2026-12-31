@@ -409,7 +409,7 @@ public:
 extern UnkStruct_ov000_020b504c data_ov000_020b504c;
 
 struct UnkMsgDataStruct1 {
-    void* mUnk_00;
+    wchar_t* mUnk_00;
 
     void func_ov000_02067a60(void*, int);
 

@@ -423,7 +423,7 @@ public:
     /* 02A */ unk8 mUnk_01A;
     /* 02B */ unk8 mUnk_01B;
     /* 02C */ unk32 mUnk_01C;
-    /* 030 */ unk32 mUnk_020;
+    /* 030 */ BOOL mUnk_020;
     /* 034 */ unk32 mUnk_024;
     /* 038 */ unk32 mUnk_028;
     /* 03C */ unk32 mUnk_02C;
@@ -444,10 +444,10 @@ public:
 
     // data_ov000_020b20fc (vtable)
     /* 00 */ virtual ~UnkSystem2_UnkSubSystem5_Base_10();
-    /* 08 */ virtual void vfunc_08();
+    /* 08 */ virtual void vfunc_08(unk32 param1);
     /* 0C */ virtual void vfunc_0C();
     /* 10 */ virtual void vfunc_10(void* param1);
-    /* 14 */ virtual void vfunc_14(unk32 param1); //! TODO: fix type (unk32 -> void*)
+    /* 14 */ virtual void vfunc_14(wchar_t* param1); //! TODO: fix type (unk32 -> void*)
     /* 18 */ virtual void vfunc_18();
     /* 1C */ virtual void vfunc_1C();
     /* 20 */ virtual void vfunc_20();
@@ -495,7 +495,7 @@ public:
     /* 00 */ virtual void vfunc_00();
     /* 04 */ virtual void vfunc_04();
     /* 08 */ virtual void vfunc_08();
-    /* 0C */ virtual void vfunc_0C();
+    /* 0C */ virtual void vfunc_0C(unk32 param1);
 
     void func_ov000_02061d38();
     void func_ov000_02061d88();
@@ -516,19 +516,21 @@ public:
     /* 00 */ virtual void vfunc_00() override;
     /* 04 */ virtual void vfunc_04() override;
     /* 08 */ virtual void vfunc_08() override;
-    /* 0C */ virtual void vfunc_0C() override;
+    /* 0C */ virtual void vfunc_0C(unk32 param1) override;
 
     void func_ov000_02061f8c();
     void func_ov000_02062144();
     void func_ov000_0206216c(Vec2s* param1, unk32 param2, unk32 param3);
-    void func_ov000_02062228();
+    void func_ov000_02062228(Vec2s* param1, unk32 param2, unk32 param3);
     void func_ov000_02062838(void* pBuffer);
 };
 
 class UnkSystem2_UnkSubSystem11_Derived2 : public UnkSystem2_UnkSubSystem11_Derived1 {
 public:
     /* 00 (base) */
-    /* C0 */ PAD(0xC0, 0xE0);
+    /* C0 */ PAD(0xC0, 0xDC);
+    /* DC */ bool mUnk_DC;
+    /* DD */ PAD(0xDD, 0xE0);
     /* E0 */
 
     UnkSystem2_UnkSubSystem11_Derived2() {}
@@ -538,6 +540,7 @@ public:
 
     void func_ov000_020626e4(void* pBuffer, bool param2, unk32* param3, void* param4);
     void func_ov000_020626e4(void* pBuffer, bool param2, unk32* param3, unk32 param4, unk32 param5, unk32 param6, unk32 param7);
+    void func_ov000_02062408(unk32 param1);
 };
 
 class UnkSystem2_UnkSubSystem5_Base {
@@ -545,24 +548,39 @@ public:
     /* 000 (vtable) */
     /* 004 */ wchar_t* mpString; // in this context it points to the player's name
     /* 008 */ unk16 mUnk_008;    // UnkSystem2_UnkSubSystem5()'s param1
-    /* 00A */ unk16 mUnk_00A;    // UnkSystem2_UnkSubSystem5()'s param2
-    /* 00C */ void* mUnk_00C;
+    /* 00A */ u16 mUnk_00A;      // UnkSystem2_UnkSubSystem5()'s param2
+    /* 00C */ UnkSystem2_UnkSubSystem11_Derived2* mUnk_00C;
     /* 010 */ UnkSystem2_UnkSubSystem5_Base_10 mUnk_010;
-    /* 140 */ unk16 mUnk_140;
-    /* 142 */ unk16 mUnk_142;
-    /* 144 */ unk16 mUnk_144;
-    /* 146 */ unk16 mUnk_146;
+    /* 140 */ Vec2s mUnk_140;
+    /* 144 */ Vec2s mUnk_144;
     /* 148 */ unk32 mUnk_148;
-    /* 14C */ unk8 mUnk_14C; // 0x544
-    /* 14D */ unk8 mUnk_14D; // 0x545
-    /* 14E */ unk8 mUnk_14E; // 0x546
+    /* 14C */ bool mUnk_14C; // 0x544
+    /* 14D */ bool mUnk_14D; // 0x545
+    /* 14E */ bool mUnk_14E; // 0x546
     /* 14F */ unk8 mUnk_14F; // 0x547
 
+    //! TODO fake match?
+    volatile BOOL Get14E() {
+        return this->mUnk_14E ? FALSE : TRUE;
+    }
+
+    UnkSystem2_UnkSubSystem5_Base(UnkSystem2_UnkSubSystem11_Derived2* param1);
     UnkSystem2_UnkSubSystem5_Base(UnkSystem2_UnkSubSystem11_Derived2* param1, unk32 param2, unk32 param3); // func_0201f288
     ~UnkSystem2_UnkSubSystem5_Base();
 
     /* 00 */ virtual void vfunc_00();
     /* 04 */
+
+    // main
+    void func_0201f2e4();
+    void func_0201f32c();
+    void func_0201f498();
+    void func_0201f4b4(unk32 param1);
+    void func_0201f500(const Vec2s* param1) const;
+    void func_0201f570(Vec2s* param1);
+    s32 func_0201f5bc();
+    void func_0201f5c4(s16 param1, s16 param2);
+    void func_0201f5f4(s16 param1, u16 param2);
 };
 
 // this class seems related to drawing strings?
@@ -577,17 +595,15 @@ public:
     UnkSystem2_UnkSubSystem5(unk32 param1, unk32 param2);
     ~UnkSystem2_UnkSubSystem5() {}
 
-    void func_0201f498();
-    void func_0201f4b4(unk32 param1);
-    void func_0201f500(void* param1);
+    // data_0204439c vtable
+    /* 00 */ virtual void vfunc_00() override;
+    /* 04 */
+
+    // main
     void func_0201f730(unk32 param1);
     void func_0201f9c4();
     void func_0201fb78(wchar_t* param1);
     void func_0201fa70(unk32 param1);
-
-    // data_0204439c vtable
-    /* 00 */ virtual void vfunc_00() override;
-    /* 04 */
 };
 
 class UnkSystem2_UnkSubSystem3 {
@@ -1181,7 +1197,7 @@ u8 func_020157f0(u8 param1, s32 param2);
 void func_02015820(VecFx32* param1, const VecFx32* param2, fx32 param3, fx16 param4, fx16 param5);
 void func_020158e8(fx32* param1, fx16* param2, fx16* param3, const VecFx32* param4, const VecFx32* param5);
 fx32 func_0201599c(fx32 param1, fx32 param2, fx32 param3, fx32 param4, fx32 param5);
-fx32 func_02015a18(fx32 param1, fx32 param2, fx32 param3, fx32 param4, fx32 param5, fx32 param6, fx32 param7);
+fx32 CubicSplineInterpolation(fx32 param1, fx32 param2, fx32 param3, fx32 param4, fx32 param5, fx32 param6, fx32 param7);
 wchar_t func_02015af4(wchar_t c);
 bool func_02015b38(wchar_t c);
 bool func_02015c1c(wchar_t c);

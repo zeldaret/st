@@ -331,8 +331,16 @@ public:
 
 //! TODO: is this real?
 struct UnkStruct_func_02019590 {
-    s16 unk_00_00 : 12;
-    u16 unk_00_12 : 2;
+    union {
+        struct {
+            s16 unk_00_00 : 12;
+            u16 unk_00_12 : 2;
+        };
+        struct {
+            u16 unk_00_00_alt : 14;
+            u16 unk_00_14 : 2;
+        };
+    };
     s16 unk_02_00 : 12;
     u16 unk_02_12 : 2;
     union {
@@ -450,6 +458,7 @@ public:
     unk32 func_01ff9b50();
     unk32 func_01ff9b64();
     unk32 func_01ff9b78();
+    bool func_01ff9b1c(unk16 param1);
 
     // main
     void func_02018be0(unk32 param1);

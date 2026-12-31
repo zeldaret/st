@@ -136,11 +136,11 @@ void UnkSubStruct9::func_ov019_020cbc0c() {
 
     unk16 test[2];
     unk16 sVar4 = this->mUnk_77C.y;
-    test[0]     = local_c4.x + this->mUnk_77C.x + pos.x + this->mUnk_064.mUnk_144 - local_d0[0];
-    test[1]     = local_c4.y + sVar4 + pos.y + this->mUnk_064.mUnk_146 - local_d0[1];
+    test[0]     = local_c4.x + this->mUnk_77C.x + pos.x + this->mUnk_064.mUnk_144.x - local_d0[0];
+    test[1]     = local_c4.y + sVar4 + pos.y + this->mUnk_064.mUnk_144.y - local_d0[1];
 
-    this->mUnk_064.mUnk_140 = test[0];
-    this->mUnk_064.mUnk_142 = test[1];
+    this->mUnk_064.mUnk_140.x = test[0];
+    this->mUnk_064.mUnk_140.y = test[1];
     this->mUnk_064.func_0201f4b4(0);
 
     func_ov000_02062e44((Vec2s*) local_d8, &this->mUnk_004);

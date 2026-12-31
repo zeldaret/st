@@ -316,7 +316,9 @@ src/Main/UIAnim.cpp:
     .data       start:0x020442bc end:0x0204437c
 
 src/Main/UnkSystem2_UnkSubSystem5_Base.cpp:
+    complete
     .text       start:0x0201f244 end:0x0201f640
+    .data       start:0x02044388 end:0x02044394
 
 src/Main/UnkSystem2_UnkSubSystem5.cpp:
     .text       start:0x0201f640 end:0x0201fca0
