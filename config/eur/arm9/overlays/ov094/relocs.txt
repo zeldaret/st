@@ -1729,7 +1729,7 @@ from:0x02173b04 kind:load to:0x0217955c module:overlay(94)
 from:0x02173b10 kind:arm_call to:0x0209cfe0 module:overlay(0)
 from:0x02173bc8 kind:arm_call to:0x0207f4d4 module:overlay(0)
 from:0x02173be8 kind:arm_call to:0x020a0334 module:overlay(0)
-from:0x02173bf4 kind:load to:0x02178344 module:overlay(94)
+from:0x02173bf4 kind:load to:0x0217833c module:overlay(94) add:0x8
 from:0x02173bf8 kind:load to:0x02179614 module:overlay(94)
 from:0x02173bfc kind:load to:0x020b1960 add:0x8 module:overlay(0)
 from:0x02173c00 kind:load to:0x02179520 module:overlay(94)
