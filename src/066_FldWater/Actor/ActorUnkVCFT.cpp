@@ -1007,7 +1007,7 @@ bool ActorUnkVCFT_328::vfunc_08(void) {
     this->func_ov089_021658ec();
 
     if (this->func_ov089_02165a28(0) >= -0x3E8) {
-        switch (data_02049be0.mLanguage) {
+        switch (gSysLang.mLanguage) {
             case 0:
                 switch (this->mUnk_34->mUnk_3D0) {
                     case 0:
@@ -1675,7 +1675,7 @@ unk32 ActorUnkVCFT::vfunc_7C(unk32 param1) {
             this->mUnk_3D8.Set(0, 300);
             this->mUnk_328.func_ov066_02158eb4();
 
-            switch (data_02049be0.mLanguage) {
+            switch (gSysLang.mLanguage) {
                 case 0:
                     this->mUnk_328.func_ov066_0215ac68(&data_ov066_0216080c[this->mUnk_3D0]);
                     data_ov089_02171540.func_ov089_02165c80(&data_ov066_0216080c[this->mUnk_3D0], &this->mUnk_328);
@@ -1726,7 +1726,7 @@ unk32 ActorUnkVCFT::vfunc_7C(unk32 param1) {
             this->mUnk_3D8.Set(0, 300);
             this->mUnk_328.func_ov066_02158eb4();
 
-            switch (data_02049be0.mLanguage) {
+            switch (gSysLang.mLanguage) {
                 case 0:
                     this->mUnk_328.func_ov066_0215ac68(&data_ov066_0216080c[this->mUnk_3D0]);
                     data_ov089_02171540.func_ov089_02165c80(&data_ov066_0216080c[this->mUnk_3D0], &this->mUnk_328);
@@ -1786,10 +1786,13 @@ unk32 ActorUnkVCFT::vfunc_7C(unk32 param1) {
             sp0.s.mUnk_06 = this->mAngle.angle_s;
             data_027e09bc->mUnk_04[1][0]->func_ov000_0207834c(&this->mPos, &sp0, 0);
 
-            temp_r0                                              = data_ov000_020b504c.func_ov000_02067bc4(0);
-            temp_r0->mUnk_08->mUnk_020.mCellAnim.unk_34          = (void*) 0xC;
-            temp_r0->mUnk_08->mUnk_020.mCellAnim.unk_38          = 1;
-            temp_r0->mUnk_08->mUnk_020.mCellAnim.animCtrl.unk_1C = (void*) UnkMsgDataStruct1::func_ov066_0215b2f4;
+            temp_r0 = data_ov000_020b504c.func_ov000_02067bc4(0);
+
+            //! TODO: unclear type
+            ((UnkStruct_ov000_020b504c_08*) temp_r0->mUnk_08)->mUnk_020.mCellAnim.unk_34 = (void*) 0xC;
+            ((UnkStruct_ov000_020b504c_08*) temp_r0->mUnk_08)->mUnk_020.mCellAnim.unk_38 = 1;
+            ((UnkStruct_ov000_020b504c_08*) temp_r0->mUnk_08)->mUnk_020.mCellAnim.animCtrl.unk_1C =
+                (void*) UnkMsgDataStruct1::func_ov066_0215b2f4;
             break;
         case 3:
             GetAdventureModeManager()->func_ov024_020c6a48(4, 1);
@@ -1854,7 +1857,7 @@ void UnkMsgDataStruct1::func_ov066_0215b2f4(UnkMsgDataStruct1* thisx, s32 param2
             thisx->func_ov000_02067a60(ptr, data_ov066_0215d7d8[var_r3->mUnk_328.mUnk_3C]);
             break;
         case 1:
-            if (data_02049be0.mLanguage == 0) {
+            if (gSysLang.mLanguage == 0) {
                 thisx->func_ov000_02067a60(ptr, data_ov066_0215d7f0[var_r3->mUnk_328.mUnk_3C]);
             } else {
                 thisx->func_ov000_02067a60(ptr, data_ov066_0215d7e0[var_r3->mUnk_328.mUnk_3C]);
@@ -1867,7 +1870,7 @@ void UnkMsgDataStruct1::func_ov066_0215b2f4(UnkMsgDataStruct1* thisx, s32 param2
             thisx->func_ov000_02067a60(ptr, data_ov066_0215d850[var_r3->mUnk_3D4]);
             break;
         default:
-            thisx->mUnk_00 = data_ov066_02161d60;
+            thisx->mUnk_00 = (wchar_t*) data_ov066_02161d60; //! TODO: wrong type?
             break;
     }
 }

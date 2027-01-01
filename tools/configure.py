@@ -286,7 +286,10 @@ config.libs = [
             Object("Main/UnkStruct_0204a110_Sub8.cpp"),
             Object("Main/UIAnim.cpp"),
             Object("Main/UnkSystem2_UnkSubSystem5_Base.cpp"),
-            Object("Main/UnkSystem2_UnkSubSystem11_Derived2.cpp"),
+            Object("Main/System/SysReset.cpp"),
+            Object("Main/UnkStruct_ov000_020b504c_0C_Base.cpp"),
+            Object("Main/code_02020540.cpp"),
+            Object("Main/code_02022884.cpp"),
         ]
     ),
     GameLib(

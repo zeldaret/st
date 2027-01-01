@@ -102,7 +102,7 @@ fx32 func_0201599c(fx32 param1, fx32 param2, fx32 param3, fx32 param4, fx32 para
     return (value5 + 0x1000000) >> 24;
 }
 
-fx32 func_02015a18(fx32 param1, fx32 param2, fx32 param3, fx32 param4, fx32 param5, fx32 param6, fx32 param7) {
+fx32 CubicSplineInterpolation(fx32 param1, fx32 param2, fx32 param3, fx32 param4, fx32 param5, fx32 param6, fx32 param7) {
     fx32 temp_r4   = param1 - param2;
     fx32 temp_r0_2 = FX_Div(temp_r4, param5 - param2);
     fx32 value1    = FX_MUL(temp_r0_2, temp_r0_2);

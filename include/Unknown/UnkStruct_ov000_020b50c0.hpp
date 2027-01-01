@@ -59,6 +59,7 @@ public:
     UnkStruct_ov000_020b50c0();
 
     // overlay 0
+    void func_ov000_02069c44(unk32 param1);
     void func_ov000_02069c78(void);
     void func_ov000_02069d3c(unk32 param1);
     void func_ov000_02069d7c(unk32 param1);

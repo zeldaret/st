@@ -4,6 +4,7 @@
 #include "Game/GameModeManager.hpp"
 #include "Save/SaveManager.hpp"
 #include "Unknown/UnkSystem1.hpp"
+#include "Unknown/UnkSystem2_UnkSubSystem3.hpp"
 #include "global.h"
 #include "iterator.hpp"
 #include "math.hpp"

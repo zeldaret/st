@@ -33,7 +33,7 @@ void UnkStruct_027e09a4_54_Derived1::vfunc_0C() {
     }
 
     if (unk_1B_and_0x40) {
-        const char* pcVar2 = data_02049be0.GetLanguageName();
+        const char* pcVar2 = gSysLang.GetLanguageName();
 
         wchar_t acStack_6c[32];
         acStack_6c[ARRAY_LEN(acStack_6c) - 1] = L'\0';

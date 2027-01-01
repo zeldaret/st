@@ -4,6 +4,8 @@
 #include "Game/GameModeManager.hpp"
 #include "System/SysNew.hpp"
 #include "Unknown/Common.hpp"
+#include "Unknown/UnkSystem2_UnkSubSystem3.hpp"
+#include "Unknown/UnkSystem2_UnkSubSystem5.hpp"
 #include "global.h"
 #include "types.h"
 

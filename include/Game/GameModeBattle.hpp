@@ -20,7 +20,7 @@ public:
     /* 18 */ virtual void vfunc_18() override;
     /* 1C */ virtual void vfunc_1C() override;
     /* 20 */ virtual void vfunc_20() override;
-    /* 24 */ virtual unk32 vfunc_24() override;
+    /* 24 */ virtual bool vfunc_24() override;
 
     // overlay 1
     void func_ov001_020bfd84(unk32 param1);

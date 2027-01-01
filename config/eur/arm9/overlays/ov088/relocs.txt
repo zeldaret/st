@@ -1912,7 +1912,7 @@ from:0x02173b44 kind:arm_call to:0x02011f3c module:main
 from:0x02173b50 kind:arm_call to:0x020a39dc module:overlay(0)
 from:0x02173b6c kind:arm_call to:0x020204e0 module:main
 from:0x02173b8c kind:load to:0x02176098 module:overlay(88)
-from:0x02173b90 kind:load to:0x020443c0 module:main
+from:0x02173b90 kind:load to:0x020443b8 module:main add:0x8
 from:0x02173b94 kind:load to:0x020b4f84 module:overlay(0)
 from:0x02173bc4 kind:arm_call to:0x02020348 module:main
 from:0x02173bd0 kind:load to:0x02176098 module:overlay(88)

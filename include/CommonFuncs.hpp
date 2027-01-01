@@ -16,6 +16,7 @@
 #include <vector>
 
 struct UnkStruct_ov021_02106c5c;
+struct UnkSystem2_UnkSubSystem11_Derived2;
 struct ZMBFileInfos;
 struct MapManagerBase;
 struct UnkStruct_027e0cd8_0C_Base_148_00_Base;
@@ -140,9 +141,6 @@ void func_0200eab0(G3d_Model*, unk32, unk32);
 void func_0200ef5c(G3d_Model*, unk32);
 void func_0200ef9c(G3d_Model*, unk32);
 UnkResourceStruct2* func_0200f05c(G3d_NameList*, char*);
-s32 func_0202936c(void*, unk32, unk32);
-s32 func_020291e8(void*, unk32, unk32);
-void func_020291a4(void*, void*, void*);
 BOOL func_02000c10(void* pNARC, const char* name, void* param3);
 void func_02000cdc(void* pNARC);
 void* func_02000cf8(const char* path);
@@ -153,23 +151,28 @@ void func_0200137c(NNSiFndHeapHead*, unk32);
 // pop to frm heap
 void func_0200134c(NNSiFndHeapHead*, unk32);
 
-void* func_02022884(unk32);
+void func_02029058(void*, void*);
+u32 func_0202955c(void*, int, void*, int, void*);
+unk32 func_02024464();
+unk32 func_020244ac();
+s32 func_0202936c(void*, unk32, unk32);
+s32 func_020291e8(void*, unk32, unk32);
+void func_020291a4(void*, void*, void*);
 u32 func_0202447c();
 u32 func_02024494();
+void func_02027a28(void* param1, unk32 param2);
+unk32 func_0202d624(void* param1, unk32 param2);
 u16 func_02032920(void* param1, size_t param2);
 unk32 func_02039d60(f32, unk32);
 f32 func_0203ab58(unk32, f32); //! TODO: intrinsic
 f32 func_0203ad88(f32, unk32); //! TODO: intrinsic
 void func_02097bb8(void);
 void func_02098388(void);
-void func_02027a28(void* param1, unk32 param2);
-unk32 func_0202d624(void* param1, unk32 param2);
+
 unk32 func_020011f4(void*);
 void func_0200a7b0(unk32 param1, void* param2, void* param3, void* param4, unk32 param5, unk32 param6, unk32 param7,
                    unk32 param8);
 unk32 func_0200e234();
-void func_02029058(void*, void*);
-u32 func_0202955c(void*, int, void*, int, void*);
 void func_02004d2c(unk32 param1, void* param2);
 void func_02001778(unk32 param1);
 void func_02003f98(unk32 param1, void* param2);
@@ -186,8 +189,6 @@ void func_0200990c(void*, void*);
 u16 func_02009ac8();
 void func_020092cc(void*);
 void func_02009728(void*, unk32, unk32, void*);
-unk32 func_02024464();
-unk32 func_020244ac();
 
 // overlay 0
 void func_ov000_02052238(void*, void*);
@@ -282,7 +283,6 @@ void func_ov000_020a1330(u16, RefStruct, VecFx32, UnkAngleStruct, unk32, unk32);
 void func_ov000_020a14e4(RefStruct, VecFx32*);
 u8 func_ov000_020a9a50();
 void func_ov000_0205bedc(void* param1, void* param2, void* param3, void* param4, unk32 param5, int);
-void func_ov000_020623d8(void* param1, unk32 param2);
 unk8 func_ov000_02070164(void*); //! TODO: turn to a class
 void func_ov000_0205a950(u8 bgType, bool isTopScreen, bool);
 void func_ov000_0205a944(u8 bgType, bool isTopScreen, bool);
@@ -301,6 +301,8 @@ s16 func_ov000_02057688(UnkAngleStruct, s32);
 s16 func_ov000_02057640(UnkAngleStruct, s32);
 void func_ov000_0205af98(unk32, unk32, unk32, unk32);
 void func_ov000_0205b000(unk32, unk32, unk32, unk32, unk32, unk32, unk32, unk32);
+void func_ov000_02062438(Vec2s*, UnkSystem2_UnkSubSystem11_Derived2*, unk32, unk32);
+bool func_ov000_0209f10c();
 
 // overlay 1
 BOOL ZMB_020ba350(ZMBFileInfos* pFileInfos, u8 param2, MapManagerBase* pDst);

@@ -11,6 +11,7 @@
 #include <nitro/pad.h>
 
 class UnkStruct_027e0cd8_04_0C;
+class UnkSystem2_UnkSubSystem5_Base_10;
 class UnkSystem2_UnkSubSystem11_Derived2;
 
 class UnkTextStruct1 {
@@ -148,21 +149,37 @@ public:
 class UnkStruct_ov000_020b504c_0C_Base {
 public:
     /* 04 */ UnkSystem2_UnkSubSystem11_Derived2* mUnk_04;
-    /* 08 */ UnkStruct_ov000_020b504c_08* mUnk_08;
-    /* 0C */ PAD(0x0C, 0x1C);
+
+    //! TODO: wrong type? (see func_ov019_020c5540, func_ov019_020c7d3c and ActorUnkVCFT::vfunc_7C)
+    /* 08 */ UnkSystem2_UnkSubSystem5_Base_10* mUnk_08;
+
+    /* 0C */ unk32 mUnk_0C;
+    /* 10 */ unk32 mUnk_10;
+    /* 14 */ unk16 mUnk_14;
+    /* 16 */ unk16 mUnk_16;
+    /* 18 */ bool mUnk_18;
     /* 1C */
 
-    UnkStruct_ov000_020b504c_0C_Base();
+    UnkStruct_ov000_020b504c_0C_Base(unk32 param1);
 
     // data_020443e8
     /* 00 */ virtual ~UnkStruct_ov000_020b504c_0C_Base();
     /* 08 */ virtual bool vfunc_08();
-    /* 0C */ virtual void vfunc_0C();
+    /* 0C */ virtual void vfunc_0C(unk32 param1);
     /* 10 */ virtual void vfunc_10();
     /* 14 */ virtual void vfunc_14();
     /* 18 */ virtual void vfunc_18(unk32 param1);
-    /* 1C */ virtual void vfunc_1C();
+    /* 1C */ virtual void vfunc_1C(UnkStruct6 param1); //! TODO: wrong type
     /* 20 */
+
+    // main
+    bool func_0202039c(unk8* param1);
+    void func_02020404();
+    void func_0202041c();
+    void func_0202046c(s32 param1);
+    bool func_0202048c(s32 param1);
+    s32 func_020204c0(unk16 param1, unk32 param2);
+    s32 func_020204e0(void);
 
     void func_02021bec(unk16 param1);
     void func_02021c08();
@@ -371,21 +388,21 @@ public:
     UnkStruct_ov000_020b504c();
 
     // overlay 0
-    void* func_ov000_02067bb4(unk32 param1);
-    UnkStruct_ov000_020b504c_28* func_ov000_02067bc4(unk32 param1);
-    unk8 func_ov000_02067cf8(unk32 param1, unk32 param2, UnkTextStruct1* param3); // ShowText?
-    void func_ov000_02067e60(u8 param1, unk32 param2);
-    unk32 func_ov000_020682c0(unk32 param1);
-    void func_ov000_02067f5c(unk32 param1);
-    bool func_ov000_02067f88(unk32 param1, unk32 param2);
     void func_ov000_02067b20();
     void func_ov000_02067b60();
+    void* func_ov000_02067bb4(unk32 param1);
+    UnkStruct_ov000_020b504c_28* func_ov000_02067bc4(unk32 param1);
     UnkStruct_ov000_020b504c_Sub4_00* func_ov000_02067bf0();
     void func_ov000_02067c00(unk32 param1);
     void func_ov000_02067c98(unk8* param1);
     void func_ov000_02067c9c(unk8* param1);
+    unk8 func_ov000_02067cf8(unk32 param1, unk32 param2, UnkTextStruct1* param3); // ShowText?
+    void func_ov000_02067e60(u8 param1, unk32 param2);
+    void func_ov000_02067f5c(unk32 param1);
+    bool func_ov000_02067f88(unk32 param1, unk32 param2);
     void func_ov000_02068068(unk32 param1);
     bool func_ov000_0206807c(unk32 param1, void* param2);
+    unk32 func_ov000_020682c0(unk32 param1);
 
     // overlay 1
     void func_ov001_020be504(void);
@@ -409,7 +426,7 @@ public:
 extern UnkStruct_ov000_020b504c data_ov000_020b504c;
 
 struct UnkMsgDataStruct1 {
-    void* mUnk_00;
+    wchar_t* mUnk_00;
 
     void func_ov000_02067a60(void*, int);
 

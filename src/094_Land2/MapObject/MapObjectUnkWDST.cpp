@@ -403,7 +403,8 @@ void MapObjectUnkWDST::func_ov094_021726a0(void) {
 
 void MapObjectUnkWDST::func_ov094_021726ac(void) {
     if (mUnk_BC.GetValueU() >= 0x14) {
-        mPos.y = func_02015a18(mUnk_BC.GetValue() << 0xC, 0x14000, mUnk_118, 0, mUnk_BC.GetMax() << 0xC, mUnk_11C, 0);
+        mPos.y =
+            CubicSplineInterpolation(mUnk_BC.GetValue() << 0xC, 0x14000, mUnk_118, 0, mUnk_BC.GetMax() << 0xC, mUnk_11C, 0);
     }
 
     VecFx32 vec1, vec2;
@@ -841,8 +842,8 @@ void MapObjectUnkWDST::func_ov094_02173680(void) {
 
         if (mUnk_124.GetValueU() >= data_ov094_02176190[mUnk_B8]) {
             VecFx32_Copy(&vec1, &vec2);
-            fx32 ret1 = func_02015a18(mUnk_124.GetValue() << 0xC, data_ov094_02176190[mUnk_B8] << 0xC, 0, 0,
-                                      mUnk_124.GetMax() << 0xC, 0x1000, 0);
+            fx32 ret1 = CubicSplineInterpolation(mUnk_124.GetValue() << 0xC, data_ov094_02176190[mUnk_B8] << 0xC, 0, 0,
+                                                 mUnk_124.GetMax() << 0xC, 0x1000, 0);
 
             fx16 ret2 = FX_Whole(ret1 * FX_F32_TO_FX32(2.666f));
             ret2 += -FX_F32_TO_FX32(1.3775f); // Probably some formula (this value matches)
