@@ -1,5 +1,5 @@
-#include "CommonFuncs.hpp"
 #include "System/SysNew.hpp"
+#include "Unknown/Common.hpp"
 #include "Unknown/UnkStruct_027e09a0.hpp"
 #include "Unknown/UnkStruct_027e09a4.hpp"
 #include "Unknown/UnkStruct_ov000_020b504c.hpp"
@@ -27,7 +27,7 @@ void UnkStruct_ov000_020b504c::func_ov001_020be510(void) {
     UnkStruct_ov000_020b504c_28* pvVar1          = new(HeapIndex_Main) UnkStruct_ov000_020b504c_28(0x01);
     UnkStruct_ov000_020b504c_0C_Derived1* pvVar2 = new(HeapIndex_Main) UnkStruct_ov000_020b504c_0C_Derived1(0x00);
     UnkStruct_ov000_020b504c_0C_Derived1* pvVar3 = new(HeapIndex_Main) UnkStruct_ov000_020b504c_0C_Derived1(0x01);
-    void* uVar4                                  = func_02022884(0x00);
+    void* uVar4                                  = func_02022884(0);
     UnkStruct_ov000_020b504c_0C_Derived2* pvVar5 = new(HeapIndex_Main) UnkStruct_ov000_020b504c_0C_Derived2();
 
     this->mUnk_00C[0] = this->mUnk_028;
@@ -47,7 +47,7 @@ void UnkStruct_ov000_020b504c::func_ov001_020be5e8(void) {
 
     UnkStruct_ov000_020b504c_2C* pvVar1          = new(HeapIndex_Main) UnkStruct_ov000_020b504c_2C(0x00);
     UnkStruct_ov000_020b504c_0C_Derived3* pvVar2 = new(HeapIndex_Main) UnkStruct_ov000_020b504c_0C_Derived3(0x00);
-    void* iVar3                                  = func_02022884(0x00);
+    void* iVar3                                  = func_02022884(0);
 
     this->mUnk_00C[0] = pvVar1;
     this->mUnk_00C[2] = pvVar2;
@@ -62,7 +62,7 @@ void UnkStruct_ov000_020b504c::func_ov001_020be668(void) {
 
     UnkStruct_ov000_020b504c_2C* pvVar1          = new(HeapIndex_Main) UnkStruct_ov000_020b504c_2C(0x00);
     UnkStruct_ov000_020b504c_0C_Derived3* pvVar2 = new(HeapIndex_Main) UnkStruct_ov000_020b504c_0C_Derived3(0x00);
-    void* iVar3                                  = func_02022884(0x00);
+    void* iVar3                                  = func_02022884(0);
 
     this->mUnk_00C[0] = pvVar1;
     this->mUnk_00C[2] = pvVar2;

@@ -1028,3 +1028,9 @@ bool func_02017f8c(VecFx32* param1);
 void func_02018010(VecFx32* param1, s16 angle);
 bool func_020180a8(VecFx32* param1, fx32 param2);
 void func_02018114(VecFx16* param1, s16 angle);
+
+void* func_02022884(s32 param1);
+void func_0202288c();
+void func_02022890();
+void func_02022894();
+void func_02022898();
