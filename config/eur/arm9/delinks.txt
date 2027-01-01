@@ -328,11 +328,14 @@ src/Main/System/SysReset.cpp:
     .ctor       start:0x0204320c end:0x02043210
     .bss        start:0x0204e648 end:0x0204e664
 
-src/Main/code_02020268.cpp:
+src/Main/UnkStruct_ov000_020b504c_0C_Base.cpp:
+    complete
     .text       start:0x02020268 end:0x02020540
+    .data       start:0x020443e0 end:0x02044408
 
 src/Main/code_02020540.cpp:
     .text       start:0x02020540 end:0x02022884
+    .data       start:0x02044408 end:0x02044530
 
 src/Main/code_02022884.cpp:
     complete

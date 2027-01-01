@@ -287,7 +287,7 @@ config.libs = [
             Object("Main/UIAnim.cpp"),
             Object("Main/UnkSystem2_UnkSubSystem5_Base.cpp"),
             Object("Main/System/SysReset.cpp"),
-            Object("Main/code_02020268.cpp"),
+            Object("Main/UnkStruct_ov000_020b504c_0C_Base.cpp"),
             Object("Main/code_02020540.cpp"),
             Object("Main/code_02022884.cpp"),
         ]

@@ -406,9 +406,9 @@ void UnkTitleCardSystem1_Derived1::func_ov024_020cbf98() {
     } else if (unk_08 > 1) {
         RegionId regionId = SysLang::GetRegionId();
 
-        if ((data_02049be0.mLanguage == Language_Spanish || data_02049be0.mLanguage == Language_Italian ||
-             data_02049be0.mLanguage == Language_Deutsch) ||
-            (data_02049be0.mLanguage == Language_French && regionId == RegionId_EU)) {
+        if ((gSysLang.mLanguage == Language_Spanish || gSysLang.mLanguage == Language_Italian ||
+             gSysLang.mLanguage == Language_Deutsch) ||
+            (gSysLang.mLanguage == Language_French && regionId == RegionId_EU)) {
             unk_08--;
         }
 

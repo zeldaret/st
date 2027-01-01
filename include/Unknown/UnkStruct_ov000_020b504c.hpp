@@ -11,6 +11,7 @@
 #include <nitro/pad.h>
 
 class UnkStruct_027e0cd8_04_0C;
+class UnkSystem2_UnkSubSystem5_Base_10;
 class UnkSystem2_UnkSubSystem11_Derived2;
 
 class UnkTextStruct1 {
@@ -148,21 +149,37 @@ public:
 class UnkStruct_ov000_020b504c_0C_Base {
 public:
     /* 04 */ UnkSystem2_UnkSubSystem11_Derived2* mUnk_04;
-    /* 08 */ UnkStruct_ov000_020b504c_08* mUnk_08;
-    /* 0C */ PAD(0x0C, 0x1C);
+
+    //! TODO: wrong type? (see func_ov019_020c5540, func_ov019_020c7d3c and ActorUnkVCFT::vfunc_7C)
+    /* 08 */ UnkSystem2_UnkSubSystem5_Base_10* mUnk_08;
+
+    /* 0C */ unk32 mUnk_0C;
+    /* 10 */ unk32 mUnk_10;
+    /* 14 */ unk16 mUnk_14;
+    /* 16 */ unk16 mUnk_16;
+    /* 18 */ bool mUnk_18;
     /* 1C */
 
-    UnkStruct_ov000_020b504c_0C_Base();
+    UnkStruct_ov000_020b504c_0C_Base(unk32 param1);
 
     // data_020443e8
     /* 00 */ virtual ~UnkStruct_ov000_020b504c_0C_Base();
     /* 08 */ virtual bool vfunc_08();
-    /* 0C */ virtual void vfunc_0C();
+    /* 0C */ virtual void vfunc_0C(unk32 param1);
     /* 10 */ virtual void vfunc_10();
     /* 14 */ virtual void vfunc_14();
     /* 18 */ virtual void vfunc_18(unk32 param1);
-    /* 1C */ virtual void vfunc_1C();
+    /* 1C */ virtual void vfunc_1C(UnkStruct6 param1); //! TODO: wrong type
     /* 20 */
+
+    // main
+    bool func_0202039c(unk8* param1);
+    void func_02020404();
+    void func_0202041c();
+    void func_0202046c(s32 param1);
+    bool func_0202048c(s32 param1);
+    s32 func_020204c0(unk16 param1, unk32 param2);
+    s32 func_020204e0(void);
 
     void func_02021bec(unk16 param1);
     void func_02021c08();

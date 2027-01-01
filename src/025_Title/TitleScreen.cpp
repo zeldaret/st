@@ -48,7 +48,7 @@ TitleScreen::TitleScreen() :
     this->mUnk_1A = 1;
 
     wchar_t acStack_54[32];
-    const char* languageName              = data_02049be0.GetLanguageName();
+    const char* languageName              = gSysLang.GetLanguageName();
     acStack_54[ARRAY_LEN(acStack_54) - 1] = '\0';
     strncpy((char*) acStack_54, languageName, sizeof(acStack_54) - 1);
 

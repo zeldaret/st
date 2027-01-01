@@ -50,4 +50,4 @@ public:
     static const char* GetRegionName(void);
 };
 
-#define data_02049be0 StaticInstance<SysLang>::sInstance
+#define gSysLang StaticInstance<SysLang>::sInstance
