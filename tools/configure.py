@@ -286,8 +286,6 @@ config.libs = [
             Object("Main/UnkStruct_0204a110_Sub8.cpp"),
             Object("Main/UIAnim.cpp"),
             Object("Main/UnkSystem2_UnkSubSystem5_Base.cpp"),
-            Object("Main/UnkSystem2_UnkSubSystem5.cpp"),
-            Object("Main/code_0201fca0.cpp"),
             Object("Main/UnkStruct_0204e64c.cpp"),
             Object("Main/code_02020268.cpp"),
             Object("Main/code_02020540.cpp"),

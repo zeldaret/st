@@ -2995,7 +2995,7 @@ from:0x0201fc84 kind:arm_call to:0x020153a4 module:main
 from:0x0201fc90 kind:arm_call to:0x020623d8 module:overlay(0)
 from:0x0201fc9c kind:load to:0x0204a110 module:main
 from:0x0201fcac kind:arm_call to:0x0201f6b0 module:main
-from:0x0201fcfc kind:load to:0x02044538 module:main
+from:0x0201fcfc kind:load to:0x02044530 module:main add:0x8
 from:0x0201fd0c kind:arm_call to:0x0201f244 module:main
 from:0x0201fd1c kind:arm_call to:0x02061f30 module:overlay(0)
 from:0x0201fd30 kind:load to:0x0204437c module:main add:0x8

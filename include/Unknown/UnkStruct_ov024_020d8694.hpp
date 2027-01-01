@@ -10,6 +10,9 @@
 
 #include <nitro/pad.h>
 
+class UnkSystem2_UnkSubSystem11_Derived2;
+class UnkSystem2_UnkSubSystem5_Base_10;
+
 // Title Card Scene Message Index (see sBMGSceneMap)
 typedef s32 TC_SceneMsgIdx;
 enum TC_SceneMsgIdx_ {
