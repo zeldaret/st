@@ -1196,11 +1196,11 @@ _ZN33UnkSystem2_UnkSubSystem5_Derived313func_0201fd78Ej kind:function(arm,size=0
 _ZN33UnkSystem2_UnkSubSystem5_Derived313func_0201fe54EPwi kind:function(arm,size=0xac) addr:0x0201fe2c
 _ZN33UnkSystem2_UnkSubSystem5_Derived313func_0201ff00Ej kind:function(arm,size=0x3c) addr:0x0201fed8
 _ZN33UnkSystem2_UnkSubSystem5_Derived313func_0201ff3cEPw kind:function(arm,size=0x10) addr:0x0201ff14
-func_0201ff4c kind:function(arm,size=0xf8) addr:0x0201ff24
-func_02020044 kind:function(arm,size=0xcc) addr:0x0202001c
-func_02020110 kind:function(thumb,size=0x90) addr:0x020200e8
-func_020201a0 kind:function(thumb,size=0x24) addr:0x02020178
-_ZN18UnkStruct_0204e64c13func_020201c4Ei kind:function(arm,size=0xa4) addr:0x0202019c
+_ZN12SysResetMain8vfunc_00Ev kind:function(arm,size=0xf8) addr:0x0201ff24
+_ZN12SysResetMain8vfunc_04Ev kind:function(arm,size=0xcc) addr:0x0202001c
+_ZN12SysResetMain13func_02020110Eb kind:function(thumb,size=0x90) addr:0x020200e8
+_ZN8SysReset9SoftResetEv kind:function(thumb,size=0x24) addr:0x02020178
+_ZN8SysReset6UpdateEb kind:function(arm,size=0xa4) addr:0x0202019c
 func_02020268 kind:function(arm,size=0x30) addr:0x02020240
 func_02020298 kind:function(arm,size=0x54) addr:0x02020270
 _ZN13func_020202ecD0Ev kind:function(arm,size=0x5c) addr:0x020202c4
@@ -2576,7 +2576,7 @@ data_02044360 kind:data(any) addr:0x02044360
 data_0204436c kind:data(any) addr:0x0204436c
 _ZTV34UnkSystem2_UnkSubSystem11_Derived2 kind:data(any) addr:0x02044370
 data_020443c0 kind:data(any) addr:0x02044390
-_ZTV21UnkStruct_0204e64c_00 kind:data(any) addr:0x020443a0
+_ZTV12SysResetMain kind:data(any) addr:0x020443a0
 data_020443e8 kind:data(any) addr:0x020443b8
 data_020443d8 kind:data(any) addr:0x020443d8
 data_020443e0 kind:data(any) addr:0x020443e0
@@ -2787,7 +2787,7 @@ data_0204e60c kind:bss addr:0x0204e5ec
 data_0204e61c kind:bss addr:0x0204e61c
 _ZN14StaticInstanceI18UnkStruct_0204e640E9sInstanceE kind:bss addr:0x0204e620
 data_0204e628 kind:bss addr:0x0204e628
-data_0204e64c kind:bss addr:0x0204e62c
+_ZN14StaticInstanceI8SysResetE9sInstanceE kind:bss addr:0x0204e62c
 GX_data_0002 kind:bss addr:0x0204e644
 GX_lockId kind:bss addr:0x0204e646
 GX_banks kind:bss addr:0x0204e648

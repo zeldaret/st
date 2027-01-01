@@ -3,10 +3,10 @@
 #include "System/OverlayManager.hpp"
 #include "System/Random.hpp"
 #include "System/SysHWController.hpp"
+#include "System/SysReset.hpp"
 #include "Unknown/UnkStruct_02049b74.hpp"
 #include "Unknown/UnkStruct_02049b80.hpp"
 #include "Unknown/UnkStruct_0204a110.hpp"
-#include "Unknown/UnkStruct_0204e64c.hpp"
 #include "Unknown/UnkStruct_027e0208.hpp"
 #include "Unknown/UnkStruct_ov000_020b50c0.hpp"
 #include "nitro/gx/enums.h"
@@ -144,10 +144,10 @@ void Game::Run() {
                 data_02049b18.func_020138f4(uVar4);
             }
 
-            data_0204e64c.func_020201c4(1);
+            gSysReset.Update(true);
             data_0204a110.func_02019350();
 
-            if (!data_0204a110.func_02019514() && data_0204e64c.mUnk_00.mUnk_0B == 0) {
+            if (!data_0204a110.func_02019514() && !gSysReset.mMain.mReady) {
                 this->mpCurrentGameMode->vfunc_0C();
             }
 
@@ -173,7 +173,7 @@ void Game::Run() {
             NNS_G3dGeFlushBuffer();
 #endif
 
-            if (data_0204e64c.mUnk_00.mUnk_0B == 0) {
+            if (!gSysReset.mMain.mReady) {
                 data_0204a110.func_02019408();
             }
 

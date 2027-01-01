@@ -21,6 +21,6 @@ void GameModeBase::vfunc_1C() {}
 
 void GameModeBase::vfunc_20() {}
 
-unk32 GameModeBase::vfunc_24() {
-    return 1;
+bool GameModeBase::vfunc_24() {
+    return true;
 }

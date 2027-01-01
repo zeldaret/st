@@ -1196,11 +1196,11 @@ _ZN33UnkSystem2_UnkSubSystem5_Derived313func_0201fd78Ej kind:function(arm,size=0
 _ZN33UnkSystem2_UnkSubSystem5_Derived313func_0201fe54EPwi kind:function(arm,size=0xac) addr:0x0201fe54
 _ZN33UnkSystem2_UnkSubSystem5_Derived313func_0201ff00Ej kind:function(arm,size=0x3c) addr:0x0201ff00
 _ZN33UnkSystem2_UnkSubSystem5_Derived313func_0201ff3cEPw kind:function(arm,size=0x10) addr:0x0201ff3c
-func_0201ff4c kind:function(arm,size=0xf8) addr:0x0201ff4c
-func_02020044 kind:function(arm,size=0xcc) addr:0x02020044
-func_02020110 kind:function(thumb,size=0x90) addr:0x02020110
-func_020201a0 kind:function(thumb,size=0x24) addr:0x020201a0
-_ZN18UnkStruct_0204e64c13func_020201c4Ei kind:function(arm,size=0xa4) addr:0x020201c4
+_ZN12SysResetMain8vfunc_00Ev kind:function(arm,size=0xf8) addr:0x0201ff4c
+_ZN12SysResetMain8vfunc_04Ev kind:function(arm,size=0xcc) addr:0x02020044
+_ZN12SysResetMain13func_02020110Eb kind:function(thumb,size=0x90) addr:0x02020110
+_ZN8SysReset9SoftResetEv kind:function(thumb,size=0x24) addr:0x020201a0
+_ZN8SysReset6UpdateEb kind:function(arm,size=0xa4) addr:0x020201c4
 func_02020268 kind:function(arm,size=0x30) addr:0x02020268
 func_02020298 kind:function(arm,size=0x54) addr:0x02020298
 _ZN13func_020202ecD0Ev kind:function(arm,size=0x5c) addr:0x020202ec
@@ -2211,7 +2211,7 @@ __sinit_UnkStruct_0204a110.cpp kind:function(arm,size=0x34) addr:0x0203db4c loca
 __sinit_UnkStruct_0204af1c.cpp kind:function(arm,size=0x34) addr:0x0203db80 local
 __sinit_UnkStruct_0204e5f8.cpp kind:function(arm,size=0x50) addr:0x0203dbb4 local
 __sinit_UnkStruct_0204e640.cpp kind:function(arm,size=0x34) addr:0x0203dc04 local
-__sinit_0203dc38 kind:function(arm,size=0x34) addr:0x0203dc38
+__sinit_SysReset.cpp kind:function(arm,size=0x34) addr:0x0203dc38 local
 __sinit_0203dc6c kind:function(arm,size=0x1c) addr:0x0203dc6c
 data_0203dc88 kind:data(any) addr:0x0203dc88
 data_0203dc98 kind:data(any) addr:0x0203dc98
@@ -2344,7 +2344,7 @@ data_020431b8 kind:data(any) addr:0x020431b8
 .p__sinit_UnkStruct_0204af1c.cpp kind:data(word) addr:0x02043200 local
 .p__sinit_UnkStruct_0204e5f8.cpp kind:data(word) addr:0x02043204 local
 .p__sinit_UnkStruct_0204e640.cpp kind:data(word) addr:0x02043208 local
-.p__sinit_0203dc38 kind:data(word) addr:0x0204320c
+.p__sinit_SysReset.cpp kind:data(word) addr:0x0204320c local
 .p__sinit_0203dc6c kind:data(word) addr:0x02043210
 data_02043220 kind:data(any) addr:0x02043220
 data_02043238 kind:data(any) addr:0x02043238
@@ -2582,8 +2582,8 @@ _ZTV29UnkSystem2_UnkSubSystem5_Base kind:data(any) addr:0x02044388
 _ZTV24UnkSystem2_UnkSubSystem5 kind:data(any) addr:0x02044394
 _ZTV34UnkSystem2_UnkSubSystem11_Derived4 kind:data(any) addr:0x020443a0
 _ZTV34UnkSystem2_UnkSubSystem11_Derived5 kind:data(any) addr:0x020443b8
-_ZTV21UnkStruct_0204e64c_00 kind:data(any) addr:0x020443d0
-data_020443e8 kind:data(any) addr:0x020443e8
+_ZTV12SysResetMain kind:data(any) addr:0x020443d0
+_ZTV13data_020443e8 kind:data(any) addr:0x020443e0
 data_02044408 kind:data(any) addr:0x02044408
 data_02044410 kind:data(any) addr:0x02044410
 data_02044428 kind:data(any) addr:0x02044428
@@ -2777,8 +2777,8 @@ _ZGVN14StaticInstanceI18UnkStruct_0204e5f8E9sInstanceE kind:bss addr:0x0204e5e8
 _ZN14StaticInstanceI18UnkStruct_0204e5f8E9sInstanceE kind:bss addr:0x0204e5f8
 _ZGVN14StaticInstanceI18UnkStruct_0204e640E9sInstanceE kind:bss addr:0x0204e63c
 _ZN14StaticInstanceI18UnkStruct_0204e640E9sInstanceE kind:bss addr:0x0204e640
-data_0204e648 kind:bss addr:0x0204e648
-data_0204e64c kind:bss addr:0x0204e64c
+_ZGVN14StaticInstanceI8SysResetE9sInstanceE kind:bss addr:0x0204e648
+_ZN14StaticInstanceI8SysResetE9sInstanceE kind:bss addr:0x0204e64c
 GX_data_0002 kind:bss addr:0x0204e664
 GX_lockId kind:bss addr:0x0204e666
 GX_banks kind:bss addr:0x0204e668

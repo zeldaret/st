@@ -74,8 +74,8 @@ public:
         return this->mUnk_20A == 0;
     }
 
-    BOOL IsUnk210() {
-        return this->mUnk_210 == 0;
+    BOOL IsUnk210(s32 value = 0) {
+        return this->mUnk_210 == value;
     }
 
     SaveSlot* GetSaveSlot(int saveSlotIndex) {

@@ -290,7 +290,11 @@ public:
     static bool func_020147e0(OverlayIndex index);
 
     // clang-format off
+    static const bool IsSecond() { return gLoadedOverlays[OverlaySlot_Second] == OverlayIndex_Second; }
+
     static const bool IsRabbitCapture() { return gLoadedOverlays[OverlaySlot_1] == OverlayIndex_RabbitCapture; }
+
+    static const bool IsStartUp() { return gLoadedOverlays[OverlaySlot_4] == OverlayIndex_StartUp; }
 
     static const bool IsField() { return gLoadedOverlays[OverlaySlot_7] == OverlayIndex_Field; }
 

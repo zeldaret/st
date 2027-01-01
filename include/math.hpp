@@ -18,6 +18,22 @@
 #define CLAMP3(x, min, max) ((x) >= (max) ? (max) : (x) <= (min) ? (min) : (x))
 #define POW_2(x) (x * x)
 
+static inline s16 Abs16(s16 value) {
+    if (value < 0) {
+        value = -value;
+    }
+
+    return value;
+}
+
+static inline s32 Abs32(s32 value) {
+    if (value < 0) {
+        value = -value;
+    }
+
+    return value;
+}
+
 static inline const s32 ClampValue(s32 value, const s32 min, const s32 max) {
     if (value > max) {
         value = max;

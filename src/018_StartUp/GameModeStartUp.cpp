@@ -4,12 +4,13 @@
 #include "System/OverlayManager.hpp"
 #include "System/SysFault.hpp"
 #include "System/SysNew.hpp"
+#include "System/SysReset.hpp"
 #include "Unknown/UnkStruct_02049b80.hpp"
 #include "Unknown/UnkStruct_0204a110.hpp"
 #include "Unknown/UnkStruct_0204e5f8.hpp"
-#include "Unknown/UnkStruct_0204e64c.hpp"
 #include "Unknown/UnkStruct_ov000_020b4ec4.hpp"
 #include "Unknown/UnkStruct_ov000_020b50c0.hpp"
+#include "types.h"
 
 #include <nitro/gx.h>
 #include <nitro/os.h>
@@ -131,17 +132,17 @@ UnkStruct_02049b18_06::UnkStruct_02049b18_06() {
     }
 }
 
-UnkStruct_0204e64c_00::UnkStruct_0204e64c_00() {
-    this->mUnk_04 = 0;
-    this->mUnk_06 = 0;
-    this->mUnk_08 = 0;
-    this->mUnk_0A = 0;
-    this->mUnk_0B = 0;
-    this->mUnk_0C = 0;
+SysResetMain::SysResetMain() {
+    this->mTimer            = 0;
+    this->mBrightnessBottom = 0;
+    this->mBrightnessTop    = 0;
+    this->mScreen           = ScreenType_Bottom;
+    this->mReady            = false;
+    this->mCanReset         = false;
 }
 
-UnkStruct_0204e64c::UnkStruct_0204e64c() {
-    this->mUnk_16 = 0;
+SysReset::SysReset() {
+    this->mComboReleased = false;
 }
 
 GameModeStartUp* Game::func_ov018_020c4ba8() {

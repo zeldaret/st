@@ -19,7 +19,7 @@ public:
     /* 18 */ virtual void vfunc_18();
     /* 1C */ virtual void vfunc_1C();
     /* 20 */ virtual void vfunc_20();
-    /* 24 */ virtual unk32 vfunc_24();
+    /* 24 */ virtual bool vfunc_24(); // OnSoftReset?
     /* 28 */
 };
 

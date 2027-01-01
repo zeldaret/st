@@ -1200,7 +1200,7 @@ func_0201fd60 kind:function(arm,size=0xf8) addr:0x0201fd60
 func_0201fe58 kind:function(arm,size=0xcc) addr:0x0201fe58
 func_0201ff24 kind:function(thumb,size=0x90) addr:0x0201ff24
 func_0201ffb4 kind:function(thumb,size=0x24) addr:0x0201ffb4
-_ZN18UnkStruct_0204e64c13func_020201c4Ei kind:function(arm,size=0xa4) addr:0x0201ffd8
+_ZN8SysReset6UpdateEb kind:function(arm,size=0xa4) addr:0x0201ffd8
 func_0202007c kind:function(arm,size=0x30) addr:0x0202007c
 func_020200ac kind:function(arm,size=0x54) addr:0x020200ac
 _ZN13func_02020100D0Ev kind:function(arm,size=0x5c) addr:0x02020100
@@ -2608,7 +2608,7 @@ data_020458d4 kind:data(any) addr:0x020458d4
 _ZTV24UnkSystem2_UnkSubSystem5 kind:data(any) addr:0x020458d8
 _ZTV34UnkSystem2_UnkSubSystem11_Derived2 kind:data(any) addr:0x020458e4
 data_02045904 kind:data(any) addr:0x02045904
-_ZTV21UnkStruct_0204e64c_00 kind:data(any) addr:0x02045914
+_ZTV12SysResetMain kind:data(any) addr:0x02045914
 data_0204592c kind:data(any) addr:0x0204592c
 data_0204594c kind:data(any) addr:0x0204594c
 data_02045954 kind:data(any) addr:0x02045954
@@ -2818,7 +2818,7 @@ data_0204fb8c kind:bss addr:0x0204fb8c
 data_0204fbbc kind:bss addr:0x0204fbbc
 data_0204fbc0 kind:bss addr:0x0204fbc0
 data_0204fbc8 kind:bss addr:0x0204fbc8
-data_0204e64c kind:bss addr:0x0204fbcc
+_ZN14StaticInstanceI8SysResetE9sInstanceE kind:bss addr:0x0204fbcc
 GX_data_0002 kind:bss addr:0x0204fbe4
 GX_lockId kind:bss addr:0x0204fbe6
 GX_banks kind:bss addr:0x0204fbe8
